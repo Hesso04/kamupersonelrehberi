@@ -1,54 +1,53 @@
 {
-  "generated_at": "2026-11-21T14:03:14.682454+00:00",
-  "generated_at_tr": "21.11.2026 14:03",
+  "generated_at": "2026-11-21T21:26:41.913372+00:00",
+  "generated_at_tr": "21.11.2026 21:26",
   "model": "nvidia/nemotron-3-ultra-550b-a55b",
   "briefing": {
-    "executive_summary": "Son 24 saatte 660 olayla (toplam 1.000 olayın %66'sı) çok yüksek bir aktivite yakalandı; başvuru tıklamaları (84) ve ilan görüntülemeleri (164) güçlü bir talep sinyali veriyor. Toplam 1.614 aktif ilan ve 35 onaylı haber ile içerik envanteri zengin, ancak toplam kontenjan '0' olarak raporlandığı için ilan detaylarının güncellenmesi kritik. Mobil ve Instagram içi trafik hakimiyetine göre kullanıcı deneyimi mobil-öncelikli optimize edilmeli.",
-    "traffic_insight": "Trafiğin %75'i 'Doğrudan' ve 'Telegram Kanalı' kaynağından geliyor; bu, marka sadakatinin ve topluluk kanallarının ana büyüme motoru olduğunu kanıtlıyor. Google Arama sadece %11.7 paylaşıyor, organik büyüme için SEO potansiyeli büyük. Ziyaretçilerin %61'i mobil (Android+iOS), %22'si Instagram uygulama içi tarayıcıdan geliyor; masaüstü payı %18'e düşmüş durumda.",
-    "content_insight": "En popüler içerik '2026 Güncel Memur Alımları/KPSS'siz İlanlar' özet sayfası (93 görüntüleme); kullanıcılar tekil ilanlardan çok toplanmış listeleme sayfalarını tercih ediyor. Kategori bazında 'Kamu Personeli/Diğer' ve 'Ana Sayfa' öne çıkarken, aramalarda 'Çocuk', 'Sağlık Bakanlığı', 'Memur' terimleri yüksek hacimde tekrarlanıyor; bu alanlarda özel landing page'ler hazırlanmalı.",
+    "executive_summary": "Son 24 saatte 396 sayfa görüntülenmesi ve 92 başvuru tıklaması ile site yüksek bir dönüşüm potansiyeli gösteriyor. JOB_VIEW (147) başına APPLY_CLICK (92) oranı %62,6 ile iş ilanları ziyaretçileri eyleme geçirmeye çok güçlü bir şekilde teşvik ediyor. PDF indirme sayısının (22) düşük olması, kullanıcıların doğrudan başvuru linklerini tercih ettiğini kanıtlıyor.",
+    "traffic_insight": "Trafiğin %55'i 'Doğrudan' gelirken, Telegram (%18) ve Instagram (%11+4.4 bio) birleşik %33,4'lük güçlü bir sosyal medya egemenliği yaratıyor; Google Arama payı sadece %11 ile organik arama bağımlılığının düşük olduğunu gösteriyor. Cihaz dağılımında Mobil Android (%48.7) ve Instagram Uygulama İçi (%21.5) birleşik %70'i bulup, masaüstü kullanımının (%8.6) marjinal kaldığı bir 'mobile-first' yapı hakim.",
+    "content_insight": "Tüm trafiğin %31,8'i (159/499) ve iş ilanı görüntülemelerinin %66,5'i (159/239) tek bir 'Genel 2026 Rehberi' sayfasında toplanıyor; bu sayfa tek başına bir 'magnet' işlevi görüyor. Arama sorgularında 'memur' (5) ve 'çocuk/sağlık' kümeleri öne çıkarken, toplam arama sayısının (78) sayfa görüntülemesine (499) oranı %15,6 ile kullanıcıların arama yerine gezinme/doğrudan link yoluyla içerik tükettiği anlaşılıyor.",
     "action_items": [
-      "İlan detay sayfalarındaki 'kontenjan: 0' verisini acilen düzeltin; boş kontenjan başvuru dönüşümünü düşürüyor ve güven azaltıyor.",
-      "En çok aranan 'Sağlık/Çocuk Gelişimi' ve 'Memur Alımları' kümeleri için SEO-optimize özel kategori sayfaları (landing page) yayınlayın ve Telegram'da pinleyin.",
-      "Instagram uygulama içi tarayıcı ve Android için sayfa yüklenme hızı ve 'Başvur' butonu erişilebilirliğini test edin; AMP/önbellek stratejisi uygulayın."
+      "Ana sayfadaki '2026 Rehberi' magnet içeriğinin altına/yanına en çok tıklanan alt kategorilere (57 Süreli İşçi, Sağlık/Çocuk Gelişimi) yönlendiren 'Hızlı Erişim' butonları ekleyerek derinlik artırın.",
+      "Instagram ve Telegram'dan gelen %33'lük trafiği yakalamak için 'Story/Post şablonları' ve 'Kanalda sabit mesaj' ile 'Başvuru son tarihi dolmak üzere' vurgulu acil ilanları öne çıkarın.",
+      "Google Arama payını %11'den %20'ye çıkarmak için en çok aranan 'memur', 'sağlık', 'paramedik' anahtar kelimelerine odaklı 'Programatik SEO' sayfaları (örn. /ilanlar/memur-alimlari-2026) üretin ve iç linkleme yapın."
     ],
     "model": "nvidia/nemotron-3-ultra-550b-a55b"
   },
   "snapshot": {
     "total_events_analyzed": 1000,
     "event_counts": {
-      "APPLY_CLICK": 153,
-      "JOB_VIEW": 287,
-      "PAGEVIEW": 360,
-      "PDF_DOWNLOAD": 67,
-      "SEARCH": 133
+      "PAGEVIEW": 499,
+      "JOB_VIEW": 239,
+      "APPLY_CLICK": 111,
+      "PDF_DOWNLOAD": 73,
+      "SEARCH": 78
     },
     "last_24h_counts": {
-      "APPLY_CLICK": 84,
-      "JOB_VIEW": 164,
-      "PAGEVIEW": 297,
-      "PDF_DOWNLOAD": 46,
-      "SEARCH": 49
+      "PAGEVIEW": 396,
+      "JOB_VIEW": 147,
+      "APPLY_CLICK": 92,
+      "PDF_DOWNLOAD": 22
     },
     "top_referrers": [
       [
         "Doğrudan (Direct)",
-        386
+        555
       ],
       [
         "Telegram Kanalı",
-        364
-      ],
-      [
-        "Google Arama",
-        117
+        180
       ],
       [
         "Instagram",
-        67
+        110
+      ],
+      [
+        "Google Arama",
+        110
       ],
       [
         "Instagram Bio",
-        65
+        44
       ],
       [
         "Facebook",
@@ -58,109 +57,97 @@
     "device_breakdown": [
       [
         "Mobil (Android)",
-        396
+        487
       ],
       [
         "Instagram Uygulama İçi",
-        222
-      ],
-      [
-        "Masaüstü",
-        181
+        215
       ],
       [
         "Mobil (iOS)",
-        140
+        150
+      ],
+      [
+        "Masaüstü",
+        86
       ],
       [
         "Diğer",
-        61
+        62
       ]
     ],
     "top_jobs": [
       [
         "Kamu Personel Rehberi — 2026 Güncel Memur Alımları, KPSS'siz İlanlar ve Atamalar",
-        93
-      ],
-      [
-        "Memur ve İtfaiye Eri Alımı",
-        21
-      ],
-      [
-        "Antalya Gündoğmuş Belediyesi Memur Alım İlanı 05.01.2027",
-        18
-      ],
-      [
-        "SİGORTACILIK VE ÖZEL EMEKLİLİK DÜZENLEME VE DENETLEME KURUMU - 10 Sekreter, Şoför, Hizmetli Alımı",
-        18
-      ],
-      [
-        "Açıkça Personel Alımı",
-        15
-      ],
-      [
-        "Şile Belediye Başkanlığı - 8 Zabıta Memuru Alımı",
-        14
-      ],
-      [
-        "SAHİL GÜVENLİK KOMUTANLIĞI - SAHİL GÜVENLİK KOMUTANLIĞI 2026 YILI DEVLET MEMURU TEMİNİ",
-        14
+        159
       ],
       [
         "57 Süreli İşçi Alımı",
+        20
+      ],
+      [
+        "Antalya Gündoğmuş Belediyesi Memur Alım İlanı 05.01.2027",
+        17
+      ],
+      [
+        "Cumhurbaşkanlığı Savunma Sanayii Başkanlığı Proje Bazlı Sözleşmeli Personel Alım İlanı 21.12.2026",
+        15
+      ],
+      [
+        "Milli Eğitim Bakanlığı Ortaöğretim Genel Müdürlüğünden",
+        14
+      ],
+      [
+        "ULA BELEDİYE BAŞKANLIĞI - 4 ZABITA MEMURU ALACAK",
+        14
+      ],
+      [
+        "Memur ve İtfaiye Eri Alımı",
+        14
+      ],
+      [
+        "Açıkça Personel Alımı",
         13
       ]
     ],
     "top_categories": [
       [
-        "Kamu Personeli / Diğer",
-        113
+        "Ana Sayfa",
+        159
       ],
       [
-        "Ana Sayfa",
-        93
+        "Kamu Personeli / Diğer",
+        118
       ],
       [
         "Kamu Haberleri",
-        75
+        88
       ],
       [
-        "Memur & Genel İdari Kadrolar",
-        45
-      ],
-      [
-        "Belediye Başkanlıkları",
-        37
+        "İlan Detay",
+        65
       ],
       [
         "İstihdam Rehberi",
-        26
+        48
+      ],
+      [
+        "Memur & Genel İdari Kadrolar",
+        46
       ]
     ],
     "top_searches": [
-      [
-        "Çocuk",
-        5
-      ],
-      [
-        "Çocuk gelişimi",
-        5
-      ],
-      [
-        "sağlık bakanlığı",
-        5
-      ],
       [
         "memur",
         5
       ],
       [
-        "Ambulans",
-        5
+        "Çocuk",
+        3
       ],
       [
-        "sağlık",
-        4
+        "Çocuk gelişimi",
+        3
       ],
       [
         "Paramedik",
@@ -169,16 +156,28 @@
       [
         "GSB",
         2
+      ],
+      [
+        "Coc",
+        2
+      ],
+      [
+        "Sağlık",
+        2
+      ],
+      [
+        "sağlık",
+        2
       ]
     ],
     "jobs_meta": {
       "total_jobs": 1614,
       "total_quota": 0,
-      "generated_at": "2026-11-21T14:01:20.775406+00:00"
+      "generated_at": "2026-11-21T21:25:42.269953+00:00"
     },
     "news_meta": {
       "total_approved_news": 35,
-      "generated_at": "2026-11-21T14:02:56.354550+00:00"
+      "generated_at": "2026-11-21T21:26:27.033311+00:00"
     }
   }
 }

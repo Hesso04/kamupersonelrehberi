@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-11-21T14:03:14.737135+00:00",
-  "generated_at_tr": "21.11.2026 14:03",
+  "generated_at": "2026-11-21T21:26:41.976959+00:00",
+  "generated_at_tr": "21.11.2026 21:26",
   "schedule": "Günde 3 kez otomatik (09:00 / 14:00 / 19:00 TSİ — GitHub Actions)",
   "agents": [
     {
@@ -9,11 +9,11 @@
       "module": "ArticleFetcherAgent",
       "role": "Resmi kurumlardan tam metin çekimi ve mükerrer kayıt eleme",
       "status": "active",
-      "last_run": "2026-11-21T14:01:22.301011+00:00",
+      "last_run": "2026-11-21T21:25:43.158897+00:00",
       "metrics": {
-        "Taranan Ham Bülten": 62,
-        "Benzersiz Kaynak": 52,
-        "Elenen Mükerrer": 10
+        "Taranan Ham Bülten": 52,
+        "Benzersiz Kaynak": 46,
+        "Elenen Mükerrer": 6
       }
     },
     {
@@ -23,10 +23,10 @@
       "role": "NVIDIA Nemotron-3-Ultra-550B ile özgün Türkçe haber üretimi",
       "status": "active",
       "model": "nvidia/nemotron-3-ultra-550b-a55b",
-      "last_run": "2026-11-21T14:02:56.354550+00:00",
+      "last_run": "2026-11-21T21:26:27.033311+00:00",
       "metrics": {
         "Üretilen Makale": 35,
-        "Ort. Kelime": 395,
+        "Ort. Kelime": 394,
         "Min / Max Kelime": "265 / 528"
       }
     },
@@ -36,11 +36,11 @@
       "module": "VisualCuratorAgent",
       "role": "Stok kütüphanesi + blur/karartma ile 1200x675 WebP dergi kapağı üretimi",
       "status": "active",
-      "last_run": "2026-11-21T14:02:56.354550+00:00",
+      "last_run": "2026-11-21T21:26:27.033311+00:00",
       "metrics": {
-        "WebP Kapak": 61,
+        "WebP Kapak": 63,
         "Stok Havuzu": 24,
-        "Ort. Boyut": "36.6 KB"
+        "Ort. Boyut": "36.8 KB"
       }
     },
     {
@@ -49,7 +49,7 @@
       "module": "QualityGateAgent",
       "role": "Kelime, kesik metin ([...]), encoding ve görsel yayın denetimi",
       "status": "active",
-      "last_run": "2026-11-21T14:02:56.354550+00:00",
+      "last_run": "2026-11-21T21:26:27.033311+00:00",
       "metrics": {
         "Onaylanan": 35,
         "Reddedilen": 0,
@@ -62,7 +62,7 @@
       "module": "SSGBuilder + PatronAIBriefing",
       "role": "Statik HTML derleme, temiz sitemap ve NVIDIA yönetici brifingi",
       "status": "active",
-      "last_run": "2026-11-21T14:03:14.682454+00:00",
+      "last_run": "2026-11-21T21:26:41.913372+00:00",
       "metrics": {
         "Statik Sayfa (Sitemap)": 114,
         "Aktif İlan": 1505,
@@ -71,6 +71,22 @@
     }
   ],
   "recent_outputs": [
+    {
+      "headline": "İletişim Başkanı Duran COP31 sürecine teşekkür mesajı yayınladı",
+      "institution": "T.C. İletişim Başkanlığı",
+      "slug": "iletisim-baskani-duran-cop31-surecine-tesekkur-mesaji-yayinladi",
+      "word_count": 297,
+      "generated_by": "nvidia_nemotron_550b_agent",
+      "publish_date": "21 Kasım 2026"
+    },
+    {
+      "headline": "ÖSYM Engelli Adaylar İçin AİS Kılavuzunu Yayınladı",
+      "institution": "T.C. Ölçme, Seçme ve Yerleştirme Merkezi (ÖSYM)",
+      "slug": "osym-engelli-adaylar-icin-ais-kilavuzunu-yayinladi",
+      "word_count": 342,
+      "generated_by": "nvidia_nemotron_550b_agent",
+      "publish_date": "21 Kasım 2026"
+    },
     {
       "headline": "ÇSGB 15 Kasım 2026 Tarihli Resmi Arabulucu Seçimini Duyurdu",
       "institution": "T.C. Çalışma ve Sosyal Güvenlik Bakanlığı",
@@ -212,22 +228,6 @@
       "institution": "Anadolu Ajansı",
       "slug": "bakan-tekin-cocuklarimizin-insani-degerlerini-devletle-ve-milletle",
       "word_count": 464,
-      "generated_by": "nvidia_nemotron_550b_agent",
-      "publish_date": "19 Kasım 2026"
-    },
-    {
-      "headline": "İlköğretim ve Ortaöğretim Kurumları Bursluluk Sınavı giriş belgeleri erişime açıldı",
-      "institution": "Anadolu Ajansı",
-      "slug": "ilkogretim-ve-ortaogretim-kurumlari-bursluluk-sinavi-giris-belgeleri",
-      "word_count": 490,
-      "generated_by": "nvidia_nemotron_550b_agent",
-      "publish_date": "19 Kasım 2026"
-    },
-    {
-      "headline": "Engelli Kamu Personeli Seçme Sınavı yapıldı",
-      "institution": "Anadolu Ajansı",
-      "slug": "engelli-kamu-personeli-secme-sinavi-yapildi",
-      "word_count": 367,
       "generated_by": "nvidia_nemotron_550b_agent",
       "publish_date": "19 Kasım 2026"
     }
