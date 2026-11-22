@@ -3,9 +3,9 @@
     "portal_name": "Kamu Personel Rehberi",
     "tagline": "Türkiye Cumhuriyeti Resmi Kamu Personel Alım İlanları Portalı",
     "domain": "kamupersonelrehberiniz.me",
-    "generated_at": "2026-11-22T13:55:23.269052+00:00",
-    "total_active_jobs": 1614,
-    "total_quotas": 34435,
+    "generated_at": "2026-11-22T21:29:53.859359+00:00",
+    "total_active_jobs": 1615,
+    "total_quotas": 34436,
     "active_visitors": 2140,
     "telegram_channel": "https://t.me/kamupersonelrehberi",
     "instagram_account": "https://instagram.com/kamupersonelrehberi",
@@ -35,11 +35,11 @@
         "count": 33
       },
       {
-        "name": "Sözleşmeli Personel",
-        "count": 20
+        "name": "Sürekli İşçi Alımları",
+        "count": 21
       },
       {
-        "name": "Sürekli İşçi Alımları",
+        "name": "Sözleşmeli Personel",
         "count": 20
       },
       {
@@ -95,7 +95,7 @@
       },
       {
         "name": "8 Aralık",
-        "count": 2,
+        "count": 3,
         "sort_key": 20261208
       },
       {
@@ -664,6 +664,32 @@
     ]
   },
   "jobs": [
+    {
+      "id": 1618,
+      "institution": "TÜRK AKREDİTASYON KURUMU GENEL SEKRETERLİĞİ",
+      "title": "TÜRK AKREDİTASYON KURUMU GENEL SEKRETERLİĞİ - TÜRK AKREDİTASYON KURUMU SÖZLEŞMELİ KORUMA VE GÜVENLİK GÖREVLİSİ  GİRİŞ SINAVI DUYURUSU",
+      "position": "TÜRK AKREDİTASYON KURUMU SÖZLEŞMELİ KORUMA VE GÜVENLİK GÖREVLİSİ  GİRİŞ SINAVI DUYURUSU",
+      "total_positions": 1,
+      "is_exact_quota": false,
+      "quota_display": "Resmi Kılavuzda",
+      "category": "Sürekli İşçi Alımları",
+      "category_slug": "isci",
+      "category_icon": "⚙",
+      "date_interval": "Son Başvuru: 08 Aralık 2026",
+      "pub_date_group": "8 Aralık",
+      "sort_key": 20261208,
+      "end_date_str": "08 Aralık 2026",
+      "is_cancellation": false,
+      "status": "BAŞVURUYA AÇIK",
+      "education_level": "Resmi Kılavuzda Belirtilmiştir",
+      "kpss_requirement": "Resmi İlanda Belirtilmiştir",
+      "city": "Türkiye Geneli / İlanda Belirtilen İller",
+      "source_name": "Kariyer Kapısı (CBİKO)",
+      "has_pdf": false,
+      "pdf_url": null,
+      "source_url": "https://kariyerkapisi.gov.tr/IlanDetay?i=3d77e559-3036-4ce5-8131-0d7adae39f48",
+      "is_featured": false
+    },
     {
       "id": 1617,
       "institution": "İstanbul Medeniyet Üniversitesi Rektörlüğünden",
