@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-11-21T21:26:41.976959+00:00",
-  "generated_at_tr": "21.11.2026 21:26",
+  "generated_at": "2026-11-22T13:58:48.732619+00:00",
+  "generated_at_tr": "22.11.2026 13:58",
   "schedule": "Günde 3 kez otomatik (09:00 / 14:00 / 19:00 TSİ — GitHub Actions)",
   "agents": [
     {
@@ -9,11 +9,11 @@
       "module": "ArticleFetcherAgent",
       "role": "Resmi kurumlardan tam metin çekimi ve mükerrer kayıt eleme",
       "status": "active",
-      "last_run": "2026-11-21T21:25:43.158897+00:00",
+      "last_run": "2026-11-22T13:55:24.817177+00:00",
       "metrics": {
-        "Taranan Ham Bülten": 52,
-        "Benzersiz Kaynak": 46,
-        "Elenen Mükerrer": 6
+        "Taranan Ham Bülten": 55,
+        "Benzersiz Kaynak": 48,
+        "Elenen Mükerrer": 7
       }
     },
     {
@@ -23,11 +23,11 @@
       "role": "NVIDIA Nemotron-3-Ultra-550B ile özgün Türkçe haber üretimi",
       "status": "active",
       "model": "nvidia/nemotron-3-ultra-550b-a55b",
-      "last_run": "2026-11-21T21:26:27.033311+00:00",
+      "last_run": "2026-11-22T13:58:29.596681+00:00",
       "metrics": {
-        "Üretilen Makale": 35,
-        "Ort. Kelime": 394,
-        "Min / Max Kelime": "265 / 528"
+        "Üretilen Makale": 34,
+        "Ort. Kelime": 391,
+        "Min / Max Kelime": "280 / 528"
       }
     },
     {
@@ -36,9 +36,9 @@
       "module": "VisualCuratorAgent",
       "role": "Stok kütüphanesi + blur/karartma ile 1200x675 WebP dergi kapağı üretimi",
       "status": "active",
-      "last_run": "2026-11-21T21:26:27.033311+00:00",
+      "last_run": "2026-11-22T13:58:29.596681+00:00",
       "metrics": {
-        "WebP Kapak": 63,
+        "WebP Kapak": 69,
         "Stok Havuzu": 24,
         "Ort. Boyut": "36.8 KB"
       }
@@ -49,11 +49,11 @@
       "module": "QualityGateAgent",
       "role": "Kelime, kesik metin ([...]), encoding ve görsel yayın denetimi",
       "status": "active",
-      "last_run": "2026-11-21T21:26:27.033311+00:00",
+      "last_run": "2026-11-22T13:58:29.596681+00:00",
       "metrics": {
-        "Onaylanan": 35,
-        "Reddedilen": 0,
-        "Onay Oranı": "%100.0"
+        "Onaylanan": 34,
+        "Reddedilen": 1,
+        "Onay Oranı": "%97.1"
       }
     },
     {
@@ -62,15 +62,55 @@
       "module": "SSGBuilder + PatronAIBriefing",
       "role": "Statik HTML derleme, temiz sitemap ve NVIDIA yönetici brifingi",
       "status": "active",
-      "last_run": "2026-11-21T21:26:41.913372+00:00",
+      "last_run": "2026-11-22T13:58:48.670097+00:00",
       "metrics": {
-        "Statik Sayfa (Sitemap)": 114,
+        "Statik Sayfa (Sitemap)": 113,
         "Aktif İlan": 1505,
         "Brifing Modeli": "nemotron-3-ultra-550b-a55b"
       }
     }
   ],
   "recent_outputs": [
+    {
+      "headline": "İletişim Başkanı Duran \"Türkiye'nin Diplomasi Rotası\" Belgeselini Paylaştı",
+      "institution": "T.C. İletişim Başkanlığı",
+      "slug": "iletisim-baskani-duran-turkiye-nin-diplomasi-rotasi-belgeselini-paylasti",
+      "word_count": 280,
+      "generated_by": "nvidia_nemotron_550b_agent",
+      "publish_date": "22 Kasım 2026"
+    },
+    {
+      "headline": "MEB Yardımcısı Yelkenci UNESCO'da Okul Öncesi Eğitimi Anlattı",
+      "institution": "T.C. Millî Eğitim Bakanlığı",
+      "slug": "meb-yardimcisi-yelkenci-unesco-da-okul-oncesi-egitimi-anlatti",
+      "word_count": 306,
+      "generated_by": "nvidia_nemotron_550b_agent",
+      "publish_date": "22 Kasım 2026"
+    },
+    {
+      "headline": "TOKİ Başkan Yardımcısı Murat Aydın COP31 inşaat sürecini ve sosyal konut detaylarını açıkladı",
+      "institution": "T.C. Çevre, Şehircilik ve İklim Değişikliği Bakanlığı (TOKİ)",
+      "slug": "toki-baskan-yardimcisi-murat-aydin-cop31-insaat-surecini-ve-sosyal",
+      "word_count": 398,
+      "generated_by": "nvidia_nemotron_550b_agent",
+      "publish_date": "22 Kasım 2026"
+    },
+    {
+      "headline": "ÖSYM Başvuru Kılavuzu Yayımlandı ve Erişime Açıldı",
+      "institution": "T.C. Ölçme, Seçme ve Yerleştirme Merkezi (ÖSYM)",
+      "slug": "osym-basvuru-kilavuzu-yayimlandi-ve-erisime-acildi",
+      "word_count": 354,
+      "generated_by": "nvidia_nemotron_550b_agent",
+      "publish_date": "22 Kasım 2026"
+    },
+    {
+      "headline": "ÖSYM 2026 KPSS Ön Lisans Sınavı Branş Sıralamalarını Açıkladı",
+      "institution": "T.C. Ölçme, Seçme ve Yerleştirme Merkezi (ÖSYM)",
+      "slug": "osym-2026-kpss-on-lisans-sinavi-brans-siralamalarini-acikladi",
+      "word_count": 345,
+      "generated_by": "nvidia_nemotron_550b_agent",
+      "publish_date": "22 Kasım 2026"
+    },
     {
       "headline": "İletişim Başkanı Duran COP31 sürecine teşekkür mesajı yayınladı",
       "institution": "T.C. İletişim Başkanlığı",
@@ -188,46 +228,6 @@
       "institution": "T.C. Millî Eğitim Bakanlığı",
       "slug": "turkiye-nin-uluslararasi-ogrenci-degerlendirmelerinde-ortaya-koydugu",
       "word_count": 498,
-      "generated_by": "nvidia_nemotron_550b_agent",
-      "publish_date": "19 Kasım 2026"
-    },
-    {
-      "headline": "Millî Eğitim Bakanlığı, COP31 Sürecinde Oluşturulan Türkiye İklim Okulu Çalışmalarını Tamamladı",
-      "institution": "T.C. Millî Eğitim Bakanlığı",
-      "slug": "cop31-kapsaminda-olusturulan-turkiye-iklim-okulunda-30-ilde-yaklasik-1",
-      "word_count": 412,
-      "generated_by": "nvidia_nemotron_550b_agent",
-      "publish_date": "19 Kasım 2026"
-    },
-    {
-      "headline": "MEB'den COP31 Sürecine Gençlik Odaklı Güçlü Mesaj: 81 İlden Seçilen İklim Delegeleri Bir Araya Geldi",
-      "institution": "T.C. Millî Eğitim Bakanlığı",
-      "slug": "cop31-kapsaminda-turkiye-iklim-okulunda-gerceklestirilen-81-il-81-iklim",
-      "word_count": 476,
-      "generated_by": "nvidia_nemotron_550b_agent",
-      "publish_date": "19 Kasım 2026"
-    },
-    {
-      "headline": "Liseli şeflerin hazırladığı tabaklar Hırvatistan'dan 12 madalya getirdi",
-      "institution": "Anadolu Ajansı",
-      "slug": "liseli-seflerin-hazirladigi-tabaklar-hirvatistan-dan-12-madalya-getirdi",
-      "word_count": 344,
-      "generated_by": "nvidia_nemotron_550b_agent",
-      "publish_date": "19 Kasım 2026"
-    },
-    {
-      "headline": "e-YDTS başvuruları başladı",
-      "institution": "Anadolu Ajansı",
-      "slug": "e-ydts-basvurulari-basladi",
-      "word_count": 482,
-      "generated_by": "nvidia_nemotron_550b_agent",
-      "publish_date": "19 Kasım 2026"
-    },
-    {
-      "headline": "Bakan Tekin: Çocuklarımızın Değerlerini Kaybetmesine Müsaade Etmeyeceğiz",
-      "institution": "Anadolu Ajansı",
-      "slug": "bakan-tekin-cocuklarimizin-insani-degerlerini-devletle-ve-milletle",
-      "word_count": 464,
       "generated_by": "nvidia_nemotron_550b_agent",
       "publish_date": "19 Kasım 2026"
     }
