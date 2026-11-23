@@ -5,12 +5,9 @@
 (function () {
   "use strict";
 
-  var SUPA_URL = "https://lxffirosgbrfptnbjvdg.supabase.co";
-  var SUPA_KEY = "sb_publishable_VHW7Sg89AM9NV6DqOHLTzQ_BMO4BBV9";
   var PROFILE_LS_KEY = "kpr_career_profile_v1";
-  var SESSION_LS_KEY = "kpr_career_session_v1";
-
   var ENGINE = window.KPRCareerEngine;
+  var FB = window.KPRFirebase;
 
   var DATA = {
     jobs: [],
@@ -21,9 +18,12 @@
   };
 
   var STATE = {
-    session: null, // { access_token, refresh_token, user: { id, email } }
+    fbUser: null,
+    memberRecord: null,
+    featureFlag: { enabled: false, allow_guest: true, require_email_verification: false, maintenance_message: "" },
+    isPatronPreview: false,
     guestMode: false,
-    authMode: "login", // login | signup
+    authMode: "login",
     profile: createDefaultProfile(),
     activeTab: "tab-matches",
     advisorMessages: [],
@@ -86,14 +86,12 @@
   }
 
   /* ========================================================================
-     1. SUPABASE AUTH & BULUT PROFİL SENKRONİZASYONU
+     1. FIREBASE AUTH (GOOGLE + E-POSTA + DOĞRULAMA) & BULUT SENKRONİZASYONU
      ======================================================================== */
   function loadLocalState() {
     try {
       var pRaw = localStorage.getItem(PROFILE_LS_KEY);
       if (pRaw) STATE.profile = Object.assign(createDefaultProfile(), JSON.parse(pRaw));
-      var sRaw = localStorage.getItem(SESSION_LS_KEY);
-      if (sRaw) STATE.session = JSON.parse(sRaw);
       STATE.guestMode = localStorage.getItem("kpr_career_guest") === "1";
     } catch (e) {}
   }
@@ -104,113 +102,35 @@
     } catch (e) {}
   }
 
-  function saveSession(sess) {
-    STATE.session = sess;
-    try {
-      if (sess) localStorage.setItem(SESSION_LS_KEY, JSON.stringify(sess));
-      else localStorage.removeItem(SESSION_LS_KEY);
-    } catch (e) {}
-  }
-
-  function supaHeaders(withAuth) {
-    var h = { apikey: SUPA_KEY, "Content-Type": "application/json" };
-    if (withAuth && STATE.session && STATE.session.access_token) {
-      h.Authorization = "Bearer " + STATE.session.access_token;
-    }
-    return h;
-  }
-
-  async function refreshAuthTokenIfNeeded() {
-    if (!STATE.session || !STATE.session.refresh_token) return false;
-    try {
-      var r = await fetch(SUPA_URL + "/auth/v1/token?grant_type=refresh_token", {
-        method: "POST",
-        headers: supaHeaders(false),
-        body: JSON.stringify({ refresh_token: STATE.session.refresh_token })
-      });
-      if (!r.ok) {
-        saveSession(null);
-        return false;
-      }
-      var d = await r.json();
-      if (d.access_token) {
-        saveSession({ access_token: d.access_token, refresh_token: d.refresh_token, user: d.user });
-        return true;
-      }
-    } catch (e) {}
-    return false;
-  }
-
   async function syncProfileToCloud(silent) {
     saveLocalProfile();
-    if (!STATE.session || !STATE.session.access_token || !STATE.session.user) return false;
-
-    var payload = {
-      user_id: STATE.session.user.id,
-      full_name: STATE.profile.full_name || "",
-      education_level: STATE.profile.education_level || "lisans",
-      graduation_status: STATE.profile.graduation_status || "mezun",
-      department_text: STATE.profile.department_text || "",
-      dept_osym_codes: STATE.profile.dept_osym_codes || [],
-      kpss_scores: STATE.profile.kpss_scores || {},
-      kpss_exam_date: STATE.profile.kpss_exam_date || null,
-      yds_score: STATE.profile.yds_score !== null && STATE.profile.yds_score !== "" ? Number(STATE.profile.yds_score) : null,
-      certificates_text: STATE.profile.certificates_text || "",
-      cert_osym_codes: STATE.profile.cert_osym_codes || [],
-      birth_year: STATE.profile.birth_year ? parseInt(STATE.profile.birth_year, 10) : null,
-      gender: STATE.profile.gender || "belirtilmedi",
-      military_status: STATE.profile.military_status || "muaf",
-      preferred_cities: STATE.profile.preferred_cities || [],
-      preferred_institutions: STATE.profile.preferred_institutions || [],
-      open_to_4b: STATE.profile.open_to_4b !== false,
-      open_to_iskur: STATE.profile.open_to_iskur !== false,
-      onboarding_completed: Boolean(STATE.profile.onboarding_completed),
-      onboarding_step: parseInt(STATE.profile.onboarding_step || 0, 10),
-      last_seen_job_ids: STATE.profile.last_seen_job_ids || [],
-      cached_strategy: (DATA.evalResult && DATA.evalResult.roadmap) || {}
-    };
-
+    if (!STATE.fbUser || !FB) return false;
     try {
-      var headers = Object.assign(supaHeaders(true), { Prefer: "resolution=merge-duplicates,return=minimal" });
-      var r = await fetch(SUPA_URL + "/rest/v1/candidate_profiles", {
-        method: "POST",
-        headers: headers,
-        body: JSON.stringify(payload)
-      });
-      if (r.status === 401 && (await refreshAuthTokenIfNeeded())) {
-        headers = Object.assign(supaHeaders(true), { Prefer: "resolution=merge-duplicates,return=minimal" });
-        r = await fetch(SUPA_URL + "/rest/v1/candidate_profiles", {
-          method: "POST",
-          headers: headers,
-          body: JSON.stringify(payload)
-        });
-      }
-      if (r.ok && !silent) showToast("Profil bulut hesabınıza kaydedildi.");
-      return r.ok;
+      var rec = await FB.upsertMemberRecord(STATE.fbUser, STATE.profile);
+      if (rec) STATE.memberRecord = rec;
+      if (!silent) showToast("Profil Firebase bulut hesabınıza kaydedildi.");
+      return true;
     } catch (e) {
       return false;
     }
   }
 
   async function loadProfileFromCloud() {
-    if (!STATE.session || !STATE.session.access_token || !STATE.session.user) return;
+    if (!STATE.fbUser || !FB) return;
     try {
-      var uid = STATE.session.user.id;
-      var r = await fetch(SUPA_URL + "/rest/v1/candidate_profiles?user_id=eq." + encodeURIComponent(uid) + "&select=*", {
-        headers: supaHeaders(true)
-      });
-      if (r.status === 401 && (await refreshAuthTokenIfNeeded())) {
-        r = await fetch(SUPA_URL + "/rest/v1/candidate_profiles?user_id=eq." + encodeURIComponent(uid) + "&select=*", {
-          headers: supaHeaders(true)
-        });
-      }
-      if (!r.ok) return;
-      var rows = await r.json();
-      if (rows && rows.length) {
-        STATE.profile = Object.assign(createDefaultProfile(), rows[0]);
-        saveLocalProfile();
-      } else if (STATE.profile.department_text || STATE.profile.onboarding_completed) {
-        // Misafir taslağını yeni bulut hesabına taşı
+      var rec = await FB.fetchMemberRecord(STATE.fbUser.uid);
+      if (rec) {
+        STATE.memberRecord = rec;
+        if (rec.profile_json && Object.keys(rec.profile_json).length) {
+          STATE.profile = Object.assign(createDefaultProfile(), rec.profile_json);
+          saveLocalProfile();
+        } else if (STATE.profile.department_text || STATE.profile.onboarding_completed) {
+          await syncProfileToCloud(true);
+        }
+      } else {
+        if (!STATE.profile.full_name && STATE.fbUser.displayName) {
+          STATE.profile.full_name = STATE.fbUser.displayName;
+        }
         await syncProfileToCloud(true);
       }
     } catch (e) {}
@@ -232,6 +152,22 @@
     box.textContent = txt || "";
   }
 
+  window.robotGoogleSignIn = async function () {
+    setAuthMsg("", "");
+    var btn = document.getElementById("google-signin-btn");
+    if (btn) btn.disabled = true;
+    try {
+      await FB.signInWithGoogle();
+      STATE.guestMode = false;
+      localStorage.removeItem("kpr_career_guest");
+      showToast("Google hesabınızla giriş yapıldı!");
+    } catch (err) {
+      setAuthMsg("err", FB.translateFirebaseError(err));
+    } finally {
+      if (btn) btn.disabled = false;
+    }
+  };
+
   window.robotHandleAuthSubmit = async function (e) {
     if (e) e.preventDefault();
     var email = (document.getElementById("auth-email").value || "").trim();
@@ -250,51 +186,62 @@
       if (STATE.authMode === "signup") {
         if (name) STATE.profile.full_name = name;
         saveLocalProfile();
-        var r = await fetch(SUPA_URL + "/auth/v1/signup", {
-          method: "POST",
-          headers: supaHeaders(false),
-          body: JSON.stringify({ email: email, password: password, data: { full_name: name } })
-        });
-        var d = await r.json();
-        if (!r.ok) throw new Error(d.msg || d.error_description || d.message || "Kayıt tamamlanamadı.");
-
-        if (d.access_token) {
-          saveSession({ access_token: d.access_token, refresh_token: d.refresh_token, user: d.user });
-          await syncProfileToCloud(true);
-          renderWorkspace();
-          showToast("Hesabınız oluşturuldu ve bağlandı!");
-        } else {
-          setAuthMsg(
-            "ok",
-            "Kayıt oluşturuldu! E-postanıza doğrulama bağlantısı gönderildi. Onay beklerken 'Hızlı Deneme / Misafir' butonuyla hemen başlayabilirsiniz; ilk girişte profiliniz otomatik buluta aktarılır."
-          );
-        }
-      } else {
-        var lr = await fetch(SUPA_URL + "/auth/v1/token?grant_type=password", {
-          method: "POST",
-          headers: supaHeaders(false),
-          body: JSON.stringify({ email: email, password: password })
-        });
-        var ld = await lr.json();
-        if (!lr.ok) throw new Error(ld.error_description || ld.msg || "E-posta veya şifre hatalı.");
-        saveSession({ access_token: ld.access_token, refresh_token: ld.refresh_token, user: ld.user });
+        await FB.signUpWithEmail(email, password, name);
         STATE.guestMode = false;
         localStorage.removeItem("kpr_career_guest");
-        await loadProfileFromCloud();
-        renderWorkspace();
-        showToast("Bulut oturumunuz açıldı.");
+        showToast("Hesap oluşturuldu! E-postanıza doğrulama bağlantısı gönderildi.");
+      } else {
+        await FB.signInWithEmail(email, password);
+        STATE.guestMode = false;
+        localStorage.removeItem("kpr_career_guest");
+        showToast("Oturumunuz açıldı.");
       }
     } catch (err) {
-      var m = err.message || "Bağlantı hatası.";
-      if (m.indexOf("Email not confirmed") !== -1) m = "Lütfen önce e-postanıza gelen doğrulama bağlantısını onaylayın veya Misafir Modu ile devam edin.";
-      if (m.indexOf("Invalid login") !== -1) m = "E-posta adresi veya şifre hatalı.";
-      setAuthMsg("err", m);
+      setAuthMsg("err", FB.translateFirebaseError(err));
     } finally {
       btn.disabled = false;
     }
   };
 
+  window.robotResetPassword = async function () {
+    var email = (document.getElementById("auth-email").value || "").trim();
+    if (!email) {
+      setAuthMsg("err", "Şifre sıfırlama bağlantısı için önce e-posta adresinizi yazın.");
+      return;
+    }
+    try {
+      await FB.sendPasswordReset(email);
+      setAuthMsg("ok", "Şifre sıfırlama bağlantısı " + email + " adresine gönderildi.");
+    } catch (err) {
+      setAuthMsg("err", FB.translateFirebaseError(err));
+    }
+  };
+
+  window.robotResendVerification = async function () {
+    try {
+      await FB.sendVerificationEmail();
+      showToast("Doğrulama e-postası tekrar gönderildi. Gelen kutunuzu ve spam klasörünü kontrol edin.");
+    } catch (err) {
+      showToast(FB.translateFirebaseError(err));
+    }
+  };
+
+  window.robotCheckVerification = async function () {
+    if (!STATE.fbUser) return;
+    try {
+      await STATE.fbUser.reload();
+      await syncProfileToCloud(true);
+      renderWorkspace();
+      if (STATE.fbUser.emailVerified) showToast("E-posta adresiniz doğrulandı ✓");
+      else showToast("Henüz doğrulanmamış görünüyor; lütfen maildeki linke tıklayın.");
+    } catch (e) {}
+  };
+
   window.robotStartGuest = function () {
+    if (STATE.featureFlag && STATE.featureFlag.allow_guest === false) {
+      showToast("Misafir girişi şu an yönetici tarafından kapatılmıştır. Lütfen üye olun.");
+      return;
+    }
     STATE.guestMode = true;
     localStorage.setItem("kpr_career_guest", "1");
     renderWorkspace();
@@ -302,18 +249,14 @@
 
   window.robotOpenAuthView = function () {
     STATE.guestMode = false;
-    saveSession(null);
     localStorage.removeItem("kpr_career_guest");
     renderWorkspace();
   };
 
   window.robotLogout = async function () {
-    try {
-      if (STATE.session && STATE.session.access_token) {
-        await fetch(SUPA_URL + "/auth/v1/logout", { method: "POST", headers: supaHeaders(true) });
-      }
-    } catch (e) {}
-    saveSession(null);
+    try { if (FB) await FB.signOut(); } catch (e) {}
+    STATE.fbUser = null;
+    STATE.memberRecord = null;
     STATE.guestMode = false;
     localStorage.removeItem("kpr_career_guest");
     renderWorkspace();
@@ -1140,43 +1083,97 @@
      4. GÖRÜNÜM YÖNETİCİSİ & BAŞLATMA
      ======================================================================== */
   function renderWorkspace() {
+    var passiveSec = document.getElementById("robot-passive-view");
+    var blockedSec = document.getElementById("robot-blocked-view");
+    var previewBanner = document.getElementById("patron-preview-banner");
+    var verifyBanner = document.getElementById("email-verify-banner");
     var authSec = document.getElementById("robot-auth-view");
     var wizSec = document.getElementById("robot-onboarding-view");
     var dashSec = document.getElementById("robot-dashboard-view");
     var pill = document.getElementById("robot-cloud-pill");
     var logoutBtn = document.getElementById("robot-logout-btn");
     var switchCloudBtn = document.getElementById("robot-login-cta");
+    var guestBtn = document.getElementById("guest-start-btn");
 
-    var isAuthed = Boolean(STATE.session && STATE.session.user);
-    if (isAuthed) {
-      pill.className = "status-pill cloud";
-      pill.textContent = "Bulut Senkron: " + (STATE.session.user.email || "Bağlı");
+    var hideAll = function () {
+      passiveSec.style.display = "none";
+      blockedSec.style.display = "none";
+      authSec.style.display = "none";
+      wizSec.style.display = "none";
+      dashSec.style.display = "none";
+      verifyBanner.style.display = "none";
+    };
+
+    // 1. Yönetici Pasif/Aktif Kapısı
+    var flag = STATE.featureFlag || {};
+    if (!flag.enabled && !STATE.isPatronPreview) {
+      hideAll();
+      previewBanner.style.display = "none";
+      passiveSec.style.display = "grid";
+      document.getElementById("robot-passive-msg").textContent =
+        flag.maintenance_message || "Kamu Atama ve Kariyer Rehber Robotu şu anda geliştirme aşamasındadır.";
+      pill.className = "status-pill";
+      pill.textContent = "Geliştirme Aşamasında";
+      logoutBtn.style.display = "none";
+      switchCloudBtn.style.display = "none";
+      return;
+    }
+
+    previewBanner.style.display = (!flag.enabled && STATE.isPatronPreview) ? "flex" : "none";
+    if (guestBtn) guestBtn.style.display = flag.allow_guest === false ? "none" : "inline-flex";
+
+    // 2. Kötüye Kullanım / Engellenmiş Hesap Kontrolü
+    if (STATE.fbUser && STATE.memberRecord && STATE.memberRecord.is_blocked) {
+      hideAll();
+      blockedSec.style.display = "grid";
+      document.getElementById("robot-blocked-reason").textContent =
+        STATE.memberRecord.block_reason || "Kötüye kullanım veya kural ihlali nedeniyle hesabınız yönetici tarafından askıya alınmıştır.";
+      pill.className = "status-pill";
+      pill.textContent = "Hesap Engelli";
       logoutBtn.style.display = "inline-flex";
       switchCloudBtn.style.display = "none";
-    } else if (STATE.guestMode) {
+      return;
+    }
+
+    var isAuthed = Boolean(STATE.fbUser);
+    if (isAuthed) {
+      pill.className = "status-pill cloud";
+      pill.textContent = "Firebase: " + (STATE.fbUser.email || "Bağlı") + (STATE.fbUser.emailVerified ? " ✓" : "");
+      logoutBtn.style.display = "inline-flex";
+      switchCloudBtn.style.display = "none";
+      if (!STATE.fbUser.emailVerified) {
+        verifyBanner.style.display = "flex";
+        if (flag.require_email_verification) {
+          hideAll();
+          verifyBanner.style.display = "flex";
+          return;
+        }
+      } else {
+        verifyBanner.style.display = "none";
+      }
+    } else if (STATE.guestMode && flag.allow_guest !== false) {
       pill.className = "status-pill";
       pill.textContent = "Yerel Tarayıcı Taslağı (Misafir)";
       logoutBtn.style.display = "none";
       switchCloudBtn.style.display = "inline-flex";
+      verifyBanner.style.display = "none";
     } else {
       pill.className = "status-pill";
       pill.textContent = "Giriş Bekleniyor";
       logoutBtn.style.display = "none";
       switchCloudBtn.style.display = "none";
+      verifyBanner.style.display = "none";
     }
 
-    if (!isAuthed && !STATE.guestMode) {
+    hideAll();
+    if (isAuthed && !STATE.fbUser.emailVerified) verifyBanner.style.display = "flex";
+
+    if (!isAuthed && !(STATE.guestMode && flag.allow_guest !== false)) {
       authSec.style.display = "grid";
-      wizSec.style.display = "none";
-      dashSec.style.display = "none";
     } else if (!STATE.profile.onboarding_completed) {
-      authSec.style.display = "none";
       wizSec.style.display = "grid";
-      dashSec.style.display = "none";
       renderOnboarding();
     } else {
-      authSec.style.display = "none";
-      wizSec.style.display = "none";
       dashSec.style.display = "block";
       renderDashboard();
     }
@@ -1184,21 +1181,35 @@
 
   async function boot() {
     loadLocalState();
+    var params = new URLSearchParams(window.location.search);
+    STATE.isPatronPreview = params.get("preview") === "patron" && Boolean(sessionStorage.getItem("kpr_patron_auth"));
+
     try {
       var res = await Promise.all([
+        FB ? FB.fetchRobotFeatureFlag() : Promise.resolve({ enabled: false }),
         fetch("/data/jobs.json").then(function (r) { return r.json(); }),
         fetch("/data/historical_placements.json").then(function (r) { return r.json(); }),
         fetch("/data/osym_codes.json").then(function (r) { return r.json(); })
       ]);
-      DATA.jobs = res[0].jobs || [];
-      DATA.placements = res[1].placements || [];
-      DATA.osymCodes = res[2].codes || [];
+      STATE.featureFlag = res[0] || { enabled: false };
+      DATA.jobs = res[1].jobs || [];
+      DATA.placements = res[2].placements || [];
+      DATA.osymCodes = res[3].codes || [];
       DATA.osymCodes.forEach(function (c) { DATA.codeMap[c.code] = c; });
 
-      if (STATE.session && STATE.session.access_token) {
-        await loadProfileFromCloud();
+      if (FB) {
+        FB.onAuthStateChanged(async function (user) {
+          STATE.fbUser = user || null;
+          if (user) {
+            await loadProfileFromCloud();
+          } else {
+            STATE.memberRecord = null;
+          }
+          renderWorkspace();
+        });
+      } else {
+        renderWorkspace();
       }
-      renderWorkspace();
     } catch (e) {
       console.error(e);
       showToast("Veri dosyaları yüklenirken bir hata oluştu.");

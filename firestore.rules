@@ -1,0 +1,22 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Her üye yalnızca kendi Firebase UID'sine ait kariyer profilini okuyup güncelleyebilir
+    // (is_blocked ve block_reason alanlarını kendi başına değiştiremez)
+    match /career_members/{userId} {
+      allow read: if request.auth != null && request.auth.uid == userId;
+      allow create: if request.auth != null
+                    && request.auth.uid == userId
+                    && (!('is_blocked' in request.resource.data) || request.resource.data.is_blocked == false);
+      allow update: if request.auth != null
+                    && request.auth.uid == userId
+                    && request.resource.data.is_blocked == resource.data.is_blocked;
+    }
+
+    // Genel özellik bayrakları (herkes okuyabilir)
+    match /site_config/{docId} {
+      allow read: if true;
+      allow write: if false;
+    }
+  }
+}

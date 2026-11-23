@@ -622,6 +622,22 @@
         renderEditorialNews(data.articles || []);
       })
       .catch(function () {});
+
+    // Atama Robotu Özellik Bayrağı Kontrolü (Patron Panelinden Aktif Edildiğinde Göster)
+    fetch(SUPA_URL + "/rest/v1/site_feature_flags?key=eq.career_robot&select=value", {
+      headers: { apikey: SUPA_KEY, Authorization: "Bearer " + SUPA_KEY }
+    })
+      .then(function (r) { return r.ok ? r.json() : []; })
+      .then(function (rows) {
+        var enabled = Boolean(rows && rows.length && rows[0].value && rows[0].value.enabled);
+        document.querySelectorAll('[data-career-robot-entry="1"]').forEach(function (el) {
+          el.style.display = enabled ? "" : "none";
+        });
+        document.querySelectorAll('[data-career-robot-fallback="1"]').forEach(function (el) {
+          el.style.display = enabled ? "none" : "";
+        });
+      })
+      .catch(function () {});
   }
 
   if (document.readyState === "loading") {

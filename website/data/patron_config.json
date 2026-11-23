@@ -21,5 +21,11 @@
     "show_domain_watermark": true
   },
   "hidden_news_slugs": [],
-  "featured_news_slugs": []
+  "featured_news_slugs": [],
+  "career_robot": {
+    "enabled": false,
+    "allow_guest": true,
+    "require_email_verification": false,
+    "maintenance_message": "Kamu Atama ve Kariyer Rehber Robotu şu anda geliştirme ve test aşamasındadır. Tamamlandığında burada aktif edilecektir."
+  }
 }

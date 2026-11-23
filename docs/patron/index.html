@@ -352,6 +352,7 @@
 
       <div class="sb-group">Operasyon &amp; İçerik</div>
       <button class="nav-item" onclick="switchTab('tab-agents', this)"><span>Ajan Takibi &amp; Komuta</span><span class="nav-count" id="sb-agent-cnt">5</span></button>
+      <button class="nav-item" onclick="switchTab('tab-robot', this)"><span>Atama Robotu &amp; Üyeler</span><span class="nav-count" id="sb-robot-badge">PASİF</span></button>
       <button class="nav-item" onclick="switchTab('tab-content', this)"><span>İçerik &amp; Stok Görsel</span><span class="nav-count" id="sb-stock-cnt">-</span></button>
       <button class="nav-item" onclick="switchTab('tab-system', this)"><span>Sistem &amp; Ayarlar</span></button>
     </nav>
@@ -752,6 +753,108 @@
         </div>
       </div>
     </section>
+
+    <!-- 7. ATAMA ROBOTU & FIREBASE ÜYE YÖNETİMİ -->
+    <section class="tab-pane" id="tab-robot">
+      <div class="kpi-grid">
+        <div class="kpi">
+          <span class="kpi-label">Yayın Durumu</span>
+          <div class="kpi-val" id="rb-kpi-state">PASİF</div>
+          <div class="kpi-foot" id="rb-kpi-state-sub">Ziyaretçilere kapalı</div>
+        </div>
+        <div class="kpi">
+          <span class="kpi-label">Kayıtlı Firebase Üyesi</span>
+          <div class="kpi-val" id="rb-kpi-total">0</div>
+          <div class="kpi-foot" id="rb-kpi-verified">0 doğrulanmış hesap</div>
+        </div>
+        <div class="kpi">
+          <span class="kpi-label">Profili Tamamlanan</span>
+          <div class="kpi-val" id="rb-kpi-onboarded">0</div>
+          <div class="kpi-foot">ÖSYM eşleştirmesi aktif</div>
+        </div>
+        <div class="kpi">
+          <span class="kpi-label">Engellenen Hesap</span>
+          <div class="kpi-val" id="rb-kpi-blocked">0</div>
+          <div class="kpi-foot">Kötüye kullanım koruması</div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:16px;">
+        <div class="card-head">
+          <div>
+            <div class="card-title">Atama Robotu Yayın &amp; Firebase Erişim Kontrolü</div>
+            <div class="card-sub">Buradan yaptığınız Aktif/Pasif değişikliği canlı sitede anında geçerli olur (GitHub deploy beklemez).</div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <a href="/kariyer-robotu/?preview=patron" target="_blank" rel="noopener noreferrer" class="btn-outline btn-sm">Yönetici Önizlemesi ↗</a>
+            <a href="https://console.firebase.google.com/project/kamurehberiniz/authentication/providers" target="_blank" rel="noopener noreferrer" class="btn-outline btn-sm">Firebase Auth ↗</a>
+          </div>
+        </div>
+
+        <div class="grid-2-eq" style="margin-bottom:12px;">
+          <div style="display:grid;gap:10px;">
+            <label style="display:flex;align-items:center;gap:10px;font-size:13px;cursor:pointer;">
+              <input type="checkbox" id="robot-flag-enabled">
+              <span><strong>Atama Robotunu Ziyaretçilere Aktif Et</strong> (Kapalıyken menülerden gizlenir ve bakım ekranı çıkar)</span>
+            </label>
+            <label style="display:flex;align-items:center;gap:10px;font-size:13px;cursor:pointer;">
+              <input type="checkbox" id="robot-flag-guest" checked>
+              <span>Üyeliksiz Misafir Deneme Moduna İzin Ver</span>
+            </label>
+            <label style="display:flex;align-items:center;gap:10px;font-size:13px;cursor:pointer;">
+              <input type="checkbox" id="robot-flag-verify">
+              <span>E-posta Doğrulamasını Zorunlu Tut (Doğrulanmayan üye panele giremez)</span>
+            </label>
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label for="robot-flag-msg">Pasif / Bakım Ekranı Mesajı</label>
+            <textarea id="robot-flag-msg" class="textarea" style="min-height:74px;"></textarea>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+          <button class="btn-white" onclick="saveRobotFeatureFlags()">Yayın Ayarlarını Kaydet (Anında Uygula)</button>
+          <span id="robot-flag-status" style="font-size:12px;color:var(--text-3);"></span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">Kayıtlı Üyeler &amp; Kötüye Kullanım Denetimi (Firebase)</div>
+            <div class="card-sub">Tüm üyelerin profil bilgileri, doğrulama durumları ve tek tıkla engelleme kontrolü</div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <input type="search" id="rb-member-search" class="input" style="width:210px;padding:6px 10px;" placeholder="Ad, e-posta, bölüm ara..." oninput="renderRobotMembersTable()">
+            <select id="rb-member-filter" class="select" style="width:140px;padding:6px 10px;" onchange="renderRobotMembersTable()">
+              <option value="all">Tüm Üyeler</option>
+              <option value="active">Aktif Üyeler</option>
+              <option value="blocked">Engellenenler</option>
+            </select>
+            <button class="btn-outline btn-sm" onclick="fetchRobotAdminData()">Yenile</button>
+          </div>
+        </div>
+
+        <div style="overflow-x:auto;">
+          <table class="tbl">
+            <thead>
+              <tr>
+                <th>Aday / E-posta</th>
+                <th>Giriş &amp; Doğrulama</th>
+                <th>Öğrenim &amp; Bölüm</th>
+                <th>KPSS</th>
+                <th>Durum</th>
+                <th style="text-align:right;">Moderasyon</th>
+              </tr>
+            </thead>
+            <tbody id="rb-members-tbody">
+              <tr><td colspan="6" style="color:var(--text-3);">Yükleniyor...</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div id="rb-member-detail" style="display:none;margin-top:16px;padding:14px;border:1px solid var(--border);border-radius:8px;background:var(--bg-2);font-size:12px;line-height:1.6;"></div>
+      </div>
+    </section>
   </main>
 
   <div id="toast"></div>
@@ -810,6 +913,7 @@
       'tab-ai': ['AI Site Asistanı', 'Canlı verilere bağlı yapay zeka sohbeti ve NVIDIA Nemotron-550B brifingi'],
       'tab-traffic': ['Trafik & Aramalar', 'Referrer kanalları, site içi aramalar ve son 25 canlı hareket'],
       'tab-agents': ['Ajan Takibi & Komuta Merkezi', '5 otonom ajanın canlı durumu, özel makale üretimi ve GitHub Actions'],
+      'tab-robot': ['Atama Robotu & Üye Yönetimi', 'Yayın aç/kapa kontrolü, Firebase üyeleri ve kötüye kullanım moderasyonu'],
       'tab-content': ['İçerik & Stok Görsel Yönetimi', 'Yayındaki AI haberler, kapak blur/karartma ayarları ve stok kütüphanesi'],
       'tab-system': ['Sistem & Ayarlar', 'Ajan anahtarları, GitHub token kasası ve resmi kaynak sağlığı']
     };
@@ -824,6 +928,7 @@
         document.getElementById('ws-sub').textContent = TITLES[id][1];
       }
       if (id === 'tab-agents') fetchGitHubRuns();
+      if (id === 'tab-robot') fetchRobotAdminData();
     }
 
     function detectDevice(ua) {
@@ -840,6 +945,7 @@
       loadGitHubTokenToUI();
       refreshAllData();
       fetchGitHubRuns();
+      fetchRobotAdminData();
     }
 
     async function refreshAllData() {
@@ -1539,6 +1645,201 @@
       if (!v) return;
       inp.value = '';
       sendPrompt(v);
+    }
+
+    /* =====================================================================
+       ATAMA ROBOTU YAYIN KONTROLÜ & FIREBASE ÜYE MODERASYONU
+       ===================================================================== */
+    let ROBOT_ADMIN = {
+      flag: { enabled: false, allow_guest: true, require_email_verification: false, maintenance_message: '' },
+      members: []
+    };
+
+    async function fetchRobotAdminData() {
+      try {
+        const ts = Date.now();
+        const hdr = { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` };
+        const [fR, mR] = await Promise.all([
+          fetch(`${SUPABASE_URL}/rest/v1/site_feature_flags?key=eq.career_robot&select=value&t=${ts}`, { headers: hdr }),
+          fetch(`${SUPABASE_URL}/rest/v1/career_members?select=*&order=last_login_at.desc&limit=500&t=${ts}`, { headers: hdr })
+        ]);
+        if (fR.ok) {
+          const rows = await fR.json();
+          if (rows && rows.length && rows[0].value) ROBOT_ADMIN.flag = rows[0].value;
+        }
+        ROBOT_ADMIN.members = mR.ok ? await mR.json() : [];
+        renderRobotAdminUI();
+      } catch (e) {
+        console.error(e);
+        toast('Atama Robotu yönetim verileri alınamadı.');
+      }
+    }
+
+    function renderRobotAdminUI() {
+      const f = ROBOT_ADMIN.flag || {};
+      const members = ROBOT_ADMIN.members || [];
+      const enabled = Boolean(f.enabled);
+
+      const sbBadge = document.getElementById('sb-robot-badge');
+      if (sbBadge) sbBadge.textContent = enabled ? 'AKTİF' : 'PASİF';
+
+      const stEl = document.getElementById('rb-kpi-state');
+      if (stEl) stEl.textContent = enabled ? 'AKTİF' : 'PASİF';
+      const stSub = document.getElementById('rb-kpi-state-sub');
+      if (stSub) stSub.textContent = enabled ? 'Tüm ziyaretçilere açık' : 'Yalnızca yönetici önizlemesine açık';
+
+      const verifiedCnt = members.filter(m => m.email_verified).length;
+      const onboardedCnt = members.filter(m => m.onboarding_completed).length;
+      const blockedCnt = members.filter(m => m.is_blocked).length;
+
+      document.getElementById('rb-kpi-total').textContent = members.length;
+      document.getElementById('rb-kpi-verified').textContent = `${verifiedCnt} doğrulanmış hesap`;
+      document.getElementById('rb-kpi-onboarded').textContent = onboardedCnt;
+      document.getElementById('rb-kpi-blocked').textContent = blockedCnt;
+
+      document.getElementById('robot-flag-enabled').checked = enabled;
+      document.getElementById('robot-flag-guest').checked = f.allow_guest !== false;
+      document.getElementById('robot-flag-verify').checked = Boolean(f.require_email_verification);
+      document.getElementById('robot-flag-msg').value = f.maintenance_message || 'Kamu Atama ve Kariyer Rehber Robotu şu anda geliştirme ve test aşamasındadır. Tamamlandığında burada aktif edilecektir.';
+
+      renderRobotMembersTable();
+    }
+
+    async function saveRobotFeatureFlags() {
+      const val = {
+        enabled: document.getElementById('robot-flag-enabled').checked,
+        allow_guest: document.getElementById('robot-flag-guest').checked,
+        require_email_verification: document.getElementById('robot-flag-verify').checked,
+        maintenance_message: document.getElementById('robot-flag-msg').value.trim()
+      };
+      const st = document.getElementById('robot-flag-status');
+      st.textContent = 'Kaydediliyor...';
+      try {
+        const r = await fetch(`${SUPABASE_URL}/rest/v1/site_feature_flags`, {
+          method: 'POST',
+          headers: {
+            apikey: SUPABASE_KEY,
+            Authorization: `Bearer ${SUPABASE_KEY}`,
+            'Content-Type': 'application/json',
+            Prefer: 'resolution=merge-duplicates,return=minimal'
+          },
+          body: JSON.stringify({ key: 'career_robot', value: val, updated_at: new Date().toISOString() })
+        });
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        ROBOT_ADMIN.flag = val;
+        renderRobotAdminUI();
+        st.textContent = val.enabled ? 'Atama Robotu CANLI olarak AKTİF edildi ✓' : 'Atama Robotu PASİF moda alındı ✓';
+        toast(val.enabled ? 'Atama Robotu sitede aktif edildi!' : 'Atama Robotu pasif moda alındı.');
+      } catch (e) {
+        st.textContent = 'Hata: ' + e.message;
+        toast('Yayın ayarı kaydedilemedi.');
+      }
+    }
+
+    function renderRobotMembersTable() {
+      const tbody = document.getElementById('rb-members-tbody');
+      if (!tbody) return;
+      const q = (document.getElementById('rb-member-search')?.value || '').toLocaleLowerCase('tr-TR').trim();
+      const flt = document.getElementById('rb-member-filter')?.value || 'all';
+
+      const list = (ROBOT_ADMIN.members || []).filter(m => {
+        if (flt === 'active' && m.is_blocked) return false;
+        if (flt === 'blocked' && !m.is_blocked) return false;
+        if (q) {
+          const hay = `${m.full_name || ''} ${m.email || ''} ${m.department_text || ''}`.toLocaleLowerCase('tr-TR');
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (!list.length) {
+        tbody.innerHTML = '<tr><td colspan="6" style="color:var(--text-3);">Kayıtlı Firebase üyesi henüz bulunmuyor veya filtreye uyan kayıt yok.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = list.map(m => {
+        const prov = (m.auth_provider || '').includes('google') ? 'Google' : 'E-posta';
+        const verBadge = m.email_verified ? '<span class="badge badge-ok">Doğrulandı</span>' : '<span class="badge badge-warn">Bekliyor</span>';
+        const stBadge = m.is_blocked ? '<span class="badge badge-err">Engelli</span>' : '<span class="badge badge-ok">Aktif</span>';
+        const scObj = m.kpss_scores || {};
+        const scTxt = scObj.P3 || scObj.P93 || scObj.P94 || '-';
+        const blkBtn = m.is_blocked
+          ? `<button class="btn-outline btn-sm" onclick="toggleBlockMember('${esc(m.firebase_uid)}', false)">Engeli Kaldır</button>`
+          : `<button class="btn-outline btn-sm" style="color:var(--err);border-color:rgba(239,68,68,0.4);" onclick="toggleBlockMember('${esc(m.firebase_uid)}', true)">Engelle</button>`;
+        return `<tr>
+          <td><div style="font-weight:600;color:var(--text);">${esc(m.full_name || 'İsimsiz Aday')}</div><div class="mono" style="font-size:11px;color:var(--text-3);">${esc(m.email || m.firebase_uid)}</div></td>
+          <td><span class="badge">${prov}</span> ${verBadge}</td>
+          <td><div>${esc((m.education_level || '-').toUpperCase())}</div><div style="font-size:11px;color:var(--text-3);">${esc(m.department_text || '-')}</div></td>
+          <td class="mono">${esc(scTxt)}</td>
+          <td>${stBadge}</td>
+          <td style="text-align:right;white-space:nowrap;">
+            <button class="btn-outline btn-sm" onclick="showMemberDetail('${esc(m.firebase_uid)}')">Detay</button>
+            ${blkBtn}
+            <button class="btn-outline btn-sm" onclick="deleteMemberRecord('${esc(m.firebase_uid)}')">Sil</button>
+          </td>
+        </tr>`;
+      }).join('');
+    }
+
+    function showMemberDetail(uid) {
+      const m = (ROBOT_ADMIN.members || []).find(x => x.firebase_uid === uid);
+      const box = document.getElementById('rb-member-detail');
+      if (!m || !box) return;
+      box.style.display = 'block';
+      box.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <strong style="color:var(--text);font-size:13px;">Üye Detayı: ${esc(m.full_name || m.email)}</strong>
+          <button class="btn-outline btn-sm" onclick="document.getElementById('rb-member-detail').style.display='none'">Kapat</button>
+        </div>
+        <div><strong>Firebase UID:</strong> <span class="mono">${esc(m.firebase_uid)}</span></div>
+        <div><strong>E-posta:</strong> ${esc(m.email)} (${m.email_verified ? 'Doğrulanmış' : 'Doğrulanmamış'})</div>
+        <div><strong>ÖSYM Bölüm Kodları:</strong> <span class="mono">${esc((m.dept_osym_codes || []).join(', ') || '-')}</span></div>
+        <div><strong>ÖSYM Sertifika Kodları:</strong> <span class="mono">${esc((m.cert_osym_codes || []).join(', ') || '-')}</span></div>
+        <div><strong>KPSS Puanları / Tarih:</strong> <span class="mono">${esc(JSON.stringify(m.kpss_scores || {}))}</span> • ${esc(m.kpss_exam_date || '-')}</div>
+        <div><strong>Son Giriş:</strong> ${m.last_login_at ? new Date(m.last_login_at).toLocaleString('tr-TR') : '-'}</div>
+        ${m.is_blocked ? `<div style="color:var(--err);margin-top:4px;"><strong>Engel Nedeni:</strong> ${esc(m.block_reason || 'Belirtilmedi')}</div>` : ''}
+      `;
+    }
+
+    async function toggleBlockMember(uid, blockNow) {
+      let reason = '';
+      if (blockNow) {
+        reason = prompt('Engelleme nedenini yazın (isteğe bağlı):', 'Kötüye kullanım / kural ihlali');
+        if (reason === null) return;
+      }
+      try {
+        const r = await fetch(`${SUPABASE_URL}/rest/v1/career_members?firebase_uid=eq.${encodeURIComponent(uid)}`, {
+          method: 'PATCH',
+          headers: {
+            apikey: SUPABASE_KEY,
+            Authorization: `Bearer ${SUPABASE_KEY}`,
+            'Content-Type': 'application/json',
+            Prefer: 'return=minimal'
+          },
+          body: JSON.stringify({ is_blocked: blockNow, block_reason: blockNow ? reason : '', updated_at: new Date().toISOString() })
+        });
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        toast(blockNow ? 'Üye erişimi engellendi.' : 'Üye engeli kaldırıldı.');
+        await fetchRobotAdminData();
+      } catch (e) {
+        toast('İşlem başarısız: ' + e.message);
+      }
+    }
+
+    async function deleteMemberRecord(uid) {
+      if (!confirm('Bu üyenin profil kaydını silmek istediğinize emin misiniz?')) return;
+      try {
+        const r = await fetch(`${SUPABASE_URL}/rest/v1/career_members?firebase_uid=eq.${encodeURIComponent(uid)}`, {
+          method: 'DELETE',
+          headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` }
+        });
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        toast('Üye kaydı silindi.');
+        document.getElementById('rb-member-detail').style.display = 'none';
+        await fetchRobotAdminData();
+      } catch (e) {
+        toast('Silme hatası: ' + e.message);
+      }
     }
 
     if (sessionStorage.getItem('kpr_patron_auth')) {
