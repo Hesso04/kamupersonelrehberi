@@ -25,6 +25,7 @@ except Exception:
 
 from core.database import get_db
 from core.models import JobAnnouncement, JobStatus, OfficialNews
+from modules.career_engine import extract_job_requirements
 
 TR_MONTHS = {
     1: "Ocak", 2: "Şubat", 3: "Mart", 4: "Nisan", 5: "Mayıs", 6: "Haziran",
@@ -294,6 +295,7 @@ def export_data(output_paths: List[Path]) -> None:
                 "source_url": real_source_url,
                 "is_featured": quota >= 20 or any(b in inst.upper() for b in ["BAKANLIĞI", "GELİR İDARESİ", "SAVUNMA SANAYİİ", "BDDK", "SPK", "YARGITAY"]),
             }
+            item.update(extract_job_requirements(item))
             exported_jobs.append(item)
 
             if item["is_featured"] and not is_canc and len(featured_candidates) < 6:

@@ -159,6 +159,7 @@ def render_page_shell(
       <div class="portal-container">
         <div class="header-nav-list">
           <a href="/"{nav_cls("home")}>Güncel İlanlar</a>
+          <a href="/kariyer-robotu/"{nav_cls("robot")}>Atama Robotu</a>
           <a href="/haberler/"{nav_cls("haberler")}>Kamu Haberleri</a>
           <a href="/rehber/"{nav_cls("rehber")}>İstihdam Rehberi</a>
           <a href="/araclar/kpss-puan-hesaplama/"{nav_cls("kpss")}>KPSS Hesapla</a>
@@ -230,9 +231,9 @@ def render_page_shell(
       <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="9" x2="17" y2="9"/><line x1="7" y1="13" x2="13" y2="13"/></svg>
       <span>İlanlar</span>
     </a>
-    <a href="/#tum-ilanlar" class="mob-nav-btn">
-      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
-      <span>Ara</span>
+    <a href="/kariyer-robotu/"{mob_cls("robot")}>
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2a4 4 0 0 1 4 4v2h2a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2V6a4 4 0 0 1 4-4z"/><circle cx="9" cy="13" r="1"/><circle cx="15" cy="13" r="1"/></svg>
+      <span>Robot</span>
     </a>
     <a href="/haberler/"{mob_cls("haberler")}>
       <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M10 6h8M10 10h8M10 14h4"/></svg>
@@ -1128,7 +1129,7 @@ def sync_website_to_docs(website_dir: Path, docs_dir: Path) -> None:
     """Yeni üretilen tüm SSG klasörlerini ve dosyalarını docs/ içine senkronize eder."""
     dirs_to_sync = [
         "hakkimizda", "iletisim", "gizlilik-politikasi", "kullanim-kosullari",
-        "sss", "araclar", "rehber", "haberler", "haber", "ilan", "patron",
+        "sss", "araclar", "rehber", "haberler", "haber", "ilan", "patron", "kariyer-robotu",
         "assets/css", "assets/js", "assets/img", "data",
     ]
     for rel in dirs_to_sync:
@@ -1184,6 +1185,7 @@ def build_all(sync_docs: bool = True, rebuild_covers: bool = False) -> None:
     curator = VisualCuratorAgent(covers_dir, cfg)
 
     all_urls: List[Tuple[str, str, str]] = []
+    all_urls.append(("/kariyer-robotu/", datetime.now().strftime("%Y-%m-%d"), "0.95"))
     all_urls.extend(build_static_core_pages(website_dir))
     all_urls.extend(build_guides_pages(website_dir, curator, rebuild_covers=rebuild_covers))
     all_urls.extend(build_news_pages(website_dir, cfg))
