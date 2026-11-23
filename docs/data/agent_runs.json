@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-11-22T21:37:10.612257+00:00",
-  "generated_at_tr": "22.11.2026 21:37",
+  "generated_at": "2026-11-23T17:04:29.852424+00:00",
+  "generated_at_tr": "23.11.2026 17:04",
   "schedule": "Günde 3 kez otomatik (09:00 / 14:00 / 19:00 TSİ — GitHub Actions)",
   "agents": [
     {
@@ -9,11 +9,11 @@
       "module": "ArticleFetcherAgent",
       "role": "Resmi kurumlardan tam metin çekimi ve mükerrer kayıt eleme",
       "status": "active",
-      "last_run": "2026-11-22T21:29:55.167850+00:00",
+      "last_run": "2026-11-23T16:59:14.793192+00:00",
       "metrics": {
-        "Taranan Ham Bülten": 57,
-        "Benzersiz Kaynak": 50,
-        "Elenen Mükerrer": 7
+        "Taranan Ham Bülten": 51,
+        "Benzersiz Kaynak": 47,
+        "Elenen Mükerrer": 4
       }
     },
     {
@@ -23,10 +23,10 @@
       "role": "NVIDIA Nemotron-3-Ultra-550B ile özgün Türkçe haber üretimi",
       "status": "active",
       "model": "nvidia/nemotron-3-ultra-550b-a55b",
-      "last_run": "2026-11-22T21:36:49.062604+00:00",
+      "last_run": "2026-11-23T17:04:00.067673+00:00",
       "metrics": {
-        "Üretilen Makale": 34,
-        "Ort. Kelime": 344,
+        "Üretilen Makale": 35,
+        "Ort. Kelime": 336,
         "Min / Max Kelime": "230 / 490"
       }
     },
@@ -36,11 +36,11 @@
       "module": "VisualCuratorAgent",
       "role": "Stok kütüphanesi + blur/karartma ile 1200x675 WebP dergi kapağı üretimi",
       "status": "active",
-      "last_run": "2026-11-22T21:36:49.062604+00:00",
+      "last_run": "2026-11-23T17:04:00.067673+00:00",
       "metrics": {
-        "WebP Kapak": 82,
+        "WebP Kapak": 91,
         "Stok Havuzu": 24,
-        "Ort. Boyut": "37.6 KB"
+        "Ort. Boyut": "37.9 KB"
       }
     },
     {
@@ -49,11 +49,11 @@
       "module": "QualityGateAgent",
       "role": "Kelime, kesik metin ([...]), encoding ve görsel yayın denetimi",
       "status": "active",
-      "last_run": "2026-11-22T21:36:49.062604+00:00",
+      "last_run": "2026-11-23T17:04:00.067673+00:00",
       "metrics": {
-        "Onaylanan": 34,
-        "Reddedilen": 1,
-        "Onay Oranı": "%97.1"
+        "Onaylanan": 35,
+        "Reddedilen": 0,
+        "Onay Oranı": "%100.0"
       }
     },
     {
@@ -62,15 +62,79 @@
       "module": "SSGBuilder + PatronAIBriefing",
       "role": "Statik HTML derleme, temiz sitemap ve NVIDIA yönetici brifingi",
       "status": "active",
-      "last_run": "2026-11-22T21:37:10.555043+00:00",
+      "last_run": "2026-11-23T17:04:29.795434+00:00",
       "metrics": {
-        "Statik Sayfa (Sitemap)": 113,
-        "Aktif İlan": 1506,
+        "Statik Sayfa (Sitemap)": 116,
+        "Aktif İlan": 1534,
         "Brifing Modeli": "nemotron-3-ultra-550b-a55b"
       }
     }
   ],
   "recent_outputs": [
+    {
+      "headline": "Cumhurbaşkanlığı Kabinesi Külliyede Toplandı",
+      "institution": "T.C. İletişim Başkanlığı",
+      "slug": "cumhurbaskanligi-kabinesi-kulliyede-toplandi",
+      "word_count": 322,
+      "generated_by": "nvidia_nemotron_550b_agent",
+      "publish_date": "23 Kasım 2026"
+    },
+    {
+      "headline": "Millî Eğitim Bakanı Yusuf Tekin Öğretmenler Günü Mesajı Yayımladı",
+      "institution": "T.C. Millî Eğitim Bakanlığı",
+      "slug": "milli-egitim-bakani-yusuf-tekin-ogretmenler-gunu-mesaji-yayimladi",
+      "word_count": 268,
+      "generated_by": "nvidia_nemotron_550b_agent",
+      "publish_date": "23 Kasım 2026"
+    },
+    {
+      "headline": "MEB Şehit Öğretmenleri Anıtı'nda Hatıra Ormanına fidan dikti",
+      "institution": "T.C. Millî Eğitim Bakanlığı",
+      "slug": "meb-sehit-ogretmenleri-aniti-nda-hatira-ormanina-fidan-dikti",
+      "word_count": 245,
+      "generated_by": "nvidia_nemotron_550b_agent",
+      "publish_date": "23 Kasım 2026"
+    },
+    {
+      "headline": "MEB ÖğretmenİZ Dergisi 24 Kasım Öğretmenler Günü Özel Sayısını Yayımladı",
+      "institution": "T.C. Millî Eğitim Bakanlığı",
+      "slug": "meb-ogretmeniz-dergisi-24-kasim-ogretmenler-gunu-ozel-sayisini-yayimladi",
+      "word_count": 341,
+      "generated_by": "nvidia_nemotron_550b_agent",
+      "publish_date": "23 Kasım 2026"
+    },
+    {
+      "headline": "TOKİ Başkan Yardımcısı Direnç deprem sonrası konut teslimatlarını açıkladı",
+      "institution": "T.C. Çevre, Şehircilik ve İklim Değişikliği Bakanlığı (TOKİ)",
+      "slug": "toki-baskan-yardimcisi-direnc-deprem-sonrasi-konut-teslimatlarini",
+      "word_count": 357,
+      "generated_by": "nvidia_nemotron_550b_agent",
+      "publish_date": "23 Kasım 2026"
+    },
+    {
+      "headline": "TOKİ Ankara Güdül'de 212 sosyal konutu hak sahiplerine teslim ediyor",
+      "institution": "T.C. Çevre, Şehircilik ve İklim Değişikliği Bakanlığı (TOKİ)",
+      "slug": "toki-ankara-gudul-de-212-sosyal-konutu-hak-sahiplerine-teslim-ediyor",
+      "word_count": 299,
+      "generated_by": "nvidia_nemotron_550b_agent",
+      "publish_date": "23 Kasım 2026"
+    },
+    {
+      "headline": "ÖSYM 2026-TUS 2. Dönem Ek Yerleştirme Tercihlerini Açtı",
+      "institution": "T.C. Ölçme, Seçme ve Yerleştirme Merkezi (ÖSYM)",
+      "slug": "osym-2026-tus-2-donem-ek-yerlestirme-tercihlerini-acti",
+      "word_count": 279,
+      "generated_by": "nvidia_nemotron_550b_agent",
+      "publish_date": "23 Kasım 2026"
+    },
+    {
+      "headline": "ÖSYM 2026 TUS Ek Yerleştirme Tercih Kılavuzunu Yayınladı",
+      "institution": "T.C. Ölçme, Seçme ve Yerleştirme Merkezi (ÖSYM)",
+      "slug": "osym-2026-tus-ek-yerlestirme-tercih-kilavuzunu-yayinladi",
+      "word_count": 306,
+      "generated_by": "nvidia_nemotron_550b_agent",
+      "publish_date": "23 Kasım 2026"
+    },
     {
       "headline": "Liseli şeflerin hazırladığı tabaklar Hırvatistan'dan 12 madalya getirdi",
       "institution": "Anadolu Ajansı",
@@ -166,70 +230,6 @@
       "word_count": 287,
       "generated_by": "nvidia_nemotron_550b_agent",
       "publish_date": "19 Kasım 2026"
-    },
-    {
-      "headline": "Kamu Görevlileri ve Sözleşmeli Personel Mevzuatında Güncel Değişiklikler",
-      "institution": "Mevzuat Bilgi Sistemi",
-      "slug": "kamu-gorevlileri-ve-sozlesmeli-personel-mevzuatinda-guncel-degisiklikler",
-      "word_count": 230,
-      "generated_by": "nvidia_nemotron_550b_agent",
-      "publish_date": "22 Kasım 2026"
-    },
-    {
-      "headline": "ÇSGB Sözleşmeli Bilişim Personeli Başvuru Sonuçlarını Açıkladı",
-      "institution": "T.C. Çalışma ve Sosyal Güvenlik Bakanlığı",
-      "slug": "csgb-sozlesmeli-bilisim-personeli-basvuru-sonuclarini-acikladi",
-      "word_count": 310,
-      "generated_by": "nvidia_nemotron_550b_agent",
-      "publish_date": "22 Kasım 2026"
-    },
-    {
-      "headline": "ÇSGB Sözleşmeli Bilişim Personeli Sözlü Sınav Tarihlerini Açıkladı",
-      "institution": "T.C. Çalışma ve Sosyal Güvenlik Bakanlığı",
-      "slug": "csgb-sozlesmeli-bilisim-personeli-sozlu-sinav-tarihlerini-acikladi",
-      "word_count": 356,
-      "generated_by": "nvidia_nemotron_550b_agent",
-      "publish_date": "22 Kasım 2026"
-    },
-    {
-      "headline": "İletişim Başkanı Duran: Prof. Dr. Medaim Yanık erdemli ve anlamlı bir hayat örneği",
-      "institution": "T.C. İletişim Başkanlığı",
-      "slug": "iletisim-baskani-duran-prof-dr-medaim-yanik-erdemli-ve-anlamli-bir",
-      "word_count": 407,
-      "generated_by": "nvidia_nemotron_550b_agent",
-      "publish_date": "22 Kasım 2026"
-    },
-    {
-      "headline": "TOKİ Başkan Yardımcısı Murat Aydın COP31'de Dirençli Şehirler Stratejisini Anlattı",
-      "institution": "T.C. Çevre, Şehircilik ve İklim Değişikliği Bakanlığı (TOKİ)",
-      "slug": "toki-baskan-yardimcisi-murat-aydin-cop31-de-direncli-sehirler",
-      "word_count": 296,
-      "generated_by": "nvidia_nemotron_550b_agent",
-      "publish_date": "22 Kasım 2026"
-    },
-    {
-      "headline": "TOKİ Burdur Çavdır'da 308 Sosyal Konutu Hak Sahiplerine Teslim Ediyor",
-      "institution": "T.C. Çevre, Şehircilik ve İklim Değişikliği Bakanlığı (TOKİ)",
-      "slug": "toki-burdur-cavdir-da-308-sosyal-konutu-hak-sahiplerine-teslim-ediyor",
-      "word_count": 297,
-      "generated_by": "nvidia_nemotron_550b_agent",
-      "publish_date": "22 Kasım 2026"
-    },
-    {
-      "headline": "TOKİ İstanbul Maltepe'de 755 Sosyal Konutu Sahiplerine Teslim Ediyor",
-      "institution": "T.C. Çevre, Şehircilik ve İklim Değişikliği Bakanlığı (TOKİ)",
-      "slug": "toki-istanbul-maltepe-de-755-sosyal-konutu-sahiplerine-teslim-ediyor",
-      "word_count": 271,
-      "generated_by": "nvidia_nemotron_550b_agent",
-      "publish_date": "22 Kasım 2026"
-    },
-    {
-      "headline": "TOKİ Başkanı Sungur: Deprem Bölgesi Şehirleri Sanatçı Edasıyla Dokuduk, Tarihi Röperleri Koruduk",
-      "institution": "T.C. Çevre, Şehircilik ve İklim Değişikliği Bakanlığı (TOKİ)",
-      "slug": "toki-baskani-sungur-deprem-bolgesi-sehirleri-sanatci-edasiyla-dokuduk",
-      "word_count": 330,
-      "generated_by": "nvidia_nemotron_550b_agent",
-      "publish_date": "22 Kasım 2026"
     }
   ]
 }

@@ -1,51 +1,51 @@
 {
-  "generated_at": "2026-11-22T21:37:10.555043+00:00",
-  "generated_at_tr": "22.11.2026 21:37",
+  "generated_at": "2026-11-23T17:04:29.795434+00:00",
+  "generated_at_tr": "23.11.2026 17:04",
   "model": "nvidia/nemotron-3-ultra-550b-a55b",
   "briefing": {
-    "executive_summary": "Son 24 saatte 317 sayfa görüntülemesi ve 119 başvuru tıklaması ile site yüksek bir dönüşüm potansiyeli sergiliyor; başvuru tıklama oranı (APPLY_CLICK / PAGEVIEW) yaklaşık %37,5 seviyesinde. Toplam 1.615 aktif ilan ve 34 onaylı haber içeriği ile envanter genişliği güçlü. Mobil ve sosyal medya odaklı trafik yapısı, hedef kitlenin (kamu personeli adayları) davranışlarıyla uyumlu.",
-    "traffic_insight": "Trafiğin %65'i doğrudan (Direct) ve Instagram (%19) üzerinden geliyor; bu da marka sadakati ve sosyal medya topluluk yönetiminin güçlü olduğunu kanıtlıyor. Ziyaretçilerin %90'ı mobil cihazdan (Android %48, iOS %22, Instagram in-app %20) erişiyor; masaüstü payı sadece %10. Google Arama organik trafiğin sadece %15'ini oluşturuyor, SEO potansiyeli henüz tam değerlendirilmemiş.",
-    "content_insight": "En popüler içerik '2026 Güncel Memur Alımları/KPSS'siz İlanlar' ana sayfası (281 görüntüleme) ve 'Kamu Personeli / Diğer' kategorisi (172). İşkur Bilişim ve Ula Belediyesi zabıta ilanları gibi spesifik, kota belirtmeyen/genel başlıklı ilanlar ilgi çekiyor. Arama verisi boş gelmiş; site içi arama kullanımı düşük veya takip edilmemiş.",
+    "executive_summary": "Son 24 saatte 349 sayfa görüntülenmesi ve 129 başvuru tıklaması ile site yüksek bir dönüşüm potansiyeli gösteriyor. JOB_VIEW (204) ile APPLY_CLICK (129) arasındaki oran %63 civarında seyrederek, ilan detay sayfalarını ziyaret eden her 3 kişiden 2'sinin başvuruya yöneldiğini kanıtlıyor. PDF indirme sayısı (17) nispeten düşük olsa da, doğrudan trafik ve Instagram ağırlıklı organik büyüme sürdürülebilir bir kitle oluşturuyor.",
+    "traffic_insight": "Trafiğin %61'i 'Doğrudan' ve Instagram uygulama içi (%21) kanallarından gelerek, marka sadakati ve sosyal medya stratejisinin güçlü olduğunu gösteriyor; Google Arama payı %17 ile organik arama potansiyeli henüz tam değerlendirilmemiş. Cihaz dağılımında Mobil (Android %39 + iOS %30) ve Instagram Uygulama İçi (%21) toplam %90'ı bulup, masaüstü kullanımının sadece %9'da kaldığı mobil-öncelikli bir ziyaretçi profili ortaya çıkıyor.",
+    "content_insight": "'2026 Güncel Memur Alımları' ana sayfa içeriği (311 görüntüleme) ve 'Kamu Personeli / Diğer' kategorisi (199) trafiğin yarısından fazlasını çekerek, geniş kapsamlı listeleme sayfalarının ana trafik motoru olduğunu kanıtlıyor. Spesifik ilanlarda Milli Eğitim (34) ve İŞKUR Bilişim (28) gibi büyük kurum ilanları öne çıkarken, belediye bazlı yerel ilanlar (Gündoğmuş, Akseki, Ula) 20-23 aralığında dengeli ilgi görüyor.",
     "action_items": [
-      "Mobil deneyimi (özellikle Instagram in-app tarayıcısı için) ve başvuru butonlarının görünürlüğünü/testini öncelikle yapın; CTR %37,5'i %45'in üzerine çıkarın.",
-      "Google Search Console'da 'KPSS'siz memur alımı', 'Belediye zabıta alımı', 'Sözleşmeli bilişim personeli' odaklı sayfaları indeksleme/performans kontrolü yapın; organik trafiği %25'e çıkarın.",
-      "Site içi arama modülünü etkinleştirin/iyileştirin ve arama terimlerini loglayın; adayların hangi anahtar kelimelerle ilan aradığını belirleyip içerik stratejisini (başlıklar, etiketler) buna göre revize edin."
+      "Mobil ve Instagram uygulama içi deneyimi (%90 trafik) optimize et: AMP sayfalar, anlık yükleme ve 'Tek Tıkla Başvur' butonları ile dönüşümü %63'ten %70'in üzerine çıkar.",
+      "Google Arama trafiğini (%17) artırmak için '2026 Memur Alımları', 'KPSSsiz İlanlar', 'Belediye Memur Alımı 2026' odaklı şema işaretlemesi (JobPosting) ve köşe yazıları üret.",
+      "PDF indirme oranını (17/349 PV) artırmak için ilan detay sayfalarına 'İlanı PDF Olarak Kaydet' butonu ekle ve indirme sayısını takip et."
     ],
     "model": "nvidia/nemotron-3-ultra-550b-a55b"
   },
   "snapshot": {
     "total_events_analyzed": 1000,
     "event_counts": {
-      "APPLY_CLICK": 174,
-      "JOB_VIEW": 259,
-      "PAGEVIEW": 535,
-      "PDF_DOWNLOAD": 32
+      "PAGEVIEW": 518,
+      "PDF_DOWNLOAD": 29,
+      "JOB_VIEW": 277,
+      "APPLY_CLICK": 176
     },
     "last_24h_counts": {
-      "APPLY_CLICK": 119,
-      "JOB_VIEW": 168,
-      "PAGEVIEW": 317,
-      "PDF_DOWNLOAD": 18
+      "PAGEVIEW": 349,
+      "PDF_DOWNLOAD": 17,
+      "JOB_VIEW": 204,
+      "APPLY_CLICK": 129
     },
     "top_referrers": [
       [
         "Doğrudan (Direct)",
-        652
+        614
       ],
       [
         "Instagram",
-        189
+        199
       ],
       [
         "Google Arama",
-        148
+        176
       ],
       [
         "Telegram Kanalı",
         9
       ],
       [
-        "Instagram Bio",
+        "Diğer Arama Motoru",
         1
       ],
       [
@@ -56,19 +56,19 @@
     "device_breakdown": [
       [
         "Mobil (Android)",
-        477
+        392
       ],
       [
         "Mobil (iOS)",
-        223
+        301
       ],
       [
         "Instagram Uygulama İçi",
-        198
+        214
       ],
       [
         "Masaüstü",
-        96
+        87
       ],
       [
         "Diğer",
@@ -78,72 +78,72 @@
     "top_jobs": [
       [
         "Kamu Personel Rehberi — 2026 Güncel Memur Alımları, KPSS'siz İlanlar ve Atamalar",
-        281
-      ],
-      [
-        "TÜRKİYE İŞ KURUMU (İŞKUR) - Türkiye İş Kurumu Genel Müdürlüğü Sözleşmeli Bilişim Personeli Giriş Sınavı İlanı",
-        32
-      ],
-      [
-        "ULA BELEDİYE BAŞKANLIĞI - 4 ZABITA MEMURU ALACAK",
-        26
+        311
       ],
       [
         "Milli Eğitim Bakanlığı Ortaöğretim Genel Müdürlüğünden",
-        24
+        34
       ],
       [
-        "ADLİ TIP KURUMU BAŞKANLIĞI - 2026/2 SÖZLEŞMELİ PERSONEL ALIM İLANI",
-        22
-      ],
-      [
-        "Antalya Gündoğmuş Belediyesi Memur Alım İlanı 05.01.2027",
-        20
+        "TÜRKİYE İŞ KURUMU (İŞKUR) - Türkiye İş Kurumu Genel Müdürlüğü Sözleşmeli Bilişim Personeli Giriş Sınavı İlanı",
+        28
       ],
       [
         "57 Süreli İşçi Alımı",
-        20
+        23
+      ],
+      [
+        "Antalya Gündoğmuş Belediyesi Memur Alım İlanı 05.01.2027",
+        23
+      ],
+      [
+        "Memur ve İtfaiye Eri Alımı",
+        23
+      ],
+      [
+        "ULA BELEDİYE BAŞKANLIĞI - 4 ZABITA MEMURU ALACAK",
+        21
       ],
       [
         "Antalya Akseki Belediyesi Memur Alım İlanı 25.12.2026",
-        19
+        20
       ]
     ],
     "top_categories": [
       [
         "Ana Sayfa",
-        281
+        311
       ],
       [
         "Kamu Personeli / Diğer",
-        172
+        199
       ],
       [
         "Memur & Genel İdari Kadrolar",
-        118
-      ],
-      [
-        "İlan Detay",
-        114
-      ],
-      [
-        "Belediye Başkanlıkları",
-        77
+        120
       ],
       [
         "Kamu Haberleri",
-        63
+        79
+      ],
+      [
+        "Belediye Başkanlıkları",
+        71
+      ],
+      [
+        "İstihdam Rehberi",
+        60
       ]
     ],
     "top_searches": [],
     "jobs_meta": {
-      "total_jobs": 1615,
+      "total_jobs": 1643,
       "total_quota": 0,
-      "generated_at": "2026-11-22T21:29:53.859359+00:00"
+      "generated_at": "2026-11-23T16:59:13.886717+00:00"
     },
     "news_meta": {
-      "total_approved_news": 34,
-      "generated_at": "2026-11-22T21:36:49.062604+00:00"
+      "total_approved_news": 35,
+      "generated_at": "2026-11-23T17:04:00.067673+00:00"
     }
   }
 }
