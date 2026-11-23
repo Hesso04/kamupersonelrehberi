@@ -32,6 +32,34 @@ EDU_TO_SCORE_TYPE = {
 
 YDS_LEVEL_ORDER = {"": 0, "D": 1, "C": 2, "B": 3, "A": 4}
 
+# Çoklu Sınav Genişleme Kayıt Defteri (KPSS B aktif; EKPSS/YDS/DUS genişletilebilir kancalar)
+EXAM_TRACK_REGISTRY = {
+    "KPSS_B": {
+        "label": "KPSS B Grubu (P3 / P93 / P94)",
+        "active": True,
+        "validity_days": 730,
+        "score_types": ["P3", "P93", "P94"],
+    },
+    "EKPSS": {
+        "label": "Engelli Kamu Personeli Seçme Sınavı (EKPSS)",
+        "active": False,
+        "validity_days": 1460,
+        "score_types": ["EKPSS_L", "EKPSS_OL", "EKPSS_O"],
+    },
+    "YDS_SPECIAL": {
+        "label": "YDS / YÖKDİL Özel Uzmanlık & Bilişim",
+        "active": True,
+        "validity_days": 1825,
+        "score_types": ["YDS", "YOKDIL"],
+    },
+    "DUS_TUS": {
+        "label": "TUS / DUS Sağlık Uzmanlık Atamaları",
+        "active": False,
+        "validity_days": 730,
+        "score_types": ["TUS", "DUS"],
+    },
+}
+
 
 def normalize_tr(text: Any) -> str:
     """Türkçe karakterleri ASCII-dostu küçük harfe çevirir."""
@@ -689,10 +717,32 @@ def build_career_roadmap(
         f"Şu an {len(active_matches)} güncel ilana ({high_active} Yüksek olasılık) ve {len(hist_matches)} geçmiş kadro referansına uygunsunuz; Kariyer Kapısı ve SGK/Belediye portallarını haftalık tarayın."
     )
 
+    fallback_recommendations: List[Dict[str, str]] = []
+    if len(active_matches) < 5 or user_score is None or user_score < 70:
+        fallback_recommendations.extend([
+            {
+                "channel": "İŞKUR Sürekli İşçi & Noter Kurası",
+                "title": "KPSS Şartsız Sağlık Bakanlığı / OGM / MEB Kuraları",
+                "desc": "KPSS puanından bağımsız olarak ikamet ve belge/kura şartıyla yılda 35.000+ kadro açılır.",
+            },
+            {
+                "channel": "4/B Sözleşmeli Destek & Güvenlik",
+                "title": "Üniversite ve KYK 4/B İlanları",
+                "desc": "6225 (Bilgisayar), 6217 (ÖGG) ve 6519/6555 (Ehliyet+SRC) belgeleriyle taban puanlar 60–72 bandına iner.",
+            },
+            {
+                "channel": "Hızlı Belge Kazanım Planı",
+                "title": "6225 Bilgisayar Sertifikası veya 6217 ÖGG Kimliği",
+                "desc": "4–5 haftada alabileceğiniz resmi belgelerle puanınız sınırda olsa bile özel nitelikli alımlarda avantaj elde edin.",
+            },
+        ])
+
     return {
         "tier_title": tier,
         "steps_30d": immediate,
         "steps_90d": medium or ["Sektörel ÖSYM nitelik kodlarınıza uygun 4/B kurum ilanlarını düzenli takip edin."],
         "steps_180d": long_term,
         "target_channels": ["ÖSYM Merkezi Tercih", "Kariyer Kapısı (4/B)", "Üniversite 4/B İlanları", "İŞKUR Kamu / Noter Kurası"],
+        "fallback_recommendations": fallback_recommendations,
+        "exam_tracks": EXAM_TRACK_REGISTRY,
     }

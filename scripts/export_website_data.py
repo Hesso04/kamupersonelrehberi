@@ -355,12 +355,92 @@ def export_data(output_paths: List[Path]) -> None:
         # Not: Temiz statik URL'lerden oluşan sitemap.xml artık scripts/ssg_builder.py tarafından üretilir.
         # (Query string ?ilan= kopyaları Google AdSense politikası gereği devre dışı bırakıldı.)
 
+        # Günlük Fırsat Radarı İstatistik Çıktısı (PII'siz agregat veri)
+        export_daily_radar_stats(exported_jobs)
+
         # Kamu Haberleri & Doğrulama Akışını İhraç Et
         news_paths = [
             ROOT_DIR / "website" / "data" / "news.json",
             ROOT_DIR / "docs" / "data" / "news.json"
         ]
         export_news_data(news_paths)
+
+
+def export_daily_radar_stats(exported_jobs: List[Dict[str, Any]]) -> None:
+    """
+    Açık ilanların ÖSYM kodu ve KPSS puan bandı dağılımını + kayıtlı üye havuzuyla
+    kaç adaya eşleşme çıktığını PII olmadan özetleyen daily_radar_stats.json üretir.
+    """
+    from collections import Counter
+    open_jobs = [j for j in exported_jobs if not j.get("is_cancellation") and j.get("status") != "SÜRESİ DOLDU"]
+    dept_counter: Counter = Counter()
+    cert_counter: Counter = Counter()
+    edu_counter: Counter = Counter()
+    score_bands = {"KPSS_SIZ": 0, "60_69": 0, "70_79": 0, "80_PLUS": 0, "BELIRTILMEMIS": 0}
+
+    for j in open_jobs:
+        for e in (j.get("inferred_education") or []):
+            edu_counter[e] += 1
+        for dc in (j.get("inferred_dept_codes") or []):
+            dept_counter[dc] += 1
+        for cc in (j.get("inferred_cert_codes") or []):
+            cert_counter[cc] += 1
+        if j.get("inferred_is_kpss_free"):
+            score_bands["KPSS_SIZ"] += 1
+        else:
+            mk = j.get("inferred_min_kpss")
+            if mk is None:
+                score_bands["BELIRTILMEMIS"] += 1
+            elif mk < 70:
+                score_bands["60_69"] += 1
+            elif mk < 80:
+                score_bands["70_79"] += 1
+            else:
+                score_bands["80_PLUS"] += 1
+
+    top_quota_jobs = [
+        {
+            "id": j.get("id"),
+            "institution": j.get("institution"),
+            "title": j.get("title"),
+            "quota_display": j.get("quota_display"),
+            "end_date_str": j.get("end_date_str"),
+        }
+        for j in sorted(open_jobs, key=lambda x: x.get("total_positions") or 0, reverse=True)[:5]
+    ]
+
+    member_aggregate = {"total_members": 0, "instant_match_subscribers": 0}
+    try:
+        from sqlalchemy import text as _sql_text
+        from core.database import engine as _eng
+        with _eng.connect() as conn:
+            row = conn.execute(_sql_text("""
+                SELECT
+                    count(*),
+                    count(*) FILTER (WHERE COALESCE((notification_preferences->>'instant_high_match')::boolean, true) AND NOT is_blocked)
+                FROM public.career_members
+            """)).fetchone()
+            if row:
+                member_aggregate = {"total_members": int(row[0] or 0), "instant_match_subscribers": int(row[1] or 0)}
+    except Exception:
+        pass
+
+    radar = {
+        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "total_open_jobs": len(open_jobs),
+        "total_open_quotas": sum(int(j.get("total_positions") or 0) for j in open_jobs),
+        "education_distribution": dict(edu_counter),
+        "score_band_distribution": score_bands,
+        "top_dept_codes": dept_counter.most_common(10),
+        "top_cert_codes": cert_counter.most_common(10),
+        "top_quota_open_jobs": top_quota_jobs,
+        "member_aggregate": member_aggregate,
+    }
+    for folder in [ROOT_DIR / "website" / "data", ROOT_DIR / "docs" / "data"]:
+        folder.mkdir(parents=True, exist_ok=True)
+        out = folder / "daily_radar_stats.json"
+        out.write_text(json.dumps(radar, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"📡 Günlük Fırsat Radarı istatistiği üretildi ({len(open_jobs)} açık ilan).")
 
 
 def _fix_tr_encoding(text: str) -> str:

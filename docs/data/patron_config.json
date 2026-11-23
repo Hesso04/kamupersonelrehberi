@@ -26,6 +26,8 @@
     "enabled": false,
     "allow_guest": true,
     "require_email_verification": false,
+    "paywall_enabled": false,
+    "checkout_url": "",
     "maintenance_message": "Kamu Atama ve Kariyer Rehber Robotu şu anda geliştirme ve test aşamasındadır. Tamamlandığında burada aktif edilecektir."
   }
 }

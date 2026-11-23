@@ -792,8 +792,97 @@ html.dark .cert-impact-card {
 }
 
 @media print {
-  .site-header, .top-ticker-bar, .mobile-bottom-nav, .portal-footer, .robot-tabs-bar, .advisor-box, .robot-auth-status {
+  .site-header, .top-ticker-bar, .mobile-bottom-nav, .portal-footer, .robot-tabs-bar, .advisor-box, .robot-auth-status, .new-match-alert, .guest-convert-banner, .match-toolbar, button {
     display: none !important;
   }
-  .tab-panel { display: block !important; }
+  .tab-panel { display: block !important; page-break-inside: avoid; }
+  .print-watermark-head, .print-watermark-foot { display: block !important; }
+}
+
+.kvkk-consent-box {
+  margin: 12px 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.kvkk-consent-box label {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  cursor: pointer;
+}
+
+.inapp-browser-banner {
+  background: rgba(180, 83, 9, 0.12);
+  border: 1px solid rgba(180, 83, 9, 0.35);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  font-size: 0.82rem;
+  color: var(--text-primary);
+  line-height: 1.5;
+}
+
+.guest-convert-banner {
+  background: var(--brand-blue-soft);
+  border: 1px solid rgba(29, 91, 140, 0.35);
+  border-radius: var(--radius-md);
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.87rem;
+  color: var(--text-primary);
+}
+
+.btn-robot-danger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 16px;
+  border-radius: 8px;
+  background: rgba(198, 40, 40, 0.12);
+  color: #B91C1C;
+  border: 1px solid rgba(198, 40, 40, 0.4);
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+html.dark .btn-robot-danger {
+  color: #FCA5A5;
+}
+
+.fallback-rec-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.print-watermark-head,
+.print-watermark-foot {
+  display: none;
+  padding: 12px 0;
+  border-bottom: 2px solid #133B5C;
+  margin-bottom: 14px;
+  font-size: 0.85rem;
+  color: #334155;
+}
+
+.print-watermark-foot {
+  border-bottom: none;
+  border-top: 1px solid #CBD5E1;
+  margin-top: 20px;
+  text-align: center;
+  font-size: 0.78rem;
 }

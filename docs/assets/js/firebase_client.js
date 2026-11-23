@@ -1,6 +1,6 @@
 /* ==========================================================================
-   KAMU PERSONEL REHBERİ — FIREBASE AUTH + ÜYELİK & ÖZELLİK BAYRAĞI İSTEMCİSİ
-   Proje: kamurehberiniz (Google ile Giriş, E-posta/Şifre, E-posta Doğrulama)
+   KAMU PERSONEL REHBERİ — FIREBASE AUTH + GÜVENLİ RPC & IN-APP BROWSER İSTEMCİSİ
+   Proje: kamurehberiniz (Google / E-posta Doğrulama / Patron Admin JWT / Strict RPC)
    ========================================================================== */
 (function (root) {
   "use strict";
@@ -37,6 +37,15 @@
     return true;
   }
 
+  function detectInAppBrowser() {
+    var ua = (navigator.userAgent || navigator.vendor || "").toLowerCase();
+    if (ua.indexOf("instagram") !== -1) return { isInApp: true, source: "instagram", label: "Instagram Uygulama İçi Tarayıcı" };
+    if (ua.indexOf("telegram") !== -1 || ua.indexOf("tgweb") !== -1) return { isInApp: true, source: "telegram", label: "Telegram Uygulama İçi Tarayıcı" };
+    if (ua.indexOf("fban") !== -1 || ua.indexOf("fbav") !== -1) return { isInApp: true, source: "facebook", label: "Facebook Uygulama İçi Tarayıcı" };
+    if (ua.indexOf("; wv)") !== -1 || ua.indexOf("wv)") !== -1) return { isInApp: true, source: "webview", label: "Uygulama İçi Tarayıcı" };
+    return { isInApp: false, source: "", label: "" };
+  }
+
   function supaHeaders(extra) {
     return Object.assign({
       apikey: SUPA_KEY,
@@ -45,11 +54,31 @@
     }, extra || {});
   }
 
+  async function callRpc(rpcName, params) {
+    var r = await fetch(SUPA_URL + "/rest/v1/rpc/" + rpcName, {
+      method: "POST",
+      headers: supaHeaders(),
+      body: JSON.stringify(params || {})
+    });
+    var txt = await r.text();
+    var data = null;
+    try { data = txt ? JSON.parse(txt) : null; } catch (e) { data = txt; }
+    if (!r.ok) {
+      var msg = (data && (data.message || data.hint || data.details)) || ("HTTP " + r.status);
+      var err = new Error(msg);
+      err.status = r.status;
+      throw err;
+    }
+    return data;
+  }
+
   async function fetchRobotFeatureFlag() {
     var fallback = {
       enabled: false,
       allow_guest: true,
       require_email_verification: false,
+      paywall_enabled: false,
+      checkout_url: "",
       maintenance_message: "Kamu Atama ve Kariyer Rehber Robotu şu anda geliştirme ve test aşamasındadır. Tamamlandığında burada aktif edilecektir."
     };
     try {
@@ -65,7 +94,6 @@
       }
     } catch (e) {}
 
-    // Yedek olarak statik patron_config.json oku
     try {
       var cr = await fetch("/data/patron_config.json?t=" + Date.now());
       if (cr.ok) {
@@ -77,19 +105,17 @@
     return fallback;
   }
 
-  async function fetchMemberRecord(uid) {
-    if (!uid) return null;
+  async function fetchMemberRecord(user) {
+    if (!user || !user.uid) return null;
     try {
-      var r = await fetch(
-        SUPA_URL + "/rest/v1/career_members?firebase_uid=eq." + encodeURIComponent(uid) + "&select=*&t=" + Date.now(),
-        { headers: supaHeaders() }
-      );
-      if (r.ok) {
-        var rows = await r.json();
-        if (rows && rows.length) return rows[0];
-      }
-    } catch (e) {}
-    return null;
+      var token = await user.getIdToken();
+      return await callRpc("rpc_member_get_self", {
+        p_firebase_uid: user.uid,
+        p_id_token: token
+      });
+    } catch (e) {
+      return null;
+    }
   }
 
   async function upsertMemberRecord(user, profileObj) {
@@ -99,9 +125,9 @@
       providerId = user.providerData[0].providerId || "password";
     }
     var p = profileObj || {};
-    var nowIso = new Date().toISOString();
+    var token = await user.getIdToken();
+
     var payload = {
-      firebase_uid: user.uid,
       email: user.email || "",
       full_name: p.full_name || user.displayName || "",
       photo_url: user.photoURL || "",
@@ -117,33 +143,89 @@
       cert_osym_codes: p.cert_osym_codes || [],
       onboarding_completed: Boolean(p.onboarding_completed),
       profile_json: p,
-      last_login_at: nowIso,
-      updated_at: nowIso
+      consent_accepted_at: p.consent_accepted_at || null,
+      consent_version: p.consent_version || "v1.0",
+      telegram_chat_id: p.telegram_chat_id || "",
+      notification_preferences: p.notification_preferences || { instant_high_match: true, weekly_digest: true, kpss_expiry_reminder: true },
+      referred_by: p.referred_by || "",
+      exam_profiles: p.exam_profiles || {}
     };
 
+    var saved = await callRpc("rpc_member_upsert_self", {
+      p_firebase_uid: user.uid,
+      p_id_token: token,
+      p_payload: payload
+    });
+
+    if (_db) {
+      try {
+        _db.collection("career_members").doc(user.uid).set(payload, { merge: true }).catch(function () {});
+      } catch (fe) {}
+    }
+    return saved || payload;
+  }
+
+  async function deleteMemberSelf(user) {
+    if (!user || !user.uid) return false;
+    var token = await user.getIdToken(true);
+    await callRpc("rpc_member_delete_self", {
+      p_firebase_uid: user.uid,
+      p_id_token: token
+    });
+    if (_db) {
+      try { await _db.collection("career_members").doc(user.uid).delete(); } catch (fe) {}
+    }
+    try { await user.delete(); } catch (ae) {}
+    return true;
+  }
+
+  async function consumeAiQuota(user) {
+    if (!user || !user.uid) return { allowed: true, remaining: 15, plan_tier: "free" };
     try {
-      var r = await fetch(SUPA_URL + "/rest/v1/career_members", {
-        method: "POST",
-        headers: supaHeaders({ Prefer: "resolution=merge-duplicates,return=representation" }),
-        body: JSON.stringify(payload)
+      var token = await user.getIdToken();
+      return await callRpc("rpc_member_consume_ai_quota", {
+        p_firebase_uid: user.uid,
+        p_id_token: token
       });
-      if (_db) {
-        try {
-          _db.collection("career_members").doc(user.uid).set(payload, { merge: true }).catch(function () {});
-        } catch (fe) {}
-      }
-      if (r.ok) {
-        var rows = await r.json();
-        return (rows && rows[0]) || payload;
-      }
-    } catch (e) {}
-    return payload;
+    } catch (e) {
+      return { allowed: true, remaining: 15, plan_tier: "free" };
+    }
+  }
+
+  async function submitMatchFeedback(user, fb) {
+    var params = {
+      p_job_id: String((fb && fb.job_id) || "unknown"),
+      p_job_title: String((fb && fb.job_title) || ""),
+      p_reason: String((fb && fb.reason) || "Diğer"),
+      p_note: String((fb && fb.note) || ""),
+      p_firebase_uid: null,
+      p_id_token: null
+    };
+    if (user && user.uid) {
+      params.p_firebase_uid = user.uid;
+      params.p_id_token = await user.getIdToken();
+    }
+    return await callRpc("rpc_submit_match_feedback", params);
+  }
+
+  async function consumeRedirectResult() {
+    ensureInit();
+    if (!_auth) return null;
+    try {
+      return await _auth.getRedirectResult();
+    } catch (e) {
+      return null;
+    }
   }
 
   async function signInWithGoogle() {
     ensureInit();
     var provider = new root.firebase.auth.GoogleAuthProvider();
     provider.setCustomParameters({ prompt: "select_account" });
+    var inApp = detectInAppBrowser();
+    if (inApp.isInApp) {
+      return await _auth.signInWithRedirect(provider);
+    }
     try {
       return await _auth.signInWithPopup(provider);
     } catch (err) {
@@ -190,6 +272,26 @@
     if (_auth) await _auth.signOut();
   }
 
+  function getCurrentUser() {
+    ensureInit();
+    return _auth ? _auth.currentUser : null;
+  }
+
+  async function patronCallRpc(rpcName, extraParams) {
+    ensureInit();
+    var user = _auth ? _auth.currentUser : null;
+    if (!user) {
+      var err = new Error("Önce yetkili Firebase yönetici hesabıyla bağlanın.");
+      err.code = "ADMIN_AUTH_REQUIRED";
+      throw err;
+    }
+    var idToken = await user.getIdToken(true);
+    return await callRpc(rpcName, Object.assign({
+      p_id_token: idToken,
+      p_admin_uid: user.uid
+    }, extraParams || {}));
+  }
+
   function onAuthStateChanged(cb) {
     if (!ensureInit()) {
       cb(null);
@@ -208,7 +310,8 @@
       "auth/wrong-password": "Şifre hatalı.",
       "auth/invalid-credential": "E-posta veya şifre hatalı.",
       "auth/popup-closed-by-user": "Google giriş penceresi kapatıldı.",
-      "auth/unauthorized-domain": "Bu alan adı Firebase Auth Yetkili Alan Adları listesinde tanımlı değil (Firebase Console -> Authentication -> Settings -> Authorized domains kısmına kamupersonelrehberiniz.me ekleyin).",
+      "auth/requires-recent-login": "Güvenlik gereği hesabınızı silmeden önce çıkış yapıp yeniden giriş yapın.",
+      "auth/unauthorized-domain": "Bu alan adı Firebase Auth Yetkili Alan Adları listesinde tanımlı değil.",
       "auth/operation-not-allowed": "Bu giriş yöntemi henüz Firebase Console -> Authentication -> Sign-in method bölümünden etkinleştirilmemiş.",
       "auth/too-many-requests": "Çok fazla deneme yapıldı. Lütfen birkaç dakika sonra tekrar deneyin."
     };
@@ -218,15 +321,23 @@
   root.KPRFirebase = {
     config: FIREBASE_CONFIG,
     ensureInit: ensureInit,
+    detectInAppBrowser: detectInAppBrowser,
+    callRpc: callRpc,
     fetchRobotFeatureFlag: fetchRobotFeatureFlag,
     fetchMemberRecord: fetchMemberRecord,
     upsertMemberRecord: upsertMemberRecord,
+    deleteMemberSelf: deleteMemberSelf,
+    consumeAiQuota: consumeAiQuota,
+    submitMatchFeedback: submitMatchFeedback,
+    consumeRedirectResult: consumeRedirectResult,
     signInWithGoogle: signInWithGoogle,
     signUpWithEmail: signUpWithEmail,
     signInWithEmail: signInWithEmail,
     sendVerificationEmail: sendVerificationEmail,
     sendPasswordReset: sendPasswordReset,
     signOut: signOut,
+    getCurrentUser: getCurrentUser,
+    patronCallRpc: patronCallRpc,
     onAuthStateChanged: onAuthStateChanged,
     translateFirebaseError: translateFirebaseError
   };

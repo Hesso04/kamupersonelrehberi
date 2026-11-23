@@ -9,11 +9,17 @@ Kamu Atama ve Kariyer Rehber Robotu — Uçtan Uca Otomatik Doğrulama Paketi
 6. PostgreSQL SaaS tabloları ve RLS doğrulaması
 """
 
+import base64
+import hashlib
+import hmac
 import json
+import os
 import re
 import shutil
 import subprocess
 import sys
+import urllib.error
+import urllib.request
 from datetime import date, timedelta
 from pathlib import Path
 
@@ -35,6 +41,7 @@ from modules.career_engine import (
     map_text_to_osym_codes,
 )
 from modules.career_knowledge_base import HISTORICAL_PLACEMENTS, OSYM_CODES
+from modules.payment_webhook import verify_paytr_hash, verify_shopier_signature
 
 
 def main() -> None:
@@ -142,22 +149,112 @@ def main() -> None:
     assert res_d["effective_education"] == "onlisans" and res_d["education_note"] is not None
     print("✅ 4 aday profili, üst öğrenim kuralı, kıl payı geçişi ve yol haritası doğrulandı.")
 
-    print("\n=== 4. POSTGRESQL RLS & SİTE PARİTE / GÜVENLİK KONTROLÜ ===")
+    print("\n=== 4. POSTGRESQL RLS, SAAS GÜVENLİK & SİTE PARİTE KONTROLÜ ===")
     with engine.connect() as conn:
         tbls = conn.execute(text(
-            "SELECT tablename FROM pg_tables WHERE schemaname = 'public' AND tablename IN ('candidate_profiles','osym_qualification_codes','historical_placements')"
+            "SELECT tablename FROM pg_tables WHERE schemaname = 'public' AND tablename IN ("
+            "'candidate_profiles','osym_qualification_codes','historical_placements',"
+            "'career_members','admin_users','payment_events','match_feedback')"
         )).fetchall()
-        assert len(tbls) == 3, f"Eksik DB tablosu: {tbls}"
+        assert len(tbls) == 7, f"Eksik DB tablosu (7 bekleniyordu): {tbls}"
         rls = conn.execute(text(
             "SELECT count(*) FROM pg_policies WHERE schemaname = 'public' AND tablename = 'candidate_profiles'"
         )).scalar()
         assert rls >= 4, f"candidate_profiles RLS politikaları eksik: {rls}"
+
+        cm_pol = conn.execute(text(
+            "SELECT count(*) FROM pg_policies WHERE schemaname = 'public' AND tablename = 'career_members'"
+        )).scalar()
+        assert cm_pol == 0, f"career_members üzerinde açık anon politikası kalmış: {cm_pol}"
+
+        flag_rows = conn.execute(text("SELECT row_to_json(s) FROM public.site_feature_flags s")).scalars().all()
+        robot_flags = [r for r in flag_rows if isinstance(r, dict) and "career_robot" in r.values()]
+        assert robot_flags, "site_feature_flags içinde career_robot kaydı bulunamadı!"
+        rf_str = json.dumps(robot_flags[0], ensure_ascii=False)
+        for key_name in ("is_enabled", "enabled", "paywall_enabled"):
+            def _find_vals(obj, k):
+                found = []
+                if isinstance(obj, dict):
+                    if k in obj:
+                        found.append(obj[k])
+                    for v in obj.values():
+                        found.extend(_find_vals(v, k))
+                return found
+            for val in _find_vals(robot_flags[0], key_name):
+                assert val is False, f"career_robot.{key_name} False olmalı, bulunan: {val} ({rf_str})"
+
+    # Canlı Supabase PostgREST güvenlik doğrulaması (anon okuma/yazma ve sahte Patron token reddi)
+    supa_url = (os.getenv("SUPABASE_URL") or "https://lxffirosgbrfptnbjvdg.supabase.co").rstrip("/")
+    supa_key = os.getenv("SUPABASE_KEY") or "sb_publishable_VHW7Sg89AM9NV6DqOHLTzQ_BMO4BBV9"
+
+    def _http_req(method: str, path: str, body: dict | None = None) -> tuple[int, str]:
+        data = json.dumps(body).encode("utf-8") if body is not None else None
+        req = urllib.request.Request(
+            f"{supa_url}{path}",
+            data=data,
+            method=method,
+            headers={
+                "apikey": supa_key,
+                "Authorization": f"Bearer {supa_key}",
+                "Content-Type": "application/json",
+            },
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=15) as resp:
+                return resp.status, resp.read().decode("utf-8", errors="ignore")
+        except urllib.error.HTTPError as exc:
+            return exc.code, exc.read().decode("utf-8", errors="ignore")
+
+    st_get, body_get = _http_req("GET", "/rest/v1/career_members?select=firebase_uid")
+    assert st_get == 200 and body_get.strip() == "[]", f"Anon career_members sızıntısı: HTTP {st_get} {body_get[:120]}"
+
+    st_post, body_post = _http_req("POST", "/rest/v1/site_feature_flags", {"key": "hack_test", "value": {"enabled": True}})
+    assert st_post in (401, 403), f"Anon site_feature_flags yazma engeli beklenen 401/403 yerine: {st_post} {body_post[:120]}"
+
+    st_rpc, body_rpc = _http_req("POST", "/rest/v1/rpc/rpc_patron_list_members", {"p_id_token": "fake.jwt.token", "p_admin_uid": "fake"})
+    assert st_rpc >= 400, f"Sahte Patron RPC token reddedilmedi: HTTP {st_rpc} {body_rpc[:120]}"
+    print("✅ PostgreSQL RLS & Supabase anon/RPC güvenlik kontrolleri geçti")
+
+    # Ödeme webhook imza testleri
+    shopier_payload = '{"order_id":"SPR-101","status":"success"}'
+    shopier_secret = "test_shopier_secret"
+    shopier_sig = hmac.new(shopier_secret.encode("utf-8"), shopier_payload.encode("utf-8"), hashlib.sha256).hexdigest()
+    assert verify_shopier_signature(shopier_payload, shopier_sig, shopier_secret) is True
+    assert verify_shopier_signature(shopier_payload, "invalid_sig", shopier_secret) is False
+
+    paytr_hash = base64.b64encode(
+        hmac.new(b"test_key", b"OID123test_saltsuccess19900", hashlib.sha256).digest()
+    ).decode("utf-8")
+    assert verify_paytr_hash("OID123", "success", "19900", "test_salt", "test_key", paytr_hash) is True
+    assert verify_paytr_hash("OID123", "success", "19900", "test_salt", "test_key", "bad_hash") is False
+    print("✅ Ödeme webhook (Shopier & PayTR) imza testleri geçti")
+
+    # Daily Opportunity Radar & Gizlilik Politikası içerik kontrolü
+    radar_raw = (ROOT_DIR / "docs/data/daily_radar_stats.json").read_text(encoding="utf-8")
+    assert "@" not in radar_raw and "firebase_uid" not in radar_raw, "daily_radar_stats.json içinde PII sızıntısı!"
+    radar_obj = json.loads(radar_raw)
+    assert radar_obj.get("total_open_jobs", 0) > 0, f"daily_radar_stats total_open_jobs boş: {radar_obj}"
+    assert "score_band_distribution" in radar_obj, "daily_radar_stats.json içinde score_band_distribution eksik!"
+
+    priv_html = (ROOT_DIR / "docs/gizlilik-politikasi/index.html").read_text(encoding="utf-8")
+    for required_phrase in ["Firebase Authentication", "Shopier / PayTR", "Hesabımı ve Verilerimi Kalıcı Olarak Sil"]:
+        assert required_phrase in priv_html, f"Gizlilik politikasında beklenen ifade eksik: {required_phrase}"
+
+    patron_cfg = json.loads((ROOT_DIR / "docs/data/patron_config.json").read_text(encoding="utf-8"))
+    cr_cfg = patron_cfg.get("career_robot", {})
+    assert cr_cfg.get("enabled") is False and cr_cfg.get("paywall_enabled") is False, f"patron_config career_robot bayrakları False olmalı: {patron_cfg}"
 
     for rel in [
         "kariyer-robotu/index.html",
         "assets/css/career-robot.css",
         "assets/js/career_engine.js",
         "assets/js/career_robot_app.js",
+        "assets/js/firebase_client.js",
+        "assets/js/career_entitlements.js",
+        "patron/index.html",
+        "gizlilik-politikasi/index.html",
+        "data/daily_radar_stats.json",
+        "data/patron_config.json",
         "index.html",
         "sitemap.xml",
     ]:
@@ -175,9 +272,19 @@ def main() -> None:
                 assert not secret_pat.search(p.read_text(encoding="utf-8", errors="ignore")), f"Sızıntı: {p}"
 
     if shutil.which("node"):
+        for js_rel in [
+            "docs/assets/js/firebase_client.js",
+            "docs/assets/js/career_entitlements.js",
+            "docs/assets/js/career_engine.js",
+            "docs/assets/js/career_robot_app.js",
+        ]:
+            cp_chk = subprocess.run(["node", "-c", js_rel], cwd=str(ROOT_DIR), capture_output=True, text=True)
+            assert cp_chk.returncode == 0, f"JS sözdizimi hatası ({js_rel}): {cp_chk.stderr}"
+
         node_test = """
         const eng = require('./docs/assets/js/career_engine.js');
         const fs = require('fs');
+        const vm = require('vm');
         const codes = JSON.parse(fs.readFileSync('./docs/data/osym_codes.json','utf8')).codes;
         const hp = JSON.parse(fs.readFileSync('./docs/data/historical_placements.json','utf8')).placements;
         const jobs = JSON.parse(fs.readFileSync('./docs/data/jobs.json','utf8')).jobs;
@@ -188,7 +295,17 @@ def main() -> None:
           cert_osym_codes: []
         }, jobs, hp, codes);
         if (!res.near_misses.length || !res.roadmap.steps_30d.length) process.exit(2);
-        console.log('Node JS engine OK -> active:', res.active_matches.length, 'near_miss:', res.near_misses.length);
+
+        const ctx = { window: {}, Date, Number, Boolean, String, Math };
+        ctx.window = ctx;
+        vm.runInNewContext(fs.readFileSync('./docs/assets/js/career_entitlements.js', 'utf8'), ctx);
+        const ent = ctx.KPREntitlements;
+        const freeOff = ent.canAccess('near_miss_details', { plan_tier: 'free' }, { paywall_enabled: false });
+        const freeOn = ent.canAccess('near_miss_details', { plan_tier: 'free' }, { paywall_enabled: true });
+        const proOn = ent.canAccess('near_miss_details', { plan_tier: 'pro', plan_expires_at: new Date(Date.now() + 86400000).toISOString() }, { paywall_enabled: true });
+        if (!freeOff.allowed || freeOn.allowed || !proOn.allowed) process.exit(3);
+
+        console.log('Node JS engine + KPREntitlements OK -> active:', res.active_matches.length, 'near_miss:', res.near_misses.length);
         """
         cp = subprocess.run(["node", "-e", node_test], cwd=str(ROOT_DIR), capture_output=True, text=True)
         assert cp.returncode == 0, f"Node test başarısız: {cp.stderr}"

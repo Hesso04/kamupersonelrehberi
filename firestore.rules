@@ -1,19 +1,32 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Her üye yalnızca kendi Firebase UID'sine ait kariyer profilini okuyup güncelleyebilir
-    // (is_blocked ve block_reason alanlarını kendi başına değiştiremez)
+    // Her üye yalnızca kendi Firebase UID'sine ait kariyer profilini okuyup güncelleyebilir.
+    // Yetki ve ödeme alanları (is_blocked, block_reason, plan_tier, plan_started_at,
+    // plan_expires_at, payment_provider_ref, ai_chat_quota, ai_chat_used) istemci tarafından değiştirilemez.
+    function privilegedUnchanged() {
+      return request.resource.data.get('is_blocked', resource.data.get('is_blocked', false)) == resource.data.get('is_blocked', false)
+          && request.resource.data.get('block_reason', resource.data.get('block_reason', '')) == resource.data.get('block_reason', '')
+          && request.resource.data.get('plan_tier', resource.data.get('plan_tier', 'free')) == resource.data.get('plan_tier', 'free')
+          && request.resource.data.get('plan_expires_at', resource.data.get('plan_expires_at', null)) == resource.data.get('plan_expires_at', null)
+          && request.resource.data.get('payment_provider_ref', resource.data.get('payment_provider_ref', '')) == resource.data.get('payment_provider_ref', '')
+          && request.resource.data.get('ai_chat_quota', resource.data.get('ai_chat_quota', 15)) == resource.data.get('ai_chat_quota', 15);
+    }
+
     match /career_members/{userId} {
       allow read: if request.auth != null && request.auth.uid == userId;
       allow create: if request.auth != null
                     && request.auth.uid == userId
-                    && (!('is_blocked' in request.resource.data) || request.resource.data.is_blocked == false);
+                    && request.resource.data.get('is_blocked', false) == false
+                    && request.resource.data.get('plan_tier', 'free') == 'free'
+                    && request.resource.data.get('payment_provider_ref', '') == '';
       allow update: if request.auth != null
                     && request.auth.uid == userId
-                    && request.resource.data.is_blocked == resource.data.is_blocked;
+                    && privilegedUnchanged();
+      allow delete: if request.auth != null && request.auth.uid == userId;
     }
 
-    // Genel özellik bayrakları (herkes okuyabilir)
+    // Genel özellik bayrakları (herkes okuyabilir, yalnız sunucu/Admin SDK yazabilir)
     match /site_config/{docId} {
       allow read: if true;
       allow write: if false;

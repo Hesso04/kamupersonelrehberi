@@ -8,6 +8,7 @@
   var PROFILE_LS_KEY = "kpr_career_profile_v1";
   var ENGINE = window.KPRCareerEngine;
   var FB = window.KPRFirebase;
+  var ENT = window.KPREntitlements;
 
   var DATA = {
     jobs: [],
@@ -51,7 +52,13 @@
       open_to_iskur: true,
       onboarding_completed: false,
       onboarding_step: 0,
-      last_seen_job_ids: []
+      last_seen_job_ids: [],
+      consent_accepted_at: null,
+      consent_version: "v1.0",
+      telegram_chat_id: "",
+      notification_preferences: { instant_high_match: true, weekly_digest: true, kpss_expiry_reminder: true },
+      referred_by: "",
+      exam_profiles: {}
     };
   }
 
@@ -118,11 +125,14 @@
   async function loadProfileFromCloud() {
     if (!STATE.fbUser || !FB) return;
     try {
-      var rec = await FB.fetchMemberRecord(STATE.fbUser.uid);
+      var rec = await FB.fetchMemberRecord(STATE.fbUser);
       if (rec) {
         STATE.memberRecord = rec;
         if (rec.profile_json && Object.keys(rec.profile_json).length) {
           STATE.profile = Object.assign(createDefaultProfile(), rec.profile_json);
+          if (rec.telegram_chat_id) STATE.profile.telegram_chat_id = rec.telegram_chat_id;
+          if (rec.notification_preferences) STATE.profile.notification_preferences = rec.notification_preferences;
+          if (rec.consent_accepted_at) STATE.profile.consent_accepted_at = rec.consent_accepted_at;
           saveLocalProfile();
         } else if (STATE.profile.department_text || STATE.profile.onboarding_completed) {
           await syncProfileToCloud(true);
@@ -131,6 +141,11 @@
         if (!STATE.profile.full_name && STATE.fbUser.displayName) {
           STATE.profile.full_name = STATE.fbUser.displayName;
         }
+        if (!STATE.profile.consent_accepted_at) {
+          STATE.profile.consent_accepted_at = new Date().toISOString();
+        }
+        var refSaved = localStorage.getItem("kpr_referred_by");
+        if (refSaved && !STATE.profile.referred_by) STATE.profile.referred_by = refSaved;
         await syncProfileToCloud(true);
       }
     } catch (e) {}
@@ -152,8 +167,32 @@
     box.textContent = txt || "";
   }
 
+  function ensureConsentChecked() {
+    var chk = document.getElementById("kvkk-consent-chk");
+    if (chk && !chk.checked) {
+      setAuthMsg("err", "Devam etmek için KVKK Aydınlatma Metni ve açık rıza onay kutucuğunu işaretleyin.");
+      return false;
+    }
+    if (!STATE.profile.consent_accepted_at) {
+      STATE.profile.consent_accepted_at = new Date().toISOString();
+      STATE.profile.consent_version = "v1.0";
+    }
+    var refSaved = localStorage.getItem("kpr_referred_by");
+    if (refSaved && !STATE.profile.referred_by) STATE.profile.referred_by = refSaved;
+    saveLocalProfile();
+    return true;
+  }
+
+  window.robotCopyCurrentUrl = function () {
+    if (!navigator.clipboard) return;
+    navigator.clipboard.writeText(window.location.href).then(function () {
+      showToast("Bağlantı kopyalandı! Chrome veya Safari tarayıcısına yapıştırıp açabilirsiniz.");
+    }).catch(function () {});
+  };
+
   window.robotGoogleSignIn = async function () {
     setAuthMsg("", "");
+    if (!ensureConsentChecked()) return;
     var btn = document.getElementById("google-signin-btn");
     if (btn) btn.disabled = true;
     try {
@@ -170,6 +209,7 @@
 
   window.robotHandleAuthSubmit = async function (e) {
     if (e) e.preventDefault();
+    if (!ensureConsentChecked()) return;
     var email = (document.getElementById("auth-email").value || "").trim();
     var password = document.getElementById("auth-password").value || "";
     var name = (document.getElementById("auth-fullname").value || "").trim();
@@ -678,6 +718,17 @@
     DATA.evalResult = ENGINE.evaluateAll(STATE.profile, DATA.jobs, DATA.placements, DATA.osymCodes);
     var res = DATA.evalResult;
 
+    var guestBanner = document.getElementById("guest-convert-banner");
+    if (guestBanner) {
+      guestBanner.style.display = (!STATE.fbUser && STATE.guestMode) ? "flex" : "none";
+    }
+    var printDateEl = document.getElementById("print-report-date");
+    if (printDateEl) {
+      printDateEl.textContent = new Date().toLocaleDateString("tr-TR", { day: "2-digit", month: "long", year: "numeric" });
+    }
+    var delBtn = document.getElementById("prof-delete-btn");
+    if (delBtn) delBtn.style.display = STATE.fbUser ? "inline-flex" : "none";
+
     // Yeni Yüksek Eşleşme Bildirimi
     var newAlert = document.getElementById("new-match-alert");
     if (res.new_high_matches && res.new_high_matches.length) {
@@ -723,8 +774,29 @@
     });
 
     var container = document.getElementById("active-matches-list");
+    var fallbackHtml = "";
+    var fbs = (DATA.evalResult.roadmap && DATA.evalResult.roadmap.fallback_recommendations) || [];
+    if (list.length < 3 && fbs.length) {
+      fallbackHtml =
+        '<div class="match-card" style="border-left:4px solid var(--brand-navy);">' +
+          '<div style="font-size:0.74rem;font-weight:800;color:var(--brand-link);text-transform:uppercase;">ALTERNATİF ATAMA &amp; SERTİFİKA YOLLARI</div>' +
+          '<p style="font-size:0.86rem;color:var(--text-secondary);margin-top:4px;">Mevcut puan ve belge profilin için doğrudan değerlendirebileceğin paralel kanallar:</p>' +
+          '<div class="fallback-rec-grid">' +
+            fbs.map(function (fb) {
+              return '<div style="background:var(--bg-subtle);border:1px solid var(--border-color);border-radius:8px;padding:12px;">' +
+                '<div style="font-size:0.72rem;font-weight:800;color:var(--brand-link);">' + esc(fb.channel) + '</div>' +
+                '<div style="font-weight:700;font-size:0.88rem;margin:3px 0;color:var(--text-primary);">' + esc(fb.title) + '</div>' +
+                '<div style="font-size:0.8rem;color:var(--text-secondary);">' + esc(fb.desc) + '</div>' +
+              '</div>';
+            }).join("") +
+          '</div>' +
+        '</div>';
+    }
+
     if (!list.length) {
-      container.innerHTML = '<div class="match-card"><p style="color:var(--text-secondary);">Seçilen filtreye uygun ilan bulunamadı. Filtreleri genişleterek veya "Kıl Payı" sekmesindeki sertifikaları inceleyerek yeni fırsatları görebilirsiniz.</p></div>';
+      container.innerHTML =
+        '<div class="match-card"><p style="color:var(--text-secondary);">Seçilen filtreye uygun doğrudan KPSS/kurum ilanı şu an az veya yok. Aşağıdaki alternatif yolları ve "Kıl Payı" sekmesindeki sertifikaları inceleyebilirsiniz.</p></div>' +
+        fallbackHtml;
       return;
     }
 
@@ -745,10 +817,13 @@
           '<div class="match-reasons">' +
             (m.reasons || []).map(function (r) { return '<span class="reason-pill">✓ ' + esc(r) + "</span>"; }).join("") +
           "</div>" +
-          (m.source_url ? '<div style="margin-top:8px;"><a href="' + esc(m.source_url) + '" target="_blank" rel="noopener noreferrer" class="btn-robot-secondary" style="font-size:0.8rem;padding:6px 12px;">Resmi İlan Kaynağını Aç ↗</a></div>' : "") +
+          '<div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;">' +
+            (m.source_url ? '<a href="' + esc(m.source_url) + '" target="_blank" rel="noopener noreferrer" class="btn-robot-secondary" style="font-size:0.8rem;padding:6px 12px;">Resmi İlan Kaynağını Aç ↗</a>' : "") +
+            '<button type="button" class="btn-robot-secondary" style="font-size:0.78rem;padding:6px 10px;" onclick="openFeedbackModal(' + esc(JSON.stringify(String(m.id || ""))) + ', ' + esc(JSON.stringify(String(m.title || ""))) + ')">Hata Bildir</button>' +
+          "</div>" +
         "</article>"
       );
-    }).join("");
+    }).join("") + fallbackHtml;
   };
 
   function renderNearMissTab() {
@@ -776,7 +851,13 @@
       return;
     }
 
-    nmBox.innerHTML = res.near_misses.slice(0, 40).map(function (m) {
+    var access = ENT ? ENT.canAccess("near_miss_details", STATE.memberRecord, STATE.featureFlag) : { allowed: true };
+    var visibleLimit = access.allowed ? 40 : (access.previewLimit || 2);
+    var paywallTail = (!access.allowed && res.near_misses.length > visibleLimit && ENT)
+      ? ENT.buildUpgradeCalloutHtml(access.reason + " (+" + (res.near_misses.length - visibleLimit) + " ek fırsat)", STATE.featureFlag)
+      : "";
+
+    nmBox.innerHTML = res.near_misses.slice(0, visibleLimit).map(function (m) {
       var missTags = (m.missing_certs || []).map(function (cc) {
         return '<span class="reason-pill" style="border-color:rgba(198,40,40,0.4);color:#B91C1C;">Eksik Belge: ' + esc(cc) + " (" + esc(codeTitle(cc).split("(")[0].slice(0, 32)) + ")</span>";
       });
@@ -802,7 +883,7 @@
           (addBtn ? '<div style="margin-top:8px;">' + addBtn + "</div>" : "") +
         "</article>"
       );
-    }).join("");
+    }).join("") + paywallTail;
   }
 
   window.renderHistoricalTab = function () {
@@ -946,6 +1027,26 @@
     STATE.advisorMessages.push({ role: "user", text: txt });
     renderAdvisorChat();
 
+    if (ENT) {
+      var chatAcc = ENT.canAccess("unlimited_ai_chat", STATE.memberRecord, STATE.featureFlag);
+      if (!chatAcc.allowed) {
+        STATE.advisorMessages.push({ role: "bot", text: chatAcc.reason });
+        renderAdvisorChat();
+        return;
+      }
+    }
+    if (STATE.fbUser && FB) {
+      var qRes = await FB.consumeAiQuota(STATE.fbUser);
+      if (STATE.memberRecord && qRes && typeof qRes.used === "number") {
+        STATE.memberRecord.ai_chat_used = qRes.used;
+      }
+      if (qRes && qRes.allowed === false) {
+        STATE.advisorMessages.push({ role: "bot", text: "Aylık ücretsiz AI sohbet kotanız doldu. Pro üyelik ile sınırsız devam edebilirsiniz." });
+        renderAdvisorChat();
+        return;
+      }
+    }
+
     var changed = await processChatProfileCommands(txt);
 
     // Opsiyonel kullanıcı API anahtarı tanımlıysa canlı LLM'e sor, yoksa veya hata verirse deterministik danışman yanıtla
@@ -1019,6 +1120,24 @@
       (DATA.evalResult.dept_osym_codes || []).concat(DATA.evalResult.cert_osym_codes || []).map(function (c) {
         return '<span class="osym-code-chip" title="' + esc(codeTitle(c)) + '">' + esc(c) + " — " + esc(codeTitle(c).slice(0, 38)) + "</span>";
       }).join("");
+
+    var np = p.notification_preferences || {};
+    var tgEl = document.getElementById("prof-telegram-id");
+    if (tgEl) tgEl.value = p.telegram_chat_id || "";
+    var n1 = document.getElementById("prof-notif-high");
+    var n2 = document.getElementById("prof-notif-weekly");
+    var n3 = document.getElementById("prof-notif-expiry");
+    if (n1) n1.checked = np.instant_high_match !== false;
+    if (n2) n2.checked = np.weekly_digest !== false;
+    if (n3) n3.checked = np.kpss_expiry_reminder !== false;
+
+    var qs = ENT ? ENT.getQuotaStatus(STATE.memberRecord, STATE.featureFlag) : { tierLabel: "Ücretsiz (Free)", unlimited: true };
+    var pbEl = document.getElementById("prof-plan-badge");
+    if (pbEl) {
+      pbEl.textContent = qs.tierLabel + (qs.unlimited ? " (Tüm Özellikler Açık)" : (" • AI Kota: " + qs.used + "/" + qs.quota));
+    }
+    var refEl = document.getElementById("prof-ref-code");
+    if (refEl) refEl.textContent = (STATE.memberRecord && STATE.memberRecord.referral_code) || "Üye Girişinde Oluşur";
   }
 
   window.profToggleCert = function (code) {
@@ -1051,6 +1170,15 @@
     p.cert_osym_codes = Array.from(new Set((p.cert_osym_codes || []).concat(extraCerts)));
     p.birth_year = parseInt(document.getElementById("prof-birth").value, 10) || 1999;
 
+    var tgEl = document.getElementById("prof-telegram-id");
+    if (tgEl) p.telegram_chat_id = tgEl.value.trim();
+    p.notification_preferences = {
+      instant_high_match: document.getElementById("prof-notif-high")?.checked !== false,
+      weekly_digest: document.getElementById("prof-notif-weekly")?.checked !== false,
+      kpss_expiry_reminder: document.getElementById("prof-notif-expiry")?.checked !== false
+    };
+    if (!p.consent_accepted_at) p.consent_accepted_at = new Date().toISOString();
+
     var cStr = document.getElementById("prof-cities").value;
     p.preferred_cities = cStr.split(",").map(function (x) { return x.trim(); }).filter(Boolean);
     if (!p.preferred_cities.length) p.preferred_cities = ["Türkiye Geneli"];
@@ -1059,6 +1187,60 @@
     await syncProfileToCloud(false);
     renderDashboard();
     showToast("Aday Profili & Kariyer Dosyan güncellendi!");
+  };
+
+  window.copyReferralLink = function () {
+    var code = (STATE.memberRecord && STATE.memberRecord.referral_code) || "KPR";
+    var url = "https://kamupersonelrehberiniz.me/kariyer-robotu/?ref=" + encodeURIComponent(code);
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(url).then(function () {
+        showToast("Davet bağlantın kopyalandı!");
+      }).catch(function () {});
+    }
+  };
+
+  window.robotDeleteAccount = async function () {
+    if (!STATE.fbUser || !FB) return;
+    if (!confirm("KVKK Silme Talebi: Tüm kariyer profiliniz, KPSS/sertifika verileriniz ve Firebase hesabınız kalıcı olarak silinecektir. Onaylıyor musunuz?")) return;
+    if (!confirm("Bu işlem geri alınamaz. Hesabınızı kalıcı olarak silmek istediğinize emin misiniz?")) return;
+    try {
+      await FB.deleteMemberSelf(STATE.fbUser);
+      localStorage.removeItem(PROFILE_LS_KEY);
+      localStorage.removeItem("kpr_career_guest");
+      STATE.fbUser = null;
+      STATE.memberRecord = null;
+      STATE.profile = createDefaultProfile();
+      renderWorkspace();
+      showToast("Hesabınız ve tüm verileriniz KVKK kapsamında kalıcı olarak silindi.");
+    } catch (err) {
+      showToast(FB.translateFirebaseError(err));
+    }
+  };
+
+  window.openFeedbackModal = function (jobId, jobTitle) {
+    document.getElementById("fb-job-id").value = jobId || "";
+    document.getElementById("fb-job-title").textContent = jobTitle || "İlan";
+    document.getElementById("fb-note").value = "";
+    document.getElementById("feedback-modal").classList.add("open");
+  };
+
+  window.closeFeedbackModal = function () {
+    document.getElementById("feedback-modal").classList.remove("open");
+  };
+
+  window.submitMatchFeedbackForm = async function () {
+    if (!FB) return;
+    var jobId = document.getElementById("fb-job-id").value;
+    var jobTitle = document.getElementById("fb-job-title").textContent;
+    var reason = document.getElementById("fb-reason").value;
+    var note = document.getElementById("fb-note").value.trim();
+    try {
+      await FB.submitMatchFeedback(STATE.fbUser, { job_id: jobId, job_title: jobTitle, reason: reason, note: note });
+      closeFeedbackModal();
+      showToast("Geri bildiriminiz yönetici incelemesine iletildi. Teşekkürler!");
+    } catch (err) {
+      showToast("Bildirim gönderilemedi: " + err.message);
+    }
   };
 
   window.exportProfileJson = function () {
@@ -1182,11 +1364,26 @@
   async function boot() {
     loadLocalState();
     var params = new URLSearchParams(window.location.search);
+    var refParam = (params.get("ref") || "").trim();
+    if (refParam) {
+      try { localStorage.setItem("kpr_referred_by", refParam.slice(0, 32)); } catch (e) {}
+    }
     var previewExp = 0;
     try { previewExp = parseInt(localStorage.getItem("kpr_patron_preview_exp") || "0", 10); } catch (e) {}
     STATE.isPatronPreview =
       params.get("preview") === "patron" &&
       (Boolean(sessionStorage.getItem("kpr_patron_auth")) || previewExp > Date.now());
+
+    if (FB) {
+      var inApp = FB.detectInAppBrowser();
+      var inAppEl = document.getElementById("inapp-browser-banner");
+      if (inApp.isInApp && inAppEl) {
+        inAppEl.style.display = "block";
+        var nmEl = document.getElementById("inapp-browser-name");
+        if (nmEl) nmEl.textContent = inApp.label;
+      }
+      await FB.consumeRedirectResult();
+    }
 
     try {
       var res = await Promise.all([

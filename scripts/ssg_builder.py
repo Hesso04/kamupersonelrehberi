@@ -413,20 +413,21 @@ def build_static_core_pages(website_dir: Path) -> List[Tuple[str, str, str]]:
     <section class="page-hero-card apple-glass">
       <span class="page-kicker">KVKK & ÇEREZ POLİTİKASI</span>
       <h1 class="page-h1">Gizlilik Politikası ve Kişisel Verilerin Korunması</h1>
-      <p class="page-lead">Son Güncelleme: 20 Kasım 2026. Ziyaretçilerimizin gizliliğine saygı duyuyor, 6698 sayılı KVKK ve Google yayıncı politikalarına tam uyum sağlıyoruz.</p>
+      <p class="page-lead">Son Güncelleme: 24 Kasım 2026. Ziyaretçilerimizin gizliliğine saygı duyuyor, 6698 sayılı KVKK ve Google yayıncı politikalarına tam uyum sağlıyoruz.</p>
     </section>
     <article class="article-body-card apple-glass prose">
       <h2>1. Toplanan Veriler ve Kullanım Amacı</h2>
-      <p><strong>kamupersonelrehberiniz.me</strong> ziyaretçilerinden üyelik, T.C. kimlik numarası, telefon veya ödeme bilgisi talep etmez. Sitemizi ziyaret ettiğinizde yalnızca hizmet kalitesini artırmak ve site güvenliğini sağlamak amacıyla anonim teknik veriler (tarayıcı türü, cihaz ekran boyutu, ziyaret edilen sayfa, tema tercihi) işlenebilir.</p>
+      <p><strong>kamupersonelrehberiniz.me</strong> ana kamu ilan ve haber portalı herhangi bir zorunlu üyelik gerektirmez; ziyaretçilerinden T.C. kimlik numarası talep etmez. Standart gezinmede yalnızca hizmet kalitesini ve güvenliği sağlamak amacıyla anonim teknik veriler (tarayıcı türü, ekran boyutu, ziyaret edilen sayfa, tema tercihi) işlenebilir.</p>
+      <p>İsteğe bağlı olarak kullanabileceğiniz <strong>Kamu Atama ve Kariyer Rehber Robotu</strong> modülüne üye olmanız halinde; Firebase Authentication (Google ile Giriş veya E-posta/Şifre) aracılığıyla adınız, e-posta adresiniz ve sohbet akışında kendi açık rızanızla paylaştığınız öğrenim düzeyi, mezuniyet bölümü, KPSS/YDS puanı, sınav tarihi, sertifika kodları ve şehir tercihleri yalnızca size özel ÖSYM kadro eşleştirmesi ve atama stratejisi üretmek amacıyla güvenli bulut veritabanında saklanır. İleride ücretli abonelik sunulması durumunda kredi/banka kartı bilgileriniz sitemizde kesinlikle tutulmaz; tüm tahsilat işlemleri BDDK lisanslı ödeme kuruluşları (Shopier / PayTR vb.) üzerinden yürütülür ve yalnızca abonelik referans kimliği kaydedilir.</p>
       <h2>2. Çerezler (Cookies) ve Yerel Depolama</h2>
-      <p>Sitemizde açık/koyu tema tercihinizi ve çerez onay durumunuzu hatırlamak için tarayıcı yerel depolaması (localStorage) kullanılmaktadır. Tarayıcı ayarlarınızdan çerezleri dilediğiniz zaman silebilir veya engelleyebilirsiniz.</p>
+      <p>Sitemizde açık/koyu tema tercihinizi, çerez onay durumunuzu ve (misafir modunu seçtiyseniz) kariyer profil taslağınızı hatırlamak için tarayıcı yerel depolaması (localStorage) kullanılmaktadır. Tarayıcı ayarlarınızdan çerezleri dilediğiniz zaman silebilir veya engelleyebilirsiniz.</p>
       <h2>3. Üçüncü Taraf Reklamları ve Google AdSense</h2>
       <p>Sitemizde reklam hizmetleri sunmak amacıyla <strong>Google AdSense</strong> kullanılabilir. Google dahil üçüncü taraf satıcılar, kullanıcının bu web sitesine veya diğer web sitelerine yaptığı önceki ziyaretlere dayalı olarak reklam yayınlamak için çerezler (DART çerezi dahil) kullanır.</p>
       <p>Kullanıcılar, <a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer">Google Reklam Ayarları</a> sayfasını ziyaret ederek kişiselleştirilmiş reklamcılığı devre dışı bırakabilirler.</p>
       <h2>4. Dış Bağlantılar</h2>
       <p>İlan ve haber sayfalarımızda T.C. Resmi Gazete, Kariyer Kapısı, İŞKUR ve ilgili bakanlıkların resmi internet sitelerine yönlendiren dış bağlantılar yer almaktadır. Bu dış sitelerin gizlilik uygulamalarından ilgili kurumlar sorumludur.</p>
-      <h2>5. KVKK Kapsamındaki Haklarınız</h2>
-      <p>6698 sayılı Kişisel Verilerin Korunması Kanunu’nun 11. maddesi kapsamındaki tüm bilgi ve silme talepleriniz için <a href="/iletisim/">İletişim</a> sayfamız üzerinden bize ulaşabilirsiniz.</p>
+      <h2>5. KVKK Kapsamındaki Haklarınız ve Verilerinizi Silme</h2>
+      <p>6698 sayılı Kişisel Verilerin Korunması Kanunu’nun 11. maddesi uyarınca verilerinize erişme, düzeltme ve kalıcı olarak silinmesini isteme hakkına sahipsiniz. Kayıtlı üyelerimiz <strong>Kariyer Robotu &rarr; Aday Profili &amp; Kariyer Dosyası</strong> sekmesindeki <em>&ldquo;Hesabımı ve Verilerimi Kalıcı Olarak Sil&rdquo;</em> butonuyla tüm bulut kayıtlarını anında silebilir veya diğer tüm talepleriniz için <a href="/iletisim/">İletişim</a> sayfamız üzerinden bize ulaşabilirsiniz.</p>
     </article>
     """
     write_html(

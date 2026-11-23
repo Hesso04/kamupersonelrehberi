@@ -8,6 +8,12 @@
   var GENERIC_EDU_CODE = { ortaogretim: "2001", onlisans: "3001", lisans: "4001" };
   var EDU_TO_SCORE_TYPE = { ortaogretim: "P94", onlisans: "P93", lisans: "P3" };
   var YDS_LEVEL_ORDER = { "": 0, D: 1, C: 2, B: 3, A: 4 };
+  var EXAM_TRACK_REGISTRY = {
+    KPSS_B: { label: "KPSS B Grubu (P3 / P93 / P94)", active: true, validity_days: 730, score_types: ["P3", "P93", "P94"] },
+    EKPSS: { label: "Engelli Kamu Personeli Seçme Sınavı (EKPSS)", active: false, validity_days: 1460, score_types: ["EKPSS_L", "EKPSS_OL", "EKPSS_O"] },
+    YDS_SPECIAL: { label: "YDS / YÖKDİL Özel Uzmanlık & Bilişim", active: true, validity_days: 1825, score_types: ["YDS", "YOKDIL"] },
+    DUS_TUS: { label: "TUS / DUS Sağlık Uzmanlık Atamaları", active: false, validity_days: 730, score_types: ["TUS", "DUS"] }
+  };
 
   function normalizeTr(text) {
     return String(text || "")
@@ -291,12 +297,33 @@
     var highCnt = ctx.activeMatches.filter(function (m) { return m.probability === "Yüksek"; }).length;
     longTerm.push("Şu an " + ctx.activeMatches.length + " güncel ilana (" + highCnt + " Yüksek olasılık) ve " + ctx.histMatches.length + " geçmiş kadro referansına uygunsunuz.");
 
+    var fallbacks = [];
+    if (ctx.activeMatches.length < 5 || ctx.userScore === null || ctx.userScore < 70) {
+      fallbacks.push({
+        channel: "İŞKUR Sürekli İşçi & Noter Kurası",
+        title: "KPSS Şartsız Sağlık Bakanlığı / OGM / MEB Kuraları",
+        desc: "KPSS puanından bağımsız olarak ikamet ve kura şartıyla yılda 35.000+ sürekli işçi alımı yapılır."
+      });
+      fallbacks.push({
+        channel: "4/B Sözleşmeli Destek & Güvenlik",
+        title: "Üniversite ve KYK 4/B İlanları",
+        desc: "6225 (Bilgisayar), 6217 (ÖGG) ve 6519/6555 (Ehliyet+SRC) belgeleriyle taban puanlar 60–72 bandına iner."
+      });
+      fallbacks.push({
+        channel: "Hızlı Sertifika Kazanım Planı",
+        title: "6225 Bilgisayar Sertifikası veya 6217 ÖGG Kimliği",
+        desc: "4–5 haftada alabileceğiniz resmi belgelerle puanınız sınırda olsa bile özel nitelikli alımlarda avantaj elde edin."
+      });
+    }
+
     return {
       tier_title: tier,
       steps_30d: immediate,
       steps_90d: medium.length ? medium : ["Sektörel ÖSYM nitelik kodlarınıza uygun 4/B kurum ilanlarını haftalık takip edin."],
       steps_180d: longTerm,
-      target_channels: ["ÖSYM Merkezi Tercih", "Kariyer Kapısı (4/B)", "Üniversite 4/B İlanları", "İŞKUR Kamu / Noter Kurası"]
+      target_channels: ["ÖSYM Merkezi Tercih", "Kariyer Kapısı (4/B)", "Üniversite 4/B İlanları", "İŞKUR Kamu / Noter Kurası"],
+      fallback_recommendations: fallbacks,
+      exam_tracks: EXAM_TRACK_REGISTRY
     };
   }
 
@@ -467,6 +494,7 @@
   }
 
   var api = {
+    EXAM_TRACK_REGISTRY: EXAM_TRACK_REGISTRY,
     normalizeTr: normalizeTr,
     ydsScoreToLevel: ydsScoreToLevel,
     mapTextToOsymCodes: mapTextToOsymCodes,

@@ -15,8 +15,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/portal.css?v=8.4.0">
-  <link rel="stylesheet" href="/assets/css/career-robot.css?v=1.0.0">
+  <link rel="stylesheet" href="/assets/css/portal.css?v=8.5.0">
+  <link rel="stylesheet" href="/assets/css/career-robot.css?v=2.0.0">
 
   <script>
     (function(){
@@ -126,6 +126,13 @@
       <!-- 1. GİRİŞ / KAYIT / GOOGLE AUTH / MİSAFİR EKRANI -->
       <section class="robot-auth-card" id="robot-auth-view" style="display:none;">
         <div>
+          <div class="inapp-browser-banner" id="inapp-browser-banner" style="display:none;">
+            <div><strong>Uygulama İçi Tarayıcı Algılandı (<span id="inapp-browser-name">Instagram/Telegram</span>):</strong> Google güvenli girişi bu tarayıcılarda pop-up'ı engelleyebilir. Aşağıdan linki kopyalayıp <strong>Chrome/Safari</strong>'de açabilir veya doğrudan <strong>E-posta ile devam</strong> edebilirsiniz.</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+              <button type="button" class="btn-robot-secondary" style="font-size:0.78rem;padding:6px 10px;" onclick="robotCopyCurrentUrl()">Bağlantıyı Kopyala</button>
+            </div>
+          </div>
+
           <button type="button" class="btn-robot-secondary" id="google-signin-btn" onclick="robotGoogleSignIn()" style="width:100%;margin-bottom:14px;padding:11px 16px;font-weight:700;">
             <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/><path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/></svg>
             <span>Google ile Hızlı Giriş Yap</span>
@@ -149,6 +156,12 @@
             <div class="robot-field">
               <label for="auth-password">Şifre (En az 6 karakter)</label>
               <input type="password" id="auth-password" class="robot-input" placeholder="••••••••" minlength="6" required>
+            </div>
+            <div class="kvkk-consent-box">
+              <label>
+                <input type="checkbox" id="kvkk-consent-chk" style="margin-top:3px;" checked>
+                <span><a href="/gizlilik-politikasi/" target="_blank" rel="noopener noreferrer" style="color:var(--brand-link);text-decoration:underline;">KVKK Aydınlatma Metni</a> ve Gizlilik Politikasını okudum; öğrenim, KPSS ve sertifika bilgilerimin yalnızca kişiye özel atama analizi amacıyla işlenmesine açık rıza veriyorum.</span>
+              </label>
             </div>
             <button type="submit" class="btn-robot-primary" id="auth-submit-btn" style="width:100%;">Giriş Yap</button>
           </form>
@@ -195,6 +208,15 @@
 
       <!-- 3. KULLANICI KARİYER PANELİ (5 SEKME) -->
       <section id="robot-dashboard-view" style="display:none;">
+        <div class="print-watermark-head">
+          <strong>Kamu Personel Rehberi — Kişisel Atama &amp; Kariyer Raporu</strong> | <span id="print-report-date"></span> | kamupersonelrehberiniz.me/kariyer-robotu/
+        </div>
+
+        <div class="guest-convert-banner" id="guest-convert-banner" style="display:none;">
+          <div>💾 <strong>Analizin hazır!</strong> Girdiğin KPSS, bölüm ve sertifika verilerini kaybetmemek ve yeni eşleşen ilanlardan haberdar olmak için hesabına bağla.</div>
+          <button type="button" class="btn-robot-primary" style="font-size:0.8rem;padding:7px 14px;" onclick="robotOpenAuthView()">1 Tıkla Buluta Bağla &amp; Kaydet →</button>
+        </div>
+
         <div class="new-match-alert" id="new-match-alert" style="display:none;">
           <div>🎯 Profilinizle yüksek oranda eşleşen <strong id="new-match-count">0</strong> yeni güncel kamu ilanı sisteme eklendi!</div>
           <button type="button" class="btn-robot-secondary" style="padding:6px 12px;font-size:0.78rem;" onclick="acknowledgeNewMatches()">İnceledim</button>
@@ -317,6 +339,23 @@
               <div class="osym-chip-list" id="prof-osym-chips"></div>
             </div>
 
+            <div class="profile-section-card">
+              <h3>Bildirimler, Telegram &amp; Arkadaş Davet Bağlantısı</h3>
+              <div class="profile-edit-grid" style="margin-bottom:10px;">
+                <div class="robot-field"><label for="prof-telegram-id">Telegram Chat ID / Kullanıcı Adı (Opsiyonel)</label><input type="text" id="prof-telegram-id" class="robot-input" placeholder="Örn: @kullaniciadi veya 123456789"></div>
+                <div class="robot-field"><label>Üyelik &amp; Kota Durumu</label><div class="robot-input" id="prof-plan-badge" style="background:var(--bg-subtle);font-weight:700;">Ücretsiz (Free)</div></div>
+              </div>
+              <div style="display:grid;gap:8px;font-size:0.86rem;margin-bottom:14px;">
+                <label style="display:flex;gap:8px;align-items:center;"><input type="checkbox" id="prof-notif-high" checked> Yüksek eşleşmeli yeni ilan bildirimi</label>
+                <label style="display:flex;gap:8px;align-items:center;"><input type="checkbox" id="prof-notif-weekly" checked> Haftalık atama &amp; fırsat özeti</label>
+                <label style="display:flex;gap:8px;align-items:center;"><input type="checkbox" id="prof-notif-expiry" checked> KPSS 2 yıllık süre bitimi hatırlatıcısı</label>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-top:10px;border-top:1px solid var(--border-color);">
+                <span style="font-size:0.82rem;color:var(--text-secondary);">Davet Kodun: <strong id="prof-ref-code">-</strong></span>
+                <button type="button" class="btn-robot-secondary" style="padding:6px 12px;font-size:0.78rem;" onclick="copyReferralLink()">Davet Bağlantısını Kopyala</button>
+              </div>
+            </div>
+
             <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;">
               <div style="display:flex;flex-wrap:wrap;gap:10px;">
                 <button type="submit" class="btn-robot-primary">Değişiklikleri Kaydet &amp; Yeniden Analiz Et</button>
@@ -325,13 +364,52 @@
               <div style="display:flex;flex-wrap:wrap;gap:10px;">
                 <button type="button" class="btn-robot-secondary" onclick="window.print()">Kariyer Raporu Yazdır</button>
                 <button type="button" class="btn-robot-secondary" onclick="exportProfileJson()">JSON İndir</button>
+                <button type="button" class="btn-robot-danger" id="prof-delete-btn" onclick="robotDeleteAccount()" style="display:none;">Hesabımı ve Verilerimi Sil</button>
               </div>
             </div>
           </form>
         </div>
+
+        <div class="print-watermark-foot">
+          Kamu Personel Rehberi (https://kamupersonelrehberiniz.me/kariyer-robotu/) • ÖSYM Nitelik Kodları ve Resmi Kılavuz Verileriyle Hazırlanmıştır.
+        </div>
       </section>
     </div>
   </main>
+
+  <!-- EŞLEŞME HATA BİLDİRİM MODALI -->
+  <div class="portal-modal-backdrop" id="feedback-modal" role="dialog" aria-modal="true">
+    <div class="portal-modal-dialog" style="max-width:460px;">
+      <div class="portal-modal-head">
+        <div>
+          <div style="font-size:0.74rem;font-weight:800;color:var(--brand-link);">EŞLEŞME KALİTE BİLDİRİMİ</div>
+          <h3 style="font-size:1.05rem;font-weight:800;margin-top:2px;" id="fb-job-title">İlan</h3>
+        </div>
+        <button type="button" onclick="closeFeedbackModal()" class="modal-close-btn" aria-label="Kapat">&times;</button>
+      </div>
+      <div class="portal-modal-body">
+        <input type="hidden" id="fb-job-id">
+        <div class="robot-field">
+          <label for="fb-reason">Hata Türü</label>
+          <select id="fb-reason" class="robot-select">
+            <option value="ÖSYM Bölüm / Nitelik Kodu Hatası">ÖSYM Bölüm / Nitelik Kodu Hatası</option>
+            <option value="KPSS Puan Türü veya Baraj Hatası">KPSS Puan Türü veya Baraj Hatası</option>
+            <option value="Süresi Dolmuş / İptal İlan">Süresi Dolmuş / İptal İlan</option>
+            <option value="Eksik Sertifika / Şart">Eksik Sertifika / Şart</option>
+            <option value="Diğer">Diğer</option>
+          </select>
+        </div>
+        <div class="robot-field">
+          <label for="fb-note">Kısa Açıklama (Opsiyonel)</label>
+          <textarea id="fb-note" class="robot-textarea" style="min-height:80px;" placeholder="Örn: İlanda 6225 belgesi şartı da yer alıyor..."></textarea>
+        </div>
+      </div>
+      <div class="portal-modal-foot">
+        <button type="button" class="btn-robot-secondary" onclick="closeFeedbackModal()">Vazgeç</button>
+        <button type="button" class="btn-robot-primary" onclick="submitMatchFeedbackForm()">Bildirimi Gönder</button>
+      </div>
+    </div>
+  </div>
 
   <div id="robot-toast" style="position:fixed;bottom:84px;right:18px;background:var(--brand-navy);color:#FFFFFF;padding:10px 16px;border-radius:8px;font-size:0.84rem;font-weight:700;z-index:999;display:none;box-shadow:0 10px 24px rgba(0,0,0,0.28);"></div>
 
@@ -391,8 +469,9 @@
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-  <script src="/assets/js/firebase_client.js?v=1.0.0"></script>
-  <script src="/assets/js/career_engine.js?v=1.0.0"></script>
-  <script src="/assets/js/career_robot_app.js?v=2.0.1"></script>
+  <script src="/assets/js/firebase_client.js?v=2.0.0"></script>
+  <script src="/assets/js/career_entitlements.js?v=1.0.0"></script>
+  <script src="/assets/js/career_engine.js?v=2.0.0"></script>
+  <script src="/assets/js/career_robot_app.js?v=3.0.0"></script>
 </body>
 </html>
