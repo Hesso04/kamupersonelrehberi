@@ -786,7 +786,7 @@
             <div class="card-sub">Buradan yaptığınız Aktif/Pasif değişikliği canlı sitede anında geçerli olur (GitHub deploy beklemez).</div>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <a href="/kariyer-robotu/?preview=patron" target="_blank" rel="noopener noreferrer" class="btn-outline btn-sm">Yönetici Önizlemesi ↗</a>
+            <a href="/kariyer-robotu/?preview=patron" target="_blank" rel="noopener noreferrer" onclick="try{localStorage.setItem('kpr_patron_preview_exp',String(Date.now()+12*3600*1000));}catch(e){}" class="btn-outline btn-sm">Yönetici Önizlemesi ↗</a>
             <a href="https://console.firebase.google.com/project/kamurehberiniz/authentication/providers" target="_blank" rel="noopener noreferrer" class="btn-outline btn-sm">Firebase Auth ↗</a>
           </div>
         </div>
@@ -896,6 +896,7 @@
       const p = await _digest(document.getElementById('patron-password').value.trim());
       if (u === _AUTH_U && p === _AUTH_K) {
         sessionStorage.setItem('kpr_patron_auth', 'token_' + p.slice(0, 16));
+        try { localStorage.setItem('kpr_patron_preview_exp', String(Date.now() + 12 * 3600 * 1000)); } catch(e){}
         document.getElementById('login-overlay').style.display = 'none';
         initPanel();
       } else {
@@ -906,7 +907,11 @@
 
     document.getElementById('patron-username').addEventListener('keydown', e => { if (e.key === 'Enter') document.getElementById('patron-password').focus(); });
     document.getElementById('patron-password').addEventListener('keydown', e => { if (e.key === 'Enter') checkAuth(); });
-    function logout() { sessionStorage.removeItem('kpr_patron_auth'); location.reload(); }
+    function logout() {
+      sessionStorage.removeItem('kpr_patron_auth');
+      try { localStorage.removeItem('kpr_patron_preview_exp'); } catch(e){}
+      location.reload();
+    }
 
     const TITLES = {
       'tab-overview': ['Genel Bakış', 'Gerçek zamanlı Supabase analitik, trafik ve dönüşüm metrikleri'],

@@ -1182,7 +1182,11 @@
   async function boot() {
     loadLocalState();
     var params = new URLSearchParams(window.location.search);
-    STATE.isPatronPreview = params.get("preview") === "patron" && Boolean(sessionStorage.getItem("kpr_patron_auth"));
+    var previewExp = 0;
+    try { previewExp = parseInt(localStorage.getItem("kpr_patron_preview_exp") || "0", 10); } catch (e) {}
+    STATE.isPatronPreview =
+      params.get("preview") === "patron" &&
+      (Boolean(sessionStorage.getItem("kpr_patron_auth")) || previewExp > Date.now());
 
     try {
       var res = await Promise.all([
