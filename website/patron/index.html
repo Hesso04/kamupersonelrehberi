@@ -774,7 +774,7 @@
     let trendChart = null, refChart = null;
     let ghPollTimer = null;
 
-    const esc = s => String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    const esc = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 
     function toast(msg) {
       const t = document.getElementById('toast');

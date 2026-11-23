@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-11-23T17:04:29.852424+00:00",
-  "generated_at_tr": "23.11.2026 17:04",
-  "schedule": "Günde 3 kez otomatik (09:00 / 14:00 / 19:00 TSİ — GitHub Actions)",
+  "generated_at": "2026-11-23T20:23:37.458894+00:00",
+  "generated_at_tr": "23.11.2026 23:23 TSİ",
+  "schedule": "Günde 3 kez otomatik (09:17 / 14:17 / 19:17 TSİ — GitHub Actions)",
   "agents": [
     {
       "id": "fetcher",
@@ -65,7 +65,7 @@
       "last_run": "2026-11-23T17:04:29.795434+00:00",
       "metrics": {
         "Statik Sayfa (Sitemap)": 116,
-        "Aktif İlan": 1534,
+        "Aktif İlan": 351,
         "Brifing Modeli": "nemotron-3-ultra-550b-a55b"
       }
     }

@@ -112,9 +112,11 @@ def summarize_metrics(events: List[Dict[str, Any]]) -> Dict[str, Any]:
     news_meta = {}
     if jobs_path.exists():
         jd = json.loads(jobs_path.read_text(encoding="utf-8"))
+        open_jobs = [j for j in jd.get("jobs", []) if not j.get("is_cancellation") and j.get("status") != "SÜRESİ DOLDU"]
         jobs_meta = {
-            "total_jobs": len(jd.get("jobs", [])),
-            "total_quota": jd.get("meta", {}).get("total_quota", 0),
+            "total_jobs": len(open_jobs),
+            "total_archive_jobs": len(jd.get("jobs", [])),
+            "total_quota": jd.get("meta", {}).get("total_quotas") or jd.get("meta", {}).get("total_quota", 0),
             "generated_at": jd.get("meta", {}).get("generated_at", ""),
         }
     if news_path.exists():
@@ -213,9 +215,11 @@ def run_briefing() -> None:
     metrics = summarize_metrics(events)
     ai_report = generate_nvidia_briefing(metrics)
 
+    now_utc = datetime.now(timezone.utc)
+    tr_tz = timezone(timedelta(hours=3))
     payload = {
-        "generated_at": datetime.now(timezone.utc).isoformat(),
-        "generated_at_tr": datetime.now().strftime("%d.%m.%Y %H:%M"),
+        "generated_at": now_utc.isoformat(),
+        "generated_at_tr": now_utc.astimezone(tr_tz).strftime("%d.%m.%Y %H:%M TSİ"),
         "model": ai_report.get("model", "nvidia/nemotron-3-ultra-550b-a55b"),
         "briefing": ai_report,
         "snapshot": metrics,

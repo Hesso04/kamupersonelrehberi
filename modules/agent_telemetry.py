@@ -10,9 +10,11 @@ Sıfır sahte veri.
 import json
 import re
 import sys
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Dict, List
+
+TR_TZ = timezone(timedelta(hours=3))
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 if str(ROOT_DIR) not in sys.path:
@@ -45,7 +47,10 @@ def build_agent_telemetry() -> Dict[str, Any]:
     raw_list = raw_news.get("news", [])
     articles = editorial.get("articles", [])
     ed_meta = editorial.get("meta", {})
-    jobs_list = [j for j in jobs.get("jobs", []) if not j.get("is_cancellation")]
+    jobs_list = [
+        j for j in jobs.get("jobs", [])
+        if not j.get("is_cancellation") and j.get("status") != "SÜRESİ DOLDU"
+    ]
 
     # Benzersiz kaynak URL sayısı (Muhabir Ajanı tekilleştirme verisi)
     unique_urls = len({(x.get("source_url") or "").strip() for x in raw_list if x.get("source_url")})
@@ -153,10 +158,11 @@ def build_agent_telemetry() -> Dict[str, Any]:
         for a in articles[:20]
     ]
 
+    now_utc = datetime.now(timezone.utc)
     payload = {
-        "generated_at": datetime.now(timezone.utc).isoformat(),
-        "generated_at_tr": datetime.now().strftime("%d.%m.%Y %H:%M"),
-        "schedule": "Günde 3 kez otomatik (09:00 / 14:00 / 19:00 TSİ — GitHub Actions)",
+        "generated_at": now_utc.isoformat(),
+        "generated_at_tr": now_utc.astimezone(TR_TZ).strftime("%d.%m.%Y %H:%M TSİ"),
+        "schedule": "Günde 3 kez otomatik (09:17 / 14:17 / 19:17 TSİ — GitHub Actions)",
         "agents": agents,
         "recent_outputs": recent_outputs,
     }

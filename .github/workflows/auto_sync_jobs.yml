@@ -2,8 +2,9 @@ name: Kamu Personel Rehberi - Otonom Ajan Tarama ve Yayın Merkezi
 
 on:
   schedule:
-    # Türkiye Saatiyle günde 3 kez (Sabah 09:00, Öğlen 14:00, Akşam 19:00 TSİ -> UTC 6, 11, 16)
-    - cron: '0 6,11,16 * * *'
+    # Türkiye Saatiyle günde 3 kez (09:17, 14:17, 19:17 TSİ -> UTC 6, 11, 16)
+    # Not: :00 yerine :17 dakikası GitHub Actions kuyruk düşürmelerini önler.
+    - cron: '17 6,11,16 * * *'
   workflow_dispatch:
     inputs:
       mode:
@@ -66,31 +67,57 @@ jobs:
           CUSTOM_CATEGORY: ${{ github.event.inputs.custom_category || 'RESMI_HABER' }}
         run: |
           echo "=== Çalışma Modu: $RUN_MODE ==="
+          echo "## Otonom Ajan Çalışma Özeti (\`$RUN_MODE\`)" >> "$GITHUB_STEP_SUMMARY"
+          echo "| Ajan / Adım | Durum |" >> "$GITHUB_STEP_SUMMARY"
+          echo "|---|---|" >> "$GITHUB_STEP_SUMMARY"
+
+          CRITICAL_FAIL=0
+          run_step() {
+            local label="$1"
+            local critical="$2"
+            shift 2
+            echo ">>> Başlıyor: $label"
+            if "$@"; then
+              echo "✅ Başarılı: $label"
+              echo "| $label | ✅ Başarılı |" >> "$GITHUB_STEP_SUMMARY"
+            else
+              local rc=$?
+              echo "⚠️ Hata ($rc): $label"
+              echo "| $label | ⚠️ Hata (kod: $rc) |" >> "$GITHUB_STEP_SUMMARY"
+              if [ "$critical" = "1" ]; then CRITICAL_FAIL=1; fi
+            fi
+          }
+
           if [ "$RUN_MODE" = "full_sync" ]; then
-            python scrapers/official_news.py || true
-            python scrapers/manager.py || true
-            python scripts/export_website_data.py || true
-            python modules/editorial_pipeline.py || true
-            python scripts/ssg_builder.py || true
-            python modules/patron_ai_briefing.py || true
-            python modules/agent_telemetry.py || true
+            run_step "Resmi Haber Tarayıcı" 0 python scrapers/official_news.py
+            run_step "İlan Tarayıcı (6 Kaynak)" 0 python scrapers/manager.py
+            run_step "JSON Veri İhracı" 1 python scripts/export_website_data.py
+            run_step "AI Editör & Görsel Ajanı" 0 python modules/editorial_pipeline.py
+            run_step "SSG Statik Site Derleyici" 1 python scripts/ssg_builder.py
+            run_step "NVIDIA Yönetici Brifingi" 0 python modules/patron_ai_briefing.py
+            run_step "Ajan Telemetri Raporu" 0 python modules/agent_telemetry.py
           elif [ "$RUN_MODE" = "editorial_only" ]; then
-            python modules/editorial_pipeline.py || true
-            python scripts/ssg_builder.py || true
-            python modules/agent_telemetry.py || true
+            run_step "AI Editör & Görsel Ajanı" 0 python modules/editorial_pipeline.py
+            run_step "SSG Statik Site Derleyici" 1 python scripts/ssg_builder.py
+            run_step "Ajan Telemetri Raporu" 0 python modules/agent_telemetry.py
           elif [ "$RUN_MODE" = "rebuild_covers" ]; then
-            python modules/editorial_pipeline.py --repair-existing --rebuild-covers || true
-            python scripts/ssg_builder.py --rebuild-covers || true
-            python modules/agent_telemetry.py || true
+            run_step "Kapak Yenileme (Haberler)" 0 python modules/editorial_pipeline.py --repair-existing --rebuild-covers
+            run_step "Kapak Yenileme (SSG/Rehber)" 1 python scripts/ssg_builder.py --rebuild-covers
+            run_step "Ajan Telemetri Raporu" 0 python modules/agent_telemetry.py
           elif [ "$RUN_MODE" = "custom_article" ]; then
             if [ -n "$CUSTOM_TOPIC" ]; then
-              python modules/editorial_pipeline.py --custom-topic "$CUSTOM_TOPIC" --custom-category "$CUSTOM_CATEGORY" || true
-              python scripts/ssg_builder.py || true
+              run_step "Özel AI Makale Üretimi" 0 python modules/editorial_pipeline.py --custom-topic "$CUSTOM_TOPIC" --custom-category "$CUSTOM_CATEGORY"
+              run_step "SSG Statik Site Derleyici" 1 python scripts/ssg_builder.py
             fi
-            python modules/agent_telemetry.py || true
+            run_step "Ajan Telemetri Raporu" 0 python modules/agent_telemetry.py
           elif [ "$RUN_MODE" = "briefing_only" ]; then
-            python modules/patron_ai_briefing.py || true
-            python modules/agent_telemetry.py || true
+            run_step "NVIDIA Yönetici Brifingi" 0 python modules/patron_ai_briefing.py
+            run_step "Ajan Telemetri Raporu" 0 python modules/agent_telemetry.py
+          fi
+
+          if [ "$CRITICAL_FAIL" = "1" ]; then
+            echo "❌ Kritik yayın adımı başarısız oldu."
+            exit 1
           fi
 
       - name: Değişiklikleri GitHub Pages & Repoya Pushla

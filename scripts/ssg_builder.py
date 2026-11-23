@@ -1128,7 +1128,7 @@ def sync_website_to_docs(website_dir: Path, docs_dir: Path) -> None:
     """Yeni üretilen tüm SSG klasörlerini ve dosyalarını docs/ içine senkronize eder."""
     dirs_to_sync = [
         "hakkimizda", "iletisim", "gizlilik-politikasi", "kullanim-kosullari",
-        "sss", "araclar", "rehber", "haberler", "haber", "ilan",
+        "sss", "araclar", "rehber", "haberler", "haber", "ilan", "patron",
         "assets/css", "assets/js", "assets/img", "data",
     ]
     for rel in dirs_to_sync:

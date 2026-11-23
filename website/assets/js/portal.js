@@ -44,6 +44,7 @@
   }
 
   var ALL_JOBS = [];
+  var ARCHIVE_JOBS = [];
   var FILTERED_JOBS = [];
   var SHOWN_COUNT = 24;
   var ACTIVE_CAT = "all";
@@ -267,7 +268,8 @@
   function applyFilters(resetCount) {
     if (resetCount) SHOWN_COUNT = 24;
     var q = norm(SEARCH_QUERY);
-    FILTERED_JOBS = ALL_JOBS.filter(function (job) {
+    var pool = (ACTIVE_SORT === "archive") ? ARCHIVE_JOBS : ALL_JOBS;
+    FILTERED_JOBS = pool.filter(function (job) {
       if (!matchCategory(job, ACTIVE_CAT)) return false;
       if (!matchEdu(job, ACTIVE_EDU)) return false;
       if (q) {
@@ -593,12 +595,16 @@
     fetch("/data/jobs.json")
       .then(function (r) { return r.json(); })
       .then(function (data) {
-        ALL_JOBS = (data.jobs || []).filter(function (j) { return !j.is_cancellation; });
-        ALL_JOBS.sort(function (a, b) { return (b.sort_key || 0) - (a.sort_key || 0); });
+        ARCHIVE_JOBS = (data.jobs || []).filter(function (j) { return !j.is_cancellation; });
+        ARCHIVE_JOBS.sort(function (a, b) { return (b.sort_key || 0) - (a.sort_key || 0); });
+        ALL_JOBS = ARCHIVE_JOBS.filter(function (j) { return j.status !== "SÜRESİ DOLDU"; });
+        if (!ALL_JOBS.length) ALL_JOBS = ARCHIVE_JOBS;
         var trustEl = document.getElementById("trust-meta-updated");
         if (trustEl) {
-          var qTot = (data.meta && data.meta.total_quota) ? Number(data.meta.total_quota).toLocaleString("tr-TR") + "+ Kontenjan" : "";
-          trustEl.textContent = ALL_JOBS.length.toLocaleString("tr-TR") + " Aktif İlan" + (qTot ? " • " + qTot : "");
+          var openQuota = ALL_JOBS.reduce(function (acc, j) { return acc + (Number(j.total_positions) || 0); }, 0);
+          var rawQuota = openQuota || (data.meta && (data.meta.total_quotas || data.meta.total_quota)) || 0;
+          var qTot = rawQuota ? Number(rawQuota).toLocaleString("tr-TR") + "+ Kontenjan" : "";
+          trustEl.textContent = ALL_JOBS.length.toLocaleString("tr-TR") + " Başvuruya Açık İlan" + (qTot ? " • " + qTot : "");
         }
         renderTicker(ALL_JOBS);
         updateCounters(ALL_JOBS);
