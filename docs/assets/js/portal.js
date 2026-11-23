@@ -48,6 +48,7 @@
   var SHOWN_COUNT = 24;
   var ACTIVE_CAT = "all";
   var ACTIVE_EDU = "all";
+  var ACTIVE_SORT = "newest";
   var SEARCH_QUERY = "";
 
   var TR_MONTHS = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
@@ -253,6 +254,14 @@
     eduCards.forEach(function (card) {
       card.classList.toggle("active", card.getAttribute("data-edu") === ACTIVE_EDU);
     });
+
+    // Mobil alt menüde İlanlar / KPSS'siz aktif durumunu senkronize et
+    var mobBtns = document.querySelectorAll(".mob-nav-btn[data-mob]");
+    mobBtns.forEach(function (btn) {
+      var key = btn.getAttribute("data-mob");
+      if (key === "all") btn.classList.toggle("active", ACTIVE_CAT !== "kpss_sartsiz");
+      else if (key === "kpss_sartsiz") btn.classList.toggle("active", ACTIVE_CAT === "kpss_sartsiz");
+    });
   }
 
   function applyFilters(resetCount) {
@@ -267,6 +276,13 @@
       }
       return true;
     });
+    if (ACTIVE_SORT === "quota_desc") {
+      FILTERED_JOBS.sort(function (a, b) {
+        return (Number(b.total_positions) || 0) - (Number(a.total_positions) || 0) || ((b.sort_key || 0) - (a.sort_key || 0));
+      });
+    } else {
+      FILTERED_JOBS.sort(function (a, b) { return (b.sort_key || 0) - (a.sort_key || 0); });
+    }
     syncActiveFilterUI();
     renderJobsList();
   }
@@ -274,15 +290,18 @@
   window.resetAllFilters = function () {
     ACTIVE_CAT = "all";
     ACTIVE_EDU = "all";
+    ACTIVE_SORT = "newest";
     SEARCH_QUERY = "";
     var s1 = document.getElementById("main-search-input");
     var s2 = document.getElementById("header-search-input");
     var c1 = document.getElementById("main-cat-select");
     var e1 = document.getElementById("main-edu-select");
+    var sort1 = document.getElementById("main-sort-select");
     if (s1) s1.value = "";
     if (s2) s2.value = "";
     if (c1) c1.value = "all";
     if (e1) e1.value = "all";
+    if (sort1) sort1.value = "newest";
     applyFilters(true);
   };
 
@@ -295,7 +314,11 @@
     if (lbl) lbl.textContent = FILTERED_JOBS.length.toLocaleString("tr-TR") + " aktif ilan listeleniyor";
 
     if (!FILTERED_JOBS.length) {
-      container.innerHTML = '<div style="padding:32px;text-align:center;color:var(--text-muted);">Aradığınız kriterlere uygun aktif ilan bulunamadı. Filtreleri temizleyip tekrar deneyin.</div>';
+      container.innerHTML =
+        '<div style="padding:36px 20px;text-align:center;color:var(--text-secondary);">' +
+          '<p style="margin-bottom:14px;font-weight:600;">Aradığınız kriterlere uygun aktif ilan bulunamadı.</p>' +
+          '<button type="button" class="btn-portal-primary" onclick="resetAllFilters()">Tüm Filtreleri Temizle</button>' +
+        '</div>';
       if (moreBtn) moreBtn.style.display = "none";
       return;
     }
@@ -371,11 +394,11 @@
     document.getElementById("modal-job-inst").textContent = job.institution || "T.C. Kamu Kurumu";
     document.getElementById("modal-job-title").textContent = job.title || "";
     document.getElementById("modal-job-body").innerHTML =
-      '<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:16px;">' +
-        '<div style="background:var(--bg-subtle);padding:12px;border-radius:8px;"><div style="font-size:0.72rem;color:var(--text-muted);text-transform:uppercase;">Kontenjan</div><div style="font-weight:700;">' + esc(job.quota_display || "Kılavuzda") + '</div></div>' +
-        '<div style="background:var(--bg-subtle);padding:12px;border-radius:8px;"><div style="font-size:0.72rem;color:var(--text-muted);text-transform:uppercase;">Başvuru Tarihleri</div><div style="font-weight:700;">' + esc(job.date_interval || job.end_date_str || "Kılavuzda") + '</div></div>' +
-        '<div style="background:var(--bg-subtle);padding:12px;border-radius:8px;"><div style="font-size:0.72rem;color:var(--text-muted);text-transform:uppercase;">KPSS Şartı</div><div style="font-weight:700;">' + esc(job.kpss_requirement || "Kılavuzda") + '</div></div>' +
-        '<div style="background:var(--bg-subtle);padding:12px;border-radius:8px;"><div style="font-size:0.72rem;color:var(--text-muted);text-transform:uppercase;">Şehir / Öğrenim</div><div style="font-weight:700;">' + esc(job.city || "Türkiye Geneli") + ' • ' + esc(job.education_level || "Kılavuzda") + '</div></div>' +
+      '<div class="modal-meta-grid">' +
+        '<div class="modal-meta-card"><div class="modal-meta-lbl">Kontenjan</div><div class="modal-meta-val">' + esc(job.quota_display || "Kılavuzda") + '</div></div>' +
+        '<div class="modal-meta-card"><div class="modal-meta-lbl">Başvuru Tarihleri</div><div class="modal-meta-val">' + esc(job.date_interval || job.end_date_str || "Kılavuzda") + '</div></div>' +
+        '<div class="modal-meta-card"><div class="modal-meta-lbl">KPSS Şartı</div><div class="modal-meta-val">' + esc(job.kpss_requirement || "Kılavuzda") + '</div></div>' +
+        '<div class="modal-meta-card"><div class="modal-meta-lbl">Şehir / Öğrenim</div><div class="modal-meta-val">' + esc(job.city || "Türkiye Geneli") + ' • ' + esc(job.education_level || "Kılavuzda") + '</div></div>' +
       '</div>' +
       '<p style="font-size:0.9rem;color:var(--text-secondary);line-height:1.65;">Bu ilan <strong>' + esc(job.source_name || "Resmi Kaynak") + '</strong> üzerinden teyit edilmiştir. Özel başvuru şartları, nitelik kodları ve istenen belgeler için aşağıdaki resmi kılavuz bağlantısını açınız.</p>' +
       '<div class="share-btn-row">' +
@@ -391,7 +414,7 @@
     if (job.source_url) {
       btns += '<a href="' + esc(job.source_url) + '" target="_blank" rel="noopener noreferrer nofollow" onclick="window._kprTrack(\'APPLY_CLICK\',' + Number(job.id) + ')" class="btn-portal-primary" style="background:var(--brand-blue);">Resmi İlan Kaynağı ↗</a>';
     }
-    btns += '<button onclick="closeJobModal()" style="padding:10px 16px;border:1px solid var(--border-color);border-radius:8px;font-weight:600;">Kapat</button>';
+    btns += '<button type="button" onclick="closeJobModal()" class="btn-portal-ghost">Kapat</button>';
     document.getElementById("modal-job-foot").innerHTML = btns;
     modal.classList.add("open");
     document.body.style.overflow = "hidden";
@@ -443,12 +466,25 @@
     if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
+  function updateThemeIcon() {
+    var themeBtn = document.getElementById("theme-toggle-btn");
+    if (!themeBtn) return;
+    var isDark = document.documentElement.classList.contains("dark");
+    themeBtn.innerHTML = isDark
+      ? '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>'
+      : '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>';
+    themeBtn.title = isDark ? "Açık Temaya Geç" : "Koyu Temaya Geç";
+    themeBtn.setAttribute("aria-label", themeBtn.title);
+  }
+
   function initEvents() {
+    updateThemeIcon();
     var themeBtn = document.getElementById("theme-toggle-btn");
     if (themeBtn) {
       themeBtn.addEventListener("click", function () {
         var isDark = document.documentElement.classList.toggle("dark");
         try { localStorage.setItem("kpr_theme", isDark ? "dark" : "light"); } catch (e) {}
+        updateThemeIcon();
       });
     }
 
@@ -486,6 +522,14 @@
       eduSel.addEventListener("change", function (e) {
         ACTIVE_EDU = e.target.value;
         applyFilters(true);
+      });
+    }
+
+    var sortSel = document.getElementById("main-sort-select");
+    if (sortSel) {
+      sortSel.addEventListener("change", function (e) {
+        ACTIVE_SORT = e.target.value;
+        applyFilters(false);
       });
     }
 

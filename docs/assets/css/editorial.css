@@ -204,17 +204,19 @@
 }
 
 .prose a {
-  color: var(--primary-accent);
+  color: var(--brand-link, var(--primary-accent));
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
 .prose table {
+  display: block;
   width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   border-collapse: collapse;
   margin: 20px 0;
   font-size: 0.92rem;
-  overflow: hidden;
   border-radius: var(--radius-md);
   border: 1px solid var(--glass-border);
 }
@@ -249,7 +251,7 @@
 .callout-box-title {
   font-weight: 700;
   font-size: 0.92rem;
-  color: var(--primary-accent);
+  color: var(--brand-link, var(--primary-accent));
   margin-bottom: 8px;
   display: flex;
   align-items: center;
@@ -555,9 +557,10 @@
 .btn-editorial-primary {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
-  background: var(--primary-accent);
-  color: #FFFFFF;
+  background: var(--brand-navy, var(--primary-accent));
+  color: #FFFFFF !important;
   padding: 11px 20px;
   border-radius: var(--radius-full);
   font-weight: 600;
@@ -567,7 +570,8 @@
 }
 
 html.dark .btn-editorial-primary {
-  color: #121211;
+  background: var(--brand-blue, #3882C4);
+  color: #FFFFFF !important;
 }
 
 .btn-editorial-primary:hover {
@@ -578,9 +582,10 @@ html.dark .btn-editorial-primary {
 .btn-editorial-secondary {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
   background: var(--bg-secondary);
-  color: var(--text-primary);
+  color: var(--text-primary) !important;
   border: 1px solid var(--glass-border);
   padding: 11px 20px;
   border-radius: var(--radius-full);
@@ -591,7 +596,13 @@ html.dark .btn-editorial-primary {
 }
 
 .btn-editorial-secondary:hover {
-  border-color: var(--primary-accent);
+  border-color: var(--brand-link, var(--primary-accent));
+}
+
+.editorial-card-cat,
+.editorial-card-cta,
+.page-kicker {
+  color: var(--brand-link, var(--primary-accent));
 }
 
 /* Küçük ekran düzeni */
@@ -599,10 +610,21 @@ html.dark .btn-editorial-primary {
   .editorial-container {
     padding: 0 14px;
   }
+  .calc-input {
+    font-size: 16px;
+    min-height: 44px;
+  }
   .calc-field-row {
     grid-template-columns: 1fr 1fr;
   }
   .calc-field-row > label {
     grid-column: 1 / -1;
+  }
+  .editorial-actions {
+    flex-direction: column;
+  }
+  .editorial-actions a {
+    width: 100%;
+    min-height: 44px;
   }
 }
