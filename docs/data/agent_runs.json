@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-11-23T20:23:37.458894+00:00",
-  "generated_at_tr": "23.11.2026 23:23 TSİ",
+  "generated_at": "2026-11-24T17:55:04.131558+00:00",
+  "generated_at_tr": "24.11.2026 20:55 TSİ",
   "schedule": "Günde 3 kez otomatik (09:17 / 14:17 / 19:17 TSİ — GitHub Actions)",
   "agents": [
     {
@@ -9,11 +9,11 @@
       "module": "ArticleFetcherAgent",
       "role": "Resmi kurumlardan tam metin çekimi ve mükerrer kayıt eleme",
       "status": "active",
-      "last_run": "2026-11-23T16:59:14.793192+00:00",
+      "last_run": "2026-11-24T17:48:22.851855+00:00",
       "metrics": {
-        "Taranan Ham Bülten": 51,
-        "Benzersiz Kaynak": 47,
-        "Elenen Mükerrer": 4
+        "Taranan Ham Bülten": 58,
+        "Benzersiz Kaynak": 53,
+        "Elenen Mükerrer": 5
       }
     },
     {
@@ -23,10 +23,10 @@
       "role": "NVIDIA Nemotron-3-Ultra-550B ile özgün Türkçe haber üretimi",
       "status": "active",
       "model": "nvidia/nemotron-3-ultra-550b-a55b",
-      "last_run": "2026-11-23T17:04:00.067673+00:00",
+      "last_run": "2026-11-24T17:54:30.845776+00:00",
       "metrics": {
-        "Üretilen Makale": 35,
-        "Ort. Kelime": 336,
+        "Üretilen Makale": 33,
+        "Ort. Kelime": 349,
         "Min / Max Kelime": "230 / 490"
       }
     },
@@ -36,11 +36,11 @@
       "module": "VisualCuratorAgent",
       "role": "Stok kütüphanesi + blur/karartma ile 1200x675 WebP dergi kapağı üretimi",
       "status": "active",
-      "last_run": "2026-11-23T17:04:00.067673+00:00",
+      "last_run": "2026-11-24T17:54:30.845776+00:00",
       "metrics": {
-        "WebP Kapak": 91,
+        "WebP Kapak": 100,
         "Stok Havuzu": 24,
-        "Ort. Boyut": "37.9 KB"
+        "Ort. Boyut": "38.4 KB"
       }
     },
     {
@@ -49,11 +49,11 @@
       "module": "QualityGateAgent",
       "role": "Kelime, kesik metin ([...]), encoding ve görsel yayın denetimi",
       "status": "active",
-      "last_run": "2026-11-23T17:04:00.067673+00:00",
+      "last_run": "2026-11-24T17:54:30.845776+00:00",
       "metrics": {
-        "Onaylanan": 35,
-        "Reddedilen": 0,
-        "Onay Oranı": "%100.0"
+        "Onaylanan": 33,
+        "Reddedilen": 2,
+        "Onay Oranı": "%94.3"
       }
     },
     {
@@ -62,15 +62,79 @@
       "module": "SSGBuilder + PatronAIBriefing",
       "role": "Statik HTML derleme, temiz sitemap ve NVIDIA yönetici brifingi",
       "status": "active",
-      "last_run": "2026-11-23T17:04:29.795434+00:00",
+      "last_run": "2026-11-24T17:55:04.059772+00:00",
       "metrics": {
-        "Statik Sayfa (Sitemap)": 116,
-        "Aktif İlan": 351,
+        "Statik Sayfa (Sitemap)": 115,
+        "Aktif İlan": 320,
         "Brifing Modeli": "nemotron-3-ultra-550b-a55b"
       }
     }
   ],
   "recent_outputs": [
+    {
+      "headline": "Çalışma ve Sosyal Güvenlik Bakanlığı 15 Kasım 2026 Resmi Arabulucu Seçimi Duyurdu",
+      "institution": "T.C. Çalışma ve Sosyal Güvenlik Bakanlığı",
+      "slug": "calisma-ve-sosyal-guvenlik-bakanligi-15-kasim-2026-resmi-arabulucu",
+      "word_count": 405,
+      "generated_by": "nvidia_nemotron_550b_agent",
+      "publish_date": "24 Kasım 2026"
+    },
+    {
+      "headline": "İletişim Başkanı Duran 24 Kasım Öğretmenler Günü'nü Kutladı",
+      "institution": "T.C. İletişim Başkanlığı",
+      "slug": "iletisim-baskani-duran-24-kasim-ogretmenler-gunu-nu-kutladi",
+      "word_count": 332,
+      "generated_by": "nvidia_nemotron_550b_agent",
+      "publish_date": "24 Kasım 2026"
+    },
+    {
+      "headline": "Cumhurbaşkanı Erdoğan Uluslararası Kafkasya Kongresi'ne mesaj gönderdi",
+      "institution": "T.C. İletişim Başkanlığı",
+      "slug": "cumhurbaskani-erdogan-uluslararasi-kafkasya-kongresi-ne-mesaj-gonderdi",
+      "word_count": 296,
+      "generated_by": "nvidia_nemotron_550b_agent",
+      "publish_date": "24 Kasım 2026"
+    },
+    {
+      "headline": "Millî Eğitim Bakanı Yusuf Tekin Öğretmenler Günü Mesajında Eğitimin Değerini Vurguladı",
+      "institution": "T.C. Millî Eğitim Bakanlığı",
+      "slug": "milli-egitim-bakani-yusuf-tekin-ogretmenler-gunu-mesajinda-egitimin",
+      "word_count": 362,
+      "generated_by": "nvidia_nemotron_550b_agent",
+      "publish_date": "24 Kasım 2026"
+    },
+    {
+      "headline": "Bakan Tekin 81 İlden Gelen Öğretmenlerle Anıtkabir'i Ziyaret Etti",
+      "institution": "T.C. Millî Eğitim Bakanlığı",
+      "slug": "bakan-tekin-81-ilden-gelen-ogretmenlerle-anitkabir-i-ziyaret-etti",
+      "word_count": 331,
+      "generated_by": "nvidia_nemotron_550b_agent",
+      "publish_date": "24 Kasım 2026"
+    },
+    {
+      "headline": "Millî Eğitim Bakanı Yusuf Tekin Öğretmenler Günü'nde MEB Şûra'yı Açtı",
+      "institution": "T.C. Millî Eğitim Bakanlığı",
+      "slug": "milli-egitim-bakani-yusuf-tekin-ogretmenler-gunu-nde-meb-sura-yi-acti",
+      "word_count": 390,
+      "generated_by": "nvidia_nemotron_550b_agent",
+      "publish_date": "24 Kasım 2026"
+    },
+    {
+      "headline": "TOKİ İstanbul Tuzla'da 632 Sosyal Konutu Hak Sahiplerine Teslim Ediyor",
+      "institution": "T.C. Çevre, Şehircilik ve İklim Değişikliği Bakanlığı (TOKİ)",
+      "slug": "toki-istanbul-tuzla-da-632-sosyal-konutu-hak-sahiplerine-teslim-ediyor",
+      "word_count": 251,
+      "generated_by": "nvidia_nemotron_550b_agent",
+      "publish_date": "24 Kasım 2026"
+    },
+    {
+      "headline": "Afyonkarahisar Bolvadin'de 158 Sosyal Konut Teslim Ediliyor",
+      "institution": "T.C. Çevre, Şehircilik ve İklim Değişikliği Bakanlığı (TOKİ)",
+      "slug": "afyonkarahisar-bolvadin-de-158-sosyal-konut-teslim-ediliyor",
+      "word_count": 263,
+      "generated_by": "nvidia_nemotron_550b_agent",
+      "publish_date": "24 Kasım 2026"
+    },
     {
       "headline": "Cumhurbaşkanlığı Kabinesi Külliyede Toplandı",
       "institution": "T.C. İletişim Başkanlığı",
@@ -164,70 +228,6 @@
       "institution": "Anadolu Ajansı",
       "slug": "ilkogretim-ve-ortaogretim-kurumlari-bursluluk-sinavi-giris-belgeleri",
       "word_count": 490,
-      "generated_by": "nvidia_nemotron_550b_agent",
-      "publish_date": "19 Kasım 2026"
-    },
-    {
-      "headline": "Engelli Kamu Personeli Seçme Sınavı yapıldı",
-      "institution": "Anadolu Ajansı",
-      "slug": "engelli-kamu-personeli-secme-sinavi-yapildi",
-      "word_count": 367,
-      "generated_by": "nvidia_nemotron_550b_agent",
-      "publish_date": "19 Kasım 2026"
-    },
-    {
-      "headline": "Bakan Tekin: Evlatlarımızın güvenliği konusunda en küçük bir tavize izin vermeyeceğiz",
-      "institution": "Anadolu Ajansı",
-      "slug": "bakan-tekin-evlatlarimizin-guvenligi-konusunda-en-kucuk-bir-tavize-izin",
-      "word_count": 424,
-      "generated_by": "nvidia_nemotron_550b_agent",
-      "publish_date": "19 Kasım 2026"
-    },
-    {
-      "headline": "ÖSYM hafta sonu 4 sınav düzenleyecek",
-      "institution": "Anadolu Ajansı",
-      "slug": "osym-hafta-sonu-4-sinav-duzenleyecek",
-      "word_count": 388,
-      "generated_by": "nvidia_nemotron_550b_agent",
-      "publish_date": "19 Kasım 2026"
-    },
-    {
-      "headline": "Öğretmenlerin il içi isteğe bağlı yer değiştirme duyurusu yayımlandı",
-      "institution": "Anadolu Ajansı",
-      "slug": "ogretmenlerin-il-ici-istege-bagli-yer-degistirme-duyurusu-yayimlandi",
-      "word_count": 356,
-      "generated_by": "nvidia_nemotron_550b_agent",
-      "publish_date": "19 Kasım 2026"
-    },
-    {
-      "headline": "Özel program ve proje uygulayan okullara öğretmen ataması ve yönetici görevlendirme kılavuzu yayımlandı",
-      "institution": "Anadolu Ajansı",
-      "slug": "ozel-program-ve-proje-uygulayan-okullara-ogretmen-atamasi-ve-yonetici",
-      "word_count": 372,
-      "generated_by": "nvidia_nemotron_550b_agent",
-      "publish_date": "19 Kasım 2026"
-    },
-    {
-      "headline": "MEB, velileri izinsiz faaliyet gösteren özel öğretim kurumlarına karşı uyardı",
-      "institution": "Anadolu Ajansı",
-      "slug": "meb-velileri-izinsiz-faaliyet-gosteren-ozel-ogretim-kurumlarina-karsi",
-      "word_count": 398,
-      "generated_by": "nvidia_nemotron_550b_agent",
-      "publish_date": "19 Kasım 2026"
-    },
-    {
-      "headline": "Bakan Tekin: Eğitim, Milli Varlık ve Medeniyet Davamızın Merkezinde",
-      "institution": "Anadolu Ajansı",
-      "slug": "milli-egitim-bakani-tekin-egitim-meselesini-milli-varligimizin-ve",
-      "word_count": 449,
-      "generated_by": "nvidia_nemotron_550b_agent",
-      "publish_date": "19 Kasım 2026"
-    },
-    {
-      "headline": "2026 Hukuk Mesleklerine Giriş Sınavı ÖSYM Başkanlığı Tarafından Yapıldı",
-      "institution": "Anadolu Ajansı",
-      "slug": "2026-hukuk-mesleklerine-giris-sinavi-osym-baskanligi-tarafindan-yapildi",
-      "word_count": 287,
       "generated_by": "nvidia_nemotron_550b_agent",
       "publish_date": "19 Kasım 2026"
     }
