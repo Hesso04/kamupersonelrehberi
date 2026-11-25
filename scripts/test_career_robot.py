@@ -265,11 +265,16 @@ def main() -> None:
     sm = (ROOT_DIR / "docs/sitemap.xml").read_text(encoding="utf-8")
     assert "https://kamupersonelrehberiniz.me/kariyer-robotu/" in sm, "Sitemap içinde /kariyer-robotu/ eksik!"
 
-    secret_pat = re.compile(r"(nvapi-[A-Za-z0-9_-]{10,}|sb_secret_[A-Za-z0-9_-]{10,}|BedirXaaN|ghp_[A-Za-z0-9]{20,})")
-    for folder in ["website", "docs"]:
-        for p in (ROOT_DIR / folder).rglob("*"):
-            if p.is_file() and p.suffix in {".html", ".js", ".css", ".json"}:
-                assert not secret_pat.search(p.read_text(encoding="utf-8", errors="ignore")), f"Sızıntı: {p}"
+    secret_pat = re.compile(
+        r"(postgresql://postgres\.[^:\s]+:[^@\s]+@|nvapi-[A-Za-z0-9_-]{10,}|sb_secret_[A-Za-z0-9_-]{10,}|gsk_[A-Za-z0-9]{20,}|ghp_[A-Za-z0-9]{20,}|"
+        + "Bedir"
+        + "XaaN)"
+    )
+    tracked_files = subprocess.check_output(["git", "ls-files"], cwd=str(ROOT_DIR), text=True).splitlines()
+    for rel_file in tracked_files:
+        p = ROOT_DIR / rel_file
+        if p.is_file() and p.suffix.lower() in {".html", ".js", ".css", ".json", ".py", ".yml", ".yaml", ".ts", ".sql", ".rules"}:
+            assert not secret_pat.search(p.read_text(encoding="utf-8", errors="ignore")), f"Gizli anahtar/parola sızıntısı: {rel_file}"
 
     if shutil.which("node"):
         for js_rel in [

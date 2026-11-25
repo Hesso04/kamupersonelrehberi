@@ -55,7 +55,7 @@ jobs:
 
       - name: Otonom Ajanları Çalıştır (Mode -> ${{ github.event.inputs.mode || 'full_sync' }})
         env:
-          DATABASE_URL: ${{ secrets.DATABASE_URL || 'postgresql://postgres.lxffirosgbrfptnbjvdg:BedirXaaN.04@aws-0-eu-west-1.pooler.supabase.com:6543/postgres' }}
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
           SUPABASE_URL: ${{ secrets.SUPABASE_URL || 'https://lxffirosgbrfptnbjvdg.supabase.co' }}
           SUPABASE_KEY: ${{ secrets.SUPABASE_KEY || 'sb_publishable_VHW7Sg89AM9NV6DqOHLTzQ_BMO4BBV9' }}
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
@@ -66,6 +66,10 @@ jobs:
           CUSTOM_TOPIC: ${{ github.event.inputs.custom_topic || '' }}
           CUSTOM_CATEGORY: ${{ github.event.inputs.custom_category || 'RESMI_HABER' }}
         run: |
+          if [ -z "$DATABASE_URL" ]; then
+            echo "❌ DATABASE_URL GitHub Secret tanımlı değil! Settings > Secrets and variables > Actions altından ekleyin."
+            exit 1
+          fi
           echo "=== Çalışma Modu: $RUN_MODE ==="
           echo "## Otonom Ajan Çalışma Özeti (\`$RUN_MODE\`)" >> "$GITHUB_STEP_SUMMARY"
           echo "| Ajan / Adım | Durum |" >> "$GITHUB_STEP_SUMMARY"

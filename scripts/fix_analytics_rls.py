@@ -1,11 +1,17 @@
+import os
 import sys
+from pathlib import Path
 try:
     sys.stdout.reconfigure(encoding="utf-8")
 except Exception:
     pass
+from dotenv import load_dotenv
 import psycopg2
 
-db_url = "postgresql://postgres.lxffirosgbrfptnbjvdg:BedirXaaN.04@aws-0-eu-west-1.pooler.supabase.com:6543/postgres"
+load_dotenv(Path(__file__).resolve().parent.parent / ".env")
+db_url = os.getenv("DATABASE_URL", "").strip()
+if not db_url:
+    raise RuntimeError("DATABASE_URL ortam değişkeni (.env) tanımlı değil.")
 
 def main():
     try:
