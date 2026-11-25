@@ -26,6 +26,11 @@ except Exception:
 from core.database import get_db
 from core.models import JobAnnouncement, JobStatus, OfficialNews
 from modules.career_engine import extract_job_requirements
+from modules.content_hygiene import (
+    make_job_fingerprint,
+    validate_job_record,
+    validate_news_record,
+)
 
 TR_MONTHS = {
     1: "Ocak", 2: "Şubat", 3: "Mart", 4: "Nisan", 5: "Mayıs", 6: "Haziran",
@@ -47,8 +52,9 @@ def parse_date_group_and_sort(raw_dates_str: str, end_dt: Optional[datetime]) ->
     Başvuru tarihleri metninden (örn: '12 Ekim - 26 Ekim' veya '28 Eylül - 2 Ekim')
     SBB Kamu İlan tarzı tarih grubunu ('9 Ekim', '28 Eylül' vb.) ve sıralama anahtarını üretir.
     """
+    cur_year = datetime.now().year
     if not raw_dates_str and not end_dt:
-        return ("Süregelen İlanlar", 20261001)
+        return ("Süregelen İlanlar", cur_year * 10000 + 101)
 
     # raw_dates_str'den başlangıç tarihini yakala
     if raw_dates_str:
@@ -59,8 +65,9 @@ def parse_date_group_and_sort(raw_dates_str: str, end_dt: Optional[datetime]) ->
         if m:
             day = int(m.group(1))
             m_name = m.group(2).capitalize()
-            m_num = TR_MONTHS_REV.get(m_name.lower(), 10)
-            sort_key = 20260000 + (m_num * 100) + day
+            m_num = TR_MONTHS_REV.get(m_name.lower(), datetime.now().month)
+            ref_yr = end_dt.year if end_dt else cur_year
+            sort_key = (ref_yr * 10000) + (m_num * 100) + day
             return (f"{day} {m_name}", sort_key)
 
     if end_dt:
@@ -68,7 +75,7 @@ def parse_date_group_and_sort(raw_dates_str: str, end_dt: Optional[datetime]) ->
         sort_key = (end_dt.year * 10000) + (end_dt.month * 100) + end_dt.day
         return (f"{end_dt.day} {m_name}", sort_key)
 
-    return ("Güncel İlanlar", 20261010)
+    return ("Güncel İlanlar", cur_year * 10000 + 1010)
 
 
 INSTITUTION_SUFFIXES = [
@@ -202,8 +209,32 @@ def export_data(output_paths: List[Path]) -> None:
         date_groups_dict = {}
         total_quotas = 0
         featured_candidates = []
+        seen_job_fps = set()
+        skipped_hygiene = 0
 
         for j in jobs:
+            hyg_ok, _ = validate_job_record(
+                title=j.title,
+                institution=j.institution,
+                source_url=j.source_url,
+                source_name=j.source_name,
+                start_date=j.application_start_date,
+                end_date=j.application_end_date,
+                created_at=j.created_at,
+                max_expired_days=7,
+                max_undated_age_days=21,
+            )
+            if not hyg_ok:
+                skipped_hygiene += 1
+                continue
+
+            fp = make_job_fingerprint(j.institution, j.title)
+            if fp and fp in seen_job_fps:
+                skipped_hygiene += 1
+                continue
+            if fp:
+                seen_job_fps.add(fp)
+
             inst, pos, quota, is_canc, is_exact, quota_display = clean_institution_and_position(j)
             cat_name, cat_slug, cat_icon = determine_category(inst, j.title, pos)
 
@@ -486,6 +517,18 @@ def export_news_data(news_paths: List[Path]) -> None:
             institution_fixed = _fix_tr_encoding(item.institution or "")
             summary_fixed     = _fix_tr_encoding(item.summary or "")
             content_fixed     = _fix_tr_encoding(item.content or item.summary or "")
+
+            n_ok, _ = validate_news_record(
+                title=title_fixed,
+                summary=summary_fixed,
+                content=content_fixed,
+                institution=institution_fixed,
+                source_url=item.source_url,
+                publish_date=item.publish_date,
+                max_age_days=21,
+            )
+            if not n_ok:
+                continue
 
             exported_news.append({
                 "id": item.id,

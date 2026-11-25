@@ -1,24 +1,20 @@
 {
-  "generated_at": "2026-11-25T17:18:54.128462+00:00",
-  "total_open_jobs": 295,
-  "total_open_quotas": 5141,
+  "generated_at": "2026-11-25T20:36:19.556982+00:00",
+  "total_open_jobs": 230,
+  "total_open_quotas": 2572,
   "education_distribution": {
-    "lisans": 288,
-    "onlisans": 162,
-    "ortaogretim": 12
+    "lisans": 227,
+    "onlisans": 124,
+    "ortaogretim": 3
   },
   "score_band_distribution": {
-    "KPSS_SIZ": 14,
-    "60_69": 27,
-    "70_79": 52,
-    "80_PLUS": 2,
-    "BELIRTILMEMIS": 200
+    "KPSS_SIZ": 3,
+    "60_69": 18,
+    "70_79": 39,
+    "80_PLUS": 0,
+    "BELIRTILMEMIS": 170
   },
   "top_dept_codes": [
-    [
-      "4148",
-      5
-    ],
     [
       "3003",
       4
@@ -32,19 +28,11 @@
       4
     ],
     [
+      "4148",
+      2
+    ],
+    [
       "4431",
-      4
-    ],
-    [
-      "4605",
-      2
-    ],
-    [
-      "3017",
-      2
-    ],
-    [
-      "3053",
       2
     ],
     [
@@ -63,15 +51,7 @@
     ],
     [
       "6551",
-      3
-    ],
-    [
-      "6225",
-      3
-    ],
-    [
-      "6519",
-      2
+      1
     ]
   ],
   "top_quota_open_jobs": [
@@ -83,20 +63,6 @@
       "end_date_str": "07 Aralık 2026"
     },
     {
-      "id": 30,
-      "institution": "GELİR İDARESİ BAŞKANLIĞI",
-      "title": "GELİR İDARESİ BAŞKANLIĞI - 860 Gelir Uzman Yardımcısı Alımı",
-      "quota_display": "860 Kişi",
-      "end_date_str": "Resmi Kılavuzda"
-    },
-    {
-      "id": 16,
-      "institution": "TÜRKİYE BİLİMSEL VE TEKNOLOJİK ARAŞTIRMA KURUMU (TÜBİTAK)",
-      "title": "TÜRKİYE BİLİMSEL VE TEKNOLOJİK ARAŞTIRMA KURUMU (TÜBİTAK) - 647 PERSONEL Alımı",
-      "quota_display": "647 Kişi",
-      "end_date_str": "Resmi Kılavuzda"
-    },
-    {
       "id": 1583,
       "institution": "ADLİ TIP KURUMU BAŞKANLIĞI",
       "title": "ADLİ TIP KURUMU BAŞKANLIĞI - 181 SÖZLEŞMELİ PERSONEL ALACAK",
@@ -104,11 +70,25 @@
       "end_date_str": "06 Aralık 2026"
     },
     {
-      "id": 25,
-      "institution": "BANKACILIK DÜZENLEME VE DENETLEME KURUMU BAŞKANLIĞI",
-      "title": "BANKACILIK DÜZENLEME VE DENETLEME KURUMU BAŞKANLIĞI - 135 MESLEK PERSONELİ Alımı",
-      "quota_display": "135 Kişi",
-      "end_date_str": "Resmi Kılavuzda"
+      "id": 1213,
+      "institution": "İZMİR BÜYÜKŞEHİR BELEDİYE BAŞKANLIĞI",
+      "title": "İZMİR BÜYÜKŞEHİR BELEDİYE BAŞKANLIĞI - 90 ZABITA MEMURU ALACAK",
+      "quota_display": "90 Kişi",
+      "end_date_str": "04 Aralık 2026"
+    },
+    {
+      "id": 1530,
+      "institution": "ATATÜRK ÜNİVERSİTESİ",
+      "title": "ATATÜRK ÜNİVERSİTESİ - 70 ÖĞRETİM ÜYESİ ALACAK",
+      "quota_display": "70 Kişi",
+      "end_date_str": "30 Kasım 2026"
+    },
+    {
+      "id": 1522,
+      "institution": "BURDUR MEHMET AKİF ERSOY ÜNİVERSİTESİ",
+      "title": "BURDUR MEHMET AKİF ERSOY ÜNİVERSİTESİ - 60 ÖĞRETİM ÜYESİ ALACAK",
+      "quota_display": "60 Kişi",
+      "end_date_str": "02 Aralık 2026"
     }
   ],
   "member_aggregate": {

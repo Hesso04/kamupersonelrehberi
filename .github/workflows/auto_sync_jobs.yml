@@ -95,6 +95,7 @@ jobs:
           if [ "$RUN_MODE" = "full_sync" ]; then
             run_step "Resmi Haber Tarayıcı" 0 python scrapers/official_news.py
             run_step "İlan Tarayıcı (6 Kaynak)" 0 python scrapers/manager.py
+            run_step "İçerik Hijyen & Eski Kayıt Temizliği" 0 python modules/content_hygiene.py --prune
             run_step "JSON Veri İhracı" 1 python scripts/export_website_data.py
             run_step "ÖSYM Bilgi Tabanı Eşitleme" 0 python modules/career_knowledge_base.py
             run_step "AI Editör & Görsel Ajanı" 0 python modules/editorial_pipeline.py

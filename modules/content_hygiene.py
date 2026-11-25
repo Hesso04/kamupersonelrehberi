@@ -1,0 +1,453 @@
+"""
+Kamu Personel Rehberi — Kalıcı İçerik Hijyeni, Çelişki ve Sahte İlan/Haber Kalkanı
+===================================================================================
+Hem tek seferlik derin temizlik (`--prune`) hem de kazıyıcı/ihraç/SSG aşamalarında
+sürekli koruma sağlar:
+  1. Türkçe büyük/küçük harf güvenli normalizasyon (`İ` -> `i`, `I` -> `ı`).
+  2. İlan doğrulama: resmi URL, çelişkili tarih, geçmiş/bayat tarih, sahte/test
+     başlık, sonuç/iptal gürültüsü ve mükerrer kayıt tespiti.
+  3. Haber doğrulama: metin içi eski tarih çelişkisi, sentetik/sahte kaynak,
+     protokol/alakasız içerik (ContentFilterEngine) ve bayatlık kontrolü.
+  4. DB + editorial_news.json + yetim statik haber klasörleri otomatik temizliği.
+"""
+
+import argparse
+import json
+import re
+import shutil
+import sys
+import unicodedata
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+from typing import Any, Dict, List, Optional, Tuple
+
+ROOT_DIR = Path(__file__).resolve().parent.parent
+if str(ROOT_DIR) not in sys.path:
+    sys.path.insert(0, str(ROOT_DIR))
+
+try:
+    sys.stdout.reconfigure(encoding="utf-8")
+    sys.stderr.reconfigure(encoding="utf-8")
+except Exception:
+    pass
+
+TR_MONTH_MAP = {
+    "ocak": 1, "şubat": 2, "subat": 2, "mart": 3, "nisan": 4, "mayıs": 5, "mayis": 5,
+    "haziran": 6, "temmuz": 7, "ağustos": 8, "agustos": 8, "eylül": 9, "eylul": 9,
+    "ekim": 10, "kasım": 11, "kasim": 11, "aralık": 12, "aralik": 12,
+}
+
+FAKE_OR_TEST_RX = re.compile(
+    r"\b(test|deneme|örnek|ornek|dummy|lorem|sample|fake|sahte|placeholder|silinecek|asdf|xxx)\b",
+    re.I,
+)
+
+NON_HIRING_RESULT_RX = re.compile(
+    r"(sınav\s+sonuç|sinav\s+sonuc|nihai\s+sonuç|yerleştirme\s+sonuç|mülakat\s+sonuç|"
+    r"başvuru\s+sonuçlarına\s+ilişkin|sözlü/uygulamalı\s+sınav\s+tarih|"
+    r"kazananlar\s+listesi|aday\s+listesi|evrak\s+teslim\s+duyurusu)",
+    re.I,
+)
+
+CANCEL_OR_CORRECTION_RX = re.compile(
+    r"(\biptal\b|iptal\s+ilanı|düzeltme\s+ilanı|duzeltme\s+ilani|ilan\s+iptali)",
+    re.I,
+)
+
+SYNTHETIC_NEWS_TITLES = [
+    "kamu görevlileri ve sözleşmeli personel mevzuatında güncel değişiklikler",
+]
+
+OFFICIAL_DOMAIN_HINTS = (
+    ".gov.tr", ".edu.tr", ".bel.tr", ".org.tr", ".pol.tr", ".tsk.tr",
+    ".av.tr", ".k12.tr", "ilan.gov.tr", "resmigazete.gov.tr", "iskur.gov.tr",
+    "cbiko.gov.tr", "osym.gov.tr", "toki.gov.tr", "aa.com.tr", "trt.net.tr",
+)
+
+
+def tr_lower(text: Optional[str]) -> str:
+    """Türkçe `İ`/`I` kombinasyon bozulması olmadan (i\u0307 üretmeden) güvenli küçük harf."""
+    if not text:
+        return ""
+    s = unicodedata.normalize("NFC", str(text))
+    s = s.replace("İ", "i").replace("I", "ı").lower()
+    s = s.replace("\u0307", "")
+    return s
+
+
+def make_job_fingerprint(institution: Optional[str], title: Optional[str]) -> str:
+    """Kurum ve başlık üzerinden mükerrer ilan parmak izi üretir."""
+    raw = tr_lower(f"{institution or ''} {title or ''}")
+    raw = re.sub(r"\s+", " ", raw).strip()
+    raw = re.sub(r"[^a-z0-9çğıöşü]", "", raw)
+    return raw
+
+
+def is_valid_official_url(url: Optional[str]) -> bool:
+    if not url:
+        return False
+    u = str(url).strip().lower()
+    if not (u.startswith("http://") or u.startswith("https://")):
+        return False
+    if any(sp in u for sp in (" ", "\n", "\t")):
+        return False
+    return any(dom in u for dom in OFFICIAL_DOMAIN_HINTS)
+
+
+def extract_embedded_tr_dates(text: Optional[str]) -> List[date]:
+    """Metin içindeki '04 Ekim 2026', '15.11.2026' gibi tarihleri çıkarır."""
+    if not text:
+        return []
+    found: List[date] = []
+    t = tr_lower(text)
+    for m in re.finditer(r"\b(\d{1,2})\s+([a-zçğıöşü]+)\s+(20\d{2})\b", t):
+        day = int(m.group(1))
+        mon = TR_MONTH_MAP.get(m.group(2))
+        yr = int(m.group(3))
+        if mon and 1 <= day <= 31:
+            try:
+                found.append(date(yr, mon, day))
+            except ValueError:
+                pass
+    for m in re.finditer(r"\b(\d{1,2})[./](\d{1,2})[./](20\d{2})\b", t):
+        day, mon, yr = int(m.group(1)), int(m.group(2)), int(m.group(3))
+        if 1 <= mon <= 12 and 1 <= day <= 31:
+            try:
+                found.append(date(yr, mon, day))
+            except ValueError:
+                pass
+    return found
+
+
+def _to_date(val: Any) -> Optional[date]:
+    if val is None:
+        return None
+    if isinstance(val, datetime):
+        return val.date()
+    if isinstance(val, date):
+        return val
+    s = str(val).strip()[:10]
+    for fmt in ("%Y-%m-%d", "%d.%m.%Y", "%Y/%m/%d"):
+        try:
+            return datetime.strptime(s, fmt).date()
+        except ValueError:
+            pass
+    return None
+
+
+def validate_job_record(
+    *,
+    title: Optional[str],
+    institution: Optional[str],
+    source_url: Optional[str],
+    source_name: Optional[str] = "",
+    start_date: Any = None,
+    end_date: Any = None,
+    created_at: Any = None,
+    max_expired_days: int = 7,
+    max_undated_age_days: int = 21,
+    today: Optional[date] = None,
+) -> Tuple[bool, str]:
+    """
+    Bir ilanın sitede yayınlanmaya / veritabanında tutulmaya uygun olup olmadığını denetler.
+    Dönüş: (uygun_mu, red_sebebi)
+    """
+    ref_today = today or date.today()
+    t = (title or "").strip()
+    inst = (institution or "").strip()
+    t_low = tr_lower(t)
+    inst_low = tr_lower(inst)
+
+    if len(t) < 8:
+        return False, "baslik_cok_kisa"
+    if FAKE_OR_TEST_RX.search(t_low) or FAKE_OR_TEST_RX.search(inst_low):
+        return False, "sahte_veya_test_icerik"
+    if not is_valid_official_url(source_url):
+        return False, "gecersiz_veya_resmi_olmayan_url"
+
+    sd = _to_date(start_date)
+    ed = _to_date(end_date)
+    cd = _to_date(created_at)
+
+    # Tarih çelişkileri
+    if sd and ed and ed < sd:
+        return False, "celiskili_tarih_bitis_baslangictan_once"
+    if ed and (ed.year < ref_today.year - 1 or ed > ref_today + timedelta(days=365)):
+        return False, "mantiksiz_bitis_tarihi"
+
+    # Başlıkta çok eski yıl (örn. 2024 ve öncesi) varsa
+    years_in_title = [int(y) for y in re.findall(r"\b(20\d{2})\b", t)]
+    if years_in_title and max(years_in_title) <= ref_today.year - 2:
+        return False, "baslikta_cok_eski_yil"
+
+    # Süresi dolmuş ilan kontrolü
+    if ed is not None:
+        days_expired = (ref_today - ed).days
+        if days_expired > max_expired_days:
+            return False, f"suresi_{days_expired}_gun_once_doldu"
+    else:
+        # Bitiş tarihi yoksa oluşturulma tarihine göre bayatlık kontrolü
+        if cd is not None and (ref_today - cd).days > max_undated_age_days:
+            return False, "bitis_tarihi_yok_ve_bayat"
+
+    # Sınav sonucu / iptal / düzeltme ilanları: süresi geçmişse veya başvuruya açık değilse kaldır
+    if NON_HIRING_RESULT_RX.search(t_low):
+        return False, "alim_degil_sonuc_duyurusu"
+    if CANCEL_OR_CORRECTION_RX.search(t_low) and (ed is None or ed < ref_today):
+        return False, "suresi_gecmis_iptal_veya_duzeltme"
+
+    return True, "ok"
+
+
+def validate_news_record(
+    *,
+    title: Optional[str],
+    summary: Optional[str] = "",
+    content: Optional[str] = "",
+    institution: Optional[str] = "",
+    source_url: Optional[str] = "",
+    publish_date: Any = None,
+    max_age_days: int = 21,
+    today: Optional[date] = None,
+) -> Tuple[bool, str]:
+    """
+    Bir resmi haber veya editoryal makalenin güncel, gerçek ve kitleye uygun olup olmadığını denetler.
+    """
+    from scrapers.content_filter import ContentFilterEngine
+
+    ref_today = today or date.today()
+    t = (title or "").strip()
+    t_low = tr_lower(t)
+
+    if len(t) < 12:
+        return False, "baslik_cok_kisa"
+    if FAKE_OR_TEST_RX.search(t_low):
+        return False, "sahte_veya_test_haber"
+    if any(s in t_low for s in SYNTHETIC_NEWS_TITLES):
+        return False, "sentetik_sablon_haber"
+    if source_url and not is_valid_official_url(source_url):
+        return False, "resmi_olmayan_haber_url"
+
+    pd = _to_date(publish_date)
+    if pd:
+        if pd > ref_today + timedelta(days=2):
+            return False, "gelecek_tarih_celiskisi"
+        if (ref_today - pd).days > max_age_days:
+            return False, f"haber_{ (ref_today - pd).days }_gun_eski"
+
+    # Başlık içine gömülü tarih çelişkisi (örn: "04 Ekim 2026 ..." Kasım sonunda taze haber gibi durmasın)
+    embedded_dates = extract_embedded_tr_dates(t)
+    if embedded_dates:
+        latest_emb = max(embedded_dates)
+        if (ref_today - latest_emb).days > max_age_days:
+            return False, f"basliktaki_tarih_bayat_{latest_emb.isoformat()}"
+
+    # Eski yıl kontrolü
+    years_in_title = [int(y) for y in re.findall(r"\b(20\d{2})\b", t)]
+    if years_in_title and max(years_in_title) <= ref_today.year - 2:
+        return False, "baslikta_cok_eski_yil"
+
+    # Kitle & Protokol Filtresi (strict_mode=True)
+    fres = ContentFilterEngine.filter_item(
+        title=t,
+        content=content or "",
+        summary=summary or "",
+        institution=institution or "",
+        strict_mode=True,
+    )
+    if not fres.is_allowed:
+        return False, f"icerik_filtresi:{fres.reject_reason or 'alakasiz'}"
+
+    return True, "ok"
+
+
+def prune_database_and_editorial(
+    *,
+    db_job_max_expired_days: int = 14,
+    news_max_age_days: int = 21,
+    dry_run: bool = False,
+) -> Dict[str, Any]:
+    """
+    Veritabanındaki (job_announcements, official_news) ve editorial_news.json içindeki
+    tarihi geçmiş, çelişkili, sahte, mükerrer ve alakasız kayıtları temizler.
+    """
+    from core.database import get_db
+    from core.models import JobAnnouncement, OfficialNews
+
+    stats: Dict[str, Any] = {
+        "jobs_total_before": 0,
+        "jobs_removed_hygiene": 0,
+        "jobs_removed_duplicates": 0,
+        "jobs_remaining": 0,
+        "job_reasons": {},
+        "news_total_before": 0,
+        "news_removed": 0,
+        "news_remaining": 0,
+        "news_reasons": {},
+        "editorial_before": 0,
+        "editorial_removed": 0,
+        "editorial_remaining": 0,
+        "orphan_haber_dirs_removed": 0,
+    }
+
+    with get_db() as db:
+        # 1. İLANLAR
+        jobs = db.query(JobAnnouncement).order_by(JobAnnouncement.id.desc()).all()
+        stats["jobs_total_before"] = len(jobs)
+        seen_fp: set = set()
+        seen_doc: set = set()
+        to_delete_job_ids: List[int] = []
+
+        for j in jobs:
+            ok, reason = validate_job_record(
+                title=j.title,
+                institution=j.institution,
+                source_url=j.source_url,
+                source_name=j.source_name,
+                start_date=j.application_start_date,
+                end_date=j.application_end_date,
+                created_at=j.created_at,
+                max_expired_days=db_job_max_expired_days,
+                max_undated_age_days=21,
+            )
+            if not ok:
+                to_delete_job_ids.append(j.id)
+                stats["jobs_removed_hygiene"] += 1
+                key = reason.split("_")[0] if reason.startswith("suresi_") else reason
+                stats["job_reasons"][key] = stats["job_reasons"].get(key, 0) + 1
+                continue
+
+            fp = make_job_fingerprint(j.institution, j.title)
+            doc_key = (j.official_doc_url or "").strip().lower()
+            is_dup = (fp and fp in seen_fp) or (doc_key and doc_key in seen_doc)
+            if is_dup:
+                to_delete_job_ids.append(j.id)
+                stats["jobs_removed_duplicates"] += 1
+                continue
+
+            if fp:
+                seen_fp.add(fp)
+            if doc_key:
+                seen_doc.add(doc_key)
+
+        if to_delete_job_ids and not dry_run:
+            for i in range(0, len(to_delete_job_ids), 200):
+                chunk = to_delete_job_ids[i:i + 200]
+                db.query(JobAnnouncement).filter(JobAnnouncement.id.in_(chunk)).delete(synchronize_session=False)
+            db.commit()
+
+        stats["jobs_remaining"] = stats["jobs_total_before"] - len(to_delete_job_ids)
+
+        # 2. RESMİ HABERLER
+        news_rows = db.query(OfficialNews).order_by(OfficialNews.id.desc()).all()
+        stats["news_total_before"] = len(news_rows)
+        seen_news_fp: set = set()
+        to_delete_news_ids: List[int] = []
+
+        for n in news_rows:
+            ok, reason = validate_news_record(
+                title=n.title,
+                summary=n.summary,
+                content=n.content,
+                institution=n.institution,
+                source_url=n.source_url,
+                publish_date=n.publish_date,
+                max_age_days=news_max_age_days,
+            )
+            nfp = re.sub(r"[^a-z0-9çğıöşü]", "", tr_lower(n.title or ""))[:90]
+            if not ok:
+                to_delete_news_ids.append(n.id)
+                stats["news_removed"] += 1
+                rk = reason.split(":")[0]
+                stats["news_reasons"][rk] = stats["news_reasons"].get(rk, 0) + 1
+                continue
+            if nfp and nfp in seen_news_fp:
+                to_delete_news_ids.append(n.id)
+                stats["news_removed"] += 1
+                stats["news_reasons"]["mukerrer_haber"] = stats["news_reasons"].get("mukerrer_haber", 0) + 1
+                continue
+            if nfp:
+                seen_news_fp.add(nfp)
+
+        if to_delete_news_ids and not dry_run:
+            db.query(OfficialNews).filter(OfficialNews.id.in_(to_delete_news_ids)).delete(synchronize_session=False)
+            db.commit()
+
+        stats["news_remaining"] = stats["news_total_before"] - len(to_delete_news_ids)
+
+    # 3. EDİTORYAL HABERLER (editorial_news.json) + YETİM STATİK HTML KLASÖRLERİ
+    ed_paths = [
+        ROOT_DIR / "website" / "data" / "editorial_news.json",
+        ROOT_DIR / "docs" / "data" / "editorial_news.json",
+    ]
+    primary_ed = ed_paths[0]
+    kept_slugs: set = set()
+    if primary_ed.exists():
+        data = json.loads(primary_ed.read_text(encoding="utf-8"))
+        arts = data.get("articles", [])
+        stats["editorial_before"] = len(arts)
+        kept = []
+        seen_slugs = set()
+        for a in arts:
+            slug = str(a.get("slug") or "").strip()
+            headline = str(a.get("headline") or a.get("title") or "").strip()
+            excerpt = str(a.get("excerpt") or a.get("meta_description") or "")
+            ok, _ = validate_news_record(
+                title=headline,
+                summary=excerpt,
+                content=excerpt,
+                institution=str(a.get("institution") or ""),
+                source_url=str(a.get("source_url") or ""),
+                publish_date=a.get("publish_date"),
+                max_age_days=max(30, news_max_age_days),
+            )
+            if ok and slug and slug not in seen_slugs:
+                seen_slugs.add(slug)
+                kept.append(a)
+                kept_slugs.add(slug)
+            else:
+                stats["editorial_removed"] += 1
+
+        stats["editorial_remaining"] = len(kept)
+        if not dry_run:
+            data["articles"] = kept
+            data.setdefault("meta", {})["total_approved"] = len(kept)
+            data["meta"]["generated_at"] = datetime.now(timezone.utc).isoformat()
+            raw_out = json.dumps(data, ensure_ascii=False, indent=2)
+            for ep in ed_paths:
+                ep.parent.mkdir(parents=True, exist_ok=True)
+                ep.write_text(raw_out, encoding="utf-8")
+
+        # Yetim haber/<slug>/ dizinlerini temizle
+        for base in [ROOT_DIR / "website" / "haber", ROOT_DIR / "docs" / "haber"]:
+            if not base.exists():
+                continue
+            for child in list(base.iterdir()):
+                if child.is_dir() and child.name not in kept_slugs:
+                    stats["orphan_haber_dirs_removed"] += 1
+                    if not dry_run:
+                        shutil.rmtree(child, ignore_errors=True)
+
+    return stats
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Kamu Personel Rehberi — İçerik Hijyeni ve Temizlik Motoru")
+    parser.add_argument("--prune", action="store_true", help="DB ve editorial_news.json üzerinde kalıcı temizlik uygular")
+    parser.add_argument("--dry-run", action="store_true", help="Silme yapmadan neyin temizleneceğini raporlar")
+    parser.add_argument("--max-expired-days", type=int, default=14, help="DB'de tutulacak max süresi geçmiş ilan günü (varsayılan: 14)")
+    parser.add_argument("--news-max-age-days", type=int, default=21, help="Haberler için max gün (varsayılan: 21)")
+    args = parser.parse_args()
+
+    res = prune_database_and_editorial(
+        db_job_max_expired_days=args.max_expired_days,
+        news_max_age_days=args.news_max_age_days,
+        dry_run=args.dry_run or not args.prune,
+    )
+    mode = "DRY-RUN" if (args.dry_run or not args.prune) else "PRUNE APPLIED"
+    print(f"🧹 [{mode}] İçerik Hijyen Raporu:")
+    print(json.dumps(res, ensure_ascii=False, indent=2))
+
+
+if __name__ == "__main__":
+    main()

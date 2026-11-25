@@ -41,6 +41,7 @@ from modules.career_engine import (
     map_text_to_osym_codes,
 )
 from modules.career_knowledge_base import HISTORICAL_PLACEMENTS, OSYM_CODES
+from modules.content_hygiene import validate_job_record, validate_news_record
 from modules.payment_webhook import verify_paytr_hash, verify_shopier_signature
 
 
@@ -228,6 +229,32 @@ def main() -> None:
     assert verify_paytr_hash("OID123", "success", "19900", "test_salt", "test_key", paytr_hash) is True
     assert verify_paytr_hash("OID123", "success", "19900", "test_salt", "test_key", "bad_hash") is False
     print("✅ Ödeme webhook (Shopier & PayTR) imza testleri geçti")
+
+    # İçerik Hijyeni Kalkanı birim testleri (sahte/eski/protokol reddi)
+    ok_fake, _ = validate_job_record(
+        title="Sağlık Bakanlığı 38 bin personel alımı",
+        institution="Sağlık Bakanlığı",
+        source_url="Cumhurbaşkanı Resmi Açıklama",
+    )
+    assert ok_fake is False, "Geçersiz URL'li sahte ilan reddedilmeli!"
+    ok_old, _ = validate_job_record(
+        title="Örnek Bakanlık Memur Alımı",
+        institution="X Bakanlığı",
+        source_url="https://kamuilan.sbb.gov.tr/ilan/1",
+        end_date=date.today() - timedelta(days=20),
+    )
+    assert ok_old is False, "Süresi 20 gün geçmiş ilan reddedilmeli!"
+    ok_proto, _ = validate_news_record(
+        title="BAKAN TEKİN, SIFIR ATIK VAKFINI ZİYARET ETTİ",
+        source_url="https://www.meb.gov.tr/haber/1",
+    )
+    assert ok_proto is False, "Türkçe İ harfli protokol/ziyaret haberi reddedilmeli!"
+    ok_real_news, _ = validate_news_record(
+        title="2026-KPSS Din Hizmetleri Alan Bilgisi (DHBT) Sınavı Sonuçları Açıklandı",
+        source_url="https://www.osym.gov.tr/TR,123/duyuru.html",
+    )
+    assert ok_real_news is True, "Geçerli ÖSYM KPSS sınav sonucu haberi kabul edilmeli!"
+    print("✅ İçerik hijyeni (sahte/eski/protokol kalkanı) birim testleri geçti")
 
     # Daily Opportunity Radar & Gizlilik Politikası içerik kontrolü
     radar_raw = (ROOT_DIR / "docs/data/daily_radar_stats.json").read_text(encoding="utf-8")

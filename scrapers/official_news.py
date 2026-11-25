@@ -465,22 +465,8 @@ class OfficialNewsScraper:
         return results
 
     def fetch_mevzuat_updates(self) -> List[Dict[str, Any]]:
-        """Mevzuat Bilgi Sistemi duyuru ve değişikliklerini simüle/entegre eder."""
-        results = []
-        # Mevzuat sistemi doğrudan kamu çalışanlarını ilgilendiren kanun değişiklikleri
-        sample_items = [
-            {
-                "title": "📜 Kamu Görevlileri ve Sözleşmeli Personel Mevzuatında Güncel Değişiklikler",
-                "institution": "Mevzuat Bilgi Sistemi",
-                "category": "MEVZUAT",
-                "summary": "Resmi Gazete'de yayımlanarak yürürlüğe giren 657 Sayılı DMK, 4/B Sözleşmeli Personel Esasları ve Cumhurbaşkanlığı Kararnameleri güncel tam metinleri.",
-                "content": "Kamu görevlilerinin mali, sosyal ve özlük haklarını düzenleyen kanun ve yönetmeliklerin güncellenmiş tam metinlerine mevzuat.gov.tr üzerinden erişebilirsiniz.",
-                "source_name": "Mevzuat Bilgi Sistemi (mevzuat.gov.tr)",
-                "source_url": "https://www.mevzuat.gov.tr",
-                "publish_date": datetime.utcnow()
-            }
-        ]
-        return sample_items
+        """Sentetik/örnek mevzuat haberleri devre dışı bırakıldı (yalnızca gerçek resmi duyurular alınır)."""
+        return []
 
     def generate_social_post_text(self, item: Dict[str, Any]) -> str:
         """
@@ -561,12 +547,28 @@ class OfficialNewsScraper:
                     logger.debug(f"⏳ [ZAMAN AŞIMI ELENDİ] 3 günden eski haber atlandı: {item.get('title')[:40]}")
                     continue
 
-                # 1. Akıllı Editoryal Filtre Kalkanı Kontrolü (Kara Liste ve Kitle Uygunluğu)
+                # 1. Merkezi Hijyen, Tarih Çelişkisi ve Kitle Filtre Kalkanı
+                from modules.content_hygiene import validate_news_record
+                is_clean, hygiene_reason = validate_news_record(
+                    title=item["title"],
+                    summary=item.get("summary", ""),
+                    content=item.get("content", ""),
+                    institution=item.get("institution", ""),
+                    source_url=item.get("source_url", ""),
+                    publish_date=pub_date,
+                    max_age_days=21,
+                )
+                if not is_clean:
+                    filtered_out_count += 1
+                    logger.info(f"🚫 [HİJYEN ELENDİ] '{item['title'][:55]}' -> {hygiene_reason}")
+                    continue
+
                 filter_res = ContentFilterEngine.filter_item(
                     title=item["title"],
                     content=item.get("content", ""),
                     summary=item.get("summary", ""),
-                    institution=item.get("institution", "")
+                    institution=item.get("institution", ""),
+                    strict_mode=True,
                 )
                 if not filter_res.is_allowed:
                     filtered_out_count += 1

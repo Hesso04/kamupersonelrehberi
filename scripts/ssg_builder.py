@@ -940,6 +940,14 @@ def build_news_pages(website_dir: Path, cfg: Optional[Dict[str, Any]] = None) ->
         )
         urls.append((f"/haber/{slug}/", pub_iso, "0.8"))
 
+    # Artık editorial_news.json'da olmayan eski/elenmiş haber sayfalarını temizle
+    valid_haber_slugs = {a.get("slug") for a in articles if a.get("slug")}
+    for h_base in [website_dir / "haber", ROOT_DIR / "docs" / "haber"]:
+        if h_base.exists():
+            for child in list(h_base.iterdir()):
+                if child.is_dir() and child.name not in valid_haber_slugs:
+                    shutil.rmtree(child, ignore_errors=True)
+
     # Haberler Dizin Sayfası
     news_index_body = f"""
     <nav class="breadcrumb-nav" aria-label="Konum"><a href="/">Ana Sayfa</a><span class="breadcrumb-sep">/</span><span>Kamu Haberleri</span></nav>

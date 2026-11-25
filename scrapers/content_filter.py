@@ -15,6 +15,7 @@ from dataclasses import dataclass
 from loguru import logger
 
 from core.database import get_system_setting
+from modules.content_hygiene import tr_lower
 
 
 @dataclass
@@ -83,6 +84,37 @@ BLACKLIST_KEYWORDS = [
     "fuarı açıldı",
     "sempozyum düzenlendi",
     "imza töreni gerçekleştirildi",
+    "mesajı",
+    "kongresi",
+    "sempozyumu",
+    "konferansı",
+    "konferansına",
+    "röportaj",
+    "madalya",
+    "liseli şef",
+    "kadına yönelik şiddet",
+    "öğretmenler günü",
+    "anıtkabir",
+    "kabinesi",
+    "külliyede",
+    "cop31",
+    "dirençli şehirler",
+    "sıfır atık",
+    "velileri",
+    "özel öğretim kurumlarına",
+    "dergisi",
+    "teşekkür",
+    "bursluluk sınavı",
+    "ilkokullarda",
+    "beceri temelli",
+    "maarif kongresi",
+    "eğitimin görünümü",
+    "insani değerlerini",
+    "evlatlarımızın güvenliği",
+    "milli varlığımızın",
+    "anahtar teslim",
+    "teslim ediliyor",
+    "hak sahiplerine teslim",
 ]
 
 # 2. BEYAZ LİSTE / YÜKSEK İLGİ ANAHTARLARI (Kitlenin en çok etkileşim verdiği konular)
@@ -99,7 +131,12 @@ HIGH_INTEREST_PATTERNS: Dict[str, List[str]] = {
         "jandarma", "subay alımı", "astsubay alımı", "uzman erbaş",
         "zabıt katibi", "infaz koruma", "mübaşir", "büro personeli",
         "kontenjan", "branş dağılımı", "mülakat", "mülakatsız", "yerleştirme",
-        "35 yaş", "35 yaş sınırı", "yaş şartı", "ösym", "kılavuz yayımlandı"
+        "35 yaş", "35 yaş sınırı", "yaş şartı", "ösym", "kılavuz yayımlandı",
+        "ekpss", "dhbt", "ydts", "e-ydts", "tus", "dus", "hmgs",
+        "hukuk mesleklerine giriş", "sayıştay", "arabulucu", "yer değiştirme",
+        "il içi", "sınav sonuçları", "başvuru kılavuzu", "cevap kâğıtları",
+        "cevap kağıtları", "yönetici görevlendirme", "öğretmen ataması",
+        "sınav düzenleyecek", "eleme sınavı", "personel alım", "alım ilanı"
     ],
     "ISCI_SOZLESMELI": [
         "sürekli işçi", "işçi alımı", "4/b", "4/d", "sözleşmeli personel",
@@ -151,8 +188,8 @@ class ContentFilterEngine:
         Dönüş:
             FilterResult: İzin durumu, uygunluk skoru (0-100), tespit edilen pozitif/negatif anahtarlar.
         """
-        full_text = f"{title} {summary} {content}".lower()
-        title_lower = title.lower()
+        full_text = tr_lower(f"{title} {summary} {content}")
+        title_lower = tr_lower(title)
 
         matched_negative = []
         matched_positive = []
@@ -209,11 +246,21 @@ class ContentFilterEngine:
                 highest_cat_score = cat_score
                 best_category = cat
 
-        # Taban Puan Hesaplaması
-        # Başlık pozitif kelime içeriyorsa 70-100 puan, içermiyorsa genel resmi haber olarak 50 puan
-        base_score = 50
-        if highest_cat_score > 0:
-            base_score = min(100, 50 + highest_cat_score)
+        # Taban Puan Hesaplaması:
+        # Pozitif kamu/istihdam/sınav/özlük eşleşmesi YOKSA haber doğrudan elenir (sıfır-alaka koruması)
+        if highest_cat_score == 0:
+            reason = "Kamu personeli alımı, KPSS/sınav, atama, özlük veya mevzuat ile doğrudan ilgili bulunmadı."
+            return FilterResult(
+                is_allowed=False,
+                score=20,
+                category="ALAKASIZ_ELENDI",
+                is_high_priority=False,
+                matched_positive=[],
+                matched_negative=matched_negative,
+                reject_reason=reason,
+            )
+
+        base_score = min(100, 50 + highest_cat_score)
 
         # Metin içi negatif kelimelerin puan kırması
         body_negatives = [n for n in matched_negative if n.startswith("metin:")]

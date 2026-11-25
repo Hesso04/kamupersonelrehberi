@@ -82,6 +82,23 @@ class ScraperManager:
                             logger.warning(f"Resmi olmayan şüpheli kaynak atlandı: {job.source_url}")
                             continue
 
+                        # 1b. Kalıcı İçerik Hijyeni Kalkanı (süresi geçmiş, sahte, çelişkili veya sonuç ilanı elenir)
+                        from modules.content_hygiene import validate_job_record
+                        hygiene_ok, hygiene_reason = validate_job_record(
+                            title=job.title,
+                            institution=job.institution,
+                            source_url=job.source_url,
+                            source_name=scraper.source_name,
+                            start_date=job.application_start_date,
+                            end_date=job.application_end_date,
+                            created_at=datetime.utcnow(),
+                            max_expired_days=0,
+                            max_undated_age_days=21,
+                        )
+                        if not hygiene_ok:
+                            logger.info(f"🧹 [HİJYEN RED] '{(job.title or '')[:55]}' -> {hygiene_reason}")
+                            continue
+
                         # 2. Mükerrer kontrolü: Çok Katmanlı Güçlü Deduplication
                         existing = None
                         if job.official_doc_url:
