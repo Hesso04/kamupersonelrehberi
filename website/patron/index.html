@@ -505,7 +505,7 @@
         </div>
 
         <div class="chat-log" id="chat-log">
-          <div class="msg assistant">Merhaba. Sitenin canlı Supabase analitik verilerine, 1.500+ aktif ilan envanterine, 5 otonom ajanın çalışma verilerine ve NVIDIA Nemotron-550B brifingine doğrudan erişimim var. İstediğin her soruyu sorabilirsin.</div>
+          <div class="msg assistant">Merhaba. Sitenin canlı Supabase analitik verilerine, güncel teyitli kamu ilanı envanterine, 5 otonom ajanın çalışma verilerine ve NVIDIA Nemotron-550B brifingine doğrudan erişimim var. İstediğin her soruyu sorabilirsin.</div>
         </div>
 
         <div class="chat-prompts">
@@ -536,10 +536,11 @@
 
         <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
           <button class="btn-white" onclick="triggerWorkflow('full_sync')">Tam Tarama + Yayın Çalıştır</button>
+          <button class="btn-outline" onclick="triggerWorkflow('hygiene_only')">🧹 Eski/Sahte İlan &amp; Haber Temizle</button>
           <button class="btn-outline" onclick="triggerWorkflow('editorial_only')">Sadece AI Haber/Görsel Üret</button>
           <button class="btn-outline" onclick="triggerWorkflow('rebuild_covers')">Tüm Kapakları Stokla Yenile</button>
           <button class="btn-outline" onclick="triggerWorkflow('briefing_only')">NVIDIA Brifing Güncelle</button>
-          <button class="btn-outline" onclick="switchTab('tab-system', document.querySelectorAll('.nav-item')[5])">GitHub Token Bağla</button>
+          <button class="btn-outline" onclick="switchTabById('tab-system')">GitHub Token Bağla</button>
         </div>
 
         <!-- Özel AI Haber Yazdır -->
@@ -630,7 +631,10 @@
             <div class="card-title">Yayındaki Haber Yönetimi</div>
             <div class="card-sub">Öne çıkarma, gizleme/kaldırma ve kapak önizlemesi</div>
           </div>
-          <span class="badge" id="news-manage-count">-</span>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <input type="text" id="news-search-inp" class="input" style="max-width:220px;padding:5px 10px;font-size:12px;" placeholder="Başlık veya kurum ara..." oninput="filterNewsTable()">
+            <span class="badge" id="news-manage-count">-</span>
+          </div>
         </div>
         <div style="overflow-x:auto;">
           <table class="tbl">
@@ -692,15 +696,22 @@
               <div class="card-title">GitHub Yönetici Token Kasası</div>
               <div class="card-sub">Yalnızca bu tarayıcının localStorage alanında saklanır; repoya kaydedilmez.</div>
             </div>
+            <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer" class="btn-outline btn-sm">Token Oluştur ↗</a>
           </div>
           <div class="field">
-            <label for="gh-token-inp">GitHub Personal Access Token (Actions: Read/Write &amp; Contents: Read/Write)</label>
+            <label for="gh-token-inp">GitHub Fine-Grained Personal Access Token (Actions: Read/Write &amp; Contents: Read/Write)</label>
             <input type="password" id="gh-token-inp" class="input" placeholder="github_pat_... veya ghp_...">
           </div>
-          <div style="display:flex;gap:8px;align-items:center;">
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
             <button class="btn-white" onclick="saveGitHubToken()">Token'ı Doğrula &amp; Kaydet</button>
             <button class="btn-outline" onclick="clearGitHubToken()">Temizle</button>
             <span id="gh-token-status" style="font-size:12px;color:var(--text-3);"></span>
+          </div>
+          <div style="margin-top:12px;padding:10px 12px;border-radius:8px;background:rgba(255,255,255,0.03);border:1px solid var(--border);font-size:11.5px;color:var(--text-2);line-height:1.55;">
+            <strong style="color:var(--text-1);">Nasıl alınır? (Deploy Key değil, Personal Access Token!):</strong><br>
+            1) Yukarıdaki <strong>Token Oluştur ↗</strong> linkine tıklayın.<br>
+            2) <em>Repository access</em>: <strong>Only select repositories → kamupersonelrehberi</strong> seçin.<br>
+            3) <em>Repository permissions</em>: <strong>Actions → Read and write</strong> ve <strong>Contents → Read and write</strong> yapıp <em>Generate token</em> deyin ve buraya yapıştırın.
           </div>
         </div>
 
@@ -877,6 +888,7 @@
               <option value="paid">Pro / VIP</option>
               <option value="blocked">Engellenenler</option>
             </select>
+            <button class="btn-outline btn-sm" onclick="exportMembersCsv()">CSV İndir</button>
             <button class="btn-outline btn-sm" onclick="fetchRobotAdminData()">Yenile</button>
           </div>
         </div>
@@ -995,6 +1007,53 @@
       'tab-content': ['İçerik & Stok Görsel Yönetimi', 'Yayındaki AI haberler, kapak blur/karartma ayarları ve stok kütüphanesi'],
       'tab-system': ['Sistem & Ayarlar', 'Ajan anahtarları, GitHub token kasası ve resmi kaynak sağlığı']
     };
+
+    function switchTabById(id) {
+      const btn = Array.from(document.querySelectorAll('.nav-item')).find(b => (b.getAttribute('onclick') || '').includes("'" + id + "'"));
+      switchTab(id, btn || null);
+    }
+
+    function filterNewsTable() {
+      const q = (document.getElementById('news-search-inp')?.value || '').toLocaleLowerCase('tr-TR').trim();
+      const rows = document.querySelectorAll('#news-manage-tbody tr');
+      rows.forEach(tr => {
+        const txt = (tr.textContent || '').toLocaleLowerCase('tr-TR');
+        tr.style.display = (!q || txt.includes(q)) ? '' : 'none';
+      });
+    }
+
+    function exportMembersCsv() {
+      const members = ROBOT_ADMIN.members || [];
+      if (!members.length) { toast('Dışa aktarılacak üye kaydı bulunamadı.'); return; }
+      const headers = ['UID', 'Ad Soyad', 'E-posta', 'Plan', 'Öğrenim', 'Bölüm', 'KPSS P3', 'Engelli', 'KVKK Onay', 'Kayıt Tarihi'];
+      const csvRows = [headers.join(';')];
+      members.forEach(m => {
+        const sc = m.kpss_scores || {};
+        const row = [
+          m.firebase_uid || '',
+          m.display_name || '',
+          m.email || '',
+          m.plan_tier || 'free',
+          m.education_level || '',
+          m.department_text || '',
+          sc.P3 || sc.P93 || sc.P94 || '',
+          m.is_blocked ? 'ENGEL' : 'AKTIF',
+          m.consent_accepted_at || '',
+          m.created_at || ''
+        ].map(v => '"' + String(v).replace(/"/g, '""') + '"');
+        csvRows.push(row.join(';'));
+      });
+      const blob = new Blob(['\uFEFF' + csvRows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `kpr-uyeler-${new Date().toISOString().slice(0,10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      toast(`${members.length} üye CSV olarak indirildi ✓`);
+    }
 
     function switchTab(id, btn) {
       document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
@@ -1321,11 +1380,18 @@
       const st = document.getElementById('gh-token-status');
       st.textContent = 'Doğrulanıyor...';
       try {
-        const r = await fetch(`https://api.github.com/repos/${GH_REPO}`, { headers: { Authorization: `Bearer ${tok}` } });
+        const r = await fetch(`https://api.github.com/repos/${GH_REPO}`, { headers: { Authorization: `Bearer ${tok}`, Accept: 'application/vnd.github+json' } });
         if (!r.ok) throw new Error('HTTP ' + r.status);
+        const repoInfo = await r.json();
+        const canPush = Boolean(repoInfo.permissions && (repoInfo.permissions.push || repoInfo.permissions.admin));
         localStorage.setItem('kpr_gh_token', tok);
-        st.textContent = 'Doğrulandı ve kaydedildi ✓';
-        toast('GitHub token doğrulandı!');
+        if (canPush) {
+          st.textContent = `Doğrulandı & Yazma Yetkili (${repoInfo.full_name}) ✓`;
+          toast('GitHub token yazma yetkisiyle doğrulandı!');
+        } else {
+          st.textContent = 'Bağlandı ancak yazma (Actions/Contents: Read & Write) yetkisi görünmüyor!';
+          toast('Uyarı: Token yalnızca salt-okunur olabilir.');
+        }
         fetchGitHubRuns();
       } catch (e) {
         st.textContent = 'Geçersiz token veya yetki hatası (' + e.message + ')';
@@ -1373,7 +1439,7 @@
       const st = document.getElementById('cmd-status');
       if (!tok) {
         toast('Önce Sistem & Ayarlar sekmesinden GitHub Token bağlayın.');
-        switchTab('tab-system', document.querySelectorAll('.nav-item')[5]);
+        switchTabById('tab-system');
         return;
       }
       st.textContent = `Buluta komut gönderiliyor (${mode})...`;
@@ -1617,7 +1683,7 @@
         en_cok_ilgi_goren_sayfalar: (c.topPages || []).slice(0, 8),
         en_cok_arananlar: (c.topSearches || []).slice(0, 8),
         aktif_ilan_sayisi: jobs.length,
-        toplam_kontenjan: STATE.jobsData?.meta?.total_quota || 0,
+        toplam_kontenjan: STATE.jobsData?.meta?.total_quotas || 0,
         ai_haber_sayisi: news.length,
         stok_gorsel_sayisi: STATE.stockManifest?.total_images || 0,
         ajanlar: (STATE.agentRuns?.agents || []).map(a => ({ ad: a.name, durum: a.status, metrikler: a.metrics })),

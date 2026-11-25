@@ -110,7 +110,7 @@ def render_page_shell(
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/portal.css?v=8.3.0">
-  <link rel="stylesheet" href="/assets/css/editorial.css?v=8.3.0">
+  <link rel="stylesheet" href="/assets/css/editorial.css?v=8.4.0">
   {ld_script}
   <script>
     (function(){{
