@@ -1,18 +1,18 @@
 {
-  "generated_at": "2026-11-24T17:48:22.550918+00:00",
-  "total_open_jobs": 320,
-  "total_open_quotas": 5169,
+  "generated_at": "2026-11-25T17:18:54.128462+00:00",
+  "total_open_jobs": 295,
+  "total_open_quotas": 5141,
   "education_distribution": {
-    "lisans": 313,
-    "onlisans": 175,
+    "lisans": 288,
+    "onlisans": 162,
     "ortaogretim": 12
   },
   "score_band_distribution": {
     "KPSS_SIZ": 14,
     "60_69": 27,
-    "70_79": 57,
+    "70_79": 52,
     "80_PLUS": 2,
-    "BELIRTILMEMIS": 220
+    "BELIRTILMEMIS": 200
   },
   "top_dept_codes": [
     [
@@ -21,10 +21,6 @@
     ],
     [
       "3003",
-      4
-    ],
-    [
-      "4605",
       4
     ],
     [
@@ -38,6 +34,10 @@
     [
       "4431",
       4
+    ],
+    [
+      "4605",
+      2
     ],
     [
       "3017",

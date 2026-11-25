@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-11-24T17:55:04.131558+00:00",
-  "generated_at_tr": "24.11.2026 20:55 TSİ",
+  "generated_at": "2026-11-25T17:26:22.674412+00:00",
+  "generated_at_tr": "25.11.2026 20:26 TSİ",
   "schedule": "Günde 3 kez otomatik (09:17 / 14:17 / 19:17 TSİ — GitHub Actions)",
   "agents": [
     {
@@ -9,11 +9,11 @@
       "module": "ArticleFetcherAgent",
       "role": "Resmi kurumlardan tam metin çekimi ve mükerrer kayıt eleme",
       "status": "active",
-      "last_run": "2026-11-24T17:48:22.851855+00:00",
+      "last_run": "2026-11-25T17:18:54.670751+00:00",
       "metrics": {
-        "Taranan Ham Bülten": 58,
+        "Taranan Ham Bülten": 60,
         "Benzersiz Kaynak": 53,
-        "Elenen Mükerrer": 5
+        "Elenen Mükerrer": 7
       }
     },
     {
@@ -23,11 +23,11 @@
       "role": "NVIDIA Nemotron-3-Ultra-550B ile özgün Türkçe haber üretimi",
       "status": "active",
       "model": "nvidia/nemotron-3-ultra-550b-a55b",
-      "last_run": "2026-11-24T17:54:30.845776+00:00",
+      "last_run": "2026-11-25T17:25:45.221607+00:00",
       "metrics": {
-        "Üretilen Makale": 33,
-        "Ort. Kelime": 349,
-        "Min / Max Kelime": "230 / 490"
+        "Üretilen Makale": 30,
+        "Ort. Kelime": 340,
+        "Min / Max Kelime": "245 / 490"
       }
     },
     {
@@ -36,11 +36,11 @@
       "module": "VisualCuratorAgent",
       "role": "Stok kütüphanesi + blur/karartma ile 1200x675 WebP dergi kapağı üretimi",
       "status": "active",
-      "last_run": "2026-11-24T17:54:30.845776+00:00",
+      "last_run": "2026-11-25T17:25:45.221607+00:00",
       "metrics": {
-        "WebP Kapak": 100,
+        "WebP Kapak": 107,
         "Stok Havuzu": 24,
-        "Ort. Boyut": "38.4 KB"
+        "Ort. Boyut": "38.5 KB"
       }
     },
     {
@@ -49,11 +49,11 @@
       "module": "QualityGateAgent",
       "role": "Kelime, kesik metin ([...]), encoding ve görsel yayın denetimi",
       "status": "active",
-      "last_run": "2026-11-24T17:54:30.845776+00:00",
+      "last_run": "2026-11-25T17:25:45.221607+00:00",
       "metrics": {
-        "Onaylanan": 33,
-        "Reddedilen": 2,
-        "Onay Oranı": "%94.3"
+        "Onaylanan": 30,
+        "Reddedilen": 5,
+        "Onay Oranı": "%85.7"
       }
     },
     {
@@ -62,15 +62,55 @@
       "module": "SSGBuilder + PatronAIBriefing",
       "role": "Statik HTML derleme, temiz sitemap ve NVIDIA yönetici brifingi",
       "status": "active",
-      "last_run": "2026-11-24T17:55:04.059772+00:00",
+      "last_run": "2026-11-25T17:26:22.619267+00:00",
       "metrics": {
-        "Statik Sayfa (Sitemap)": 115,
-        "Aktif İlan": 320,
-        "Brifing Modeli": "nemotron-3-ultra-550b-a55b"
+        "Statik Sayfa (Sitemap)": 112,
+        "Aktif İlan": 295,
+        "Brifing Modeli": "fallback_analytics_engine"
       }
     }
   ],
   "recent_outputs": [
+    {
+      "headline": "Cumhurbaşkanı Erdoğan kadına yönelik şiddeti vicdansızlık ve alçaklık olarak tanımladı",
+      "institution": "T.C. İletişim Başkanlığı",
+      "slug": "cumhurbaskani-erdogan-kadina-yonelik-siddeti-vicdansizlik-ve-alcaklik",
+      "word_count": 290,
+      "generated_by": "nvidia_nemotron_550b_agent",
+      "publish_date": "25 Kasım 2026"
+    },
+    {
+      "headline": "Millî Eğitim Bakan Yardımcısı Cihad Kırşehir'de Eğitimin Görünümü Konferansında Konuştu",
+      "institution": "T.C. Millî Eğitim Bakanlığı",
+      "slug": "milli-egitim-bakan-yardimcisi-cihad-kirsehir-de-egitimin-gorunumu",
+      "word_count": 315,
+      "generated_by": "nvidia_nemotron_550b_agent",
+      "publish_date": "25 Kasım 2026"
+    },
+    {
+      "headline": "TOKİ Başkan Yardımcısı Murat Aydın COP31 inşaat sürecini ve sosyal konut detaylarını açıkladı",
+      "institution": "T.C. Çevre, Şehircilik ve İklim Değişikliği Bakanlığı (TOKİ)",
+      "slug": "toki-baskan-yardimcisi-murat-aydin-cop31-insaat-surecini-ve-sosyal",
+      "word_count": 320,
+      "generated_by": "nvidia_nemotron_550b_agent",
+      "publish_date": "25 Kasım 2026"
+    },
+    {
+      "headline": "ÖSYM 2026 KPSS Din Hizmetleri Sınav Sonuçlarını Açıklandı",
+      "institution": "T.C. Ölçme, Seçme ve Yerleştirme Merkezi (ÖSYM)",
+      "slug": "osym-2026-kpss-din-hizmetleri-sinav-sonuclarini-aciklandi",
+      "word_count": 270,
+      "generated_by": "nvidia_nemotron_550b_agent",
+      "publish_date": "25 Kasım 2026"
+    },
+    {
+      "headline": "ÖSYM 2026 KPSS Din Hizmetleri DHBT Cevap Anahtarlarını Açıklandı",
+      "institution": "T.C. Ölçme, Seçme ve Yerleştirme Merkezi (ÖSYM)",
+      "slug": "osym-2026-kpss-din-hizmetleri-dhbt-cevap-anahtarlarini-aciklandi",
+      "word_count": 256,
+      "generated_by": "nvidia_nemotron_550b_agent",
+      "publish_date": "25 Kasım 2026"
+    },
     {
       "headline": "Çalışma ve Sosyal Güvenlik Bakanlığı 15 Kasım 2026 Resmi Arabulucu Seçimi Duyurdu",
       "institution": "T.C. Çalışma ve Sosyal Güvenlik Bakanlığı",
@@ -190,46 +230,6 @@
       "word_count": 279,
       "generated_by": "nvidia_nemotron_550b_agent",
       "publish_date": "23 Kasım 2026"
-    },
-    {
-      "headline": "ÖSYM 2026 TUS Ek Yerleştirme Tercih Kılavuzunu Yayınladı",
-      "institution": "T.C. Ölçme, Seçme ve Yerleştirme Merkezi (ÖSYM)",
-      "slug": "osym-2026-tus-ek-yerlestirme-tercih-kilavuzunu-yayinladi",
-      "word_count": 306,
-      "generated_by": "nvidia_nemotron_550b_agent",
-      "publish_date": "23 Kasım 2026"
-    },
-    {
-      "headline": "Liseli şeflerin hazırladığı tabaklar Hırvatistan'dan 12 madalya getirdi",
-      "institution": "Anadolu Ajansı",
-      "slug": "liseli-seflerin-hazirladigi-tabaklar-hirvatistan-dan-12-madalya-getirdi",
-      "word_count": 344,
-      "generated_by": "nvidia_nemotron_550b_agent",
-      "publish_date": "19 Kasım 2026"
-    },
-    {
-      "headline": "e-YDTS başvuruları başladı",
-      "institution": "Anadolu Ajansı",
-      "slug": "e-ydts-basvurulari-basladi",
-      "word_count": 482,
-      "generated_by": "nvidia_nemotron_550b_agent",
-      "publish_date": "19 Kasım 2026"
-    },
-    {
-      "headline": "Bakan Tekin: Çocuklarımızın Değerlerini Kaybetmesine Müsaade Etmeyeceğiz",
-      "institution": "Anadolu Ajansı",
-      "slug": "bakan-tekin-cocuklarimizin-insani-degerlerini-devletle-ve-milletle",
-      "word_count": 464,
-      "generated_by": "nvidia_nemotron_550b_agent",
-      "publish_date": "19 Kasım 2026"
-    },
-    {
-      "headline": "İlköğretim ve Ortaöğretim Kurumları Bursluluk Sınavı giriş belgeleri erişime açıldı",
-      "institution": "Anadolu Ajansı",
-      "slug": "ilkogretim-ve-ortaogretim-kurumlari-bursluluk-sinavi-giris-belgeleri",
-      "word_count": 490,
-      "generated_by": "nvidia_nemotron_550b_agent",
-      "publish_date": "19 Kasım 2026"
     }
   ]
 }

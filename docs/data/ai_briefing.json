@@ -1,146 +1,149 @@
 {
-  "generated_at": "2026-11-24T17:55:04.059772+00:00",
-  "generated_at_tr": "24.11.2026 20:55 TSİ",
-  "model": "nvidia/nemotron-3-ultra-550b-a55b",
+  "generated_at": "2026-11-25T17:26:22.619267+00:00",
+  "generated_at_tr": "25.11.2026 20:26 TSİ",
+  "model": "fallback_analytics_engine",
   "briefing": {
-    "executive_summary": "Son 24 saatte 317 sayfa görüntülenmesi ve 41 başvuru tıklaması ile site yüksek bir dönüşüm potansiyeli gösteriyor. APPLY_CLICK/JOB_VIEW oranı %50 ile iş ilanları ziyaretçiyi etkili bir şekilde eyleme geçiriyor. Toplam 320 aktif ilan ve 35.660 kontenjan stokunun yanı sıra sadece 33 onaylı haber içeriği, içerik stratejisinde ilan odaklı bir yoğunluğu ortaya koyuyor.",
-    "traffic_insight": "Trafiğin %60'ı 'Doğrudan' ve Instagram uygulama içi (%22) kaynağından gelerek marka sadakati ve sosyal medya bağımlılığını kanıtlıyor; organik arama (Google) payı sadece %19.6 ile SEO potansiyeli henüz tam değerlendirilmemiş. Ziyaretçilerin %90.5'i mobil cihazdan (Android %41, iOS %28, Instagram In-App %22) geldiği için masaüstü odaklı tasarım kararları riskli olabilir.",
-    "content_insight": "Ana sayfa (326 görüntüleme) ve '2026 Memur Alımları' başlıklı ana ilan sayfası trafiğin yarasını tek başına hak ediyor; kategori bazında 'Kamu Personeli / Diğer' (%153) ve 'Kamu Haberleri' (%117) takip ediyor. En çok tıklanan ilanlar genel kontenjan özetleri ve başvuru rehberleri iken, spesifik belediye/kurum ilanları (Gündoğmuş, Ula, SEEDK) 15-20 civarında daha düşük ilgi görüyor.",
+    "model": "fallback_analytics_engine",
+    "executive_summary": "Toplam 1000 canlı ziyaretçi hareketi analiz edildi.",
+    "traffic_insight": "Trafik kaynakları ve cihaz kırılımı panel grafiklerinde canlı olarak görüntülenmektedir.",
+    "content_insight": "En çok incelenen ilanlar ve arama trendleri anlık güncellenmektedir.",
     "action_items": [
-      "Mobil kullanıcı deneyimini (özellikle Instagram In-App tarayıcısı için) test edip 'Başvur' butonlarının parmakla tıklanabilirliğini ve sayfa yüklenme hızını optimize et.",
-      "Google Search Console verilerini kontrol ederek 'Kariyer Kapısı Başvuru Rehberi' gibi yüksek tıklama alan rehber içeriklerini SEO için genişlet ve şema işaretlemesi ekle.",
-      "Sadece 33 haber ile 320 ilan dengesini düzeltmek için 'Güncel Kamu Haberleri' kategorisini günlük 2-3 özgün içerikle besleyerek organik trafik kanalını doğrudan/Instagram bağımlılığından kurtar."
-    ],
-    "model": "nvidia/nemotron-3-ultra-550b-a55b"
+      "Telegram ve Instagram kanallarından en çok tıklanan ilan kategorilerine yönlendirme artırılabilir.",
+      "Google Search Console'da indekslenen sayfa sayısını haftalık takip edin."
+    ]
   },
   "snapshot": {
     "total_events_analyzed": 1000,
     "event_counts": {
-      "PAGEVIEW": 626,
-      "JOB_VIEW": 222,
-      "APPLY_CLICK": 123,
+      "JOB_VIEW": 198,
+      "PAGEVIEW": 662,
+      "APPLY_CLICK": 111,
       "PDF_DOWNLOAD": 29
     },
     "last_24h_counts": {
-      "PAGEVIEW": 317,
-      "JOB_VIEW": 82,
-      "APPLY_CLICK": 41,
-      "PDF_DOWNLOAD": 15
+      "JOB_VIEW": 48,
+      "PAGEVIEW": 202,
+      "APPLY_CLICK": 28,
+      "PDF_DOWNLOAD": 6
     },
     "top_referrers": [
       [
         "Doğrudan (Direct)",
-        600
-      ],
-      [
-        "Instagram",
-        202
+        575
       ],
       [
         "Google Arama",
-        196
+        225
       ],
       [
-        "Diğer Arama Motoru",
+        "Instagram",
+        193
+      ],
+      [
+        "Telegram Kanalı",
+        4
+      ],
+      [
+        "search.brave.com",
         1
       ],
       [
-        "Facebook",
+        "Diğer Arama Motoru",
         1
       ]
     ],
     "device_breakdown": [
       [
         "Mobil (Android)",
-        409
+        398
       ],
       [
         "Mobil (iOS)",
-        276
+        258
       ],
       [
         "Instagram Uygulama İçi",
-        220
+        205
       ],
       [
         "Masaüstü",
-        90
+        136
       ],
       [
         "Diğer",
-        5
+        3
       ]
     ],
     "top_jobs": [
       [
         "Kamu Personel Rehberi — 2026 Güncel Memur Alımları, KPSS'siz İlanlar ve Atamalar",
-        326
+        360
       ],
       [
         "Kariyer Kapısı (isealimkariyerkapisi.cbiko.gov.tr) Adım Adım Başvuru Rehberi — Kamu Personel Rehberi",
-        26
+        41
       ],
       [
-        "Milli Eğitim Bakanlığı Ortaöğretim Genel Müdürlüğünden",
-        25
-      ],
-      [
-        "SİGORTACILIK VE ÖZEL EMEKLİLİK DÜZENLEME VE DENETLEME KURUMU - 10 Sekreter, Şoför, Hizmetli Alımı",
-        20
+        "Memur ve İtfaiye Eri Alımı",
+        18
       ],
       [
         "Antalya Gündoğmuş Belediyesi Memur Alım İlanı 05.01.2027",
-        19
+        18
       ],
       [
         "Güncel Kamu Haberleri ve Resmi Duyurular — Kamu Personel Rehberi",
-        15
+        17
       ],
       [
-        "57 Süreli İşçi Alımı",
-        15
+        "Antalya Akseki Belediyesi Memur Alım İlanı 25.12.2026",
+        16
+      ],
+      [
+        "Milli Eğitim Bakanlığı Ortaöğretim Genel Müdürlüğünden",
+        16
       ],
       [
         "ULA BELEDİYE BAŞKANLIĞI - 4 ZABITA MEMURU ALACAK",
-        14
+        15
       ]
     ],
     "top_categories": [
       [
         "Ana Sayfa",
-        326
+        360
       ],
       [
         "Kamu Personeli / Diğer",
-        153
-      ],
-      [
-        "Kamu Haberleri",
-        117
+        118
       ],
       [
         "İlan Detay",
-        87
+        112
       ],
       [
         "İstihdam Rehberi",
-        81
+        94
       ],
       [
         "Memur & Genel İdari Kadrolar",
-        69
+        78
+      ],
+      [
+        "Kamu Haberleri",
+        75
       ]
     ],
     "top_searches": [],
     "jobs_meta": {
-      "total_jobs": 320,
+      "total_jobs": 295,
       "total_archive_jobs": 1643,
       "total_quota": 35660,
-      "generated_at": "2026-11-24T17:48:21.675913+00:00"
+      "generated_at": "2026-11-25T17:18:53.002073+00:00"
     },
     "news_meta": {
-      "total_approved_news": 33,
-      "generated_at": "2026-11-24T17:54:30.845776+00:00"
+      "total_approved_news": 30,
+      "generated_at": "2026-11-25T17:25:45.221607+00:00"
     }
   }
 }
