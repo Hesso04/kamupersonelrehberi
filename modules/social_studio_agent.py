@@ -355,6 +355,47 @@ def publish_due_posts() -> bool:
             raise RuntimeError(f"Publish HTTP {r_p.status_code}: {r_p.text[:160]}")
 
         post_id = str(r_p.json().get("id") or "")
+        sid = str(row.get("source_id") or "").strip()
+        stype = str(row.get("source_type") or "job")
+        if stype == "news":
+            portal_link = f"https://kamupersonelrehberiniz.me/haber/{sid}/" if sid else "https://kamupersonelrehberiniz.me/haberler/"
+        else:
+            portal_link = f"https://kamupersonelrehberiniz.me/?ilan={sid}" if sid else "https://kamupersonelrehberiniz.me/"
+
+        # 1. Instagram Sabit İlk Yorum (Sitedeki doğrudan link + DM çağrısı)
+        try:
+            first_comment = (
+                f"📌 {row['title']} — Resmi Kılavuz ve Başvuru Bağlantısı:\n"
+                f"👉 {portal_link}\n\n"
+                f"💬 Yoruma KILAVUZ veya LİNK yazarak da bağlantıyı anında alabilirsiniz."
+            )
+            requests.post(
+                f"https://graph.facebook.com/v19.0/{post_id}/comments",
+                data={"message": first_comment, "access_token": ig_token},
+                timeout=15,
+            )
+        except Exception as ce:
+            print(f"⚠️ Instagram ilk yorum uyarısı: {ce}")
+
+        # 2. Telegram Kanalı Eş Zamanlı Paylaşımı (URL Butonlu)
+        if cfg.get("telegram_channel_publish", True):
+            tg_bot = (os.getenv("TELEGRAM_BOT_TOKEN") or get_system_setting("TELEGRAM_BOT_TOKEN") or "").strip()
+            tg_ch = (os.getenv("TELEGRAM_CHANNEL_ID") or get_system_setting("TELEGRAM_CHANNEL_ID") or "").strip()
+            if tg_bot and tg_ch and local_img.exists():
+                try:
+                    tg_cap = (row.get("caption") or row["title"])[:980]
+                    kb = json.dumps({"inline_keyboard": [[{"text": "🌐 Resmi Kılavuz & Sitede Gör", "url": portal_link}]]})
+                    with local_img.open("rb") as f_tg:
+                        requests.post(
+                            f"https://api.telegram.org/bot{tg_bot}/sendPhoto",
+                            data={"chat_id": tg_ch, "caption": tg_cap, "reply_markup": kb},
+                            files={"photo": f_tg},
+                            timeout=25,
+                        )
+                    print(f"✈️ #{qid} Telegram kanalına da gönderildi ({tg_ch}).")
+                except Exception as te:
+                    print(f"⚠️ Telegram kanal paylaşım uyarısı: {te}")
+
         with engine.begin() as conn:
             conn.execute(
                 text("""

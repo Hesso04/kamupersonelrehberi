@@ -63,6 +63,7 @@ OFFICIAL_DOMAIN_HINTS = (
     ".av.tr", ".k12.tr", "ilan.gov.tr", "resmigazete.gov.tr", "iskur.gov.tr",
     "cbiko.gov.tr", "osym.gov.tr", "toki.gov.tr", "aa.com.tr", "trt.net.tr",
 )
+NEWS_EXTRA_DOMAIN_HINTS = ("memurlar.net",)
 
 
 def tr_lower(text: Optional[str]) -> str:
@@ -83,7 +84,7 @@ def make_job_fingerprint(institution: Optional[str], title: Optional[str]) -> st
     return raw
 
 
-def is_valid_official_url(url: Optional[str]) -> bool:
+def is_valid_official_url(url: Optional[str], allow_news_portals: bool = False) -> bool:
     if not url:
         return False
     u = str(url).strip().lower()
@@ -91,7 +92,8 @@ def is_valid_official_url(url: Optional[str]) -> bool:
         return False
     if any(sp in u for sp in (" ", "\n", "\t")):
         return False
-    return any(dom in u for dom in OFFICIAL_DOMAIN_HINTS)
+    hints = OFFICIAL_DOMAIN_HINTS + (NEWS_EXTRA_DOMAIN_HINTS if allow_news_portals else ())
+    return any(dom in u for dom in hints)
 
 
 def extract_embedded_tr_dates(text: Optional[str]) -> List[date]:
@@ -225,7 +227,7 @@ def validate_news_record(
         return False, "sahte_veya_test_haber"
     if any(s in t_low for s in SYNTHETIC_NEWS_TITLES):
         return False, "sentetik_sablon_haber"
-    if source_url and not is_valid_official_url(source_url):
+    if source_url and not is_valid_official_url(source_url, allow_news_portals=True):
         return False, "resmi_olmayan_haber_url"
 
     pd = _to_date(publish_date)

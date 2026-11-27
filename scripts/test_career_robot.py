@@ -173,6 +173,11 @@ def main() -> None:
         )).scalar()
         assert sq_pol == 0, f"social_publish_queue üzerinde açık anon politikası kalmış: {sq_pol}"
 
+        sys_pol = conn.execute(text(
+            "SELECT count(*) FROM pg_policies WHERE schemaname = 'public' AND tablename = 'system_settings'"
+        )).scalar()
+        assert sys_pol == 0, f"system_settings üzerinde açık anon politikası kalmış: {sys_pol}"
+
         flag_rows = conn.execute(text("SELECT row_to_json(s) FROM public.site_feature_flags s")).scalars().all()
         robot_flags = [r for r in flag_rows if isinstance(r, dict) and "career_robot" in r.values()]
         assert robot_flags, "site_feature_flags içinde career_robot kaydı bulunamadı!"
@@ -225,6 +230,15 @@ def main() -> None:
 
     sq_rpc, sq_rbody = _http_req("POST", "/rest/v1/rpc/rpc_patron_social_list", {"p_id_token": "fake.jwt.token", "p_admin_uid": "fake"})
     assert sq_rpc >= 400, f"Sahte Social Patron RPC reddedilmedi: HTTP {sq_rpc} {sq_rbody[:120]}"
+
+    sy_get, sy_body = _http_req("GET", "/rest/v1/system_settings?select=key")
+    assert sy_get == 200 and sy_body.strip() == "[]", f"Anon system_settings sızıntısı: HTTP {sy_get} {sy_body[:120]}"
+
+    sy_rpc, _ = _http_req("POST", "/rest/v1/rpc/rpc_patron_settings_status", {"p_id_token": "fake.jwt.token", "p_admin_uid": "fake"})
+    assert sy_rpc >= 400, f"Sahte settings RPC reddedilmedi: HTTP {sy_rpc}"
+
+    mj_rpc, _ = _http_req("POST", "/rest/v1/rpc/rpc_patron_add_manual_job", {"p_id_token": "fake.jwt.token", "p_admin_uid": "fake", "p_job": {}})
+    assert mj_rpc >= 400, f"Sahte manual job RPC reddedilmedi: HTTP {mj_rpc}"
     print("✅ PostgreSQL RLS & Supabase anon/RPC güvenlik kontrolleri geçti")
 
     # Ödeme webhook imza testleri
@@ -265,7 +279,20 @@ def main() -> None:
         source_url="https://www.osym.gov.tr/TR,123/duyuru.html",
     )
     assert ok_real_news is True, "Geçerli ÖSYM KPSS sınav sonucu haberi kabul edilmeli!"
-    print("✅ İçerik hijyeni (sahte/eski/protokol kalkanı) birim testleri geçti")
+    ok_memurlar_news, _ = validate_news_record(
+        title="2026 KPSS memur atama kontenjan dağılımı resmi duyurusu yayımlandı",
+        source_url="https://www.memurlar.net/haber/12345/detay.html",
+    )
+    assert ok_memurlar_news is True, "Geçerli memurlar.net haberi haber filtresinden geçebilmeli!"
+    ok_memurlar_job, _ = validate_job_record(
+        title="X Bakanlığı Sözleşmeli Personel Alım İlanı",
+        institution="X Bakanlığı",
+        source_url="https://www.memurlar.net/ilan/12345",
+    )
+    assert ok_memurlar_job is False, "Haber portalı URL'si ilan olarak kabul edilmemeli!"
+    from scrapers.manager import ScraperManager
+    assert len(ScraperManager().scrapers) == 8, "ScraperManager 8 resmi kaynak içermeli!"
+    print("✅ İçerik hijyeni + 8 resmi ilan kaynağı kontrolleri geçti")
 
     # Daily Opportunity Radar & Gizlilik Politikası içerik kontrolü
     radar_raw = (ROOT_DIR / "docs/data/daily_radar_stats.json").read_text(encoding="utf-8")
@@ -290,6 +317,7 @@ def main() -> None:
         "assets/js/firebase_client.js",
         "assets/js/career_entitlements.js",
         "assets/js/social_studio_ui.js",
+        "assets/js/app.js",
         "patron/index.html",
         "gizlilik-politikasi/index.html",
         "data/daily_radar_stats.json",
@@ -337,6 +365,7 @@ def main() -> None:
             "docs/assets/js/career_engine.js",
             "docs/assets/js/career_robot_app.js",
             "docs/assets/js/social_studio_ui.js",
+            "docs/assets/js/app.js",
         ]:
             cp_chk = subprocess.run(["node", "-c", js_rel], cwd=str(ROOT_DIR), capture_output=True, text=True)
             assert cp_chk.returncode == 0, f"JS sözdizimi hatası ({js_rel}): {cp_chk.stderr}"

@@ -292,8 +292,21 @@ class BackgroundScheduler:
                     except Exception as ws_err:
                         logger.warning(f"[WEB SİTESİ] Tarama sonrası web sitesi güncelleme uyarısı: {ws_err}")
 
-                # 2. Otopilot Motoru (Manuel Onay Kapalıysa Güvenilir İlanları Belirlenen Tempoda Otomatik Yayınla)
-                if not manual_mode:
+                # 2. Otopilot Motoru (Sosyal Medya Stüdyosu v2.0 aktifse eski Streamlit otopilotu çift paylaşım yapmaz)
+                v2_social_active = False
+                try:
+                    from sqlalchemy import text as _sqt
+                    from core.database import engine as _eng
+                    with _eng.connect() as _c:
+                        _flag = _c.execute(_sqt("SELECT value FROM public.site_feature_flags WHERE key='social_studio'")).scalar()
+                        if isinstance(_flag, dict) and _flag.get("enabled"):
+                            v2_social_active = True
+                except Exception:
+                    pass
+
+                if v2_social_active:
+                    logger.debug("Yeni Sosyal Medya Stüdyosu v2.0 aktif olduğu için eski Streamlit otopilotu atlandı.")
+                elif not manual_mode:
                     pace_key = get_system_setting("AUTOPILOT_PACE_PRESET", "1_PER_HOUR")
                     pace_cfg = AUTOPILOT_PACE_PRESETS.get(pace_key, AUTOPILOT_PACE_PRESETS["1_PER_HOUR"])
                     interval_sec = pace_cfg["interval_seconds"]

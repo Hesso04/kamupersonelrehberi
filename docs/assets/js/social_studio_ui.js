@@ -18,8 +18,9 @@
       enabled: true,
       mode: "hybrid_30m",
       approval_wait_minutes: 30,
-      peak_hours_tsi: ["10:00", "14:30", "19:30"],
+      peak_hours_tsi: ["10:00", "15:00", "20:00"],
       telegram_preview: true,
+      telegram_channel_publish: true,
       channel: "instagram_feed"
     },
     form: {
@@ -238,12 +239,14 @@
       { label: "Doğrulama", value: `Teyitli (${String(n.source_name || "Resmi").slice(0, 22)})` },
       { label: "Detay & Kılavuz", value: "kamupersonelrehberiniz.me" }
     ];
+    const slugPart = String(n.slug || "").trim();
+    const newsUrl = slugPart ? `https://kamupersonelrehberiniz.me/haber/${slugPart}/` : "https://kamupersonelrehberiniz.me/haberler/";
     SS.form.caption =
       `🚨 ${n.headline}\n\n` +
       `🏛 Kurum: ${n.institution || "Resmi Kurum"}\n` +
       `🗓 Tarih: ${n.publish_date_formatted || "Güncel"}\n` +
       `📝 Özet: ${String(n.excerpt || "").slice(0, 220)}\n\n` +
-      `👉 Resmi metin ve kılavuz: https://kamupersonelrehberiniz.me/haberler/\n\n` +
+      `👉 Resmi metin ve kılavuz: ${newsUrl}\n\n` +
       `#SonDakika #KamuPersoneli #KPSS #Atama #MemurHaber`;
 
     syncFormToInputs();
@@ -681,6 +684,7 @@
       }
       renderConfigUI();
       renderQueueTable();
+      await loadChannelSettings();
     } catch (e) {
       if (tbody) tbody.innerHTML = `<tr><td colspan="5" style="color:var(--err);">Kuyruk yüklenemedi: ${escHtml(e.message)}</td></tr>`;
     }
@@ -690,9 +694,11 @@
     const enEl = document.getElementById("ss-cfg-enabled");
     const waitEl = document.getElementById("ss-cfg-wait");
     const tgEl = document.getElementById("ss-cfg-tg");
+    const tgChEl = document.getElementById("ss-cfg-tg-channel");
     if (enEl) enEl.checked = Boolean(SS.config.enabled);
     if (waitEl) waitEl.value = String(SS.config.approval_wait_minutes || 30);
     if (tgEl) tgEl.checked = Boolean(SS.config.telegram_preview);
+    if (tgChEl) tgChEl.checked = SS.config.telegram_channel_publish !== false;
   }
 
   async function saveConfig() {
@@ -704,8 +710,9 @@
       enabled: Boolean(document.getElementById("ss-cfg-enabled")?.checked),
       mode: "hybrid_30m",
       approval_wait_minutes: parseInt(document.getElementById("ss-cfg-wait")?.value || "30", 10) || 30,
-      peak_hours_tsi: ["10:00", "14:30", "19:30"],
+      peak_hours_tsi: ["10:00", "15:00", "20:00"],
       telegram_preview: Boolean(document.getElementById("ss-cfg-tg")?.checked),
+      telegram_channel_publish: Boolean(document.getElementById("ss-cfg-tg-channel")?.checked),
       channel: "instagram_feed"
     };
     try {
@@ -811,6 +818,176 @@
     toast("Kurum logosu uygulandı ✓");
   }
 
+  /* =====================================================================
+     STREAMLIT'TEN TAŞINAN META TOKEN ASİSTANI, DB ANAHTAR KASASI & MANUEL İLAN
+     ===================================================================== */
+  async function loadChannelSettings() {
+    if (!root.KPRFirebase || !root.KPRFirebase.getCurrentUser()) return;
+    try {
+      const st = await root.KPRFirebase.patronCallRpc("rpc_patron_settings_status");
+      if (!st || typeof st !== "object") return;
+
+      const badge = document.getElementById("ss-db-keys-summary");
+      if (badge) {
+        const igOk = st.INSTAGRAM_ACCESS_TOKEN?.is_set;
+        const tgOk = st.TELEGRAM_BOT_TOKEN?.is_set;
+        badge.textContent = `IG Token: ${igOk ? "Kayıtlı (" + st.INSTAGRAM_ACCESS_TOKEN.masked + ")" : "Eksik"} • TG Bot: ${tgOk ? "Kayıtlı (" + st.TELEGRAM_BOT_TOKEN.masked + ")" : "Eksik"}`;
+      }
+      const setV = (id, v) => { const el = document.getElementById(id); if (el && v !== undefined) el.value = v || ""; };
+      setV("ss-ig-acc-inp", st.INSTAGRAM_ACCOUNT_ID?.value);
+      setV("ss-fb-page-inp", st.FACEBOOK_PAGE_ID?.value);
+      setV("ss-tg-ch-inp", st.TELEGRAM_CHANNEL_ID?.value);
+      setV("ss-tg-adm-inp", st.TELEGRAM_ADMIN_CHAT_ID?.value);
+    } catch (e) {
+      console.debug("loadChannelSettings:", e);
+    }
+  }
+
+  async function saveChannelSettings() {
+    if (!root.KPRFirebase || !root.KPRFirebase.getCurrentUser()) {
+      toast("Ayar kaydetmek için yönetici Google oturumu gerekli.");
+      return;
+    }
+    const g = (id) => (document.getElementById(id)?.value || "").trim();
+    const updates = {
+      INSTAGRAM_ACCOUNT_ID: g("ss-ig-acc-inp"),
+      FACEBOOK_PAGE_ID: g("ss-fb-page-inp"),
+      TELEGRAM_CHANNEL_ID: g("ss-tg-ch-inp"),
+      TELEGRAM_ADMIN_CHAT_ID: g("ss-tg-adm-inp")
+    };
+    const igTok = g("ss-ig-tok-inp");
+    const tgTok = g("ss-tg-bot-inp");
+    if (igTok) {
+      updates.INSTAGRAM_ACCESS_TOKEN = igTok;
+      updates.FACEBOOK_ACCESS_TOKEN = igTok;
+    }
+    if (tgTok) updates.TELEGRAM_BOT_TOKEN = tgTok;
+
+    try {
+      const res = await root.KPRFirebase.patronCallRpc("rpc_patron_settings_update", { p_updates: updates });
+      toast(`Veritabanı anahtarları güncellendi (${res?.updated_count || 0} alan) ✓`);
+      const igEl = document.getElementById("ss-ig-tok-inp");
+      const tgEl = document.getElementById("ss-tg-bot-inp");
+      if (igEl) igEl.value = "";
+      if (tgEl) tgEl.value = "";
+      await loadChannelSettings();
+    } catch (e) {
+      toast("Anahtar kayıt hatası: " + e.message);
+    }
+  }
+
+  async function diagnoseAndDiscoverMeta() {
+    const tok = (document.getElementById("ss-ig-tok-inp")?.value || "").trim();
+    const out = document.getElementById("ss-meta-diag-out");
+    if (!tok) {
+      if (out) out.textContent = "Canlı Meta testi için yukarıdaki 'Yeni Instagram / Meta Token' kutusuna belirteci yapıştırın.";
+      toast("Önce Meta token yapıştırın.");
+      return;
+    }
+    if (out) out.textContent = "Meta Graph API v19.0 ile belirteç ve bağlı Instagram hesapları sorgulanıyor...";
+    try {
+      const [meR, accR] = await Promise.all([
+        fetch(`https://graph.facebook.com/v19.0/me?fields=id,name&access_token=${encodeURIComponent(tok)}`),
+        fetch(`https://graph.facebook.com/v19.0/me/accounts?fields=id,name,instagram_business_account{id,username,name}&access_token=${encodeURIComponent(tok)}`)
+      ]);
+      const meData = await meR.json();
+      if (!meR.ok || meData.error) {
+        throw new Error(meData?.error?.message || ("HTTP " + meR.status));
+      }
+      const accData = accR.ok ? await accR.json() : { data: [] };
+      const pages = accData.data || [];
+      let igFound = null;
+      pages.forEach((p) => {
+        if (!igFound && p.instagram_business_account) {
+          igFound = { page_id: p.id, page_name: p.name, ...p.instagram_business_account };
+        }
+      });
+      if (igFound) {
+        const igInp = document.getElementById("ss-ig-acc-inp");
+        const fbInp = document.getElementById("ss-fb-page-inp");
+        if (igInp) igInp.value = igFound.id || "";
+        if (fbInp) fbInp.value = igFound.page_id || "";
+        if (out) out.innerHTML = `✅ <strong>Aktif!</strong> Kullanıcı: ${escHtml(meData.name)} • Bulunan IG: <strong>@${escHtml(igFound.username || igFound.id)}</strong> (ID otomatik dolduruldu; "DB'ye Kaydet" butonuna basın).`;
+      } else {
+        if (out) out.textContent = `✅ Token geçerli (${meData.name}), ancak bağlı Instagram Business hesabı dönmedi.`;
+      }
+    } catch (e) {
+      if (out) out.textContent = "❌ Meta Token Hatası: " + e.message;
+    }
+  }
+
+  async function exchangeMetaLongLivedToken() {
+    const shortTok = (document.getElementById("ss-ig-tok-inp")?.value || "").trim();
+    const appId = (document.getElementById("ss-meta-appid")?.value || "").trim();
+    const appSec = (document.getElementById("ss-meta-appsec")?.value || "").trim();
+    const out = document.getElementById("ss-meta-diag-out");
+    if (!shortTok || !appId || !appSec) {
+      toast("Kısa Token, Meta App ID ve App Secret alanlarının tümü dolu olmalı.");
+      return;
+    }
+    if (out) out.textContent = "60 günlük uzun ömürlü token'a dönüştürülüyor...";
+    try {
+      const url = `https://graph.facebook.com/v19.0/oauth/access_token?grant_type=fb_exchange_token&client_id=${encodeURIComponent(appId)}&client_secret=${encodeURIComponent(appSec)}&fb_exchange_token=${encodeURIComponent(shortTok)}`;
+      const r = await fetch(url);
+      const data = await r.json();
+      if (!r.ok || !data.access_token) {
+        throw new Error(data?.error?.message || "Dönüştürme başarısız");
+      }
+      const days = Math.round((Number(data.expires_in) || 5184000) / 86400);
+      const tokInp = document.getElementById("ss-ig-tok-inp");
+      if (tokInp) tokInp.value = data.access_token;
+      if (out) out.textContent = `✅ Token ${days} günlük uzun ömürlü belirtece dönüştürüldü ve alana yerleştirildi! Şimdi "Anahtarları DB'ye Kaydet" deyin.`;
+      toast(`${days} günlük token hazır ✓`);
+    } catch (e) {
+      if (out) out.textContent = "❌ Dönüştürme hatası: " + e.message;
+    }
+  }
+
+  async function testTelegramBot() {
+    const tok = (document.getElementById("ss-tg-bot-inp")?.value || "").trim();
+    const out = document.getElementById("ss-meta-diag-out");
+    if (!tok) {
+      toast("Canlı test için Telegram Bot Token kutusuna token girin.");
+      return;
+    }
+    try {
+      const r = await fetch(`https://api.telegram.org/bot${encodeURIComponent(tok)}/getMe`);
+      const d = await r.json();
+      if (!d.ok) throw new Error(d.description || "Bot token geçersiz");
+      if (out) out.textContent = `✅ Telegram Botu Aktif: @${d.result.username} (${d.result.first_name})`;
+      toast("Telegram botu doğrulandı ✓");
+    } catch (e) {
+      if (out) out.textContent = "❌ Telegram Hatası: " + e.message;
+    }
+  }
+
+  async function submitManualJob() {
+    if (!root.KPRFirebase || !root.KPRFirebase.getCurrentUser()) {
+      toast("Manuel ilan eklemek için yönetici Google oturumu gerekli.");
+      return;
+    }
+    const g = (id) => (document.getElementById(id)?.value || "").trim();
+    const payload = {
+      institution: g("ss-mj-inst"),
+      title: g("ss-mj-title"),
+      position: g("ss-mj-pos") || "Sözleşmeli / Kadrolu Personel",
+      total_positions: parseInt(g("ss-mj-quota") || "1", 10) || 1,
+      city: g("ss-mj-city") || "Türkiye Geneli",
+      kpss_requirement: g("ss-mj-kpss") || "Resmi Kılavuzda",
+      education_level: g("ss-mj-edu") || "Resmi Kılavuzda",
+      application_end_date: g("ss-mj-end"),
+      source_url: g("ss-mj-url")
+    };
+    const st = document.getElementById("ss-mj-status");
+    try {
+      const res = await root.KPRFirebase.patronCallRpc("rpc_patron_add_manual_job", { p_job: payload });
+      if (st) st.textContent = `✅ İlan DB'ye eklendi (#${res.id}). Sitede görünmesi için "Ajan Takibi → Hygiene/Tam Tarama" ile yayınlayın.`;
+      toast(`Resmi ilan eklendi (#${res.id}) ✓`);
+    } catch (e) {
+      if (st) st.textContent = "❌ Hata: " + e.message;
+    }
+  }
+
   root.KPRSocialStudio = {
     init,
     loadQueue,
@@ -825,6 +1002,12 @@
     enqueuePost,
     decideQueue,
     triggerCloudStudio,
-    pickLogo
+    pickLogo,
+    loadChannelSettings,
+    saveChannelSettings,
+    diagnoseAndDiscoverMeta,
+    exchangeMetaLongLivedToken,
+    testTelegramBot,
+    submitManualJob
   };
 })(window);

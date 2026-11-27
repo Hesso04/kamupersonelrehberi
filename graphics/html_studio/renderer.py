@@ -582,13 +582,15 @@ def select_best_template_and_payload(item: Dict[str, Any], item_type: str = "job
             "table_rows": trows,
             "cta_text": "DETAYLI KILAVUZ HİKAYEMİZDE",
         }
+        slug_part = str(item.get("slug") or "").strip()
+        news_link = f"https://kamupersonelrehberiniz.me/haber/{slug_part}/" if slug_part else "https://kamupersonelrehberiniz.me/haberler/"
         caption = (
             f"🚨 {headline}\n\n"
             f"🏛 Kurum: {inst}\n"
             f"🗓 Tarih: {pub_dt}\n"
             f"📝 Özet: {_trunc(excerpt, 240)}\n\n"
-            f"🔗 Tam metin ve resmi kılavuz için profilimizdeki/hikayemizdeki bağlantıya tıklayın:\n"
-            f"👉 https://kamupersonelrehberiniz.me/haberler/\n\n"
+            f"🔗 Tam metin ve resmi kılavuz için sitemizi ziyaret edin:\n"
+            f"👉 {news_link}\n\n"
             f"#SonDakika #KamuPersoneli #KPSS #Atama #MemurHaber #{brand['slug'].upper()}"
         )
         algo = compute_algorithm_score(payload, caption)

@@ -950,7 +950,7 @@
         <div class="card-head">
           <div>
             <div class="card-title">Otonom Instagram Stüdyosu (Hibrit 30 Dk Onaylı Otopilot)</div>
-            <div class="card-sub">Pik Saatler (TSİ): 10:00, 14:30, 19:30 • 30 dk önce Telegram/Panel önizlemesi üretilir; reddedilmezse otomatik paylaşılır.</div>
+            <div class="card-sub">Hazırlık (TSİ): 09:30, 14:30, 19:30 • Yayın (TSİ): 10:00, 15:00, 20:00 • 30 dk reddedilmezse Instagram + Telegram'da yayınlanır.</div>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button class="btn-outline btn-sm" onclick="window.KPRSocialStudio?.triggerCloudStudio('prepare')">Bulutta Önizleme Üret</button>
@@ -966,6 +966,10 @@
           <div class="switch-row" style="border:none;padding:0;">
             <div><div class="switch-lbl">Telegram Önizleme</div><div class="switch-desc">Paylaşım öncesi admine gönder</div></div>
             <input type="checkbox" class="toggle" id="ss-cfg-tg" checked>
+          </div>
+          <div class="switch-row" style="border:none;padding:0;">
+            <div><div class="switch-lbl">Telegram Kanal Yayını</div><div class="switch-desc">IG ile eş zamanlı URL butonlu at</div></div>
+            <input type="checkbox" class="toggle" id="ss-cfg-tg-channel" checked>
           </div>
           <div class="field" style="margin-bottom:0;">
             <label for="ss-cfg-wait">Onay Bekleme Süresi (Dakika)</label>
@@ -1099,7 +1103,7 @@
       </div>
 
       <!-- 44 Kurum Logosu Vitrini -->
-      <div class="card">
+      <div class="card" style="margin-bottom:16px;">
         <div class="card-head">
           <div>
             <div class="card-title">Kurum Logo &amp; Arma Kütüphanesi (44 Kurumsal Profil)</div>
@@ -1107,6 +1111,70 @@
           </div>
         </div>
         <div id="ss-logos-showcase" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px;"></div>
+      </div>
+
+      <!-- Meta Token Asistanı & Sosyal Medya Anahtar Kasası (Supabase system_settings) -->
+      <div class="grid-2-eq" style="margin-bottom:16px;">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">Meta Token Asistanı &amp; Sosyal Medya Anahtarları</div>
+              <div class="card-sub" id="ss-db-keys-summary">Veritabanı anahtar durumu yükleniyor...</div>
+            </div>
+            <a href="https://business.facebook.com/settings/system-users" target="_blank" rel="noopener noreferrer" class="btn-outline btn-sm">Süresiz System User ↗</a>
+          </div>
+          <div class="field">
+            <label for="ss-ig-tok-inp">Yeni Instagram / Meta Access Token (Boş bırakılırsa DB'deki mevcut korunur)</label>
+            <input type="password" id="ss-ig-tok-inp" class="input" placeholder="EAA... yeni token yapıştırın veya test edin">
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <div class="field"><label for="ss-ig-acc-inp">Instagram Account ID</label><input type="text" id="ss-ig-acc-inp" class="input"></div>
+            <div class="field"><label for="ss-fb-page-inp">Facebook Page ID</label><input type="text" id="ss-fb-page-inp" class="input"></div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <div class="field"><label for="ss-meta-appid">Meta App ID (60 Günlük Dönüştürücü)</label><input type="text" id="ss-meta-appid" class="input" placeholder="Opsiyonel"></div>
+            <div class="field"><label for="ss-meta-appsec">Meta App Secret</label><input type="password" id="ss-meta-appsec" class="input" placeholder="Opsiyonel"></div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;">
+            <div class="field"><label for="ss-tg-bot-inp">Yeni Telegram Bot Token</label><input type="password" id="ss-tg-bot-inp" class="input" placeholder="Mevcut DB korunur"></div>
+            <div class="field"><label for="ss-tg-ch-inp">Telegram Kanal ID</label><input type="text" id="ss-tg-ch-inp" class="input" placeholder="@kamupersonelrehberi"></div>
+            <div class="field"><label for="ss-tg-adm-inp">Admin Önizleme Chat ID</label><input type="text" id="ss-tg-adm-inp" class="input" placeholder="Örn: 987654321"></div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn-white btn-sm" onclick="window.KPRSocialStudio?.saveChannelSettings()">Anahtarları DB'ye Kaydet</button>
+            <button class="btn-outline btn-sm" onclick="window.KPRSocialStudio?.diagnoseAndDiscoverMeta()">Meta Token Teşhis &amp; ID Bul</button>
+            <button class="btn-outline btn-sm" onclick="window.KPRSocialStudio?.exchangeMetaLongLivedToken()">60 Günlüğe Uzat</button>
+            <button class="btn-outline btn-sm" onclick="window.KPRSocialStudio?.testTelegramBot()">Telegram Test</button>
+          </div>
+          <p id="ss-meta-diag-out" style="margin-top:8px;font-size:12px;color:var(--text-2);line-height:1.5;"></p>
+        </div>
+
+        <!-- Manuel Resmi İlan Ekle -->
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">Manuel Resmi İlan Ekle</div>
+              <div class="card-sub">Streamlit olmadan hızlıca veritabanına doğrulanmış ilan ekleyin.</div>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <div class="field"><label for="ss-mj-inst">Kurum Adı</label><input type="text" id="ss-mj-inst" class="input" placeholder="T.C. Sağlık Bakanlığı"></div>
+            <div class="field"><label for="ss-mj-pos">Pozisyon</label><input type="text" id="ss-mj-pos" class="input" placeholder="Sözleşmeli Sağlık Personeli"></div>
+          </div>
+          <div class="field"><label for="ss-mj-title">İlan Başlığı</label><input type="text" id="ss-mj-title" class="input" placeholder="Sağlık Bakanlığı Sözleşmeli Personel Alım İlanı"></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;">
+            <div class="field"><label for="ss-mj-quota">Kontenjan</label><input type="number" id="ss-mj-quota" class="input" value="1" min="1"></div>
+            <div class="field"><label for="ss-mj-city">Şehir</label><input type="text" id="ss-mj-city" class="input" value="Türkiye Geneli"></div>
+            <div class="field"><label for="ss-mj-end">Son Başvuru (YYYY-MM-DD)</label><input type="date" id="ss-mj-end" class="input"></div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <div class="field"><label for="ss-mj-edu">Öğrenim</label><input type="text" id="ss-mj-edu" class="input" placeholder="Lisans / Ön Lisans"></div>
+            <div class="field"><label for="ss-mj-kpss">KPSS Şartı</label><input type="text" id="ss-mj-kpss" class="input" placeholder="KPSS P3/P93 En Az 60"></div>
+          </div>
+          <div class="field"><label for="ss-mj-url">Resmi Kaynak URL (.gov.tr / Resmi Gazete)</label><input type="url" id="ss-mj-url" class="input" placeholder="https://yhgm.saglik.gov.tr/..."></div>
+          <button class="btn-white" onclick="window.KPRSocialStudio?.submitManualJob()">Doğrulanmış İlanı DB'ye Ekle</button>
+          <p id="ss-mj-status" style="margin-top:8px;font-size:12px;color:var(--text-2);"></p>
+        </div>
       </div>
     </section>
   </main>
@@ -1259,7 +1327,7 @@
     async function refreshAllData() {
       try {
         const ts = Date.now();
-        const [evR, jR, nR, aiR, agR, stR, cfR] = await Promise.all([
+        const [evR, jR, nR, aiR, agR, stR, cfR, shR] = await Promise.all([
           fetch(`${SUPABASE_URL}/rest/v1/site_analytics_events?select=id,event_type,job_id,job_title,category,referrer,user_agent,created_at&order=created_at.desc&limit=2000`, {
             headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` }
           }),
@@ -1268,7 +1336,8 @@
           fetch('/data/ai_briefing.json?t=' + ts).catch(() => null),
           fetch('/data/agent_runs.json?t=' + ts).catch(() => null),
           fetch('/data/stock_library_manifest.json?t=' + ts).catch(() => null),
-          fetch('/data/patron_config.json?t=' + ts).catch(() => null)
+          fetch('/data/patron_config.json?t=' + ts).catch(() => null),
+          fetch('/data/scraper_health.json?t=' + ts).catch(() => null)
         ]);
         STATE.events = evR.ok ? await evR.json() : [];
         STATE.jobsData = jR.ok ? await jR.json() : { jobs: [], meta: {} };
@@ -1277,6 +1346,7 @@
         STATE.agentRuns = (agR && agR.ok) ? await agR.json() : null;
         STATE.stockManifest = (stR && stR.ok) ? await stR.json() : null;
         STATE.config = (cfR && cfR.ok) ? await cfR.json() : null;
+        STATE.scraperHealth = (shR && shR.ok) ? await shR.json() : null;
 
         computeAnalytics();
         renderOverview();
@@ -1499,9 +1569,15 @@
       const jobs = ((STATE.jobsData && STATE.jobsData.jobs) || []).filter(j => !j.is_cancellation);
       const bySrc = {};
       jobs.forEach(j => { const s = j.source_name || 'Diğer'; bySrc[s] = (bySrc[s] || 0) + 1; });
-      document.getElementById('source-health-tbody').innerHTML = Object.entries(bySrc).sort((a,b) => b[1]-a[1]).map(([s, n]) =>
-        `<tr><td>${esc(s)}</td><td class="mono" style="text-align:right;">${n}</td></tr>`
-      ).join('');
+      const shMap = {};
+      ((STATE.scraperHealth && STATE.scraperHealth.sources) || []).forEach(s => { shMap[s.source_name] = s; });
+      const allSrcNames = Array.from(new Set([...Object.keys(shMap), ...Object.keys(bySrc)]));
+      document.getElementById('source-health-tbody').innerHTML = allSrcNames.sort((a,b) => (bySrc[b]||0)-(bySrc[a]||0)).map(s => {
+        const n = bySrc[s] || 0;
+        const h = shMap[s];
+        const stBadge = h ? (h.status === 'ok' ? `<span class="badge badge-ok">OK (+${h.added})</span> ` : `<span class="badge badge-err">Hata</span> `) : '';
+        return `<tr><td>${stBadge}${esc(s)}</td><td class="mono" style="text-align:right;">${n}</td></tr>`;
+      }).join('');
 
       const fmt = t => t ? new Date(t).toLocaleString('tr-TR') : '-';
       document.getElementById('sys-jobs-ts').textContent = fmt(STATE.jobsData?.meta?.generated_at);

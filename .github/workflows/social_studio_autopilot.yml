@@ -2,11 +2,12 @@ name: Kamu Personel Rehberi - Sosyal Medya Stüdyosu Otopilotu
 
 on:
   schedule:
-    # TSİ 09:30, 14:00, 19:00 -> Pik saatten 30 dk önce hazırlar (Telegram/Patron onayına düşer)
+    # auto_sync_jobs (09:17 / 14:17 / 19:17 TSİ) bittikten 13 dk sonra taze ilanlardan hazırlar:
+    # TSİ 09:30, 14:30, 19:30 (UTC 06:30, 11:30, 16:30)
     - cron: '30 6,11,16 * * *'
-    # TSİ 10:00, 14:30, 19:30 -> 30 dk reddedilmezse veya onaylandıysa Instagram Feed'e paylaşır
-    - cron: '0 7,17 * * *'
-    - cron: '30 11 * * *'
+    # Tam 30 dk hibrit onay penceresi sonrası pik saatlerde Instagram + Telegram Kanalına paylaşır:
+    # TSİ 10:00, 15:00, 20:00 (UTC 07:00, 12:00, 17:00)
+    - cron: '0 7,12,17 * * *'
   workflow_dispatch:
     inputs:
       action:
@@ -59,6 +60,7 @@ jobs:
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
           TELEGRAM_ADMIN_CHAT_ID: ${{ secrets.TELEGRAM_ADMIN_CHAT_ID }}
           INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
           INSTAGRAM_ACCOUNT_ID: ${{ secrets.INSTAGRAM_ACCOUNT_ID }}

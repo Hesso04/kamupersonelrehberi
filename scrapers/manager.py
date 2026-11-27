@@ -12,6 +12,7 @@ from .ilan_gov_tr import IlanGovTrScraper
 from .kariyer_kapisi import KariyerKapisiScraper
 from .iskur_kamu import IskurKamuScraper
 from .csb_yerel_yonetimler import CSBYerelYonetimlerScraper
+from .ministry_portals import BakanlikPersonelScraper, OsymMerkeziAtamaScraper
 
 
 import re
@@ -41,24 +42,36 @@ class ScraperManager:
             KariyerKapisiScraper(),
             IskurKamuScraper(),
             CSBYerelYonetimlerScraper(),
+            BakanlikPersonelScraper(),
+            OsymMerkeziAtamaScraper(),
         ]
 
     def run_all(self) -> Dict[str, Any]:
         """
-        Tüm aktif kazıyıcıları sırayla çalıştırır ve yeni ilanları veritabanına ekler.
+        Tüm 8 aktif resmi kazıyıcıyı sırayla çalıştırır, yeni ilanları veritabanına ekler
+        ve scraper_health.json raporunu kaydeder.
         """
+        import json
+        from pathlib import Path
+
         total_found = 0
         new_added = 0
         duplicates = 0
         errors = []
+        source_stats = []
 
-        logger.info("Resmi kaynak tarama işlemi başlatıldı...")
+        logger.info("8 resmi kaynak tarama işlemi başlatıldı...")
 
         for scraper in self.scrapers:
+            src_found = 0
+            src_added = 0
+            src_dups = 0
+            src_err = ""
             try:
                 logger.info(f"{scraper.source_name} taranıyor...")
                 jobs = scraper.fetch_jobs()
-                total_found += len(jobs)
+                src_found = len(jobs)
+                total_found += src_found
 
                 with get_db() as db:
                     from sqlalchemy import or_
@@ -129,6 +142,7 @@ class ScraperManager:
 
                         if existing:
                             duplicates += 1
+                            src_dups += 1
                             continue
 
                         # SBB ilanı ise ve PDF henüz yoksa sadece bu yeni ilan için lazy indir
@@ -162,17 +176,43 @@ class ScraperManager:
                         db.add(new_announcement)
                         active_candidates.append(new_announcement)
                         new_added += 1
+                        src_added += 1
 
             except Exception as e:
                 err_msg = f"{scraper.source_name} taramasında hata: {str(e)}"
                 logger.error(err_msg)
                 errors.append(err_msg)
+                src_err = str(e)[:180]
+
+            source_stats.append({
+                "source_name": scraper.source_name,
+                "status": "error" if src_err else "ok",
+                "found": src_found,
+                "added": src_added,
+                "duplicates": src_dups,
+                "error": src_err,
+            })
+
+        health_payload = {
+            "generated_at": datetime.utcnow().isoformat() + "Z",
+            "total_sources": len(self.scrapers),
+            "sources": source_stats,
+        }
+        root_dir = Path(__file__).resolve().parent.parent
+        for rel_out in ["website/data/scraper_health.json", "docs/data/scraper_health.json"]:
+            try:
+                p_out = root_dir / rel_out
+                p_out.parent.mkdir(parents=True, exist_ok=True)
+                p_out.write_text(json.dumps(health_payload, ensure_ascii=False, indent=2), encoding="utf-8")
+            except Exception:
+                pass
 
         summary = {
             "total_found": total_found,
             "new_added": new_added,
             "duplicates": duplicates,
             "errors": errors,
+            "source_stats": source_stats,
             "timestamp": datetime.utcnow()
         }
         logger.info(

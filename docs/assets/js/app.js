@@ -1391,7 +1391,20 @@ function checkAndOpenDeepLinkedJob() {
       const numId = parseInt(targetJobId, 10);
       if (!isNaN(numId)) {
         setTimeout(() => {
-          openJobDetailModal(numId);
+          const exists = Array.isArray(state.allJobs) && state.allJobs.some(j => Number(j.id) === numId);
+          if (exists) {
+            openJobDetailModal(numId);
+          } else {
+            const feed = document.getElementById('jobs-feed');
+            if (feed && !document.getElementById('deep-link-expired-notice')) {
+              const notice = document.createElement('div');
+              notice.id = 'deep-link-expired-notice';
+              notice.style.cssText = 'background:var(--glass-bg,rgba(19,59,92,0.08));border:1px solid var(--brand-link,#1d4ed8);border-radius:14px;padding:14px 18px;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:0.9rem;';
+              notice.innerHTML = '<div><strong>ℹ️ İlan Arşivlendi (# ' + numId + '):</strong> Sosyal medyadan yönlendirildiğiniz bu ilanın başvuru süresi dolmuş veya yayından kaldırılmıştır. Aşağıdaki güncel açık ilanları inceleyebilirsiniz.</div>' +
+                '<button type="button" onclick="this.parentElement.remove()" style="border:none;background:transparent;font-size:1.1rem;cursor:pointer;color:inherit;padding:4px 8px;">✕</button>';
+              feed.parentElement.insertBefore(notice, feed);
+            }
+          }
         }, 350);
       }
     }
