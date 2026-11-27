@@ -67,9 +67,11 @@ jobs:
           CUSTOM_TOPIC: ${{ github.event.inputs.custom_topic || '' }}
           CUSTOM_CATEGORY: ${{ github.event.inputs.custom_category || 'RESMI_HABER' }}
         run: |
-          if [ -z "$DATABASE_URL" ]; then
-            echo "❌ DATABASE_URL GitHub Secret tanımlı değil! Settings > Secrets and variables > Actions altından ekleyin."
-            exit 1
+          if [ "$RUN_MODE" = "full_sync" ] || [ "$RUN_MODE" = "hygiene_only" ]; then
+            if [ -z "$DATABASE_URL" ]; then
+              echo "❌ DATABASE_URL GitHub Secret tanımlı değil! Settings > Secrets and variables > Actions altından ekleyin."
+              exit 1
+            fi
           fi
           echo "=== Çalışma Modu: $RUN_MODE ==="
           echo "## Otonom Ajan Çalışma Özeti (\`$RUN_MODE\`)" >> "$GITHUB_STEP_SUMMARY"
@@ -107,6 +109,7 @@ jobs:
             run_step "İçerik Hijyen & Eski Kayıt Temizliği" 1 python modules/content_hygiene.py --prune
             run_step "JSON Veri İhracı" 1 python scripts/export_website_data.py
             run_step "SSG Statik Site Derleyici" 1 python scripts/ssg_builder.py
+            run_step "Ajan Telemetri Raporu" 0 python modules/agent_telemetry.py
           elif [ "$RUN_MODE" = "editorial_only" ]; then
             run_step "AI Editör & Görsel Ajanı" 0 python modules/editorial_pipeline.py
             run_step "SSG Statik Site Derleyici" 1 python scripts/ssg_builder.py

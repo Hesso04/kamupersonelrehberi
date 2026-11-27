@@ -191,18 +191,19 @@
     .agents-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; margin-bottom: 16px; }
     .agent-card {
       background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 16px 18px; display: flex; flex-direction: column; gap: 10px;
+      padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; overflow: hidden; min-width: 0;
     }
     .agent-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
     .agent-name { font-size: 14px; font-weight: 600; }
-    .agent-mod { font-family: var(--font-mono); font-size: 11px; color: var(--text-3); }
+    .agent-mod { font-family: var(--font-mono); font-size: 11px; color: var(--text-3); overflow-wrap: anywhere; }
     .agent-role { font-size: 12.5px; color: var(--text-2); line-height: 1.45; }
     .agent-metrics {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px;
       padding-top: 10px; border-top: 1px solid var(--border);
     }
-    .am-lbl { font-size: 10.5px; color: var(--text-3); display: block; }
-    .am-val { font-family: var(--font-mono); font-size: 12.5px; font-weight: 600; color: var(--text); }
+    .agent-metrics > div { min-width: 0; }
+    .am-lbl { font-size: 10.5px; color: var(--text-3); display: block; overflow-wrap: anywhere; }
+    .am-val { font-family: var(--font-mono); font-size: 12px; font-weight: 600; color: var(--text); overflow-wrap: anywhere; word-break: break-word; }
 
     /* Live AI Chat */
     .briefing-strip {

@@ -1,149 +1,171 @@
 {
-  "generated_at": "2026-11-25T17:26:22.619267+00:00",
-  "generated_at_tr": "25.11.2026 20:26 TSİ",
-  "model": "fallback_analytics_engine",
+  "generated_at": "2026-11-27T20:15:28.356962+00:00",
+  "generated_at_tr": "27.11.2026 23:15 TSİ",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b",
   "briefing": {
-    "model": "fallback_analytics_engine",
-    "executive_summary": "Toplam 1000 canlı ziyaretçi hareketi analiz edildi.",
-    "traffic_insight": "Trafik kaynakları ve cihaz kırılımı panel grafiklerinde canlı olarak görüntülenmektedir.",
-    "content_insight": "En çok incelenen ilanlar ve arama trendleri anlık güncellenmektedir.",
+    "executive_summary": "Son 1000 olayda 732 sayfa görüntülenmesi ve 106 başvuru tıklaması ile site, %14.5'lik güçlü bir 'İlan Görüntüleme -> Başvuru Tıklaması' dönüşüm oranı (106/732) yakalamaktadır. Son 24 saatteki 166 sayfa görüntülenmesi ve 16 başvuru tıklaması (%9.6 oranı), trafiğin kalitesinin hafif düştüğünü ancak hacmin devam ettiğini gösterir. Toplam 213 aktif ilan ve 3153 kontenjan envanteri, içerik derinliğinin yüksek olduğunu kanıtlar.",
+    "traffic_insight": "Trafiğin %60'ı 'Doğrudan' kaynaklı gelerek marka sadakatinin ve yer imi/uygulama kullanımının çok yüksek olduğunu kanıtlar; Google Arama (%20.3) ikinci, Instagram (%18.7) ise mobil trafiğin ana motoru olarak üçüncü sıradadır. Cihaz dağılımında 'Mobil (Android)' %41 ile liderken, 'Instagram Uygulama İçi' tarayıcısı %20.2 payla ile masaüstünden (%24.6) çok az farkla ikinci sırada yer almakta, bu da sosyal medya trafiğinin neredeyse tamamen mobil ve uygulama içi olduğunu gösterir.",
+    "content_insight": "Ana Sayfa (351 görüntüleme) ve '2026 Memur Alımları' ana başlığı trafiğin yarısını tek başına çekerken, 'İstihdam Rehberi' kategorisi (168) evergreen içerik talebini karşılamaktadır. Arama sorgularının tamamının 'Tıbbi sekreter' odaklı (5 sorguda 4'ü bu varyant) olması, kullanıcıların çok niche bir kadro arayışında olduğunu ve bu alandaki içerik boşluğunun değerlendirilebileceğini ortaya koyar.",
     "action_items": [
-      "Telegram ve Instagram kanallarından en çok tıklanan ilan kategorilerine yönlendirme artırılabilir.",
-      "Google Search Console'da indekslenen sayfa sayısını haftalık takip edin."
-    ]
+      "Instagram uygulama içi tarayıcı deneyimini (%20 trafik) optimize etmek için AMP benzeri hızlı yüklenen, reklamsız/sadeleştirilmiş 'Instant Article' formatında ilan sayfaları hazırla.",
+      "'Tıbbi Sekreter' ve ilgili sağlık kadroları için özel bir kategori/etiket sayfası oluşturup SEO odaklı rehber içerik (başvuru şartları, sınav müfredatı, maaş skalası) üreterek arama talebini organik trafiğe çevir.",
+      "Doğrudan trafik oranının (%60) yüksekliğini değerlendirmek için 'Son Görüntülenen İlanlar' ve 'Kayıtlı Aramalar' gibi kişiselleştirme özellikleri ekleyerek tekrar ziyaretleri başvuruya dönüştüren bir 'Hesap Merkezi' altyapısı kur."
+    ],
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
   },
   "snapshot": {
     "total_events_analyzed": 1000,
     "event_counts": {
-      "JOB_VIEW": 198,
-      "PAGEVIEW": 662,
-      "APPLY_CLICK": 111,
-      "PDF_DOWNLOAD": 29
+      "PAGEVIEW": 732,
+      "JOB_VIEW": 144,
+      "APPLY_CLICK": 106,
+      "SEARCH": 6,
+      "PDF_DOWNLOAD": 12
     },
     "last_24h_counts": {
-      "JOB_VIEW": 48,
-      "PAGEVIEW": 202,
-      "APPLY_CLICK": 28,
-      "PDF_DOWNLOAD": 6
+      "PAGEVIEW": 166,
+      "JOB_VIEW": 19,
+      "APPLY_CLICK": 16
     },
     "top_referrers": [
       [
         "Doğrudan (Direct)",
-        575
+        600
       ],
       [
         "Google Arama",
-        225
+        203
       ],
       [
         "Instagram",
-        193
+        187
       ],
       [
         "Telegram Kanalı",
-        4
+        6
+      ],
+      [
+        "Facebook",
+        3
       ],
       [
         "search.brave.com",
-        1
-      ],
-      [
-        "Diğer Arama Motoru",
         1
       ]
     ],
     "device_breakdown": [
       [
         "Mobil (Android)",
-        398
-      ],
-      [
-        "Mobil (iOS)",
-        258
-      ],
-      [
-        "Instagram Uygulama İçi",
-        205
+        410
       ],
       [
         "Masaüstü",
+        246
+      ],
+      [
+        "Instagram Uygulama İçi",
+        202
+      ],
+      [
+        "Mobil (iOS)",
         136
       ],
       [
         "Diğer",
-        3
+        6
       ]
     ],
     "top_jobs": [
       [
         "Kamu Personel Rehberi — 2026 Güncel Memur Alımları, KPSS'siz İlanlar ve Atamalar",
-        360
+        351
       ],
       [
         "Kariyer Kapısı (isealimkariyerkapisi.cbiko.gov.tr) Adım Adım Başvuru Rehberi — Kamu Personel Rehberi",
-        41
-      ],
-      [
-        "Memur ve İtfaiye Eri Alımı",
-        18
-      ],
-      [
-        "Antalya Gündoğmuş Belediyesi Memur Alım İlanı 05.01.2027",
-        18
+        60
       ],
       [
         "Güncel Kamu Haberleri ve Resmi Duyurular — Kamu Personel Rehberi",
-        17
+        26
       ],
       [
-        "Antalya Akseki Belediyesi Memur Alım İlanı 25.12.2026",
-        16
+        "İÇİŞLERİ BAKANLIĞI - 2026 YILI MERKEZ VE TAŞRA TEŞKİLATINDA ÇALIŞTIRILMAK ÜZERE 4/B SÖZLEŞMELİ PERSONEL ALIMINA İLİŞKİN SÖZLÜ SINAV DUYURUSU — Kamu Personel Reh",
+        20
       ],
       [
-        "Milli Eğitim Bakanlığı Ortaöğretim Genel Müdürlüğünden",
-        16
+        "Belediye Memur, Zabıta ve İtfaiye Eri Alımı Şartları ve Sınav Süreci — Kamu Personel Rehberi",
+        19
       ],
       [
         "ULA BELEDİYE BAŞKANLIĞI - 4 ZABITA MEMURU ALACAK",
-        15
+        19
+      ],
+      [
+        "KPSS Şartsız Kamu Personeli ve İşçi Alımı Nasıl Yapılır? (2026 Rehberi) — Kamu Personel Rehberi",
+        19
+      ],
+      [
+        "Kamu İstihdam ve KPSS Rehberi — Kamu Personel Rehberi",
+        17
       ]
     ],
     "top_categories": [
       [
         "Ana Sayfa",
-        360
-      ],
-      [
-        "Kamu Personeli / Diğer",
-        118
-      ],
-      [
-        "İlan Detay",
-        112
+        351
       ],
       [
         "İstihdam Rehberi",
-        94
+        168
       ],
       [
-        "Memur & Genel İdari Kadrolar",
-        78
+        "İlan Detay",
+        109
       ],
       [
         "Kamu Haberleri",
         75
+      ],
+      [
+        "Memur & Genel İdari Kadrolar",
+        64
+      ],
+      [
+        "Kamu Personeli / Diğer",
+        63
       ]
     ],
-    "top_searches": [],
+    "top_searches": [
+      [
+        "Tıbbi",
+        2
+      ],
+      [
+        "Tıbbi sekreter",
+        1
+      ],
+      [
+        "Tıbbi sek",
+        1
+      ],
+      [
+        "Tıbbi se",
+        1
+      ],
+      [
+        "Tıbb",
+        1
+      ]
+    ],
     "jobs_meta": {
-      "total_jobs": 295,
-      "total_archive_jobs": 1643,
-      "total_quota": 35660,
-      "generated_at": "2026-11-25T17:18:53.002073+00:00"
+      "total_jobs": 213,
+      "total_archive_jobs": 358,
+      "total_quota": 3153,
+      "generated_at": "2026-11-27T20:14:52.712495+00:00"
     },
     "news_meta": {
-      "total_approved_news": 30,
-      "generated_at": "2026-11-25T17:25:45.221607+00:00"
+      "total_approved_news": 11,
+      "generated_at": "2026-11-27T20:14:16.066279+00:00"
     }
   }
 }

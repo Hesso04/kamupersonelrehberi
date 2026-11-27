@@ -142,13 +142,15 @@ def summarize_metrics(events: List[Dict[str, Any]]) -> Dict[str, Any]:
 
 def generate_nvidia_briefing(metrics: Dict[str, Any]) -> Dict[str, Any]:
     api_key = os.getenv("NVIDIA_API_KEY", "").strip()
+    groq_key = os.getenv("GROQ_API_KEY", "").strip()
     model = os.getenv("NVIDIA_MODEL", "nvidia/nemotron-3-ultra-550b-a55b").strip()
 
-    if not api_key:
+    if not api_key and not groq_key:
         return {
-            "model": "local_analytics_engine",
-            "executive_summary": "NVIDIA_API_KEY tanımlı olmadığı için temel veri özeti oluşturuldu.",
+            "model": "local_analytics",
+            "executive_summary": f"Toplam {metrics['total_events_analyzed']} canlı ziyaretçi hareketi analiz edildi.",
             "traffic_insight": "Canlı Supabase verileri panele aktarılmıştır.",
+            "content_insight": "Güncel ilan ve haber metrikleri anlık takip edilmektedir.",
             "action_items": [
                 "Google Search Console indeksleme durumunu haftalık takip edin.",
                 "En çok ilgi gören kategorilerde yeni rehber içerikleri yayınlayın.",
@@ -171,34 +173,67 @@ Veriler:
   "action_items": ["Somut aksiyon 1", "Somut aksiyon 2", "Somut aksiyon 3"]
 }}
 """
-    try:
-        r = requests.post(
-            "https://integrate.api.nvidia.com/v1/chat/completions",
-            headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
-            json={
-                "model": model,
-                "messages": [
-                    {"role": "system", "content": "Sadece geçerli JSON döndüren kıdemli Türkçe web analitik ve SEO asistanısın."},
-                    {"role": "user", "content": prompt},
-                ],
-                "temperature": 0.3,
-                "max_tokens": 900,
-                "chat_template_kwargs": {"enable_thinking": False},
-            },
-            timeout=35,
-        )
-        if r.status_code == 200:
-            raw = (r.json()["choices"][0]["message"].get("content") or "").strip()
-            raw = re.sub(r"^```(?:json)?\s*", "", raw, flags=re.I)
-            raw = re.sub(r"\s*```$", "", raw)
-            parsed = json.loads(raw)
-            parsed["model"] = model
-            return parsed
-    except Exception as e:
-        print(f"⚠️ NVIDIA brifing üretim hatası: {e}")
+    def _parse_json_reply(raw_text: str) -> Dict[str, Any]:
+        cleaned = re.sub(r"^```(?:json)?\s*", "", raw_text.strip(), flags=re.I)
+        cleaned = re.sub(r"\s*```$", "", cleaned)
+        m = re.search(r"\{[\s\S]*\}", cleaned)
+        return json.loads(m.group(0) if m else cleaned)
+
+    # 1. Birincil: NVIDIA NIM
+    if api_key:
+        try:
+            r = requests.post(
+                "https://integrate.api.nvidia.com/v1/chat/completions",
+                headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
+                json={
+                    "model": model,
+                    "messages": [
+                        {"role": "system", "content": "Sadece geçerli JSON döndüren kıdemli Türkçe web analitik ve SEO asistanısın."},
+                        {"role": "user", "content": prompt},
+                    ],
+                    "temperature": 0.3,
+                    "max_tokens": 900,
+                    "chat_template_kwargs": {"enable_thinking": False},
+                },
+                timeout=45,
+            )
+            if r.status_code == 200:
+                raw = (r.json()["choices"][0]["message"].get("content") or "").strip()
+                parsed = _parse_json_reply(raw)
+                parsed["model"] = model
+                return parsed
+            print(f"⚠️ NVIDIA brifing HTTP {r.status_code}: {r.text[:160]}")
+        except Exception as e:
+            print(f"⚠️ NVIDIA brifing üretim hatası: {e}")
+
+    # 2. Yedek LLM: Groq Cloud (Llama 3.3 70B)
+    if groq_key:
+        try:
+            r = requests.post(
+                "https://api.groq.com/openai/v1/chat/completions",
+                headers={"Authorization": f"Bearer {groq_key}", "Content-Type": "application/json"},
+                json={
+                    "model": "llama-3.3-70b-versatile",
+                    "messages": [
+                        {"role": "system", "content": "Sadece geçerli JSON döndüren kıdemli Türkçe web analitik ve SEO asistanısın."},
+                        {"role": "user", "content": prompt},
+                    ],
+                    "temperature": 0.3,
+                    "max_tokens": 900,
+                },
+                timeout=30,
+            )
+            if r.status_code == 200:
+                raw = (r.json()["choices"][0]["message"].get("content") or "").strip()
+                parsed = _parse_json_reply(raw)
+                parsed["model"] = "groq/llama-3.3-70b"
+                return parsed
+            print(f"⚠️ Groq brifing HTTP {r.status_code}: {r.text[:160]}")
+        except Exception as e:
+            print(f"⚠️ Groq brifing üretim hatası: {e}")
 
     return {
-        "model": "fallback_analytics_engine",
+        "model": "local_analytics",
         "executive_summary": f"Toplam {metrics['total_events_analyzed']} canlı ziyaretçi hareketi analiz edildi.",
         "traffic_insight": "Trafik kaynakları ve cihaz kırılımı panel grafiklerinde canlı olarak görüntülenmektedir.",
         "content_insight": "En çok incelenen ilanlar ve arama trendleri anlık güncellenmektedir.",

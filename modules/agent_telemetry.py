@@ -139,9 +139,13 @@ def build_agent_telemetry() -> Dict[str, Any]:
             "status": "active",
             "last_run": briefing.get("generated_at") or jobs.get("meta", {}).get("generated_at") or "",
             "metrics": {
-                "Statik Sayfa (Sitemap)": sitemap_urls,
+                "Statik Sayfa": sitemap_urls,
                 "Aktif İlan": len(jobs_list),
-                "Brifing Modeli": (briefing.get("model") or "nemotron-550b").split("/")[-1],
+                "Brifing": (
+                    "Nemotron-550B" if "nemotron" in (briefing.get("model") or "").lower()
+                    else ("Groq-70B" if "groq" in (briefing.get("model") or "").lower() or "llama" in (briefing.get("model") or "").lower()
+                    else "Yerel Analitik")
+                ),
             },
         },
     ]
