@@ -1,0 +1,716 @@
+{
+  "total": 44,
+  "institutions": [
+    {
+      "slug": "icisleri",
+      "abbr": "İÇİŞLERİ",
+      "short_name": "T.C. İçişleri Bakanlığı",
+      "primary_color": "#B91C1C",
+      "accent_color": "#F5B82E",
+      "photo_theme": "kamu_resmi",
+      "keywords": [
+        "içişleri bakanlığı",
+        "icisleri bakanligi",
+        "içişleri"
+      ],
+      "logo_data_uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCI+CiAgPGRlZnM+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImdfaWNpc2xlcmkiIGN4PSIzNSUiIGN5PSIyNSUiIHI9Ijc1JSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiNmZmZmZmYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjZTJlOGYwIi8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgogIDwvZGVmcz4KICA8Y2lyY2xlIGN4PSI2MCIgY3k9IjYwIiByPSI1NyIgZmlsbD0idXJsKCNnX2ljaXNsZXJpKSIgc3Ryb2tlPSIjRjVCODJFIiBzdHJva2Utd2lkdGg9IjQuNSIvPgogIDxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjUwIiBmaWxsPSIjQjkxQzFDIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMiIvPgogIDxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjQ0IiBmaWxsPSJub25lIiBzdHJva2U9IiNGNUI4MkUiIHN0cm9rZS13aWR0aD0iMSIgc3Ryb2tlLWRhc2hhcnJheT0iMyAzIiBvcGFjaXR5PSIwLjc1Ii8+CiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDEsIDI0KSBzY2FsZSgxLjU4KSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjEuOSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj4KICAgIDxwYXRoIGQ9Ik0xMiAyTDQgNXY2LjA5YzAgNS4wNSAzLjQxIDkuNzYgOCAxMC45MSA0LjU5LTEuMTUgOC01Ljg2IDgtMTAuOTFWNWwtOC0zeiIvPgogIDwvZz4KICA8cmVjdCB4PSIxNCIgeT0iNzIiIHdpZHRoPSI5MiIgaGVpZ2h0PSIyNCIgcng9IjEyIiBmaWxsPSIjMDcxMTI0IiBmaWxsLW9wYWNpdHk9IjAuOTAiIHN0cm9rZT0iI0Y1QjgyRSIgc3Ryb2tlLXdpZHRoPSIxLjIiLz4KICA8dGV4dCB4PSI2MCIgeT0iODgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNmZmZmZmYiIGZvbnQtZmFtaWx5PSJJbnRlcixTZWdvZSBVSSxBcmlhbCxzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iODAwIiBmb250LXNpemU9IjEwIiBsZXR0ZXItc3BhY2luZz0iMC40Ij7EsMOHxLDFnkxFUsSwPC90ZXh0Pgo8L3N2Zz4=",
+      "logo_source": "vector_svg"
+    },
+    {
+      "slug": "adalet",
+      "abbr": "ADALET",
+      "short_name": "T.C. Adalet Bakanlığı",
+      "primary_color": "#991B1B",
+      "accent_color": "#F5B82E",
+      "photo_theme": "adalet_mevzuat",
+      "keywords": [
+        "adalet bakanlığı",
+        "adalet bakanligi",
+        "ceza ve tevkifevleri",
+        "cte",
+        "infaz koruma",
+        "zabıt katibi"
+      ],
+      "logo_data_uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCI+CiAgPGRlZnM+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImdfYWRhbGV0IiBjeD0iMzUlIiBjeT0iMjUlIiByPSI3NSUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjZmZmZmZmIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2UyZThmMCIvPgogICAgPC9yYWRpYWxHcmFkaWVudD4KICA8L2RlZnM+CiAgPGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iNTciIGZpbGw9InVybCgjZ19hZGFsZXQpIiBzdHJva2U9IiNGNUI4MkUiIHN0cm9rZS13aWR0aD0iNC41Ii8+CiAgPGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iNTAiIGZpbGw9IiM5OTFCMUIiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iNDQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0Y1QjgyRSIgc3Ryb2tlLXdpZHRoPSIxIiBzdHJva2UtZGFzaGFycmF5PSIzIDMiIG9wYWNpdHk9IjAuNzUiLz4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0MSwgMjQpIHNjYWxlKDEuNTgpIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMS45IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgogICAgPHBhdGggZD0iTTEyIDN2MThNNSA3aDE0TTcgN2wtMyA3aDZMNyA3em0xMCAwbC0zIDdoNmwtMy03ek04IDIxaDgiLz4KICA8L2c+CiAgPHJlY3QgeD0iMTQiIHk9IjcyIiB3aWR0aD0iOTIiIGhlaWdodD0iMjQiIHJ4PSIxMiIgZmlsbD0iIzA3MTEyNCIgZmlsbC1vcGFjaXR5PSIwLjkwIiBzdHJva2U9IiNGNUI4MkUiIHN0cm9rZS13aWR0aD0iMS4yIi8+CiAgPHRleHQgeD0iNjAiIHk9Ijg4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZmZmZmZmIiBmb250LWZhbWlseT0iSW50ZXIsU2Vnb2UgVUksQXJpYWwsc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjgwMCIgZm9udC1zaXplPSIxMiIgbGV0dGVyLXNwYWNpbmc9IjAuNCI+QURBTEVUPC90ZXh0Pgo8L3N2Zz4=",
+      "logo_source": "vector_svg"
+    },
+    {
+      "slug": "saglik",
+      "abbr": "SAĞLIK",
+      "short_name": "T.C. Sağlık Bakanlığı",
+      "primary_color": "#DC2626",
+      "accent_color": "#FFFFFF",
+      "photo_theme": "saglik",
+      "keywords": [
+        "sağlık bakanlığı",
+        "saglik bakanligi",
+        "şehir hastanesi",
+        "devlet hastanesi",
+        "il sağlık müdürlüğü"
+      ],
+      "logo_data_uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCI+CiAgPGRlZnM+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9Imdfc2FnbGlrIiBjeD0iMzUlIiBjeT0iMjUlIiByPSI3NSUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjZmZmZmZmIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2UyZThmMCIvPgogICAgPC9yYWRpYWxHcmFkaWVudD4KICA8L2RlZnM+CiAgPGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iNTciIGZpbGw9InVybCgjZ19zYWdsaWspIiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS13aWR0aD0iNC41Ii8+CiAgPGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iNTAiIGZpbGw9IiNEQzI2MjYiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iNDQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0ZGRkZGRiIgc3Ryb2tlLXdpZHRoPSIxIiBzdHJva2UtZGFzaGFycmF5PSIzIDMiIG9wYWNpdHk9IjAuNzUiLz4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0MSwgMjQpIHNjYWxlKDEuNTgpIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMS45IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgogICAgPHBhdGggZD0iTTE5IDNINWEyIDIgMCAwMC0yIDJ2MTRhMiAyIDAgMDAyIDJoMTRhMiAyIDAgMDAyLTJWNWEyIDIgMCAwMC0yLTJ6bS0yIDExaC0zdjNoLTR2LTNIN3YtNGgzVjdoNHYzaDN2NHoiLz4KICA8L2c+CiAgPHJlY3QgeD0iMTQiIHk9IjcyIiB3aWR0aD0iOTIiIGhlaWdodD0iMjQiIHJ4PSIxMiIgZmlsbD0iIzA3MTEyNCIgZmlsbC1vcGFjaXR5PSIwLjkwIiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS13aWR0aD0iMS4yIi8+CiAgPHRleHQgeD0iNjAiIHk9Ijg4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZmZmZmZmIiBmb250LWZhbWlseT0iSW50ZXIsU2Vnb2UgVUksQXJpYWwsc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjgwMCIgZm9udC1zaXplPSIxMiIgbGV0dGVyLXNwYWNpbmc9IjAuNCI+U0HEnkxJSzwvdGV4dD4KPC9zdmc+",
+      "logo_source": "vector_svg"
+    },
+    {
+      "slug": "meb",
+      "abbr": "MEB",
+      "short_name": "T.C. Millî Eğitim Bakanlığı",
+      "primary_color": "#BE123C",
+      "accent_color": "#FDE047",
+      "photo_theme": "egitim",
+      "keywords": [
+        "millî eğitim",
+        "milli eğitim",
+        "milli egitim",
+        "meb",
+        "öğretmen alım",
+        "ogretmen alim"
+      ],
+      "logo_data_uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCI+CiAgPGRlZnM+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImdfbWViIiBjeD0iMzUlIiBjeT0iMjUlIiByPSI3NSUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjZmZmZmZmIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2UyZThmMCIvPgogICAgPC9yYWRpYWxHcmFkaWVudD4KICA8L2RlZnM+CiAgPGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iNTciIGZpbGw9InVybCgjZ19tZWIpIiBzdHJva2U9IiNGREUwNDciIHN0cm9rZS13aWR0aD0iNC41Ii8+CiAgPGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iNTAiIGZpbGw9IiNCRTEyM0MiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iNDQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0ZERTA0NyIgc3Ryb2tlLXdpZHRoPSIxIiBzdHJva2UtZGFzaGFycmF5PSIzIDMiIG9wYWNpdHk9IjAuNzUiLz4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0MSwgMjQpIHNjYWxlKDEuNTgpIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMS45IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgogICAgPHBhdGggZD0iTTQgMTkuNUEyLjUgMi41IDAgMDE2LjUgMTdIMjBNNi41IDJIMjB2MjBINi41QTIuNSAyLjUgMCAwMTQgMTkuNXYtMTVBMi41IDIuNSAwIDAxNi41IDJ6Ii8+CiAgPC9nPgogIDxyZWN0IHg9IjE0IiB5PSI3MiIgd2lkdGg9IjkyIiBoZWlnaHQ9IjI0IiByeD0iMTIiIGZpbGw9IiMwNzExMjQiIGZpbGwtb3BhY2l0eT0iMC45MCIgc3Ryb2tlPSIjRkRFMDQ3IiBzdHJva2Utd2lkdGg9IjEuMiIvPgogIDx0ZXh0IHg9IjYwIiB5PSI4OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2ZmZmZmZiIgZm9udC1mYW1pbHk9IkludGVyLFNlZ29lIFVJLEFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI4MDAiIGZvbnQtc2l6ZT0iMTUiIGxldHRlci1zcGFjaW5nPSIwLjQiPk1FQjwvdGV4dD4KPC9zdmc+",
+      "logo_source": "vector_svg"
+    },
+    {
+      "slug": "msb",
+      "abbr": "MSB",
+      "short_name": "T.C. Millî Savunma Bakanlığı",
+      "primary_color": "#1E3A5F",
+      "accent_color": "#F5B82E",
+      "photo_theme": "savunma_enerji",
+      "keywords": [
+        "millî savunma",
+        "milli savunma",
+        "msb",
+        "kara kuvvetleri",
+        "hava kuvvetleri",
+        "deniz kuvvetleri",
+        "tsk"
+      ],
+      "logo_data_uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCI+CiAgPGRlZnM+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImdfbXNiIiBjeD0iMzUlIiBjeT0iMjUlIiByPSI3NSUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjZmZmZmZmIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2UyZThmMCIvPgogICAgPC9yYWRpYWxHcmFkaWVudD4KICA8L2RlZnM+CiAgPGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iNTciIGZpbGw9InVybCgjZ19tc2IpIiBzdHJva2U9IiNGNUI4MkUiIHN0cm9rZS13aWR0aD0iNC41Ii8+CiAgPGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iNTAiIGZpbGw9IiMxRTNBNUYiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iNDQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0Y1QjgyRSIgc3Ryb2tlLXdpZHRoPSIxIiBzdHJva2UtZGFzaGFycmF5PSIzIDMiIG9wYWNpdHk9IjAuNzUiLz4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0MSwgMjQpIHNjYWxlKDEuNTgpIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMS45IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgogICAgPHBhdGggZD0iTTEyIDJsMi45IDYuMjZMMjIgOS4yN2wtNSA0Ljg3IDEuMTggNi44OEwxMiAxNy43N2wtNi4xOCAzLjI1TDcgMTQuMTQgMiA5LjI3bDcuMS0xLjAxTDEyIDJ6Ii8+CiAgPC9nPgogIDxyZWN0IHg9IjE0IiB5PSI3MiIgd2lkdGg9IjkyIiBoZWlnaHQ9IjI0IiByeD0iMTIiIGZpbGw9IiMwNzExMjQiIGZpbGwtb3BhY2l0eT0iMC45MCIgc3Ryb2tlPSIjRjVCODJFIiBzdHJva2Utd2lkdGg9IjEuMiIvPgogIDx0ZXh0IHg9IjYwIiB5PSI4OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2ZmZmZmZiIgZm9udC1mYW1pbHk9IkludGVyLFNlZ29lIFVJLEFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI4MDAiIGZvbnQtc2l6ZT0iMTUiIGxldHRlci1zcGFjaW5nPSIwLjQiPk1TQjwvdGV4dD4KPC9zdmc+",
+      "logo_source": "vector_svg"
+    },
+    {
+      "slug": "hmb",
+      "abbr": "HMB",
+      "short_name": "T.C. Hazine ve Maliye Bakanlığı",
+      "primary_color": "#1D4ED8",
+      "accent_color": "#F5B82E",
+      "photo_theme": "kamu_resmi",
+      "keywords": [
+        "hazine ve maliye",
+        "maliye bakanlığı",
+        "vergi denetim",
+        "darphane"
+      ],
+      "logo_data_uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCI+CiAgPGRlZnM+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImdfaG1iIiBjeD0iMzUlIiBjeT0iMjUlIiByPSI3NSUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjZmZmZmZmIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2UyZThmMCIvPgogICAgPC9yYWRpYWxHcmFkaWVudD4KICA8L2RlZnM+CiAgPGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iNTciIGZpbGw9InVybCgjZ19obWIpIiBzdHJva2U9IiNGNUI4MkUiIHN0cm9rZS13aWR0aD0iNC41Ii8+CiAgPGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iNTAiIGZpbGw9IiMxRDRFRDgiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iNDQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0Y1QjgyRSIgc3Ryb2tlLXdpZHRoPSIxIiBzdHJva2UtZGFzaGFycmF5PSIzIDMiIG9wYWNpdHk9IjAuNzUiLz4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0MSwgMjQpIHNjYWxlKDEuNTgpIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMS45IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgogICAgPHBhdGggZD0iTTMgM3YxOGgxOE03IDE2di00TTEyIDE2VjhNMTcgMTZ2LTciLz4KICA8L2c+CiAgPHJlY3QgeD0iMTQiIHk9IjcyIiB3aWR0aD0iOTIiIGhlaWdodD0iMjQiIHJ4PSIxMiIgZmlsbD0iIzA3MTEyNCIgZmlsbC1vcGFjaXR5PSIwLjkwIiBzdHJva2U9IiNGNUI4MkUiIHN0cm9rZS13aWR0aD0iMS4yIi8+CiAgPHRleHQgeD0iNjAiIHk9Ijg4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZmZmZmZmIiBmb250LWZhbWlseT0iSW50ZXIsU2Vnb2UgVUksQXJpYWwsc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjgwMCIgZm9udC1zaXplPSIxNSIgbGV0dGVyLXNwYWNpbmc9IjAuNCI+SE1CPC90ZXh0Pgo8L3N2Zz4=",
+      "logo_source": "vector_svg"
+    },
+    {
+      "slug": "csb",
+      "abbr": "ÇŞİDB",
+      "short_name": "Çevre, Şehircilik ve İklim Değ. Bak.",
+      "primary_color": "#047857",
+      "accent_color": "#34D399",
+      "photo_theme": "iklim_cevre",
+      "keywords": [
+        "çevre, şehircilik",
+        "çevre şehircilik",
+        "cevre sehircilik",
+        "iklim değişikliği bakanlığı"
+      ],
+      "logo_data_uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCI+CiAgPGRlZnM+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImdfY3NiIiBjeD0iMzUlIiBjeT0iMjUlIiByPSI3NSUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjZmZmZmZmIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2UyZThmMCIvPgogICAgPC9yYWRpYWxHcmFkaWVudD4KICA8L2RlZnM+CiAgPGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iNTciIGZpbGw9InVybCgjZ19jc2IpIiBzdHJva2U9IiMzNEQzOTkiIHN0cm9rZS13aWR0aD0iNC41Ii8+CiAgPGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iNTAiIGZpbGw9IiMwNDc4NTciIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iNDQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzM0RDM5OSIgc3Ryb2tlLXdpZHRoPSIxIiBzdHJva2UtZGFzaGFycmF5PSIzIDMiIG9wYWNpdHk9IjAuNzUiLz4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0MSwgMjQpIHNjYWxlKDEuNTgpIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMS45IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgogICAgPHBhdGggZD0iTTMgMjFoMThNNSAyMVY3bDctNCA3IDR2MTRNOSA5aDJtMiAwaDJNOSAxM2gybTIgMGgyTTkgMTdoNiIvPgogIDwvZz4KICA8cmVjdCB4PSIxNCIgeT0iNzIiIHdpZHRoPSI5MiIgaGVpZ2h0PSIyNCIgcng9IjEyIiBmaWxsPSIjMDcxMTI0IiBmaWxsLW9wYWNpdHk9IjAuOTAiIHN0cm9rZT0iIzM0RDM5OSIgc3Ryb2tlLXdpZHRoPSIxLjIiLz4KICA8dGV4dCB4PSI2MCIgeT0iODgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNmZmZmZmYiIGZvbnQtZmFtaWx5PSJJbnRlcixTZWdvZSBVSSxBcmlhbCxzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iODAwIiBmb250LXNpemU9IjEyIiBsZXR0ZXItc3BhY2luZz0iMC40Ij7Dh8WexLBEQjwvdGV4dD4KPC9zdmc+",
+      "logo_source": "vector_svg"
+    },
+    {
+      "slug": "tarim",
+      "abbr": "TOB",
+      "short_name": "T.C. Tarım ve Orman Bakanlığı",
+      "primary_color": "#15803D",
+      "accent_color": "#FACC15",
+      "photo_theme": "iklim_cevre",
+      "keywords": [
+        "tarım ve orman",
+        "tarim ve orman",
+        "tarım bakanlığı",
+        "toprak mahsulleri",
+        "tmo",
+        "tigem"
+      ],
+      "logo_data_uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCI+CiAgPGRlZnM+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImdfdGFyaW0iIGN4PSIzNSUiIGN5PSIyNSUiIHI9Ijc1JSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiNmZmZmZmYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjZTJlOGYwIi8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgogIDwvZGVmcz4KICA8Y2lyY2xlIGN4PSI2MCIgY3k9IjYwIiByPSI1NyIgZmlsbD0idXJsKCNnX3RhcmltKSIgc3Ryb2tlPSIjRkFDQzE1IiBzdHJva2Utd2lkdGg9IjQuNSIvPgogIDxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjUwIiBmaWxsPSIjMTU4MDNEIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMiIvPgogIDxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjQ0IiBmaWxsPSJub25lIiBzdHJva2U9IiNGQUNDMTUiIHN0cm9rZS13aWR0aD0iMSIgc3Ryb2tlLWRhc2hhcnJheT0iMyAzIiBvcGFjaXR5PSIwLjc1Ii8+CiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDEsIDI0KSBzY2FsZSgxLjU4KSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjEuOSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj4KICAgIDxwYXRoIGQ9Ik0xMSAyMEE3IDcgMCAwMTkuOCA2LjFDMTUuNSA1IDE3IDQuNDggMTkgMmMxIDIgMiA0LjE4IDIgOCAwIDUuNS00Ljc4IDEwLTEwIDEwek0yIDIxYzAtMyAxLjg1LTUuMzYgNS4wOC02QzkuNSAxNC41MiAxMiAxMyAxMyAxMiIvPgogIDwvZz4KICA8cmVjdCB4PSIxNCIgeT0iNzIiIHdpZHRoPSI5MiIgaGVpZ2h0PSIyNCIgcng9IjEyIiBmaWxsPSIjMDcxMTI0IiBmaWxsLW9wYWNpdHk9IjAuOTAiIHN0cm9rZT0iI0ZBQ0MxNSIgc3Ryb2tlLXdpZHRoPSIxLjIiLz4KICA8dGV4dCB4PSI2MCIgeT0iODgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNmZmZmZmYiIGZvbnQtZmFtaWx5PSJJbnRlcixTZWdvZSBVSSxBcmlhbCxzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iODAwIiBmb250LXNpemU9IjE1IiBsZXR0ZXItc3BhY2luZz0iMC40Ij5UT0I8L3RleHQ+Cjwvc3ZnPg==",
+      "logo_source": "vector_svg"
+    },
+    {
+      "slug": "uab",
+      "abbr": "UAB",
+      "short_name": "T.C. Ulaştırma ve Altyapı Bakanlığı",
+      "primary_color": "#0369A1",
+      "accent_color": "#38BDF8",
+      "photo_theme": "kamu_resmi",
+      "keywords": [
+        "ulaştırma ve altyapı",
+        "ulastirma ve altyapi",
+        "ulaştırma bakanlığı"
+      ],
+      "logo_data_uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCI+CiAgPGRlZnM+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImdfdWFiIiBjeD0iMzUlIiBjeT0iMjUlIiByPSI3NSUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjZmZmZmZmIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2UyZThmMCIvPgogICAgPC9yYWRpYWxHcmFkaWVudD4KICA8L2RlZnM+CiAgPGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iNTciIGZpbGw9InVybCgjZ191YWIpIiBzdHJva2U9IiMzOEJERjgiIHN0cm9rZS13aWR0aD0iNC41Ii8+CiAgPGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iNTAiIGZpbGw9IiMwMzY5QTEiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iNDQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzM4QkRGOCIgc3Ryb2tlLXdpZHRoPSIxIiBzdHJva2UtZGFzaGFycmF5PSIzIDMiIG9wYWNpdHk9IjAuNzUiLz4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0MSwgMjQpIHNjYWxlKDEuNTgpIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMS45IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgogICAgPGNpcmNsZSBjeD0iMTIiIGN5PSIxMiIgcj0iOSIvPjxwb2x5Z29uIHBvaW50cz0iMTYuMjQgNy43NiAxNC4xMiAxNC4xMiA3Ljc2IDE2LjI0IDkuODggOS44OCAxNi4yNCA3Ljc2Ii8+CiAgPC9nPgogIDxyZWN0IHg9IjE0IiB5PSI3MiIgd2lkdGg9IjkyIiBoZWlnaHQ9IjI0IiByeD0iMTIiIGZpbGw9IiMwNzExMjQiIGZpbGwtb3BhY2l0eT0iMC45MCIgc3Ryb2tlPSIjMzhCREY4IiBzdHJva2Utd2lkdGg9IjEuMiIvPgogIDx0ZXh0IHg9IjYwIiB5PSI4OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2ZmZmZmZiIgZm9udC1mYW1pbHk9IkludGVyLFNlZ29lIFVJLEFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI4MDAiIGZvbnQtc2l6ZT0iMTUiIGxldHRlci1zcGFjaW5nPSIwLjQiPlVBQjwvdGV4dD4KPC9zdmc+",
+      "logo_source": "vector_svg"
+    },
+    {
+      "slug": "csgb",
+      "abbr": "ÇSGB",
+      "short_name": "T.C. Çalışma ve Sosyal Güvenlik Bak.",
+      "primary_color": "#1E40AF",
+      "accent_color": "#F5B82E",
+      "photo_theme": "kamu_resmi",
+      "keywords": [
+        "çalışma ve sosyal güvenlik",
+        "calisma ve sosyal guvenlik",
+        "çsgb"
+      ],
+      "logo_data_uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCI+CiAgPGRlZnM+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImdfY3NnYiIgY3g9IjM1JSIgY3k9IjI1JSIgcj0iNzUlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNlMmU4ZjAiLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjU3IiBmaWxsPSJ1cmwoI2dfY3NnYikiIHN0cm9rZT0iI0Y1QjgyRSIgc3Ryb2tlLXdpZHRoPSI0LjUiLz4KICA8Y2lyY2xlIGN4PSI2MCIgY3k9IjYwIiByPSI1MCIgZmlsbD0iIzFFNDBBRiIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjIiLz4KICA8Y2lyY2xlIGN4PSI2MCIgY3k9IjYwIiByPSI0NCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRjVCODJFIiBzdHJva2Utd2lkdGg9IjEiIHN0cm9rZS1kYXNoYXJyYXk9IjMgMyIgb3BhY2l0eT0iMC43NSIvPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQxLCAyNCkgc2NhbGUoMS41OCkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIxLjkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiAgICA8cGF0aCBkPSJNMTcgMjF2LTJhNCA0IDAgMDAtNC00SDVhNCA0IDAgMDAtNCA0djIiLz48Y2lyY2xlIGN4PSI5IiBjeT0iNyIgcj0iNCIvPjxwYXRoIGQ9Ik0yMyAyMXYtMmE0IDQgMCAwMC0zLTMuODdNMTYgMy4xM2E0IDQgMCAwMTAgNy43NSIvPgogIDwvZz4KICA8cmVjdCB4PSIxNCIgeT0iNzIiIHdpZHRoPSI5MiIgaGVpZ2h0PSIyNCIgcng9IjEyIiBmaWxsPSIjMDcxMTI0IiBmaWxsLW9wYWNpdHk9IjAuOTAiIHN0cm9rZT0iI0Y1QjgyRSIgc3Ryb2tlLXdpZHRoPSIxLjIiLz4KICA8dGV4dCB4PSI2MCIgeT0iODgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNmZmZmZmYiIGZvbnQtZmFtaWx5PSJJbnRlcixTZWdvZSBVSSxBcmlhbCxzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iODAwIiBmb250LXNpemU9IjE1IiBsZXR0ZXItc3BhY2luZz0iMC40Ij7Dh1NHQjwvdGV4dD4KPC9zdmc+",
+      "logo_source": "vector_svg"
+    },
+    {
+      "slug": "aile",
+      "abbr": "ASHB",
+      "short_name": "T.C. Aile ve Sosyal Hizmetler Bak.",
+      "primary_color": "#9D174D",
+      "accent_color": "#F9A8D4",
+      "photo_theme": "kamu_resmi",
+      "keywords": [
+        "aile ve sosyal hizmetler",
+        "aile bakanlığı"
+      ],
+      "logo_data_uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCI+CiAgPGRlZnM+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImdfYWlsZSIgY3g9IjM1JSIgY3k9IjI1JSIgcj0iNzUlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNlMmU4ZjAiLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjU3IiBmaWxsPSJ1cmwoI2dfYWlsZSkiIHN0cm9rZT0iI0Y5QThENCIgc3Ryb2tlLXdpZHRoPSI0LjUiLz4KICA8Y2lyY2xlIGN4PSI2MCIgY3k9IjYwIiByPSI1MCIgZmlsbD0iIzlEMTc0RCIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjIiLz4KICA8Y2lyY2xlIGN4PSI2MCIgY3k9IjYwIiByPSI0NCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRjlBOEQ0IiBzdHJva2Utd2lkdGg9IjEiIHN0cm9rZS1kYXNoYXJyYXk9IjMgMyIgb3BhY2l0eT0iMC43NSIvPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQxLCAyNCkgc2NhbGUoMS41OCkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIxLjkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiAgICA8cGF0aCBkPSJNMTcgMjF2LTJhNCA0IDAgMDAtNC00SDVhNCA0IDAgMDAtNCA0djIiLz48Y2lyY2xlIGN4PSI5IiBjeT0iNyIgcj0iNCIvPjxwYXRoIGQ9Ik0yMyAyMXYtMmE0IDQgMCAwMC0zLTMuODdNMTYgMy4xM2E0IDQgMCAwMTAgNy43NSIvPgogIDwvZz4KICA8cmVjdCB4PSIxNCIgeT0iNzIiIHdpZHRoPSI5MiIgaGVpZ2h0PSIyNCIgcng9IjEyIiBmaWxsPSIjMDcxMTI0IiBmaWxsLW9wYWNpdHk9IjAuOTAiIHN0cm9rZT0iI0Y5QThENCIgc3Ryb2tlLXdpZHRoPSIxLjIiLz4KICA8dGV4dCB4PSI2MCIgeT0iODgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNmZmZmZmYiIGZvbnQtZmFtaWx5PSJJbnRlcixTZWdvZSBVSSxBcmlhbCxzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iODAwIiBmb250LXNpemU9IjE1IiBsZXR0ZXItc3BhY2luZz0iMC40Ij5BU0hCPC90ZXh0Pgo8L3N2Zz4=",
+      "logo_source": "vector_svg"
+    },
+    {
+      "slug": "gsb",
+      "abbr": "GSB",
+      "short_name": "T.C. Gençlik ve Spor Bakanlığı",
+      "primary_color": "#DC2626",
+      "accent_color": "#38BDF8",
+      "photo_theme": "egitim",
+      "keywords": [
+        "gençlik ve spor",
+        "genclik ve spor",
+        "gsb",
+        "kyk",
+        "yurt yönetim"
+      ],
+      "logo_data_uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCI+CiAgPGRlZnM+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImdfZ3NiIiBjeD0iMzUlIiBjeT0iMjUlIiByPSI3NSUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjZmZmZmZmIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2UyZThmMCIvPgogICAgPC9yYWRpYWxHcmFkaWVudD4KICA8L2RlZnM+CiAgPGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iNTciIGZpbGw9InVybCgjZ19nc2IpIiBzdHJva2U9IiMzOEJERjgiIHN0cm9rZS13aWR0aD0iNC41Ii8+CiAgPGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iNTAiIGZpbGw9IiNEQzI2MjYiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iNDQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzM4QkRGOCIgc3Ryb2tlLXdpZHRoPSIxIiBzdHJva2UtZGFzaGFycmF5PSIzIDMiIG9wYWNpdHk9IjAuNzUiLz4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0MSwgMjQpIHNjYWxlKDEuNTgpIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMS45IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgogICAgPHBhdGggZD0iTTEyIDJsMi45IDYuMjZMMjIgOS4yN2wtNSA0Ljg3IDEuMTggNi44OEwxMiAxNy43N2wtNi4xOCAzLjI1TDcgMTQuMTQgMiA5LjI3bDcuMS0xLjAxTDEyIDJ6Ii8+CiAgPC9nPgogIDxyZWN0IHg9IjE0IiB5PSI3MiIgd2lkdGg9IjkyIiBoZWlnaHQ9IjI0IiByeD0iMTIiIGZpbGw9IiMwNzExMjQiIGZpbGwtb3BhY2l0eT0iMC45MCIgc3Ryb2tlPSIjMzhCREY4IiBzdHJva2Utd2lkdGg9IjEuMiIvPgogIDx0ZXh0IHg9IjYwIiB5PSI4OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2ZmZmZmZiIgZm9udC1mYW1pbHk9IkludGVyLFNlZ29lIFVJLEFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI4MDAiIGZvbnQtc2l6ZT0iMTUiIGxldHRlci1zcGFjaW5nPSIwLjQiPkdTQjwvdGV4dD4KPC9zdmc+",
+      "logo_source": "vector_svg"
+    },
+    {
+      "slug": "sanayi",
+      "abbr": "STB",
+      "short_name": "T.C. Sanayi ve Teknoloji Bakanlığı",
+      "primary_color": "#0F172A",
+      "accent_color": "#38BDF8",
+      "photo_theme": "bilisim",
+      "keywords": [
+        "sanayi ve teknoloji",
+        "kosgeb",
+        "tubitak",
+        "tübitak",
+        "tse",
+        "kalkınma ajansı"
+      ],
+      "logo_data_uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCI+CiAgPGRlZnM+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9Imdfc2FuYXlpIiBjeD0iMzUlIiBjeT0iMjUlIiByPSI3NSUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjZmZmZmZmIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2UyZThmMCIvPgogICAgPC9yYWRpYWxHcmFkaWVudD4KICA8L2RlZnM+CiAgPGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iNTciIGZpbGw9InVybCgjZ19zYW5heWkpIiBzdHJva2U9IiMzOEJERjgiIHN0cm9rZS13aWR0aD0iNC41Ii8+CiAgPGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iNTAiIGZpbGw9IiMwRjE3MkEiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iNDQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzM4QkRGOCIgc3Ryb2tlLXdpZHRoPSIxIiBzdHJva2UtZGFzaGFycmF5PSIzIDMiIG9wYWNpdHk9IjAuNzUiLz4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0MSwgMjQpIHNjYWxlKDEuNTgpIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMS45IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgogICAgPHJlY3QgeD0iNCIgeT0iNCIgd2lkdGg9IjE2IiBoZWlnaHQ9IjE2IiByeD0iMiIvPjxyZWN0IHg9IjkiIHk9IjkiIHdpZHRoPSI2IiBoZWlnaHQ9IjYiLz48cGF0aCBkPSJNOSAxdjNNMTUgMXYzTTkgMjB2M00xNSAyMHYzTTIwIDloM00yMCAxNGgzTTEgOWgzTTEgMTRoMyIvPgogIDwvZz4KICA8cmVjdCB4PSIxNCIgeT0iNzIiIHdpZHRoPSI5MiIgaGVpZ2h0PSIyNCIgcng9IjEyIiBmaWxsPSIjMDcxMTI0IiBmaWxsLW9wYWNpdHk9IjAuOTAiIHN0cm9rZT0iIzM4QkRGOCIgc3Ryb2tlLXdpZHRoPSIxLjIiLz4KICA8dGV4dCB4PSI2MCIgeT0iODgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNmZmZmZmYiIGZvbnQtZmFtaWx5PSJJbnRlcixTZWdvZSBVSSxBcmlhbCxzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iODAwIiBmb250LXNpemU9IjE1IiBsZXR0ZXItc3BhY2luZz0iMC40Ij5TVEI8L3RleHQ+Cjwvc3ZnPg==",
+      "logo_source": "vector_svg"
+    },
+    {
+      "slug": "ticaret",
+      "abbr": "TİCARET",
+      "short_name": "T.C. Ticaret Bakanlığı",
+      "primary_color": "#B91C1C",
+      "accent_color": "#F5B82E",
+      "photo_theme": "kamu_resmi",
+      "keywords": [
+        "ticaret bakanlığı",
+        "ticaret bakanligi",
+        "gümrük muhafaza",
+        "gumruk muhafaza"
+      ],
+      "logo_data_uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCI+CiAgPGRlZnM+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImdfdGljYXJldCIgY3g9IjM1JSIgY3k9IjI1JSIgcj0iNzUlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNlMmU4ZjAiLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjU3IiBmaWxsPSJ1cmwoI2dfdGljYXJldCkiIHN0cm9rZT0iI0Y1QjgyRSIgc3Ryb2tlLXdpZHRoPSI0LjUiLz4KICA8Y2lyY2xlIGN4PSI2MCIgY3k9IjYwIiByPSI1MCIgZmlsbD0iI0I5MUMxQyIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjIiLz4KICA8Y2lyY2xlIGN4PSI2MCIgY3k9IjYwIiByPSI0NCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRjVCODJFIiBzdHJva2Utd2lkdGg9IjEiIHN0cm9rZS1kYXNoYXJyYXk9IjMgMyIgb3BhY2l0eT0iMC43NSIvPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQxLCAyNCkgc2NhbGUoMS41OCkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIxLjkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiAgICA8Y2lyY2xlIGN4PSIxMiIgY3k9IjEyIiByPSIxMCIvPjxwYXRoIGQ9Ik0yIDEyaDIwTTEyIDJhMTUuMyAxNS4zIDAgMDE0IDEwIDE1LjMgMTUuMyAwIDAxLTQgMTAgMTUuMyAxNS4zIDAgMDEtNC0xMCAxNS4zIDE1LjMgMCAwMTQtMTB6Ii8+CiAgPC9nPgogIDxyZWN0IHg9IjE0IiB5PSI3MiIgd2lkdGg9IjkyIiBoZWlnaHQ9IjI0IiByeD0iMTIiIGZpbGw9IiMwNzExMjQiIGZpbGwtb3BhY2l0eT0iMC45MCIgc3Ryb2tlPSIjRjVCODJFIiBzdHJva2Utd2lkdGg9IjEuMiIvPgogIDx0ZXh0IHg9IjYwIiB5PSI4OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2ZmZmZmZiIgZm9udC1mYW1pbHk9IkludGVyLFNlZ29lIFVJLEFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI4MDAiIGZvbnQtc2l6ZT0iMTIiIGxldHRlci1zcGFjaW5nPSIwLjQiPlTEsENBUkVUPC90ZXh0Pgo8L3N2Zz4=",
+      "logo_source": "vector_svg"
+    },
+    {
+      "slug": "enerji",
+      "abbr": "ETKB",
+      "short_name": "T.C. Enerji ve Tabii Kaynaklar Bak.",
+      "primary_color": "#B45309",
+      "accent_color": "#FDE047",
+      "photo_theme": "savunma_enerji",
+      "keywords": [
+        "enerji ve tabii kaynaklar",
+        "eüaş",
+        "teiaş",
+        "botaş",
+        "tpao",
+        "mta",
+        "eti maden"
+      ],
+      "logo_data_uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCI+CiAgPGRlZnM+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImdfZW5lcmppIiBjeD0iMzUlIiBjeT0iMjUlIiByPSI3NSUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjZmZmZmZmIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2UyZThmMCIvPgogICAgPC9yYWRpYWxHcmFkaWVudD4KICA8L2RlZnM+CiAgPGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iNTciIGZpbGw9InVybCgjZ19lbmVyamkpIiBzdHJva2U9IiNGREUwNDciIHN0cm9rZS13aWR0aD0iNC41Ii8+CiAgPGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iNTAiIGZpbGw9IiNCNDUzMDkiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iNDQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0ZERTA0NyIgc3Ryb2tlLXdpZHRoPSIxIiBzdHJva2UtZGFzaGFycmF5PSIzIDMiIG9wYWNpdHk9IjAuNzUiLz4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0MSwgMjQpIHNjYWxlKDEuNTgpIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMS45IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgogICAgPHBvbHlnb24gcG9pbnRzPSIxMyAyIDMgMTQgMTIgMTQgMTEgMjIgMjEgMTAgMTIgMTAgMTMgMiIvPgogIDwvZz4KICA8cmVjdCB4PSIxNCIgeT0iNzIiIHdpZHRoPSI5MiIgaGVpZ2h0PSIyNCIgcng9IjEyIiBmaWxsPSIjMDcxMTI0IiBmaWxsLW9wYWNpdHk9IjAuOTAiIHN0cm9rZT0iI0ZERTA0NyIgc3Ryb2tlLXdpZHRoPSIxLjIiLz4KICA8dGV4dCB4PSI2MCIgeT0iODgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNmZmZmZmYiIGZvbnQtZmFtaWx5PSJJbnRlcixTZWdvZSBVSSxBcmlhbCxzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iODAwIiBmb250LXNpemU9IjE1IiBsZXR0ZXItc3BhY2luZz0iMC40Ij5FVEtCPC90ZXh0Pgo8L3N2Zz4=",
+      "logo_source": "vector_svg"
+    },
+    {
+      "slug": "kultur",
+      "abbr": "KTB",
+      "short_name": "T.C. Kültür ve Turizm Bakanlığı",
+      "primary_color": "#7C2D12",
+      "accent_color": "#F5B82E",
+      "photo_theme": "kamu_resmi",
+      "keywords": [
+        "kültür ve turizm",
+        "kultur ve turizm",
+        "devlet tiyatroları",
+        "vakıflar genel"
+      ],
+      "logo_data_uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCI+CiAgPGRlZnM+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9Imdfa3VsdHVyIiBjeD0iMzUlIiBjeT0iMjUlIiByPSI3NSUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjZmZmZmZmIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2UyZThmMCIvPgogICAgPC9yYWRpYWxHcmFkaWVudD4KICA8L2RlZnM+CiAgPGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iNTciIGZpbGw9InVybCgjZ19rdWx0dXIpIiBzdHJva2U9IiNGNUI4MkUiIHN0cm9rZS13aWR0aD0iNC41Ii8+CiAgPGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iNTAiIGZpbGw9IiM3QzJEMTIiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iNDQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0Y1QjgyRSIgc3Ryb2tlLXdpZHRoPSIxIiBzdHJva2UtZGFzaGFycmF5PSIzIDMiIG9wYWNpdHk9IjAuNzUiLz4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0MSwgMjQpIHNjYWxlKDEuNTgpIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMS45IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgogICAgPHBhdGggZD0iTTQgMTkuNUEyLjUgMi41IDAgMDE2LjUgMTdIMjBNNi41IDJIMjB2MjBINi41QTIuNSAyLjUgMCAwMTQgMTkuNXYtMTVBMi41IDIuNSAwIDAxNi41IDJ6Ii8+CiAgPC9nPgogIDxyZWN0IHg9IjE0IiB5PSI3MiIgd2lkdGg9IjkyIiBoZWlnaHQ9IjI0IiByeD0iMTIiIGZpbGw9IiMwNzExMjQiIGZpbGwtb3BhY2l0eT0iMC45MCIgc3Ryb2tlPSIjRjVCODJFIiBzdHJva2Utd2lkdGg9IjEuMiIvPgogIDx0ZXh0IHg9IjYwIiB5PSI4OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2ZmZmZmZiIgZm9udC1mYW1pbHk9IkludGVyLFNlZ29lIFVJLEFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI4MDAiIGZvbnQtc2l6ZT0iMTUiIGxldHRlci1zcGFjaW5nPSIwLjQiPktUQjwvdGV4dD4KPC9zdmc+",
+      "logo_source": "vector_svg"
+    },
+    {
+      "slug": "disisleri",
+      "abbr": "DİŞİŞLERİ",
+      "short_name": "T.C. Dışişleri Bakanlığı",
+      "primary_color": "#1E3A8A",
+      "accent_color": "#F5B82E",
+      "photo_theme": "kamu_resmi",
+      "keywords": [
+        "dışişleri bakanlığı",
+        "disisleri bakanligi",
+        "avrupa birliği başkanlığı"
+      ],
+      "logo_data_uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCI+CiAgPGRlZnM+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImdfZGlzaXNsZXJpIiBjeD0iMzUlIiBjeT0iMjUlIiByPSI3NSUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjZmZmZmZmIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2UyZThmMCIvPgogICAgPC9yYWRpYWxHcmFkaWVudD4KICA8L2RlZnM+CiAgPGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iNTciIGZpbGw9InVybCgjZ19kaXNpc2xlcmkpIiBzdHJva2U9IiNGNUI4MkUiIHN0cm9rZS13aWR0aD0iNC41Ii8+CiAgPGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iNTAiIGZpbGw9IiMxRTNBOEEiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iNDQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0Y1QjgyRSIgc3Ryb2tlLXdpZHRoPSIxIiBzdHJva2UtZGFzaGFycmF5PSIzIDMiIG9wYWNpdHk9IjAuNzUiLz4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0MSwgMjQpIHNjYWxlKDEuNTgpIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMS45IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgogICAgPGNpcmNsZSBjeD0iMTIiIGN5PSIxMiIgcj0iMTAiLz48cGF0aCBkPSJNMiAxMmgyME0xMiAyYTE1LjMgMTUuMyAwIDAxNCAxMCAxNS4zIDE1LjMgMCAwMS00IDEwIDE1LjMgMTUuMyAwIDAxLTQtMTAgMTUuMyAxNS4zIDAgMDE0LTEweiIvPgogIDwvZz4KICA8cmVjdCB4PSIxNCIgeT0iNzIiIHdpZHRoPSI5MiIgaGVpZ2h0PSIyNCIgcng9IjEyIiBmaWxsPSIjMDcxMTI0IiBmaWxsLW9wYWNpdHk9IjAuOTAiIHN0cm9rZT0iI0Y1QjgyRSIgc3Ryb2tlLXdpZHRoPSIxLjIiLz4KICA8dGV4dCB4PSI2MCIgeT0iODgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNmZmZmZmYiIGZvbnQtZmFtaWx5PSJJbnRlcixTZWdvZSBVSSxBcmlhbCxzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iODAwIiBmb250LXNpemU9IjEwIiBsZXR0ZXItc3BhY2luZz0iMC40Ij5ExLDFnsSwxZ5MRVLEsDwvdGV4dD4KPC9zdmc+",
+      "logo_source": "vector_svg"
+    },
+    {
+      "slug": "jandarma",
+      "abbr": "JANDARMA",
+      "short_name": "Jandarma Genel Komutanlığı",
+      "primary_color": "#1E3A8A",
+      "accent_color": "#EF4444",
+      "photo_theme": "savunma_enerji",
+      "keywords": [
+        "jandarma",
+        "jsga",
+        "uzman erbaş",
+        "jandarma genel"
+      ],
+      "logo_data_uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCI+CiAgPGRlZnM+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImdfamFuZGFybWEiIGN4PSIzNSUiIGN5PSIyNSUiIHI9Ijc1JSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiNmZmZmZmYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjZTJlOGYwIi8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgogIDwvZGVmcz4KICA8Y2lyY2xlIGN4PSI2MCIgY3k9IjYwIiByPSI1NyIgZmlsbD0idXJsKCNnX2phbmRhcm1hKSIgc3Ryb2tlPSIjRUY0NDQ0IiBzdHJva2Utd2lkdGg9IjQuNSIvPgogIDxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjUwIiBmaWxsPSIjMUUzQThBIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMiIvPgogIDxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjQ0IiBmaWxsPSJub25lIiBzdHJva2U9IiNFRjQ0NDQiIHN0cm9rZS13aWR0aD0iMSIgc3Ryb2tlLWRhc2hhcnJheT0iMyAzIiBvcGFjaXR5PSIwLjc1Ii8+CiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDEsIDI0KSBzY2FsZSgxLjU4KSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjEuOSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj4KICAgIDxwYXRoIGQ9Ik0xMiAyTDQgNXY2LjA5YzAgNS4wNSAzLjQxIDkuNzYgOCAxMC45MSA0LjU5LTEuMTUgOC01Ljg2IDgtMTAuOTFWNWwtOC0zeiIvPgogIDwvZz4KICA8cmVjdCB4PSIxNCIgeT0iNzIiIHdpZHRoPSI5MiIgaGVpZ2h0PSIyNCIgcng9IjEyIiBmaWxsPSIjMDcxMTI0IiBmaWxsLW9wYWNpdHk9IjAuOTAiIHN0cm9rZT0iI0VGNDQ0NCIgc3Ryb2tlLXdpZHRoPSIxLjIiLz4KICA8dGV4dCB4PSI2MCIgeT0iODgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNmZmZmZmYiIGZvbnQtZmFtaWx5PSJJbnRlcixTZWdvZSBVSSxBcmlhbCxzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iODAwIiBmb250LXNpemU9IjEwIiBsZXR0ZXItc3BhY2luZz0iMC40Ij5KQU5EQVJNQTwvdGV4dD4KPC9zdmc+",
+      "logo_source": "vector_svg"
+    },
+    {
+      "slug": "egm",
+      "abbr": "EGM",
+      "short_name": "Emniyet Genel Müdürlüğü",
+      "primary_color": "#1E3A5F",
+      "accent_color": "#38BDF8",
+      "photo_theme": "savunma_enerji",
+      "keywords": [
+        "emniyet genel",
+        "polis akademisi",
+        "pomem",
+        "pmyo",
+        "paem",
+        "bekçi",
+        "egm"
+      ],
+      "logo_data_uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCI+CiAgPGRlZnM+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImdfZWdtIiBjeD0iMzUlIiBjeT0iMjUlIiByPSI3NSUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjZmZmZmZmIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2UyZThmMCIvPgogICAgPC9yYWRpYWxHcmFkaWVudD4KICA8L2RlZnM+CiAgPGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iNTciIGZpbGw9InVybCgjZ19lZ20pIiBzdHJva2U9IiMzOEJERjgiIHN0cm9rZS13aWR0aD0iNC41Ii8+CiAgPGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iNTAiIGZpbGw9IiMxRTNBNUYiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iNDQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzM4QkRGOCIgc3Ryb2tlLXdpZHRoPSIxIiBzdHJva2UtZGFzaGFycmF5PSIzIDMiIG9wYWNpdHk9IjAuNzUiLz4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0MSwgMjQpIHNjYWxlKDEuNTgpIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMS45IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgogICAgPHBhdGggZD0iTTEyIDJMNCA1djYuMDljMCA1LjA1IDMuNDEgOS43NiA4IDEwLjkxIDQuNTktMS4xNSA4LTUuODYgOC0xMC45MVY1bC04LTN6Ii8+CiAgPC9nPgogIDxyZWN0IHg9IjE0IiB5PSI3MiIgd2lkdGg9IjkyIiBoZWlnaHQ9IjI0IiByeD0iMTIiIGZpbGw9IiMwNzExMjQiIGZpbGwtb3BhY2l0eT0iMC45MCIgc3Ryb2tlPSIjMzhCREY4IiBzdHJva2Utd2lkdGg9IjEuMiIvPgogIDx0ZXh0IHg9IjYwIiB5PSI4OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2ZmZmZmZiIgZm9udC1mYW1pbHk9IkludGVyLFNlZ29lIFVJLEFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI4MDAiIGZvbnQtc2l6ZT0iMTUiIGxldHRlci1zcGFjaW5nPSIwLjQiPkVHTTwvdGV4dD4KPC9zdmc+",
+      "logo_source": "vector_svg"
+    },
+    {
+      "slug": "sahil_guvenlik",
+      "abbr": "SGK-K",
+      "short_name": "Sahil Güvenlik Komutanlığı",
+      "primary_color": "#0C4A6E",
+      "accent_color": "#F97316",
+      "photo_theme": "savunma_enerji",
+      "keywords": [
+        "sahil güvenlik",
+        "sahil guvenlik"
+      ],
+      "logo_data_uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCI+CiAgPGRlZnM+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9Imdfc2FoaWxfZ3V2ZW5saWsiIGN4PSIzNSUiIGN5PSIyNSUiIHI9Ijc1JSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiNmZmZmZmYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjZTJlOGYwIi8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgogIDwvZGVmcz4KICA8Y2lyY2xlIGN4PSI2MCIgY3k9IjYwIiByPSI1NyIgZmlsbD0idXJsKCNnX3NhaGlsX2d1dmVubGlrKSIgc3Ryb2tlPSIjRjk3MzE2IiBzdHJva2Utd2lkdGg9IjQuNSIvPgogIDxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjUwIiBmaWxsPSIjMEM0QTZFIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMiIvPgogIDxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjQ0IiBmaWxsPSJub25lIiBzdHJva2U9IiNGOTczMTYiIHN0cm9rZS13aWR0aD0iMSIgc3Ryb2tlLWRhc2hhcnJheT0iMyAzIiBvcGFjaXR5PSIwLjc1Ii8+CiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDEsIDI0KSBzY2FsZSgxLjU4KSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjEuOSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj4KICAgIDxjaXJjbGUgY3g9IjEyIiBjeT0iNSIgcj0iMyIvPjxwYXRoIGQ9Ik0xMiAyMlY4TTUgMTJIMmExMCAxMCAwIDAwMjAgMGgtMyIvPgogIDwvZz4KICA8cmVjdCB4PSIxNCIgeT0iNzIiIHdpZHRoPSI5MiIgaGVpZ2h0PSIyNCIgcng9IjEyIiBmaWxsPSIjMDcxMTI0IiBmaWxsLW9wYWNpdHk9IjAuOTAiIHN0cm9rZT0iI0Y5NzMxNiIgc3Ryb2tlLXdpZHRoPSIxLjIiLz4KICA8dGV4dCB4PSI2MCIgeT0iODgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNmZmZmZmYiIGZvbnQtZmFtaWx5PSJJbnRlcixTZWdvZSBVSSxBcmlhbCxzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iODAwIiBmb250LXNpemU9IjEyIiBsZXR0ZXItc3BhY2luZz0iMC40Ij5TR0stSzwvdGV4dD4KPC9zdmc+",
+      "logo_source": "vector_svg"
+    },
+    {
+      "slug": "gib",
+      "abbr": "GİB",
+      "short_name": "Gelir İdaresi Başkanlığı",
+      "primary_color": "#B91C1C",
+      "accent_color": "#F5B82E",
+      "photo_theme": "kamu_resmi",
+      "keywords": [
+        "gelir idaresi",
+        "gib",
+        "vergi dairesi",
+        "gelir uzman"
+      ],
+      "logo_data_uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCI+CiAgPGRlZnM+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImdfZ2liIiBjeD0iMzUlIiBjeT0iMjUlIiByPSI3NSUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjZmZmZmZmIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2UyZThmMCIvPgogICAgPC9yYWRpYWxHcmFkaWVudD4KICA8L2RlZnM+CiAgPGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iNTciIGZpbGw9InVybCgjZ19naWIpIiBzdHJva2U9IiNGNUI4MkUiIHN0cm9rZS13aWR0aD0iNC41Ii8+CiAgPGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iNTAiIGZpbGw9IiNCOTFDMUMiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iNDQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0Y1QjgyRSIgc3Ryb2tlLXdpZHRoPSIxIiBzdHJva2UtZGFzaGFycmF5PSIzIDMiIG9wYWNpdHk9IjAuNzUiLz4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0MSwgMjQpIHNjYWxlKDEuNTgpIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMS45IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgogICAgPHBhdGggZD0iTTMgM3YxOGgxOE03IDE2di00TTEyIDE2VjhNMTcgMTZ2LTciLz4KICA8L2c+CiAgPHJlY3QgeD0iMTQiIHk9IjcyIiB3aWR0aD0iOTIiIGhlaWdodD0iMjQiIHJ4PSIxMiIgZmlsbD0iIzA3MTEyNCIgZmlsbC1vcGFjaXR5PSIwLjkwIiBzdHJva2U9IiNGNUI4MkUiIHN0cm9rZS13aWR0aD0iMS4yIi8+CiAgPHRleHQgeD0iNjAiIHk9Ijg4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZmZmZmZmIiBmb250LWZhbWlseT0iSW50ZXIsU2Vnb2UgVUksQXJpYWwsc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjgwMCIgZm9udC1zaXplPSIxNSIgbGV0dGVyLXNwYWNpbmc9IjAuNCI+R8SwQjwvdGV4dD4KPC9zdmc+",
+      "logo_source": "vector_svg"
+    },
+    {
+      "slug": "osym",
+      "abbr": "ÖSYM",
+      "short_name": "ÖSYM Başkanlığı",
+      "primary_color": "#991B1B",
+      "accent_color": "#38BDF8",
+      "photo_theme": "sinav_kpss",
+      "keywords": [
+        "ösym",
+        "osym",
+        "kpss",
+        "ekpss",
+        "dhbt",
+        "tus",
+        "dus",
+        "ydts",
+        "yds",
+        "hmgs"
+      ],
+      "logo_data_uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCI+CiAgPGRlZnM+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9Imdfb3N5bSIgY3g9IjM1JSIgY3k9IjI1JSIgcj0iNzUlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNlMmU4ZjAiLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjU3IiBmaWxsPSJ1cmwoI2dfb3N5bSkiIHN0cm9rZT0iIzM4QkRGOCIgc3Ryb2tlLXdpZHRoPSI0LjUiLz4KICA8Y2lyY2xlIGN4PSI2MCIgY3k9IjYwIiByPSI1MCIgZmlsbD0iIzk5MUIxQiIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjIiLz4KICA8Y2lyY2xlIGN4PSI2MCIgY3k9IjYwIiByPSI0NCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzhCREY4IiBzdHJva2Utd2lkdGg9IjEiIHN0cm9rZS1kYXNoYXJyYXk9IjMgMyIgb3BhY2l0eT0iMC43NSIvPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQxLCAyNCkgc2NhbGUoMS41OCkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIxLjkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiAgICA8Y2lyY2xlIGN4PSIxMiIgY3k9IjgiIHI9IjYiLz48cGF0aCBkPSJNMTUuNDc3IDEyLjg5TDE3IDIybC01LTMtNSAzIDEuNTIzLTkuMTEiLz4KICA8L2c+CiAgPHJlY3QgeD0iMTQiIHk9IjcyIiB3aWR0aD0iOTIiIGhlaWdodD0iMjQiIHJ4PSIxMiIgZmlsbD0iIzA3MTEyNCIgZmlsbC1vcGFjaXR5PSIwLjkwIiBzdHJva2U9IiMzOEJERjgiIHN0cm9rZS13aWR0aD0iMS4yIi8+CiAgPHRleHQgeD0iNjAiIHk9Ijg4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZmZmZmZmIiBmb250LWZhbWlseT0iSW50ZXIsU2Vnb2UgVUksQXJpYWwsc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjgwMCIgZm9udC1zaXplPSIxNSIgbGV0dGVyLXNwYWNpbmc9IjAuNCI+w5ZTWU08L3RleHQ+Cjwvc3ZnPg==",
+      "logo_source": "vector_svg"
+    },
+    {
+      "slug": "toki",
+      "abbr": "TOKİ",
+      "short_name": "Toplu Konut İdaresi (TOKİ)",
+      "primary_color": "#0369A1",
+      "accent_color": "#F5B82E",
+      "photo_theme": "konut_toki",
+      "keywords": [
+        "toki",
+        "toplu konut"
+      ],
+      "logo_data_uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCI+CiAgPGRlZnM+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImdfdG9raSIgY3g9IjM1JSIgY3k9IjI1JSIgcj0iNzUlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNlMmU4ZjAiLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjU3IiBmaWxsPSJ1cmwoI2dfdG9raSkiIHN0cm9rZT0iI0Y1QjgyRSIgc3Ryb2tlLXdpZHRoPSI0LjUiLz4KICA8Y2lyY2xlIGN4PSI2MCIgY3k9IjYwIiByPSI1MCIgZmlsbD0iIzAzNjlBMSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjIiLz4KICA8Y2lyY2xlIGN4PSI2MCIgY3k9IjYwIiByPSI0NCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRjVCODJFIiBzdHJva2Utd2lkdGg9IjEiIHN0cm9rZS1kYXNoYXJyYXk9IjMgMyIgb3BhY2l0eT0iMC43NSIvPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQxLCAyNCkgc2NhbGUoMS41OCkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIxLjkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiAgICA8cGF0aCBkPSJNMyAyMWgxOE01IDIxVjdsNy00IDcgNHYxNE05IDloMm0yIDBoMk05IDEzaDJtMiAwaDJNOSAxN2g2Ii8+CiAgPC9nPgogIDxyZWN0IHg9IjE0IiB5PSI3MiIgd2lkdGg9IjkyIiBoZWlnaHQ9IjI0IiByeD0iMTIiIGZpbGw9IiMwNzExMjQiIGZpbGwtb3BhY2l0eT0iMC45MCIgc3Ryb2tlPSIjRjVCODJFIiBzdHJva2Utd2lkdGg9IjEuMiIvPgogIDx0ZXh0IHg9IjYwIiB5PSI4OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2ZmZmZmZiIgZm9udC1mYW1pbHk9IkludGVyLFNlZ29lIFVJLEFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI4MDAiIGZvbnQtc2l6ZT0iMTUiIGxldHRlci1zcGFjaW5nPSIwLjQiPlRPS8SwPC90ZXh0Pgo8L3N2Zz4=",
+      "logo_source": "vector_svg"
+    },
+    {
+      "slug": "sgk",
+      "abbr": "SGK",
+      "short_name": "Sosyal Güvenlik Kurumu",
+      "primary_color": "#0F766E",
+      "accent_color": "#F5B82E",
+      "photo_theme": "kamu_resmi",
+      "keywords": [
+        "sosyal güvenlik kurumu",
+        "sgk"
+      ],
+      "logo_data_uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCI+CiAgPGRlZnM+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9Imdfc2drIiBjeD0iMzUlIiBjeT0iMjUlIiByPSI3NSUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjZmZmZmZmIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2UyZThmMCIvPgogICAgPC9yYWRpYWxHcmFkaWVudD4KICA8L2RlZnM+CiAgPGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iNTciIGZpbGw9InVybCgjZ19zZ2spIiBzdHJva2U9IiNGNUI4MkUiIHN0cm9rZS13aWR0aD0iNC41Ii8+CiAgPGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iNTAiIGZpbGw9IiMwRjc2NkUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iNDQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0Y1QjgyRSIgc3Ryb2tlLXdpZHRoPSIxIiBzdHJva2UtZGFzaGFycmF5PSIzIDMiIG9wYWNpdHk9IjAuNzUiLz4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0MSwgMjQpIHNjYWxlKDEuNTgpIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMS45IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgogICAgPHBhdGggZD0iTTEyIDJMNCA1djYuMDljMCA1LjA1IDMuNDEgOS43NiA4IDEwLjkxIDQuNTktMS4xNSA4LTUuODYgOC0xMC45MVY1bC04LTN6Ii8+CiAgPC9nPgogIDxyZWN0IHg9IjE0IiB5PSI3MiIgd2lkdGg9IjkyIiBoZWlnaHQ9IjI0IiByeD0iMTIiIGZpbGw9IiMwNzExMjQiIGZpbGwtb3BhY2l0eT0iMC45MCIgc3Ryb2tlPSIjRjVCODJFIiBzdHJva2Utd2lkdGg9IjEuMiIvPgogIDx0ZXh0IHg9IjYwIiB5PSI4OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2ZmZmZmZiIgZm9udC1mYW1pbHk9IkludGVyLFNlZ29lIFVJLEFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI4MDAiIGZvbnQtc2l6ZT0iMTUiIGxldHRlci1zcGFjaW5nPSIwLjQiPlNHSzwvdGV4dD4KPC9zdmc+",
+      "logo_source": "vector_svg"
+    },
+    {
+      "slug": "iskur",
+      "abbr": "İŞKUR",
+      "short_name": "Türkiye İş Kurumu (İŞKUR)",
+      "primary_color": "#1D4ED8",
+      "accent_color": "#FACC15",
+      "photo_theme": "kamu_resmi",
+      "keywords": [
+        "işkur",
+        "iskur",
+        "türkiye iş kurumu"
+      ],
+      "logo_data_uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCI+CiAgPGRlZnM+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImdfaXNrdXIiIGN4PSIzNSUiIGN5PSIyNSUiIHI9Ijc1JSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiNmZmZmZmYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjZTJlOGYwIi8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgogIDwvZGVmcz4KICA8Y2lyY2xlIGN4PSI2MCIgY3k9IjYwIiByPSI1NyIgZmlsbD0idXJsKCNnX2lza3VyKSIgc3Ryb2tlPSIjRkFDQzE1IiBzdHJva2Utd2lkdGg9IjQuNSIvPgogIDxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjUwIiBmaWxsPSIjMUQ0RUQ4IiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMiIvPgogIDxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjQ0IiBmaWxsPSJub25lIiBzdHJva2U9IiNGQUNDMTUiIHN0cm9rZS13aWR0aD0iMSIgc3Ryb2tlLWRhc2hhcnJheT0iMyAzIiBvcGFjaXR5PSIwLjc1Ii8+CiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDEsIDI0KSBzY2FsZSgxLjU4KSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjEuOSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj4KICAgIDxwYXRoIGQ9Ik0xNyAyMXYtMmE0IDQgMCAwMC00LTRINWE0IDQgMCAwMC00IDR2MiIvPjxjaXJjbGUgY3g9IjkiIGN5PSI3IiByPSI0Ii8+PHBhdGggZD0iTTIzIDIxdi0yYTQgNCAwIDAwLTMtMy44N00xNiAzLjEzYTQgNCAwIDAxMCA3Ljc1Ii8+CiAgPC9nPgogIDxyZWN0IHg9IjE0IiB5PSI3MiIgd2lkdGg9IjkyIiBoZWlnaHQ9IjI0IiByeD0iMTIiIGZpbGw9IiMwNzExMjQiIGZpbGwtb3BhY2l0eT0iMC45MCIgc3Ryb2tlPSIjRkFDQzE1IiBzdHJva2Utd2lkdGg9IjEuMiIvPgogIDx0ZXh0IHg9IjYwIiB5PSI4OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2ZmZmZmZiIgZm9udC1mYW1pbHk9IkludGVyLFNlZ29lIFVJLEFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI4MDAiIGZvbnQtc2l6ZT0iMTIiIGxldHRlci1zcGFjaW5nPSIwLjQiPsSwxZ5LVVI8L3RleHQ+Cjwvc3ZnPg==",
+      "logo_source": "vector_svg"
+    },
+    {
+      "slug": "tcdd",
+      "abbr": "TCDD",
+      "short_name": "TCDD Genel Müdürlüğü",
+      "primary_color": "#1E3A8A",
+      "accent_color": "#EF4444",
+      "photo_theme": "kamu_resmi",
+      "keywords": [
+        "tcdd",
+        "devlet demiryolları",
+        "türasaş",
+        "turasas"
+      ],
+      "logo_data_uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCI+CiAgPGRlZnM+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImdfdGNkZCIgY3g9IjM1JSIgY3k9IjI1JSIgcj0iNzUlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNlMmU4ZjAiLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjU3IiBmaWxsPSJ1cmwoI2dfdGNkZCkiIHN0cm9rZT0iI0VGNDQ0NCIgc3Ryb2tlLXdpZHRoPSI0LjUiLz4KICA8Y2lyY2xlIGN4PSI2MCIgY3k9IjYwIiByPSI1MCIgZmlsbD0iIzFFM0E4QSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjIiLz4KICA8Y2lyY2xlIGN4PSI2MCIgY3k9IjYwIiByPSI0NCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRUY0NDQ0IiBzdHJva2Utd2lkdGg9IjEiIHN0cm9rZS1kYXNoYXJyYXk9IjMgMyIgb3BhY2l0eT0iMC43NSIvPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQxLCAyNCkgc2NhbGUoMS41OCkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIxLjkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiAgICA8Y2lyY2xlIGN4PSIxMiIgY3k9IjEyIiByPSI5Ii8+PHBvbHlnb24gcG9pbnRzPSIxNi4yNCA3Ljc2IDE0LjEyIDE0LjEyIDcuNzYgMTYuMjQgOS44OCA5Ljg4IDE2LjI0IDcuNzYiLz4KICA8L2c+CiAgPHJlY3QgeD0iMTQiIHk9IjcyIiB3aWR0aD0iOTIiIGhlaWdodD0iMjQiIHJ4PSIxMiIgZmlsbD0iIzA3MTEyNCIgZmlsbC1vcGFjaXR5PSIwLjkwIiBzdHJva2U9IiNFRjQ0NDQiIHN0cm9rZS13aWR0aD0iMS4yIi8+CiAgPHRleHQgeD0iNjAiIHk9Ijg4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZmZmZmZmIiBmb250LWZhbWlseT0iSW50ZXIsU2Vnb2UgVUksQXJpYWwsc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjgwMCIgZm9udC1zaXplPSIxNSIgbGV0dGVyLXNwYWNpbmc9IjAuNCI+VENERDwvdGV4dD4KPC9zdmc+",
+      "logo_source": "vector_svg"
+    },
+    {
+      "slug": "ogm",
+      "abbr": "OGM",
+      "short_name": "Orman Genel Müdürlüğü",
+      "primary_color": "#166534",
+      "accent_color": "#86EFAC",
+      "photo_theme": "iklim_cevre",
+      "keywords": [
+        "orman genel müdürlüğü",
+        "orman genel mudurlugu",
+        "ogm"
+      ],
+      "logo_data_uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCI+CiAgPGRlZnM+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9Imdfb2dtIiBjeD0iMzUlIiBjeT0iMjUlIiByPSI3NSUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjZmZmZmZmIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2UyZThmMCIvPgogICAgPC9yYWRpYWxHcmFkaWVudD4KICA8L2RlZnM+CiAgPGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iNTciIGZpbGw9InVybCgjZ19vZ20pIiBzdHJva2U9IiM4NkVGQUMiIHN0cm9rZS13aWR0aD0iNC41Ii8+CiAgPGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iNTAiIGZpbGw9IiMxNjY1MzQiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iNDQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzg2RUZBQyIgc3Ryb2tlLXdpZHRoPSIxIiBzdHJva2UtZGFzaGFycmF5PSIzIDMiIG9wYWNpdHk9IjAuNzUiLz4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0MSwgMjQpIHNjYWxlKDEuNTgpIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMS45IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgogICAgPHBhdGggZD0iTTExIDIwQTcgNyAwIDAxOS44IDYuMUMxNS41IDUgMTcgNC40OCAxOSAyYzEgMiAyIDQuMTggMiA4IDAgNS41LTQuNzggMTAtMTAgMTB6TTIgMjFjMC0zIDEuODUtNS4zNiA1LjA4LTZDOS41IDE0LjUyIDEyIDEzIDEzIDEyIi8+CiAgPC9nPgogIDxyZWN0IHg9IjE0IiB5PSI3MiIgd2lkdGg9IjkyIiBoZWlnaHQ9IjI0IiByeD0iMTIiIGZpbGw9IiMwNzExMjQiIGZpbGwtb3BhY2l0eT0iMC45MCIgc3Ryb2tlPSIjODZFRkFDIiBzdHJva2Utd2lkdGg9IjEuMiIvPgogIDx0ZXh0IHg9IjYwIiB5PSI4OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2ZmZmZmZiIgZm9udC1mYW1pbHk9IkludGVyLFNlZ29lIFVJLEFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI4MDAiIGZvbnQtc2l6ZT0iMTUiIGxldHRlci1zcGFjaW5nPSIwLjQiPk9HTTwvdGV4dD4KPC9zdmc+",
+      "logo_source": "vector_svg"
+    },
+    {
+      "slug": "dsi",
+      "abbr": "DSİ",
+      "short_name": "Devlet Su İşleri (DSİ)",
+      "primary_color": "#0284C7",
+      "accent_color": "#BAE6FD",
+      "photo_theme": "iklim_cevre",
+      "keywords": [
+        "devlet su işleri",
+        "devlet su isleri",
+        "dsi"
+      ],
+      "logo_data_uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCI+CiAgPGRlZnM+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImdfZHNpIiBjeD0iMzUlIiBjeT0iMjUlIiByPSI3NSUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjZmZmZmZmIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2UyZThmMCIvPgogICAgPC9yYWRpYWxHcmFkaWVudD4KICA8L2RlZnM+CiAgPGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iNTciIGZpbGw9InVybCgjZ19kc2kpIiBzdHJva2U9IiNCQUU2RkQiIHN0cm9rZS13aWR0aD0iNC41Ii8+CiAgPGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iNTAiIGZpbGw9IiMwMjg0QzciIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iNDQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0JBRTZGRCIgc3Ryb2tlLXdpZHRoPSIxIiBzdHJva2UtZGFzaGFycmF5PSIzIDMiIG9wYWNpdHk9IjAuNzUiLz4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0MSwgMjQpIHNjYWxlKDEuNTgpIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMS45IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgogICAgPHBhdGggZD0iTTEyIDIuNjlsNS42NiA1LjY2YTggOCAwIDExLTExLjMxIDB6Ii8+CiAgPC9nPgogIDxyZWN0IHg9IjE0IiB5PSI3MiIgd2lkdGg9IjkyIiBoZWlnaHQ9IjI0IiByeD0iMTIiIGZpbGw9IiMwNzExMjQiIGZpbGwtb3BhY2l0eT0iMC45MCIgc3Ryb2tlPSIjQkFFNkZEIiBzdHJva2Utd2lkdGg9IjEuMiIvPgogIDx0ZXh0IHg9IjYwIiB5PSI4OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2ZmZmZmZiIgZm9udC1mYW1pbHk9IkludGVyLFNlZ29lIFVJLEFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI4MDAiIGZvbnQtc2l6ZT0iMTUiIGxldHRlci1zcGFjaW5nPSIwLjQiPkRTxLA8L3RleHQ+Cjwvc3ZnPg==",
+      "logo_source": "vector_svg"
+    },
+    {
+      "slug": "ptt",
+      "abbr": "PTT",
+      "short_name": "PTT A.Ş. Genel Müdürlüğü",
+      "primary_color": "#1D4ED8",
+      "accent_color": "#FACC15",
+      "photo_theme": "kamu_resmi",
+      "keywords": [
+        "ptt",
+        "posta ve telgraf"
+      ],
+      "logo_data_uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCI+CiAgPGRlZnM+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImdfcHR0IiBjeD0iMzUlIiBjeT0iMjUlIiByPSI3NSUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjZmZmZmZmIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2UyZThmMCIvPgogICAgPC9yYWRpYWxHcmFkaWVudD4KICA8L2RlZnM+CiAgPGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iNTciIGZpbGw9InVybCgjZ19wdHQpIiBzdHJva2U9IiNGQUNDMTUiIHN0cm9rZS13aWR0aD0iNC41Ii8+CiAgPGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iNTAiIGZpbGw9IiMxRDRFRDgiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iNDQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0ZBQ0MxNSIgc3Ryb2tlLXdpZHRoPSIxIiBzdHJva2UtZGFzaGFycmF5PSIzIDMiIG9wYWNpdHk9IjAuNzUiLz4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0MSwgMjQpIHNjYWxlKDEuNTgpIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMS45IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgogICAgPHJlY3QgeD0iMiIgeT0iNCIgd2lkdGg9IjIwIiBoZWlnaHQ9IjE2IiByeD0iMiIvPjxwYXRoIGQ9Ik0yMiA2bC0xMCA3TDIgNiIvPgogIDwvZz4KICA8cmVjdCB4PSIxNCIgeT0iNzIiIHdpZHRoPSI5MiIgaGVpZ2h0PSIyNCIgcng9IjEyIiBmaWxsPSIjMDcxMTI0IiBmaWxsLW9wYWNpdHk9IjAuOTAiIHN0cm9rZT0iI0ZBQ0MxNSIgc3Ryb2tlLXdpZHRoPSIxLjIiLz4KICA8dGV4dCB4PSI2MCIgeT0iODgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNmZmZmZmYiIGZvbnQtZmFtaWx5PSJJbnRlcixTZWdvZSBVSSxBcmlhbCxzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iODAwIiBmb250LXNpemU9IjE1IiBsZXR0ZXItc3BhY2luZz0iMC40Ij5QVFQ8L3RleHQ+Cjwvc3ZnPg==",
+      "logo_source": "vector_svg"
+    },
+    {
+      "slug": "afad",
+      "abbr": "AFAD",
+      "short_name": "AFAD Başkanlığı",
+      "primary_color": "#C2410C",
+      "accent_color": "#FDE047",
+      "photo_theme": "savunma_enerji",
+      "keywords": [
+        "afad",
+        "afet ve acil durum"
+      ],
+      "logo_data_uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCI+CiAgPGRlZnM+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImdfYWZhZCIgY3g9IjM1JSIgY3k9IjI1JSIgcj0iNzUlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNlMmU4ZjAiLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjU3IiBmaWxsPSJ1cmwoI2dfYWZhZCkiIHN0cm9rZT0iI0ZERTA0NyIgc3Ryb2tlLXdpZHRoPSI0LjUiLz4KICA8Y2lyY2xlIGN4PSI2MCIgY3k9IjYwIiByPSI1MCIgZmlsbD0iI0MyNDEwQyIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjIiLz4KICA8Y2lyY2xlIGN4PSI2MCIgY3k9IjYwIiByPSI0NCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRkRFMDQ3IiBzdHJva2Utd2lkdGg9IjEiIHN0cm9rZS1kYXNoYXJyYXk9IjMgMyIgb3BhY2l0eT0iMC43NSIvPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQxLCAyNCkgc2NhbGUoMS41OCkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIxLjkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiAgICA8cGF0aCBkPSJNMTIgMkw0IDV2Ni4wOWMwIDUuMDUgMy40MSA5Ljc2IDggMTAuOTEgNC41OS0xLjE1IDgtNS44NiA4LTEwLjkxVjVsLTgtM3oiLz4KICA8L2c+CiAgPHJlY3QgeD0iMTQiIHk9IjcyIiB3aWR0aD0iOTIiIGhlaWdodD0iMjQiIHJ4PSIxMiIgZmlsbD0iIzA3MTEyNCIgZmlsbC1vcGFjaXR5PSIwLjkwIiBzdHJva2U9IiNGREUwNDciIHN0cm9rZS13aWR0aD0iMS4yIi8+CiAgPHRleHQgeD0iNjAiIHk9Ijg4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZmZmZmZmIiBmb250LWZhbWlseT0iSW50ZXIsU2Vnb2UgVUksQXJpYWwsc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjgwMCIgZm9udC1zaXplPSIxNSIgbGV0dGVyLXNwYWNpbmc9IjAuNCI+QUZBRDwvdGV4dD4KPC9zdmc+",
+      "logo_source": "vector_svg"
+    },
+    {
+      "slug": "diyanet",
+      "abbr": "DİB",
+      "short_name": "Diyanet İşleri Başkanlığı",
+      "primary_color": "#065F46",
+      "accent_color": "#F5B82E",
+      "photo_theme": "kamu_resmi",
+      "keywords": [
+        "diyanet işleri",
+        "diyanet isleri",
+        "müftülük",
+        "kuran kursu"
+      ],
+      "logo_data_uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCI+CiAgPGRlZnM+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImdfZGl5YW5ldCIgY3g9IjM1JSIgY3k9IjI1JSIgcj0iNzUlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNlMmU4ZjAiLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjU3IiBmaWxsPSJ1cmwoI2dfZGl5YW5ldCkiIHN0cm9rZT0iI0Y1QjgyRSIgc3Ryb2tlLXdpZHRoPSI0LjUiLz4KICA8Y2lyY2xlIGN4PSI2MCIgY3k9IjYwIiByPSI1MCIgZmlsbD0iIzA2NUY0NiIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjIiLz4KICA8Y2lyY2xlIGN4PSI2MCIgY3k9IjYwIiByPSI0NCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRjVCODJFIiBzdHJva2Utd2lkdGg9IjEiIHN0cm9rZS1kYXNoYXJyYXk9IjMgMyIgb3BhY2l0eT0iMC43NSIvPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQxLCAyNCkgc2NhbGUoMS41OCkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIxLjkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiAgICA8cGF0aCBkPSJNMTIgMmwyLjkgNi4yNkwyMiA5LjI3bC01IDQuODcgMS4xOCA2Ljg4TDEyIDE3Ljc3bC02LjE4IDMuMjVMNyAxNC4xNCAyIDkuMjdsNy4xLTEuMDFMMTIgMnoiLz4KICA8L2c+CiAgPHJlY3QgeD0iMTQiIHk9IjcyIiB3aWR0aD0iOTIiIGhlaWdodD0iMjQiIHJ4PSIxMiIgZmlsbD0iIzA3MTEyNCIgZmlsbC1vcGFjaXR5PSIwLjkwIiBzdHJva2U9IiNGNUI4MkUiIHN0cm9rZS13aWR0aD0iMS4yIi8+CiAgPHRleHQgeD0iNjAiIHk9Ijg4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZmZmZmZmIiBmb250LWZhbWlseT0iSW50ZXIsU2Vnb2UgVUksQXJpYWwsc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjgwMCIgZm9udC1zaXplPSIxNSIgbGV0dGVyLXNwYWNpbmc9IjAuNCI+RMSwQjwvdGV4dD4KPC9zdmc+",
+      "logo_source": "vector_svg"
+    },
+    {
+      "slug": "yok",
+      "abbr": "YÖK",
+      "short_name": "Yükseköğretim Kurulu (YÖK)",
+      "primary_color": "#1E3A8A",
+      "accent_color": "#F5B82E",
+      "photo_theme": "egitim",
+      "keywords": [
+        "yükseköğretim kurulu",
+        "yök"
+      ],
+      "logo_data_uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCI+CiAgPGRlZnM+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImdfeW9rIiBjeD0iMzUlIiBjeT0iMjUlIiByPSI3NSUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjZmZmZmZmIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2UyZThmMCIvPgogICAgPC9yYWRpYWxHcmFkaWVudD4KICA8L2RlZnM+CiAgPGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iNTciIGZpbGw9InVybCgjZ195b2spIiBzdHJva2U9IiNGNUI4MkUiIHN0cm9rZS13aWR0aD0iNC41Ii8+CiAgPGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iNTAiIGZpbGw9IiMxRTNBOEEiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iNDQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0Y1QjgyRSIgc3Ryb2tlLXdpZHRoPSIxIiBzdHJva2UtZGFzaGFycmF5PSIzIDMiIG9wYWNpdHk9IjAuNzUiLz4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0MSwgMjQpIHNjYWxlKDEuNTgpIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMS45IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgogICAgPHBhdGggZD0iTTIyIDEwdjZNMiAxMGwxMC01IDEwIDUtMTAgNXoiLz48cGF0aCBkPSJNNiAxMnY1YzMgMyA5IDMgMTIgMHYtNSIvPgogIDwvZz4KICA8cmVjdCB4PSIxNCIgeT0iNzIiIHdpZHRoPSI5MiIgaGVpZ2h0PSIyNCIgcng9IjEyIiBmaWxsPSIjMDcxMTI0IiBmaWxsLW9wYWNpdHk9IjAuOTAiIHN0cm9rZT0iI0Y1QjgyRSIgc3Ryb2tlLXdpZHRoPSIxLjIiLz4KICA8dGV4dCB4PSI2MCIgeT0iODgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNmZmZmZmYiIGZvbnQtZmFtaWx5PSJJbnRlcixTZWdvZSBVSSxBcmlhbCxzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iODAwIiBmb250LXNpemU9IjE1IiBsZXR0ZXItc3BhY2luZz0iMC40Ij5Zw5ZLPC90ZXh0Pgo8L3N2Zz4=",
+      "logo_source": "vector_svg"
+    },
+    {
+      "slug": "sayistay",
+      "abbr": "SAYIŞTAY",
+      "short_name": "T.C. Sayıştay Başkanlığı",
+      "primary_color": "#7F1D1D",
+      "accent_color": "#F5B82E",
+      "photo_theme": "adalet_mevzuat",
+      "keywords": [
+        "sayıştay",
+        "sayistay"
+      ],
+      "logo_data_uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCI+CiAgPGRlZnM+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9Imdfc2F5aXN0YXkiIGN4PSIzNSUiIGN5PSIyNSUiIHI9Ijc1JSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiNmZmZmZmYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjZTJlOGYwIi8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgogIDwvZGVmcz4KICA8Y2lyY2xlIGN4PSI2MCIgY3k9IjYwIiByPSI1NyIgZmlsbD0idXJsKCNnX3NheWlzdGF5KSIgc3Ryb2tlPSIjRjVCODJFIiBzdHJva2Utd2lkdGg9IjQuNSIvPgogIDxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjUwIiBmaWxsPSIjN0YxRDFEIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMiIvPgogIDxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjQ0IiBmaWxsPSJub25lIiBzdHJva2U9IiNGNUI4MkUiIHN0cm9rZS13aWR0aD0iMSIgc3Ryb2tlLWRhc2hhcnJheT0iMyAzIiBvcGFjaXR5PSIwLjc1Ii8+CiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDEsIDI0KSBzY2FsZSgxLjU4KSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjEuOSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj4KICAgIDxwYXRoIGQ9Ik0xMiAzdjE4TTUgN2gxNE03IDdsLTMgN2g2TDcgN3ptMTAgMGwtMyA3aDZsLTMtN3pNOCAyMWg4Ii8+CiAgPC9nPgogIDxyZWN0IHg9IjE0IiB5PSI3MiIgd2lkdGg9IjkyIiBoZWlnaHQ9IjI0IiByeD0iMTIiIGZpbGw9IiMwNzExMjQiIGZpbGwtb3BhY2l0eT0iMC45MCIgc3Ryb2tlPSIjRjVCODJFIiBzdHJva2Utd2lkdGg9IjEuMiIvPgogIDx0ZXh0IHg9IjYwIiB5PSI4OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2ZmZmZmZiIgZm9udC1mYW1pbHk9IkludGVyLFNlZ29lIFVJLEFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI4MDAiIGZvbnQtc2l6ZT0iMTAiIGxldHRlci1zcGFjaW5nPSIwLjQiPlNBWUnFnlRBWTwvdGV4dD4KPC9zdmc+",
+      "logo_source": "vector_svg"
+    },
+    {
+      "slug": "yargitay",
+      "abbr": "YARGITAY",
+      "short_name": "T.C. Yargıtay Başkanlığı",
+      "primary_color": "#7F1D1D",
+      "accent_color": "#F5B82E",
+      "photo_theme": "adalet_mevzuat",
+      "keywords": [
+        "yargıtay",
+        "yargitay",
+        "danıştay",
+        "danistay",
+        "anayasa mahkemesi",
+        "hsk"
+      ],
+      "logo_data_uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCI+CiAgPGRlZnM+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImdfeWFyZ2l0YXkiIGN4PSIzNSUiIGN5PSIyNSUiIHI9Ijc1JSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiNmZmZmZmYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjZTJlOGYwIi8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgogIDwvZGVmcz4KICA8Y2lyY2xlIGN4PSI2MCIgY3k9IjYwIiByPSI1NyIgZmlsbD0idXJsKCNnX3lhcmdpdGF5KSIgc3Ryb2tlPSIjRjVCODJFIiBzdHJva2Utd2lkdGg9IjQuNSIvPgogIDxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjUwIiBmaWxsPSIjN0YxRDFEIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMiIvPgogIDxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjQ0IiBmaWxsPSJub25lIiBzdHJva2U9IiNGNUI4MkUiIHN0cm9rZS13aWR0aD0iMSIgc3Ryb2tlLWRhc2hhcnJheT0iMyAzIiBvcGFjaXR5PSIwLjc1Ii8+CiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDEsIDI0KSBzY2FsZSgxLjU4KSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjEuOSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj4KICAgIDxwYXRoIGQ9Ik0xMiAzdjE4TTUgN2gxNE03IDdsLTMgN2g2TDcgN3ptMTAgMGwtMyA3aDZsLTMtN3pNOCAyMWg4Ii8+CiAgPC9nPgogIDxyZWN0IHg9IjE0IiB5PSI3MiIgd2lkdGg9IjkyIiBoZWlnaHQ9IjI0IiByeD0iMTIiIGZpbGw9IiMwNzExMjQiIGZpbGwtb3BhY2l0eT0iMC45MCIgc3Ryb2tlPSIjRjVCODJFIiBzdHJva2Utd2lkdGg9IjEuMiIvPgogIDx0ZXh0IHg9IjYwIiB5PSI4OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2ZmZmZmZiIgZm9udC1mYW1pbHk9IkludGVyLFNlZ29lIFVJLEFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI4MDAiIGZvbnQtc2l6ZT0iMTAiIGxldHRlci1zcGFjaW5nPSIwLjQiPllBUkdJVEFZPC90ZXh0Pgo8L3N2Zz4=",
+      "logo_source": "vector_svg"
+    },
+    {
+      "slug": "tuik",
+      "abbr": "TÜİK",
+      "short_name": "Türkiye İstatistik Kurumu",
+      "primary_color": "#1E40AF",
+      "accent_color": "#38BDF8",
+      "photo_theme": "bilisim",
+      "keywords": [
+        "tüik",
+        "tuik",
+        "istatistik kurumu"
+      ],
+      "logo_data_uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCI+CiAgPGRlZnM+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImdfdHVpayIgY3g9IjM1JSIgY3k9IjI1JSIgcj0iNzUlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNlMmU4ZjAiLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjU3IiBmaWxsPSJ1cmwoI2dfdHVpaykiIHN0cm9rZT0iIzM4QkRGOCIgc3Ryb2tlLXdpZHRoPSI0LjUiLz4KICA8Y2lyY2xlIGN4PSI2MCIgY3k9IjYwIiByPSI1MCIgZmlsbD0iIzFFNDBBRiIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjIiLz4KICA8Y2lyY2xlIGN4PSI2MCIgY3k9IjYwIiByPSI0NCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzhCREY4IiBzdHJva2Utd2lkdGg9IjEiIHN0cm9rZS1kYXNoYXJyYXk9IjMgMyIgb3BhY2l0eT0iMC43NSIvPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQxLCAyNCkgc2NhbGUoMS41OCkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIxLjkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiAgICA8cGF0aCBkPSJNMyAzdjE4aDE4TTcgMTZ2LTRNMTIgMTZWOE0xNyAxNnYtNyIvPgogIDwvZz4KICA8cmVjdCB4PSIxNCIgeT0iNzIiIHdpZHRoPSI5MiIgaGVpZ2h0PSIyNCIgcng9IjEyIiBmaWxsPSIjMDcxMTI0IiBmaWxsLW9wYWNpdHk9IjAuOTAiIHN0cm9rZT0iIzM4QkRGOCIgc3Ryb2tlLXdpZHRoPSIxLjIiLz4KICA8dGV4dCB4PSI2MCIgeT0iODgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNmZmZmZmYiIGZvbnQtZmFtaWx5PSJJbnRlcixTZWdvZSBVSSxBcmlhbCxzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iODAwIiBmb250LXNpemU9IjE1IiBsZXR0ZXItc3BhY2luZz0iMC40Ij5Uw5zEsEs8L3RleHQ+Cjwvc3ZnPg==",
+      "logo_source": "vector_svg"
+    },
+    {
+      "slug": "dhmi",
+      "abbr": "DHMİ",
+      "short_name": "Devlet Hava Meydanları İşletmesi",
+      "primary_color": "#0369A1",
+      "accent_color": "#F5B82E",
+      "photo_theme": "kamu_resmi",
+      "keywords": [
+        "dhmi",
+        "devlet hava meydanları",
+        "sivil havacılık",
+        "shgm"
+      ],
+      "logo_data_uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCI+CiAgPGRlZnM+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImdfZGhtaSIgY3g9IjM1JSIgY3k9IjI1JSIgcj0iNzUlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNlMmU4ZjAiLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjU3IiBmaWxsPSJ1cmwoI2dfZGhtaSkiIHN0cm9rZT0iI0Y1QjgyRSIgc3Ryb2tlLXdpZHRoPSI0LjUiLz4KICA8Y2lyY2xlIGN4PSI2MCIgY3k9IjYwIiByPSI1MCIgZmlsbD0iIzAzNjlBMSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjIiLz4KICA8Y2lyY2xlIGN4PSI2MCIgY3k9IjYwIiByPSI0NCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRjVCODJFIiBzdHJva2Utd2lkdGg9IjEiIHN0cm9rZS1kYXNoYXJyYXk9IjMgMyIgb3BhY2l0eT0iMC43NSIvPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQxLCAyNCkgc2NhbGUoMS41OCkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIxLjkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiAgICA8Y2lyY2xlIGN4PSIxMiIgY3k9IjEyIiByPSI5Ii8+PHBvbHlnb24gcG9pbnRzPSIxNi4yNCA3Ljc2IDE0LjEyIDE0LjEyIDcuNzYgMTYuMjQgOS44OCA5Ljg4IDE2LjI0IDcuNzYiLz4KICA8L2c+CiAgPHJlY3QgeD0iMTQiIHk9IjcyIiB3aWR0aD0iOTIiIGhlaWdodD0iMjQiIHJ4PSIxMiIgZmlsbD0iIzA3MTEyNCIgZmlsbC1vcGFjaXR5PSIwLjkwIiBzdHJva2U9IiNGNUI4MkUiIHN0cm9rZS13aWR0aD0iMS4yIi8+CiAgPHRleHQgeD0iNjAiIHk9Ijg4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZmZmZmZmIiBmb250LWZhbWlseT0iSW50ZXIsU2Vnb2UgVUksQXJpYWwsc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjgwMCIgZm9udC1zaXplPSIxNSIgbGV0dGVyLXNwYWNpbmc9IjAuNCI+REhNxLA8L3RleHQ+Cjwvc3ZnPg==",
+      "logo_source": "vector_svg"
+    },
+    {
+      "slug": "kgm",
+      "abbr": "KGM",
+      "short_name": "Karayolları Genel Müdürlüğü",
+      "primary_color": "#B45309",
+      "accent_color": "#FFFFFF",
+      "photo_theme": "kamu_resmi",
+      "keywords": [
+        "karayolları genel",
+        "karayollari genel",
+        "kgm"
+      ],
+      "logo_data_uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCI+CiAgPGRlZnM+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9Imdfa2dtIiBjeD0iMzUlIiBjeT0iMjUlIiByPSI3NSUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjZmZmZmZmIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2UyZThmMCIvPgogICAgPC9yYWRpYWxHcmFkaWVudD4KICA8L2RlZnM+CiAgPGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iNTciIGZpbGw9InVybCgjZ19rZ20pIiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS13aWR0aD0iNC41Ii8+CiAgPGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iNTAiIGZpbGw9IiNCNDUzMDkiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iNDQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0ZGRkZGRiIgc3Ryb2tlLXdpZHRoPSIxIiBzdHJva2UtZGFzaGFycmF5PSIzIDMiIG9wYWNpdHk9IjAuNzUiLz4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0MSwgMjQpIHNjYWxlKDEuNTgpIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMS45IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgogICAgPGNpcmNsZSBjeD0iMTIiIGN5PSIxMiIgcj0iOSIvPjxwb2x5Z29uIHBvaW50cz0iMTYuMjQgNy43NiAxNC4xMiAxNC4xMiA3Ljc2IDE2LjI0IDkuODggOS44OCAxNi4yNCA3Ljc2Ii8+CiAgPC9nPgogIDxyZWN0IHg9IjE0IiB5PSI3MiIgd2lkdGg9IjkyIiBoZWlnaHQ9IjI0IiByeD0iMTIiIGZpbGw9IiMwNzExMjQiIGZpbGwtb3BhY2l0eT0iMC45MCIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utd2lkdGg9IjEuMiIvPgogIDx0ZXh0IHg9IjYwIiB5PSI4OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2ZmZmZmZiIgZm9udC1mYW1pbHk9IkludGVyLFNlZ29lIFVJLEFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI4MDAiIGZvbnQtc2l6ZT0iMTUiIGxldHRlci1zcGFjaW5nPSIwLjQiPktHTTwvdGV4dD4KPC9zdmc+",
+      "logo_source": "vector_svg"
+    },
+    {
+      "slug": "tkgm",
+      "abbr": "TKGM",
+      "short_name": "Tapu ve Kadastro Genel Müdürlüğü",
+      "primary_color": "#991B1B",
+      "accent_color": "#F5B82E",
+      "photo_theme": "kamu_resmi",
+      "keywords": [
+        "tapu ve kadastro",
+        "tkgm"
+      ],
+      "logo_data_uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCI+CiAgPGRlZnM+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImdfdGtnbSIgY3g9IjM1JSIgY3k9IjI1JSIgcj0iNzUlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNlMmU4ZjAiLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjU3IiBmaWxsPSJ1cmwoI2dfdGtnbSkiIHN0cm9rZT0iI0Y1QjgyRSIgc3Ryb2tlLXdpZHRoPSI0LjUiLz4KICA8Y2lyY2xlIGN4PSI2MCIgY3k9IjYwIiByPSI1MCIgZmlsbD0iIzk5MUIxQiIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjIiLz4KICA8Y2lyY2xlIGN4PSI2MCIgY3k9IjYwIiByPSI0NCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRjVCODJFIiBzdHJva2Utd2lkdGg9IjEiIHN0cm9rZS1kYXNoYXJyYXk9IjMgMyIgb3BhY2l0eT0iMC43NSIvPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQxLCAyNCkgc2NhbGUoMS41OCkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIxLjkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiAgICA8cGF0aCBkPSJNMyAyMWgxOE01IDIxVjdsNy00IDcgNHYxNE05IDloMm0yIDBoMk05IDEzaDJtMiAwaDJNOSAxN2g2Ii8+CiAgPC9nPgogIDxyZWN0IHg9IjE0IiB5PSI3MiIgd2lkdGg9IjkyIiBoZWlnaHQ9IjI0IiByeD0iMTIiIGZpbGw9IiMwNzExMjQiIGZpbGwtb3BhY2l0eT0iMC45MCIgc3Ryb2tlPSIjRjVCODJFIiBzdHJva2Utd2lkdGg9IjEuMiIvPgogIDx0ZXh0IHg9IjYwIiB5PSI4OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2ZmZmZmZiIgZm9udC1mYW1pbHk9IkludGVyLFNlZ29lIFVJLEFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI4MDAiIGZvbnQtc2l6ZT0iMTUiIGxldHRlci1zcGFjaW5nPSIwLjQiPlRLR008L3RleHQ+Cjwvc3ZnPg==",
+      "logo_source": "vector_svg"
+    },
+    {
+      "slug": "ssb",
+      "abbr": "SSB",
+      "short_name": "Savunma Sanayii Başkanlığı",
+      "primary_color": "#0F172A",
+      "accent_color": "#EF4444",
+      "photo_theme": "bilisim",
+      "keywords": [
+        "savunma sanayii",
+        "aselsan",
+        "tusaş",
+        "roketsan",
+        "havelsan"
+      ],
+      "logo_data_uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCI+CiAgPGRlZnM+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9Imdfc3NiIiBjeD0iMzUlIiBjeT0iMjUlIiByPSI3NSUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjZmZmZmZmIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2UyZThmMCIvPgogICAgPC9yYWRpYWxHcmFkaWVudD4KICA8L2RlZnM+CiAgPGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iNTciIGZpbGw9InVybCgjZ19zc2IpIiBzdHJva2U9IiNFRjQ0NDQiIHN0cm9rZS13aWR0aD0iNC41Ii8+CiAgPGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iNTAiIGZpbGw9IiMwRjE3MkEiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iNDQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0VGNDQ0NCIgc3Ryb2tlLXdpZHRoPSIxIiBzdHJva2UtZGFzaGFycmF5PSIzIDMiIG9wYWNpdHk9IjAuNzUiLz4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0MSwgMjQpIHNjYWxlKDEuNTgpIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMS45IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgogICAgPHBhdGggZD0iTTEyIDJMNCA1djYuMDljMCA1LjA1IDMuNDEgOS43NiA4IDEwLjkxIDQuNTktMS4xNSA4LTUuODYgOC0xMC45MVY1bC04LTN6Ii8+CiAgPC9nPgogIDxyZWN0IHg9IjE0IiB5PSI3MiIgd2lkdGg9IjkyIiBoZWlnaHQ9IjI0IiByeD0iMTIiIGZpbGw9IiMwNzExMjQiIGZpbGwtb3BhY2l0eT0iMC45MCIgc3Ryb2tlPSIjRUY0NDQ0IiBzdHJva2Utd2lkdGg9IjEuMiIvPgogIDx0ZXh0IHg9IjYwIiB5PSI4OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2ZmZmZmZiIgZm9udC1mYW1pbHk9IkludGVyLFNlZ29lIFVJLEFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI4MDAiIGZvbnQtc2l6ZT0iMTUiIGxldHRlci1zcGFjaW5nPSIwLjQiPlNTQjwvdGV4dD4KPC9zdmc+",
+      "logo_source": "vector_svg"
+    },
+    {
+      "slug": "finans_kurul",
+      "abbr": "BDDK/SPK",
+      "short_name": "Finans & Denetim Kurulu",
+      "primary_color": "#1E3A8A",
+      "accent_color": "#F5B82E",
+      "photo_theme": "kamu_resmi",
+      "keywords": [
+        "bddk",
+        "spk",
+        "merkez bankası",
+        "tcmb",
+        "tmsf",
+        "rekabet kurumu",
+        "epdk",
+        "btk",
+        "rtük"
+      ],
+      "logo_data_uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCI+CiAgPGRlZnM+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImdfZmluYW5zX2t1cnVsIiBjeD0iMzUlIiBjeT0iMjUlIiByPSI3NSUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjZmZmZmZmIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2UyZThmMCIvPgogICAgPC9yYWRpYWxHcmFkaWVudD4KICA8L2RlZnM+CiAgPGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iNTciIGZpbGw9InVybCgjZ19maW5hbnNfa3VydWwpIiBzdHJva2U9IiNGNUI4MkUiIHN0cm9rZS13aWR0aD0iNC41Ii8+CiAgPGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iNTAiIGZpbGw9IiMxRTNBOEEiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iNDQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0Y1QjgyRSIgc3Ryb2tlLXdpZHRoPSIxIiBzdHJva2UtZGFzaGFycmF5PSIzIDMiIG9wYWNpdHk9IjAuNzUiLz4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0MSwgMjQpIHNjYWxlKDEuNTgpIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMS45IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgogICAgPHBhdGggZD0iTTMgM3YxOGgxOE03IDE2di00TTEyIDE2VjhNMTcgMTZ2LTciLz4KICA8L2c+CiAgPHJlY3QgeD0iMTQiIHk9IjcyIiB3aWR0aD0iOTIiIGhlaWdodD0iMjQiIHJ4PSIxMiIgZmlsbD0iIzA3MTEyNCIgZmlsbC1vcGFjaXR5PSIwLjkwIiBzdHJva2U9IiNGNUI4MkUiIHN0cm9rZS13aWR0aD0iMS4yIi8+CiAgPHRleHQgeD0iNjAiIHk9Ijg4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZmZmZmZmIiBmb250LWZhbWlseT0iSW50ZXIsU2Vnb2UgVUksQXJpYWwsc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjgwMCIgZm9udC1zaXplPSIxMCIgbGV0dGVyLXNwYWNpbmc9IjAuNCI+QkRESy9TUEs8L3RleHQ+Cjwvc3ZnPg==",
+      "logo_source": "vector_svg"
+    },
+    {
+      "slug": "universite",
+      "abbr": "ÜNİVERSİTE",
+      "short_name": "Devlet Üniversitesi",
+      "primary_color": "#1E3A8A",
+      "accent_color": "#60A5FA",
+      "photo_theme": "egitim",
+      "keywords": [
+        "üniversitesi",
+        "universitesi",
+        "rektörlüğü",
+        "rektorlugu",
+        "enstitüsü"
+      ],
+      "logo_data_uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCI+CiAgPGRlZnM+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImdfdW5pdmVyc2l0ZSIgY3g9IjM1JSIgY3k9IjI1JSIgcj0iNzUlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNlMmU4ZjAiLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjU3IiBmaWxsPSJ1cmwoI2dfdW5pdmVyc2l0ZSkiIHN0cm9rZT0iIzYwQTVGQSIgc3Ryb2tlLXdpZHRoPSI0LjUiLz4KICA8Y2lyY2xlIGN4PSI2MCIgY3k9IjYwIiByPSI1MCIgZmlsbD0iIzFFM0E4QSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjIiLz4KICA8Y2lyY2xlIGN4PSI2MCIgY3k9IjYwIiByPSI0NCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNjBBNUZBIiBzdHJva2Utd2lkdGg9IjEiIHN0cm9rZS1kYXNoYXJyYXk9IjMgMyIgb3BhY2l0eT0iMC43NSIvPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQxLCAyNCkgc2NhbGUoMS41OCkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIxLjkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiAgICA8cGF0aCBkPSJNMjIgMTB2Nk0yIDEwbDEwLTUgMTAgNS0xMCA1eiIvPjxwYXRoIGQ9Ik02IDEydjVjMyAzIDkgMyAxMiAwdi01Ii8+CiAgPC9nPgogIDxyZWN0IHg9IjE0IiB5PSI3MiIgd2lkdGg9IjkyIiBoZWlnaHQ9IjI0IiByeD0iMTIiIGZpbGw9IiMwNzExMjQiIGZpbGwtb3BhY2l0eT0iMC45MCIgc3Ryb2tlPSIjNjBBNUZBIiBzdHJva2Utd2lkdGg9IjEuMiIvPgogIDx0ZXh0IHg9IjYwIiB5PSI4OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2ZmZmZmZiIgZm9udC1mYW1pbHk9IkludGVyLFNlZ29lIFVJLEFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI4MDAiIGZvbnQtc2l6ZT0iMTAiIGxldHRlci1zcGFjaW5nPSIwLjQiPsOcTsSwVkVSU8SwVEU8L3RleHQ+Cjwvc3ZnPg==",
+      "logo_source": "vector_svg"
+    },
+    {
+      "slug": "belediye",
+      "abbr": "BELEDİYE",
+      "short_name": "Belediye Başkanlığı",
+      "primary_color": "#0F766E",
+      "accent_color": "#F5B82E",
+      "photo_theme": "belediye_sehir",
+      "keywords": [
+        "belediye başkanlığı",
+        "belediyesi",
+        "büyükşehir",
+        "buyuksehir",
+        "il özel idaresi",
+        "aski",
+        "iski",
+        "izsu"
+      ],
+      "logo_data_uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCI+CiAgPGRlZnM+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImdfYmVsZWRpeWUiIGN4PSIzNSUiIGN5PSIyNSUiIHI9Ijc1JSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiNmZmZmZmYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjZTJlOGYwIi8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgogIDwvZGVmcz4KICA8Y2lyY2xlIGN4PSI2MCIgY3k9IjYwIiByPSI1NyIgZmlsbD0idXJsKCNnX2JlbGVkaXllKSIgc3Ryb2tlPSIjRjVCODJFIiBzdHJva2Utd2lkdGg9IjQuNSIvPgogIDxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjUwIiBmaWxsPSIjMEY3NjZFIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMiIvPgogIDxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjQ0IiBmaWxsPSJub25lIiBzdHJva2U9IiNGNUI4MkUiIHN0cm9rZS13aWR0aD0iMSIgc3Ryb2tlLWRhc2hhcnJheT0iMyAzIiBvcGFjaXR5PSIwLjc1Ii8+CiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDEsIDI0KSBzY2FsZSgxLjU4KSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjEuOSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj4KICAgIDxwYXRoIGQ9Ik0zIDIxaDE4TTUgMjFWN2w3LTQgNyA0djE0TTkgOWgybTIgMGgyTTkgMTNoMm0yIDBoMk05IDE3aDYiLz4KICA8L2c+CiAgPHJlY3QgeD0iMTQiIHk9IjcyIiB3aWR0aD0iOTIiIGhlaWdodD0iMjQiIHJ4PSIxMiIgZmlsbD0iIzA3MTEyNCIgZmlsbC1vcGFjaXR5PSIwLjkwIiBzdHJva2U9IiNGNUI4MkUiIHN0cm9rZS13aWR0aD0iMS4yIi8+CiAgPHRleHQgeD0iNjAiIHk9Ijg4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZmZmZmZmIiBmb250LWZhbWlseT0iSW50ZXIsU2Vnb2UgVUksQXJpYWwsc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjgwMCIgZm9udC1zaXplPSIxMCIgbGV0dGVyLXNwYWNpbmc9IjAuNCI+QkVMRUTEsFlFPC90ZXh0Pgo8L3N2Zz4=",
+      "logo_source": "vector_svg"
+    },
+    {
+      "slug": "valilik",
+      "abbr": "T.C. İDARE",
+      "short_name": "Valilik / Kaymakamlık",
+      "primary_color": "#991B1B",
+      "accent_color": "#F5B82E",
+      "photo_theme": "kamu_resmi",
+      "keywords": [
+        "valiliği",
+        "valiligi",
+        "kaymakamlığı",
+        "kaymakamligi",
+        "sosyal yardımlaşma"
+      ],
+      "logo_data_uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCI+CiAgPGRlZnM+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImdfdmFsaWxpayIgY3g9IjM1JSIgY3k9IjI1JSIgcj0iNzUlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNlMmU4ZjAiLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjU3IiBmaWxsPSJ1cmwoI2dfdmFsaWxpaykiIHN0cm9rZT0iI0Y1QjgyRSIgc3Ryb2tlLXdpZHRoPSI0LjUiLz4KICA8Y2lyY2xlIGN4PSI2MCIgY3k9IjYwIiByPSI1MCIgZmlsbD0iIzk5MUIxQiIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjIiLz4KICA8Y2lyY2xlIGN4PSI2MCIgY3k9IjYwIiByPSI0NCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRjVCODJFIiBzdHJva2Utd2lkdGg9IjEiIHN0cm9rZS1kYXNoYXJyYXk9IjMgMyIgb3BhY2l0eT0iMC43NSIvPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQxLCAyNCkgc2NhbGUoMS41OCkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIxLjkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiAgICA8cGF0aCBkPSJNMTIgMmwyLjkgNi4yNkwyMiA5LjI3bC01IDQuODcgMS4xOCA2Ljg4TDEyIDE3Ljc3bC02LjE4IDMuMjVMNyAxNC4xNCAyIDkuMjdsNy4xLTEuMDFMMTIgMnoiLz4KICA8L2c+CiAgPHJlY3QgeD0iMTQiIHk9IjcyIiB3aWR0aD0iOTIiIGhlaWdodD0iMjQiIHJ4PSIxMiIgZmlsbD0iIzA3MTEyNCIgZmlsbC1vcGFjaXR5PSIwLjkwIiBzdHJva2U9IiNGNUI4MkUiIHN0cm9rZS13aWR0aD0iMS4yIi8+CiAgPHRleHQgeD0iNjAiIHk9Ijg4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZmZmZmZmIiBmb250LWZhbWlseT0iSW50ZXIsU2Vnb2UgVUksQXJpYWwsc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjgwMCIgZm9udC1zaXplPSIxMCIgbGV0dGVyLXNwYWNpbmc9IjAuNCI+VC5DLiDEsERBUkU8L3RleHQ+Cjwvc3ZnPg==",
+      "logo_source": "vector_svg"
+    },
+    {
+      "slug": "tc_genel",
+      "abbr": "T.C. KAMU",
+      "short_name": "T.C. Resmi Kamu Kurumu",
+      "primary_color": "#B91C1C",
+      "accent_color": "#F5B82E",
+      "photo_theme": "kamu_resmi",
+      "keywords": [],
+      "logo_data_uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCI+CiAgPGRlZnM+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImdfdGNfZ2VuZWwiIGN4PSIzNSUiIGN5PSIyNSUiIHI9Ijc1JSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiNmZmZmZmYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjZTJlOGYwIi8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgogIDwvZGVmcz4KICA8Y2lyY2xlIGN4PSI2MCIgY3k9IjYwIiByPSI1NyIgZmlsbD0idXJsKCNnX3RjX2dlbmVsKSIgc3Ryb2tlPSIjRjVCODJFIiBzdHJva2Utd2lkdGg9IjQuNSIvPgogIDxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjUwIiBmaWxsPSIjQjkxQzFDIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMiIvPgogIDxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjQ0IiBmaWxsPSJub25lIiBzdHJva2U9IiNGNUI4MkUiIHN0cm9rZS13aWR0aD0iMSIgc3Ryb2tlLWRhc2hhcnJheT0iMyAzIiBvcGFjaXR5PSIwLjc1Ii8+CiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDEsIDI0KSBzY2FsZSgxLjU4KSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjEuOSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj4KICAgIDxwYXRoIGQ9Ik0xMiAybDIuOSA2LjI2TDIyIDkuMjdsLTUgNC44NyAxLjE4IDYuODhMMTIgMTcuNzdsLTYuMTggMy4yNUw3IDE0LjE0IDIgOS4yN2w3LjEtMS4wMUwxMiAyeiIvPgogIDwvZz4KICA8cmVjdCB4PSIxNCIgeT0iNzIiIHdpZHRoPSI5MiIgaGVpZ2h0PSIyNCIgcng9IjEyIiBmaWxsPSIjMDcxMTI0IiBmaWxsLW9wYWNpdHk9IjAuOTAiIHN0cm9rZT0iI0Y1QjgyRSIgc3Ryb2tlLXdpZHRoPSIxLjIiLz4KICA8dGV4dCB4PSI2MCIgeT0iODgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNmZmZmZmYiIGZvbnQtZmFtaWx5PSJJbnRlcixTZWdvZSBVSSxBcmlhbCxzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iODAwIiBmb250LXNpemU9IjEwIiBsZXR0ZXItc3BhY2luZz0iMC40Ij5ULkMuIEtBTVU8L3RleHQ+Cjwvc3ZnPg==",
+      "logo_source": "vector_svg"
+    }
+  ]
+}

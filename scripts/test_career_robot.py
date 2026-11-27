@@ -155,9 +155,9 @@ def main() -> None:
         tbls = conn.execute(text(
             "SELECT tablename FROM pg_tables WHERE schemaname = 'public' AND tablename IN ("
             "'candidate_profiles','osym_qualification_codes','historical_placements',"
-            "'career_members','admin_users','payment_events','match_feedback')"
+            "'career_members','admin_users','payment_events','match_feedback','social_publish_queue')"
         )).fetchall()
-        assert len(tbls) == 7, f"Eksik DB tablosu (7 bekleniyordu): {tbls}"
+        assert len(tbls) == 8, f"Eksik DB tablosu (8 bekleniyordu): {tbls}"
         rls = conn.execute(text(
             "SELECT count(*) FROM pg_policies WHERE schemaname = 'public' AND tablename = 'candidate_profiles'"
         )).scalar()
@@ -167,6 +167,11 @@ def main() -> None:
             "SELECT count(*) FROM pg_policies WHERE schemaname = 'public' AND tablename = 'career_members'"
         )).scalar()
         assert cm_pol == 0, f"career_members üzerinde açık anon politikası kalmış: {cm_pol}"
+
+        sq_pol = conn.execute(text(
+            "SELECT count(*) FROM pg_policies WHERE schemaname = 'public' AND tablename = 'social_publish_queue'"
+        )).scalar()
+        assert sq_pol == 0, f"social_publish_queue üzerinde açık anon politikası kalmış: {sq_pol}"
 
         flag_rows = conn.execute(text("SELECT row_to_json(s) FROM public.site_feature_flags s")).scalars().all()
         robot_flags = [r for r in flag_rows if isinstance(r, dict) and "career_robot" in r.values()]
@@ -214,6 +219,12 @@ def main() -> None:
 
     st_rpc, body_rpc = _http_req("POST", "/rest/v1/rpc/rpc_patron_list_members", {"p_id_token": "fake.jwt.token", "p_admin_uid": "fake"})
     assert st_rpc >= 400, f"Sahte Patron RPC token reddedilmedi: HTTP {st_rpc} {body_rpc[:120]}"
+
+    sq_get, sq_body = _http_req("GET", "/rest/v1/social_publish_queue?select=id")
+    assert sq_get == 200 and sq_body.strip() == "[]", f"Anon social_publish_queue sızıntısı: HTTP {sq_get} {sq_body[:120]}"
+
+    sq_rpc, sq_rbody = _http_req("POST", "/rest/v1/rpc/rpc_patron_social_list", {"p_id_token": "fake.jwt.token", "p_admin_uid": "fake"})
+    assert sq_rpc >= 400, f"Sahte Social Patron RPC reddedilmedi: HTTP {sq_rpc} {sq_rbody[:120]}"
     print("✅ PostgreSQL RLS & Supabase anon/RPC güvenlik kontrolleri geçti")
 
     # Ödeme webhook imza testleri
@@ -278,9 +289,11 @@ def main() -> None:
         "assets/js/career_robot_app.js",
         "assets/js/firebase_client.js",
         "assets/js/career_entitlements.js",
+        "assets/js/social_studio_ui.js",
         "patron/index.html",
         "gizlilik-politikasi/index.html",
         "data/daily_radar_stats.json",
+        "data/institution_logos.json",
         "data/patron_config.json",
         "index.html",
         "sitemap.xml",
@@ -288,6 +301,20 @@ def main() -> None:
         w = (ROOT_DIR / "website" / rel).read_text(encoding="utf-8")
         d = (ROOT_DIR / "docs" / rel).read_text(encoding="utf-8")
         assert w == d, f"Parite hatası: {rel}"
+
+    # Kurum logosu kütüphanesi & 1080x1350 örnek görsel doğrulaması
+    logos_obj = json.loads((ROOT_DIR / "docs/data/institution_logos.json").read_text(encoding="utf-8"))
+    assert len(logos_obj.get("institutions", [])) >= 40, "En az 40 kurum logosu profili bekleniyordu!"
+    from PIL import Image
+    for smp in ["sample_1_kurumsal.jpg", "sample_2_coklu_kadro.jpg", "sample_3_son_dakika.jpg"]:
+        wp = ROOT_DIR / "website/assets/img/social_samples" / smp
+        dp = ROOT_DIR / "docs/assets/img/social_samples" / smp
+        assert wp.exists() and dp.exists() and wp.read_bytes() == dp.read_bytes(), f"Örnek görsel eksik/parite hatası: {smp}"
+        with Image.open(dp) as im:
+            assert im.size == (1080, 1350), f"Örnek görsel 1080x1350 olmalı ({smp}): {im.size}"
+    import yaml
+    yaml.safe_load((ROOT_DIR / ".github/workflows/social_studio_autopilot.yml").read_text(encoding="utf-8"))
+    print("✅ Sosyal Medya Stüdyosu (44 kurum logosu, 3x 1080x1350 örnek ve workflow YAML) doğrulandı")
 
     sm = (ROOT_DIR / "docs/sitemap.xml").read_text(encoding="utf-8")
     assert "https://kamupersonelrehberiniz.me/kariyer-robotu/" in sm, "Sitemap içinde /kariyer-robotu/ eksik!"
@@ -309,6 +336,7 @@ def main() -> None:
             "docs/assets/js/career_entitlements.js",
             "docs/assets/js/career_engine.js",
             "docs/assets/js/career_robot_app.js",
+            "docs/assets/js/social_studio_ui.js",
         ]:
             cp_chk = subprocess.run(["node", "-c", js_rel], cwd=str(ROOT_DIR), capture_output=True, text=True)
             assert cp_chk.returncode == 0, f"JS sözdizimi hatası ({js_rel}): {cp_chk.stderr}"

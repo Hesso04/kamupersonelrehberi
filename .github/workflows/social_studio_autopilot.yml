@@ -1,0 +1,105 @@
+name: Kamu Personel Rehberi - Sosyal Medya Stüdyosu Otopilotu
+
+on:
+  schedule:
+    # TSİ 09:30, 14:00, 19:00 -> Pik saatten 30 dk önce hazırlar (Telegram/Patron onayına düşer)
+    - cron: '30 6,11,16 * * *'
+    # TSİ 10:00, 14:30, 19:30 -> 30 dk reddedilmezse veya onaylandıysa Instagram Feed'e paylaşır
+    - cron: '0 7,17 * * *'
+    - cron: '30 11 * * *'
+  workflow_dispatch:
+    inputs:
+      action:
+        description: 'Çalışma Modu (prepare / publish / render_samples)'
+        required: true
+        default: 'prepare'
+        type: choice
+        options:
+          - prepare
+          - publish
+          - render_samples
+      source_type:
+        description: 'İçerik Türü (auto / job / news)'
+        required: false
+        default: 'auto'
+        type: choice
+        options:
+          - auto
+          - job
+          - news
+      source_id:
+        description: 'Opsiyonel İlan ID veya Haber Slug'
+        required: false
+        default: ''
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  social-studio-run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Kodu Çek
+        uses: actions/checkout@v4
+
+      - name: Python Kurulumu
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Bağımlılıkları ve Chromium Kur
+        run: |
+          python -m pip install --upgrade pip
+          pip install sqlalchemy psycopg2-binary psycopg[binary] requests pillow pydantic pydantic-settings python-dotenv loguru playwright
+          python -m playwright install chromium
+
+      - name: Sosyal Medya Stüdyosu Ajanını Çalıştır (${{ github.event.inputs.action || 'auto' }})
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_ADMIN_CHAT_ID: ${{ secrets.TELEGRAM_ADMIN_CHAT_ID }}
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+          INSTAGRAM_ACCOUNT_ID: ${{ secrets.INSTAGRAM_ACCOUNT_ID }}
+          EVENT_SCHEDULE: ${{ github.event.schedule }}
+          ACTION_INPUT: ${{ github.event.inputs.action || '' }}
+          SOURCE_TYPE_INPUT: ${{ github.event.inputs.source_type || 'auto' }}
+          SOURCE_ID_INPUT: ${{ github.event.inputs.source_id || '' }}
+        run: |
+          if [ -z "$DATABASE_URL" ]; then
+            echo "❌ DATABASE_URL GitHub Secret tanımlı değil!"
+            exit 1
+          fi
+
+          MODE="$ACTION_INPUT"
+          if [ -z "$MODE" ]; then
+            if [ "$EVENT_SCHEDULE" = "30 6,11,16 * * *" ]; then
+              MODE="prepare"
+            else
+              MODE="publish"
+            fi
+          fi
+
+          echo ">>> Sosyal Medya Stüdyosu Modu: $MODE"
+          if [ "$MODE" = "render_samples" ]; then
+            python graphics/institution_logos.py
+            python modules/social_studio_agent.py --mode render-samples
+          elif [ "$MODE" = "prepare" ]; then
+            python modules/social_studio_agent.py --mode prepare --source-type "$SOURCE_TYPE_INPUT" --source-id "$SOURCE_ID_INPUT"
+          else
+            python modules/social_studio_agent.py --mode publish
+          fi
+
+      - name: Üretilen Görselleri Repoya ve GitHub Pages'e Gönder
+        run: |
+          git config --global user.name "KamuBot SocialStudio"
+          git config --global user.email "bot@kamupersonelrehberi.com"
+          git add website/assets/img/social_queue/ docs/assets/img/social_queue/ website/assets/img/social_samples/ docs/assets/img/social_samples/ website/data/institution_logos.json docs/data/institution_logos.json || true
+          if git diff --staged --quiet; then
+            echo "Yeni sosyal medya görseli yok."
+          else
+            git commit -m "bot(social): otonom gorsel kuyrugu guncellendi [skip ci]"
+            git pull --rebase origin main || true
+            git push origin main
+          fi
