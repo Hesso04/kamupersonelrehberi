@@ -1,22 +1,26 @@
 {
-  "generated_at": "2026-11-27T21:23:14.973658+00:00",
-  "total_open_jobs": 195,
-  "total_open_quotas": 2390,
+  "generated_at": "2026-11-27T22:56:34.941228+00:00",
+  "total_open_jobs": 275,
+  "total_open_quotas": 13209,
   "education_distribution": {
-    "lisans": 192,
-    "onlisans": 109,
-    "ortaogretim": 3
+    "lisans": 262,
+    "onlisans": 139,
+    "ortaogretim": 12
   },
   "score_band_distribution": {
-    "KPSS_SIZ": 3,
-    "60_69": 16,
-    "70_79": 32,
+    "KPSS_SIZ": 11,
+    "60_69": 19,
+    "70_79": 55,
     "80_PLUS": 0,
-    "BELIRTILMEMIS": 144
+    "BELIRTILMEMIS": 190
   },
   "top_dept_codes": [
     [
       "3003",
+      5
+    ],
+    [
+      "4605",
       4
     ],
     [
@@ -26,6 +30,10 @@
     [
       "3005",
       4
+    ],
+    [
+      "4419",
+      2
     ],
     [
       "4431",
@@ -46,8 +54,16 @@
   ],
   "top_cert_codes": [
     [
+      "6519",
+      5
+    ],
+    [
       "6217",
-      3
+      5
+    ],
+    [
+      "6225",
+      2
     ],
     [
       "6551",
@@ -55,6 +71,20 @@
     ]
   ],
   "top_quota_open_jobs": [
+    {
+      "id": 1661,
+      "institution": "JANDARMA GENEL KOMUTANLIĞI",
+      "title": "JANDARMA GENEL KOMUTANLIĞI - 9000 UZMAN ERBAŞ TEMİN EDİLECEKTİR.",
+      "quota_display": "9.000 Kişi",
+      "end_date_str": "07 Aralık 2026"
+    },
+    {
+      "id": 1659,
+      "institution": "İÇİŞLERİ BAKANLIĞI",
+      "title": "İÇİŞLERİ BAKANLIĞI - 1170 SÖZLEŞMELİ PERSONEL ALACAK",
+      "quota_display": "1.170 Kişi",
+      "end_date_str": "11 Aralık 2026"
+    },
     {
       "id": 1646,
       "institution": "İÇİŞLERİ BAKANLIĞI",
@@ -75,20 +105,6 @@
       "title": "İZMİR BÜYÜKŞEHİR BELEDİYE BAŞKANLIĞI - 90 ZABITA MEMURU ALACAK",
       "quota_display": "90 Kişi",
       "end_date_str": "04 Aralık 2026"
-    },
-    {
-      "id": 1530,
-      "institution": "ATATÜRK ÜNİVERSİTESİ",
-      "title": "ATATÜRK ÜNİVERSİTESİ - 70 ÖĞRETİM ÜYESİ ALACAK",
-      "quota_display": "70 Kişi",
-      "end_date_str": "30 Kasım 2026"
-    },
-    {
-      "id": 1522,
-      "institution": "BURDUR MEHMET AKİF ERSOY ÜNİVERSİTESİ",
-      "title": "BURDUR MEHMET AKİF ERSOY ÜNİVERSİTESİ - 60 ÖĞRETİM ÜYESİ ALACAK",
-      "quota_display": "60 Kişi",
-      "end_date_str": "02 Aralık 2026"
     }
   ],
   "member_aggregate": {

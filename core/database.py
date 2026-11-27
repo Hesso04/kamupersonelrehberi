@@ -10,16 +10,8 @@ from .models import Base, SystemSetting, SiteAnalyticsEvent, JobAnnouncement
 
 import os
 
-# Veritabanı URL çözümleme (Streamlit secrets, Ortam değişkeni ve postgres:// uyumluluğu)
-db_url = settings.DATABASE_URL
-try:
-    import streamlit as st
-    if hasattr(st, "secrets") and "DATABASE_URL" in st.secrets:
-        db_url = st.secrets["DATABASE_URL"]
-except Exception:
-    pass
-
-db_url = os.getenv("DATABASE_URL", db_url)
+# Veritabanı URL çözümleme (Ortam değişkeni ve postgres:// uyumluluğu)
+db_url = os.getenv("DATABASE_URL", settings.DATABASE_URL)
 if db_url.startswith("postgres://"):
     db_url = db_url.replace("postgres://", "postgresql://", 1)
 

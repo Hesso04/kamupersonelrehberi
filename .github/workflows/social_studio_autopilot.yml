@@ -11,13 +11,14 @@ on:
   workflow_dispatch:
     inputs:
       action:
-        description: 'Çalışma Modu (prepare / publish / render_samples)'
+        description: 'Çalışma Modu (prepare / publish / comments / render_samples)'
         required: true
         default: 'prepare'
         type: choice
         options:
           - prepare
           - publish
+          - comments
           - render_samples
       source_type:
         description: 'İçerik Türü (auto / job / news)'
@@ -61,10 +62,15 @@ jobs:
           cache: 'pip'
 
       - name: Bağımlılıkları ve Chromium Kur
+        env:
+          ACTION_INPUT: ${{ github.event.inputs.action || '' }}
         run: |
           python -m pip install --upgrade pip
-          pip install sqlalchemy psycopg2-binary psycopg[binary] requests pillow pydantic pydantic-settings python-dotenv loguru playwright
-          python -m playwright install chromium
+          pip install -r requirements.txt
+          if [ "$ACTION_INPUT" != "comments" ]; then
+            pip install playwright
+            python -m playwright install --with-deps chromium
+          fi
 
       - name: Sosyal Medya Stüdyosu Ajanını Çalıştır (${{ github.event.inputs.action || 'auto' }})
         env:
@@ -106,25 +112,29 @@ jobs:
           if [ "$MODE" = "render_samples" ]; then
             python graphics/institution_logos.py
             python modules/social_studio_agent.py --mode render-samples
+          elif [ "$MODE" = "comments" ]; then
+            python modules/social_studio_agent.py --mode comments $FORCE_FLAG
           elif [ "$MODE" = "prepare" ]; then
             python modules/social_studio_agent.py --mode prepare --source-type "$SOURCE_TYPE_INPUT" --source-id "$SOURCE_ID_INPUT" $FORCE_FLAG
+            python modules/social_studio_agent.py --mode comments || true
           else
             if [ -n "$QUEUE_ID_INPUT" ]; then
               python modules/social_studio_agent.py --mode publish --queue-id "$QUEUE_ID_INPUT" $FORCE_FLAG
             else
               python modules/social_studio_agent.py --mode publish $FORCE_FLAG
             fi
+            python modules/social_studio_agent.py --mode comments || true
           fi
 
-      - name: Üretilen Görselleri Repoya ve GitHub Pages'e Gönder
+      - name: Üretilen Görselleri ve Yorum Durumunu Repoya Gönder
         run: |
           git config --global user.name "KamuBot SocialStudio"
           git config --global user.email "bot@kamupersonelrehberi.com"
-          git add website/assets/img/social_queue/ docs/assets/img/social_queue/ website/assets/img/social_samples/ docs/assets/img/social_samples/ website/data/institution_logos.json docs/data/institution_logos.json || true
+          git add website/assets/img/social_queue/ docs/assets/img/social_queue/ website/assets/img/social_samples/ docs/assets/img/social_samples/ website/data/institution_logos.json docs/data/institution_logos.json data/processed_ig_comments.json data/processed_ig_post_users.json data/ig_post_job_map.json data/ig_comment_actions.json || true
           if git diff --staged --quiet; then
-            echo "Yeni sosyal medya görseli yok."
+            echo "Yeni sosyal medya değişikliği yok."
           else
-            git commit -m "bot(social): otonom gorsel kuyrugu guncellendi [skip ci]"
+            git commit -m "bot(social): otonom gorsel kuyrugu ve yorum yanitlayici guncellendi [skip ci]"
             git pull --rebase origin main || true
             git push origin main
           fi

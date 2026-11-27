@@ -988,24 +988,24 @@
           </div>
         </div>
 
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px;padding-top:12px;border-top:1px solid var(--border);">
-          <div class="switch-row" style="border:none;padding:0;">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:10px;padding-top:12px;border-top:1px solid var(--border);">
+          <div class="switch-row" style="border:1px solid var(--border);border-radius:8px;padding:10px 12px;background:var(--bg);">
             <div><div class="switch-lbl">Instagram Feed</div><div class="switch-desc">1080×1350 Ultra-HD</div></div>
             <input type="checkbox" class="toggle" id="ss-cfg-ig" checked>
           </div>
-          <div class="switch-row" style="border:none;padding:0;">
+          <div class="switch-row" style="border:1px solid var(--border);border-radius:8px;padding:10px 12px;background:var(--bg);">
             <div><div class="switch-lbl">IG İlk Yorum</div><div class="switch-desc">Otomatik site linki</div></div>
             <input type="checkbox" class="toggle" id="ss-cfg-ig-comment" checked>
           </div>
-          <div class="switch-row" style="border:none;padding:0;">
+          <div class="switch-row" style="border:1px solid var(--border);border-radius:8px;padding:10px 12px;background:var(--bg);">
             <div><div class="switch-lbl">Facebook Sayfası</div><div class="switch-desc">Eş zamanlı fotoğraf</div></div>
             <input type="checkbox" class="toggle" id="ss-cfg-fb">
           </div>
-          <div class="switch-row" style="border:none;padding:0;">
+          <div class="switch-row" style="border:1px solid var(--border);border-radius:8px;padding:10px 12px;background:var(--bg);">
             <div><div class="switch-lbl">Telegram Kanalı</div><div class="switch-desc">URL butonlu paylaşım</div></div>
             <input type="checkbox" class="toggle" id="ss-cfg-tg-channel" checked>
           </div>
-          <div class="switch-row" style="border:none;padding:0;">
+          <div class="switch-row" style="border:1px solid var(--border);border-radius:8px;padding:10px 12px;background:var(--bg);">
             <div><div class="switch-lbl">Admin Önizleme</div><div class="switch-desc">Telegram özel mesaj</div></div>
             <input type="checkbox" class="toggle" id="ss-cfg-tg" checked>
           </div>
@@ -1017,18 +1017,19 @@
         <div class="card-head">
           <div>
             <div class="card-title">Manuel Tarama &amp; Anlık Bulut Komuta Merkezi</div>
-            <div class="card-sub">Beklemeden tek tıkla 8 resmi siteden ilan taraması, haber taraması veya sosyal medya yayını başlatın.</div>
+            <div class="card-sub">Beklemeden tek tıkla 8 resmi siteden ilan taraması, haber taraması, IG yorum yanıtlama veya yayın başlatın.</div>
           </div>
           <button class="btn-outline btn-sm" onclick="window.KPRSocialStudio?.fetchStudioRuns()">Durumu Yenile</button>
         </div>
 
         <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
-          <button class="btn-white btn-sm" onclick="window.KPRSocialStudio?.dispatchAutoSync('jobs_only','Manuel İlan Taraması (8 Kaynak)')">🔍 Manuel İlan Taraması Başlat (8 Kaynak)</button>
-          <button class="btn-white btn-sm" onclick="window.KPRSocialStudio?.dispatchAutoSync('news_only','Manuel Haber Taraması & AI Editör')">📰 Manuel Haber Taraması Başlat</button>
-          <button class="btn-outline btn-sm" onclick="window.KPRSocialStudio?.dispatchAutoSync('full_sync','Tam Senkronizasyon (İlan+Haber+Site)')">⚡ Tam Senkronizasyon (Site+DB)</button>
+          <button class="btn-white btn-sm" onclick="window.KPRSocialStudio?.dispatchAutoSync('jobs_only','Manuel İlan Taraması (8 Kaynak)')">🔍 Manuel İlan Taraması (8 Kaynak)</button>
+          <button class="btn-white btn-sm" onclick="window.KPRSocialStudio?.dispatchAutoSync('news_only','Manuel Haber Taraması & AI Editör')">📰 Manuel Haber Taraması</button>
+          <button class="btn-outline btn-sm" onclick="window.KPRSocialStudio?.dispatchAutoSync('full_sync','Tam Senkronizasyon (İlan+Haber+Site)')">⚡ Tam Senkronizasyon</button>
           <button class="btn-outline btn-sm" onclick="window.KPRSocialStudio?.dispatchAutoSync('hygiene_only','Hijyen & Eski Kayıt Temizliği')">🧹 Eski/Sahte Temizliği</button>
-          <button class="btn-outline btn-sm" onclick="window.KPRSocialStudio?.triggerCloudStudio('prepare', true)">🎨 Bulutta Taslak Hazırla</button>
-          <button class="btn-outline btn-sm" onclick="window.KPRSocialStudio?.triggerCloudStudio('publish', true)">🚀 Onaylıyı Şimdi Yayınla</button>
+          <button class="btn-outline btn-sm" onclick="window.KPRSocialStudio?.triggerCloudStudio('prepare', true)">🎨 Taslak Hazırla</button>
+          <button class="btn-outline btn-sm" onclick="window.KPRSocialStudio?.triggerCloudStudio('publish', true)">🚀 Onaylıyı Yayınla</button>
+          <button class="btn-outline btn-sm" onclick="window.KPRSocialStudio?.triggerCloudStudio('comments', true)">💬 IG Yorumları Yanıtla</button>
         </div>
         <p id="ss-ops-status" style="font-size:12px;color:var(--text-3);margin-bottom:10px;"></p>
 
@@ -1219,6 +1220,7 @@
             <button class="btn-outline btn-sm" onclick="window.KPRSocialStudio?.diagnoseAndDiscoverMeta()">Meta İzin &amp; ID Teşhis</button>
             <button class="btn-outline btn-sm" onclick="window.KPRSocialStudio?.exchangeMetaLongLivedToken()">60 Günlüğe Uzat</button>
             <button class="btn-outline btn-sm" onclick="window.KPRSocialStudio?.testAndCleanTelegramBot()">🛡️ TG Test &amp; Webhook Temizle</button>
+            <button class="btn-outline btn-sm" onclick="window.KPRSocialStudio?.discoverTelegramAdminChatId()">🔍 Admin Chat ID Bul</button>
           </div>
           <p id="ss-meta-diag-out" style="margin-top:8px;font-size:12px;color:var(--text-2);line-height:1.55;"></p>
         </div>
@@ -1228,7 +1230,7 @@
           <div class="card-head">
             <div>
               <div class="card-title">Manuel Resmi İlan Ekle</div>
-              <div class="card-sub">Streamlit olmadan hızlıca veritabanına doğrulanmış resmi ilan ekleyin.</div>
+              <div class="card-sub">Hızlıca veritabanına doğrulanmış resmi kamu ilanı ekleyin.</div>
             </div>
           </div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
@@ -2506,6 +2508,6 @@
       initPanel();
     }
   </script>
-  <script src="/assets/js/social_studio_ui.js?v=3.0.0"></script>
+  <script src="/assets/js/social_studio_ui.js?v=3.5.0"></script>
 </body>
 </html>

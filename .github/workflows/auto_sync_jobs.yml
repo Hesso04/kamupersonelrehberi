@@ -53,8 +53,7 @@ jobs:
       - name: Bağımlılıkları Yükle
         run: |
           python -m pip install --upgrade pip
-          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
-          pip install beautifulsoup4 requests lxml feedparser Pillow pytz
+          pip install -r requirements.txt
 
       - name: Otonom Ajanları Çalıştır (Mode -> ${{ github.event.inputs.mode || 'full_sync' }})
         env:
@@ -99,7 +98,7 @@ jobs:
 
           if [ "$RUN_MODE" = "full_sync" ]; then
             run_step "Resmi Haber Tarayıcı" 0 python scrapers/official_news.py
-            run_step "İlan Tarayıcı (8 Resmi Kaynak)" 0 python scrapers/manager.py
+            run_step "İlan Tarayıcı (8 Resmi Kaynak)" 0 python -m scrapers.manager
             run_step "İçerik Hijyen & Eski Kayıt Temizliği" 0 python modules/content_hygiene.py --prune
             run_step "JSON Veri İhracı" 1 python scripts/export_website_data.py
             run_step "ÖSYM Bilgi Tabanı Eşitleme" 0 python modules/career_knowledge_base.py
@@ -108,7 +107,7 @@ jobs:
             run_step "NVIDIA Yönetici Brifingi" 0 python modules/patron_ai_briefing.py
             run_step "Ajan Telemetri Raporu" 0 python modules/agent_telemetry.py
           elif [ "$RUN_MODE" = "jobs_only" ]; then
-            run_step "İlan Tarayıcı (8 Resmi Kaynak)" 1 python scrapers/manager.py
+            run_step "İlan Tarayıcı (8 Resmi Kaynak)" 1 python -m scrapers.manager
             run_step "İçerik Hijyen & Eski Kayıt Temizliği" 0 python modules/content_hygiene.py --prune
             run_step "JSON Veri İhracı" 1 python scripts/export_website_data.py
             run_step "SSG Statik Site Derleyici" 1 python scripts/ssg_builder.py

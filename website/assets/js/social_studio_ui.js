@@ -922,9 +922,12 @@
         const canApprove = ["pending_approval", "failed", "paused"].includes(q.status);
         const canPause = ["pending_approval", "approved"].includes(q.status);
         const canPublishNow = ["pending_approval", "approved", "failed"].includes(q.status);
+        const thumbHtml = q.image_url
+          ? `<a href="${escHtml(q.image_url)}" target="_blank" rel="noopener noreferrer" style="flex-shrink:0;"><img src="${escHtml(q.image_url)}" alt="" style="width:36px;height:45px;object-fit:cover;border-radius:5px;border:1px solid var(--border);display:block;"></a>`
+          : `<div style="width:36px;height:45px;border-radius:5px;border:1px dashed var(--border);display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--text-3);flex-shrink:0;">HD</div>`;
         return (
           `<tr>` +
-            `<td><div style="font-weight:600;">#${q.id} • ${escHtml((q.title || "").slice(0, 42))}</div><div style="font-size:11px;color:var(--text-3);">${escHtml(q.template_type)} • ${escHtml(q.institution_slug)}</div></td>` +
+            `<td><div style="display:flex;align-items:center;gap:10px;">${thumbHtml}<div><div style="font-weight:600;">#${q.id} • ${escHtml((q.title || "").slice(0, 42))}</div><div style="font-size:11px;color:var(--text-3);">${escHtml(q.template_type)} • ${escHtml(q.institution_slug)}</div></div></div></td>` +
             `<td><span class="mono">${escHtml(q.algo_score)}/100</span></td>` +
             `<td><span class="badge ${cls}">${escHtml(stLbl)}</span>${q.error_message ? `<div style="font-size:10.5px;color:var(--err);margin-top:3px;">${escHtml(q.error_message.slice(0, 75))}</div>` : ""}</td>` +
             `<td>${_renderChannelChips(q)}</td>` +
@@ -1059,6 +1062,31 @@
       const data = await r.json();
       const runs = data.workflow_runs || [];
       let hasActive = false;
+
+      // Hatalı son çalışmaların hangi adımda takıldığını canlı çek
+      const failDetails = {};
+      await Promise.all(
+        runs
+          .filter((run) => run.status === "completed" && run.conclusion === "failure")
+          .slice(0, 3)
+          .map(async (run) => {
+            try {
+              const jr = await fetch(`https://api.github.com/repos/${GH_REPO}/actions/runs/${run.id}/jobs`, {
+                headers: { Authorization: "Bearer " + tok, Accept: "application/vnd.github+json" }
+              });
+              if (!jr.ok) return;
+              const jd = await jr.json();
+              const failedSteps = [];
+              (jd.jobs || []).forEach((j) => {
+                (j.steps || []).forEach((s) => {
+                  if (s.conclusion === "failure") failedSteps.push(s.name);
+                });
+              });
+              if (failedSteps.length) failDetails[run.id] = failedSteps.join(" • ");
+            } catch (_) {}
+          })
+      );
+
       tbody.innerHTML = runs.length
         ? runs
             .map((run) => {
@@ -1066,11 +1094,17 @@
               const cls = run.status !== "completed" ? "badge-warn" : (run.conclusion === "success" ? "badge-ok" : "badge-err");
               const lbl = run.status !== "completed" ? (run.status === "queued" ? "Sırada" : "Çalışıyor...") : (run.conclusion === "success" ? "Başarılı" : run.conclusion);
               const dt = new Date(run.created_at).toLocaleString("tr-TR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+              const failNote = failDetails[run.id]
+                ? `<div style="font-size:10.5px;color:var(--err);margin-top:3px;">↳ Başarısız adım: ${escHtml(failDetails[run.id].slice(0, 85))}</div>`
+                : "";
+              const rerunBtn = run.status === "completed" && run.conclusion === "failure"
+                ? `<button class="btn-outline btn-sm" style="margin-right:4px;" onclick="window.KPRSocialStudio?.rerunWorkflow(${run.id})">↻ Tekrar</button>`
+                : "";
               return `<tr>
                 <td><span class="badge ${cls}">${escHtml(lbl)}</span></td>
-                <td>${escHtml((run.name || run.display_title || "").replace("Kamu Personel Rehberi - ", "").slice(0, 48))}</td>
+                <td><div>${escHtml((run.name || run.display_title || "").replace("Kamu Personel Rehberi - ", "").slice(0, 48))}</div>${failNote}</td>
                 <td class="mono" style="text-align:right;color:var(--text-3);">${dt}</td>
-                <td style="text-align:right;"><a href="${escHtml(run.html_url)}" target="_blank" rel="noopener noreferrer" class="btn-outline btn-sm">Log ↗</a></td>
+                <td style="text-align:right;white-space:nowrap;">${rerunBtn}<a href="${escHtml(run.html_url)}" target="_blank" rel="noopener noreferrer" class="btn-outline btn-sm">Log ↗</a></td>
               </tr>`;
             })
             .join("")
@@ -1082,6 +1116,27 @@
       }
     } catch (e) {
       tbody.innerHTML = `<tr><td colspan="4" style="color:var(--text-3);">Çalışma geçmişi alınamadı (${escHtml(e.message)}).</td></tr>`;
+    }
+  }
+
+  async function rerunWorkflow(runId) {
+    const tok = localStorage.getItem("kpr_gh_token");
+    if (!tok) return;
+    _setOpsStatus(`#${runId} yeniden çalıştırılıyor...`);
+    try {
+      const r = await fetch(`https://api.github.com/repos/${GH_REPO}/actions/runs/${runId}/rerun`, {
+        method: "POST",
+        headers: { Authorization: "Bearer " + tok, Accept: "application/vnd.github+json" }
+      });
+      if (r.status === 201 || r.ok) {
+        _setOpsStatus(`✅ Çalışma #${runId} yeniden sıraya alındı!`);
+        toast("Görev yeniden başlatıldı ✓");
+        setTimeout(fetchStudioRuns, 3000);
+      } else {
+        throw new Error("HTTP " + r.status);
+      }
+    } catch (e) {
+      _setOpsStatus("❌ Yeniden başlatma hatası: " + e.message, true);
     }
   }
 
@@ -1130,7 +1185,7 @@
         const killOn = String(st.SOCIAL_AUTOPILOT_EMERGENCY_STOP?.value || "") === "true";
         secBox.innerHTML =
           `<span class="badge ${rlsOk ? "badge-ok" : "badge-err"}">DB RLS &amp; Yetki: ${rlsOk ? "KİLİTLİ (0 anon)" : "RİSKLİ"}</span> ` +
-          `<span class="badge ${legLocked ? "badge-ok" : "badge-warn"}">Eski Streamlit: ${legLocked ? "KİLİTLİ ✓" : "AÇIK"}</span> ` +
+          `<span class="badge ${legLocked ? "badge-ok" : "badge-warn"}">Eski Otopilot: ${legLocked ? "DEVRE DIŞI ✓" : "AÇIK"}</span> ` +
           `<span class="badge ${killOn ? "badge-err" : "badge-ok"}">Acil Kilidi: ${killOn ? "AKTİF" : "NORMAL"}</span>`;
       }
 
@@ -1292,6 +1347,40 @@
     }
   }
 
+  async function discoverTelegramAdminChatId() {
+    const tok = (document.getElementById("ss-tg-bot-inp")?.value || "").trim();
+    const out = document.getElementById("ss-meta-diag-out");
+    if (!tok) {
+      if (out) out.textContent = "Chat ID bulmak için önce Telegram'dan @Kamualim_bot hesabına '/start' yazın, ardından yeni Bot Token'ınızı yukarıdaki kutuya yapıştırıp tekrar basın.";
+      toast("Önce Telegram Bot Token kutusuna tokenı yapıştırın.");
+      return;
+    }
+    try {
+      const r = await fetch(`https://api.telegram.org/bot${encodeURIComponent(tok)}/getUpdates?limit=15`);
+      const d = await r.json();
+      if (!d.ok) throw new Error(d.description || "getUpdates hatası");
+      let found = null;
+      (d.result || []).slice().reverse().forEach((u) => {
+        if (found) return;
+        const msg = u.message || u.edited_message || {};
+        const c = msg.chat || {};
+        if (c.type === "private" && c.id) {
+          found = { id: String(c.id), name: c.first_name || c.username || "Admin" };
+        }
+      });
+      if (found) {
+        const inp = document.getElementById("ss-tg-adm-inp");
+        if (inp) inp.value = found.id;
+        if (out) out.innerHTML = `✅ <strong>Admin Chat ID Bulundu:</strong> <code>${escHtml(found.id)}</code> (${escHtml(found.name)}) — Kutuya dolduruldu, "Anahtarları DB'ye Kaydet" butonuna basın.`;
+        toast("Admin Chat ID otomatik dolduruldu ✓");
+      } else {
+        if (out) out.textContent = "ℹ️ Henüz özel mesaj bulunamadı. Telegram'da @Kamualim_bot sohbetine '/start' yazıp 2 saniye sonra bu butona tekrar basın.";
+      }
+    } catch (e) {
+      if (out) out.textContent = "❌ Chat ID bulma hatası: " + e.message;
+    }
+  }
+
   async function submitManualJob() {
     if (!root.KPRFirebase || !root.KPRFirebase.getCurrentUser()) {
       toast("Manuel ilan eklemek için yönetici Google oturumu gerekli.");
@@ -1341,6 +1430,7 @@
     dispatchAutoSync,
     triggerCloudStudio,
     fetchStudioRuns,
+    rerunWorkflow,
     pickLogo,
     loadChannelSettings,
     saveChannelSettings,
@@ -1348,6 +1438,7 @@
     exchangeMetaLongLivedToken,
     testTelegramBot: testAndCleanTelegramBot,
     testAndCleanTelegramBot,
+    discoverTelegramAdminChatId,
     submitManualJob,
     updateSocialAuthBar
   };

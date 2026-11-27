@@ -1,0 +1,70 @@
+{
+  "generated_at": "2026-11-27T22:55:42.218619Z",
+  "total_sources": 8,
+  "sources": [
+    {
+      "source_name": "SBB Kamu İlan",
+      "status": "ok",
+      "found": 134,
+      "added": 42,
+      "duplicates": 91,
+      "error": ""
+    },
+    {
+      "source_name": "Resmi Gazete",
+      "status": "ok",
+      "found": 12,
+      "added": 9,
+      "duplicates": 3,
+      "error": ""
+    },
+    {
+      "source_name": "ilan.gov.tr (BİK)",
+      "status": "ok",
+      "found": 20,
+      "added": 19,
+      "duplicates": 1,
+      "error": ""
+    },
+    {
+      "source_name": "Kariyer Kapısı (CBİKO)",
+      "status": "ok",
+      "found": 28,
+      "added": 9,
+      "duplicates": 17,
+      "error": ""
+    },
+    {
+      "source_name": "İŞKUR Kamu",
+      "status": "ok",
+      "found": 18,
+      "added": 3,
+      "duplicates": 15,
+      "error": ""
+    },
+    {
+      "source_name": "Yerel Yönetimler & ÇSB",
+      "status": "ok",
+      "found": 7,
+      "added": 4,
+      "duplicates": 3,
+      "error": ""
+    },
+    {
+      "source_name": "Bakanlık Personel Portalları",
+      "status": "ok",
+      "found": 5,
+      "added": 1,
+      "duplicates": 4,
+      "error": ""
+    },
+    {
+      "source_name": "ÖSYM Merkezi Atama",
+      "status": "ok",
+      "found": 1,
+      "added": 1,
+      "duplicates": 0,
+      "error": ""
+    }
+  ]
+}

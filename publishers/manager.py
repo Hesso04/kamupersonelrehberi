@@ -9,7 +9,6 @@ from graphics.generator import JobCardGenerator
 from graphics.modern_generator import ModernCardGenerator
 from .base import BasePublisher
 from .telegram import TelegramPublisher
-from .whatsapp import WhatsAppPublisher
 from .instagram import InstagramPublisher
 from .facebook import FacebookPublisher
 
@@ -17,14 +16,12 @@ from .facebook import FacebookPublisher
 class PublisherManager:
     """
     Tüm sosyal medya kanallarına gönderimi koordine eden merkezi servis.
-    Yeni nesil modern dikey afiş motoruyla görseli üretir,
-    seçilen platformlara (Telegram, WhatsApp, Instagram, Facebook) dağıtır,
+    Seçilen platformlara (Telegram, Instagram, Facebook) dağıtır,
     başarısızlık teşhisini saklar ve veritabanı durumunu günceller.
     """
 
     def __init__(self):
         self.telegram = TelegramPublisher()
-        self.whatsapp = WhatsAppPublisher()
         self.instagram = InstagramPublisher()
         self.facebook = FacebookPublisher()
         self.card_generator = JobCardGenerator()
@@ -236,19 +233,6 @@ class PublisherManager:
                 except Exception as fb_err:
                     results["FACEBOOK"] = (False, f"Facebook Exception: {fb_err}")
                     failed_channels_log.append(f"Facebook: {fb_err}")
-
-            # 5. WhatsApp Dağıtımı
-            if "WHATSAPP" in upper_channels:
-                try:
-                    w_success, w_msg = self.whatsapp.publish(job)
-                    results["WHATSAPP"] = (w_success, w_msg)
-                    if w_success:
-                        successful_channels.append("WHATSAPP")
-                    else:
-                        failed_channels_log.append(f"WhatsApp: {w_msg}")
-                except Exception as wa_err:
-                    results["WHATSAPP"] = (False, f"WhatsApp Exception: {wa_err}")
-                    failed_channels_log.append(f"WhatsApp: {wa_err}")
 
             # ========== TEK ATOMİK DB GÜNCELLEMESİ ==========
             # Tüm kanal sonuçları toplandıktan sonra DB'yi güncelle

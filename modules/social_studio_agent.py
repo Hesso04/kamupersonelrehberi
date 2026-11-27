@@ -565,6 +565,12 @@ def publish_due_posts(queue_id: Optional[int] = None, force: bool = False) -> bo
                     raise RuntimeError(f"Publish HTTP {r_p.status_code}: {r_p.text[:140]}")
 
                 ig_post_id = str(r_p.json().get("id") or "")
+                if ig_post_id and stype == "job" and sid.isdigit():
+                    try:
+                        from publishers.meta_helper import MetaHelper
+                        MetaHelper.save_post_job_mapping(ig_post_id, int(sid))
+                    except Exception:
+                        pass
                 comment_ok = False
                 if want_ig_comment and ig_post_id:
                     try:
@@ -690,9 +696,27 @@ def publish_due_posts(queue_id: Optional[int] = None, force: bool = False) -> bo
     return any_ok
 
 
+def process_instagram_comments(force: bool = False) -> int:
+    """Instagram gönderilerindeki KILAVUZ / LİNK yorumlarını otomatik DM + yorum yanıtıyla işler."""
+    cfg = _get_social_config()
+    if not force:
+        stopped, why = _is_kill_switch_active(cfg)
+        if stopped:
+            print(f"⏸️ Yorum yanıtlayıcı atlandı — {why}")
+            return 0
+    from modules.instagram_growth import InstagramGrowthManager
+    mgr = InstagramGrowthManager()
+    res = mgr.process_live_comments(limit_media=12)
+    if res.get("success"):
+        print(f"💬 Instagram KILAVUZ/LİNK yorum yanıtlayıcı: {res.get('processed_count', 0)} yeni yanıt işlendi.")
+        return int(res.get("processed_count", 0))
+    print(f"⚠️ Instagram yorum yanıtlayıcı uyarısı: {res.get('message')}")
+    return 0
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Kamu Personel Rehberi — Çok Kanallı Sosyal Medya Stüdyosu Ajanı v3.0")
-    parser.add_argument("--mode", choices=["render-samples", "prepare", "publish"], required=True)
+    parser.add_argument("--mode", choices=["render-samples", "prepare", "publish", "comments"], required=True)
     parser.add_argument("--source-type", default="auto", choices=["auto", "job", "news"])
     parser.add_argument("--source-id", default="")
     parser.add_argument("--queue-id", type=int, default=0)
@@ -705,6 +729,8 @@ def main() -> None:
         prepare_next_post(source_type=args.source_type, source_id=args.source_id.strip(), force=args.force)
     elif args.mode == "publish":
         publish_due_posts(queue_id=(args.queue_id or None), force=args.force)
+    elif args.mode == "comments":
+        process_instagram_comments(force=args.force)
 
 
 if __name__ == "__main__":

@@ -1,6 +1,4 @@
 """
-Kamu Personel Rehberi - Görsel Üretim Modülü
+Kamu Personel Rehberi - Görsel Üretim & Ultra-HD HTML Stüdyo Modülü
 """
-from .generator import JobCardGenerator
-
-__all__ = ["JobCardGenerator"]
+__all__ = []

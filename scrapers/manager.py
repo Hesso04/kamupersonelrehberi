@@ -1,21 +1,32 @@
+import os
+import re
+import sys
+from pathlib import Path
 from typing import List, Dict, Any
 from datetime import datetime, timedelta
 from loguru import logger
 from sqlalchemy.orm import Session
 
+ROOT_DIR = Path(__file__).resolve().parent.parent
+if str(ROOT_DIR) not in sys.path:
+    sys.path.insert(0, str(ROOT_DIR))
+
+try:
+    sys.stdout.reconfigure(encoding="utf-8")
+    sys.stderr.reconfigure(encoding="utf-8")
+except Exception:
+    pass
+
 from core.database import get_db
 from core.models import JobAnnouncement, JobStatus
-from .base import BaseScraper, ScrapedJob
-from .kamu_ilan_sbb import SBBKamuIlanScraper
-from .resmi_gazete import ResmiGazeteScraper
-from .ilan_gov_tr import IlanGovTrScraper
-from .kariyer_kapisi import KariyerKapisiScraper
-from .iskur_kamu import IskurKamuScraper
-from .csb_yerel_yonetimler import CSBYerelYonetimlerScraper
-from .ministry_portals import BakanlikPersonelScraper, OsymMerkeziAtamaScraper
-
-
-import re
+from scrapers.base import BaseScraper, ScrapedJob
+from scrapers.kamu_ilan_sbb import SBBKamuIlanScraper
+from scrapers.resmi_gazete import ResmiGazeteScraper
+from scrapers.ilan_gov_tr import IlanGovTrScraper
+from scrapers.kariyer_kapisi import KariyerKapisiScraper
+from scrapers.iskur_kamu import IskurKamuScraper
+from scrapers.csb_yerel_yonetimler import CSBYerelYonetimlerScraper
+from scrapers.ministry_portals import BakanlikPersonelScraper, OsymMerkeziAtamaScraper
 
 def make_title_fingerprint(text: str) -> str:
     """Başlıktan harf/rakam özeti çıkararak küçük yazım farklarında dahi mükerrerliği yakalar."""
@@ -102,8 +113,8 @@ class ScraperManager:
                             institution=job.institution,
                             source_url=job.source_url,
                             source_name=scraper.source_name,
-                            start_date=job.application_start_date,
-                            end_date=job.application_end_date,
+                            start_date=getattr(job, "application_start_date", None) or getattr(job, "publish_date", None),
+                            end_date=getattr(job, "application_end_date", None),
                             created_at=datetime.utcnow(),
                             max_expired_days=0,
                             max_undated_age_days=21,
@@ -220,3 +231,16 @@ class ScraperManager:
             f"{new_added} yeni eklendi, {duplicates} mükerrer atlandı."
         )
         return summary
+
+
+if __name__ == "__main__":
+    mgr = ScraperManager()
+    res = mgr.run_all()
+    print(
+        f"✅ 8 Resmi Kaynak Taraması Tamamlandı: "
+        f"{res['total_found']} bulundu | {res['new_added']} yeni eklendi | "
+        f"{res['duplicates']} mükerrer | {len(res['errors'])} kaynak uyarısı"
+    )
+    for st in res.get("source_stats", []):
+        icon = "✅" if st["status"] == "ok" else "⚠️"
+        print(f"   {icon} {st['source_name']}: bulundu={st['found']} yeni={st['added']} mukerrer={st['duplicates']} {st['error']}")
