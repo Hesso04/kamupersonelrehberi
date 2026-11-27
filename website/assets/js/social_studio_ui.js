@@ -1,10 +1,12 @@
 /* ==========================================================================
-   KAMU PERSONEL REHBERİ — PATRON PANELİ SOSYAL MEDYA STÜDYOSU (v1.0)
-   3 Ultra-HD Şablon • 44 Kurum Logosu • Canlı Instagram Algoritma Skoru
-   HTML5 Canvas 1080×1350 HD İndirme • Hibrit 30 Dk Onay Kuyruğu
+   KAMU PERSONEL REHBERİ — PATRON PANELİ SOSYAL MEDYA STÜDYOSU v3.0
+   Kill Switch (Acil Durdurma) • Çok Kanallı (IG + FB + TG) • Manuel Tarama
+   3 Ultra-HD Şablon • 44 Kurum Logosu • Canlı Güvenlik & Webhook Kalkanı
    ========================================================================== */
 (function (root) {
   "use strict";
+
+  const GH_REPO = "Hesso04/kamupersonelrehberi";
 
   const SS = {
     initialized: false,
@@ -14,14 +16,21 @@
     jobs: [],
     news: [],
     queue: [],
+    queueFilter: "all",
+    ghPollTimer: null,
     config: {
-      enabled: true,
+      enabled: false,
+      emergency_stopped: false,
+      pause_reason: "",
       mode: "hybrid_30m",
       approval_wait_minutes: 30,
       peak_hours_tsi: ["10:00", "15:00", "20:00"],
-      telegram_preview: true,
+      instagram_publish: true,
+      instagram_first_comment: true,
+      facebook_publish: false,
       telegram_channel_publish: true,
-      channel: "instagram_feed"
+      telegram_preview: true,
+      channel: "multi_channel"
     },
     form: {
       source_type: "job",
@@ -62,9 +71,28 @@
     if (typeof root.toast === "function") root.toast(msg);
   }
 
+  function updateSocialAuthBar() {
+    const bar = document.getElementById("ss-fb-auth-bar");
+    const txt = document.getElementById("ss-fb-auth-text");
+    const btn = document.getElementById("ss-fb-auth-btn");
+    const user = root.KPRFirebase && root.KPRFirebase.getCurrentUser();
+    if (!bar) return;
+    if (user) {
+      bar.style.borderColor = "rgba(34,197,94,0.3)";
+      if (txt) txt.textContent = `Firebase Yönetici Bağlı: ${user.email} ✓`;
+      if (btn) btn.style.display = "none";
+    } else {
+      bar.style.borderColor = "rgba(234,179,8,0.35)";
+      if (txt) txt.textContent = "Otopilot kontrolü, Acil Durdurma, Kuyruk ve Anahtar Kasası için Yönetici Google oturumunuzu bağlayın.";
+      if (btn) btn.style.display = "inline-flex";
+    }
+  }
+
   async function init() {
+    updateSocialAuthBar();
     if (SS.initialized) {
       await loadQueue();
+      await fetchStudioRuns();
       return;
     }
     try {
@@ -110,6 +138,7 @@
       }
       renderLogosShowcase();
       await loadQueue();
+      await fetchStudioRuns();
     } catch (e) {
       console.error("SocialStudio init error:", e);
     }
@@ -159,6 +188,36 @@
         .map((s) => `<option value="${escHtml(s.url)}">${escHtml(s.themeLabel)} — ${escHtml(s.label)}</option>`)
         .join("");
     }
+  }
+
+  function startCustomPost() {
+    SS.form.source_type = "custom";
+    SS.form.source_id = "";
+    SS.form.template_type = "son_dakika_bulten";
+    SS.form.institution_slug = "tc_genel";
+    SS.form.top_badge = "ÖNEMLİ DUYURU";
+    SS.form.top_right_tag = "KAMU PERSONEL REHBERİ";
+    SS.form.institution_chip = "Resmi Bilgilendirme";
+    SS.form.headline = "ÖNEMLİ KAMU DUYURUSU";
+    SS.form.subheadline = "DETAYLAR VE BAŞVURU TAKVİMİ AÇIKLANDI";
+    SS.form.cta_text = "DETAYLAR HİKAYEMİZDE VE SİTEMİZDE";
+    SS.form.rows = [
+      { label: "Konu", value: "Önemli Güncelleme" },
+      { label: "Kapsam", value: "Tüm Kamu Adayları" },
+      { label: "Tarih", value: new Date().toLocaleDateString("tr-TR") },
+      { label: "Kaynak", value: "Resmi Duyuru" },
+      { label: "Web Portal", value: "kamupersonelrehberiniz.me" }
+    ];
+    SS.form.caption =
+      "📢 ÖNEMLİ KAMU DUYURUSU\n\n" +
+      "Detaylar ve resmi kaynak bağlantısı web sitemizde:\n" +
+      "👉 https://kamupersonelrehberiniz.me/\n\n" +
+      "#KamuPersoneli #SonDakika #KPSS #MemurAlımı #Duyuru";
+    const candSel = document.getElementById("ss-candidate-sel");
+    if (candSel) candSel.value = "";
+    syncFormToInputs();
+    renderLivePreview();
+    toast("Sıfırdan özel duyuru taslağı açıldı ✓");
   }
 
   function applyJobToStudio(j) {
@@ -280,7 +339,8 @@
 
   function onCandidateChange(val) {
     if (!val) return;
-    const [typ, id] = val.split(":");
+    const [typ, ...rest] = val.split(":");
+    const id = rest.join(":");
     if (typ === "job") {
       const found = SS.jobs.find((j) => String(j.id) === id);
       if (found) applyJobToStudio(found);
@@ -487,7 +547,6 @@
     ctx.fillStyle = topBarG;
     ctx.fillRect(0, 0, 1080, 7);
 
-    // Top Floating Pill Bar
     ctx.fillStyle = "rgba(15,29,58,0.8)";
     _roundRect(ctx, 52, 36, 976, 66, 33);
     ctx.fill();
@@ -511,7 +570,6 @@
     ctx.font = "700 17px 'Plus Jakarta Sans', Arial, sans-serif";
     ctx.fillText(SS.form.top_right_tag || "KAMU PERSONEL REHBERİ", 1004, 75);
 
-    // Hero Photo
     const [heroImg, logoImg] = await Promise.all([
       _loadImage(SS.form.photo_url),
       _loadImage((SS.logos.find((l) => l.slug === SS.form.institution_slug) || {}).logo_data_uri)
@@ -552,7 +610,6 @@
       ctx.restore();
     }
 
-    // Headlines
     ctx.textAlign = "center";
     ctx.fillStyle = "#FFFFFF";
     const hl = trUpper(SS.form.headline);
@@ -563,7 +620,6 @@
     ctx.font = "800 28px 'Plus Jakarta Sans', Arial, sans-serif";
     ctx.fillText(trUpper(SS.form.subheadline).slice(0, 52), 540, 540);
 
-    // Center Card
     ctx.fillStyle = "rgba(13,27,54,0.9)";
     _roundRect(ctx, 52, 576, 976, 560, 22);
     ctx.fill();
@@ -598,7 +654,6 @@
       ctx.fillText(String(r.value || "").slice(0, 40), 390, y + 3);
     });
 
-    // Footer
     ctx.textAlign = "center";
     ctx.fillStyle = "#FDE68A";
     ctx.font = "800 22px 'Plus Jakarta Sans', Arial, sans-serif";
@@ -631,12 +686,12 @@
   function copyCaption() {
     const cap = SS.form.caption || "";
     if (!cap) { toast("Kopyalanacak açıklama boş."); return; }
-    navigator.clipboard.writeText(cap).then(() => toast("Instagram açıklaması kopyalandı ✓"));
+    navigator.clipboard.writeText(cap).then(() => toast("Açıklama kopyalandı ✓"));
   }
 
   async function enqueuePost(immediate = false) {
     if (!root.KPRFirebase || !root.KPRFirebase.getCurrentUser()) {
-      toast("Kuyruğa eklemek için Atama Robotu sekmesinden veya aşağıdan Google Yönetici oturumunu bağlayın.");
+      toast("Kuyruğa eklemek için yukarıdan Yönetici Google oturumunuzu bağlayın.");
       return;
     }
     try {
@@ -652,6 +707,8 @@
           subtitle: SS.form.subheadline,
           payload_json: {
             top_badge: SS.form.top_badge,
+            top_right_tag: SS.form.top_right_tag,
+            institution_chip: SS.form.institution_chip,
             rows: SS.form.rows,
             cta_text: SS.form.cta_text,
             photo_url: SS.form.photo_url
@@ -663,7 +720,7 @@
           wait_minutes: waitMin
         }
       });
-      toast(immediate ? "Gönderi anında onaylı olarak kuyruğa alındı ✓" : `30 dk hibrit onay kuyruğuna eklendi ✓`);
+      toast(immediate ? "Gönderi anında onaylı olarak kuyruğa alındı ✓" : `${waitMin} dk onay kuyruğuna eklendi ✓`);
       await loadQueue();
     } catch (e) {
       toast("Kuyruk hatası: " + (e.message || e));
@@ -671,34 +728,83 @@
   }
 
   async function loadQueue() {
+    updateSocialAuthBar();
     const tbody = document.getElementById("ss-queue-tbody");
     if (!root.KPRFirebase || !root.KPRFirebase.getCurrentUser()) {
-      if (tbody) tbody.innerHTML = '<tr><td colspan="5" style="color:var(--text-3);">Onay kuyruğunu görmek için üstten Firebase Yönetici hesabınızı bağlayın.</td></tr>';
+      if (tbody) tbody.innerHTML = '<tr><td colspan="6" style="color:var(--text-3);">Onay kuyruğunu görmek için yukarıdan Yönetici Google oturumunuzu bağlayın.</td></tr>';
+      renderAutopilotBanner();
       return;
     }
     try {
-      const res = await root.KPRFirebase.patronCallRpc("rpc_patron_social_list", { p_limit: 30 });
+      const res = await root.KPRFirebase.patronCallRpc("rpc_patron_social_list", { p_limit: 40 });
       SS.queue = (res && res.queue) || [];
       if (res && res.config && Object.keys(res.config).length) {
         SS.config = Object.assign({}, SS.config, res.config);
       }
       renderConfigUI();
+      renderAutopilotBanner();
       renderQueueTable();
       await loadChannelSettings();
     } catch (e) {
-      if (tbody) tbody.innerHTML = `<tr><td colspan="5" style="color:var(--err);">Kuyruk yüklenemedi: ${escHtml(e.message)}</td></tr>`;
+      if (tbody) tbody.innerHTML = `<tr><td colspan="6" style="color:var(--err);">Kuyruk yüklenemedi: ${escHtml(e.message)}</td></tr>`;
+    }
+  }
+
+  function renderAutopilotBanner() {
+    const card = document.getElementById("ss-killswitch-card");
+    const badge = document.getElementById("ss-autopilot-pill");
+    const sbBadge = document.getElementById("sb-social-badge");
+    const desc = document.getElementById("ss-autopilot-status-desc");
+    const stopBtn = document.getElementById("ss-btn-kill");
+    const startBtn = document.getElementById("ss-btn-resume");
+    if (!card || !badge) return;
+
+    const isKill = Boolean(SS.config.emergency_stopped);
+    const isOn = Boolean(SS.config.enabled) && !isKill;
+
+    if (isKill) {
+      card.style.borderColor = "rgba(239,68,68,0.6)";
+      badge.className = "badge badge-err";
+      badge.textContent = "🔴 ACİL DURDURMA (KILL SWITCH) AKTİF";
+      if (sbBadge) sbBadge.textContent = "KİLİTLİ";
+      if (desc) desc.textContent = SS.config.pause_reason || "Tüm otomatik yayınlar ve kuyruk kalemleri acil durum kilidiyle durduruldu.";
+      if (stopBtn) stopBtn.style.display = "none";
+      if (startBtn) startBtn.style.display = "inline-flex";
+    } else if (!isOn) {
+      card.style.borderColor = "rgba(234,179,8,0.45)";
+      badge.className = "badge badge-warn";
+      badge.textContent = "🟡 OTOPİLOT DURAKLATILDI";
+      if (sbBadge) sbBadge.textContent = "DURAK";
+      if (desc) desc.textContent = SS.config.pause_reason || "Otomatik paylaşımlar duraklatıldı. Hazır olduğunuzda tek tıkla başlatabilirsiniz.";
+      if (stopBtn) stopBtn.style.display = "inline-flex";
+      if (startBtn) startBtn.style.display = "inline-flex";
+    } else {
+      card.style.borderColor = "rgba(34,197,94,0.4)";
+      badge.className = "badge badge-ok";
+      badge.textContent = "🟢 OTOPİLOT CANLI AKTİF";
+      if (sbBadge) sbBadge.textContent = "AKTİF";
+      const chList = [];
+      if (SS.config.instagram_publish !== false) chList.push("Instagram");
+      if (SS.config.facebook_publish) chList.push("Facebook");
+      if (SS.config.telegram_channel_publish !== false) chList.push("Telegram");
+      const modeLbl = SS.config.mode === "manual_only" ? "Tam Manuel Onay" : `Hibrit ${SS.config.approval_wait_minutes || 30} Dk Onay`;
+      if (desc) desc.textContent = `Aktif kanallar: ${chList.join(" + ") || "Yok"} • Mod: ${modeLbl} • Pik Saatler (TSİ): 10:00, 15:00, 20:00`;
+      if (stopBtn) stopBtn.style.display = "inline-flex";
+      if (startBtn) startBtn.style.display = "none";
     }
   }
 
   function renderConfigUI() {
-    const enEl = document.getElementById("ss-cfg-enabled");
-    const waitEl = document.getElementById("ss-cfg-wait");
-    const tgEl = document.getElementById("ss-cfg-tg");
-    const tgChEl = document.getElementById("ss-cfg-tg-channel");
-    if (enEl) enEl.checked = Boolean(SS.config.enabled);
-    if (waitEl) waitEl.value = String(SS.config.approval_wait_minutes || 30);
-    if (tgEl) tgEl.checked = Boolean(SS.config.telegram_preview);
-    if (tgChEl) tgChEl.checked = SS.config.telegram_channel_publish !== false;
+    const setChk = (id, v) => { const el = document.getElementById(id); if (el) el.checked = Boolean(v); };
+    const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = String(v); };
+    setChk("ss-cfg-enabled", SS.config.enabled && !SS.config.emergency_stopped);
+    setVal("ss-cfg-mode", SS.config.mode || "hybrid_30m");
+    setVal("ss-cfg-wait", SS.config.approval_wait_minutes || 30);
+    setChk("ss-cfg-ig", SS.config.instagram_publish !== false);
+    setChk("ss-cfg-ig-comment", SS.config.instagram_first_comment !== false);
+    setChk("ss-cfg-fb", Boolean(SS.config.facebook_publish));
+    setChk("ss-cfg-tg-channel", SS.config.telegram_channel_publish !== false);
+    setChk("ss-cfg-tg", SS.config.telegram_preview !== false);
   }
 
   async function saveConfig() {
@@ -706,51 +812,128 @@
       toast("Ayar kaydetmek için yönetici Google oturumu gerekli.");
       return;
     }
+    const enabledVal = Boolean(document.getElementById("ss-cfg-enabled")?.checked);
     const cfg = {
-      enabled: Boolean(document.getElementById("ss-cfg-enabled")?.checked),
-      mode: "hybrid_30m",
-      approval_wait_minutes: parseInt(document.getElementById("ss-cfg-wait")?.value || "30", 10) || 30,
+      enabled: enabledVal,
+      emergency_stopped: enabledVal ? false : Boolean(SS.config.emergency_stopped),
+      pause_reason: enabledVal ? "" : (SS.config.pause_reason || "Patron tarafından manuel duraklatıldı"),
+      mode: document.getElementById("ss-cfg-mode")?.value || "hybrid_30m",
+      approval_wait_minutes: Math.max(5, Math.min(1440, parseInt(document.getElementById("ss-cfg-wait")?.value || "30", 10) || 30)),
       peak_hours_tsi: ["10:00", "15:00", "20:00"],
-      telegram_preview: Boolean(document.getElementById("ss-cfg-tg")?.checked),
+      instagram_publish: Boolean(document.getElementById("ss-cfg-ig")?.checked),
+      instagram_first_comment: Boolean(document.getElementById("ss-cfg-ig-comment")?.checked),
+      facebook_publish: Boolean(document.getElementById("ss-cfg-fb")?.checked),
       telegram_channel_publish: Boolean(document.getElementById("ss-cfg-tg-channel")?.checked),
-      channel: "instagram_feed"
+      telegram_preview: Boolean(document.getElementById("ss-cfg-tg")?.checked),
+      channel: "multi_channel"
     };
     try {
       await root.KPRFirebase.patronCallRpc("rpc_patron_social_config_set", { p_config: cfg });
+      if (enabledVal) {
+        await root.KPRFirebase.patronCallRpc("rpc_patron_social_decide", { p_queue_id: 0, p_action: "resume_autopilot" });
+      }
       SS.config = cfg;
-      toast("Otopilot ayarları kaydedildi ✓");
+      renderAutopilotBanner();
+      toast("Otopilot & kanal ayarları kaydedildi ✓");
     } catch (e) {
       toast("Ayar kayıt hatası: " + e.message);
     }
   }
 
+  async function emergencyStop() {
+    if (!root.KPRFirebase || !root.KPRFirebase.getCurrentUser()) {
+      toast("Acil Durdurma için yönetici Google oturumunuzu bağlayın.");
+      return;
+    }
+    if (!confirm("🛑 ACİL DURDURMA (KILL SWITCH)\n\nSosyal medya otopilotu anında kapatılacak ve kuyruktaki tüm bekleyen/onaylı gönderiler duraklatılacak. Onaylıyor musunuz?")) {
+      return;
+    }
+    try {
+      const res = await root.KPRFirebase.patronCallRpc("rpc_patron_social_decide", {
+        p_queue_id: 0,
+        p_action: "emergency_stop_all"
+      });
+      toast(`🛑 ACİL DURDURMA DEVREDE! (${res?.paused_queue_count || 0} bekleyen gönderi duraklatıldı)`);
+      await loadQueue();
+    } catch (e) {
+      toast("Acil durdurma hatası: " + e.message);
+    }
+  }
+
+  async function resumeAutopilot() {
+    if (!root.KPRFirebase || !root.KPRFirebase.getCurrentUser()) {
+      toast("Otopilotu başlatmak için yönetici Google oturumunuzu bağlayın.");
+      return;
+    }
+    try {
+      await root.KPRFirebase.patronCallRpc("rpc_patron_social_decide", {
+        p_queue_id: 0,
+        p_action: "resume_autopilot"
+      });
+      toast("🟢 Sosyal Medya Otopilotu yeniden aktifleştirildi ✓");
+      await loadQueue();
+    } catch (e) {
+      toast("Başlatma hatası: " + e.message);
+    }
+  }
+
+  function setQueueFilter(flt) {
+    SS.queueFilter = flt || "all";
+    document.querySelectorAll("[data-ss-qflt]").forEach((btn) => {
+      btn.classList.toggle("btn-white", btn.getAttribute("data-ss-qflt") === SS.queueFilter);
+      btn.classList.toggle("btn-outline", btn.getAttribute("data-ss-qflt") !== SS.queueFilter);
+    });
+    renderQueueTable();
+  }
+
+  function _renderChannelChips(q) {
+    const ch = q.channels_json || {};
+    const parts = [];
+    if (q.instagram_media_id || ch.instagram?.ok) parts.push('<span class="badge badge-ok" style="font-size:10px;padding:1px 6px;">IG ✓</span>');
+    else if (ch.instagram && ch.instagram.ok === false) parts.push('<span class="badge badge-err" style="font-size:10px;padding:1px 6px;">IG ✕</span>');
+    if (q.facebook_post_id || ch.facebook?.ok) parts.push('<span class="badge badge-ok" style="font-size:10px;padding:1px 6px;">FB ✓</span>');
+    else if (ch.facebook && ch.facebook.ok === false) parts.push('<span class="badge badge-err" style="font-size:10px;padding:1px 6px;">FB ✕</span>');
+    if (q.telegram_message_id || ch.telegram?.ok) parts.push('<span class="badge badge-ok" style="font-size:10px;padding:1px 6px;">TG ✓</span>');
+    else if (ch.telegram && ch.telegram.ok === false) parts.push('<span class="badge badge-err" style="font-size:10px;padding:1px 6px;">TG ✕</span>');
+    return parts.length ? parts.join(" ") : '<span style="font-size:11px;color:var(--text-3);">—</span>';
+  }
+
   function renderQueueTable() {
     const tbody = document.getElementById("ss-queue-tbody");
     if (!tbody) return;
-    if (!SS.queue.length) {
-      tbody.innerHTML = '<tr><td colspan="5" style="color:var(--text-3);">Kuyrukta bekleyen veya tamamlanmış kayıt yok.</td></tr>';
+    const filtered = SS.queue.filter((q) => SS.queueFilter === "all" || q.status === SS.queueFilter);
+    if (!filtered.length) {
+      tbody.innerHTML = '<tr><td colspan="6" style="color:var(--text-3);">Bu filtrede kuyruk kaydı bulunmuyor.</td></tr>';
       return;
     }
     const now = Date.now();
-    tbody.innerHTML = SS.queue
+    tbody.innerHTML = filtered
       .map((q) => {
         let cls = "badge-warn", stLbl = q.status;
         if (q.status === "published") { cls = "badge-ok"; stLbl = "Yayında ✓"; }
-        else if (q.status === "approved") { cls = "badge-ok"; stLbl = "Onaylı (Bekliyor)"; }
+        else if (q.status === "approved") { cls = "badge-ok"; stLbl = "Onaylı (Hazır)"; }
+        else if (q.status === "paused") { cls = "badge-warn"; stLbl = "Duraklatıldı"; }
         else if (q.status === "rejected") { cls = "badge-err"; stLbl = "İptal Edildi"; }
         else if (q.status === "failed") { cls = "badge-err"; stLbl = "Hata"; }
         else if (q.status === "pending_approval") {
           const leftMin = q.auto_publish_at ? Math.max(0, Math.round((new Date(q.auto_publish_at).getTime() - now) / 60000)) : 30;
-          stLbl = `Onay Bekliyor (${leftMin} dk)`;
+          stLbl = SS.config.mode === "manual_only" ? "Manuel Onay Bekliyor" : `Onay Bekliyor (${leftMin} dk)`;
         }
+        const canApprove = ["pending_approval", "failed", "paused"].includes(q.status);
+        const canPause = ["pending_approval", "approved"].includes(q.status);
+        const canPublishNow = ["pending_approval", "approved", "failed"].includes(q.status);
         return (
           `<tr>` +
-            `<td><div style="font-weight:600;">${escHtml((q.title || "").slice(0, 44))}</div><div style="font-size:11px;color:var(--text-3);">${escHtml(q.template_type)} • ${escHtml(q.institution_slug)}</div></td>` +
+            `<td><div style="font-weight:600;">#${q.id} • ${escHtml((q.title || "").slice(0, 42))}</div><div style="font-size:11px;color:var(--text-3);">${escHtml(q.template_type)} • ${escHtml(q.institution_slug)}</div></td>` +
             `<td><span class="mono">${escHtml(q.algo_score)}/100</span></td>` +
-            `<td><span class="badge ${cls}">${escHtml(stLbl)}</span>${q.error_message ? `<div style="font-size:10.5px;color:var(--err);margin-top:3px;">${escHtml(q.error_message.slice(0, 65))}</div>` : ""}</td>` +
+            `<td><span class="badge ${cls}">${escHtml(stLbl)}</span>${q.error_message ? `<div style="font-size:10.5px;color:var(--err);margin-top:3px;">${escHtml(q.error_message.slice(0, 75))}</div>` : ""}</td>` +
+            `<td>${_renderChannelChips(q)}</td>` +
             `<td class="mono" style="font-size:11px;color:var(--text-3);">${q.created_at ? new Date(q.created_at).toLocaleString("tr-TR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) : "-"}</td>` +
             `<td style="text-align:right;white-space:nowrap;">` +
-              (q.status === "pending_approval" || q.status === "failed" ? `<button class="btn-outline btn-sm" onclick="window.KPRSocialStudio.decideQueue(${q.id},'approve_now')">Onayla</button> ` : "") +
+              (canApprove ? `<button class="btn-outline btn-sm" onclick="window.KPRSocialStudio.decideQueue(${q.id},'approve_now')">Onayla</button> ` : "") +
+              (canPublishNow ? `<button class="btn-white btn-sm" onclick="window.KPRSocialStudio.publishQueueNow(${q.id})">Şimdi Yayınla</button> ` : "") +
+              (canPause ? `<button class="btn-outline btn-sm" onclick="window.KPRSocialStudio.decideQueue(${q.id},'pause')">Duraklat</button> ` : "") +
+              (q.status !== "published" ? `<button class="btn-outline btn-sm" onclick="window.KPRSocialStudio.editQueueCaption(${q.id})">Metin</button> ` : "") +
               (q.status === "pending_approval" ? `<button class="btn-outline btn-sm" onclick="window.KPRSocialStudio.decideQueue(${q.id},'reject')">İptal</button> ` : "") +
               `<button class="btn-outline btn-sm" onclick="window.KPRSocialStudio.decideQueue(${q.id},'delete')">Sil</button>` +
             `</td>` +
@@ -760,9 +943,11 @@
       .join("");
   }
 
-  async function decideQueue(queueId, action) {
+  async function decideQueue(queueId, action, captionVal = null) {
     try {
-      await root.KPRFirebase.patronCallRpc("rpc_patron_social_decide", { p_queue_id: queueId, p_action: action });
+      const args = { p_queue_id: queueId, p_action: action };
+      if (captionVal !== null) args.p_caption = captionVal;
+      await root.KPRFirebase.patronCallRpc("rpc_patron_social_decide", args);
       toast("Kuyruk güncellendi ✓");
       await loadQueue();
     } catch (e) {
@@ -770,30 +955,133 @@
     }
   }
 
-  async function triggerCloudStudio(action) {
+  async function editQueueCaption(queueId) {
+    const item = SS.queue.find((x) => Number(x.id) === Number(queueId));
+    if (!item) return;
+    const updated = prompt("Gönderi açıklamasını (caption) düzenleyin:", item.caption || "");
+    if (updated === null) return;
+    await decideQueue(queueId, "update_caption", updated);
+  }
+
+  async function publishQueueNow(queueId) {
+    if (!confirm(`#${queueId} numaralı gönderi onaylanıp bulut ajanı üzerinden aktif kanallarda hemen yayınlansın mı?`)) return;
+    await decideQueue(queueId, "approve_now");
+    await triggerCloudStudio("publish", true, String(queueId));
+  }
+
+  /* =====================================================================
+     MANUEL TARAMA & BULUT OPERASYON KOMUTA MERKEZİ (GitHub Actions)
+     ===================================================================== */
+  function _setOpsStatus(msg, isErr = false) {
+    const el = document.getElementById("ss-ops-status");
+    if (!el) return;
+    el.style.color = isErr ? "var(--err)" : "var(--text-2)";
+    el.textContent = msg;
+  }
+
+  async function dispatchAutoSync(mode, label) {
     const tok = localStorage.getItem("kpr_gh_token");
     if (!tok) {
+      _setOpsStatus("⚠️ Bulut tetikleme için önce Sistem & Ayarlar sekmesinden GitHub PAT bağlayın.", true);
+      toast("Önce GitHub Token bağlayın.");
+      if (typeof root.switchTabById === "function") root.switchTabById("tab-system");
+      return;
+    }
+    _setOpsStatus(`Bulut ajanı tetikleniyor: ${label || mode}...`);
+    try {
+      const r = await fetch(`https://api.github.com/repos/${GH_REPO}/actions/workflows/auto_sync_jobs.yml/dispatches`, {
+        method: "POST",
+        headers: { Authorization: "Bearer " + tok, "Content-Type": "application/json", Accept: "application/vnd.github+json" },
+        body: JSON.stringify({ ref: "main", inputs: { mode } })
+      });
+      if (r.status === 204 || r.ok) {
+        _setOpsStatus(`✅ ${label || mode} kuyruğa alındı! Canlı takip tablosu otomatik güncelleniyor...`);
+        toast(`${label || mode} başlatıldı ✓`);
+        setTimeout(fetchStudioRuns, 3500);
+      } else {
+        const txt = await r.text();
+        throw new Error(`HTTP ${r.status} ${txt.slice(0, 90)}`);
+      }
+    } catch (e) {
+      _setOpsStatus("❌ Tetikleme hatası: " + e.message, true);
+      toast("GitHub dispatch hatası.");
+    }
+  }
+
+  async function triggerCloudStudio(action, force = true, queueId = "") {
+    const tok = localStorage.getItem("kpr_gh_token");
+    if (!tok) {
+      _setOpsStatus("⚠️ Bulut tetikleme için önce Sistem & Ayarlar sekmesinden GitHub PAT bağlayın.", true);
       toast("Önce Sistem & Ayarlar sekmesinden GitHub Token bağlayın.");
       return;
     }
     try {
-      const inputs = { action };
+      const inputs = { action, force: force ? "true" : "false" };
       if (action === "prepare" && SS.form.source_id) {
         inputs.source_type = SS.form.source_type;
         inputs.source_id = SS.form.source_id;
       }
-      const r = await fetch("https://api.github.com/repos/Hesso04/kamupersonelrehberi/actions/workflows/social_studio_autopilot.yml/dispatches", {
+      if (action === "publish" && queueId) {
+        inputs.queue_id = String(queueId);
+      }
+      const r = await fetch(`https://api.github.com/repos/${GH_REPO}/actions/workflows/social_studio_autopilot.yml/dispatches`, {
         method: "POST",
-        headers: { Authorization: "Bearer " + tok, "Content-Type": "application/json" },
+        headers: { Authorization: "Bearer " + tok, "Content-Type": "application/json", Accept: "application/vnd.github+json" },
         body: JSON.stringify({ ref: "main", inputs })
       });
       if (r.status === 204 || r.ok) {
-        toast(`Bulut Sosyal Medya Otopilotu tetiklendi (${action}) ✓`);
+        _setOpsStatus(`✅ Sosyal Medya Stüdyosu (${action}${queueId ? " #" + queueId : ""}) bulutta başlatıldı!`);
+        toast(`Sosyal Medya Stüdyosu tetiklendi (${action}) ✓`);
+        setTimeout(fetchStudioRuns, 3500);
       } else {
-        throw new Error("HTTP " + r.status);
+        const txt = await r.text();
+        throw new Error(`HTTP ${r.status} ${txt.slice(0, 90)}`);
       }
     } catch (e) {
+      _setOpsStatus("❌ Sosyal Stüdyo dispatch hatası: " + e.message, true);
       toast("GitHub dispatch hatası: " + e.message);
+    }
+  }
+
+  async function fetchStudioRuns() {
+    const tbody = document.getElementById("ss-gh-runs-tbody");
+    if (!tbody) return;
+    const tok = localStorage.getItem("kpr_gh_token");
+    if (!tok) {
+      tbody.innerHTML = '<tr><td colspan="4" style="color:var(--text-3);">Repo gizli (Private) olduğu için canlı çalışma geçmişi ve tek tıkla manuel tarama için <button class="btn-outline btn-sm" style="margin-left:6px;" onclick="switchTabById(\'tab-system\')">GitHub PAT Bağla</button></td></tr>';
+      return;
+    }
+    try {
+      const r = await fetch(`https://api.github.com/repos/${GH_REPO}/actions/runs?per_page=6`, {
+        headers: { Authorization: "Bearer " + tok, Accept: "application/vnd.github+json" }
+      });
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      const data = await r.json();
+      const runs = data.workflow_runs || [];
+      let hasActive = false;
+      tbody.innerHTML = runs.length
+        ? runs
+            .map((run) => {
+              if (run.status !== "completed") hasActive = true;
+              const cls = run.status !== "completed" ? "badge-warn" : (run.conclusion === "success" ? "badge-ok" : "badge-err");
+              const lbl = run.status !== "completed" ? (run.status === "queued" ? "Sırada" : "Çalışıyor...") : (run.conclusion === "success" ? "Başarılı" : run.conclusion);
+              const dt = new Date(run.created_at).toLocaleString("tr-TR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+              return `<tr>
+                <td><span class="badge ${cls}">${escHtml(lbl)}</span></td>
+                <td>${escHtml((run.name || run.display_title || "").replace("Kamu Personel Rehberi - ", "").slice(0, 48))}</td>
+                <td class="mono" style="text-align:right;color:var(--text-3);">${dt}</td>
+                <td style="text-align:right;"><a href="${escHtml(run.html_url)}" target="_blank" rel="noopener noreferrer" class="btn-outline btn-sm">Log ↗</a></td>
+              </tr>`;
+            })
+            .join("")
+        : '<tr><td colspan="4" style="color:var(--text-3);">Henüz bulut çalışması yok.</td></tr>';
+
+      clearTimeout(SS.ghPollTimer);
+      if (hasActive) {
+        SS.ghPollTimer = setTimeout(fetchStudioRuns, 12000);
+      }
+    } catch (e) {
+      tbody.innerHTML = `<tr><td colspan="4" style="color:var(--text-3);">Çalışma geçmişi alınamadı (${escHtml(e.message)}).</td></tr>`;
     }
   }
 
@@ -819,7 +1107,7 @@
   }
 
   /* =====================================================================
-     STREAMLIT'TEN TAŞINAN META TOKEN ASİSTANI, DB ANAHTAR KASASI & MANUEL İLAN
+     GÜVENLİK KALKANI, META TOKEN ASİSTANI & TELEGRAM WEBHOOK TEMİZLEYİCİ
      ===================================================================== */
   async function loadChannelSettings() {
     if (!root.KPRFirebase || !root.KPRFirebase.getCurrentUser()) return;
@@ -831,8 +1119,21 @@
       if (badge) {
         const igOk = st.INSTAGRAM_ACCESS_TOKEN?.is_set;
         const tgOk = st.TELEGRAM_BOT_TOKEN?.is_set;
-        badge.textContent = `IG Token: ${igOk ? "Kayıtlı (" + st.INSTAGRAM_ACCESS_TOKEN.masked + ")" : "Eksik"} • TG Bot: ${tgOk ? "Kayıtlı (" + st.TELEGRAM_BOT_TOKEN.masked + ")" : "Eksik"}`;
+        badge.textContent = `IG/Meta Token: ${igOk ? "Kayıtlı (" + st.INSTAGRAM_ACCESS_TOKEN.masked + ")" : "Eksik"} • TG Bot: ${tgOk ? "Kayıtlı (" + st.TELEGRAM_BOT_TOKEN.masked + ")" : "Eksik"}`;
       }
+
+      const secBox = document.getElementById("ss-security-health-bar");
+      if (secBox) {
+        const sh = st._security_health || {};
+        const rlsOk = Boolean(sh.rls_hardened);
+        const legLocked = String(st.MANUAL_APPROVAL_REQUIRED?.value || "") === "true";
+        const killOn = String(st.SOCIAL_AUTOPILOT_EMERGENCY_STOP?.value || "") === "true";
+        secBox.innerHTML =
+          `<span class="badge ${rlsOk ? "badge-ok" : "badge-err"}">DB RLS &amp; Yetki: ${rlsOk ? "KİLİTLİ (0 anon)" : "RİSKLİ"}</span> ` +
+          `<span class="badge ${legLocked ? "badge-ok" : "badge-warn"}">Eski Streamlit: ${legLocked ? "KİLİTLİ ✓" : "AÇIK"}</span> ` +
+          `<span class="badge ${killOn ? "badge-err" : "badge-ok"}">Acil Kilidi: ${killOn ? "AKTİF" : "NORMAL"}</span>`;
+      }
+
       const setV = (id, v) => { const el = document.getElementById(id); if (el && v !== undefined) el.value = v || ""; };
       setV("ss-ig-acc-inp", st.INSTAGRAM_ACCOUNT_ID?.value);
       setV("ss-fb-page-inp", st.FACEBOOK_PAGE_ID?.value);
@@ -865,7 +1166,7 @@
 
     try {
       const res = await root.KPRFirebase.patronCallRpc("rpc_patron_settings_update", { p_updates: updates });
-      toast(`Veritabanı anahtarları güncellendi (${res?.updated_count || 0} alan) ✓`);
+      toast(`Veritabanı anahtarları güvenli kaydedildi (${res?.updated_count || 0} alan) ✓`);
       const igEl = document.getElementById("ss-ig-tok-inp");
       const tgEl = document.getElementById("ss-tg-bot-inp");
       if (igEl) igEl.value = "";
@@ -884,16 +1185,19 @@
       toast("Önce Meta token yapıştırın.");
       return;
     }
-    if (out) out.textContent = "Meta Graph API v19.0 ile belirteç ve bağlı Instagram hesapları sorgulanıyor...";
+    if (out) out.textContent = "Meta Graph API v19.0 ile belirteç, izinler ve bağlı sayfalar sorgulanıyor...";
     try {
-      const [meR, accR] = await Promise.all([
+      const [meR, permR, accR] = await Promise.all([
         fetch(`https://graph.facebook.com/v19.0/me?fields=id,name&access_token=${encodeURIComponent(tok)}`),
+        fetch(`https://graph.facebook.com/v19.0/me/permissions?access_token=${encodeURIComponent(tok)}`),
         fetch(`https://graph.facebook.com/v19.0/me/accounts?fields=id,name,instagram_business_account{id,username,name}&access_token=${encodeURIComponent(tok)}`)
       ]);
       const meData = await meR.json();
       if (!meR.ok || meData.error) {
         throw new Error(meData?.error?.message || ("HTTP " + meR.status));
       }
+      const permData = permR.ok ? await permR.json() : { data: [] };
+      const granted = new Set((permData.data || []).filter((p) => p.status === "granted").map((p) => p.permission));
       const accData = accR.ok ? await accR.json() : { data: [] };
       const pages = accData.data || [];
       let igFound = null;
@@ -902,14 +1206,24 @@
           igFound = { page_id: p.id, page_name: p.name, ...p.instagram_business_account };
         }
       });
+
+      const checkPerms = ["instagram_content_publish", "instagram_manage_comments", "pages_manage_posts", "pages_read_engagement"];
+      const permHtml = checkPerms
+        .map((p) => `<span class="badge ${granted.has(p) ? "badge-ok" : "badge-warn"}" style="font-size:10px;margin:2px;">${granted.has(p) ? "✓" : "✕"} ${p}</span>`)
+        .join("");
+
       if (igFound) {
         const igInp = document.getElementById("ss-ig-acc-inp");
         const fbInp = document.getElementById("ss-fb-page-inp");
         if (igInp) igInp.value = igFound.id || "";
         if (fbInp) fbInp.value = igFound.page_id || "";
-        if (out) out.innerHTML = `✅ <strong>Aktif!</strong> Kullanıcı: ${escHtml(meData.name)} • Bulunan IG: <strong>@${escHtml(igFound.username || igFound.id)}</strong> (ID otomatik dolduruldu; "DB'ye Kaydet" butonuna basın).`;
+        if (out) {
+          out.innerHTML =
+            `✅ <strong>Aktif!</strong> Kullanıcı: <strong>${escHtml(meData.name)}</strong> • IG: <strong>@${escHtml(igFound.username || igFound.id)}</strong> • FB Sayfa: <strong>${escHtml(igFound.page_name)}</strong><br>` +
+            `<div style="margin-top:4px;">${permHtml}</div>`;
+        }
       } else {
-        if (out) out.textContent = `✅ Token geçerli (${meData.name}), ancak bağlı Instagram Business hesabı dönmedi.`;
+        if (out) out.innerHTML = `✅ Token geçerli (${escHtml(meData.name)}), bağlı Instagram Business hesabı dönmedi.<div style="margin-top:4px;">${permHtml}</div>`;
       }
     } catch (e) {
       if (out) out.textContent = "❌ Meta Token Hatası: " + e.message;
@@ -943,19 +1257,36 @@
     }
   }
 
-  async function testTelegramBot() {
+  async function testAndCleanTelegramBot() {
     const tok = (document.getElementById("ss-tg-bot-inp")?.value || "").trim();
     const out = document.getElementById("ss-meta-diag-out");
     if (!tok) {
-      toast("Canlı test için Telegram Bot Token kutusuna token girin.");
+      toast("Canlı test ve webhook temizliği için Telegram Bot Token kutusuna yeni tokenı yapıştırın.");
       return;
     }
+    if (out) out.textContent = "Telegram Bot doğrulanıyor ve yabancı webhook kontrolü yapılıyor...";
     try {
-      const r = await fetch(`https://api.telegram.org/bot${encodeURIComponent(tok)}/getMe`);
-      const d = await r.json();
-      if (!d.ok) throw new Error(d.description || "Bot token geçersiz");
-      if (out) out.textContent = `✅ Telegram Botu Aktif: @${d.result.username} (${d.result.first_name})`;
-      toast("Telegram botu doğrulandı ✓");
+      const [meR, whR] = await Promise.all([
+        fetch(`https://api.telegram.org/bot${encodeURIComponent(tok)}/getMe`),
+        fetch(`https://api.telegram.org/bot${encodeURIComponent(tok)}/getWebhookInfo`)
+      ]);
+      const meD = await meR.json();
+      if (!meD.ok) throw new Error(meD.description || "Bot token geçersiz");
+      const whD = await whR.json();
+      const oldWhUrl = (whD.ok && whD.result && whD.result.url) || "";
+      const pendCnt = (whD.ok && whD.result && whD.result.pending_update_count) || 0;
+
+      // Güvenlik kalkanı: her zaman yabancı webhook ve bekleyen kirli update'leri temizle
+      await fetch(`https://api.telegram.org/bot${encodeURIComponent(tok)}/deleteWebhook?drop_pending_updates=true`, { method: "POST" });
+
+      if (out) {
+        out.innerHTML =
+          `✅ <strong>Telegram Botu Temiz &amp; Aktif:</strong> @${escHtml(meD.result.username)} (${escHtml(meD.result.first_name)})<br>` +
+          (oldWhUrl
+            ? `🛡️ <strong style="color:var(--err);">UYARI:</strong> Yabancı webhook tespit edilip SİLİNDİ (<code>${escHtml(oldWhUrl)}</code>, ${pendCnt} bekleyen mesaj temizlendi)!`
+            : `🛡️ Webhook temiz (${pendCnt} bekleyen güncelleme sıfırlandı). "Anahtarları DB'ye Kaydet" ile kaydedebilirsiniz.`);
+      }
+      toast("Telegram botu doğrulandı ve webhook temizlendi ✓");
     } catch (e) {
       if (out) out.textContent = "❌ Telegram Hatası: " + e.message;
     }
@@ -981,7 +1312,7 @@
     const st = document.getElementById("ss-mj-status");
     try {
       const res = await root.KPRFirebase.patronCallRpc("rpc_patron_add_manual_job", { p_job: payload });
-      if (st) st.textContent = `✅ İlan DB'ye eklendi (#${res.id}). Sitede görünmesi için "Ajan Takibi → Hygiene/Tam Tarama" ile yayınlayın.`;
+      if (st) st.textContent = `✅ İlan DB'ye eklendi (#${res.id}). Sitede yayınlamak için yukarıdaki "Manuel İlan Taraması" veya "Temizlik & İhraç" butonuna basın.`;
       toast(`Resmi ilan eklendi (#${res.id}) ✓`);
     } catch (e) {
       if (st) st.textContent = "❌ Hata: " + e.message;
@@ -992,6 +1323,10 @@
     init,
     loadQueue,
     saveConfig,
+    emergencyStop,
+    resumeAutopilot,
+    setQueueFilter,
+    startCustomPost,
     suggestBestCandidate,
     selectTemplate,
     onCandidateChange,
@@ -1001,13 +1336,19 @@
     copyCaption,
     enqueuePost,
     decideQueue,
+    editQueueCaption,
+    publishQueueNow,
+    dispatchAutoSync,
     triggerCloudStudio,
+    fetchStudioRuns,
     pickLogo,
     loadChannelSettings,
     saveChannelSettings,
     diagnoseAndDiscoverMeta,
     exchangeMetaLongLivedToken,
-    testTelegramBot,
-    submitManualJob
+    testTelegramBot: testAndCleanTelegramBot,
+    testAndCleanTelegramBot,
+    submitManualJob,
+    updateSocialAuthBar
   };
 })(window);

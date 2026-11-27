@@ -44,9 +44,9 @@ class Settings(BaseSettings):
         description="Paylaşım yapılacak Telegram kanalı (örn: @kamupersonelrehberi)"
     )
 
-    # Admin Paneli Erişim Bilgileri
-    ADMIN_USERNAME: str = Field(default="admin", description="Admin panel kullanıcı adı")
-    ADMIN_PASSWORD: str = Field(default="kamu_secure_password_123", description="Admin panel parolası")
+    # Admin Paneli Erişim Bilgileri (Güvenlik: varsayılan zayıf parola kaldırıldı)
+    ADMIN_USERNAME: str = Field(default="", description="Admin panel kullanıcı adı (env üzerinden)")
+    ADMIN_PASSWORD: str = Field(default="", description="Admin panel parolası (env üzerinden)")
 
     # Dizin Yolları
     DATA_DIR: Path = Field(default_factory=lambda: ROOT_DIR / "data")

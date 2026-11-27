@@ -120,6 +120,14 @@ class BackgroundScheduler:
             self._autopilot_lock.release()
 
     def _execute_autopilot_publish(self, limit: int = 1) -> int:
+        import os as _os
+        if _os.getenv("ENABLE_LEGACY_STREAMLIT", "").strip().lower() != "true":
+            logger.warning("[OTOPİLOT KİLİDİ] Eski Streamlit otopilotu güvenlik politikasıyla kalıcı olarak kapalıdır.")
+            return 0
+        if get_system_setting("SOCIAL_AUTOPILOT_EMERGENCY_STOP", "false") == "true":
+            logger.warning("[ACİL DURDURMA] Kill Switch aktif — eski otopilot iptal edildi.")
+            return 0
+
         published_count = 0
         job_ids = []
 

@@ -14,6 +14,8 @@ on:
         type: choice
         options:
           - full_sync
+          - jobs_only
+          - news_only
           - hygiene_only
           - editorial_only
           - rebuild_covers
@@ -67,7 +69,7 @@ jobs:
           CUSTOM_TOPIC: ${{ github.event.inputs.custom_topic || '' }}
           CUSTOM_CATEGORY: ${{ github.event.inputs.custom_category || 'RESMI_HABER' }}
         run: |
-          if [ "$RUN_MODE" = "full_sync" ] || [ "$RUN_MODE" = "hygiene_only" ]; then
+          if [ "$RUN_MODE" = "full_sync" ] || [ "$RUN_MODE" = "jobs_only" ] || [ "$RUN_MODE" = "news_only" ] || [ "$RUN_MODE" = "hygiene_only" ]; then
             if [ -z "$DATABASE_URL" ]; then
               echo "❌ DATABASE_URL GitHub Secret tanımlı değil! Settings > Secrets and variables > Actions altından ekleyin."
               exit 1
@@ -97,13 +99,26 @@ jobs:
 
           if [ "$RUN_MODE" = "full_sync" ]; then
             run_step "Resmi Haber Tarayıcı" 0 python scrapers/official_news.py
-            run_step "İlan Tarayıcı (6 Kaynak)" 0 python scrapers/manager.py
+            run_step "İlan Tarayıcı (8 Resmi Kaynak)" 0 python scrapers/manager.py
             run_step "İçerik Hijyen & Eski Kayıt Temizliği" 0 python modules/content_hygiene.py --prune
             run_step "JSON Veri İhracı" 1 python scripts/export_website_data.py
             run_step "ÖSYM Bilgi Tabanı Eşitleme" 0 python modules/career_knowledge_base.py
             run_step "AI Editör & Görsel Ajanı" 0 python modules/editorial_pipeline.py
             run_step "SSG Statik Site Derleyici" 1 python scripts/ssg_builder.py
             run_step "NVIDIA Yönetici Brifingi" 0 python modules/patron_ai_briefing.py
+            run_step "Ajan Telemetri Raporu" 0 python modules/agent_telemetry.py
+          elif [ "$RUN_MODE" = "jobs_only" ]; then
+            run_step "İlan Tarayıcı (8 Resmi Kaynak)" 1 python scrapers/manager.py
+            run_step "İçerik Hijyen & Eski Kayıt Temizliği" 0 python modules/content_hygiene.py --prune
+            run_step "JSON Veri İhracı" 1 python scripts/export_website_data.py
+            run_step "SSG Statik Site Derleyici" 1 python scripts/ssg_builder.py
+            run_step "Ajan Telemetri Raporu" 0 python modules/agent_telemetry.py
+          elif [ "$RUN_MODE" = "news_only" ]; then
+            run_step "Resmi Haber Tarayıcı" 1 python scrapers/official_news.py
+            run_step "İçerik Hijyen & Eski Kayıt Temizliği" 0 python modules/content_hygiene.py --prune
+            run_step "JSON Veri İhracı" 1 python scripts/export_website_data.py
+            run_step "AI Editör & Görsel Ajanı" 0 python modules/editorial_pipeline.py
+            run_step "SSG Statik Site Derleyici" 1 python scripts/ssg_builder.py
             run_step "Ajan Telemetri Raporu" 0 python modules/agent_telemetry.py
           elif [ "$RUN_MODE" = "hygiene_only" ]; then
             run_step "İçerik Hijyen & Eski Kayıt Temizliği" 1 python modules/content_hygiene.py --prune

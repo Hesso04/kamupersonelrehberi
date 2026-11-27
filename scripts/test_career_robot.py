@@ -178,6 +178,14 @@ def main() -> None:
         )).scalar()
         assert sys_pol == 0, f"system_settings üzerinde açık anon politikası kalmış: {sys_pol}"
 
+        sens_grants = conn.execute(text(
+            "SELECT count(*) FROM information_schema.role_table_grants "
+            "WHERE table_schema = 'public' "
+            "AND table_name IN ('system_settings','admin_users','career_members','payment_events','social_publish_queue') "
+            "AND grantee IN ('anon','authenticated','PUBLIC')"
+        )).scalar()
+        assert sens_grants == 0, f"Hassas tablolarda doğrudan anon/authenticated GRANT kalmış: {sens_grants}"
+
         flag_rows = conn.execute(text("SELECT row_to_json(s) FROM public.site_feature_flags s")).scalars().all()
         robot_flags = [r for r in flag_rows if isinstance(r, dict) and "career_robot" in r.values()]
         assert robot_flags, "site_feature_flags içinde career_robot kaydı bulunamadı!"
@@ -217,7 +225,7 @@ def main() -> None:
             return exc.code, exc.read().decode("utf-8", errors="ignore")
 
     st_get, body_get = _http_req("GET", "/rest/v1/career_members?select=firebase_uid")
-    assert st_get == 200 and body_get.strip() == "[]", f"Anon career_members sızıntısı: HTTP {st_get} {body_get[:120]}"
+    assert st_get in (401, 403) or (st_get == 200 and body_get.strip() == "[]"), f"Anon career_members sızıntısı: HTTP {st_get} {body_get[:120]}"
 
     st_post, body_post = _http_req("POST", "/rest/v1/site_feature_flags", {"key": "hack_test", "value": {"enabled": True}})
     assert st_post in (401, 403), f"Anon site_feature_flags yazma engeli beklenen 401/403 yerine: {st_post} {body_post[:120]}"
@@ -226,13 +234,13 @@ def main() -> None:
     assert st_rpc >= 400, f"Sahte Patron RPC token reddedilmedi: HTTP {st_rpc} {body_rpc[:120]}"
 
     sq_get, sq_body = _http_req("GET", "/rest/v1/social_publish_queue?select=id")
-    assert sq_get == 200 and sq_body.strip() == "[]", f"Anon social_publish_queue sızıntısı: HTTP {sq_get} {sq_body[:120]}"
+    assert sq_get in (401, 403) or (sq_get == 200 and sq_body.strip() == "[]"), f"Anon social_publish_queue sızıntısı: HTTP {sq_get} {sq_body[:120]}"
 
     sq_rpc, sq_rbody = _http_req("POST", "/rest/v1/rpc/rpc_patron_social_list", {"p_id_token": "fake.jwt.token", "p_admin_uid": "fake"})
     assert sq_rpc >= 400, f"Sahte Social Patron RPC reddedilmedi: HTTP {sq_rpc} {sq_rbody[:120]}"
 
     sy_get, sy_body = _http_req("GET", "/rest/v1/system_settings?select=key")
-    assert sy_get == 200 and sy_body.strip() == "[]", f"Anon system_settings sızıntısı: HTTP {sy_get} {sy_body[:120]}"
+    assert sy_get in (401, 403), f"Anon system_settings doğrudan 401/403 ile reddedilmeli: HTTP {sy_get} {sy_body[:120]}"
 
     sy_rpc, _ = _http_req("POST", "/rest/v1/rpc/rpc_patron_settings_status", {"p_id_token": "fake.jwt.token", "p_admin_uid": "fake"})
     assert sy_rpc >= 400, f"Sahte settings RPC reddedilmedi: HTTP {sy_rpc}"
@@ -342,6 +350,9 @@ def main() -> None:
             assert im.size == (1080, 1350), f"Örnek görsel 1080x1350 olmalı ({smp}): {im.size}"
     import yaml
     yaml.safe_load((ROOT_DIR / ".github/workflows/social_studio_autopilot.yml").read_text(encoding="utf-8"))
+    auto_wf = yaml.safe_load((ROOT_DIR / ".github/workflows/auto_sync_jobs.yml").read_text(encoding="utf-8"))
+    wf_opts = auto_wf.get(True, auto_wf.get("on", {})).get("workflow_dispatch", {}).get("inputs", {}).get("mode", {}).get("options", [])
+    assert "jobs_only" in wf_opts and "news_only" in wf_opts, f"auto_sync_jobs.yml içinde jobs_only/news_only eksik: {wf_opts}"
     print("✅ Sosyal Medya Stüdyosu (44 kurum logosu, 3x 1080x1350 örnek ve workflow YAML) doğrulandı")
 
     sm = (ROOT_DIR / "docs/sitemap.xml").read_text(encoding="utf-8")
@@ -349,6 +360,7 @@ def main() -> None:
 
     secret_pat = re.compile(
         r"(postgresql://postgres\.[^:\s]+:[^@\s]+@|nvapi-[A-Za-z0-9_-]{10,}|sb_secret_[A-Za-z0-9_-]{10,}|gsk_[A-Za-z0-9]{20,}|ghp_[A-Za-z0-9]{20,}|"
+        r"\b[0-9]{8,11}:AA[A-Za-z0-9_-]{30,}\b|EAA[A-Za-z0-9]{40,}|"
         + "Bedir"
         + "XaaN)"
     )

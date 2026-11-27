@@ -538,6 +538,8 @@
 
         <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
           <button class="btn-white" onclick="triggerWorkflow('full_sync')">Tam Tarama + Yayın Çalıştır</button>
+          <button class="btn-outline" onclick="triggerWorkflow('jobs_only')">🔍 Sadece İlan Tara (8 Kaynak)</button>
+          <button class="btn-outline" onclick="triggerWorkflow('news_only')">📰 Sadece Haber Tara &amp; Yaz</button>
           <button class="btn-outline" onclick="triggerWorkflow('hygiene_only')">🧹 Eski/Sahte İlan &amp; Haber Temizle</button>
           <button class="btn-outline" onclick="triggerWorkflow('editorial_only')">Sadece AI Haber/Görsel Üret</button>
           <button class="btn-outline" onclick="triggerWorkflow('rebuild_covers')">Tüm Kapakları Stokla Yenile</button>
@@ -943,50 +945,113 @@
       </div>
     </section>
 
-    <!-- 8. SOSYAL MEDYA STÜDYOSU v2.0 -->
+    <!-- 8. SOSYAL MEDYA STÜDYOSU & KOMUTA MERKEZİ v3.0 -->
     <section class="tab-pane" id="tab-social">
-      <!-- Üst Otopilot & Hibrit 30 Dk Onay Ayarları -->
-      <div class="card" style="margin-bottom:16px;">
+      <!-- Firebase Yönetici Bağlantı Şeridi -->
+      <div class="card" id="ss-fb-auth-bar" style="margin-bottom:14px;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+        <div style="font-size:12.5px;color:var(--text-2);" id="ss-fb-auth-text">Yönetici Firebase bağlantısı kontrol ediliyor...</div>
+        <button class="btn-white btn-sm" id="ss-fb-auth-btn" onclick="patronConnectFirebaseAdmin()">Yönetici Google Hesabıyla Bağlan</button>
+      </div>
+
+      <!-- 1. ACİL DURDURMA (KILL SWITCH) & ÇOK KANALLI OTOPİLOT KONTROLÜ -->
+      <div class="card" id="ss-killswitch-card" style="margin-bottom:16px;border-width:1.5px;">
         <div class="card-head">
           <div>
-            <div class="card-title">Otonom Instagram Stüdyosu (Hibrit 30 Dk Onaylı Otopilot)</div>
-            <div class="card-sub">Hazırlık (TSİ): 09:30, 14:30, 19:30 • Yayın (TSİ): 10:00, 15:00, 20:00 • 30 dk reddedilmezse Instagram + Telegram'da yayınlanır.</div>
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:4px;">
+              <div class="card-title">Çok Kanallı Otopilot &amp; Acil Durdurma Merkezi</div>
+              <span class="badge badge-warn" id="ss-autopilot-pill">Durum yükleniyor...</span>
+            </div>
+            <div class="card-sub" id="ss-autopilot-status-desc">Hazırlık (TSİ): 09:30, 14:30, 19:30 • Yayın (TSİ): 10:00, 15:00, 20:00</div>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button class="btn-outline btn-sm" onclick="window.KPRSocialStudio?.triggerCloudStudio('prepare')">Bulutta Önizleme Üret</button>
-            <button class="btn-outline btn-sm" onclick="window.KPRSocialStudio?.triggerCloudStudio('publish')">Bekleyeni Yayınla</button>
-            <button class="btn-white btn-sm" onclick="window.KPRSocialStudio?.saveConfig()">Otopilot Ayarını Kaydet</button>
+            <button class="btn-outline btn-sm" id="ss-btn-kill" style="color:#FCA5A5;border-color:rgba(239,68,68,0.55);background:rgba(239,68,68,0.12);font-weight:700;" onclick="window.KPRSocialStudio?.emergencyStop()">🛑 ACİL DURDUR (KILL SWITCH)</button>
+            <button class="btn-outline btn-sm" id="ss-btn-resume" style="color:#86EFAC;border-color:rgba(34,197,94,0.45);background:rgba(34,197,94,0.1);font-weight:600;display:none;" onclick="window.KPRSocialStudio?.resumeAutopilot()">▶️ Otopilotu Başlat</button>
+            <button class="btn-white btn-sm" onclick="window.KPRSocialStudio?.saveConfig()">Ayarları Kaydet</button>
           </div>
         </div>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;align-items:center;">
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px;align-items:center;margin-bottom:12px;">
           <div class="switch-row" style="border:none;padding:0;">
-            <div><div class="switch-lbl">Otopilot Aktif</div><div class="switch-desc">3 pik saatte görsel hazırla/paylaş</div></div>
-            <input type="checkbox" class="toggle" id="ss-cfg-enabled" checked>
-          </div>
-          <div class="switch-row" style="border:none;padding:0;">
-            <div><div class="switch-lbl">Telegram Önizleme</div><div class="switch-desc">Paylaşım öncesi admine gönder</div></div>
-            <input type="checkbox" class="toggle" id="ss-cfg-tg" checked>
-          </div>
-          <div class="switch-row" style="border:none;padding:0;">
-            <div><div class="switch-lbl">Telegram Kanal Yayını</div><div class="switch-desc">IG ile eş zamanlı URL butonlu at</div></div>
-            <input type="checkbox" class="toggle" id="ss-cfg-tg-channel" checked>
+            <div><div class="switch-lbl">Otopilot Ana Anahtar</div><div class="switch-desc">Zamanlı hazırlık/yayın</div></div>
+            <input type="checkbox" class="toggle" id="ss-cfg-enabled">
           </div>
           <div class="field" style="margin-bottom:0;">
-            <label for="ss-cfg-wait">Onay Bekleme Süresi (Dakika)</label>
+            <label for="ss-cfg-mode">Onay Politikası</label>
+            <select id="ss-cfg-mode" class="select">
+              <option value="hybrid_30m">Hibrit 30 Dk Otomatik Onay</option>
+              <option value="manual_only">Tam Manuel Onay (Onaysız Paylaşma)</option>
+            </select>
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label for="ss-cfg-wait">Onay Bekleme (Dakika)</label>
             <input type="number" id="ss-cfg-wait" class="input" value="30" min="5" max="1440">
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px;padding-top:12px;border-top:1px solid var(--border);">
+          <div class="switch-row" style="border:none;padding:0;">
+            <div><div class="switch-lbl">Instagram Feed</div><div class="switch-desc">1080×1350 Ultra-HD</div></div>
+            <input type="checkbox" class="toggle" id="ss-cfg-ig" checked>
+          </div>
+          <div class="switch-row" style="border:none;padding:0;">
+            <div><div class="switch-lbl">IG İlk Yorum</div><div class="switch-desc">Otomatik site linki</div></div>
+            <input type="checkbox" class="toggle" id="ss-cfg-ig-comment" checked>
+          </div>
+          <div class="switch-row" style="border:none;padding:0;">
+            <div><div class="switch-lbl">Facebook Sayfası</div><div class="switch-desc">Eş zamanlı fotoğraf</div></div>
+            <input type="checkbox" class="toggle" id="ss-cfg-fb">
+          </div>
+          <div class="switch-row" style="border:none;padding:0;">
+            <div><div class="switch-lbl">Telegram Kanalı</div><div class="switch-desc">URL butonlu paylaşım</div></div>
+            <input type="checkbox" class="toggle" id="ss-cfg-tg-channel" checked>
+          </div>
+          <div class="switch-row" style="border:none;padding:0;">
+            <div><div class="switch-lbl">Admin Önizleme</div><div class="switch-desc">Telegram özel mesaj</div></div>
+            <input type="checkbox" class="toggle" id="ss-cfg-tg" checked>
           </div>
         </div>
       </div>
 
-      <!-- Canlı Stüdyo Editörü + Birebir 1080x1350 Önizleme -->
+      <!-- 2. MANUEL TARAMA & BULUT OPERASYON KOMUTA MERKEZİ -->
+      <div class="card" style="margin-bottom:16px;">
+        <div class="card-head">
+          <div>
+            <div class="card-title">Manuel Tarama &amp; Anlık Bulut Komuta Merkezi</div>
+            <div class="card-sub">Beklemeden tek tıkla 8 resmi siteden ilan taraması, haber taraması veya sosyal medya yayını başlatın.</div>
+          </div>
+          <button class="btn-outline btn-sm" onclick="window.KPRSocialStudio?.fetchStudioRuns()">Durumu Yenile</button>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+          <button class="btn-white btn-sm" onclick="window.KPRSocialStudio?.dispatchAutoSync('jobs_only','Manuel İlan Taraması (8 Kaynak)')">🔍 Manuel İlan Taraması Başlat (8 Kaynak)</button>
+          <button class="btn-white btn-sm" onclick="window.KPRSocialStudio?.dispatchAutoSync('news_only','Manuel Haber Taraması & AI Editör')">📰 Manuel Haber Taraması Başlat</button>
+          <button class="btn-outline btn-sm" onclick="window.KPRSocialStudio?.dispatchAutoSync('full_sync','Tam Senkronizasyon (İlan+Haber+Site)')">⚡ Tam Senkronizasyon (Site+DB)</button>
+          <button class="btn-outline btn-sm" onclick="window.KPRSocialStudio?.dispatchAutoSync('hygiene_only','Hijyen & Eski Kayıt Temizliği')">🧹 Eski/Sahte Temizliği</button>
+          <button class="btn-outline btn-sm" onclick="window.KPRSocialStudio?.triggerCloudStudio('prepare', true)">🎨 Bulutta Taslak Hazırla</button>
+          <button class="btn-outline btn-sm" onclick="window.KPRSocialStudio?.triggerCloudStudio('publish', true)">🚀 Onaylıyı Şimdi Yayınla</button>
+        </div>
+        <p id="ss-ops-status" style="font-size:12px;color:var(--text-3);margin-bottom:10px;"></p>
+
+        <div style="overflow-x:auto;border-top:1px solid var(--border);padding-top:10px;">
+          <table class="tbl">
+            <thead><tr><th>Durum</th><th>Bulut Görevi (GitHub Actions)</th><th style="text-align:right;">Zaman</th><th style="text-align:right;">Log</th></tr></thead>
+            <tbody id="ss-gh-runs-tbody"><tr><td colspan="4" style="color:var(--text-3);">Yükleniyor...</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 3. CANLI STÜDYO EDİTÖRÜ + BİREBİR 1080x1350 ÖNİZLEME -->
       <div style="display:grid;grid-template-columns:minmax(320px,1.25fr) minmax(300px,0.9fr);gap:16px;margin-bottom:16px;align-items:start;">
         <div class="card">
           <div class="card-head">
             <div>
               <div class="card-title">Ultra-HD Şablon &amp; İçerik Stüdyosu</div>
-              <div class="card-sub">Canlı ilan veya haberi seçin; logo, fotoğraf ve maddeleri anında özelleştirin.</div>
+              <div class="card-sub">Canlı ilan/haber seçin veya sıfırdan özel duyuru oluşturup kuyruğa gönderin.</div>
             </div>
-            <button class="btn-outline btn-sm" onclick="window.KPRSocialStudio?.suggestBestCandidate()">En İyi İlanı Öner</button>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button class="btn-outline btn-sm" onclick="window.KPRSocialStudio?.startCustomPost()">✨ Özel Duyuru</button>
+              <button class="btn-outline btn-sm" onclick="window.KPRSocialStudio?.suggestBestCandidate()">En İyi İlanı Öner</button>
+            </div>
           </div>
 
           <div class="field">
@@ -1047,13 +1112,13 @@
           </div>
 
           <div class="field">
-            <label for="ss-caption-inp">Instagram Açıklama (Caption &amp; Hashtag)</label>
+            <label for="ss-caption-inp">Sosyal Medya Açıklaması (IG / FB / TG Caption &amp; Hashtag)</label>
             <textarea id="ss-caption-inp" class="textarea" style="min-height:110px;" oninput="window.KPRSocialStudio?.onFieldInput()"></textarea>
           </div>
 
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button class="btn-white" onclick="window.KPRSocialStudio?.enqueuePost(false)">30 Dk Onay Kuyruğuna Al</button>
-            <button class="btn-outline" onclick="window.KPRSocialStudio?.enqueuePost(true)">Anında Onaylı Kuyruğa Al</button>
+            <button class="btn-white" onclick="window.KPRSocialStudio?.enqueuePost(false)">Onay Kuyruğuna Al</button>
+            <button class="btn-outline" onclick="window.KPRSocialStudio?.enqueuePost(true)">Anında Onaylı Ekle</button>
             <button class="btn-outline" onclick="window.KPRSocialStudio?.copyCaption()">Açıklamayı Kopyala</button>
           </div>
         </div>
@@ -1063,7 +1128,7 @@
           <div class="card-head">
             <div>
               <div class="card-title">Canlı 4:5 (1080×1350) Önizleme</div>
-              <div class="card-sub">Birebir Instagram Feed çıktısı</div>
+              <div class="card-sub">Birebir Instagram / Facebook / Telegram çıktısı</div>
             </div>
             <button class="btn-white btn-sm" onclick="window.KPRSocialStudio?.downloadHD()">HD İndir (JPG)</button>
           </div>
@@ -1083,26 +1148,34 @@
         </div>
       </div>
 
-      <!-- Hibrit Onay Kuyruğu -->
+      <!-- 4. HİBRİT ONAY KUYRUĞU & ÇOKLU KANAL YAYIN GEÇMİŞİ -->
       <div class="card" style="margin-bottom:16px;">
         <div class="card-head">
           <div>
-            <div class="card-title">Hibrit Onay Kuyruğu &amp; Yayın Geçmişi</div>
-            <div class="card-sub">30 dk geri sayımı biten veya onaylanan gönderiler bir sonraki pik saatte Instagram'da yayınlanır.</div>
+            <div class="card-title">Hibrit Onay Kuyruğu &amp; Çok Kanallı Yayın Geçmişi</div>
+            <div class="card-sub">Gönderileri tek tıkla onaylayın, duraklatın, metnini düzenleyin veya hemen buluttan yayınlayın.</div>
           </div>
-          <button class="btn-outline btn-sm" onclick="window.KPRSocialStudio?.loadQueue()">Kuyruğu Yenile</button>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="btn-white btn-sm" data-ss-qflt="all" onclick="window.KPRSocialStudio?.setQueueFilter('all')">Tümü</button>
+            <button class="btn-outline btn-sm" data-ss-qflt="pending_approval" onclick="window.KPRSocialStudio?.setQueueFilter('pending_approval')">Onay Bekleyen</button>
+            <button class="btn-outline btn-sm" data-ss-qflt="approved" onclick="window.KPRSocialStudio?.setQueueFilter('approved')">Onaylı</button>
+            <button class="btn-outline btn-sm" data-ss-qflt="paused" onclick="window.KPRSocialStudio?.setQueueFilter('paused')">Duraklatıldı</button>
+            <button class="btn-outline btn-sm" data-ss-qflt="published" onclick="window.KPRSocialStudio?.setQueueFilter('published')">Yayında</button>
+            <button class="btn-outline btn-sm" data-ss-qflt="failed" onclick="window.KPRSocialStudio?.setQueueFilter('failed')">Hatalı</button>
+            <button class="btn-outline btn-sm" onclick="window.KPRSocialStudio?.loadQueue()">Yenile</button>
+          </div>
         </div>
         <div style="overflow-x:auto;">
           <table class="tbl">
             <thead>
-              <tr><th>Gönderi &amp; Şablon</th><th>Skor</th><th>Durum / Geri Sayım</th><th>Tarih</th><th style="text-align:right;">Karar</th></tr>
+              <tr><th>Gönderi &amp; Şablon</th><th>Skor</th><th>Durum / Geri Sayım</th><th>Kanallar</th><th>Tarih</th><th style="text-align:right;">Karar</th></tr>
             </thead>
-            <tbody id="ss-queue-tbody"><tr><td colspan="5" style="color:var(--text-3);">Yükleniyor...</td></tr></tbody>
+            <tbody id="ss-queue-tbody"><tr><td colspan="6" style="color:var(--text-3);">Yükleniyor...</td></tr></tbody>
           </table>
         </div>
       </div>
 
-      <!-- 44 Kurum Logosu Vitrini -->
+      <!-- 5. 44 KURUM LOGOSU VİTRİNİ -->
       <div class="card" style="margin-bottom:16px;">
         <div class="card-head">
           <div>
@@ -1113,19 +1186,20 @@
         <div id="ss-logos-showcase" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px;"></div>
       </div>
 
-      <!-- Meta Token Asistanı & Sosyal Medya Anahtar Kasası (Supabase system_settings) -->
+      <!-- 6. GÜVENLİK KALKANI, META TOKEN ASİSTANI & MANUEL İLAN -->
       <div class="grid-2-eq" style="margin-bottom:16px;">
         <div class="card">
           <div class="card-head">
             <div>
-              <div class="card-title">Meta Token Asistanı &amp; Sosyal Medya Anahtarları</div>
+              <div class="card-title">Güvenlik Kalkanı &amp; Sosyal Medya Anahtar Kasası</div>
               <div class="card-sub" id="ss-db-keys-summary">Veritabanı anahtar durumu yükleniyor...</div>
             </div>
             <a href="https://business.facebook.com/settings/system-users" target="_blank" rel="noopener noreferrer" class="btn-outline btn-sm">Süresiz System User ↗</a>
           </div>
+          <div id="ss-security-health-bar" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;"></div>
           <div class="field">
             <label for="ss-ig-tok-inp">Yeni Instagram / Meta Access Token (Boş bırakılırsa DB'deki mevcut korunur)</label>
-            <input type="password" id="ss-ig-tok-inp" class="input" placeholder="EAA... yeni token yapıştırın veya test edin">
+            <input type="password" id="ss-ig-tok-inp" class="input" placeholder="EAA... süresiz System User token yapıştırın veya test edin">
           </div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
             <div class="field"><label for="ss-ig-acc-inp">Instagram Account ID</label><input type="text" id="ss-ig-acc-inp" class="input"></div>
@@ -1136,17 +1210,17 @@
             <div class="field"><label for="ss-meta-appsec">Meta App Secret</label><input type="password" id="ss-meta-appsec" class="input" placeholder="Opsiyonel"></div>
           </div>
           <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;">
-            <div class="field"><label for="ss-tg-bot-inp">Yeni Telegram Bot Token</label><input type="password" id="ss-tg-bot-inp" class="input" placeholder="Mevcut DB korunur"></div>
+            <div class="field"><label for="ss-tg-bot-inp">Yeni Telegram Bot Token</label><input type="password" id="ss-tg-bot-inp" class="input" placeholder="BotFather yeni token"></div>
             <div class="field"><label for="ss-tg-ch-inp">Telegram Kanal ID</label><input type="text" id="ss-tg-ch-inp" class="input" placeholder="@kamupersonelrehberi"></div>
             <div class="field"><label for="ss-tg-adm-inp">Admin Önizleme Chat ID</label><input type="text" id="ss-tg-adm-inp" class="input" placeholder="Örn: 987654321"></div>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button class="btn-white btn-sm" onclick="window.KPRSocialStudio?.saveChannelSettings()">Anahtarları DB'ye Kaydet</button>
-            <button class="btn-outline btn-sm" onclick="window.KPRSocialStudio?.diagnoseAndDiscoverMeta()">Meta Token Teşhis &amp; ID Bul</button>
+            <button class="btn-outline btn-sm" onclick="window.KPRSocialStudio?.diagnoseAndDiscoverMeta()">Meta İzin &amp; ID Teşhis</button>
             <button class="btn-outline btn-sm" onclick="window.KPRSocialStudio?.exchangeMetaLongLivedToken()">60 Günlüğe Uzat</button>
-            <button class="btn-outline btn-sm" onclick="window.KPRSocialStudio?.testTelegramBot()">Telegram Test</button>
+            <button class="btn-outline btn-sm" onclick="window.KPRSocialStudio?.testAndCleanTelegramBot()">🛡️ TG Test &amp; Webhook Temizle</button>
           </div>
-          <p id="ss-meta-diag-out" style="margin-top:8px;font-size:12px;color:var(--text-2);line-height:1.5;"></p>
+          <p id="ss-meta-diag-out" style="margin-top:8px;font-size:12px;color:var(--text-2);line-height:1.55;"></p>
         </div>
 
         <!-- Manuel Resmi İlan Ekle -->
@@ -1154,7 +1228,7 @@
           <div class="card-head">
             <div>
               <div class="card-title">Manuel Resmi İlan Ekle</div>
-              <div class="card-sub">Streamlit olmadan hızlıca veritabanına doğrulanmış ilan ekleyin.</div>
+              <div class="card-sub">Streamlit olmadan hızlıca veritabanına doğrulanmış resmi ilan ekleyin.</div>
             </div>
           </div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
@@ -1655,7 +1729,11 @@
       const tbody = document.getElementById('gh-runs-tbody');
       try {
         const tok = localStorage.getItem('kpr_gh_token');
-        const headers = tok ? { Authorization: `Bearer ${tok}` } : {};
+        if (!tok) {
+          tbody.innerHTML = '<tr><td colspan="4" style="color:var(--text-3);">Repo gizli (Private) olduğu için canlı çalışma geçmişini görmek adına <button class="btn-outline btn-sm" style="margin-left:6px;" onclick="switchTabById(\'tab-system\')">GitHub PAT Bağla</button></td></tr>';
+          return;
+        }
+        const headers = { Authorization: `Bearer ${tok}`, Accept: 'application/vnd.github+json' };
         const r = await fetch(`https://api.github.com/repos/${GH_REPO}/actions/runs?per_page=8`, { headers });
         if (!r.ok) throw new Error('HTTP ' + r.status);
         const data = await r.json();
@@ -2413,7 +2491,13 @@
       window.KPRFirebase.consumeRedirectResult().catch(() => {});
       window.KPRFirebase.onAuthStateChanged(u => {
         ROBOT_ADMIN.fbUser = u || null;
-        if (sessionStorage.getItem('kpr_patron_auth')) fetchRobotAdminData();
+        if (sessionStorage.getItem('kpr_patron_auth')) {
+          fetchRobotAdminData();
+          if (window.KPRSocialStudio) {
+            window.KPRSocialStudio.updateSocialAuthBar();
+            window.KPRSocialStudio.loadQueue();
+          }
+        }
       });
     }
 
@@ -2422,6 +2506,6 @@
       initPanel();
     }
   </script>
-  <script src="/assets/js/social_studio_ui.js?v=1.0.0"></script>
+  <script src="/assets/js/social_studio_ui.js?v=3.0.0"></script>
 </body>
 </html>

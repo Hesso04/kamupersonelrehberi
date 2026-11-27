@@ -116,6 +116,40 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 
+# =============================================================================
+# GÜVENLİK KİLİDİ — ESKİ STREAMLIT PANELİ KALICI OLARAK KORUMA ALTINDA
+# =============================================================================
+# Bu eski Streamlit paneli artık emekliye ayrılmıştır. Tüm operasyon ve anahtar
+# yönetimi Firebase JWT + Supabase RLS korumalı Patron Panelindedir.
+import hashlib as _hashlib
+import os as _os
+
+_LEGACY_UNLOCK = _os.getenv("ENABLE_LEGACY_STREAMLIT", "").strip().lower() == "true"
+if not _LEGACY_UNLOCK:
+    st.error("🔒 Bu eski Streamlit yönetim paneli güvenlik politikası gereği devre dışı bırakılmıştır.")
+    st.info(
+        "Tüm sosyal medya stüdyosu, ilan/haber tarama ve anahtar yönetimi artık Firebase Yönetici "
+        "doğrulamalı **Patron Paneli** üzerinden çalışmaktadır:\n\n"
+        "👉 **https://kamupersonelrehberiniz.me/patron/**"
+    )
+    st.stop()
+
+_PATRON_U_HASH = "d9bf4c8f7292dd3faa9a1c0da0f9ca8116f0eca051ac775332692c70922f97b5"
+_PATRON_P_HASH = "e7c85779263d48cdad9fcc3704a218e156056b013fe8ab5d3c6f3c9ebe932315"
+if not st.session_state.get("_kpr_legacy_authed"):
+    st.warning("🔐 Yönetici Doğrulaması Gerekli")
+    _u_in = st.text_input("Kullanıcı Adı", key="_leg_u")
+    _p_in = st.text_input("Parola", type="password", key="_leg_p")
+    if st.button("Giriş Yap", type="primary"):
+        _uh = _hashlib.sha256(_u_in.strip().encode("utf-8")).hexdigest()
+        _ph = _hashlib.sha256(_p_in.strip().encode("utf-8")).hexdigest()
+        if _uh == _PATRON_U_HASH and _ph == _PATRON_P_HASH:
+            st.session_state["_kpr_legacy_authed"] = True
+            st.rerun()
+        else:
+            st.error("Hatalı yönetici bilgileri.")
+    st.stop()
+
 # Veritabanını başlat
 init_db()
 
