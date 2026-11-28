@@ -1,7 +1,7 @@
 {
   "meta": {
-    "generated_at": "2026-11-28T15:34:37.276299+00:00",
-    "total_news": 17
+    "generated_at": "2026-11-28T18:16:55.136600+00:00",
+    "total_news": 16
   },
   "news": [
     {
@@ -99,20 +99,6 @@
       "source_name": "ÇSGB Resmi Duyurular",
       "source_url": "https://www.csgb.gov.tr/duyurular/resmi-arabulucu-secimi-yapilacaktir-2026/",
       "publish_date": "2026-11-27T22:48:04.661649",
-      "publish_date_formatted": "27 Kasım 2026",
-      "is_verified": true
-    },
-    {
-      "id": 569,
-      "title": "🏠 TOKİ Başkanı M. Levent Sungur: “Şehirleri Sanatçı Edasıyla Dokuduk, Tarihi Röperleri Koruduk”",
-      "institution": "T.C. Çevre, Şehircilik ve İklim Değişikliği Bakanlığı (TOKİ)",
-      "category": "SOSYAL_HAK_TOKI",
-      "category_label": "📢 Resmi Açıklama",
-      "summary": "TOKİ resmi duyurusu: TOKİ Başkanı M. Levent Sungur: “Şehirleri Sanatçı Edasıyla Dokuduk, Tarihi Röperleri Koruduk”. Sosyal konut teslimleri, kura tarihleri ve başvuru süreci detayları.",
-      "content": "Toplu Konut İdaresi Başkanlığı (TOKİ) tarafından paylaşılan resmi kamu duyurusu: TOKİ Başkanı M. Levent Sungur: “Şehirleri Sanatçı Edasıyla Dokuduk, Tarihi Röperleri Koruduk”. Detaylar ve takvim toki.gov.tr adresinde ilan edilmiştir.",
-      "source_name": "TOKİ Haber Portalı",
-      "source_url": "https://www.toki.gov.tr/haber/toki-baskani-m-levent-sungur-sehirleri-sanatci-edasiyla-dokuduk-tarihi-roperleri-koruduk",
-      "publish_date": "2026-11-27T22:47:59.107137",
       "publish_date_formatted": "27 Kasım 2026",
       "is_verified": true
     },

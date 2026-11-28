@@ -197,11 +197,11 @@ class ScraperManager:
 
             source_stats.append({
                 "source_name": scraper.source_name,
-                "status": "error" if src_err else "ok",
+                "status": "error" if src_err else ("empty" if src_found == 0 else "ok"),
                 "found": src_found,
                 "added": src_added,
                 "duplicates": src_dups,
-                "error": src_err,
+                "error": src_err or ("Kaynak 0 ilan döndürdü (IP kısıtı veya boş liste)" if src_found == 0 else ""),
             })
 
         health_payload = {

@@ -136,16 +136,16 @@ def classify_visual_topic(title: str, institution: str = "", category: str = "")
     """Haber/rehber metnine göre (stock_theme, kapak_rozet_etiketi) döner."""
     hay = f"{title} {institution} {category}".lower()
 
-    if any(k in hay for k in ["toki", "konut", "kentsel", "anahtar teslim", "deprem konut", "sosyal konut"]):
-        return "konut_toki", "TOKİ & KONUT"
-    if any(k in hay for k in ["cop31", "iklim", "çevre", "orman", "tarım", "su ", "ekosistem"]):
-        return "iklim_cevre", "İKLİM & ÇEVRE"
-    if any(k in hay for k in ["kpss", "ösym", "tus", "yds", "ydts", "yks", "bursluluk", "sınav", "ekpss", "ales", "puan"]):
+    if any(k in hay for k in ["kpss", "ösym", "tus", "yds", "ydts", "yks", "bursluluk", "sınav", "ekpss", "ales", "puan", "hmgs", "dus", "eus"]):
         return "sinav_kpss", "KPSS & SINAV"
     if any(k in hay for k in ["meb", "millî eğitim", "milli eğitim", "okul", "öğrenci", "öğretmen", "pisa", "üniversite", "yök", "akademik"]):
         return "egitim", "EĞİTİM & MEB"
+    if any(k in hay for k in ["toki", "konut", "kentsel", "anahtar teslim", "deprem konut", "sosyal konut"]):
+        return "konut_toki", "TOKİ & KONUT"
     if any(k in hay for k in ["sağlık", "hastane", "doktor", "hemşire", "tıp"]):
         return "saglik", "SAĞLIK & KAMU"
+    if any(k in hay for k in ["cop31", "iklim", "çevre", "orman", "tarım", "su işleri", "su kaynak", "ekosistem"]):
+        return "iklim_cevre", "İKLİM & ÇEVRE"
     if any(k in hay for k in ["belediye", "zabıta", "itfaiye", "yerel yönetim", "mahalli"]):
         return "belediye_sehir", "YEREL YÖNETİM"
     if any(k in hay for k in ["bilişim", "yazılım", "dijital", "siber", "teknoloji"]):

@@ -1731,11 +1731,8 @@
       const tbody = document.getElementById('gh-runs-tbody');
       try {
         const tok = localStorage.getItem('kpr_gh_token');
-        if (!tok) {
-          tbody.innerHTML = '<tr><td colspan="4" style="color:var(--text-3);">Repo gizli (Private) olduğu için canlı çalışma geçmişini görmek adına <button class="btn-outline btn-sm" style="margin-left:6px;" onclick="switchTabById(\'tab-system\')">GitHub PAT Bağla</button></td></tr>';
-          return;
-        }
-        const headers = { Authorization: `Bearer ${tok}`, Accept: 'application/vnd.github+json' };
+        const headers = { Accept: 'application/vnd.github+json' };
+        if (tok) headers.Authorization = `Bearer ${tok}`;
         const r = await fetch(`https://api.github.com/repos/${GH_REPO}/actions/runs?per_page=8`, { headers });
         if (!r.ok) throw new Error('HTTP ' + r.status);
         const data = await r.json();

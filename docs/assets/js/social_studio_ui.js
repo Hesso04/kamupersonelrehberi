@@ -1050,15 +1050,19 @@
     const tbody = document.getElementById("ss-gh-runs-tbody");
     if (!tbody) return;
     const tok = localStorage.getItem("kpr_gh_token");
-    if (!tok) {
-      tbody.innerHTML = '<tr><td colspan="4" style="color:var(--text-3);">Repo gizli (Private) olduğu için canlı çalışma geçmişi ve tek tıkla manuel tarama için <button class="btn-outline btn-sm" style="margin-left:6px;" onclick="switchTabById(\'tab-system\')">GitHub PAT Bağla</button></td></tr>';
-      return;
-    }
+    const hdr = { Accept: "application/vnd.github+json" };
+    if (tok) hdr.Authorization = "Bearer " + tok;
     try {
       const r = await fetch(`https://api.github.com/repos/${GH_REPO}/actions/runs?per_page=6`, {
-        headers: { Authorization: "Bearer " + tok, Accept: "application/vnd.github+json" }
+        headers: hdr
       });
-      if (!r.ok) throw new Error("HTTP " + r.status);
+      if (!r.ok) {
+        if (!tok && (r.status === 404 || r.status === 403)) {
+          tbody.innerHTML = '<tr><td colspan="4" style="color:var(--text-3);">Canlı çalışma geçmişi ve tetikleme için <button class="btn-outline btn-sm" style="margin-left:6px;" onclick="switchTabById(\'tab-system\')">GitHub PAT Bağla</button></td></tr>';
+          return;
+        }
+        throw new Error("HTTP " + r.status);
+      }
       const data = await r.json();
       const runs = data.workflow_runs || [];
       let hasActive = false;
@@ -1072,7 +1076,7 @@
           .map(async (run) => {
             try {
               const jr = await fetch(`https://api.github.com/repos/${GH_REPO}/actions/runs/${run.id}/jobs`, {
-                headers: { Authorization: "Bearer " + tok, Accept: "application/vnd.github+json" }
+                headers: hdr
               });
               if (!jr.ok) return;
               const jd = await jr.json();

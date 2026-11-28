@@ -1,7 +1,7 @@
 {
   "meta": {
-    "generated_at": "2026-11-28T15:37:46.011877+00:00",
-    "total_approved": 17,
+    "generated_at": "2026-11-28T18:16:00.310777+00:00",
+    "total_approved": 15,
     "total_rejected": 0
   },
   "articles": [
@@ -74,7 +74,7 @@
       "headline": "Öğretmenlerin il içi isteğe bağlı yer değiştirme duyurusu yayımlandı",
       "institution": "Anadolu Ajansı",
       "category": "RESMI_HABER",
-      "category_label": "İKLİM & ÇEVRE",
+      "category_label": "EĞİTİM & MEB",
       "publish_date": "2026-11-19T14:58:53.342101",
       "publish_date_formatted": "19 Kasım 2026",
       "source_name": "Anadolu Ajansı — Eğitim & Kariyer",
@@ -150,48 +150,6 @@
       "cover_credit": "Kamu Personel Rehberi Stok Görsel Kütüphanesi — SAVUNMA & ENERJİ",
       "generated_by": "nvidia_nemotron_550b_agent",
       "word_count": 405,
-      "reading_time_min": 2
-    },
-    {
-      "id": 569,
-      "slug": "toki-baskani-sungur-sehirleri-sanatci-edasiyla-dokuduk-tarihi-roperleri",
-      "headline": "TOKİ Başkanı Sungur: Şehirleri Sanatçı Edasıyla Dokuduk, Tarihi Röperleri Koruduk",
-      "institution": "T.C. Çevre, Şehircilik ve İklim Değişikliği Bakanlığı (TOKİ)",
-      "category": "SOSYAL_HAK_TOKI",
-      "category_label": "TOKİ & KONUT",
-      "publish_date": "2026-11-27T22:47:59.107137",
-      "publish_date_formatted": "27 Kasım 2026",
-      "source_name": "TOKİ Haber Portalı",
-      "source_url": "https://www.toki.gov.tr/haber/toki-baskani-m-levent-sungur-sehirleri-sanatci-edasiyla-dokuduk-tarihi-roperleri-koruduk",
-      "meta_description": "T.C. Çevre, Şehircilik ve İklim Değişikliği Bakanlığı bünyesindeki Toplu Konut İdaresi (TOKİ) Başkanı M. Levent Sungur, COP31 İklim Zirvesi’nde 6 Şubat deprem",
-      "excerpt": "T.C. Çevre, Şehircilik ve İklim Değişikliği Bakanlığı bünyesindeki Toplu Konut İdaresi (TOKİ) Başkanı M. Levent Sungur, COP31 İklim Zirvesi’nde 6 Şubat depremleri sonrası yürütülen yeniden inşa sürecinin stratejik çerçev",
-      "body_html": "<h2>Bütüncül Yaklaşımla Dirençli Şehirler Vizyonu</h2>\n<p>T.C. Çevre, Şehircilik ve İklim Değişikliği Bakanlığı bünyesindeki Toplu Konut İdaresi (TOKİ) Başkanı M. Levent Sungur, COP31 İklim Zirvesi’nde 6 Şubat depremleri sonrası yürütülen yeniden inşa sürecinin stratejik çerçevesini açıkladı. Sungur, afet sonrası süreçte yalnızca konut üretiminin yetersiz kaldığını, şehirlerin altyapıdan üstyapıya, tarihi kimliğinden iklim direncine kadar bütün bileşenleriyle ele alınmasının zorunlu hale geldiğini vurguladı. Başkan Sungur’un ifadesiyle; \"Şehirleri sanatçı edasıyla dokuduk, tarihi röperleri koruduk\" anlayışıyla hareket edilen süreçte, 455 bin hak sahibi için konut, ticari üniteler ve iş yerlerinin planlı bir tempoda teslim edildiği kaydedildi.</p>\n\n<h2>Hızlı ve Planlı Yeniden İnşa Süreci</h2>\n<p>Depremlerin 20. gününde ilk ihalelerin yapıldığını, 45. günde ise temellerin atıldığını belirten Sungur, sürecin \"bütüncül bir anlayışla\" yönetildiğini aktardı. Yıkılan yapıların yerine sadece konut koymanın şehirleri ayağa kaldırmayacağını savunan TOKİ Başkanı, ulaşım, su yönetimi, enerji bağlantıları ve kentsel dokunun bir bütün olarak planlandığını ifade etti. Bu kapsamda şehrin \"eski kimliğinin\" korunması, tarihi röperlerin ve toplumsal hafızanın yeni yapılarla bütünleştirilmesi esas alındı.</p>\n\n<h2>İklim Değişikliği ve Afet Dayanıklılığı Odaklı Tasarım</h2>\n<p>Sungur, yeni şehir tasarımlarının sadece deprem direncini değil, iklim değişikliğinin tetiklediği sel, heyelan ve aşırı ısıl dalgalar gibi risklere de karşı dayanıklı olacak şekilde kurgulandığını belirtti. Artan sıklıkta ve şiddette gerçekleşen afet senaryolarına karşı, altyapı sistemlerinin (yağmur suyu, atık su, enerji) entegre bir yönetim stratejisiyle inşa edildiği kaydedildi. Bu yaklaşım, kentlerin \"dirençli şehir\" standartlarında hayata geçirilmesini hedefliyor.</p>\n\n<h2>Sürdürülebilir Su Yönetimi ve Peyzaj Stratejileri</h2>\n<p>İklim krizine karşı su tasarrufu uygulamalarının bir zorunluluk haline geldiğine dikkat çeken Sungur, projelere entegre edilen somut çözümleri sıraladı. Uygulamalar; çatı sularının toplanıp filtrasyon sonrası tuvalet ve bahçe sulamasında değerlendirilmesi, çevre sularının geri kazanımı ve az su tüketen peyzaj bitkilerinin tercih edilmesini kapsıyor. Bu entegre su yönetimi modeli, hem çevresel sürdürülebilirliği hem de uzun vadeli işletme maliyetlerindeki ekonomik kazancı hedefliyor.</p>\n\n<h2>Öne Çıkan Stratejik Yaklaşımlar</h2>\n<ul>\n  <li><strong>Bütüncül Planlama:</strong> Konutun ötesinde ulaşım, altyapı, enerji ve tarihi dokuyu içeren entegre şehir modelleri.</li>\n  <li><strong>Tarihi Kimlik Koruma:</strong> \"Yeni şehir değil, eski şehir\" felsefesiyle röperler ve toplumsal hafıza unsurlarının yeni yapılarla bütünleştirilmesi.</li>\n  <li><strong>Çoklu Afet Dayanıklılığı:</strong> Yalnızca depreme değil, iklim değişikliğine bağlı tüm afet risklerine (sel, heyelan, kuraklık) karşı dirençli tasarım.</li>\n  <li><strong>Suların Döngüsel Kullanımı:</strong> Çatı ve çevre sularının filtrasyonla geri kazanımı, gri su sistemleri ve xeriscape (az sulu peyzaj) uygulamaları.</li>\n  <li><strong>Hızlı Teslimat Kapasitesi:</strong> Depremden 20. günde ihale, 45. günde temel atımı ile 455 bin hak sahibine yönelik üretimin gerçekleştirilmesi.</li>\n</ul>",
-      "cover_image": "/assets/img/covers/toki-baskani-sungur-sehirleri-sanatci-edasiyla-dokuduk-tarihi-roperleri.webp",
-      "cover_alt": "TOKİ Başkanı Sungur: Şehirleri Sanatçı Edasıyla Dokuduk, Tarihi Röperleri Koruduk — T.C. Çevre, Şehircilik ve İklim Değişikliği Bakanlığı (TOKİ)",
-      "cover_credit": "Kamu Personel Rehberi Stok Görsel Kütüphanesi — TOKİ & KONUT",
-      "generated_by": "nvidia_nemotron_550b_agent",
-      "word_count": 379,
-      "reading_time_min": 2
-    },
-    {
-      "id": 532,
-      "slug": "toki-baskan-yardimcisi-direnc-deprem-sonrasi-konut-teslimatlarini",
-      "headline": "TOKİ Başkan Yardımcısı Direnç deprem sonrası konut teslimatlarını açıkladı",
-      "institution": "T.C. Çevre, Şehircilik ve İklim Değişikliği Bakanlığı (TOKİ)",
-      "category": "SOSYAL_HAK_TOKI",
-      "category_label": "TOKİ & KONUT",
-      "publish_date": "2026-11-23T16:56:30.346348",
-      "publish_date_formatted": "23 Kasım 2026",
-      "source_name": "TOKİ Haber Portalı",
-      "source_url": "https://www.toki.gov.tr/haber/toki-baskan-yardimcisi-osman-direnc-asrin-felaketi-sonrasi-yapilan-calismalari-anlatti",
-      "meta_description": "T.C. Çevre, Şehircilik ve İklim Değişikliği Bakanlığı bünyesinde faaliyet gösteren Toplu Konut İdaresi Başkanlığı (TOKİ) Başkan Yardımcısı Osman Direnç, 6 Şub",
-      "excerpt": "T.C. Çevre, Şehircilik ve İklim Değişikliği Bakanlığı bünyesinde faaliyet gösteren Toplu Konut İdaresi Başkanlığı (TOKİ) Başkan Yardımcısı Osman Direnç, 6 Şubat 2023 tarihli Kahramanmaraş merkezli deprem felaketi sonrası",
-      "body_html": "<h2>TOKİ'den deprem bölgesi konut teslimatı ve kura takvimi açıklaması</h2>\n<p>T.C. Çevre, Şehircilik ve İklim Değişikliği Bakanlığı bünyesinde faaliyet gösteren Toplu Konut İdaresi Başkanlığı (TOKİ) Başkan Yardımcısı Osman Direnç, 6 Şubat 2023 tarihli Kahramanmaraş merkezli deprem felaketi sonrası başlatılan konut inşaat ve teslimat süreçlerine ilişkin güncel verileri paylaştı. Direnç, etkilenen on bir ilde hayata geçirilen acil konut, kentsel dönüşüm ve sosyal konut projelerinin fiziksel gerçekleşme oranlarının hızla arttığını belirterek, vatandaşların en kısa sürede evlerine kavuşturulması için yürütülen çalışmaların transparan bir şekilde yürüdüğünü vurguladı.</p>\n\n<h2>Sosyal konut kuraları ve başvuru şartları netleştirildi</h2>\n<p>Başkan Yardımcısı Direnç, deprem bölgesi dışında da sürdürülen sosyal konut projeleri için kura tarihlerinin ve başvuru süreçlerinin net bir takvime bağlandığını aktardı. TOKİ'nin resmi duyurusuna göre; projelere başvuru yapmak isteyen vatandaşların, ilan tarihleri takip edilerek e-Devlet kapısı veya TOKİ resmi internet adresi üzerinden elektronik ortamda başvuru gerçekleştirmeleri gerekiyor. Başvuru şartlarında; ilgili ilde ikamet etmek, aile başına bir konut hakkı kullanmamak ve gelir sınırları içinde olmak gibi mevcut mevzuat hükümlerinin aynen korunduğu, herhangi bir esnekletirme veya ek kriter getirilmediği hatırlatıldı.</p>\n\n<h2>Teslimat süreçlerinde şeffaflık ve denetim öne çıkıyor</h2>\n<p>TOKİ yetkilileri, inşaat sürecindeki kalite standartlarının denetiminin ve teslimat öncesi yapısal kontrollerin kesintisiz sürdüğünü kaydetti. Özellikle deprem bölgesinde teslimata hazırlanan konutlarda, deprem yönetmeliğine uygunluk, yalıtım kalitesi ve tesisat tamamlanması gibi kriterlerin bağımsız denetim firmaları tarafından doğrulandığı belirtildi. Vatandaşların teslim alacakları konutlarda herhangi bir eksiklik tespit etmeleri durumunda, TOKİ'nin müracaat kanalları üzerinden bildirim yapabilecekleri ve bu süreçlerin hızla sonuçlandırılacağı ifade edildi.</p>\n\n<h2>Adım adım başvuru ve takip süreci</h2>\n<ul>\n  <li>TOKİ resmi web sitesi ve e-Devlet üzerinden güncel ilanların takip edilmesi</li>\n  <li>İlanlarda belirtilen başvuru tarihleri içinde elektronik başvuru yapılması</li>\n  <li>Kura sonuçlarının resmi kanallarda ilan edilmesi ve yerleşim listelerinin açıklanması</li>\n  <li>Hak kazanan adayların belge teslimi ve sözleşme imzalama işlemlerinin tamamlanması</li>\n  <li>Konut teslimatında resmi tutanak düzenlenmesi ve anahtar teslimi</li>\n</ul>\n\n<h2>Mevzuat çerçevesinde haklar koruma altındadır</h2>\n<p>TOKİ Başkan Yardımcısı Osman Direnç, yürütülen tüm süreçlerin 5543 sayılı Toplu Konut İdaresi Başkanlığı Kanunu, 6306 sayılı Kentsel Dönüşüm Kanunu ve ilgili yönetmelikler çerçevesinde işlediğini vurguladı. Direnç, adayların haklarının mevzuat güvencesi altındadır ve herhangi bir aracıya veya özel sektör kuruluşuna ihtiyaç duyulmadan resmi kanallar üzerinden işlemlerin gerçekleştirilebileceğini tekrar hatırlattı. Kurum, vatandaşları yanıltıcı bilgilere karşı uyararak yalnızca resmi TOKİ kanallarından edinilen bilgilerin geçerli olacağını bildirdi.</p>",
-      "cover_image": "/assets/img/covers/toki-baskan-yardimcisi-direnc-deprem-sonrasi-konut-teslimatlarini.webp",
-      "cover_alt": "TOKİ Başkan Yardımcısı Direnç deprem sonrası konut teslimatlarını açıkladı — T.C. Çevre, Şehircilik ve İklim Değişikliği Bakanlığı (TOKİ)",
-      "cover_credit": "Kamu Personel Rehberi Stok Görsel Kütüphanesi — TOKİ & KONUT",
-      "generated_by": "nvidia_nemotron_550b_agent",
-      "word_count": 357,
       "reading_time_min": 2
     },
     {

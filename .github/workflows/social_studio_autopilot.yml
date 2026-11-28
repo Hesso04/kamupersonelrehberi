@@ -48,6 +48,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: kpr-repo-writer
+  cancel-in-progress: false
+
 jobs:
   social-studio-run:
     runs-on: ubuntu-latest
@@ -130,7 +134,7 @@ jobs:
         run: |
           git config --global user.name "KamuBot SocialStudio"
           git config --global user.email "bot@kamupersonelrehberi.com"
-          git add website/assets/img/social_queue/ docs/assets/img/social_queue/ website/assets/img/social_samples/ docs/assets/img/social_samples/ website/data/institution_logos.json docs/data/institution_logos.json data/processed_ig_comments.json data/processed_ig_post_users.json data/ig_post_job_map.json data/ig_comment_actions.json || true
+          git add website/assets/img/social_queue/ docs/assets/img/social_queue/ website/assets/img/social_samples/ docs/assets/img/social_samples/ website/data/institution_logos.json docs/data/institution_logos.json || true
           if git diff --staged --quiet; then
             echo "Yeni sosyal medya değişikliği yok."
           else

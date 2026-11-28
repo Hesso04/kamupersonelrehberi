@@ -115,6 +115,9 @@ BLACKLIST_KEYWORDS = [
     "anahtar teslim",
     "teslim ediliyor",
     "hak sahiplerine teslim",
+    "sanatçı edasıyla",
+    "tarihi röper",
+    "konut teslimatlarını açıkladı",
 ]
 
 # 2. BEYAZ LİSTE / YÜKSEK İLGİ ANAHTARLARI (Kitlenin en çok etkileşim verdiği konular)
