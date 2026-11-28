@@ -3,7 +3,7 @@ from datetime import datetime, timedelta
 import requests
 from loguru import logger
 
-from .base import BaseScraper, ScrapedJob
+from .base import BaseScraper, ScrapedJob, clean_scraped_text, extract_institution_from_title
 
 
 class IlanGovTrScraper(BaseScraper):
@@ -57,7 +57,7 @@ class IlanGovTrScraper(BaseScraper):
             logger.info(f"Resmi Kamu İlan Portalı üzerinden {len(items)} adet doğrulanmış ilan çekildi.")
 
             for item in items:
-                title = (item.get("title") or "").strip()
+                title = clean_scraped_text(item.get("title"))
                 if not title:
                     continue
 
@@ -65,15 +65,19 @@ class IlanGovTrScraper(BaseScraper):
                 slug = item.get("slugifyTitle") or item.get("slug") or ""
                 ad_url = f"https://www.ilan.gov.tr/ilan/{ad_id}/{slug}" if ad_id else "https://www.ilan.gov.tr/"
 
-                institution = (item.get("advertiserName") or "").strip() or "Kamu Kurumu"
-                city = item.get("addressCityName") or ""
-                
+                raw_inst = clean_scraped_text(item.get("advertiserName"))
+                if not raw_inst or raw_inst in ("Kamu Kurumu", "T.C. Kamu Kurumu"):
+                    institution = extract_institution_from_title(title)
+                else:
+                    institution = extract_institution_from_title(raw_inst, fallback=raw_inst)
+                city = clean_scraped_text(item.get("addressCityName"))
+
                 # Tarih ayrıştırma
                 pub_date = None
                 pub_date_str = item.get("publishStartDate")
                 if pub_date_str:
                     try:
-                        pub_date = datetime.fromisoformat(pub_date_str.replace("Z", "+00:00"))
+                        pub_date = datetime.fromisoformat(pub_date_str.replace("Z", "+00:00")).replace(tzinfo=None)
                     except Exception:
                         pass
 
@@ -86,21 +90,22 @@ class IlanGovTrScraper(BaseScraper):
                 )
 
                 # Son başvuru tarihi: Resmi İlanlarda genel kural 15 günlük başvuru süresidir
-                app_end = (pub_date.replace(tzinfo=None) if pub_date else datetime.now()) + timedelta(days=15)
+                app_end = (pub_date if pub_date else datetime.now()) + timedelta(days=15)
 
                 from core.quota_validator import extract_verified_quota
                 quota_info = extract_verified_quota(title, raw_content)
 
                 job = ScrapedJob(
-                    title=title,
+                    title=title[:340],
                     source_name=self.source_name,
                     source_url=ad_url,
-                    institution=institution,
-                    position=title,
+                    institution=institution[:240],
+                    position=title[:290],
                     total_positions=quota_info["quota"],
                     official_doc_url=ad_url,
                     raw_content=raw_content,
                     publish_date=pub_date,
+                    application_start_date=pub_date,
                     application_end_date=app_end,
                     is_verified=True
                 )

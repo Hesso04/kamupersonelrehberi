@@ -5,7 +5,7 @@ from urllib.parse import urljoin
 from bs4 import BeautifulSoup
 from loguru import logger
 
-from .base import BaseScraper, ScrapedJob
+from .base import BaseScraper, ScrapedJob, clean_scraped_text, extract_institution_from_title
 
 
 class ResmiGazeteScraper(BaseScraper):
@@ -80,9 +80,8 @@ class ResmiGazeteScraper(BaseScraper):
                 # İlan PDF veya detay bağlantılarını bul
                 links = soup.find_all("a", href=True)
                 for a in links:
-                    text = a.get_text(separator=" ", strip=True)
-                    text_clean = " ".join(text.split())
-                    text_lower = text_clean.lower()
+                    text_clean = clean_scraped_text(a.get_text(separator=" ", strip=True))
+                    text_lower = text_clean.replace("İ", "i").replace("I", "ı").lower().replace("\u0307", "")
 
                     # İlan anahtar kelimelerinden birini içeriyor mu veya PDF mi?
                     href = a["href"].strip()
@@ -91,20 +90,13 @@ class ResmiGazeteScraper(BaseScraper):
 
                     full_url = urljoin(issue_url, href)
 
-                    # Kurum adını başlıktan akıllıca ayıkla
-                    institution = "T.C. Resmi Kurumu"
-                    m_inst = re.search(r"^(.+?(?:BAŞKANLIĞINDAN|REKTÖRLÜĞÜNDEN|BAKANLIĞINDAN|GENEL MÜDÜRLÜĞÜNDEN|KOMUTANLIĞINDAN|MÜDÜRLÜĞÜNDEN)):?", text_clean, re.IGNORECASE)
-                    if m_inst:
-                        institution = m_inst.group(1).rstrip(":").strip()
-                    elif ":" in text_clean:
-                        parts = text_clean.split(":", 1)
-                        if len(parts[0]) < 80:
-                            institution = parts[0].strip()
-
                     # Başlık metnini düzenle
-                    clean_title = text_clean.rstrip(":")
+                    clean_title = clean_scraped_text(text_clean.rstrip(":"))
                     if not clean_title or len(clean_title) < 5:
                         continue
+
+                    # Kurum adını başlıktan akıllıca ayıkla ve -ndan/-nden eklerini temizle
+                    institution = extract_institution_from_title(clean_title, fallback="T.C. Resmi Kurumu")
 
                     # İlanın başvuru süresi Resmi Gazete'de genel kural olarak 15 gündür
                     app_end_date = target_date + timedelta(days=15)
@@ -117,16 +109,20 @@ class ResmiGazeteScraper(BaseScraper):
                         f"Resmi Gazete Sayısı: {date_str}-4"
                     )
 
+                    from core.quota_validator import extract_verified_quota
+                    quota_info = extract_verified_quota(clean_title, raw_content)
+
                     job = ScrapedJob(
                         title=clean_title[:340],
                         source_name=self.source_name,
                         source_url=full_url,
                         institution=institution[:240],
                         position=clean_title[:290],
-                        total_positions=1,
+                        total_positions=quota_info["quota"],
                         official_doc_url=full_url,
                         raw_content=raw_content,
                         publish_date=target_date,
+                        application_start_date=target_date,
                         application_end_date=app_end_date,
                         is_verified=True
                     )

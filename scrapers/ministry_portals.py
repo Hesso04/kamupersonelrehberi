@@ -13,7 +13,7 @@ from typing import List
 from bs4 import BeautifulSoup
 from loguru import logger
 
-from .base import BaseScraper, ScrapedJob
+from .base import BaseScraper, ScrapedJob, clean_scraped_text
 
 
 HIRING_KEYWORDS = (
@@ -58,10 +58,10 @@ class BakanlikPersonelScraper(BaseScraper):
                 soup = BeautifulSoup(resp.text, "html.parser")
                 portal_count = 0
                 for a in soup.find_all("a", href=True):
-                    txt = re.sub(r"\s+", " ", a.get_text(" ", strip=True)).strip()
+                    txt = clean_scraped_text(a.get_text(" ", strip=True))
                     if len(txt) < 26 or len(txt) > 260:
                         continue
-                    low = txt.lower().replace("İ", "i").replace("I", "ı")
+                    low = txt.replace("İ", "i").replace("I", "ı").lower().replace("\u0307", "")
                     if not any(kw in low for kw in HIRING_KEYWORDS):
                         continue
                     if any(bad in low for bad in RESULT_EXCLUDE_KEYWORDS):
@@ -81,15 +81,20 @@ class BakanlikPersonelScraper(BaseScraper):
                     if not self.is_official_source(full_url):
                         full_url = url
 
+                    raw_content = f"Kurum: {inst_name}\nResmi Duyuru: {txt}\nKaynak: {full_url}"
+                    from core.quota_validator import extract_verified_quota
+                    quota_info = extract_verified_quota(txt, raw_content)
+
                     jobs.append(ScrapedJob(
-                        title=f"{inst_name} — {txt[:220]}",
+                        title=clean_scraped_text(f"{inst_name} — {txt[:220]}"),
                         source_name=self.source_name,
                         source_url=full_url,
-                        institution=inst_name,
+                        institution=clean_scraped_text(inst_name),
                         position="Sözleşmeli / Kadrolu Personel",
-                        total_positions=1,
-                        raw_content=f"Kurum: {inst_name}\nResmi Duyuru: {txt}\nKaynak: {full_url}",
+                        total_positions=quota_info["quota"],
+                        raw_content=raw_content,
                         publish_date=now,
+                        application_start_date=now,
                         application_end_date=now + timedelta(days=15),
                         is_verified=True,
                     ))
@@ -121,10 +126,10 @@ class OsymMerkeziAtamaScraper(BaseScraper):
             soup = BeautifulSoup(resp.text, "html.parser")
             seen = set()
             for a in soup.find_all("a", href=True):
-                txt = re.sub(r"\s+", " ", a.get_text(" ", strip=True)).strip()
+                txt = clean_scraped_text(a.get_text(" ", strip=True))
                 if len(txt) < 24 or len(txt) > 240:
                     continue
-                low = txt.lower().replace("İ", "i").replace("I", "ı")
+                low = txt.replace("İ", "i").replace("I", "ı").lower().replace("\u0307", "")
                 if not any(kw in low for kw in self.OSYM_HIRING_HINTS):
                     continue
                 if any(bad in low for bad in RESULT_EXCLUDE_KEYWORDS):
@@ -138,15 +143,20 @@ class OsymMerkeziAtamaScraper(BaseScraper):
                 if not self.is_official_source(full_url):
                     full_url = url
 
+                raw_content = f"ÖSYM Merkezi Atama & Tercih Duyurusu: {txt}\nKaynak: {full_url}"
+                from core.quota_validator import extract_verified_quota
+                quota_info = extract_verified_quota(txt, raw_content)
+
                 jobs.append(ScrapedJob(
                     title=txt[:280],
                     source_name=self.source_name,
                     source_url=full_url,
                     institution="ÖSYM Başkanlığı",
                     position="Merkezi Yerleştirme / Tercih Kılavuzu",
-                    total_positions=1,
-                    raw_content=f"ÖSYM Merkezi Atama & Tercih Duyurusu: {txt}\nKaynak: {full_url}",
+                    total_positions=quota_info["quota"],
+                    raw_content=raw_content,
                     publish_date=now,
+                    application_start_date=now,
                     application_end_date=now + timedelta(days=12),
                     is_verified=True,
                 ))

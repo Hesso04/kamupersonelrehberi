@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-11-28T15:33:33.219071Z",
+  "generated_at": "2026-11-28T19:41:18.365408Z",
   "total_sources": 8,
   "sources": [
     {
       "source_name": "SBB Kamu İlan",
       "status": "ok",
-      "found": 0,
+      "found": 135,
       "added": 0,
-      "duplicates": 0,
+      "duplicates": 134,
       "error": ""
     },
     {
@@ -45,9 +45,9 @@
     {
       "source_name": "Yerel Yönetimler & ÇSB",
       "status": "ok",
-      "found": 0,
+      "found": 7,
       "added": 0,
-      "duplicates": 0,
+      "duplicates": 7,
       "error": ""
     },
     {

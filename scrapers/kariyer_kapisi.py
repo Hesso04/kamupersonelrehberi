@@ -1,11 +1,11 @@
 from typing import List
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from bs4 import BeautifulSoup
 import requests
 from loguru import logger
 
-from .base import BaseScraper, ScrapedJob
+from .base import BaseScraper, ScrapedJob, clean_scraped_text, extract_institution_from_title
 
 
 class KariyerKapisiScraper(BaseScraper):
@@ -36,31 +36,37 @@ class KariyerKapisiScraper(BaseScraper):
             logger.info(f"Kariyer Kapısı üzerinden toplam {len(items)} adet ham kayıt okundu.")
 
             for it in items:
-                raw_title = it.find("title").text.strip() if it.find("title") else ""
-                link = it.find("link").text.strip() if it.find("link") else ""
-                desc = it.find("description").text.strip() if it.find("description") else ""
-                pub_date_str = it.find("pubDate").text.strip() if it.find("pubDate") else ""
-                category = it.find("category").text.strip() if it.find("category") else ""
+                raw_title = clean_scraped_text(it.find("title").text) if it.find("title") else ""
+                link = clean_scraped_text(it.find("link").text) if it.find("link") else ""
+                desc = clean_scraped_text(it.find("description").text) if it.find("description") else ""
+                pub_date_str = clean_scraped_text(it.find("pubDate").text) if it.find("pubDate") else ""
+                category = clean_scraped_text(it.find("category").text) if it.find("category") else ""
 
                 if not raw_title or not link:
                     continue
 
                 # Kurum içi 'Görevde Yükselme ve Unvan Değişikliği' ilanlarını ele (Adayları yanıltmamak için)
-                if "görevde yükselme" in category.lower() or "unvan değişikliği" in category.lower():
+                cat_low = category.replace("İ", "i").replace("I", "ı").lower()
+                if "görevde yükselme" in cat_low or "unvan değişikliği" in cat_low:
                     continue
 
                 # Kurum ve pozisyon ayrıştırma (genellikle "KURUM ADI - KADRO DETAYI" şeklinde)
-                institution = "T.C. Kamu Kurumu"
+                institution = extract_institution_from_title(raw_title)
                 position = raw_title
                 if " - " in raw_title:
                     parts = raw_title.split(" - ", 1)
-                    institution = parts[0].strip()
-                    position = parts[1].strip()
+                    head_inst = clean_scraped_text(parts[0])
+                    if head_inst:
+                        institution = extract_institution_from_title(head_inst, fallback=head_inst)
+                    position = clean_scraped_text(parts[1]) or raw_title
 
                 pub_date = None
                 if pub_date_str:
                     try:
-                        pub_date = parsedate_to_datetime(pub_date_str)
+                        parsed_dt = parsedate_to_datetime(pub_date_str)
+                        if parsed_dt.tzinfo is not None:
+                            parsed_dt = parsed_dt.astimezone(timezone.utc).replace(tzinfo=None)
+                        pub_date = parsed_dt
                     except Exception:
                         pass
 
@@ -73,6 +79,9 @@ class KariyerKapisiScraper(BaseScraper):
                     f"Portal: Kariyer Kapısı (CBİKO)"
                 )
 
+                from core.quota_validator import extract_verified_quota
+                quota_info = extract_verified_quota(raw_title, raw_content)
+
                 # Resmi alım ilanlarında başvuru süresi yasal olarak açılıştan itibaren en az 15 gündür
                 calc_pub_date = pub_date or datetime.utcnow()
                 calc_end_date = calc_pub_date + timedelta(days=15)
@@ -83,10 +92,11 @@ class KariyerKapisiScraper(BaseScraper):
                     source_url=link,
                     institution=institution[:240],
                     position=position[:290],
-                    total_positions=1,
+                    total_positions=quota_info["quota"],
                     official_doc_url=link,
                     raw_content=raw_content,
                     publish_date=calc_pub_date,
+                    application_start_date=calc_pub_date,
                     application_end_date=calc_end_date,
                     is_verified=True
                 )

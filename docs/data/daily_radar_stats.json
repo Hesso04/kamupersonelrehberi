@@ -1,18 +1,18 @@
 {
-  "generated_at": "2026-11-28T18:16:49.743067+00:00",
-  "total_open_jobs": 284,
-  "total_open_quotas": 13218,
+  "generated_at": "2026-11-28T19:42:11.882192+00:00",
+  "total_open_jobs": 275,
+  "total_open_quotas": 12040,
   "education_distribution": {
-    "lisans": 271,
-    "onlisans": 148,
+    "lisans": 262,
+    "onlisans": 141,
     "ortaogretim": 12
   },
   "score_band_distribution": {
     "KPSS_SIZ": 11,
     "60_69": 19,
-    "70_79": 55,
+    "70_79": 53,
     "80_PLUS": 0,
-    "BELIRTILMEMIS": 199
+    "BELIRTILMEMIS": 192
   },
   "top_dept_codes": [
     [
@@ -45,10 +45,6 @@
     ],
     [
       "4177",
-      1
-    ],
-    [
-      "4148",
       1
     ],
     [
@@ -90,13 +86,6 @@
       "end_date_str": "11 Aralık 2026"
     },
     {
-      "id": 1646,
-      "institution": "İÇİŞLERİ BAKANLIĞI",
-      "title": "İçişleri Bakanlığı 1170 Sözleşmeli Personel Alım İlanı",
-      "quota_display": "1.170 Kişi",
-      "end_date_str": "07 Aralık 2026"
-    },
-    {
       "id": 1583,
       "institution": "ADLİ TIP KURUMU BAŞKANLIĞI",
       "title": "ADLİ TIP KURUMU BAŞKANLIĞI - 181 SÖZLEŞMELİ PERSONEL ALACAK",
@@ -109,6 +98,13 @@
       "title": "İZMİR BÜYÜKŞEHİR BELEDİYE BAŞKANLIĞI - 90 ZABITA MEMURU ALACAK",
       "quota_display": "90 Kişi",
       "end_date_str": "04 Aralık 2026"
+    },
+    {
+      "id": 1530,
+      "institution": "ATATÜRK ÜNİVERSİTESİ",
+      "title": "ATATÜRK ÜNİVERSİTESİ - 70 ÖĞRETİM ÜYESİ ALACAK",
+      "quota_display": "70 Kişi",
+      "end_date_str": "30 Kasım 2026"
     }
   ],
   "member_aggregate": {

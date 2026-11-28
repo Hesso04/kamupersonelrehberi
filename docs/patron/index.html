@@ -1012,6 +1012,35 @@
         </div>
       </div>
 
+      <!-- 1B. SOSYAL STÜDYO & HAVUZ ÖZET KPI ŞERİDİ -->
+      <div id="ss-kpi-strip" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:12px;margin-bottom:16px;">
+        <div class="kpi">
+          <span class="kpi-label">Kuyrukta Onay Bekleyen</span>
+          <div class="kpi-val" id="ss-kpi-pending-val">-</div>
+          <div class="kpi-foot" id="ss-kpi-pending-sub">0 İlan • 0 Haber</div>
+        </div>
+        <div class="kpi">
+          <span class="kpi-label">Onaylı (Yayına Hazır)</span>
+          <div class="kpi-val" id="ss-kpi-approved-val">-</div>
+          <div class="kpi-foot" id="ss-kpi-approved-sub">0 İlan • 0 Haber</div>
+        </div>
+        <div class="kpi">
+          <span class="kpi-label">Yayın / Durak / Hata</span>
+          <div class="kpi-val" id="ss-kpi-pub-val">-</div>
+          <div class="kpi-foot" id="ss-kpi-pub-sub">0 Duraklatıldı • 0 Hata</div>
+        </div>
+        <div class="kpi">
+          <span class="kpi-label">Çekilen İlan Havuzu</span>
+          <div class="kpi-val" id="ss-kpi-pool-val">-</div>
+          <div class="kpi-foot" id="ss-kpi-pool-sub">- Henüz Paylaşılmamış</div>
+        </div>
+        <div class="kpi">
+          <span class="kpi-label">Haber &amp; Kaynak Sağlığı</span>
+          <div class="kpi-val" id="ss-kpi-health-val" style="font-size:19px;line-height:1.25;">- AI / - Ham</div>
+          <div class="kpi-foot" id="ss-kpi-health-sub">İlan: -/8 ✓ • Haber: -/- ✓</div>
+        </div>
+      </div>
+
       <!-- 2. MANUEL TARAMA & BULUT OPERASYON KOMUTA MERKEZİ -->
       <div class="card" style="margin-bottom:16px;">
         <div class="card-head">
@@ -1041,8 +1070,98 @@
         </div>
       </div>
 
+      <!-- 2B. ÇEKİLEN VERİLER GEZGİNİ (TARİHE GÖRE SIRALI İLAN & HABER HAVUZU) -->
+      <div class="card" id="ss-explorer-card" style="margin-bottom:16px;">
+        <div class="card-head">
+          <div>
+            <div class="card-title">Çekilen İlan &amp; Haber Havuzu (Tarihe Göre Sıralı)</div>
+            <div class="card-sub">Tüm resmi kaynaklardan çekilen açık ilanlar, AI editoryal makaleler, ham haberler ve kaynak sağlığı raporu.</div>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn-white btn-sm" data-ss-exptab="jobs" onclick="window.KPRSocialStudio?.setExplorerTab('jobs')">📋 İlanlar (<span id="ss-exp-cnt-jobs">0</span>)</button>
+            <button type="button" class="btn-outline btn-sm" data-ss-exptab="editorial" onclick="window.KPRSocialStudio?.setExplorerTab('editorial')">📰 AI Editoryal Haberler (<span id="ss-exp-cnt-editorial">0</span>)</button>
+            <button type="button" class="btn-outline btn-sm" data-ss-exptab="raw_news" onclick="window.KPRSocialStudio?.setExplorerTab('raw_news')">🏛️ Ham Resmi Haberler (<span id="ss-exp-cnt-raw">0</span>)</button>
+            <button type="button" class="btn-outline btn-sm" data-ss-exptab="health" onclick="window.KPRSocialStudio?.setExplorerTab('health')">📡 Kaynak Sağlığı (İlan + Haber)</button>
+          </div>
+        </div>
+
+        <div id="ss-exp-controls" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;margin-bottom:12px;">
+          <input type="text" id="ss-exp-search" class="input" placeholder="Kurum, başlık, kadro ara..." oninput="window.KPRSocialStudio?.onExplorerFilterChange()">
+          <select id="ss-exp-sort" class="select" onchange="window.KPRSocialStudio?.onExplorerFilterChange()">
+            <option value="date_desc" selected>Tarihe Göre (En Yeni Üstte)</option>
+            <option value="deadline_asc">Son Başvuru (En Yakın)</option>
+            <option value="quota_desc">Kontenjan (En Yüksek)</option>
+          </select>
+          <select id="ss-exp-source" class="select" onchange="window.KPRSocialStudio?.onExplorerFilterChange()">
+            <option value="">Tüm Kaynaklar</option>
+          </select>
+          <select id="ss-exp-pubfilter" class="select" onchange="window.KPRSocialStudio?.onExplorerFilterChange()">
+            <option value="all">Paylaşım: Tümü</option>
+            <option value="unshared">Henüz Paylaşılmamış</option>
+            <option value="queued">Kuyrukta / Onaylı</option>
+            <option value="published">Yayınlandı</option>
+          </select>
+        </div>
+
+        <div id="ss-exp-table-wrap">
+          <div style="overflow-x:auto;">
+            <table class="tbl">
+              <thead>
+                <tr>
+                  <th>Tarih</th>
+                  <th>Kurum &amp; Başlık</th>
+                  <th>Kontenjan / Kategori</th>
+                  <th>Kaynak</th>
+                  <th>Paylaşım Durumu</th>
+                  <th style="text-align:right;">İşlem</th>
+                </tr>
+              </thead>
+              <tbody id="ss-exp-tbody">
+                <tr><td colspan="6" style="color:var(--text-3);">Veriler yükleniyor...</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div id="ss-exp-pagination" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding-top:12px;border-top:1px solid var(--border);margin-top:8px;">
+            <span id="ss-exp-count-info" class="mono" style="font-size:12px;color:var(--text-3);">0 kayıt</span>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn-outline btn-sm" id="ss-exp-more-btn" onclick="window.KPRSocialStudio?.showMoreExplorer(25)">Daha Fazla Göster (+25)</button>
+              <button type="button" class="btn-outline btn-sm" id="ss-exp-all-btn" onclick="window.KPRSocialStudio?.showMoreExplorer(Infinity)">Tümünü Göster</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="ss-exp-health-wrap" style="display:none;">
+          <div class="grid-2-eq" style="margin-bottom:0;">
+            <div style="background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:14px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+                <div style="font-size:13px;font-weight:600;">8 Resmi İlan Kaynağı</div>
+                <span class="mono" id="ss-health-jobs-ts" style="font-size:11px;color:var(--text-3);">-</span>
+              </div>
+              <div style="overflow-x:auto;">
+                <table class="tbl">
+                  <thead><tr><th>Kaynak</th><th>Durum</th><th style="text-align:right;">Bulunan</th><th style="text-align:right;">Yeni</th><th style="text-align:right;">Mükerrer</th><th>Hata / Not</th></tr></thead>
+                  <tbody id="ss-health-jobs-tbody"><tr><td colspan="6" style="color:var(--text-3);">Yükleniyor...</td></tr></tbody>
+                </table>
+              </div>
+            </div>
+            <div style="background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:14px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+                <div style="font-size:13px;font-weight:600;">Resmi Haber Kaynakları</div>
+                <span class="mono" id="ss-health-news-ts" style="font-size:11px;color:var(--text-3);">-</span>
+              </div>
+              <div style="overflow-x:auto;">
+                <table class="tbl">
+                  <thead><tr><th>Kaynak</th><th>Durum</th><th style="text-align:right;">Bulunan</th><th style="text-align:right;">Yeni</th><th style="text-align:right;">Mükerrer</th><th>Hata / Not</th></tr></thead>
+                  <tbody id="ss-health-news-tbody"><tr><td colspan="6" style="color:var(--text-3);">Yükleniyor...</td></tr></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <!-- 3. CANLI STÜDYO EDİTÖRÜ + BİREBİR 1080x1350 ÖNİZLEME -->
-      <div style="display:grid;grid-template-columns:minmax(320px,1.25fr) minmax(300px,0.9fr);gap:16px;margin-bottom:16px;align-items:start;">
+      <div id="ss-studio-editor-section" style="display:grid;grid-template-columns:minmax(320px,1.25fr) minmax(300px,0.9fr);gap:16px;margin-bottom:16px;align-items:start;">
         <div class="card">
           <div class="card-head">
             <div>
@@ -2505,6 +2624,6 @@
       initPanel();
     }
   </script>
-  <script src="/assets/js/social_studio_ui.js?v=3.5.0"></script>
+  <script src="/assets/js/social_studio_ui.js?v=3.6.0"></script>
 </body>
 </html>

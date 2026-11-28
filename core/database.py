@@ -11,7 +11,9 @@ from .models import Base, SystemSetting, SiteAnalyticsEvent, JobAnnouncement
 import os
 
 # Veritabanı URL çözümleme (Ortam değişkeni ve postgres:// uyumluluğu)
-db_url = os.getenv("DATABASE_URL", settings.DATABASE_URL)
+db_url = (os.getenv("DATABASE_URL") or settings.DATABASE_URL or "").strip()
+if db_url.startswith("DATABASE_URL="):
+    db_url = db_url.split("=", 1)[1].strip()
 if db_url.startswith("postgres://"):
     db_url = db_url.replace("postgres://", "postgresql://", 1)
 

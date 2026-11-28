@@ -69,6 +69,16 @@ def _load_jobs_and_news() -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
     return open_jobs, articles
 
 
+def _load_raw_news() -> List[Dict[str, Any]]:
+    raw_p = ROOT_DIR / "website" / "data" / "news.json"
+    if not raw_p.exists():
+        return []
+    try:
+        return json.loads(raw_p.read_text(encoding="utf-8")).get("news", [])
+    except Exception:
+        return []
+
+
 def _get_social_config() -> Dict[str, Any]:
     default_cfg: Dict[str, Any] = {
         "enabled": False,
@@ -151,17 +161,66 @@ def _send_telegram_admin_preview(image_path: Path, title: str, queue_id: int, wa
 
 
 def render_three_samples() -> List[Path]:
-    """3 Master şablonun her biri için canlı DB/JSON verisinden 1080×1350 örnek üretir."""
+    """
+    4 vitrin örneği üretir (1080×1350, website/ & docs/ senkronize):
+      1. sample_1_kurumsal_gorselsiz.jpg -> Görselsiz Kurumsal Mod (Jandarma / MSB / savunma)
+      2. sample_2_kurumsal_gorselli.jpg  -> Doğrulanmış Fotoğraflı Kurum İlanı
+      3. sample_3_coklu_kadro.jpg        -> Çoklu Kadro / Pozisyon Vitrini
+      4. sample_4_son_dakika.jpg         -> Son Dakika Resmi Bülteni
+    """
+    import re
+
     open_jobs, articles = _load_jobs_and_news()
     if not open_jobs:
         raise RuntimeError("Örnek üretim için açık ilan bulunamadı (jobs.json).")
 
     sorted_jobs = sorted(open_jobs, key=lambda x: int(x.get("total_positions") or 0), reverse=True)
-    job1 = sorted_jobs[0]
-    job2 = next(
-        (j for j in sorted_jobs if len(str(j.get("position") or "").split(",")) >= 2 or "/" in str(j.get("position") or "")),
+
+    # 1. Görselsiz Kurumsal Mod (Jandarma / MSB / Sahil Güvenlik / Enerji / AFAD / boş tema)
+    job_imageless = next(
+        (
+            j for j in sorted_jobs
+            if not (resolve_institution_brand(j.get("institution"), j.get("title")).get("photo_theme") or "").strip()
+        ),
+        sorted_jobs[0],
+    )
+
+    # 2. Doğrulanmış Fotoğraflı Kurum (Sağlık, Belediye, Adalet, Üniversite, MEB öncelikli)
+    preferred_photo_slugs = ("saglik", "belediye", "adalet", "universite", "meb", "icisleri")
+    job_with_photo = next(
+        (
+            j for j in sorted_jobs
+            if resolve_institution_brand(j.get("institution"), j.get("title")).get("slug") in preferred_photo_slugs
+            and (resolve_institution_brand(j.get("institution"), j.get("title")).get("photo_theme") or "").strip()
+        ),
+        None,
+    ) or next(
+        (
+            j for j in sorted_jobs
+            if (resolve_institution_brand(j.get("institution"), j.get("title")).get("photo_theme") or "").strip()
+        ),
         sorted_jobs[min(1, len(sorted_jobs) - 1)],
     )
+
+    # 3. Çoklu Kadro Vitrini (gerçek virgül/eğik çizgi ayrımı olan çoklu pozisyon ilanı öncelikli)
+    def _has_real_multi_sep(j: Dict[str, Any]) -> bool:
+        pos_s = re.sub(r"\b4\s*/\s*[bB]\b", "4B", str(j.get("position") or ""))
+        inst_s = str(j.get("institution") or "")
+        if inst_s and pos_s.lower().startswith(inst_s.lower()) and len(pos_s) > len(inst_s) + 4:
+            pos_s = pos_s[len(inst_s):].strip(" -–—:")
+        parts = [p for p in re.split(r"[,/;•|]+", pos_s) if len(p.strip()) >= 3]
+        return len(parts) >= 2
+
+    used_ids = {job_imageless.get("id"), job_with_photo.get("id")}
+    job_multi = next(
+        (j for j in sorted_jobs if j.get("id") not in used_ids and _has_real_multi_sep(j)),
+        None,
+    ) or next(
+        (j for j in sorted_jobs if _has_real_multi_sep(j)),
+        sorted_jobs[min(2, len(sorted_jobs) - 1)],
+    )
+
+    # 4. Son Dakika Resmi Bülten
     news1 = articles[0] if articles else {
         "id": 901,
         "headline": "2026 KPSS Atama ve Tercih Takvimi Yayımlandı",
@@ -172,27 +231,42 @@ def render_three_samples() -> List[Path]:
         "excerpt": "ÖSYM tarafından 2026 yılı merkezi yerleştirme takvimi ve kılavuz esasları paylaşıldı.",
     }
 
+    for folder in (
+        ROOT_DIR / "website" / "assets" / "img" / "social_samples",
+        ROOT_DIR / "docs" / "assets" / "img" / "social_samples",
+    ):
+        if folder.exists():
+            for old_f in folder.glob("*.jpg"):
+                old_f.unlink()
+
     outputs: List[Path] = []
     specs = [
-        ("sample_1_kurumsal.jpg", job1, "job", "kurumsal_ilan"),
-        ("sample_2_coklu_kadro.jpg", job2, "job", "coklu_kadro"),
-        ("sample_3_son_dakika.jpg", news1, "news", "son_dakika_bulten"),
+        ("sample_1_kurumsal_gorselsiz.jpg", job_imageless, "job", "kurumsal_ilan", True),
+        ("sample_2_kurumsal_gorselli.jpg", job_with_photo, "job", "kurumsal_ilan", False),
+        ("sample_3_coklu_kadro.jpg", job_multi, "job", "coklu_kadro", False),
+        ("sample_4_son_dakika.jpg", news1, "news", "son_dakika_bulten", False),
     ]
 
-    for fname, item, itype, force_tpl in specs:
+    for fname, item, itype, force_tpl, force_imageless in specs:
         res = select_best_template_and_payload(item, item_type=itype)
         payload = res["payload"]
+        if force_imageless:
+            payload["photo_data_uri"] = ""
+            payload["photo_theme"] = ""
+
         if force_tpl == "coklu_kadro" and res["template_type"] != "coklu_kadro":
             payload["template_type"] = "coklu_kadro"
             payload["top_badge"] = "GÜNCEL ALIM LİSTESİ"
-            payload["top_right_tag"] = "2026 İLAN"
+            payload["top_right_tag"] = f"2026 İLAN • {res['brand']['abbr']}"
             payload["strips"] = _build_multi_rows(item)
             payload["cta_text"] = "TÜM ŞARTLAR VE KADROLAR HİKAYEMİZDE"
         elif force_tpl == "kurumsal_ilan" and res["template_type"] != "kurumsal_ilan":
+            quota = int(item.get("total_positions") or 0)
+            quota_val = f"{quota:,}".replace(",", ".") + " Kişi (Resmi Kılavuz)" if quota > 0 else (item.get("quota_display") or "Personel Alımı")
             payload["template_type"] = "kurumsal_ilan"
             payload["top_badge"] = "YENİ İLAN GELDİ"
             payload["rows"] = [
-                {"label": "Kontenjan", "value": item.get("quota_display") or "Personel Alımı"},
+                {"label": "Kontenjan", "value": quota_val},
                 {"label": "KPSS Şartı", "value": item.get("kpss_requirement") or "Resmi Kılavuzda"},
                 {"label": "Son Başvuru", "value": item.get("end_date_str") or "Resmi Kılavuzda"},
                 {"label": "Öğrenim Düzeyi", "value": item.get("education_level") or "Resmi Kılavuzda"},
@@ -204,7 +278,8 @@ def render_three_samples() -> List[Path]:
         render_html_to_image(html_str, out_path)
         _sync_to_docs(out_path)
         outputs.append(out_path)
-        print(f"🎨 Örnek 1080×1350 üretildi: {out_path}")
+        mode_tag = "Görselsiz" if not payload.get("photo_data_uri") else "Görselli"
+        print(f"🎨 Örnek 1080×1350 üretildi [{mode_tag}]: {out_path}")
     return outputs
 
 
@@ -232,19 +307,24 @@ def _render_queue_row_image_if_missing(row: Dict[str, Any]) -> Tuple[Optional[Pa
     brand = resolve_institution_brand(row.get("title"), row.get("subtitle"), force_slug=islug)
     rows = raw_payload.get("rows") or []
     strips = raw_payload.get("strips") or [
-        {"title": r.get("label", ""), "badge": r.get("value", "")} for r in rows[:5]
+        {"title": r.get("label", ""), "meta": r.get("meta", ""), "quota": r.get("quota") or r.get("value", "")}
+        for r in rows[:5]
     ]
 
-    # Yerel fotoğrafı data URI'ye çevir (Playwright file:// yerine kesin yükleme)
+    # Yerel fotoğrafı data URI'ye çevir (boşsa veya __NONE__ ise Görselsiz Kurumsal Modu koru!)
     import base64
-    photo_rel = str(raw_payload.get("photo_url") or "/assets/img/stock_library/kamu_resmi/kamu_resmi_01.webp").lstrip("/")
-    photo_path = ROOT_DIR / "website" / photo_rel
+    raw_photo_url = str(raw_payload.get("photo_url") or "").strip()
     photo_uri = ""
-    if photo_path.exists():
-        ext = photo_path.suffix.lower().lstrip(".")
-        mime = "image/webp" if ext == "webp" else ("image/png" if ext == "png" else "image/jpeg")
-        b64 = base64.b64encode(photo_path.read_bytes()).decode("ascii")
-        photo_uri = f"data:{mime};base64,{b64}"
+    eff_theme = ""
+    if raw_photo_url and raw_photo_url != "__NONE__":
+        photo_rel = raw_photo_url.lstrip("/")
+        photo_path = ROOT_DIR / "website" / photo_rel
+        if photo_path.exists() and photo_path.stat().st_size > 500:
+            ext = photo_path.suffix.lower().lstrip(".")
+            mime = "image/webp" if ext == "webp" else ("image/png" if ext == "png" else "image/jpeg")
+            b64 = base64.b64encode(photo_path.read_bytes()).decode("ascii")
+            photo_uri = f"data:{mime};base64,{b64}"
+            eff_theme = str(raw_payload.get("photo_theme") or brand.get("photo_theme") or "")
 
     payload = {
         "template_type": tpl,
@@ -254,8 +334,12 @@ def _render_queue_row_image_if_missing(row: Dict[str, Any]) -> Tuple[Optional[Pa
         "headline": row.get("title") or "KAMU PERSONEL DUYURUSU",
         "subheadline": row.get("subtitle") or "RESMİ ALIM & KILAVUZ DETAYLARI",
         "cta_text": raw_payload.get("cta_text") or "BAŞVURU LİNKİ HİKAYEMİZDE",
+        "primary_color": brand["primary_color"],
+        "accent_color": brand["accent_color"],
         "rows": rows,
         "strips": strips,
+        "table_rows": raw_payload.get("table_rows") or rows,
+        "photo_theme": eff_theme,
         "photo_data_uri": photo_uri,
         "logo_data_uri": brand["logo_data_uri"],
     }
@@ -335,9 +419,18 @@ def prepare_next_post(source_type: str = "auto", source_id: str = "", force: boo
     chosen_type = "job"
 
     if source_id:
-        if source_type == "news":
+        if source_type == "raw_news":
+            raw_news = _load_raw_news()
+            chosen_item = next((n for n in raw_news if str(n.get("id")) == str(source_id)), None)
+            chosen_type = "raw_news"
+        elif source_type == "news":
             chosen_item = next((a for a in articles if str(a.get("slug")) == source_id or str(a.get("id")) == source_id), None)
             chosen_type = "news"
+            if chosen_item is None:
+                raw_news = _load_raw_news()
+                chosen_item = next((n for n in raw_news if str(n.get("id")) == str(source_id)), None)
+                if chosen_item is not None:
+                    chosen_type = "raw_news"
         else:
             chosen_item = next((j for j in open_jobs if str(j.get("id")) == str(source_id)), None)
             chosen_type = "job"
@@ -349,12 +442,17 @@ def prepare_next_post(source_type: str = "auto", source_id: str = "", force: boo
         if not chosen_item and source_type in ("auto", "news"):
             chosen_item = next((a for a in articles if ("news", str(a.get("slug") or a.get("id"))) not in seen), None)
             chosen_type = "news"
+        if not chosen_item and source_type == "raw_news":
+            raw_news = _load_raw_news()
+            chosen_item = next((n for n in raw_news if ("raw_news", str(n.get("id"))) not in seen), None)
+            chosen_type = "raw_news"
 
     if not chosen_item:
         print("ℹ️ Kuyruğa eklenecek yeni aday ilan/haber bulunamadı.")
         return None
 
-    bundle = select_best_template_and_payload(chosen_item, item_type=chosen_type)
+    render_item_type = "news" if chosen_type in ("news", "raw_news") else chosen_type
+    bundle = select_best_template_and_payload(chosen_item, item_type=render_item_type)
     payload = bundle["payload"]
     tpl = bundle["template_type"]
     caption = bundle["caption"]
@@ -369,6 +467,9 @@ def prepare_next_post(source_type: str = "auto", source_id: str = "", force: boo
 
     rel_img_url = f"/assets/img/social_queue/{fname}"
     slim_payload = {k: v for k, v in payload.items() if k not in ("photo_data_uri", "logo_data_uri")}
+    if chosen_type == "raw_news":
+        raw_src_url = str(chosen_item.get("source_url") or "").strip()
+        slim_payload["portal_link"] = raw_src_url if raw_src_url.startswith("http") else "https://kamupersonelrehberiniz.me/#resmi-haberler"
     sid = str(chosen_item.get("slug") or chosen_item.get("id") or "")
     wait_min = int(cfg.get("approval_wait_minutes", 30))
     now_utc = datetime.now(timezone.utc)
@@ -494,8 +595,33 @@ def publish_due_posts(queue_id: Optional[int] = None, force: bool = False) -> bo
             )
         return False
 
-    if stype == "news":
-        portal_link = f"https://kamupersonelrehberiniz.me/haber/{sid}/" if sid else "https://kamupersonelrehberiniz.me/haberler/"
+    raw_payload = row_dict.get("payload_json") or {}
+    if isinstance(raw_payload, str):
+        try:
+            raw_payload = json.loads(raw_payload)
+        except Exception:
+            raw_payload = {}
+    explicit_portal = str(raw_payload.get("portal_link") or "").strip() if isinstance(raw_payload, dict) else ""
+
+    if explicit_portal.startswith("http"):
+        portal_link = explicit_portal
+    elif stype == "raw_news":
+        raw_match = next((n for n in _load_raw_news() if str(n.get("id")) == sid), None)
+        raw_u = str((raw_match or {}).get("source_url") or "").strip()
+        portal_link = raw_u if raw_u.startswith("http") else "https://kamupersonelrehberiniz.me/#resmi-haberler"
+    elif stype == "news":
+        # Sayısal ID gelirse editorial_news slug'ına çöz; yoksa haberler sayfasına yönlendir (asla 404 /haber/580/ üretme!)
+        if sid and not sid.isdigit():
+            portal_link = f"https://kamupersonelrehberiniz.me/haber/{sid}/"
+        else:
+            _, ed_arts = _load_jobs_and_news()
+            ed_match = next((a for a in ed_arts if str(a.get("id")) == sid and a.get("slug")), None)
+            if ed_match:
+                portal_link = f"https://kamupersonelrehberiniz.me/haber/{ed_match['slug']}/"
+            else:
+                raw_match = next((n for n in _load_raw_news() if str(n.get("id")) == sid), None)
+                raw_u = str((raw_match or {}).get("source_url") or "").strip()
+                portal_link = raw_u if raw_u.startswith("http") else "https://kamupersonelrehberiniz.me/haberler/"
     elif stype == "custom":
         portal_link = "https://kamupersonelrehberiniz.me/"
     else:
@@ -717,7 +843,7 @@ def process_instagram_comments(force: bool = False) -> int:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Kamu Personel Rehberi — Çok Kanallı Sosyal Medya Stüdyosu Ajanı v3.0")
     parser.add_argument("--mode", choices=["render-samples", "prepare", "publish", "comments"], required=True)
-    parser.add_argument("--source-type", default="auto", choices=["auto", "job", "news"])
+    parser.add_argument("--source-type", default="auto", choices=["auto", "job", "news", "raw_news"])
     parser.add_argument("--source-id", default="")
     parser.add_argument("--queue-id", type=int, default=0)
     parser.add_argument("--force", action="store_true", help="Manuel Patron tetiklemesinde otopilot duraklatma bayrağını aşar")

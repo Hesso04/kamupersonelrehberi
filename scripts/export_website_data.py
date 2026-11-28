@@ -27,10 +27,12 @@ from core.database import get_db
 from core.models import JobAnnouncement, JobStatus, OfficialNews
 from modules.career_engine import extract_job_requirements
 from modules.content_hygiene import (
+    make_institution_quota_key,
     make_job_fingerprint,
     validate_job_record,
     validate_news_record,
 )
+from scrapers.base import clean_scraped_text, extract_institution_from_title
 
 TR_MONTHS = {
     1: "Ocak", 2: "Şubat", 3: "Mart", 4: "Nisan", 5: "Mayıs", 6: "Haziran",
@@ -97,9 +99,9 @@ INSTITUTION_SUFFIXES = [
 
 def clean_institution_and_position(job: JobAnnouncement) -> tuple:
     """Kurum adı, pozisyon ve kontenjanı en doğru şekilde temizler."""
-    title = (job.title or "").strip()
-    inst = (job.institution or "").strip()
-    position = (job.position or "").strip()
+    title = clean_scraped_text(job.title)
+    inst = clean_scraped_text(job.institution)
+    position = clean_scraped_text(job.position)
 
     # İptal / Düzeltme Kontrolü
     title_upper = title.upper()
@@ -115,26 +117,31 @@ def clean_institution_and_position(job: JobAnnouncement) -> tuple:
     )
 
     if needs_inst_clean:
-        t_clean = title.strip()
-        t_upper = t_clean.upper()
-        found_kw = False
-        for kw in INSTITUTION_SUFFIXES:
-            if kw in t_upper:
-                idx = t_upper.find(kw) + len(kw)
-                inst = t_clean[:idx].strip(" -:,")
-                found_kw = True
-                break
+        extracted = extract_institution_from_title(title, fallback="")
+        if extracted:
+            inst = extracted
+        else:
+            t_clean = title.strip()
+            t_upper = t_clean.upper()
+            found_kw = False
+            for kw in INSTITUTION_SUFFIXES:
+                if kw in t_upper:
+                    idx = t_upper.find(kw) + len(kw)
+                    inst = t_clean[:idx].strip(" -:,")
+                    found_kw = True
+                    break
 
-        if not found_kw:
-            m = re.match(r"^(.+?)\s+(?:\d+\s+|SÖZLEŞMELİ|ÖĞRETİM|MEMUR|UZMAN|SÜREKLİ|DÜZELTME|İPTAL|ALACAK|ÖĞR|PERSONEL)", title, re.IGNORECASE)
-            if m and len(m.group(1).strip()) > 3:
-                inst = m.group(1).strip()
-            elif " - " in title:
-                inst = title.split(" - ")[0].strip()
-            else:
-                inst = " ".join(title.split()[:3])
+            if not found_kw:
+                m = re.match(r"^(.+?)\s+(?:\d+\s+|SÖZLEŞMELİ|ÖĞRETİM|MEMUR|UZMAN|SÜREKLİ|DÜZELTME|İPTAL|ALACAK|ÖĞR|PERSONEL)", title, re.IGNORECASE)
+                if m and len(m.group(1).strip()) > 3:
+                    inst = m.group(1).strip()
+                elif " - " in title:
+                    inst = title.split(" - ")[0].strip()
+                else:
+                    inst = " ".join(title.split()[:3])
 
-    inst = re.sub(r"\s+(?:ALACAK|ALIMI|İPTALİ|İPTAL|DÜZELTME|TEMİN).*$", "", inst, flags=re.IGNORECASE).strip(" -:,")
+    inst = extract_institution_from_title(inst, fallback=inst)
+    inst = clean_scraped_text(re.sub(r"\s+(?:ALACAK|ALIMI|İPTALİ|İPTAL|DÜZELTME|TEMİN).*$", "", inst, flags=re.IGNORECASE).strip(" -:,"))
 
     # 2. Pozisyon Çözümleme
     pos_src = position
@@ -154,7 +161,9 @@ def clean_institution_and_position(job: JobAnnouncement) -> tuple:
         if pos_clean.upper() == inst.upper() or len(pos_clean) < 3:
             position = "Kamu Personeli"
         else:
-            position = pos_clean
+            position = clean_scraped_text(pos_clean)
+    else:
+        position = clean_scraped_text(pos_src)
 
     # 3. Teyitli Kontenjan Çözümleme
     from core.quota_validator import extract_verified_quota
@@ -210,12 +219,16 @@ def export_data(output_paths: List[Path]) -> None:
         total_quotas = 0
         featured_candidates = []
         seen_job_fps = set()
+        seen_iq_keys = set()
         skipped_hygiene = 0
+        valid_jobs = []
 
         for j in jobs:
+            clean_title_chk = clean_scraped_text(j.title)
+            clean_inst_chk = clean_scraped_text(j.institution)
             hyg_ok, _ = validate_job_record(
-                title=j.title,
-                institution=j.institution,
+                title=clean_title_chk,
+                institution=clean_inst_chk,
                 source_url=j.source_url,
                 source_name=j.source_name,
                 start_date=j.application_start_date,
@@ -227,21 +240,40 @@ def export_data(output_paths: List[Path]) -> None:
             if not hyg_ok:
                 skipped_hygiene += 1
                 continue
+            valid_jobs.append(j)
 
-            fp = make_job_fingerprint(j.institution, j.title)
-            if fp and fp in seen_job_fps:
+        def _export_richness_key(job_obj: JobAnnouncement) -> tuple:
+            is_sbb = 1 if (job_obj.source_name or "") == "SBB Kamu İlan" else 0
+            has_doc = 1 if (job_obj.official_doc_url or "").strip() else 0
+            has_pdf = 1 if (job_obj.pdf_path or "").strip() else 0
+            inst_val = clean_scraped_text(job_obj.institution)
+            has_real_inst = 1 if inst_val not in ("", "Kamu Kurumu", "T.C. Kamu Kurumu", "T.C. Resmi Kurumu") else 0
+            has_end = 1 if job_obj.application_end_date is not None else 0
+            return (is_sbb, has_doc, has_pdf, has_real_inst, has_end, job_obj.id or 0)
+
+        deduped_jobs = []
+        for j in sorted(valid_jobs, key=_export_richness_key, reverse=True):
+            inst, pos, quota, is_canc, is_exact, quota_display = clean_institution_and_position(j)
+            clean_title = clean_scraped_text(j.title)
+            fp = make_job_fingerprint(inst, clean_title)
+            iq_key = make_institution_quota_key(inst, quota or j.total_positions, clean_title)
+            if (fp and fp in seen_job_fps) or (iq_key and iq_key in seen_iq_keys):
                 skipped_hygiene += 1
                 continue
             if fp:
                 seen_job_fps.add(fp)
+            if iq_key:
+                seen_iq_keys.add(iq_key)
+            deduped_jobs.append((j, clean_title, inst, pos, quota, is_canc, is_exact, quota_display))
 
-            inst, pos, quota, is_canc, is_exact, quota_display = clean_institution_and_position(j)
-            cat_name, cat_slug, cat_icon = determine_category(inst, j.title, pos)
+        now_naive_utc = datetime.now(timezone.utc).replace(tzinfo=None)
+        for j, clean_title, inst, pos, quota, is_canc, is_exact, quota_display in deduped_jobs:
+            cat_name, cat_slug, cat_icon = determine_category(inst, clean_title, pos)
 
             # Tarih Çıkarımı
             raw = j.raw_content or ""
             m_dates = re.search(r"Başvuru Tarihleri:\s*([^\n\r]+)", raw)
-            dates_interval = m_dates.group(1).strip() if m_dates else ""
+            dates_interval = clean_scraped_text(m_dates.group(1)) if m_dates else ""
             if not dates_interval and j.application_end_date:
                 dates_interval = f"Son Başvuru: {format_tr_date(j.application_end_date)}"
 
@@ -296,14 +328,15 @@ def export_data(output_paths: List[Path]) -> None:
                 real_source_url = "https://kamuilan.sbb.gov.tr/"
 
             # İlan Özeti
-            edu_req = j.education_level or "Resmi Kılavuzda Belirtilmiştir"
-            kpss_req = j.kpss_requirement or "Resmi İlanda Belirtilmiştir"
-            city_name = j.city or "Türkiye Geneli / İlanda Belirtilen İller"
+            edu_req = clean_scraped_text(j.education_level) or "Resmi Kılavuzda Belirtilmiştir"
+            kpss_req = clean_scraped_text(j.kpss_requirement) or "Resmi İlanda Belirtilmiştir"
+            city_name = clean_scraped_text(j.city) or "Türkiye Geneli / İlanda Belirtilen İller"
+            sort_ts = (j.created_at or j.application_start_date or j.application_end_date or now_naive_utc).isoformat()
 
             item = {
                 "id": j.id,
                 "institution": inst,
-                "title": j.title,
+                "title": clean_title,
                 "position": pos,
                 "total_positions": quota,
                 "is_exact_quota": is_exact,
@@ -314,13 +347,18 @@ def export_data(output_paths: List[Path]) -> None:
                 "date_interval": dates_interval,
                 "pub_date_group": date_group,
                 "sort_key": sort_val,
+                "created_at": j.created_at.isoformat() if j.created_at else "",
+                "created_date_str": format_tr_date(j.created_at),
+                "application_start_date": j.application_start_date.isoformat()[:10] if j.application_start_date else "",
+                "application_end_date": j.application_end_date.isoformat()[:10] if j.application_end_date else "",
+                "sort_timestamp": sort_ts,
                 "end_date_str": format_tr_date(j.application_end_date),
                 "is_cancellation": is_canc,
                 "status": status_text,
                 "education_level": edu_req,
                 "kpss_requirement": kpss_req,
                 "city": city_name,
-                "source_name": j.source_name or "Resmi Kamu İlanı",
+                "source_name": clean_scraped_text(j.source_name) or "Resmi Kamu İlanı",
                 "has_pdf": local_pdf_exists,
                 "pdf_url": direct_pdf_url,
                 "source_url": real_source_url,
@@ -329,7 +367,10 @@ def export_data(output_paths: List[Path]) -> None:
             item.update(extract_job_requirements(item))
             exported_jobs.append(item)
 
-            if item["is_featured"] and not is_canc and len(featured_candidates) < 6:
+        # Varsayılan sıralama: en taze ilanlar en üstte (fresh-first)
+        exported_jobs.sort(key=lambda x: (x.get("sort_timestamp") or "", x.get("id") or 0), reverse=True)
+        for item in exported_jobs:
+            if item["is_featured"] and not item["is_cancellation"] and len(featured_candidates) < 6:
                 featured_candidates.append(item)
 
         # Tarih gruplarını sıralı liste haline getir
@@ -512,11 +553,11 @@ def export_news_data(news_paths: List[Path]) -> None:
             cat_label = category_labels.get(item.category, "📢 Resmi Açıklama")
             pub_date_str = format_tr_date(item.publish_date)
 
-            # Türkçe karakter encoding düzeltmesi uygula
-            title_fixed       = _fix_tr_encoding(item.title or "")
-            institution_fixed = _fix_tr_encoding(item.institution or "")
-            summary_fixed     = _fix_tr_encoding(item.summary or "")
-            content_fixed     = _fix_tr_encoding(item.content or item.summary or "")
+            # Türkçe karakter encoding ve \xa0 düzeltmesi uygula
+            title_fixed       = clean_scraped_text(_fix_tr_encoding(item.title or ""))
+            institution_fixed = clean_scraped_text(_fix_tr_encoding(item.institution or ""))
+            summary_fixed     = clean_scraped_text(_fix_tr_encoding(item.summary or ""))
+            content_fixed     = clean_scraped_text(_fix_tr_encoding(item.content or item.summary or ""))
 
             n_ok, _ = validate_news_record(
                 title=title_fixed,
@@ -538,12 +579,18 @@ def export_news_data(news_paths: List[Path]) -> None:
                 "category_label": cat_label,
                 "summary": summary_fixed,
                 "content": content_fixed,
-                "source_name": _fix_tr_encoding(item.source_name or ""),
+                "source_name": clean_scraped_text(_fix_tr_encoding(item.source_name or "")),
                 "source_url": item.source_url,
                 "publish_date": item.publish_date.isoformat() if item.publish_date else "",
                 "publish_date_formatted": pub_date_str,
+                "created_at": item.created_at.isoformat() if item.created_at else "",
                 "is_verified": item.is_verified,
             })
+
+        exported_news.sort(
+            key=lambda x: (x.get("publish_date") or "", x.get("created_at") or "", x.get("id") or 0),
+            reverse=True,
+        )
 
         payload = {
             "meta": {

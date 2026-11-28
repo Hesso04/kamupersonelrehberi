@@ -150,10 +150,10 @@ def classify_visual_topic(title: str, institution: str = "", category: str = "")
         return "belediye_sehir", "YEREL YÖNETİM"
     if any(k in hay for k in ["bilişim", "yazılım", "dijital", "siber", "teknoloji"]):
         return "bilisim", "BİLİŞİM & TEKNOLOJİ"
-    if any(k in hay for k in ["kızılelma", "savunma", "oruç reis", "enerji", "tsk", "güvenlik", "polis", "askeri", "sismik"]):
-        return "savunma_enerji", "SAVUNMA & ENERJİ"
-    if any(k in hay for k in ["kanun", "mevzuat", "657", "4/b", "güvenlik soruşturması", "arşiv araştırması", "maaş", "özlük", "sözleşmeli"]):
+    if any(k in hay for k in ["kanun", "mevzuat", "657", "4/b", "arabulucu", "çsgb", "sosyal güvenlik", "sgk", "güvenlik soruşturması", "arşiv araştırması", "maaş", "özlük", "sözleşmeli"]):
         return "adalet_mevzuat", "MEVZUAT & ÖZLÜK"
+    if any(k in hay for k in ["kızılelma", "savunma", "oruç reis", "enerji", "tsk", "jandarma", "polis", "emniyet", "sahil güvenlik", "güvenlik korucusu", "özel güvenlik", "askeri", "sismik"]):
+        return "savunma_enerji", "SAVUNMA & ENERJİ"
     return "kamu_resmi", "RESMİ GÜNDEM"
 
 
@@ -494,45 +494,20 @@ class VisualCuratorAgent:
         return ImageFont.load_default()
 
     def _fetch_pexels_pil(self, query: str) -> Tuple[Optional[Image.Image], Optional[str]]:
-        if not self.pexels_key or not HAS_PIL:
-            return None, None
-        try:
-            r = requests.get(
-                "https://api.pexels.com/v1/search",
-                headers={"Authorization": self.pexels_key},
-                params={"query": query, "per_page": 12, "orientation": "landscape"},
-                timeout=10,
-            )
-            if r.status_code != 200:
-                return None, None
-            for p in r.json().get("photos", []):
-                pid = p.get("id")
-                if pid in self._used_pexels_ids:
-                    continue
-                img_url = p.get("src", {}).get("large2x") or p.get("src", {}).get("large")
-                if not img_url:
-                    continue
-                ir = requests.get(img_url, timeout=12)
-                if ir.status_code == 200:
-                    im = Image.open(BytesIO(ir.content)).convert("RGB")
-                    self._used_pexels_ids.add(pid)
-                    photographer = p.get("photographer") or "Pexels"
-                    return im, f"Fotoğraf: {photographer} / Pexels (Telifsiz)"
-        except Exception:
-            pass
+        # Sıfır Sahte/Yabancı Görsel İlkesi: Kontrolsüz harici Pexels indirmesi devre dışı.
         return None, None
 
     def _pick_stock_photo(self, slug: str, theme_key: str) -> Tuple[Optional[Image.Image], str]:
-        """Yerel Küratörlü Stok Görsel Kütüphanesinden deterministik olarak fotoğraf seçer."""
+        """Yerel Küratörlü Stok Görsel Kütüphanesinden deterministik olarak fotoğraf seçer.
+        Temada 0 görsel varsa (örn. savunma_enerji) kamu_resmi'ne düşmez; tipografik kurumsal kapak için None döner."""
         if not self.cover_cfg.get("use_stock_library", True):
             return None, "Kamu Personel Rehberi"
+        if not theme_key:
+            return None, "Kamu Personel Rehberi Kurumsal Arşivi"
         theme_folder = self.stock_dir / theme_key
         files = sorted(theme_folder.glob("*.webp")) if theme_folder.exists() else []
         if not files:
-            fallback_folder = self.stock_dir / "kamu_resmi"
-            files = sorted(fallback_folder.glob("*.webp")) if fallback_folder.exists() else []
-        if not files:
-            return None, "Kamu Personel Rehberi Arşivi"
+            return None, "Kamu Personel Rehberi Kurumsal Arşivi"
 
         seed = int(hashlib.md5(slug.encode("utf-8")).hexdigest()[:8], 16)
         chosen = files[seed % len(files)]
@@ -540,7 +515,7 @@ class VisualCuratorAgent:
             im = Image.open(chosen).convert("RGB")
             return im, "Kamu Personel Rehberi Stok Görsel Kütüphanesi"
         except Exception:
-            return None, "Kamu Personel Rehberi Arşivi"
+            return None, "Kamu Personel Rehberi Kurumsal Arşivi"
 
     def _wrap_text_px(self, draw: ImageDraw.ImageDraw, text: str, font, max_width: int, max_lines: int = 4) -> List[str]:
         words = text.split()
@@ -700,11 +675,7 @@ class VisualCuratorAgent:
         if not HAS_PIL:
             return "/assets/img/og-banner.png", alt_text, "Kamu Personel Rehberi"
 
-        bg_img, credit = self._fetch_pexels_pil(
-            CATEGORY_THEMES.get(category, CATEGORY_THEMES["RESMI_HABER"])["pexels_query"]
-        )
-        if bg_img is None:
-            bg_img, credit = self._pick_stock_photo(slug, theme_key)
+        bg_img, credit = self._pick_stock_photo(slug, theme_key)
 
         self._compose_magazine_cover(
             bg_img=bg_img,

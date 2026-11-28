@@ -1,0 +1,90 @@
+{
+  "generated_at": "2026-11-28T19:23:44.729945Z",
+  "total_sources": 12,
+  "sources": [
+    {
+      "source_name": "ÖSYM Duyuruları",
+      "status": "ok",
+      "found": 8,
+      "saved": 1,
+      "error": ""
+    },
+    {
+      "source_name": "TOKİ Haber Portalı",
+      "status": "ok",
+      "found": 8,
+      "saved": 0,
+      "error": ""
+    },
+    {
+      "source_name": "MEB Haber Portalı",
+      "status": "ok",
+      "found": 8,
+      "saved": 0,
+      "error": ""
+    },
+    {
+      "source_name": "İletişim Başkanlığı",
+      "status": "ok",
+      "found": 8,
+      "saved": 0,
+      "error": ""
+    },
+    {
+      "source_name": "Dezenformasyonla Mücadele Merkezi",
+      "status": "ok",
+      "found": 6,
+      "saved": 0,
+      "error": ""
+    },
+    {
+      "source_name": "ÇSGB Duyuruları",
+      "status": "ok",
+      "found": 8,
+      "saved": 0,
+      "error": ""
+    },
+    {
+      "source_name": "Hazine ve Maliye Bakanlığı",
+      "status": "blocked_waf",
+      "found": 0,
+      "saved": 0,
+      "error": "HMB portalı WAF/JS korumalı (statik duyuru linki yok)"
+    },
+    {
+      "source_name": "Aile ve Sosyal Hizmetler Bakanlığı",
+      "status": "ok",
+      "found": 6,
+      "saved": 0,
+      "error": ""
+    },
+    {
+      "source_name": "Mevzuat Bilgi Sistemi",
+      "status": "empty",
+      "found": 0,
+      "saved": 0,
+      "error": ""
+    },
+    {
+      "source_name": "memurlar.net",
+      "status": "ok",
+      "found": 15,
+      "saved": 3,
+      "error": ""
+    },
+    {
+      "source_name": "Anadolu Ajansı",
+      "status": "ok",
+      "found": 12,
+      "saved": 0,
+      "error": ""
+    },
+    {
+      "source_name": "SGK Duyuruları",
+      "status": "ok",
+      "found": 8,
+      "saved": 0,
+      "error": ""
+    }
+  ]
+}

@@ -1,9 +1,69 @@
 {
   "meta": {
-    "generated_at": "2026-11-28T18:16:55.136600+00:00",
-    "total_news": 16
+    "generated_at": "2026-11-28T19:42:17.229013+00:00",
+    "total_news": 17
   },
   "news": [
+    {
+      "id": 580,
+      "title": "Resmi Gazete'de 16 bin kadroluk boş kadro kararnamesi yayımlandı. İşte değişiklikler Diyanette 6.923, Gelir İdaresinde 1.936, Sağlık Bakanlığında 1.687 boş kadro değiştirildi. Vergi müfettişliğinde 1.300 başmüfettiş kadrosu açıldı.",
+      "institution": "memurlar.net",
+      "category": "ISCI_SOZLESMELI",
+      "category_label": "📢 Resmi Açıklama",
+      "summary": "memurlar.net kamu gündemi: Resmi Gazete'de 16 bin kadroluk boş kadro kararnamesi yayımlandı. İşte değişiklikler Diyanette 6.923, Gelir İdaresinde 1.936, Sağlık Bakanlığında 1.687 boş kadro değiştirildi. Vergi müfettişliğinde 1.300 başmüfettiş kadrosu açıldı.",
+      "content": "Resmi Gazete'de 16 bin kadroluk boş kadro kararnamesi yayımlandı. İşte değişiklikler Diyanette 6.923, Gelir İdaresinde 1.936, Sağlık Bakanlığında 1.687 boş kadro değiştirildi. Vergi müfettişliğinde 1.300 başmüfettiş kadrosu açıldı.",
+      "source_name": "memurlar.net Kamu Gündemi",
+      "source_url": "https://www.memurlar.net/haber/1185476/resmi-gazete-de-16-bin-kadroluk-bos-kadro-kararnamesi-yayimlandi-iste-degisiklikler.html",
+      "publish_date": "2026-11-28T19:23:28.442083",
+      "publish_date_formatted": "28 Kasım 2026",
+      "created_at": "2026-11-28T19:23:44.517553",
+      "is_verified": true
+    },
+    {
+      "id": 579,
+      "title": "Jandarma hizmeti süresi zabıta komiserliğinde sayılır mı? Zabıta komiseri olmak için zabıta memuru kadrosunda dört yıl çalışma şartı aranıyor. Uzman çavuşluk ve diğer memurluk hizmetleri bu süreye sayılmıyor.",
+      "institution": "memurlar.net",
+      "category": "ATAMA_KADRO",
+      "category_label": "📢 Resmi Açıklama",
+      "summary": "memurlar.net kamu gündemi: Jandarma hizmeti süresi zabıta komiserliğinde sayılır mı? Zabıta komiseri olmak için zabıta memuru kadrosunda dört yıl çalışma şartı aranıyor. Uzman çavuşluk ve diğer memurluk hizmetleri bu süreye sayılmıyor.",
+      "content": "Jandarma hizmeti süresi zabıta komiserliğinde sayılır mı? Zabıta komiseri olmak için zabıta memuru kadrosunda dört yıl çalışma şartı aranıyor. Uzman çavuşluk ve diğer memurluk hizmetleri bu süreye sayılmıyor.",
+      "source_name": "memurlar.net Kamu Gündemi",
+      "source_url": "https://www.memurlar.net/haber/1185167/jandarma-hizmeti-suresi-zabita-komiserliginde-sayilir-mi.html",
+      "publish_date": "2026-11-28T19:23:28.441824",
+      "publish_date_formatted": "28 Kasım 2026",
+      "created_at": "2026-11-28T19:23:44.517545",
+      "is_verified": true
+    },
+    {
+      "id": 578,
+      "title": "Dört sertifikalı adrese teslim kadro! Manisa Celal Bayar Üniversitesi, öğretim görevlisi alım ilanında 10 yıllık kolluk hizmeti deneyiminin yanı sıra dört ayrı eğitim belgesine sahip olma şartı aradı. İlanı görenler, üniversitenin öğretim görevlisi mi yoksa yakın dövüş ustası mı aradığını sorguluyor.",
+      "institution": "memurlar.net",
+      "category": "ISCI_SOZLESMELI",
+      "category_label": "📢 Resmi Açıklama",
+      "summary": "memurlar.net kamu gündemi: Dört sertifikalı adrese teslim kadro! Manisa Celal Bayar Üniversitesi, öğretim görevlisi alım ilanında 10 yıllık kolluk hizmeti deneyiminin yanı sıra dört ayrı eğitim belgesine sahip olma şartı aradı. İlanı görenler, üniversitenin öğretim görevlisi mi yoksa yakın dövüş ustası mı aradığını sorguluyor.",
+      "content": "Dört sertifikalı adrese teslim kadro! Manisa Celal Bayar Üniversitesi, öğretim görevlisi alım ilanında 10 yıllık kolluk hizmeti deneyiminin yanı sıra dört ayrı eğitim belgesine sahip olma şartı aradı. İlanı görenler, üniversitenin öğretim görevlisi mi yoksa yakın dövüş ustası mı aradığını sorguluyor.",
+      "source_name": "memurlar.net Kamu Gündemi",
+      "source_url": "https://www.memurlar.net/haber/1185513/dort-sertifikali-adrese-teslim-kadro.html",
+      "publish_date": "2026-11-28T19:23:28.441746",
+      "publish_date_formatted": "28 Kasım 2026",
+      "created_at": "2026-11-28T19:23:44.517536",
+      "is_verified": true
+    },
+    {
+      "id": 577,
+      "title": "🎯 2026 Elektronik İngilizce Yeterlik Sınavı (2026 e-TEP) Kılavuzu",
+      "institution": "T.C. Ölçme, Seçme ve Yerleştirme Merkezi (ÖSYM)",
+      "category": "ATAMA_KADRO",
+      "category_label": "📢 Resmi Açıklama",
+      "summary": "ÖSYM Başkanlığı resmi duyurusu yayımlandı: 2026 Elektronik İngilizce Yeterlik Sınavı (2026 e-TEP) Kılavuzu. Kılavuz ve başvuru ekranı erişime açılmıştır.",
+      "content": "Ölçme, Seçme ve Yerleştirme Merkezi (ÖSYM) tarafından yayımlanan resmi duyuru metni: 2026 Elektronik İngilizce Yeterlik Sınavı (2026 e-TEP) Kılavuzu. Adaylar AİS (ais.osym.gov.tr) üzerinden işlemlerini gerçekleştirebilirler.",
+      "source_name": "ÖSYM Resmi Duyurular",
+      "source_url": "https://dokuman.osym.gov.tr/web//2026/10/2026-elektronik-ngilizce-yeterlik-sinavi-2026-e-tep-kilavuzu-s133xj-27095350.pdf",
+      "publish_date": "2026-11-28T19:23:19.854971",
+      "publish_date_formatted": "28 Kasım 2026",
+      "created_at": "2026-11-28T19:23:44.517518",
+      "is_verified": true
+    },
     {
       "id": 576,
       "title": "📰 e-YDTS başvuruları başladı",
@@ -16,6 +76,7 @@
       "source_url": "https://www.aa.com.tr/tr/egitim/e-ydts-basvurulari-basladi/3907801",
       "publish_date": "2026-11-27T22:48:08.320942",
       "publish_date_formatted": "27 Kasım 2026",
+      "created_at": "2026-11-27T22:48:29.554845",
       "is_verified": true
     },
     {
@@ -30,6 +91,7 @@
       "source_url": "https://www.aa.com.tr/tr/egitim/engelli-kamu-personeli-secme-sinavi-yapildi/3911196",
       "publish_date": "2026-11-27T22:48:08.319224",
       "publish_date_formatted": "27 Kasım 2026",
+      "created_at": "2026-11-27T22:48:29.554837",
       "is_verified": true
     },
     {
@@ -44,6 +106,7 @@
       "source_url": "https://www.aa.com.tr/tr/egitim/osym-hafta-sonu-4-sinav-duzenleyecek/3916568",
       "publish_date": "2026-11-27T22:48:08.317743",
       "publish_date_formatted": "27 Kasım 2026",
+      "created_at": "2026-11-27T22:48:29.554830",
       "is_verified": true
     },
     {
@@ -58,6 +121,7 @@
       "source_url": "https://www.aa.com.tr/tr/egitim/ogretmenlerin-il-ici-istege-bagli-yer-degistirme-duyurusu-yayimlandi/3916641",
       "publish_date": "2026-11-27T22:48:08.316908",
       "publish_date_formatted": "27 Kasım 2026",
+      "created_at": "2026-11-27T22:48:29.554822",
       "is_verified": true
     },
     {
@@ -72,6 +136,7 @@
       "source_url": "https://www.aa.com.tr/tr/egitim/ozel-program-ve-proje-uygulayan-okullara-ogretmen-atamasi-ve-yonetici-gorevlendirme-kilavuzu-yayimlandi/3917044",
       "publish_date": "2026-11-27T22:48:08.316148",
       "publish_date_formatted": "27 Kasım 2026",
+      "created_at": "2026-11-27T22:48:29.554814",
       "is_verified": true
     },
     {
@@ -86,6 +151,7 @@
       "source_url": "https://www.aa.com.tr/tr/egitim/hukuk-mesleklerine-giris-sinavi-yapildi/3918444",
       "publish_date": "2026-11-27T22:48:08.313338",
       "publish_date_formatted": "27 Kasım 2026",
+      "created_at": "2026-11-27T22:48:29.554807",
       "is_verified": true
     },
     {
@@ -100,6 +166,7 @@
       "source_url": "https://www.csgb.gov.tr/duyurular/resmi-arabulucu-secimi-yapilacaktir-2026/",
       "publish_date": "2026-11-27T22:48:04.661649",
       "publish_date_formatted": "27 Kasım 2026",
+      "created_at": "2026-11-27T22:48:29.554799",
       "is_verified": true
     },
     {
@@ -114,6 +181,7 @@
       "source_url": "https://www.toki.gov.tr/haber/toki-baskan-yardimcisi-osman-direnc-asrin-felaketi-sonrasi-yapilan-calismalari-anlatti",
       "publish_date": "2026-11-27T22:47:59.106950",
       "publish_date_formatted": "27 Kasım 2026",
+      "created_at": "2026-11-27T22:48:29.554783",
       "is_verified": true
     },
     {
@@ -128,20 +196,7 @@
       "source_url": "https://dokuman.osym.gov.tr/web//2026/10/aday-slemleri-sistemi-as-engelli-basvuru-kullanici-kilavuzu-qtgf30-01091424.pdf",
       "publish_date": "2026-11-27T22:47:58.802716",
       "publish_date_formatted": "27 Kasım 2026",
-      "is_verified": true
-    },
-    {
-      "id": 566,
-      "title": "🎯 Başvuru Kılavuzu",
-      "institution": "T.C. Ölçme, Seçme ve Yerleştirme Merkezi (ÖSYM)",
-      "category": "ATAMA_KADRO",
-      "category_label": "📢 Resmi Açıklama",
-      "summary": "ÖSYM Başkanlığı resmi duyurusu yayımlandı: Başvuru Kılavuzu. Kılavuz ve başvuru ekranı erişime açılmıştır.",
-      "content": "Ölçme, Seçme ve Yerleştirme Merkezi (ÖSYM) tarafından yayımlanan resmi duyuru metni: Başvuru Kılavuzu. Adaylar AİS (ais.osym.gov.tr) üzerinden işlemlerini gerçekleştirebilirler.",
-      "source_name": "ÖSYM Resmi Duyurular",
-      "source_url": "https://dokuman.osym.gov.tr/web//2026/10/basvuru-kilavuzu-kdr4l9-16103954.pdf",
-      "publish_date": "2026-11-27T22:47:58.802491",
-      "publish_date_formatted": "27 Kasım 2026",
+      "created_at": "2026-11-27T22:48:29.554775",
       "is_verified": true
     },
     {
@@ -156,6 +211,7 @@
       "source_url": "https://www.osym.gov.tr/2026-tus-2-donem-ek-yerlestirme-tercih-islemleri-tercih-yapantercih-yapmak-isteyen-adaylarin-dikkatine",
       "publish_date": "2026-11-27T22:47:58.802146",
       "publish_date_formatted": "27 Kasım 2026",
+      "created_at": "2026-11-27T22:48:29.554759",
       "is_verified": true
     },
     {
@@ -170,6 +226,7 @@
       "source_url": "https://www.osym.gov.tr/2026-dus-2-donem-ve-2026-sts-dis-hekimligi-2-donem-sinav-sonuclari-aciklandi",
       "publish_date": "2026-11-27T22:47:58.801739",
       "publish_date_formatted": "27 Kasım 2026",
+      "created_at": "2026-11-27T22:48:29.554751",
       "is_verified": true
     },
     {
@@ -184,6 +241,7 @@
       "source_url": "https://www.osym.gov.tr/2026-kpss-ortaogretim-sinavi-brans-bazinda-siralamalar",
       "publish_date": "2026-11-27T22:47:58.801550",
       "publish_date_formatted": "27 Kasım 2026",
+      "created_at": "2026-11-27T22:48:29.554742",
       "is_verified": true
     },
     {
@@ -198,34 +256,7 @@
       "source_url": "https://www.osym.gov.tr/2026-eus-ve-2026-sts-eczacilik-sinav-sonuclari-aciklandi",
       "publish_date": "2026-11-27T22:47:58.801407",
       "publish_date_formatted": "27 Kasım 2026",
-      "is_verified": true
-    },
-    {
-      "id": 552,
-      "title": "🎯 2026-KPSS Din Hizmetleri Alan Bilgisi (DHBT) Sınavı Sonuçları Açıklandı",
-      "institution": "T.C. Ölçme, Seçme ve Yerleştirme Merkezi (ÖSYM)",
-      "category": "ATAMA_KADRO",
-      "category_label": "📢 Resmi Açıklama",
-      "summary": "ÖSYM Başkanlığı resmi duyurusu yayımlandı: 2026-KPSS Din Hizmetleri Alan Bilgisi (DHBT) Sınavı Sonuçları Açıklandı. Kılavuz ve başvuru ekranı erişime açılmıştır.",
-      "content": "Ölçme, Seçme ve Yerleştirme Merkezi (ÖSYM) tarafından yayımlanan resmi duyuru metni: 2026-KPSS Din Hizmetleri Alan Bilgisi (DHBT) Sınavı Sonuçları Açıklandı. Adaylar AİS (ais.osym.gov.tr) üzerinden işlemlerini gerçekleştirebilirler.",
-      "source_name": "ÖSYM Resmi Duyurular",
-      "source_url": "https://www.osym.gov.tr/2026-kpss-din-hizmetleri-alan-bilgisi-dhbt-sinavi-sonuclari-aciklandi",
-      "publish_date": "2026-11-25T17:15:01.386316",
-      "publish_date_formatted": "25 Kasım 2026",
-      "is_verified": true
-    },
-    {
-      "id": 551,
-      "title": "🎯 2026-KPSS Din Hizmetleri Alan Bilgisi (DHBT) Sınavı Cevap Kâğıtları ve Aday Cevapları Erişime Açıldı",
-      "institution": "T.C. Ölçme, Seçme ve Yerleştirme Merkezi (ÖSYM)",
-      "category": "ATAMA_KADRO",
-      "category_label": "📢 Resmi Açıklama",
-      "summary": "ÖSYM Başkanlığı resmi duyurusu yayımlandı: 2026-KPSS Din Hizmetleri Alan Bilgisi (DHBT) Sınavı Cevap Kâğıtları ve Aday Cevapları Erişime Açıldı. Kılavuz ve başvuru ekranı erişime açılmıştır.",
-      "content": "Ölçme, Seçme ve Yerleştirme Merkezi (ÖSYM) tarafından yayımlanan resmi duyuru metni: 2026-KPSS Din Hizmetleri Alan Bilgisi (DHBT) Sınavı Cevap Kâğıtları ve Aday Cevapları Erişime Açıldı. Adaylar AİS (ais.osym.gov.tr) üzerinden işlemlerini gerçekleştirebilirler.",
-      "source_name": "ÖSYM Resmi Duyurular",
-      "source_url": "https://www.osym.gov.tr/2026-kpss-din-hizmetleri-alan-bilgisi-dhbt-sinavi-cevap-kgitlari-ve-aday-cevaplari-erisime-acildi",
-      "publish_date": "2026-11-25T17:15:01.386281",
-      "publish_date_formatted": "25 Kasım 2026",
+      "created_at": "2026-11-27T22:48:29.554724",
       "is_verified": true
     }
   ]

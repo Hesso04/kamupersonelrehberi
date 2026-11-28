@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-11-28T15:38:03.502938+00:00",
-  "generated_at_tr": "28.11.2026 18:38 TSİ",
+  "generated_at": "2026-11-28T19:42:35.868235+00:00",
+  "generated_at_tr": "28.11.2026 22:42 TSİ",
   "schedule": "Günde 3 kez otomatik (09:17 / 14:17 / 19:17 TSİ — GitHub Actions)",
   "agents": [
     {
@@ -9,7 +9,7 @@
       "module": "ArticleFetcherAgent",
       "role": "Resmi kurumlardan tam metin çekimi ve mükerrer kayıt eleme",
       "status": "active",
-      "last_run": "2026-11-28T15:34:37.276299+00:00",
+      "last_run": "2026-11-28T19:42:17.229013+00:00",
       "metrics": {
         "Taranan Ham Bülten": 17,
         "Benzersiz Kaynak": 17,
@@ -23,10 +23,10 @@
       "role": "NVIDIA Nemotron-3-Ultra-550B ile özgün Türkçe haber üretimi",
       "status": "active",
       "model": "nvidia/nemotron-3-ultra-550b-a55b",
-      "last_run": "2026-11-28T15:37:46.011877+00:00",
+      "last_run": "2026-11-28T19:42:22.614813+00:00",
       "metrics": {
-        "Üretilen Makale": 17,
-        "Ort. Kelime": 329,
+        "Üretilen Makale": 15,
+        "Ort. Kelime": 324,
         "Min / Max Kelime": "220 / 482"
       }
     },
@@ -36,11 +36,11 @@
       "module": "VisualCuratorAgent",
       "role": "Stok kütüphanesi + blur/karartma ile 1200x675 WebP dergi kapağı üretimi",
       "status": "active",
-      "last_run": "2026-11-28T15:37:46.011877+00:00",
+      "last_run": "2026-11-28T19:42:22.614813+00:00",
       "metrics": {
-        "WebP Kapak": 112,
-        "Stok Havuzu": 24,
-        "Ort. Boyut": "38.4 KB"
+        "WebP Kapak": 27,
+        "Stok Havuzu": 11,
+        "Ort. Boyut": "35.1 KB"
       }
     },
     {
@@ -49,9 +49,9 @@
       "module": "QualityGateAgent",
       "role": "Kelime, kesik metin ([...]), encoding ve görsel yayın denetimi",
       "status": "active",
-      "last_run": "2026-11-28T15:37:46.011877+00:00",
+      "last_run": "2026-11-28T19:42:22.614813+00:00",
       "metrics": {
-        "Onaylanan": 17,
+        "Onaylanan": 15,
         "Reddedilen": 0,
         "Onay Oranı": "%100.0"
       }
@@ -64,8 +64,8 @@
       "status": "active",
       "last_run": "2026-11-28T15:38:03.456546+00:00",
       "metrics": {
-        "Statik Sayfa": 98,
-        "Aktif İlan": 284,
+        "Statik Sayfa": 96,
+        "Aktif İlan": 275,
         "Brifing": "Nemotron-550B"
       }
     }
@@ -126,22 +126,6 @@
       "word_count": 405,
       "generated_by": "nvidia_nemotron_550b_agent",
       "publish_date": "24 Kasım 2026"
-    },
-    {
-      "headline": "TOKİ Başkanı Sungur: Şehirleri Sanatçı Edasıyla Dokuduk, Tarihi Röperleri Koruduk",
-      "institution": "T.C. Çevre, Şehircilik ve İklim Değişikliği Bakanlığı (TOKİ)",
-      "slug": "toki-baskani-sungur-sehirleri-sanatci-edasiyla-dokuduk-tarihi-roperleri",
-      "word_count": 379,
-      "generated_by": "nvidia_nemotron_550b_agent",
-      "publish_date": "27 Kasım 2026"
-    },
-    {
-      "headline": "TOKİ Başkan Yardımcısı Direnç deprem sonrası konut teslimatlarını açıkladı",
-      "institution": "T.C. Çevre, Şehircilik ve İklim Değişikliği Bakanlığı (TOKİ)",
-      "slug": "toki-baskan-yardimcisi-direnc-deprem-sonrasi-konut-teslimatlarini",
-      "word_count": 357,
-      "generated_by": "nvidia_nemotron_550b_agent",
-      "publish_date": "23 Kasım 2026"
     },
     {
       "headline": "ÖSYM Engelli Adaylar İçin AİS Kılavuzunu Yayınladı",

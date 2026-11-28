@@ -75,7 +75,7 @@
       "short_name": "T.C. Millî Savunma Bakanlığı",
       "primary_color": "#1E3A5F",
       "accent_color": "#F5B82E",
-      "photo_theme": "savunma_enerji",
+      "photo_theme": "",
       "keywords": [
         "millî savunma",
         "milli savunma",
@@ -239,7 +239,7 @@
       "short_name": "T.C. Enerji ve Tabii Kaynaklar Bak.",
       "primary_color": "#B45309",
       "accent_color": "#FDE047",
-      "photo_theme": "savunma_enerji",
+      "photo_theme": "",
       "keywords": [
         "enerji ve tabii kaynaklar",
         "eüaş",
@@ -289,7 +289,7 @@
       "short_name": "Jandarma Genel Komutanlığı",
       "primary_color": "#1E3A8A",
       "accent_color": "#EF4444",
-      "photo_theme": "savunma_enerji",
+      "photo_theme": "",
       "keywords": [
         "jandarma",
         "jsga",
@@ -305,7 +305,7 @@
       "short_name": "Emniyet Genel Müdürlüğü",
       "primary_color": "#1E3A5F",
       "accent_color": "#38BDF8",
-      "photo_theme": "savunma_enerji",
+      "photo_theme": "emniyet_guvenlik",
       "keywords": [
         "emniyet genel",
         "polis akademisi",
@@ -324,7 +324,7 @@
       "short_name": "Sahil Güvenlik Komutanlığı",
       "primary_color": "#0C4A6E",
       "accent_color": "#F97316",
-      "photo_theme": "savunma_enerji",
+      "photo_theme": "",
       "keywords": [
         "sahil güvenlik",
         "sahil guvenlik"
@@ -479,7 +479,7 @@
       "short_name": "AFAD Başkanlığı",
       "primary_color": "#C2410C",
       "accent_color": "#FDE047",
-      "photo_theme": "savunma_enerji",
+      "photo_theme": "",
       "keywords": [
         "afad",
         "afet ve acil durum"
@@ -707,7 +707,7 @@
       "short_name": "T.C. Resmi Kamu Kurumu",
       "primary_color": "#B91C1C",
       "accent_color": "#F5B82E",
-      "photo_theme": "kamu_resmi",
+      "photo_theme": "",
       "keywords": [],
       "logo_data_uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCI+CiAgPGRlZnM+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImdfdGNfZ2VuZWwiIGN4PSIzNSUiIGN5PSIyNSUiIHI9Ijc1JSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiNmZmZmZmYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjZTJlOGYwIi8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgogIDwvZGVmcz4KICA8Y2lyY2xlIGN4PSI2MCIgY3k9IjYwIiByPSI1NyIgZmlsbD0idXJsKCNnX3RjX2dlbmVsKSIgc3Ryb2tlPSIjRjVCODJFIiBzdHJva2Utd2lkdGg9IjQuNSIvPgogIDxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjUwIiBmaWxsPSIjQjkxQzFDIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMiIvPgogIDxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjQ0IiBmaWxsPSJub25lIiBzdHJva2U9IiNGNUI4MkUiIHN0cm9rZS13aWR0aD0iMSIgc3Ryb2tlLWRhc2hhcnJheT0iMyAzIiBvcGFjaXR5PSIwLjc1Ii8+CiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDEsIDI0KSBzY2FsZSgxLjU4KSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjEuOSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj4KICAgIDxwYXRoIGQ9Ik0xMiAybDIuOSA2LjI2TDIyIDkuMjdsLTUgNC44NyAxLjE4IDYuODhMMTIgMTcuNzdsLTYuMTggMy4yNUw3IDE0LjE0IDIgOS4yN2w3LjEtMS4wMUwxMiAyeiIvPgogIDwvZz4KICA8cmVjdCB4PSIxNCIgeT0iNzIiIHdpZHRoPSI5MiIgaGVpZ2h0PSIyNCIgcng9IjEyIiBmaWxsPSIjMDcxMTI0IiBmaWxsLW9wYWNpdHk9IjAuOTAiIHN0cm9rZT0iI0Y1QjgyRSIgc3Ryb2tlLXdpZHRoPSIxLjIiLz4KICA8dGV4dCB4PSI2MCIgeT0iODgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNmZmZmZmYiIGZvbnQtZmFtaWx5PSJJbnRlcixTZWdvZSBVSSxBcmlhbCxzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iODAwIiBmb250LXNpemU9IjEwIiBsZXR0ZXItc3BhY2luZz0iMC40Ij5ULkMuIEtBTVU8L3RleHQ+Cjwvc3ZnPg==",
       "logo_source": "vector_svg"

@@ -8,7 +8,7 @@ from urllib.parse import urljoin
 from bs4 import BeautifulSoup
 from loguru import logger
 
-from .base import BaseScraper, ScrapedJob
+from .base import BaseScraper, ScrapedJob, clean_scraped_text
 
 TURKISH_MONTHS = {
     "ocak": 1, "şubat": 2, "subat": 2, "mart": 3, "nisan": 4, "mayıs": 5, "mayis": 5,
@@ -183,7 +183,7 @@ class SBBKamuIlanScraper(BaseScraper):
                 seen_urls.add(detail_url)
 
                 # 1. Metin çıkarımı
-                full_text = a_tag.get_text(separator=" ", strip=True)
+                full_text = clean_scraped_text(a_tag.get_text(separator=" ", strip=True))
                 if not full_text or len(full_text) < 5:
                     continue
 
@@ -199,7 +199,7 @@ class SBBKamuIlanScraper(BaseScraper):
                     r"\(?\s*(\d+\s+[A-Za-zÇŞĞÜÖİçşğüöı]+\s*-\s*\d+\s+[A-Za-zÇŞĞÜÖİçşğüöı]+)\s*\)?",
                     full_text
                 )
-                date_str = date_match.group(1).strip() if date_match else "İlanda belirtilmiştir"
+                date_str = clean_scraped_text(date_match.group(1)) if date_match else "İlanda belirtilmiştir"
                 start_dt, end_dt = parse_turkish_date_range(date_str)
 
                 # Başlık metninden tarihi temizle
@@ -241,6 +241,9 @@ class SBBKamuIlanScraper(BaseScraper):
                 if remaining.upper().startswith(institution.upper()):
                     remaining = remaining[len(institution):].strip(" -:")
 
+                institution = clean_scraped_text(institution) or "Kamu Kurumu"
+                remaining = clean_scraped_text(remaining)
+
                 # Kontenjan sayısını teyitli olarak yakala
                 from core.quota_validator import extract_verified_quota
                 quota_info = extract_verified_quota(remaining or full_text, full_text)
@@ -249,7 +252,7 @@ class SBBKamuIlanScraper(BaseScraper):
                 # Temiz kadro / pozisyon adı
                 pos_clean = re.sub(r"^\d+\s*", "", remaining)
                 pos_clean = re.sub(r"\s*(?:alacak|alımı|temin edilecek|alınacaktır|sınavı).*$", "", pos_clean, flags=re.IGNORECASE)
-                pos_clean = pos_clean.strip(" -:,")
+                pos_clean = clean_scraped_text(pos_clean.strip(" -:,"))
                 if not pos_clean or len(pos_clean) < 3:
                     pos_clean = remaining or "Kamu Personeli"
 
@@ -257,7 +260,7 @@ class SBBKamuIlanScraper(BaseScraper):
                 pdf_path = self.get_cached_pdf(detail_url)
 
                 # Temiz başlık
-                clean_title = f"{institution} - {remaining}" if remaining else institution
+                clean_title = clean_scraped_text(f"{institution} - {remaining}" if remaining else institution)
 
                 # Ham özet
                 raw_summary = (
@@ -281,7 +284,8 @@ class SBBKamuIlanScraper(BaseScraper):
                     official_doc_url=detail_url,
                     pdf_path=str(pdf_path) if pdf_path else None,
                     raw_content=raw_summary,
-                    publish_date=end_dt or datetime.utcnow(),
+                    publish_date=start_dt or datetime.utcnow(),
+                    application_start_date=start_dt,
                     application_end_date=end_dt,
                     is_verified=True  # kamuilan.sbb.gov.tr resmi devlet portalıdır
                 )

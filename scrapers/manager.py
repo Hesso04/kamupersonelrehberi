@@ -19,7 +19,8 @@ except Exception:
 
 from core.database import get_db
 from core.models import JobAnnouncement, JobStatus
-from scrapers.base import BaseScraper, ScrapedJob
+from modules.content_hygiene import make_job_fingerprint, make_institution_quota_key, tr_lower
+from scrapers.base import BaseScraper, ScrapedJob, clean_scraped_text
 from scrapers.kamu_ilan_sbb import SBBKamuIlanScraper
 from scrapers.resmi_gazete import ResmiGazeteScraper
 from scrapers.ilan_gov_tr import IlanGovTrScraper
@@ -27,15 +28,6 @@ from scrapers.kariyer_kapisi import KariyerKapisiScraper
 from scrapers.iskur_kamu import IskurKamuScraper
 from scrapers.csb_yerel_yonetimler import CSBYerelYonetimlerScraper
 from scrapers.ministry_portals import BakanlikPersonelScraper, OsymMerkeziAtamaScraper
-
-def make_title_fingerprint(text: str) -> str:
-    """Başlıktan harf/rakam özeti çıkararak küçük yazım farklarında dahi mükerrerliği yakalar."""
-    if not text:
-        return ""
-    t = text.lower().replace("İ", "i").replace("I", "i").replace("ı", "i").replace("i̇", "i")
-    t = re.sub(r"(?:alimi|alacak|alinacaktir|alacaktir|personel|sozlesmeli|sinavi|basvurulari|duyurusu)", "", t)
-    t = re.sub(r"[^a-z0-9]", "", t)
-    return t
 
 
 class ScraperManager:
@@ -131,22 +123,31 @@ class ScraperManager:
                         if not existing:
                             existing = db.query(JobAnnouncement).filter(JobAnnouncement.title == job.title).first()
 
-                        # Akıllı Parmak İzi & Kurum Kontrolü (Başlıktaki küçük yazım farklarına rağmen aynı ilanı yakalar)
+                        # Akıllı Parmak İzi & Kurum-Kontenjan Kontrolü (Kaynaklar arası mükerrerliği yakalar)
                         if not existing:
-                            fp_new = make_title_fingerprint(job.title)
+                            fp_new = make_job_fingerprint(job.institution, job.title)
+                            iq_new = make_institution_quota_key(job.institution, job.total_positions, job.title)
 
                             for cand in active_candidates:
-                                # Aynı kurum ve aynı parmak izi eşleşmesi
-                                if make_title_fingerprint(cand.title) == fp_new and len(fp_new) >= 8:
+                                fp_cand = make_job_fingerprint(cand.institution, cand.title)
+                                if fp_cand and fp_new and fp_cand == fp_new and len(fp_new) >= 8:
+                                    existing = cand
+                                    break
+                                iq_cand = make_institution_quota_key(cand.institution, cand.total_positions, cand.title)
+                                if iq_new and iq_cand and iq_new == iq_cand:
                                     existing = cand
                                     break
                                 # Veya aynı kurum ve aynı pozisyon eşleşmesi
+                                inst_new_low = tr_lower(job.institution)
+                                inst_cand_low = tr_lower(cand.institution)
+                                pos_new_low = tr_lower(job.position)
+                                pos_cand_low = tr_lower(cand.position)
                                 if (
-                                    job.institution and job.institution != "Kamu Kurumu" and
-                                    cand.institution and cand.institution != "Kamu Kurumu" and
-                                    cand.institution.strip().upper() == job.institution.strip().upper() and
-                                    job.position and cand.position and
-                                    cand.position.strip().upper() == job.position.strip().upper()
+                                    inst_new_low and inst_new_low not in ("kamu kurumu", "t.c. kamu kurumu") and
+                                    inst_cand_low and inst_cand_low not in ("kamu kurumu", "t.c. kamu kurumu") and
+                                    inst_cand_low.strip() == inst_new_low.strip() and
+                                    pos_new_low and pos_cand_low and
+                                    pos_cand_low.strip() == pos_new_low.strip()
                                 ):
                                     existing = cand
                                     break
@@ -167,10 +168,27 @@ class ScraperManager:
                                 pass
 
                         # 3. Yeni ilanı veritabanına ekle (Onay Bekliyor statüsünde)
+                        start_dt = getattr(job, "application_start_date", None)
+                        if not start_dt and getattr(job, "publish_date", None):
+                            start_dt = job.publish_date.replace(tzinfo=None)
+                        elif start_dt and getattr(start_dt, "tzinfo", None) is not None:
+                            start_dt = start_dt.replace(tzinfo=None)
+
+                        end_dt = getattr(job, "application_end_date", None)
+                        if end_dt is not None and getattr(end_dt, "tzinfo", None) is not None:
+                            end_dt = end_dt.replace(tzinfo=None)
+                        if not end_dt:
+                            base_dt = job.publish_date.replace(tzinfo=None) if getattr(job, "publish_date", None) else datetime.utcnow()
+                            end_dt = base_dt + timedelta(days=15)
+
+                        clean_title = clean_scraped_text(job.title)
+                        clean_inst = clean_scraped_text(job.institution) or "Kamu Kurumu"
+                        clean_pos = clean_scraped_text(job.position)
+
                         new_announcement = JobAnnouncement(
-                            title=job.title[:340],
-                            institution=job.institution[:240] if job.institution else "Kamu Kurumu",
-                            position=job.position[:290] if job.position else None,
+                            title=clean_title[:340],
+                            institution=clean_inst[:240],
+                            position=clean_pos[:290] if clean_pos else None,
                             total_positions=job.total_positions or 1,
                             source_name=job.source_name,
                             source_url=job.source_url,
@@ -178,9 +196,8 @@ class ScraperManager:
                             pdf_path=pdf_path,
                             is_verified=job.is_verified,
                             raw_content=job.raw_content,
-                            application_end_date=job.application_end_date if getattr(job, "application_end_date", None) else (
-                                (job.publish_date.replace(tzinfo=None) if job.publish_date else datetime.utcnow()) + timedelta(days=15)
-                            ),
+                            application_start_date=start_dt,
+                            application_end_date=end_dt,
                             status=JobStatus.PENDING_APPROVAL,
                             created_at=datetime.utcnow()
                         )

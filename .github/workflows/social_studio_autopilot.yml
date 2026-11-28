@@ -21,7 +21,7 @@ on:
           - comments
           - render_samples
       source_type:
-        description: 'İçerik Türü (auto / job / news)'
+        description: 'İçerik Türü (auto / job / news / raw_news)'
         required: false
         default: 'auto'
         type: choice
@@ -29,6 +29,7 @@ on:
           - auto
           - job
           - news
+          - raw_news
       source_id:
         description: 'Opsiyonel İlan ID veya Haber Slug'
         required: false

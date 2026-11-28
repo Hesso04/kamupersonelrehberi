@@ -3,8 +3,117 @@ from dataclasses import dataclass
 from typing import List, Optional
 from datetime import datetime
 from urllib.parse import urlparse
+import re
+import unicodedata
 import requests
+from requests.adapters import HTTPAdapter
+import urllib3
+from urllib3.util.retry import Retry
 from loguru import logger
+
+urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
+
+INSTITUTION_SUFFIXES = (
+    "BELEDİYE BAŞKANLIĞI",
+    "BELEDİYESİ",
+    "ÜNİVERSİTESİ REKTÖRLÜĞÜ",
+    "ÜNİVERSİTESİ",
+    "GENEL MÜDÜRLÜĞÜ",
+    "BAKANLIĞI",
+    "KOMUTANLIĞI",
+    "BAŞKANLIĞI",
+    "KALKINMA AJANSI",
+    "KURUMU",
+    "MÜDÜRLÜĞÜ",
+)
+
+KNOWN_INSTITUTION_ACRONYMS = (
+    "AFAD", "TÜBİTAK", "ÖSYM", "SGK", "İŞKUR", "TCDD", "EÜAŞ", "TEİAŞ",
+    "BOTAŞ", "DSİ", "TOKİ", "DHMİ", "KGM", "OGM", "RTÜK", "BDDK", "SPK",
+    "EPDK", "KVKK", "BTK", "TÜİK", "TİKA", "YTB", "MSB", "MEB", "YÖK",
+)
+
+
+def _tr_lower_aligned(text: str) -> str:
+    """Türkçe büyük/küçük harf dönüşümü (İ->i, I->ı, birleşik nokta temizliği)."""
+    s = unicodedata.normalize("NFC", text)
+    return s.replace("İ", "i").replace("I", "ı").lower().replace("\u0307", "")
+
+
+def clean_scraped_text(text: Optional[str]) -> str:
+    """Kazınan metindeki \\xa0 ve fazla boşlukları temizler."""
+    if not text:
+        return ""
+    s = unicodedata.normalize("NFC", str(text)).replace("\xa0", " ")
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def _strip_tr_ablative(institution: str) -> str:
+    """Kurum adının sonundaki Türkçe yönelme/ayrılma eklerini (-ndan, -nden, -dan, -den, :) temizler."""
+    inst = clean_scraped_text(institution).strip(" -:,")
+    if not inst:
+        return ""
+    # Örn: "Bakanlığından" -> "Bakanlığı", "Rektörlüğünden" -> "Rektörlüğü",
+    # "Kurumundan" -> "Kurumu", "Ajansından" -> "Ajansı", "AFAD'dan" -> "AFAD"
+    inst = re.sub(
+        r"(?:(?<=[ığüşöçaeıiouü])nd[ae]n|['’](?:nd[ae]n|t[ae]n|d[ae]n))$",
+        "",
+        inst,
+        flags=re.IGNORECASE,
+    )
+    return inst.strip(" -:,")
+
+
+def extract_institution_from_title(title: str, fallback: str = "T.C. Kamu Kurumu") -> str:
+    """İlan başlığından kamu kurumu adını çıkarır ve Türkçe -ndan/-nden eklerini temizler."""
+    cleaned = clean_scraped_text(title)
+    if not cleaned:
+        return fallback
+
+    low_title = _tr_lower_aligned(cleaned)
+
+    # 1. Bilinen kurum soneklerini kelime sınırında öncelik sırasına göre ara
+    # Not: "Cumhurbaşkanlığı" kelimesinin içindeki "başkanlığı" ekine yakalanmamak için (?:^|\s) gerekir.
+    for suffix in INSTITUTION_SUFFIXES:
+        suffix_low = _tr_lower_aligned(suffix)
+        m = re.search(rf"(?:^|\s)({re.escape(suffix_low)}(?:nd[ae]n)?)(?=$|[\s:,/\-])", low_title)
+        if m:
+            end_idx = m.end(1)
+            candidate = cleaned[:end_idx] if len(low_title) == len(cleaned) else cleaned
+            candidate = _strip_tr_ablative(candidate)
+            if len(candidate) >= 3:
+                return candidate
+
+    # 2. Tek başına "Rektörlüğü(nden)", "Valiliği(nden)" veya "Cumhurbaşkanlığı(ndan)" gibi sonekler
+    m_extra = re.search(
+        r"^(.*?(?:rektörlüğü|valiliği|kaymakamlığı|dairesi|cumhurbaşkanlığı))(?:nd[ae]n)?\b",
+        low_title,
+    )
+    if m_extra:
+        end_idx = m_extra.end(1)
+        candidate = cleaned[:end_idx] if len(low_title) == len(cleaned) else m_extra.group(1)
+        candidate = _strip_tr_ablative(candidate)
+        if len(candidate) >= 3:
+            return candidate
+
+    # 3. Başta bilinen kurum kısaltması varsa (örn: "AFAD 100 Personel...", "AFAD'dan...")
+    for acr in KNOWN_INSTITUTION_ACRONYMS:
+        if re.match(rf"^{re.escape(_tr_lower_aligned(acr))}(?:\b|['’])", low_title):
+            return acr
+
+    # 4. Tire veya iki nokta üst üste ayracı varsa ilk parçayı kontrol et
+    for sep in (" - ", " — ", ":"):
+        if sep in cleaned:
+            head = _strip_tr_ablative(cleaned.split(sep, 1)[0])
+            head_low = _tr_lower_aligned(head)
+            if 2 <= len(head) <= 85 and not re.match(r"^(\d+|ilan|duyuru|personel)\b", head_low):
+                return head
+
+    stripped = _strip_tr_ablative(cleaned)
+    if len(stripped) <= 60 and any(s_low in _tr_lower_aligned(stripped) for s_low in ("bakanlığı", "başkanlığı", "müdürlüğü", "komutanlığı", "rektörlüğü", "kurumu", "ajansı", "belediyesi", "üniversitesi")):
+        return stripped
+
+    return fallback
 
 
 @dataclass
@@ -20,6 +129,7 @@ class ScrapedJob:
     pdf_path: Optional[str] = None
     raw_content: Optional[str] = None
     publish_date: Optional[datetime] = None
+    application_start_date: Optional[datetime] = None
     application_end_date: Optional[datetime] = None
     is_verified: bool = False
 
@@ -40,6 +150,15 @@ class BaseScraper(ABC):
         self.source_name = source_name
         self.timeout = timeout
         self.session = requests.Session()
+        adapter = HTTPAdapter(
+            max_retries=Retry(
+                total=3,
+                backoff_factor=0.6,
+                status_forcelist=[429, 500, 502, 503, 504],
+            )
+        )
+        self.session.mount("http://", adapter)
+        self.session.mount("https://", adapter)
         self.session.headers.update({
             "User-Agent": (
                 "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "

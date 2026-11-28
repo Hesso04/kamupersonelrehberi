@@ -4,7 +4,7 @@ from urllib.parse import urljoin
 from bs4 import BeautifulSoup
 from loguru import logger
 
-from .base import BaseScraper, ScrapedJob
+from .base import BaseScraper, ScrapedJob, clean_scraped_text, extract_institution_from_title
 
 
 class IskurKamuScraper(BaseScraper):
@@ -69,8 +69,8 @@ class IskurKamuScraper(BaseScraper):
                         continue
 
                     # Tarih ve Başlık kolonları
-                    date_str = cols[0].text.strip()
-                    title = cols[1].text.strip()
+                    date_str = clean_scraped_text(cols[0].get_text(" ", strip=True))
+                    title = clean_scraped_text(cols[1].get_text(" ", strip=True))
 
                     if not title or "bulunamadı" in title.lower() or len(title) < 10:
                         continue
@@ -89,13 +89,8 @@ class IskurKamuScraper(BaseScraper):
                     except Exception:
                         pass
 
-                    # Kurum adını başlığın ilk kelimelerinden tespit et
-                    institution = "T.C. Kamu Kurumu"
-                    for kw in ["Bakanlığı", "Genel Müdürlüğü", "Başkanlığı", "Belediyesi", "Rektörlüğü", "Üniversitesi", "Kurumu"]:
-                        if kw in title:
-                            parts = title.split(kw)
-                            institution = (parts[0] + " " + kw).strip()
-                            break
+                    # Kurum adını başlıktan akıllıca tespit et
+                    institution = extract_institution_from_title(title)
 
                     raw_content = (
                         f"Kurum: {institution}\n"
@@ -105,17 +100,22 @@ class IskurKamuScraper(BaseScraper):
                         f"Resmi Kılavuz PDF: {full_doc_url}"
                     )
 
+                    from core.quota_validator import extract_verified_quota
+                    quota_info = extract_verified_quota(title, raw_content)
+                    now_dt = datetime.utcnow()
+
                     job = ScrapedJob(
                         title=title[:340],
                         source_name=self.source_name,
                         source_url=full_doc_url,
                         institution=institution[:240],
                         position=title[:290],
-                        total_positions=1,
+                        total_positions=quota_info["quota"],
                         official_doc_url=full_doc_url,
                         raw_content=raw_content,
-                        publish_date=datetime.utcnow(),
-                        application_end_date=deadline_dt if deadline_dt else (datetime.utcnow() + timedelta(days=15)),
+                        publish_date=now_dt,
+                        application_start_date=now_dt,
+                        application_end_date=deadline_dt if deadline_dt else (now_dt + timedelta(days=15)),
                         is_verified=True
                     )
                     jobs.append(job)

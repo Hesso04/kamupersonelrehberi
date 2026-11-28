@@ -66,22 +66,112 @@ OFFICIAL_DOMAIN_HINTS = (
 NEWS_EXTRA_DOMAIN_HINTS = ("memurlar.net",)
 
 
+GENERIC_NEWS_NAV_TITLES = {
+    "başvuru kılavuzu",
+    "sınav takvimi",
+    "sonuçları",
+    "duyurular",
+    "devamı",
+}
+
+_JOB_FP_FILLER_RX = re.compile(
+    r"\b(?:alımı|alimi|alım|alim|alacak|alınacaktır|alinacaktir|alacaktır|"
+    r"ilanı|ilani|duyurusu|adet|kişi|kisi|rektörlüğünden|rektörlüğü|"
+    r"bakanlığından|başkanlığından|komutanlığından|belediye\s+başkanlığından)\b"
+)
+
+GENERIC_INST_KEYS = {
+    "",
+    "kamukurumu",
+    "tckamukurumu",
+    "tcresmikurumu",
+    "resmikurumu",
+    "resmigazeteilani",
+    "resmigazeteilanı",
+    "resmigazete",
+}
+
+
+def _classify_job_role_bucket(title: Optional[str]) -> str:
+    """Farklı kadro türlerinin (örn: Öğretim Üyesi vs Öğretim Elemanı) aynı kontenjanda çarpışmasını önler."""
+    t = tr_lower(title)
+    if "öğretim üyesi" in t or "ogretim uyesi" in t:
+        return "ogretim_uyesi"
+    if "öğretim elemanı" in t or "ogretim elemani" in t or "öğretim görevlisi" in t:
+        return "ogretim_elemani"
+    if "araştırma görevlisi" in t or "arastirma gorevlisi" in t:
+        return "arastirma_gorevlisi"
+    if "bilişim" in t or "bilisim" in t or "yazılım" in t:
+        return "bilisim"
+    if "sürekli işçi" in t or "surekli isci" in t or "işçi" in t:
+        return "isci"
+    if "sözleşmeli" in t or "sozlesmeli" in t or "4/b" in t:
+        return "sozlesmeli"
+    if "zabıta" in t or "zabita" in t or "itfaiye" in t:
+        return "zabita_itfaiye"
+    if "memur" in t or "müfettiş" in t or "uzman" in t or "kaymakam" in t:
+        return "memur_uzman"
+    return "general"
+
+
 def tr_lower(text: Optional[str]) -> str:
     """Türkçe `İ`/`I` kombinasyon bozulması olmadan (i\u0307 üretmeden) güvenli küçük harf."""
     if not text:
         return ""
-    s = unicodedata.normalize("NFC", str(text))
+    s = unicodedata.normalize("NFC", str(text)).replace("\xa0", " ")
     s = s.replace("İ", "i").replace("I", "ı").lower()
     s = s.replace("\u0307", "")
     return s
 
 
 def make_job_fingerprint(institution: Optional[str], title: Optional[str]) -> str:
-    """Kurum ve başlık üzerinden mükerrer ilan parmak izi üretir."""
-    raw = tr_lower(f"{institution or ''} {title or ''}")
-    raw = re.sub(r"\s+", " ", raw).strip()
-    raw = re.sub(r"[^a-z0-9çğıöşü]", "", raw)
-    return raw
+    """Kurum ve başlık üzerinden Türkçe güvenli, kaynaklar arası mükerrer ilan parmak izi üretir."""
+    norm_inst = re.sub(r"\s+", " ", tr_lower(institution)).strip()
+    norm_title = re.sub(r"\s+", " ", tr_lower(title)).strip()
+
+    norm_inst_clean = re.sub(r"^t\.?\s*c\.?\s+", "", norm_inst).strip()
+    norm_title_clean = re.sub(r"^t\.?\s*c\.?\s+", "", norm_title).strip()
+
+    norm_body = norm_title_clean
+    if norm_inst_clean and norm_inst_clean not in ("kamu kurumu", "resmi gazete ilanı", "resmi kurumu"):
+        if norm_body.startswith(norm_inst_clean):
+            norm_body = norm_body[len(norm_inst_clean):]
+            norm_body = re.sub(r"^(?:nd[ae]n)?[\s\-:,/]*", "", norm_body)
+    else:
+        norm_inst_clean = ""
+
+    norm_inst_stripped = _JOB_FP_FILLER_RX.sub(" ", norm_inst_clean)
+    norm_body_stripped = _JOB_FP_FILLER_RX.sub(" ", norm_body)
+
+    inst_alnum = re.sub(r"[^a-z0-9çğıöşü]", "", norm_inst_stripped)
+    body_alnum = re.sub(r"[^a-z0-9çğıöşü]", "", norm_body_stripped)
+    # Tamamen jenerik ("... Rektörlüğünden") başlıklarda farklı duyurular kurum adına sıkışmasın
+    if len(body_alnum) < 4:
+        return ""
+    return inst_alnum + body_alnum
+
+
+def make_institution_quota_key(institution: Optional[str], total_positions: Any, title: Optional[str] = "") -> str:
+    """Kurum + kontenjan (>= 5) + kadro sınıfı üzerinden kaynaklar arası mükerrerlik anahtarı üretir."""
+    try:
+        qty = int(total_positions or 0)
+    except (TypeError, ValueError):
+        return ""
+    if qty < 5:
+        return ""
+
+    norm_inst = re.sub(r"\s+", " ", tr_lower(institution)).strip()
+    norm_inst = re.sub(r"^t\.?\s*c\.?\s+", "", norm_inst).strip()
+    norm_inst = re.sub(
+        r"(?:(?<=[ığüşöçaeıiouü])nd[ae]n|['’](?:nd[ae]n|t[ae]n|d[ae]n))$",
+        "",
+        norm_inst,
+    ).strip()
+    norm_inst = re.sub(r"[^a-z0-9çğıöşü]", "", norm_inst)
+    if not norm_inst or norm_inst in GENERIC_INST_KEYS:
+        return ""
+    role_bucket = _classify_job_role_bucket(title)
+    return f"{norm_inst}::{qty}::{role_bucket}"
 
 
 def is_valid_official_url(url: Optional[str], allow_news_portals: bool = False) -> bool:
@@ -218,11 +308,12 @@ def validate_news_record(
     from scrapers.content_filter import ContentFilterEngine
 
     ref_today = today or date.today()
-    t = (title or "").strip()
+    t = re.sub(r"\s+", " ", (title or "").replace("\xa0", " ")).strip()
     t_low = tr_lower(t)
+    t_nav = re.sub(r"^[^a-z0-9çğıöşü]+", "", t_low).strip()
 
-    if len(t) < 12:
-        return False, "baslik_cok_kisa"
+    if len(t) < 18 or t_nav in GENERIC_NEWS_NAV_TITLES:
+        return False, "baslik_cok_kisa_veya_genel_navigasyon"
     if FAKE_OR_TEST_RX.search(t_low):
         return False, "sahte_veya_test_haber"
     if any(s in t_low for s in SYNTHETIC_NEWS_TITLES):
@@ -293,17 +384,35 @@ def prune_database_and_editorial(
     }
 
     with get_db() as db:
+        from scrapers.base import clean_scraped_text, extract_institution_from_title
+
         # 1. İLANLAR
         jobs = db.query(JobAnnouncement).order_by(JobAnnouncement.id.desc()).all()
         stats["jobs_total_before"] = len(jobs)
         seen_fp: set = set()
+        seen_iq: set = set()
         seen_doc: set = set()
         to_delete_job_ids: List[int] = []
+        valid_jobs: List[Tuple[JobAnnouncement, str, str, str]] = []
 
         for j in jobs:
+            clean_title = clean_scraped_text(j.title)
+            clean_inst = clean_scraped_text(j.institution)
+            clean_pos = clean_scraped_text(j.position)
+
+            if not clean_inst or clean_inst in (
+                "Kamu Kurumu",
+                "T.C. Kamu Kurumu",
+                "Resmi Gazete İlanı",
+                "T.C. Resmi Kurumu",
+            ):
+                extracted_inst = extract_institution_from_title(clean_title, fallback=clean_inst or "Kamu Kurumu")
+                if extracted_inst and extracted_inst != clean_inst:
+                    clean_inst = extracted_inst
+
             ok, reason = validate_job_record(
-                title=j.title,
-                institution=j.institution,
+                title=clean_title,
+                institution=clean_inst,
                 source_url=j.source_url,
                 source_name=j.source_name,
                 start_date=j.application_start_date,
@@ -319,16 +428,46 @@ def prune_database_and_editorial(
                 stats["job_reasons"][key] = stats["job_reasons"].get(key, 0) + 1
                 continue
 
-            fp = make_job_fingerprint(j.institution, j.title)
+            valid_jobs.append((j, clean_title, clean_inst, clean_pos))
+
+        def _richness_key(entry: Tuple[JobAnnouncement, str, str, str]) -> tuple:
+            job_obj, _, clean_inst_val, _ = entry
+            is_sbb = 1 if (job_obj.source_name or "") == "SBB Kamu İlan" else 0
+            has_doc = 1 if (job_obj.official_doc_url or "").strip() else 0
+            has_pdf = 1 if (job_obj.pdf_path or "").strip() else 0
+            has_real_inst = 1 if clean_inst_val not in ("", "Kamu Kurumu", "T.C. Kamu Kurumu", "T.C. Resmi Kurumu") else 0
+            has_end = 1 if job_obj.application_end_date is not None else 0
+            return (is_sbb, has_doc, has_pdf, has_real_inst, has_end, job_obj.id or 0)
+
+        for j, clean_title, clean_inst, clean_pos in sorted(valid_jobs, key=_richness_key, reverse=True):
+            # Mevcut "Cumhurbaşkanlığı" gibi yarım kesilmiş kurum adlarını da onar
+            if clean_inst == "Cumhurbaşkanlığı":
+                clean_inst = extract_institution_from_title(clean_title, fallback=clean_inst)
+            fp = make_job_fingerprint(clean_inst, clean_title)
+            iq_key = make_institution_quota_key(clean_inst, j.total_positions, clean_title)
             doc_key = (j.official_doc_url or "").strip().lower()
-            is_dup = (fp and fp in seen_fp) or (doc_key and doc_key in seen_doc)
+            is_dup = (
+                (fp and fp in seen_fp)
+                or (iq_key and iq_key in seen_iq)
+                or (doc_key and doc_key in seen_doc)
+            )
             if is_dup:
                 to_delete_job_ids.append(j.id)
                 stats["jobs_removed_duplicates"] += 1
                 continue
 
+            if not dry_run:
+                if clean_title and clean_title != j.title:
+                    j.title = clean_title[:340]
+                if clean_inst and clean_inst != j.institution:
+                    j.institution = clean_inst[:240]
+                if clean_pos and clean_pos != j.position:
+                    j.position = clean_pos[:290]
+
             if fp:
                 seen_fp.add(fp)
+            if iq_key:
+                seen_iq.add(iq_key)
             if doc_key:
                 seen_doc.add(doc_key)
 
@@ -336,6 +475,8 @@ def prune_database_and_editorial(
             for i in range(0, len(to_delete_job_ids), 200):
                 chunk = to_delete_job_ids[i:i + 200]
                 db.query(JobAnnouncement).filter(JobAnnouncement.id.in_(chunk)).delete(synchronize_session=False)
+            db.commit()
+        elif not dry_run:
             db.commit()
 
         stats["jobs_remaining"] = stats["jobs_total_before"] - len(to_delete_job_ids)

@@ -342,7 +342,12 @@ def main() -> None:
     logos_obj = json.loads((ROOT_DIR / "docs/data/institution_logos.json").read_text(encoding="utf-8"))
     assert len(logos_obj.get("institutions", [])) >= 40, "En az 40 kurum logosu profili bekleniyordu!"
     from PIL import Image
-    for smp in ["sample_1_kurumsal.jpg", "sample_2_coklu_kadro.jpg", "sample_3_son_dakika.jpg"]:
+    for smp in [
+        "sample_1_kurumsal_gorselsiz.jpg",
+        "sample_2_kurumsal_gorselli.jpg",
+        "sample_3_coklu_kadro.jpg",
+        "sample_4_son_dakika.jpg",
+    ]:
         wp = ROOT_DIR / "website/assets/img/social_samples" / smp
         dp = ROOT_DIR / "docs/assets/img/social_samples" / smp
         assert wp.exists() and dp.exists() and wp.read_bytes() == dp.read_bytes(), f"Örnek görsel eksik/parite hatası: {smp}"
@@ -353,7 +358,7 @@ def main() -> None:
     auto_wf = yaml.safe_load((ROOT_DIR / ".github/workflows/auto_sync_jobs.yml").read_text(encoding="utf-8"))
     wf_opts = auto_wf.get(True, auto_wf.get("on", {})).get("workflow_dispatch", {}).get("inputs", {}).get("mode", {}).get("options", [])
     assert "jobs_only" in wf_opts and "news_only" in wf_opts, f"auto_sync_jobs.yml içinde jobs_only/news_only eksik: {wf_opts}"
-    print("✅ Sosyal Medya Stüdyosu (44 kurum logosu, 3x 1080x1350 örnek ve workflow YAML) doğrulandı")
+    print("✅ Sosyal Medya Stüdyosu (44 kurum logosu, 4x 1080x1350 örnek ve workflow YAML) doğrulandı")
 
     sm = (ROOT_DIR / "docs/sitemap.xml").read_text(encoding="utf-8")
     assert "https://kamupersonelrehberiniz.me/kariyer-robotu/" in sm, "Sitemap içinde /kariyer-robotu/ eksik!"
