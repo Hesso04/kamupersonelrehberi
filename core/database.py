@@ -8,14 +8,35 @@ from loguru import logger
 from config.settings import settings
 from .models import Base, SystemSetting, SiteAnalyticsEvent, JobAnnouncement
 
+import hashlib
 import os
+from urllib.parse import urlparse
 
 # Veritabanı URL çözümleme (Ortam değişkeni ve postgres:// uyumluluğu)
 db_url = (os.getenv("DATABASE_URL") or settings.DATABASE_URL or "").strip()
+db_url = db_url.strip("\"'").strip()
 if db_url.startswith("DATABASE_URL="):
     db_url = db_url.split("=", 1)[1].strip()
+db_url = db_url.lstrip("=").strip().strip("\"'").strip()
 if db_url.startswith("postgres://"):
     db_url = db_url.replace("postgres://", "postgresql://", 1)
+
+
+def get_safe_db_diagnostics() -> Dict[str, Any]:
+    """Parola sızdırmadan bağlantı URL'sinin güvenli teşhis özetini döner."""
+    p = urlparse(db_url)
+    pw = p.password or ""
+    return {
+        "scheme": p.scheme,
+        "user": p.username or "",
+        "host": p.hostname or "",
+        "port": p.port,
+        "path": p.path or "",
+        "pw_len": len(pw),
+        "pw_sha8": hashlib.sha256(pw.encode("utf-8")).hexdigest()[:8] if pw else "",
+        "has_brackets": any(ch in pw for ch in "<>[]"),
+        "has_whitespace": any(ch.isspace() for ch in pw),
+    }
 
 # Veritabanı motoru oluşturuluyor
 connect_args = {}

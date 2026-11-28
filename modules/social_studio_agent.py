@@ -41,7 +41,8 @@ except Exception:
     pass
 
 from sqlalchemy import text
-from core.database import engine, get_system_setting
+from sqlalchemy.exc import OperationalError
+from core.database import engine, get_safe_db_diagnostics, get_system_setting
 from graphics.html_studio.renderer import (
     _build_multi_rows,
     _clean_city,
@@ -849,14 +850,18 @@ def main() -> None:
     parser.add_argument("--force", action="store_true", help="Manuel Patron tetiklemesinde otopilot duraklatma bayrağını aşar")
     args = parser.parse_args()
 
-    if args.mode == "render-samples":
-        render_three_samples()
-    elif args.mode == "prepare":
-        prepare_next_post(source_type=args.source_type, source_id=args.source_id.strip(), force=args.force)
-    elif args.mode == "publish":
-        publish_due_posts(queue_id=(args.queue_id or None), force=args.force)
-    elif args.mode == "comments":
-        process_instagram_comments(force=args.force)
+    try:
+        if args.mode == "render-samples":
+            render_three_samples()
+        elif args.mode == "prepare":
+            prepare_next_post(source_type=args.source_type, source_id=args.source_id.strip(), force=args.force)
+        elif args.mode == "publish":
+            publish_due_posts(queue_id=(args.queue_id or None), force=args.force)
+        elif args.mode == "comments":
+            process_instagram_comments(force=args.force)
+    except OperationalError:
+        print(f"🔎 [DB BAĞLANTI TEŞHİSİ — ŞİFRESİZ]: {get_safe_db_diagnostics()}")
+        raise
 
 
 if __name__ == "__main__":
