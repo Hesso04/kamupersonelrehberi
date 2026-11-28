@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-27T23:10:57.394322Z",
+  "generated_at": "2026-11-28T15:33:33.219071Z",
   "total_sources": 8,
   "sources": [
     {
@@ -13,9 +13,9 @@
     {
       "source_name": "Resmi Gazete",
       "status": "ok",
-      "found": 15,
-      "added": 9,
-      "duplicates": 6,
+      "found": 12,
+      "added": 0,
+      "duplicates": 12,
       "error": ""
     },
     {
