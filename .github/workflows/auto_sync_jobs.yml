@@ -77,6 +77,7 @@ jobs:
               echo "❌ DATABASE_URL GitHub Secret tanımlı değil! Settings > Secrets and variables > Actions altından ekleyin."
               exit 1
             fi
+            python scripts/check_db_connection.py
           fi
           echo "=== Çalışma Modu: $RUN_MODE ==="
           echo "## Otonom Ajan Çalışma Özeti (\`$RUN_MODE\`)" >> "$GITHUB_STEP_SUMMARY"
