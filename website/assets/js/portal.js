@@ -389,23 +389,28 @@
     }
   }
 
-  window.openJobModal = function (jobId) {
-    var job = ALL_JOBS.find(function (j) { return Number(j.id) === Number(jobId); });
+  function _renderJobModalObject(job) {
     if (!job) return;
     var modal = document.getElementById("job-modal");
+    if (!modal) return;
+    var deepLink = "https://kamupersonelrehberiniz.me/?ilan=" + encodeURIComponent(job.id);
     document.getElementById("modal-job-inst").textContent = job.institution || "T.C. Kamu Kurumu";
     document.getElementById("modal-job-title").textContent = job.title || "";
+    var expiredNotice = (job.status === "SÜRESİ DOLDU")
+      ? '<div style="margin-bottom:12px;padding:10px 12px;border-radius:8px;background:rgba(220,38,38,0.1);border:1px solid rgba(220,38,38,0.28);color:#b91c1c;font-size:0.84rem;font-weight:600;">Bu ilanın son başvuru tarihi geçmiş olabilir. Güncel ilanlar için ana listeye göz atabilirsiniz.</div>'
+      : '';
     document.getElementById("modal-job-body").innerHTML =
+      expiredNotice +
       '<div class="modal-meta-grid">' +
-        '<div class="modal-meta-card"><div class="modal-meta-lbl">Kontenjan</div><div class="modal-meta-val">' + esc(job.quota_display || "Kılavuzda") + '</div></div>' +
+        '<div class="modal-meta-card"><div class="modal-meta-lbl">Kontenjan</div><div class="modal-meta-val">' + esc(job.quota_display || (job.total_positions ? job.total_positions + " Kişi" : "Kılavuzda")) + '</div></div>' +
         '<div class="modal-meta-card"><div class="modal-meta-lbl">Başvuru Tarihleri</div><div class="modal-meta-val">' + esc(job.date_interval || job.end_date_str || "Kılavuzda") + '</div></div>' +
         '<div class="modal-meta-card"><div class="modal-meta-lbl">KPSS Şartı</div><div class="modal-meta-val">' + esc(job.kpss_requirement || "Kılavuzda") + '</div></div>' +
         '<div class="modal-meta-card"><div class="modal-meta-lbl">Şehir / Öğrenim</div><div class="modal-meta-val">' + esc(job.city || "Türkiye Geneli") + ' • ' + esc(job.education_level || "Kılavuzda") + '</div></div>' +
       '</div>' +
       '<p style="font-size:0.9rem;color:var(--text-secondary);line-height:1.65;">Bu ilan <strong>' + esc(job.source_name || "Resmi Kaynak") + '</strong> üzerinden teyit edilmiştir. Özel başvuru şartları, nitelik kodları ve istenen belgeler için aşağıdaki resmi kılavuz bağlantısını açınız.</p>' +
       '<div class="share-btn-row">' +
-        '<a class="share-chip-btn" href="https://wa.me/?text=' + encodeURIComponent((job.institution || "") + " — " + (job.title || "") + " https://kamupersonelrehberiniz.me/") + '" target="_blank" rel="noopener noreferrer">WhatsApp\'ta Paylaş</a>' +
-        '<button type="button" class="share-chip-btn" id="copy-job-link-btn" onclick="copyJobSummary(' + Number(job.id) + ')">İlan Bilgisini Kopyala</button>' +
+        '<a class="share-chip-btn" href="https://wa.me/?text=' + encodeURIComponent((job.institution || "") + " — " + (job.title || "") + " " + deepLink) + '" target="_blank" rel="noopener noreferrer">WhatsApp\'ta Paylaş</a>' +
+        '<button type="button" class="share-chip-btn" id="copy-job-link-btn" onclick="copyJobSummary(' + Number(job.id) + ')">İlan Linkini Kopyala</button>' +
       '</div>';
 
     var btns = "";
@@ -420,21 +425,70 @@
     document.getElementById("modal-job-foot").innerHTML = btns;
     modal.classList.add("open");
     document.body.style.overflow = "hidden";
+    try {
+      var u = new URL(window.location.href);
+      u.searchParams.set("ilan", String(job.id));
+      window.history.replaceState({}, "", u.toString());
+    } catch (e) {}
     trackEvent("JOB_VIEW", Number(job.id), job.title || job.position, job.category || job.institution);
+  }
+
+  window.openJobModal = function (jobId) {
+    var numId = Number(jobId);
+    if (!numId || isNaN(numId)) return;
+    var job = ALL_JOBS.find(function (j) { return Number(j.id) === numId; })
+      || ARCHIVE_JOBS.find(function (j) { return Number(j.id) === numId; });
+    if (job) {
+      _renderJobModalObject(job);
+      return;
+    }
+    // Henüz statik jobs.json önbelleğine düşmemiş yeni ilanlar için Supabase canlı yedek sorgu
+    fetch(SUPA_URL + "/rest/v1/jobs?id=eq." + encodeURIComponent(numId) + "&select=id,title,institution,category,city,position,total_positions,kpss_requirement,education_level,application_end_date,source_name,source_url,pdf_url&limit=1", {
+      headers: { apikey: SUPA_KEY, Authorization: "Bearer " + SUPA_KEY }
+    })
+      .then(function (r) { return r.ok ? r.json() : []; })
+      .then(function (rows) {
+        if (rows && rows.length) {
+          var r0 = rows[0];
+          var liveJob = {
+            id: r0.id,
+            title: r0.title,
+            institution: r0.institution,
+            category: r0.category,
+            city: r0.city,
+            position: r0.position,
+            total_positions: r0.total_positions,
+            quota_display: r0.total_positions ? (r0.total_positions + " Kişi") : "Resmi Kılavuzda",
+            kpss_requirement: r0.kpss_requirement || "Resmi Kılavuzda",
+            education_level: r0.education_level || "Resmi Kılavuzda",
+            end_date_str: r0.application_end_date ? String(r0.application_end_date).slice(0, 10) : "Resmi Kılavuzda",
+            source_name: r0.source_name || "Resmi Kaynak",
+            source_url: r0.source_url,
+            pdf_url: r0.pdf_url,
+            status: "AÇIK"
+          };
+          ARCHIVE_JOBS.unshift(liveJob);
+          _renderJobModalObject(liveJob);
+        }
+      })
+      .catch(function () {});
   };
 
   window._kprTrack = function (evType, jobId) {
-    var job = ALL_JOBS.find(function (j) { return Number(j.id) === Number(jobId); });
+    var job = ALL_JOBS.find(function (j) { return Number(j.id) === Number(jobId); })
+      || ARCHIVE_JOBS.find(function (j) { return Number(j.id) === Number(jobId); });
     trackEvent(evType, jobId, job ? (job.title || job.position) : null, job ? (job.category || job.institution) : null);
   };
 
   window.copyJobSummary = function (jobId) {
-    var job = ALL_JOBS.find(function (j) { return Number(j.id) === Number(jobId); });
+    var job = ALL_JOBS.find(function (j) { return Number(j.id) === Number(jobId); })
+      || ARCHIVE_JOBS.find(function (j) { return Number(j.id) === Number(jobId); });
     if (!job || !navigator.clipboard) return;
-    var text = (job.institution || "") + " — " + (job.title || "") + " (" + (job.quota_display || "") + ") | https://kamupersonelrehberiniz.me/";
+    var deepLink = "https://kamupersonelrehberiniz.me/?ilan=" + encodeURIComponent(job.id);
+    var text = (job.institution || "") + " — " + (job.title || "") + " (" + (job.quota_display || "") + ") | " + deepLink;
     navigator.clipboard.writeText(text).then(function () {
       var btn = document.getElementById("copy-job-link-btn");
-      if (btn) { btn.textContent = "Kopyalandı ✓"; setTimeout(function () { btn.textContent = "İlan Bilgisini Kopyala"; }, 1800); }
+      if (btn) { btn.textContent = "Kopyalandı ✓"; setTimeout(function () { btn.textContent = "İlan Linkini Kopyala"; }, 1800); }
     }).catch(function () {});
   };
 
@@ -442,6 +496,14 @@
     var modal = document.getElementById("job-modal");
     if (modal) modal.classList.remove("open");
     document.body.style.overflow = "";
+    try {
+      var u = new URL(window.location.href);
+      if (u.searchParams.has("ilan") || u.searchParams.has("job")) {
+        u.searchParams.delete("ilan");
+        u.searchParams.delete("job");
+        window.history.replaceState({}, "", u.toString());
+      }
+    } catch (e) {}
   };
 
   window.portalFilter = function (cat) {
@@ -610,6 +672,19 @@
         updateCounters(ALL_JOBS);
         renderCategoryShowcases(ALL_JOBS);
         applyFilters(true);
+
+        // Deep-link kontrolü (?ilan=1751, ?job=1751 veya #ilan-1751)
+        try {
+          var sp = new URLSearchParams(window.location.search);
+          var deepId = sp.get("ilan") || sp.get("job") || "";
+          if (!deepId && window.location.hash) {
+            var hm = window.location.hash.match(/^#(?:ilan|job)-(\d+)$/i);
+            if (hm) deepId = hm[1];
+          }
+          if (deepId && /^\d+$/.test(String(deepId).trim())) {
+            window.openJobModal(Number(deepId));
+          }
+        } catch (e) {}
       })
       .catch(function () {
         var c = document.getElementById("main-jobs-list");

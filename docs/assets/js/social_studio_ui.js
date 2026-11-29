@@ -38,7 +38,9 @@
       peak_hours_tsi: ["10:00", "15:00", "20:00"],
       instagram_publish: true,
       instagram_first_comment: true,
+      instagram_dm_cta: false,
       facebook_publish: false,
+      threads_publish: false,
       telegram_channel_publish: true,
       telegram_preview: true,
       channel: "multi_channel"
@@ -405,6 +407,9 @@
         ];
 
     const link = j.id ? `https://kamupersonelrehberiniz.me/?ilan=${j.id}` : "https://kamupersonelrehberiniz.me/";
+    const dmLine = SS.config.instagram_dm_cta
+      ? `💬 Yoruma KILAVUZ yazarak da ilana hızlıca ulaşabilirsiniz.\n`
+      : ``;
     const caption =
       `📢 ${j.institution} — ${quotaStr}\n\n` +
       `📌 Kadro / Pozisyon: ${pos.slice(0, 110)}\n` +
@@ -413,7 +418,7 @@
       `📍 Şehir: ${city}\n` +
       `🗓 Son Başvuru: ${dl}\n\n` +
       `👉 Resmi kılavuz ve başvuru bağlantısı: ${link}\n` +
-      `💬 Yoruma KILAVUZ yazarak da ilana hızlıca ulaşabilirsiniz.\n\n` +
+      `${dmLine}\n` +
       `#KamuPersoneli #MemurAlımı #KPSS #Yeniİlan #İşİlanları #${(brand?.abbr || "KAMU").replace(/\W+/g, "")}`;
 
     return {
@@ -1763,6 +1768,7 @@
       const chList = [];
       if (SS.config.instagram_publish !== false) chList.push("Instagram");
       if (SS.config.facebook_publish) chList.push("Facebook");
+      if (SS.config.threads_publish) chList.push("Threads");
       if (SS.config.telegram_channel_publish !== false) chList.push("Telegram");
       const modeLbl = SS.config.mode === "manual_only" ? "Tam Manuel Onay" : `Hibrit ${SS.config.approval_wait_minutes || 30} Dk Onay`;
       if (desc) desc.textContent = `Aktif kanallar: ${chList.join(" + ") || "Yok"} • Mod: ${modeLbl} • Pik Saatler (TSİ): 10:00, 15:00, 20:00`;
@@ -1779,7 +1785,9 @@
     setVal("ss-cfg-wait", SS.config.approval_wait_minutes || 30);
     setChk("ss-cfg-ig", SS.config.instagram_publish !== false);
     setChk("ss-cfg-ig-comment", SS.config.instagram_first_comment !== false);
+    setChk("ss-cfg-ig-dm-cta", Boolean(SS.config.instagram_dm_cta));
     setChk("ss-cfg-fb", Boolean(SS.config.facebook_publish));
+    setChk("ss-cfg-threads", Boolean(SS.config.threads_publish));
     setChk("ss-cfg-tg-channel", SS.config.telegram_channel_publish !== false);
     setChk("ss-cfg-tg", SS.config.telegram_preview !== false);
   }
@@ -1799,7 +1807,9 @@
       peak_hours_tsi: ["10:00", "15:00", "20:00"],
       instagram_publish: Boolean(document.getElementById("ss-cfg-ig")?.checked),
       instagram_first_comment: Boolean(document.getElementById("ss-cfg-ig-comment")?.checked),
+      instagram_dm_cta: Boolean(document.getElementById("ss-cfg-ig-dm-cta")?.checked),
       facebook_publish: Boolean(document.getElementById("ss-cfg-fb")?.checked),
+      threads_publish: Boolean(document.getElementById("ss-cfg-threads")?.checked),
       telegram_channel_publish: Boolean(document.getElementById("ss-cfg-tg-channel")?.checked),
       telegram_preview: Boolean(document.getElementById("ss-cfg-tg")?.checked),
       channel: "multi_channel"
@@ -1897,6 +1907,8 @@
     else if (ch.instagram && ch.instagram.ok === false) parts.push('<span class="badge badge-err" style="font-size:10px;padding:1px 6px;">IG ✕</span>');
     if (q.facebook_post_id || ch.facebook?.ok) parts.push('<span class="badge badge-ok" style="font-size:10px;padding:1px 6px;">FB ✓</span>');
     else if (ch.facebook && ch.facebook.ok === false) parts.push('<span class="badge badge-err" style="font-size:10px;padding:1px 6px;">FB ✕</span>');
+    if (ch.threads?.ok) parts.push('<span class="badge badge-ok" style="font-size:10px;padding:1px 6px;">TH ✓</span>');
+    else if (ch.threads && ch.threads.ok === false) parts.push('<span class="badge badge-err" style="font-size:10px;padding:1px 6px;">TH ✕</span>');
     if (q.telegram_message_id || ch.telegram?.ok) parts.push('<span class="badge badge-ok" style="font-size:10px;padding:1px 6px;">TG ✓</span>');
     else if (ch.telegram && ch.telegram.ok === false) parts.push('<span class="badge badge-err" style="font-size:10px;padding:1px 6px;">TG ✕</span>');
     return parts.length ? parts.join(" ") : '<span style="font-size:11px;color:var(--text-3);">—</span>';

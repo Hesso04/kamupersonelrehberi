@@ -89,7 +89,9 @@ def _get_social_config() -> Dict[str, Any]:
         "peak_hours_tsi": ["10:00", "15:00", "20:00"],
         "instagram_publish": True,
         "instagram_first_comment": True,
+        "instagram_dm_cta": False,
         "facebook_publish": False,
+        "threads_publish": False,
         "telegram_channel_publish": True,
         "telegram_preview": True,
         "channel": "multi_channel",
@@ -104,6 +106,88 @@ def _get_social_config() -> Dict[str, Any]:
     except Exception:
         pass
     return default_cfg
+
+
+def _strip_dm_cta(text_in: str) -> str:
+    """
+    Telegram, Facebook, Threads (ve DM engeli süresince Instagram) gönderilerinden
+    'yoruma KILAVUZ / LİNK yazın DM'den gönderelim' satırlarını temizler ve
+    köşeli parantezli [https://...] linkleri düz tıklanabilir URL'ye çevirir.
+    """
+    import re as _re
+    if not text_in:
+        return ""
+    cleaned_lines: List[str] = []
+    for line in str(text_in).splitlines():
+        low = line.lower()
+        if (
+            ("yoruma" in low and any(k in low for k in ("kılavuz", "kilavuz", "klavuz", "link", "lİnk", "dm")))
+            or ("dm'den" in low or "dmden" in low or "dm üzerinden" in low)
+        ):
+            continue
+        # [https://...] şeklindeki köşeli parantezli URL'leri düz URL'ye çevir
+        line = _re.sub(r"\[(https?://[^\]]+)\]", r"\1", line)
+        cleaned_lines.append(line)
+    out = "\n".join(cleaned_lines)
+    out = _re.sub(r"\n{3,}", "\n\n", out)
+    return out.strip()
+
+
+def _ensure_item_on_website(stype: str, sid: str) -> None:
+    """
+    Yayınlanacak ilan veya haber henüz website/data/*.json içinde yoksa
+    WebExporter'ı çalıştırarak web sitesi JSON'larını (ve docs/ aynasını) anında günceller.
+    Böylece paylaşılan ?ilan=ID veya /haber/slug/ bağlantısı asla kırık düşmez.
+    """
+    sid_s = str(sid or "").strip()
+    if not sid_s or stype not in ("job", "news", "raw_news"):
+        return
+    try:
+        needs_export = False
+        if stype == "job" and sid_s.isdigit():
+            jobs_p = ROOT_DIR / "website" / "data" / "jobs.json"
+            all_jobs = json.loads(jobs_p.read_text(encoding="utf-8")).get("jobs", []) if jobs_p.exists() else []
+            if not any(str(j.get("id")) == sid_s for j in all_jobs):
+                needs_export = True
+        elif stype == "news":
+            _, ed_arts = _load_jobs_and_news()
+            if not any(str(a.get("slug")) == sid_s or str(a.get("id")) == sid_s for a in ed_arts):
+                needs_export = True
+        elif stype == "raw_news":
+            raw_list = _load_raw_news()
+            if not any(str(n.get("id")) == sid_s for n in raw_list):
+                needs_export = True
+
+        if needs_export:
+            print(f"🌐 {stype}#{sid_s} web sitesi JSON verisinde bulunamadı — otomatik web senkronizasyonu başlatılıyor...")
+            from modules.web_exporter import WebExporter
+            WebExporter().export_all()
+            print(f"✅ Web sitesi JSON dosyaları (website/data & docs/data) güncellendi.")
+    except Exception as ex:
+        print(f"⚠️ Web otomatik senkronizasyon uyarısı ({stype}#{sid_s}): {ex}")
+
+
+def _wait_threads_container(creation_id: str, access_token: str, max_attempts: int = 12) -> Tuple[bool, str]:
+    """Threads API medya konteynerinin FINISHED olmasını bekler."""
+    url = f"https://graph.threads.net/v1.0/{creation_id}"
+    for _ in range(max_attempts):
+        try:
+            r = requests.get(
+                url,
+                params={"fields": "status,error_message", "access_token": access_token},
+                timeout=15,
+            )
+            if r.status_code == 200:
+                d = r.json()
+                st = str(d.get("status") or "").upper()
+                if st == "FINISHED":
+                    return True, "FINISHED"
+                if st in ("ERROR", "EXPIRED"):
+                    return False, f"Threads container {st}: {d.get('error_message') or ''}"
+        except Exception:
+            pass
+        time.sleep(2.5)
+    return True, "TIMEOUT_FALLBACK"
 
 
 def _is_kill_switch_active(cfg: Dict[str, Any]) -> Tuple[bool, str]:
@@ -596,6 +680,9 @@ def publish_due_posts(queue_id: Optional[int] = None, force: bool = False) -> bo
             )
         return False
 
+    # 1.5 Yayınlanacak ilan/haber henüz web JSON'ında yoksa otomatik export et (sıfır kırık link)
+    _ensure_item_on_website(stype, sid)
+
     raw_payload = row_dict.get("payload_json") or {}
     if isinstance(raw_payload, str):
         try:
@@ -628,26 +715,29 @@ def publish_due_posts(queue_id: Optional[int] = None, force: bool = False) -> bo
     else:
         portal_link = f"https://kamupersonelrehberiniz.me/?ilan={sid}" if sid else "https://kamupersonelrehberiniz.me/"
 
-    caption = row_dict.get("caption") or row_dict.get("title") or "Kamu Personel Rehberi"
+    caption_raw = row_dict.get("caption") or row_dict.get("title") or "Kamu Personel Rehberi"
+    clean_caption = _strip_dm_cta(caption_raw)
     want_ig = cfg.get("instagram_publish", True) is not False
     want_ig_comment = cfg.get("instagram_first_comment", True) is not False
+    want_ig_dm_cta = bool(cfg.get("instagram_dm_cta", False))
     want_fb = bool(cfg.get("facebook_publish", False))
+    want_threads = bool(cfg.get("threads_publish", False))
     want_tg = cfg.get("telegram_channel_publish", True) is not False
 
-    if not (want_ig or want_fb or want_tg):
-        msg = "Hiçbir yayın kanalı (Instagram / Facebook / Telegram) aktif değil."
+    if not (want_ig or want_fb or want_threads or want_tg):
+        msg = "Hiçbir yayın kanalı (Instagram / Facebook / Threads / Telegram) aktif değil."
         print(f"⚠️ #{qid}: {msg}")
         return False
 
-    # Meta CDN URL'sini yalnızca IG aktifse hazırla (FB doğrudan multipart binary yükler)
+    # Meta CDN URL'sini IG veya Threads aktifse hazırla (FB ve TG doğrudan lokal dosyayı yükler)
     public_img_url = ""
-    if want_ig:
+    if want_ig or want_threads:
         try:
             from publishers.meta_helper import MetaHelper
             up_url, up_host = MetaHelper.upload_media_multi_host(local_img)
             if up_url:
                 public_img_url = up_url
-                print(f"☁️ #{qid} IG görseli CDN'e yüklendi ({up_host}): {public_img_url}")
+                print(f"☁️ #{qid} Meta CDN görseli yüklendi ({up_host}): {public_img_url}")
             else:
                 print(f"⚠️ #{qid} CDN yükleme uyarısı: {up_host}")
         except Exception as up_err:
@@ -671,9 +761,10 @@ def publish_due_posts(queue_id: Optional[int] = None, force: bool = False) -> bo
             errors.append(err)
         else:
             try:
+                ig_caption = caption_raw if want_ig_dm_cta else clean_caption
                 r_c = requests.post(
                     f"https://graph.facebook.com/v19.0/{ig_acc}/media",
-                    data={"image_url": public_img_url, "caption": caption, "access_token": ig_token},
+                    data={"image_url": public_img_url, "caption": ig_caption, "access_token": ig_token},
                     timeout=30,
                 )
                 if r_c.status_code not in (200, 201):
@@ -706,9 +797,10 @@ def publish_due_posts(queue_id: Optional[int] = None, force: bool = False) -> bo
                     try:
                         first_comment = (
                             f"📌 {row_dict['title']} — Resmi Kılavuz ve Başvuru Bağlantısı:\n"
-                            f"👉 {portal_link}\n\n"
-                            f"💬 Yoruma KILAVUZ veya LİNK yazarak da bağlantıyı anında alabilirsiniz."
+                            f"👉 {portal_link}"
                         )
+                        if want_ig_dm_cta:
+                            first_comment += "\n\n💬 Yoruma KILAVUZ veya LİNK yazarak da bağlantıyı anında alabilirsiniz."
                         rcm = requests.post(
                             f"https://graph.facebook.com/v19.0/{ig_post_id}/comments",
                             data={"message": first_comment, "access_token": ig_token},
@@ -724,7 +816,7 @@ def publish_due_posts(queue_id: Optional[int] = None, force: bool = False) -> bo
                 channel_results["instagram"] = {"ok": False, "error": err}
                 errors.append(err)
 
-    # --- KANAL 2: FACEBOOK SAYFASI (EŞ ZAMANLI) ---
+    # --- KANAL 2: FACEBOOK SAYFASI (EŞ ZAMANLI, DM İBARESİ YOK) ---
     if want_fb:
         fb_raw_tok = (
             os.getenv("FACEBOOK_ACCESS_TOKEN")
@@ -743,7 +835,7 @@ def publish_due_posts(queue_id: Optional[int] = None, force: bool = False) -> bo
                 from publishers.meta_helper import MetaHelper
                 ok_pt, page_tok, _ = MetaHelper.resolve_page_access_token(fb_raw_tok, fb_page_id)
                 eff_tok = page_tok if (ok_pt and page_tok) else fb_raw_tok
-                fb_cap = f"{caption}\n\n🌐 Resmi Kılavuz & Detay: {portal_link}"
+                fb_cap = clean_caption if (portal_link in clean_caption) else f"{clean_caption}\n\n🌐 Resmi Kılavuz & Detay: {portal_link}"
                 with local_img.open("rb") as f_fb:
                     r_fb = requests.post(
                         f"https://graph.facebook.com/v19.0/{fb_page_id}/photos",
@@ -763,7 +855,7 @@ def publish_due_posts(queue_id: Optional[int] = None, force: bool = False) -> bo
                 channel_results["facebook"] = {"ok": False, "error": err}
                 errors.append(err)
 
-    # --- KANAL 3: TELEGRAM KANALI (URL BUTONLU) ---
+    # --- KANAL 3: TELEGRAM KANALI (URL BUTONLU, DM İBARESİ YOK) ---
     if want_tg:
         tg_bot = (os.getenv("TELEGRAM_BOT_TOKEN") or get_system_setting("TELEGRAM_BOT_TOKEN") or "").strip()
         tg_ch = (os.getenv("TELEGRAM_CHANNEL_ID") or get_system_setting("TELEGRAM_CHANNEL_ID") or "").strip()
@@ -773,7 +865,7 @@ def publish_due_posts(queue_id: Optional[int] = None, force: bool = False) -> bo
             errors.append(err)
         else:
             try:
-                tg_cap = caption[:980]
+                tg_cap = clean_caption[:980]
                 kb = json.dumps({"inline_keyboard": [[{"text": "🌐 Resmi Kılavuz & Sitede Gör", "url": portal_link}]]})
                 with local_img.open("rb") as f_tg:
                     r_tg = requests.post(
@@ -791,6 +883,61 @@ def publish_due_posts(queue_id: Optional[int] = None, force: bool = False) -> bo
             except Exception as te:
                 err = f"TG: {str(te)[:140]}"
                 channel_results["telegram"] = {"ok": False, "error": err}
+                errors.append(err)
+
+    # --- KANAL 4: THREADS HESABI (EŞ ZAMANLI, DM İBARESİ YOK, ≤500 KARAKTER) ---
+    if want_threads:
+        th_tok = (os.getenv("THREADS_ACCESS_TOKEN") or get_system_setting("THREADS_ACCESS_TOKEN") or "").strip()
+        th_uid = (os.getenv("THREADS_ACCOUNT_ID") or get_system_setting("THREADS_ACCOUNT_ID") or "2048711102458192").strip()
+        if not th_tok or not th_uid:
+            err = "Threads token eksik (THREADS_ACCESS_TOKEN tanımlanmalı)"
+            channel_results["threads"] = {"ok": False, "error": err}
+            errors.append(err)
+        else:
+            try:
+                # Threads API metin limiti 500 karakter: linki koruyarak akıllıca kısalt
+                th_base = clean_caption
+                if portal_link not in th_base:
+                    th_suffix = f"\n\n🌐 Resmi Kılavuz: {portal_link}"
+                    max_body = max(80, 495 - len(th_suffix))
+                    th_text = (th_base[:max_body].rstrip() + ("…" if len(th_base) > max_body else "")) + th_suffix
+                else:
+                    th_text = th_base if len(th_base) <= 495 else (th_base[:492].rstrip() + "…")
+
+                r_tc = requests.post(
+                    f"https://graph.threads.net/v1.0/{th_uid}/threads",
+                    data={
+                        "media_type": "IMAGE",
+                        "image_url": public_img_url,
+                        "text": th_text,
+                        "access_token": th_tok,
+                    },
+                    timeout=30,
+                )
+                if r_tc.status_code not in (200, 201):
+                    raise RuntimeError(f"Container HTTP {r_tc.status_code}: {r_tc.text[:140]}")
+                th_cid = r_tc.json().get("id")
+                if not th_cid:
+                    raise RuntimeError(f"Threads creation_id alınamadı: {r_tc.text[:120]}")
+
+                ok_tw, tw_msg = _wait_threads_container(th_cid, th_tok, max_attempts=12)
+                if not ok_tw:
+                    raise RuntimeError(tw_msg)
+
+                r_tp = requests.post(
+                    f"https://graph.threads.net/v1.0/{th_uid}/threads_publish",
+                    data={"creation_id": th_cid, "access_token": th_tok},
+                    timeout=25,
+                )
+                if r_tp.status_code not in (200, 201):
+                    raise RuntimeError(f"Publish HTTP {r_tp.status_code}: {r_tp.text[:140]}")
+
+                th_post_id = str(r_tp.json().get("id") or "")
+                channel_results["threads"] = {"ok": True, "id": th_post_id}
+                print(f"🧵 #{qid} Threads'e yayınlandı (ID: {th_post_id})")
+            except Exception as the:
+                err = f"TH: {str(the)[:140]}"
+                channel_results["threads"] = {"ok": False, "error": err}
                 errors.append(err)
 
     any_ok = any(v.get("ok") for v in channel_results.values())
@@ -829,6 +976,9 @@ def publish_due_posts(queue_id: Optional[int] = None, force: bool = False) -> bo
 def process_instagram_comments(force: bool = False) -> int:
     """Instagram gönderilerindeki KILAVUZ / LİNK yorumlarını otomatik DM + yorum yanıtıyla işler."""
     cfg = _get_social_config()
+    if not bool(cfg.get("instagram_dm_cta", False)) and not force:
+        print("⏸️ Instagram DM/Kılavuz yorum yanıtlayıcı kapalı (instagram_dm_cta=false).")
+        return 0
     if not force:
         stopped, why = _is_kill_switch_active(cfg)
         if stopped:
