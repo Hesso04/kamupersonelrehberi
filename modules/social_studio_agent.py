@@ -639,16 +639,19 @@ def publish_due_posts(queue_id: Optional[int] = None, force: bool = False) -> bo
         print(f"⚠️ #{qid}: {msg}")
         return False
 
-    # Meta CDN URL'sini yalnızca IG veya FB aktifse hazırla
+    # Meta CDN URL'sini yalnızca IG aktifse hazırla (FB doğrudan multipart binary yükler)
     public_img_url = ""
-    if want_ig or want_fb:
+    if want_ig:
         try:
             from publishers.meta_helper import MetaHelper
-            up_url, _ = MetaHelper.upload_media_multi_host(local_img)
+            up_url, up_host = MetaHelper.upload_media_multi_host(local_img)
             if up_url:
                 public_img_url = up_url
-        except Exception:
-            pass
+                print(f"☁️ #{qid} IG görseli CDN'e yüklendi ({up_host}): {public_img_url}")
+            else:
+                print(f"⚠️ #{qid} CDN yükleme uyarısı: {up_host}")
+        except Exception as up_err:
+            print(f"⚠️ #{qid} MetaHelper CDN yükleme istisnası: {up_err}")
         if not public_img_url and rel_img:
             public_img_url = f"https://kamupersonelrehberiniz.me/{rel_img.lstrip('/')}"
 
