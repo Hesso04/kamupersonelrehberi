@@ -1,49 +1,47 @@
 {
-  "generated_at": "2026-11-28T15:38:03.456546+00:00",
-  "generated_at_tr": "28.11.2026 18:38 TSİ",
+  "generated_at": "2026-11-29T19:52:58.012311+00:00",
+  "generated_at_tr": "29.11.2026 22:52 TSİ",
   "model": "nvidia/nemotron-3-ultra-550b-a55b",
   "briefing": {
-    "executive_summary": "Son analiz döneminde 1.000 olay kaydedilmiş, bunların %71'i sayfa görüntüleme (%11,7 başvuru tıklaması, %15,2 ilan görüntüleme) oluşturuyor. Son 24 saatte 243 sayfa görüntülemesi ve 35 başvuru tıklaması ile günlük aktif kullanım sağlıklı seyrediyor. Başvuru tıklama oranı (APPLY_CLICK/JOB_VIEW ≈ %77) son derece yüksek; ilan detayına giren kullanıcının büyük çoğunluğunun başvuru butonuna bastığını gösteriyor.",
-    "traffic_insight": "Trafiğin %63,6'sı doğrudan (Direct) geliyor; marka sadakati ve yer imi/uygulama içi erişim çok güçlü. Google Arama (%19,4) ikinci kaynak; SEO görünürlüğü iyidir ama organik büyüme alanı var. Instagram uygulama içi trafiği (%18,1) ve mobil Android (%43,7) baskın; mobil/uygulama içi deneyim kritik.",
-    "content_insight": "En popüler içerik '2026 Memur Alımları/KPSS'siz İlanlar' ana sayfası (349 görüntüleme); kullanıcılar güncel toplu ilan listelerini arıyor. 'İstihdam Rehberi' kategorisi (%17,2) ve 'İlan Detay' (%12,8) takip ediyor. Aramalarda 'Tıbbi sekreter' ve varyasyonları öne çıkıyor; sağlık alanında nitelikli personel arayışı net.",
+    "executive_summary": "Son 1000 olayda 782 sayfa görüntülemesi ve 90 başvuru tıklaması ile site %11.5'lik güçlü bir mikro-dönüşüm oranı (APPLY_CLICK / PAGEVIEW) yakalıyor. Son 24 saatte 299 sayfa görüntülemesi ve 26 başvuru tıklaması ile trafik ve ilgi canlı kalmaya devam ediyor. 271 aktif ilan ve 12.569 toplam kontenjan envanteri, içeriğin derinliğini ve otoritesini kanıtlıyor.",
+    "traffic_insight": "Trafiğin %65'i 'Doğrudan' gelerek marka sadakati ve yer imi/uygulama kullanımının baskın olduğunu gösteriyor; Instagram ise %18 payla ikinci büyük kaynak oluyor. Cihaz dağılımında 'Mobil (Android)' %48 ile liderken, 'Instagram Uygulama İçi' tarayıcısı tek başına %20'yi bulup masaüstünü (%15) geride bırakıyor; bu da mobil-öncelikli ve uygulama-içi optimizasyonu zorunlu hale getiriyor.",
+    "content_insight": "Ana Sayfa (357 görüntüleme) ve '2026 Memur Alımları/KPSS'siz İlanlar' başlıklı ana içerik, ilgi çekiminin %45'ini tek başına karşılıyor. 'İstihdam Rehberi' kategorisi (171) ile 'İlan Detay' sayfaları (152) hemen ardından gelerek; kullanıcıların hem rehber/nasıl-yapılır içeriklerini hem de spesifik ilan detaylarını aradığını ortaya koyuyor. Arama verisi boş geldiği için site içi arama/filtre kullanımının düşük ya da takip edilmemiş olabileceği sinyal veriyor.",
     "action_items": [
-      "Mobil/Instagram uygulama içi deneyimi optimize et: AMP/şablon sayfaları, sticky başvuru butonu, hızlı yüklenen PDF indirme.",
-      "'Tıbbi sekreter' ve ilgili sağlık kadroları için özel bir kategori/etiket sayfası oluşturup SEO başlıklarını (title/H1) bu anahtar kelimelerle zenginleştir.",
-      "Doğrudan trafiğin yüksekliğini değerlendir: Push bildirimi/eposta aboneliği ile 'Yeni ilan eklendi' anlık uyarısı göndererek tekrar ziyaret oranını artır."
+      "Instagram Uygulama İçi tarayıcısı için sayfa yüklenme hızı, sticky 'Başvur' butonu ve form alanlarının dokunmatik uyumluluğunu öncelikli test edip iyileştirin (trafiğin %20'si bu kanaldan).",
+      "Ana Sayfa ve '2026 Alımlar' sayfasına 'Son Başvuru Tarihi' sayaçları, 'KPSS Puan Hesapla' ve 'Kariyer Kapısı Rehberi' gibi yüksek tıklama alanlı CTA modülleri ekleyerek sayfa başına olay sayısını artırın.",
+      "Site içi arama/filtre altyapısını (kategori, şehir, kurum, son tarih) canlı hale getirin ve arama terimlerini loglayın; boş gelen 'top_searches' verisi, kullanıcı ihtiyaçlarını kaçırdığınız riskini gösteriyor."
     ],
     "model": "nvidia/nemotron-3-ultra-550b-a55b"
   },
   "snapshot": {
     "total_events_analyzed": 1000,
     "event_counts": {
-      "PAGEVIEW": 717,
-      "APPLY_CLICK": 117,
-      "JOB_VIEW": 152,
-      "PDF_DOWNLOAD": 8,
-      "SEARCH": 6
+      "PAGEVIEW": 782,
+      "APPLY_CLICK": 90,
+      "JOB_VIEW": 127,
+      "PDF_DOWNLOAD": 1
     },
     "last_24h_counts": {
-      "PAGEVIEW": 243,
-      "APPLY_CLICK": 35,
-      "JOB_VIEW": 44,
-      "PDF_DOWNLOAD": 1
+      "PAGEVIEW": 299,
+      "APPLY_CLICK": 26,
+      "JOB_VIEW": 46
     },
     "top_referrers": [
       [
         "Doğrudan (Direct)",
-        636
-      ],
-      [
-        "Google Arama",
-        194
+        654
       ],
       [
         "Instagram",
-        165
+        183
+      ],
+      [
+        "Google Arama",
+        159
       ],
       [
         "Facebook",
-        3
+        2
       ],
       [
         "Telegram Kanalı",
@@ -53,116 +51,95 @@
     "device_breakdown": [
       [
         "Mobil (Android)",
-        437
-      ],
-      [
-        "Masaüstü",
-        239
+        483
       ],
       [
         "Instagram Uygulama İçi",
-        181
+        203
+      ],
+      [
+        "Masaüstü",
+        146
       ],
       [
         "Mobil (iOS)",
-        130
+        112
       ],
       [
         "Diğer",
-        13
+        56
       ]
     ],
     "top_jobs": [
       [
         "Kamu Personel Rehberi — 2026 Güncel Memur Alımları, KPSS'siz İlanlar ve Atamalar",
-        349
+        357
       ],
       [
         "Kariyer Kapısı (isealimkariyerkapisi.cbiko.gov.tr) Adım Adım Başvuru Rehberi — Kamu Personel Rehberi",
-        66
+        58
       ],
       [
         "Güncel Kamu Haberleri ve Resmi Duyurular — Kamu Personel Rehberi",
-        31
-      ],
-      [
-        "İÇİŞLERİ BAKANLIĞI - 2026 YILI MERKEZ VE TAŞRA TEŞKİLATINDA ÇALIŞTIRILMAK ÜZERE 4/B SÖZLEŞMELİ PERSONEL ALIMINA İLİŞKİN SÖZLÜ SINAV DUYURUSU — Kamu Personel Reh",
-        23
+        32
       ],
       [
         "KPSS Şartsız Kamu Personeli ve İşçi Alımı Nasıl Yapılır? (2026 Rehberi) — Kamu Personel Rehberi",
+        24
+      ],
+      [
+        "Türkiye Su Enstitüsü Başkanlığı Sözleşmeli Personel Alım İlanı",
         23
       ],
       [
-        "Antalya Gündoğmuş Belediyesi Memur Alım İlanı 05.01.2027",
+        "2026 KPSS Puan ve Net Hesaplama Robotu (P3, P93, P94) — Kamu Personel Rehberi",
+        21
+      ],
+      [
+        "İÇİŞLERİ BAKANLIĞI - 2026 YILI MERKEZ VE TAŞRA TEŞKİLATINDA ÇALIŞTIRILMAK ÜZERE 4/B SÖZLEŞMELİ PERSONEL ALIMINA İLİŞKİN SÖZLÜ SINAV DUYURUSU — Kamu Personel Reh",
         20
       ],
       [
-        "Kamu İstihdam ve KPSS Rehberi — Kamu Personel Rehberi",
-        18
-      ],
-      [
-        "ULA BELEDİYE BAŞKANLIĞI - 4 ZABITA MEMURU ALACAK",
-        18
+        "2026 KPSS 4/B Sözleşmeli Personel Alım Şartları ve Başvuru Rehberi — Kamu Personel Rehberi",
+        19
       ]
     ],
     "top_categories": [
       [
         "Ana Sayfa",
-        349
+        357
       ],
       [
         "İstihdam Rehberi",
-        172
+        171
       ],
       [
         "İlan Detay",
-        128
+        152
       ],
       [
         "Kamu Personeli / Diğer",
-        79
+        84
+      ],
+      [
+        "Kamu Haberleri",
+        64
       ],
       [
         "Belediye Başkanlıkları",
-        62
-      ],
-      [
-        "Memur & Genel İdari Kadrolar",
-        52
+        36
       ]
     ],
-    "top_searches": [
-      [
-        "Tıbbi",
-        2
-      ],
-      [
-        "Tıbbi sekreter",
-        1
-      ],
-      [
-        "Tıbbi sek",
-        1
-      ],
-      [
-        "Tıbbi se",
-        1
-      ],
-      [
-        "Tıbb",
-        1
-      ]
-    ],
+    "top_searches": [],
     "jobs_meta": {
-      "total_jobs": 284,
-      "total_archive_jobs": 417,
-      "total_quota": 13832,
-      "generated_at": "2026-11-28T15:34:29.934386+00:00"
+      "total_jobs": 271,
+      "total_archive_jobs": 392,
+      "total_quota": 12569,
+      "generated_at": "2026-11-29T19:49:04.577536+00:00"
     },
     "news_meta": {
-      "total_approved_news": 17,
-      "generated_at": "2026-11-28T15:37:46.011877+00:00"
+      "total_approved_news": 18,
+      "generated_at": "2026-11-29T19:52:23.234638+00:00"
     }
   }
 }

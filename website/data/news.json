@@ -1,9 +1,24 @@
 {
   "meta": {
-    "generated_at": "2026-11-28T19:42:17.229013+00:00",
-    "total_news": 17
+    "generated_at": "2026-11-29T19:49:14.062196+00:00",
+    "total_news": 18
   },
   "news": [
+    {
+      "id": 581,
+      "title": "Kök aylık formülü masada: Emekli maaşına nasıl zam yapılacak?",
+      "institution": "memurlar.net",
+      "category": "OZLUK_MAAS",
+      "category_label": "📊 Özlük & Mali Haklar",
+      "summary": "memurlar.net kamu gündemi: Kök aylık formülü masada: Emekli maaşına nasıl zam yapılacak?",
+      "content": "Kök aylık formülü masada: Emekli maaşına nasıl zam yapılacak?",
+      "source_name": "memurlar.net Kamu Gündemi",
+      "source_url": "https://www.memurlar.net/haber/1185569/kok-aylik-formulu-masada-emekli-maasina-nasil-zam-yapilacak.html",
+      "publish_date": "2026-11-29T19:43:32.797581",
+      "publish_date_formatted": "29 Kasım 2026",
+      "created_at": "2026-11-29T19:43:58.080431",
+      "is_verified": true
+    },
     {
       "id": 580,
       "title": "Resmi Gazete'de 16 bin kadroluk boş kadro kararnamesi yayımlandı. İşte değişiklikler Diyanette 6.923, Gelir İdaresinde 1.936, Sağlık Bakanlığında 1.687 boş kadro değiştirildi. Vergi müfettişliğinde 1.300 başmüfettiş kadrosu açıldı.",

@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-11-28T19:42:35.868235+00:00",
-  "generated_at_tr": "28.11.2026 22:42 TSİ",
+  "generated_at": "2026-11-29T19:52:58.065240+00:00",
+  "generated_at_tr": "29.11.2026 22:52 TSİ",
   "schedule": "Günde 3 kez otomatik (09:17 / 14:17 / 19:17 TSİ — GitHub Actions)",
   "agents": [
     {
@@ -9,10 +9,10 @@
       "module": "ArticleFetcherAgent",
       "role": "Resmi kurumlardan tam metin çekimi ve mükerrer kayıt eleme",
       "status": "active",
-      "last_run": "2026-11-28T19:42:17.229013+00:00",
+      "last_run": "2026-11-29T19:49:14.062196+00:00",
       "metrics": {
-        "Taranan Ham Bülten": 17,
-        "Benzersiz Kaynak": 17,
+        "Taranan Ham Bülten": 18,
+        "Benzersiz Kaynak": 18,
         "Elenen Mükerrer": 0
       }
     },
@@ -23,10 +23,10 @@
       "role": "NVIDIA Nemotron-3-Ultra-550B ile özgün Türkçe haber üretimi",
       "status": "active",
       "model": "nvidia/nemotron-3-ultra-550b-a55b",
-      "last_run": "2026-11-28T19:42:22.614813+00:00",
+      "last_run": "2026-11-29T19:52:23.234638+00:00",
       "metrics": {
-        "Üretilen Makale": 15,
-        "Ort. Kelime": 324,
+        "Üretilen Makale": 18,
+        "Ort. Kelime": 346,
         "Min / Max Kelime": "220 / 482"
       }
     },
@@ -36,11 +36,11 @@
       "module": "VisualCuratorAgent",
       "role": "Stok kütüphanesi + blur/karartma ile 1200x675 WebP dergi kapağı üretimi",
       "status": "active",
-      "last_run": "2026-11-28T19:42:22.614813+00:00",
+      "last_run": "2026-11-29T19:52:23.234638+00:00",
       "metrics": {
-        "WebP Kapak": 27,
+        "WebP Kapak": 33,
         "Stok Havuzu": 11,
-        "Ort. Boyut": "35.1 KB"
+        "Ort. Boyut": "36.1 KB"
       }
     },
     {
@@ -49,9 +49,9 @@
       "module": "QualityGateAgent",
       "role": "Kelime, kesik metin ([...]), encoding ve görsel yayın denetimi",
       "status": "active",
-      "last_run": "2026-11-28T19:42:22.614813+00:00",
+      "last_run": "2026-11-29T19:52:23.234638+00:00",
       "metrics": {
-        "Onaylanan": 15,
+        "Onaylanan": 18,
         "Reddedilen": 0,
         "Onay Oranı": "%100.0"
       }
@@ -62,15 +62,55 @@
       "module": "SSGBuilder + PatronAIBriefing",
       "role": "Statik HTML derleme, temiz sitemap ve NVIDIA yönetici brifingi",
       "status": "active",
-      "last_run": "2026-11-28T15:38:03.456546+00:00",
+      "last_run": "2026-11-29T19:52:58.012311+00:00",
       "metrics": {
-        "Statik Sayfa": 96,
-        "Aktif İlan": 275,
+        "Statik Sayfa": 100,
+        "Aktif İlan": 271,
         "Brifing": "Nemotron-550B"
       }
     }
   ],
   "recent_outputs": [
+    {
+      "headline": "Emeklilere enflasyon farkı ve ilave artış planlanıyor",
+      "institution": "memurlar.net",
+      "slug": "emeklilere-enflasyon-farki-ve-ilave-artis-planlaniyor",
+      "word_count": 365,
+      "generated_by": "nvidia_nemotron_550b_agent",
+      "publish_date": "29 Kasım 2026"
+    },
+    {
+      "headline": "Resmi Gazete'de 16 bin kadroluk boş kadro kararnamesi yayımlandı",
+      "institution": "memurlar.net",
+      "slug": "resmi-gazete-de-16-bin-kadroluk-bos-kadro-kararnamesi-yayimlandi",
+      "word_count": 423,
+      "generated_by": "nvidia_nemotron_550b_agent",
+      "publish_date": "28 Kasım 2026"
+    },
+    {
+      "headline": "Zabıta komiserliği için dört yıl zabıta memurluğu zorunlu",
+      "institution": "memurlar.net",
+      "slug": "zabita-komiserligi-icin-dort-yil-zabita-memurlugu-zorunlu",
+      "word_count": 416,
+      "generated_by": "nvidia_nemotron_550b_agent",
+      "publish_date": "28 Kasım 2026"
+    },
+    {
+      "headline": "Manisa Celal Bayar Üniversitesi öğretim görevlisi ilanında dört sertifika şartı tartışma yarattı",
+      "institution": "memurlar.net",
+      "slug": "manisa-celal-bayar-universitesi-ogretim-gorevlisi-ilaninda-dort",
+      "word_count": 339,
+      "generated_by": "nvidia_nemotron_550b_agent",
+      "publish_date": "28 Kasım 2026"
+    },
+    {
+      "headline": "ÖSYM 2026 Elektronik İngilizce Yeterlik Sınavı Kılavuzunu Yayınladı",
+      "institution": "T.C. Ölçme, Seçme ve Yerleştirme Merkezi (ÖSYM)",
+      "slug": "osym-2026-elektronik-ingilizce-yeterlik-sinavi-kilavuzunu-yayinladi",
+      "word_count": 248,
+      "generated_by": "nvidia_nemotron_550b_agent",
+      "publish_date": "28 Kasım 2026"
+    },
     {
       "headline": "e-YDTS başvuruları başladı",
       "institution": "Anadolu Ajansı",
@@ -128,18 +168,18 @@
       "publish_date": "24 Kasım 2026"
     },
     {
-      "headline": "ÖSYM Engelli Adaylar İçin AİS Kılavuzunu Yayınladı",
-      "institution": "T.C. Ölçme, Seçme ve Yerleştirme Merkezi (ÖSYM)",
-      "slug": "osym-engelli-adaylar-icin-ais-kilavuzunu-yayinladi",
-      "word_count": 220,
+      "headline": "TOKİ Başkan Yardımcısı Direnç deprem sonrası konut teslim sürecini açıkladı",
+      "institution": "T.C. Çevre, Şehircilik ve İklim Değişikliği Bakanlığı (TOKİ)",
+      "slug": "toki-baskan-yardimcisi-direnc-deprem-sonrasi-konut-teslim-surecini",
+      "word_count": 390,
       "generated_by": "nvidia_nemotron_550b_agent",
       "publish_date": "27 Kasım 2026"
     },
     {
-      "headline": "ÖSYM Başvuru Kılavuzu Yayımlandı ve Erişime Açıldı",
+      "headline": "ÖSYM Engelli Adaylar İçin AİS Kılavuzunu Yayınladı",
       "institution": "T.C. Ölçme, Seçme ve Yerleştirme Merkezi (ÖSYM)",
-      "slug": "osym-basvuru-kilavuzu-yayimlandi-ve-erisime-acildi",
-      "word_count": 284,
+      "slug": "osym-engelli-adaylar-icin-ais-kilavuzunu-yayinladi",
+      "word_count": 220,
       "generated_by": "nvidia_nemotron_550b_agent",
       "publish_date": "27 Kasım 2026"
     },
@@ -174,22 +214,6 @@
       "word_count": 260,
       "generated_by": "nvidia_nemotron_550b_agent",
       "publish_date": "27 Kasım 2026"
-    },
-    {
-      "headline": "ÖSYM 2026 KPSS Din Hizmetleri Sınav Sonuçlarını Açıklandı",
-      "institution": "T.C. Ölçme, Seçme ve Yerleştirme Merkezi (ÖSYM)",
-      "slug": "osym-2026-kpss-din-hizmetleri-sinav-sonuclarini-aciklandi",
-      "word_count": 270,
-      "generated_by": "nvidia_nemotron_550b_agent",
-      "publish_date": "25 Kasım 2026"
-    },
-    {
-      "headline": "ÖSYM 2026 KPSS Din Hizmetleri DHBT Cevap Anahtarlarını Açıklandı",
-      "institution": "T.C. Ölçme, Seçme ve Yerleştirme Merkezi (ÖSYM)",
-      "slug": "osym-2026-kpss-din-hizmetleri-dhbt-cevap-anahtarlarini-aciklandi",
-      "word_count": 256,
-      "generated_by": "nvidia_nemotron_550b_agent",
-      "publish_date": "25 Kasım 2026"
     }
   ]
 }

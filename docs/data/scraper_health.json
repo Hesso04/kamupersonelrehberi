@@ -1,21 +1,21 @@
 {
-  "generated_at": "2026-11-28T19:41:18.365408Z",
+  "generated_at": "2026-11-29T19:47:52.348703Z",
   "total_sources": 8,
   "sources": [
     {
       "source_name": "SBB Kamu İlan",
-      "status": "ok",
-      "found": 135,
+      "status": "empty",
+      "found": 0,
       "added": 0,
-      "duplicates": 134,
-      "error": ""
+      "duplicates": 0,
+      "error": "Kaynak 0 ilan döndürdü (IP kısıtı veya boş liste)"
     },
     {
       "source_name": "Resmi Gazete",
       "status": "ok",
-      "found": 12,
-      "added": 0,
-      "duplicates": 12,
+      "found": 10,
+      "added": 6,
+      "duplicates": 4,
       "error": ""
     },
     {
@@ -29,8 +29,8 @@
     {
       "source_name": "Kariyer Kapısı (CBİKO)",
       "status": "ok",
-      "found": 28,
-      "added": 0,
+      "found": 29,
+      "added": 1,
       "duplicates": 26,
       "error": ""
     },
@@ -44,11 +44,11 @@
     },
     {
       "source_name": "Yerel Yönetimler & ÇSB",
-      "status": "ok",
-      "found": 7,
+      "status": "empty",
+      "found": 0,
       "added": 0,
-      "duplicates": 7,
-      "error": ""
+      "duplicates": 0,
+      "error": "Kaynak 0 ilan döndürdü (IP kısıtı veya boş liste)"
     },
     {
       "source_name": "Bakanlık Personel Portalları",
