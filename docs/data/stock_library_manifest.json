@@ -1,150 +1,463 @@
 {
-  "total_themes": 11,
-  "total_images": 11,
-  "resolution": "1200x675",
+  "version": "4.0",
+  "total_themes": 16,
+  "total_images": 16,
+  "resolution": "1080x1350",
   "format": "WEBP",
+  "default_theme": "kamu_resmi",
   "themes": {
-    "adalet_mevzuat": {
-      "label": "Mevzuat & Özlük",
-      "count": 2,
-      "images": [
-        {
-          "file": "adalet_mevzuat_01.webp",
-          "url": "/assets/img/stock_library/adalet_mevzuat/adalet_mevzuat_01.webp",
-          "label": "Adalet & Kamu İdaresi",
-          "source": "local",
-          "size_kb": 138.8
-        },
-        {
-          "file": "adalet_mevzuat_02.webp",
-          "url": "/assets/img/stock_library/adalet_mevzuat/adalet_mevzuat_02.webp",
-          "label": "Resmi Sözleşme ve Evrak",
-          "source": "local",
-          "size_kb": 24.3
-        }
-      ]
-    },
-    "belediye_sehir": {
-      "label": "Yerel Yönetim & Belediye",
-      "count": 1,
-      "images": [
-        {
-          "file": "belediye_sehir_01.webp",
-          "url": "/assets/img/stock_library/belediye_sehir/belediye_sehir_01.webp",
-          "label": "Belediye ve Şehir Yönetimi",
-          "source": "local",
-          "size_kb": 152.6
-        }
-      ]
-    },
-    "bilisim": {
-      "label": "Bilişim & Teknoloji",
-      "count": 1,
-      "images": [
-        {
-          "file": "bilisim_01.webp",
-          "url": "/assets/img/stock_library/bilisim/bilisim_01.webp",
-          "label": "Bilişim ve Dijital Sistemler",
-          "source": "local",
-          "size_kb": 85.6
-        }
-      ]
-    },
-    "egitim": {
-      "label": "Eğitim & MEB",
-      "count": 1,
-      "images": [
-        {
-          "file": "egitim_01.webp",
-          "url": "/assets/img/stock_library/egitim/egitim_01.webp",
-          "label": "Üniversite ve Eğitim Kampüsü",
-          "source": "local",
-          "size_kb": 157.1
-        }
-      ]
-    },
-    "sinav_kpss": {
-      "label": "KPSS & Sınavlar",
-      "count": 1,
-      "images": [
-        {
-          "file": "sinav_kpss_01.webp",
-          "url": "/assets/img/stock_library/sinav_kpss/sinav_kpss_01.webp",
-          "label": "Sınav ve Kariyer Planlama",
-          "source": "local",
-          "size_kb": 38.0
-        }
-      ]
-    },
-    "iklim_cevre": {
-      "label": "İklim & Çevre",
-      "count": 1,
-      "images": [
-        {
-          "file": "iklim_cevre_01.webp",
-          "url": "/assets/img/stock_library/iklim_cevre/iklim_cevre_01.webp",
-          "label": "Çevre, Peyzaj ve Kamu Yerleşkesi",
-          "source": "local",
-          "size_kb": 173.2
-        }
-      ]
-    },
     "kamu_resmi": {
-      "label": "Resmi Gündem",
+      "label": "T.C. Bakanlık & Resmi Kurum",
+      "priority": 10,
+      "keywords": [
+        "bakanlığı",
+        "bakanlık",
+        "cumhurbaşkanlığı",
+        "içişleri",
+        "dışişleri",
+        "aile ve sosyal",
+        "gençlik ve spor",
+        "kültür ve turizm",
+        "ticaret bakanlığı",
+        "diyanet",
+        "valilik",
+        "kaymakamlık",
+        "resmi kurum",
+        "devlet",
+        "kamu"
+      ],
       "count": 1,
       "images": [
         {
           "file": "kamu_resmi_01.webp",
           "url": "/assets/img/stock_library/kamu_resmi/kamu_resmi_01.webp",
-          "label": "T.C. Resmi Kamu Kompleksi",
-          "source": "local",
-          "size_kb": 150.3
-        }
-      ]
-    },
-    "konut_toki": {
-      "label": "TOKİ & Konut",
-      "count": 1,
-      "images": [
-        {
-          "file": "konut_toki_01.webp",
-          "url": "/assets/img/stock_library/konut_toki/konut_toki_01.webp",
-          "label": "Modern Konut Yapıları",
-          "source": "local",
-          "size_kb": 87.2
+          "label": "T.C. Bakanlık & Resmi Kurum",
+          "source": "curated_v4",
+          "size_kb": 120.9
         }
       ]
     },
     "saglik": {
-      "label": "Sağlık & Kamu",
+      "label": "Sağlık & Şehir Hastanesi",
+      "priority": 90,
+      "keywords": [
+        "sağlık bakanlığı",
+        "sağlık",
+        "hastane",
+        "hemşire",
+        "doktor",
+        "hekim",
+        "ebe",
+        "paramedik",
+        "112",
+        "eczacı",
+        "diş tabibi",
+        "sağlık teknikeri",
+        "tıp fakültesi"
+      ],
       "count": 1,
       "images": [
         {
           "file": "saglik_01.webp",
           "url": "/assets/img/stock_library/saglik/saglik_01.webp",
-          "label": "Sağlık Hizmetleri ve Şehir Hastanesi",
-          "source": "local",
-          "size_kb": 183.0
+          "label": "Sağlık & Şehir Hastanesi",
+          "source": "curated_v4",
+          "size_kb": 128.9
+        }
+      ]
+    },
+    "adalet_mevzuat": {
+      "label": "Adalet, HSK & Yargı",
+      "priority": 90,
+      "keywords": [
+        "adalet bakanlığı",
+        "adalet",
+        "hsk",
+        "hakimler ve savcılar",
+        "yargıtay",
+        "danıştay",
+        "mahkeme",
+        "adliye",
+        "zabıt katibi",
+        "infaz koruma",
+        "cte",
+        "mübaşir",
+        "icra",
+        "savcı",
+        "hakim",
+        "hukuk"
+      ],
+      "count": 1,
+      "images": [
+        {
+          "file": "adalet_mevzuat_01.webp",
+          "url": "/assets/img/stock_library/adalet_mevzuat/adalet_mevzuat_01.webp",
+          "label": "Adalet, HSK & Yargı",
+          "source": "curated_v4",
+          "size_kb": 113.4
+        }
+      ]
+    },
+    "sinav_kpss": {
+      "label": "KPSS, ÖSYM & Atama Gündemi",
+      "priority": 85,
+      "keywords": [
+        "kpss",
+        "ösym",
+        "merkezi atama",
+        "tercih",
+        "yerleştirme",
+        "taban puan",
+        "atama takvimi",
+        "sınav",
+        "resmi gazete",
+        "mülakat",
+        "yds",
+        "ales"
+      ],
+      "count": 1,
+      "images": [
+        {
+          "file": "sinav_kpss_01.webp",
+          "url": "/assets/img/stock_library/sinav_kpss/sinav_kpss_01.webp",
+          "label": "KPSS, ÖSYM & Atama Gündemi",
+          "source": "curated_v4",
+          "size_kb": 141.4
+        }
+      ]
+    },
+    "egitim": {
+      "label": "Eğitim, MEB & Üniversiteler",
+      "priority": 85,
+      "keywords": [
+        "milli eğitim",
+        "meb",
+        "öğretmen",
+        "üniversite",
+        "rektörlük",
+        "fakülte",
+        "akademik",
+        "öğretim görevlisi",
+        "araştırma görevlisi",
+        "yök",
+        "kyk",
+        "okul"
+      ],
+      "count": 1,
+      "images": [
+        {
+          "file": "egitim_01.webp",
+          "url": "/assets/img/stock_library/egitim/egitim_01.webp",
+          "label": "Eğitim, MEB & Üniversiteler",
+          "source": "curated_v4",
+          "size_kb": 148.8
         }
       ]
     },
     "emniyet_guvenlik": {
-      "label": "Emniyet & Polis",
+      "label": "Emniyet, Polis & Jandarma",
+      "priority": 92,
+      "keywords": [
+        "emniyet",
+        "egm",
+        "polis",
+        "pomem",
+        "pmyo",
+        "paem",
+        "bekçi",
+        "jandarma",
+        "sahil güvenlik",
+        "komiser",
+        "asayiş",
+        "koruma ve güvenlik"
+      ],
       "count": 1,
       "images": [
         {
           "file": "emniyet_guvenlik_01.webp",
           "url": "/assets/img/stock_library/emniyet_guvenlik/emniyet_guvenlik_01.webp",
-          "label": "Emniyet Teşkilatı Hizmet Binası",
-          "source": "local",
-          "size_kb": 132.3
+          "label": "Emniyet, Polis & Jandarma",
+          "source": "curated_v4",
+          "size_kb": 100.9
         }
       ]
     },
-    "savunma_enerji": {
-      "label": "Savunma & Enerji (Görselsiz Kurumsal Mod)",
-      "count": 0,
-      "images": []
+    "savunma_tsk": {
+      "label": "MSB, TSK & Savunma Sanayii",
+      "priority": 92,
+      "keywords": [
+        "milli savunma",
+        "msb",
+        "tsk",
+        "kara kuvvetleri",
+        "hava kuvvetleri",
+        "deniz kuvvetleri",
+        "subay",
+        "astsubay",
+        "uzman erbaş",
+        "sözleşmeli er",
+        "aselsan",
+        "tusaş",
+        "roketsan",
+        "havelsan",
+        "mke",
+        "savunma sanayii"
+      ],
+      "count": 1,
+      "images": [
+        {
+          "file": "savunma_tsk_01.webp",
+          "url": "/assets/img/stock_library/savunma_tsk/savunma_tsk_01.webp",
+          "label": "MSB, TSK & Savunma Sanayii",
+          "source": "curated_v4",
+          "size_kb": 76.1
+        }
+      ]
+    },
+    "afad_acil": {
+      "label": "AFAD, İtfaiye & Acil Durum",
+      "priority": 95,
+      "keywords": [
+        "afad",
+        "afet",
+        "acil durum",
+        "arama kurtarma",
+        "itfaiye",
+        "kızılay",
+        "deprem"
+      ],
+      "count": 1,
+      "images": [
+        {
+          "file": "afad_acil_01.webp",
+          "url": "/assets/img/stock_library/afad_acil/afad_acil_01.webp",
+          "label": "AFAD, İtfaiye & Acil Durum",
+          "source": "curated_v4",
+          "size_kb": 117.1
+        }
+      ]
+    },
+    "belediye_sehir": {
+      "label": "Belediyeler & Zabıta",
+      "priority": 80,
+      "keywords": [
+        "belediye",
+        "büyükşehir",
+        "zabıta",
+        "iski",
+        "aski",
+        "iett",
+        "ego",
+        "yerel yönetim",
+        "il özel idare"
+      ],
+      "count": 1,
+      "images": [
+        {
+          "file": "belediye_sehir_01.webp",
+          "url": "/assets/img/stock_library/belediye_sehir/belediye_sehir_01.webp",
+          "label": "Belediyeler & Zabıta",
+          "source": "curated_v4",
+          "size_kb": 92.2
+        }
+      ]
+    },
+    "ekonomi_maliye": {
+      "label": "Hazine, Maliye, SGK & Banka",
+      "priority": 88,
+      "keywords": [
+        "hazine ve maliye",
+        "maliye",
+        "gelir idaresi",
+        "gib",
+        "vergi",
+        "tcmb",
+        "merkez bankası",
+        "ziraat",
+        "halkbank",
+        "vakıfbank",
+        "bddk",
+        "spk",
+        "sgk",
+        "sosyal güvenlik",
+        "işkur",
+        "çsgb",
+        "çalışma ve sosyal",
+        "sayıştay",
+        "arabulucu",
+        "emekli",
+        "enflasyon",
+        "maaş",
+        "zam",
+        "ekonomi",
+        "bütçe",
+        "tüik",
+        "asgari ücret"
+      ],
+      "count": 1,
+      "images": [
+        {
+          "file": "ekonomi_maliye_01.webp",
+          "url": "/assets/img/stock_library/ekonomi_maliye/ekonomi_maliye_01.webp",
+          "label": "Hazine, Maliye, SGK & Banka",
+          "source": "curated_v4",
+          "size_kb": 157.2
+        }
+      ]
+    },
+    "tarim_orman": {
+      "label": "Tarım, Orman & DSİ",
+      "priority": 90,
+      "keywords": [
+        "tarım ve orman",
+        "tarım",
+        "orman",
+        "ogm",
+        "dsi",
+        "devlet su işleri",
+        "tmo",
+        "tigem",
+        "ziraat mühendisi",
+        "orman muhafaza",
+        "veteriner"
+      ],
+      "count": 1,
+      "images": [
+        {
+          "file": "tarim_orman_01.webp",
+          "url": "/assets/img/stock_library/tarim_orman/tarim_orman_01.webp",
+          "label": "Tarım, Orman & DSİ",
+          "source": "curated_v4",
+          "size_kb": 138.2
+        }
+      ]
+    },
+    "enerji_sanayi": {
+      "label": "Enerji, Maden & Sanayi",
+      "priority": 88,
+      "keywords": [
+        "enerji",
+        "eüaş",
+        "teiaş",
+        "tpao",
+        "botaş",
+        "eti maden",
+        "ttk",
+        "tki",
+        "mta",
+        "sanayi ve teknoloji",
+        "kosgeb",
+        "tse",
+        "elektrik",
+        "maden"
+      ],
+      "count": 1,
+      "images": [
+        {
+          "file": "enerji_sanayi_01.webp",
+          "url": "/assets/img/stock_library/enerji_sanayi/enerji_sanayi_01.webp",
+          "label": "Enerji, Maden & Sanayi",
+          "source": "curated_v4",
+          "size_kb": 80.5
+        }
+      ]
+    },
+    "ulastirma_altyapi": {
+      "label": "Ulaştırma, TCDD, DHMİ & PTT",
+      "priority": 90,
+      "keywords": [
+        "ulaştırma",
+        "tcdd",
+        "demiryolları",
+        "dhmi",
+        "havalimanı",
+        "karayolları",
+        "kgm",
+        "ptt",
+        "posta",
+        "thy",
+        "denizcilik",
+        "makinist"
+      ],
+      "count": 1,
+      "images": [
+        {
+          "file": "ulastirma_altyapi_01.webp",
+          "url": "/assets/img/stock_library/ulastirma_altyapi/ulastirma_altyapi_01.webp",
+          "label": "Ulaştırma, TCDD, DHMİ & PTT",
+          "source": "curated_v4",
+          "size_kb": 117.0
+        }
+      ]
+    },
+    "bilisim": {
+      "label": "Bilişim, TÜBİTAK & Siber",
+      "priority": 85,
+      "keywords": [
+        "bilişim",
+        "tübitak",
+        "btk",
+        "yazılım",
+        "siber",
+        "bilgisayar",
+        "sistem uzmanı",
+        "yapay zeka",
+        "veri tabanı",
+        "dijital"
+      ],
+      "count": 1,
+      "images": [
+        {
+          "file": "bilisim_01.webp",
+          "url": "/assets/img/stock_library/bilisim/bilisim_01.webp",
+          "label": "Bilişim, TÜBİTAK & Siber",
+          "source": "curated_v4",
+          "size_kb": 94.0
+        }
+      ]
+    },
+    "iklim_cevre": {
+      "label": "Çevre, Şehircilik & Tapu",
+      "priority": 82,
+      "keywords": [
+        "çevre, şehircilik",
+        "çevre ve şehircilik",
+        "iklim",
+        "meteoroloji",
+        "tapu",
+        "kadastro",
+        "iller bankası"
+      ],
+      "count": 1,
+      "images": [
+        {
+          "file": "iklim_cevre_01.webp",
+          "url": "/assets/img/stock_library/iklim_cevre/iklim_cevre_01.webp",
+          "label": "Çevre, Şehircilik & Tapu",
+          "source": "curated_v4",
+          "size_kb": 151.0
+        }
+      ]
+    },
+    "konut_toki": {
+      "label": "TOKİ & Sosyal Konut",
+      "priority": 86,
+      "keywords": [
+        "toki",
+        "toplu konut",
+        "sosyal konut",
+        "kentsel dönüşüm"
+      ],
+      "count": 1,
+      "images": [
+        {
+          "file": "konut_toki_01.webp",
+          "url": "/assets/img/stock_library/konut_toki/konut_toki_01.webp",
+          "label": "TOKİ & Sosyal Konut",
+          "source": "curated_v4",
+          "size_kb": 114.8
+        }
+      ]
     }
   }
 }

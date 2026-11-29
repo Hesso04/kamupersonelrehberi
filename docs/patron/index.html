@@ -8,7 +8,7 @@
   <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
@@ -1188,22 +1188,22 @@
           </div>
 
           <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px;">
-            <button type="button" class="btn-outline btn-sm" onclick="window.KPRSocialStudio?.selectTemplate('kurumsal_ilan')">1. Kurumsal İlan</button>
-            <button type="button" class="btn-outline btn-sm" onclick="window.KPRSocialStudio?.selectTemplate('coklu_kadro')">2. Çoklu Kadro</button>
-            <button type="button" class="btn-outline btn-sm" onclick="window.KPRSocialStudio?.selectTemplate('son_dakika_bulten')">3. Son Dakika</button>
+            <button type="button" class="btn-outline btn-sm" onclick="window.KPRSocialStudio?.selectTemplate('kurumsal_ilan')">1. V1 Master İlan</button>
+            <button type="button" class="btn-outline btn-sm" onclick="window.KPRSocialStudio?.selectTemplate('coklu_kadro')">2. V1 Çoklu Alım</button>
+            <button type="button" class="btn-outline btn-sm" onclick="window.KPRSocialStudio?.selectTemplate('son_dakika_bulten')">3. V1 Son Dakika</button>
           </div>
 
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
             <div class="field">
-              <label for="ss-tpl-sel">Aktif Şablon</label>
+              <label for="ss-tpl-sel">V1 Master Yayın Modu</label>
               <select id="ss-tpl-sel" class="select" onchange="window.KPRSocialStudio?.onFieldInput()">
-                <option value="kurumsal_ilan">Kurumsal İlan Kartı</option>
-                <option value="coklu_kadro">Çoklu Kadro Vitrini</option>
-                <option value="son_dakika_bulten">Son Dakika &amp; Bülten</option>
+                <option value="kurumsal_ilan">V1 Master — Resmi İlan</option>
+                <option value="coklu_kadro">V1 Master — Çoklu Alım</option>
+                <option value="son_dakika_bulten">V1 Master — Son Dakika Bülten</option>
               </select>
             </div>
             <div class="field">
-              <label for="ss-logo-sel">Kurum Logosu (44 Kurum)</label>
+              <label for="ss-logo-sel">Kaynak Kurum (44 Kurum)</label>
               <select id="ss-logo-sel" class="select" onchange="window.KPRSocialStudio?.onFieldInput()"></select>
             </div>
           </div>
@@ -1214,9 +1214,17 @@
               <input type="text" id="ss-badge-inp" class="input" oninput="window.KPRSocialStudio?.onFieldInput()">
             </div>
             <div class="field">
-              <label for="ss-photo-sel">Arka Plan / Kurum Fotoğrafı</label>
-              <select id="ss-photo-sel" class="select" onchange="window.KPRSocialStudio?.onFieldInput()"></select>
+              <label for="ss-photo-sel">Arka Plan Görseli (16 Temalı Stok)</label>
+              <select id="ss-photo-sel" class="select" onchange="window.KPRSocialStudio?.onPhotoSelectChange()"></select>
             </div>
+          </div>
+
+          <div class="field" style="background:rgba(245,184,46,0.05);border:1px solid rgba(245,184,46,0.22);border-radius:10px;padding:10px 12px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;flex-wrap:wrap;">
+              <span id="ss-stock-match-badge" style="font-size:12px;font-weight:700;color:#f5b82e;">✨ Akıllı Eşleşme: Hazır</span>
+              <button type="button" class="btn-outline btn-sm" style="padding:3px 10px;font-size:11px;" onclick="window.KPRSocialStudio?.resetStockPhotoAuto()">Otomatik Eşlemeye Dön</button>
+            </div>
+            <div id="ss-stock-gallery" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:6px;max-height:176px;overflow-y:auto;padding-right:2px;"></div>
           </div>
 
           <div class="field">

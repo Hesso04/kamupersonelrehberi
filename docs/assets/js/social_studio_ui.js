@@ -334,6 +334,129 @@
     return found && found.url ? found.url : "";
   }
 
+  function matchStockThemeClient(institution, title, position, category, itemType = "job") {
+    const themes = (SS.stockManifest && SS.stockManifest.themes) || {};
+    const defKey = (SS.stockManifest && SS.stockManifest.default_theme) || "kamu_resmi";
+    const instL = trLower(institution || "");
+    const titleL = trLower(title || "");
+    const posL = trLower(position || "");
+    const catL = trLower(category || "");
+
+    let bestKey = "";
+    let bestScore = 0;
+
+    Object.entries(themes).forEach(([tKey, tObj]) => {
+      const imgs = tObj.images || [];
+      if (!imgs.length) return;
+      const kws = tObj.keywords || [];
+      const prio = Number(tObj.priority || 50);
+      let score = 0;
+      for (const kw of kws) {
+        const kwL = trLower(kw).trim();
+        if (!kwL) continue;
+        let hit = false;
+        if (instL.includes(kwL)) { score += 36 + kwL.length; hit = true; }
+        if (titleL.includes(kwL)) { score += 24 + kwL.length; hit = true; }
+        if (posL.includes(kwL)) { score += 18 + kwL.length; hit = true; }
+        if (catL.includes(kwL)) { score += 12; hit = true; }
+        if (hit) score += Math.floor(prio / 10);
+      }
+      if (score > bestScore) {
+        bestScore = score;
+        bestKey = tKey;
+      }
+    });
+
+    if (!bestKey) {
+      if (itemType === "news" && themes.sinav_kpss?.images?.length) bestKey = "sinav_kpss";
+      else if (themes[defKey]?.images?.length) bestKey = defKey;
+      else bestKey = Object.keys(themes).find((k) => (themes[k].images || []).length) || "";
+    }
+    const chosen = themes[bestKey];
+    const url = chosen && chosen.images && chosen.images[0] ? chosen.images[0].url : "";
+    return {
+      theme: bestKey,
+      url,
+      label: chosen ? (chosen.label || bestKey) : "T.C. Bakanlık & Resmi Kurum"
+    };
+  }
+
+  function renderStockGallery() {
+    const gal = document.getElementById("ss-stock-gallery");
+    const badge = document.getElementById("ss-stock-match-badge");
+    const activeUrl = String(SS.form.photo_url || "").trim();
+    if (badge) {
+      const matchedItem = SS.stockList.find((x) => x.url === activeUrl);
+      const lbl = matchedItem ? matchedItem.themeLabel : (SS.form.photo_theme || "Varsayılan Bakanlık");
+      badge.textContent = SS.form.photo_manual
+        ? `🎨 Manuel Seçim: ${lbl}`
+        : `✨ Otomatik Anahtar Kelime Eşleşmesi: ${lbl}`;
+    }
+    if (!gal) return;
+    if (!SS.stockList.length) {
+      gal.innerHTML = '<div style="font-size:11px;color:var(--text-3);">Stok kütüphanesi yükleniyor...</div>';
+      return;
+    }
+    gal.innerHTML = SS.stockList
+      .map((s) => {
+        const isSel = s.url === activeUrl;
+        const border = isSel ? "2px solid #f5b82e;box-shadow:0 0 0 2px rgba(245,184,46,0.35);" : "1px solid rgba(255,255,255,0.14);";
+        return (
+          `<button type="button" title="${escHtml(s.themeLabel)}" ` +
+          `onclick="window.KPRSocialStudio?.pickStockPhoto('${escHtml(s.url)}','${escHtml(s.theme)}')" ` +
+          `style="position:relative;aspect-ratio:4/5;border-radius:7px;overflow:hidden;padding:0;cursor:pointer;background:#0a0e16;${border}">` +
+            `<img src="${escHtml(s.url)}" alt="${escHtml(s.themeLabel)}" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;">` +
+            `<span style="position:absolute;left:0;right:0;bottom:0;padding:3px 4px;font-size:9px;font-weight:700;line-height:1.15;color:#fff;background:linear-gradient(180deg,transparent,rgba(5,7,11,0.92));text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escHtml(s.themeLabel.split("&")[0].trim())}</span>` +
+          `</button>`
+        );
+      })
+      .join("");
+  }
+
+  function pickStockPhoto(url, theme) {
+    SS.form.photo_url = url || "";
+    SS.form.photo_theme = theme || "";
+    SS.form.photo_manual = true;
+    const sel = document.getElementById("ss-photo-sel");
+    if (sel) sel.value = SS.form.photo_url;
+    renderStockGallery();
+    renderLivePreview();
+    toast("Arka plan görseli güncellendi ✓");
+  }
+
+  function onPhotoSelectChange() {
+    const sel = document.getElementById("ss-photo-sel");
+    const url = sel ? sel.value : "";
+    const item = SS.stockList.find((x) => x.url === url);
+    if (!url) {
+      resetStockPhotoAuto();
+      return;
+    }
+    SS.form.photo_url = url;
+    SS.form.photo_theme = item ? item.theme : "";
+    SS.form.photo_manual = true;
+    renderStockGallery();
+    renderLivePreview();
+  }
+
+  function resetStockPhotoAuto() {
+    const m = matchStockThemeClient(
+      SS.form.institution_chip || SS.form.headline,
+      SS.form.headline,
+      SS.form.subheadline,
+      "",
+      SS.form.template_type === "son_dakika_bulten" ? "news" : "job"
+    );
+    SS.form.photo_url = m.url;
+    SS.form.photo_theme = m.theme;
+    SS.form.photo_manual = false;
+    const sel = document.getElementById("ss-photo-sel");
+    if (sel) sel.value = m.url;
+    renderStockGallery();
+    renderLivePreview();
+    toast(`Otomatik eşleşmeye dönüldü: ${m.label} ✓`);
+  }
+
   function populateSelectors() {
     const candSel = document.getElementById("ss-candidate-sel");
     if (candSel) {
@@ -369,11 +492,12 @@
     const stockSel = document.getElementById("ss-photo-sel");
     if (stockSel) {
       stockSel.innerHTML =
-        '<option value="">✨ Görselsiz Kurumsal Şablon (Önerilen — Falso Riski Sıfır)</option>' +
+        '<option value="">✨ Otomatik Anahtar Kelime Eşleştirme (Önerilen)</option>' +
         SS.stockList
-          .map((s) => `<option value="${escHtml(s.url)}">${escHtml(s.themeLabel)} — ${escHtml(s.label)}</option>`)
+          .map((s) => `<option value="${escHtml(s.url)}">${escHtml(s.themeLabel)}</option>`)
           .join("");
     }
+    renderStockGallery();
   }
 
   /* =====================================================================
@@ -421,18 +545,21 @@
       `${dmLine}\n` +
       `#KamuPersoneli #MemurAlımı #KPSS #Yeniİlan #İşİlanları #${(brand?.abbr || "KAMU").replace(/\W+/g, "")}`;
 
+    const autoBg = matchStockThemeClient(j.institution, j.title, pos, j.category, "job");
     return {
       source_type: "job",
       source_id: String(j.id || ""),
       template_type: isMulti ? "coklu_kadro" : "kurumsal_ilan",
       institution_slug: brand ? brand.slug : "tc_genel",
-      top_badge: isMulti ? "GÜNCEL ALIM LİSTESİ" : "YENİ İLAN GELDİ",
-      top_right_tag: isMulti ? "2026 İLAN" : ("TEYİTLİ • " + (brand ? brand.abbr : "KAMU")),
+      top_badge: isMulti ? "ÇOKLU ALIM" : "YENİ İLAN",
+      top_right_tag: isMulti ? "ÇOKLU KADRO DUYURUSU" : "RESMİ PERSONEL ALIMI",
       institution_chip: brand ? brand.short_name : (j.institution || "T.C. Kamu Kurumu"),
       headline: trUpper(j.institution || "KAMU KURUMU").slice(0, 48),
       subheadline: trUpper(quota > 0 ? `${quotaFmt} PERSONEL ALIMI` : pos).slice(0, 56),
-      cta_text: isMulti ? "TÜM ŞARTLAR VE KADROLAR HİKAYEMİZDE" : "BAŞVURU VE DETAYLAR HİKAYEMİZDE",
-      photo_url: "",
+      cta_text: "Tüm başvuru şartları ve resmi kılavuz bağlantısı açıklamada ↓",
+      photo_url: autoBg.url,
+      photo_theme: autoBg.theme,
+      photo_manual: false,
       rows,
       caption
     };
@@ -450,6 +577,7 @@
     const newsUrl = slugPart
       ? `https://kamupersonelrehberiniz.me/haber/${slugPart}/`
       : (safeUrl(n.source_url) || "https://kamupersonelrehberiniz.me/#resmi-haberler");
+    const autoBg = matchStockThemeClient(inst, headlineTxt, "", n.category_label || "", "news");
 
     return {
       source_type: isRaw ? "raw_news" : "news",
@@ -458,12 +586,14 @@
       template_type: "son_dakika_bulten",
       institution_slug: brand ? brand.slug : "tc_genel",
       top_badge: "SON DAKİKA",
-      top_right_tag: "RESMİ BÜLTEN • " + (brand ? brand.abbr : "KAMU"),
+      top_right_tag: trUpper(n.category_label || "RESMİ BÜLTEN"),
       institution_chip: brand ? brand.short_name : inst,
-      headline: trUpper(headlineTxt).slice(0, 52),
+      headline: trUpper(headlineTxt).slice(0, 62),
       subheadline: trUpper(excerptTxt || inst || "RESMİ DUYURU ÖZETİ").slice(0, 58),
-      cta_text: "DETAYLI KILAVUZ HİKAYEMİZDE",
-      photo_url: "",
+      cta_text: "Resmi duyuru metni ve tüm detaylar açıklamada ↓",
+      photo_url: autoBg.url,
+      photo_theme: autoBg.theme,
+      photo_manual: false,
       rows: [
         { label: "Kurum / Kaynak", value: String(inst).slice(0, 32) },
         { label: "Kategori", value: String(n.category_label || "Resmi Bülten").slice(0, 28) },
@@ -534,6 +664,7 @@
     setVal("ss-tpl-sel", SS.form.template_type);
     setVal("ss-logo-sel", SS.form.institution_slug);
     setVal("ss-photo-sel", SS.form.photo_url || "");
+    renderStockGallery();
     setVal("ss-badge-inp", SS.form.top_badge);
     setVal("ss-headline-inp", SS.form.headline);
     setVal("ss-sub-inp", SS.form.subheadline);
@@ -580,9 +711,16 @@
 
   function selectTemplate(tpl) {
     SS.form.template_type = tpl;
-    if (tpl === "son_dakika_bulten") SS.form.top_badge = "SON DAKİKA";
-    else if (tpl === "coklu_kadro") SS.form.top_badge = "GÜNCEL ALIM LİSTESİ";
-    else SS.form.top_badge = "YENİ İLAN GELDİ";
+    if (tpl === "son_dakika_bulten") {
+      SS.form.top_badge = "SON DAKİKA";
+      SS.form.top_right_tag = "RESMİ BÜLTEN";
+    } else if (tpl === "coklu_kadro") {
+      SS.form.top_badge = "ÇOKLU ALIM";
+      SS.form.top_right_tag = "ÇOKLU KADRO DUYURUSU";
+    } else {
+      SS.form.top_badge = "YENİ İLAN";
+      SS.form.top_right_tag = "RESMİ PERSONEL ALIMI";
+    }
     syncFormToInputs();
     renderLivePreview();
   }
@@ -591,7 +729,6 @@
     const g = (id) => document.getElementById(id)?.value ?? "";
     SS.form.template_type = g("ss-tpl-sel") || "kurumsal_ilan";
     SS.form.institution_slug = g("ss-logo-sel") || "tc_genel";
-    SS.form.photo_url = document.getElementById("ss-photo-sel")?.value ?? "";
     SS.form.top_badge = g("ss-badge-inp");
     SS.form.headline = g("ss-headline-inp");
     SS.form.subheadline = g("ss-sub-inp");
@@ -599,6 +736,22 @@
     SS.form.caption = g("ss-caption-inp");
     const brand = SS.logos.find((l) => l.slug === SS.form.institution_slug);
     if (brand) SS.form.institution_chip = brand.short_name;
+    if (!SS.form.photo_manual) {
+      const m = matchStockThemeClient(
+        SS.form.institution_chip || SS.form.headline,
+        SS.form.headline,
+        SS.form.subheadline,
+        "",
+        SS.form.template_type === "son_dakika_bulten" ? "news" : "job"
+      );
+      if (m.url && m.url !== SS.form.photo_url) {
+        SS.form.photo_url = m.url;
+        SS.form.photo_theme = m.theme;
+        const ps = document.getElementById("ss-photo-sel");
+        if (ps) ps.value = m.url;
+        renderStockGallery();
+      }
+    }
     renderLivePreview();
   }
 
@@ -628,147 +781,149 @@
   }
 
   /* =====================================================================
-     CANLI 1080x1350 ÖNİZLEME & CANVAS HD RENDER (v3.0 SENKRON)
+     V1 MASTER (ALTIN ÇERÇEVE & ÇİZGİSEL MİMARİ) CANLI ÖNİZLEME & HD EXPORT
      ===================================================================== */
-  function _hexToRgba(hex, alpha) {
-    const clean = String(hex || "").replace("#", "");
-    if (!/^[0-9a-f]{6}$/i.test(clean)) return `rgba(37,99,235,${alpha})`;
-    const r = parseInt(clean.slice(0, 2), 16);
-    const g = parseInt(clean.slice(2, 4), 16);
-    const b = parseInt(clean.slice(4, 6), 16);
-    return `rgba(${r},${g},${b},${alpha})`;
+  const KPR_WATERMARK_SVG =
+    '<svg viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg" fill="none">' +
+    '<circle cx="110" cy="110" r="102" stroke="#ffffff" stroke-width="2.2" stroke-opacity="0.72"/>' +
+    '<circle cx="110" cy="110" r="93" stroke="#ffffff" stroke-width="0.9" stroke-opacity="0.35" stroke-dasharray="4 6"/>' +
+    '<path d="M62 46 H92 V90 L134 46 H170 L120 100 L174 166 H138 L100 118 L92 126 V114 L62 126 Z" fill="#ffffff"/>' +
+    '<path d="M46 140 L118 104 L80 158 L74 144 Z" fill="#ffffff" fill-opacity="0.88"/>' +
+    "</svg>";
+
+  function _todayTrStamp() {
+    const months = ["OCAK","ŞUBAT","MART","NİSAN","MAYIS","HAZİRAN","TEMMUZ","AĞUSTOS","EYLÜL","EKİM","KASIM","ARALIK"];
+    const d = new Date();
+    return `${d.getDate()} ${months[d.getMonth()]} ${d.getFullYear()}`;
   }
 
-  function _templateLabelPill(tpl) {
-    if (tpl === "coklu_kadro") return "ÇOKLU KADRO LİSTESİ";
-    if (tpl === "son_dakika_bulten") return "RESMİ BÜLTEN";
-    return "TEYİTLİ KAMU İLANI";
+  function _splitV1Headline(formObj) {
+    const tpl = formObj.template_type || "kurumsal_ilan";
+    const head = trUpper(String(formObj.headline || "KAMU KURUMU").replace(/\s+/g, " ").trim());
+    const sub = trUpper(String(formObj.subheadline || "").replace(/\s+/g, " ").trim());
+    if (tpl === "son_dakika_bulten") {
+      const words = head.split(" ").filter(Boolean);
+      const lines = [];
+      let cur = "";
+      for (const w of words) {
+        const cand = cur ? `${cur} ${w}` : w;
+        if (cand.length <= 22 || !cur) { cur = cand; }
+        else { lines.push(cur); cur = w; if (lines.length === 2) break; }
+      }
+      if (cur) lines.push(cur);
+      while (lines.length < 3) lines.push(lines.length === 1 ? "RESMİ DUYURU" : "YAYIMLANDI");
+      return [lines[0].slice(0, 28), lines[1].slice(0, 28), lines[2].slice(0, 28)];
+    }
+    const m = sub.match(/^(.+?)\s+(BAŞLADI!?|AÇILDI!?|YAYIMLANDI!?|YAPILACAK!?)$/);
+    if (m) {
+      const endW = m[2].replace(/!$/, "");
+      return [head.slice(0, 28), m[1].trim().slice(0, 26), endW.includes("BAŞLA") ? "BAŞVURULARI BAŞLADI" : `RESMEN ${endW}`];
+    }
+    return [head.slice(0, 28), (sub || "PERSONEL ALIMI").slice(0, 26), "BAŞVURULARI BAŞLADI"];
+  }
+
+  function _extractV1MetaItems(formObj) {
+    const tpl = formObj.template_type || "kurumsal_ilan";
+    const rows = formObj.rows || [];
+    const map = {};
+    rows.forEach((r) => { map[trLower(r.label || "")] = String(r.value || "").trim(); });
+    if (tpl === "son_dakika_bulten") {
+      const cat = map["kategori"] || "RESMİ BÜLTEN";
+      const dt = map["yayın tarihi"] || _todayTrStamp();
+      return [trUpper(cat).slice(0, 22), trUpper(dt).slice(0, 22), "KILAVUZ YAYINDA"];
+    }
+    let kpss = map["kpss şartı"] || "RESMİ KILAVUZ";
+    if (/aranmıyor|şartsız/i.test(kpss)) kpss = "KPSS ŞARTSIZ";
+    else {
+      const mp = kpss.match(/(\d{2})/);
+      kpss = mp ? `KPSS ${mp[1]}+` : (kpss.length > 18 ? "KPSS / KILAVUZ" : kpss);
+    }
+    let dl = map["son başvuru"] || "GÜNCEL İLAN";
+    if (!/kılavuz|güncel/i.test(dl)) dl = `SON: ${dl}`;
+    let city = map["görev yeri"] || "TÜRKİYE GENELİ";
+    if (/81 il|belirtil/i.test(city)) city = "TÜRKİYE GENELİ";
+    return [trUpper(kpss).slice(0, 20), trUpper(dl).slice(0, 24), trUpper(city).slice(0, 20)];
   }
 
   function renderLivePreview() {
     const container = document.getElementById("ss-live-preview-stage");
     if (!container) return;
-    const tpl = SS.form.template_type;
-    const brand = SS.logos.find((l) => l.slug === SS.form.institution_slug) || SS.logos[0];
-    const logoUri = brand ? brand.logo_data_uri : "";
-    const brandTint = _hexToRgba(brand?.primary_color || "#1E3A8A", 0.34);
-    const hasPhoto = Boolean(String(SS.form.photo_url || "").trim());
-    const hLen = (SS.form.headline || "").length;
-    const hPx = hLen > 42 ? 36 : (hLen > 30 ? 42 : 48);
-
-    let heroHtml = "";
-    if (!hasPhoto) {
-      // v3.0 Görselsiz Kurumsal Mod (Executive Header Card)
-      const crestHtml = logoUri
-        ? `<div style="width:118px;height:118px;border-radius:50%;background:#fff;padding:5px;flex-shrink:0;box-shadow:0 12px 28px rgba(0,0,0,0.5),0 0 0 3.5px rgba(245,184,46,0.75);display:flex;align-items:center;justify-content:center;"><img src="${logoUri}" alt="" style="width:100%;height:100%;border-radius:50%;object-fit:contain;"></div>`
-        : `<div style="width:118px;height:118px;border-radius:50%;background:${brandTint};border:3px solid rgba(245,184,46,0.75);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:28px;color:#FCD34D;">T.C.</div>`;
-
-      const borderCol = tpl === "son_dakika_bulten" ? "rgba(125,211,252,0.42)" : "rgba(245,184,46,0.45)";
-      heroHtml =
-        `<div style="position:relative;width:100%;min-height:208px;border-radius:24px;border:1.5px solid ${borderCol};background:radial-gradient(circle at 18% 50%,${brandTint},transparent 62%),linear-gradient(135deg,rgba(14,28,58,0.96),rgba(8,18,38,0.98));padding:28px 34px;display:flex;align-items:center;gap:28px;overflow:hidden;box-shadow:0 20px 48px rgba(0,0,0,0.45);">` +
-          `<div style="position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,0.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.035) 1px,transparent 1px);background-size:36px 36px;opacity:0.7;"></div>` +
-          `<div style="position:relative;z-index:1;">${crestHtml}</div>` +
-          `<div style="position:relative;z-index:1;flex:1;min-width:0;display:flex;flex-direction:column;gap:10px;">` +
-            `<div style="font-size:16px;font-weight:800;letter-spacing:1.6px;color:#93C5FD;text-transform:uppercase;">T.C. RESMİ KAYNAK • ${escHtml(brand?.abbr || "KAMU")}</div>` +
-            `<div style="font-size:31px;font-weight:900;color:#FFFFFF;line-height:1.18;word-break:break-word;">${escHtml(SS.form.institution_chip || "T.C. Resmi Kamu Kurumu")}</div>` +
-            `<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:2px;">` +
-              `<span style="display:inline-flex;align-items:center;gap:6px;background:rgba(34,197,94,0.16);border:1px solid rgba(34,197,94,0.45);color:#86EFAC;font-size:15px;font-weight:800;padding:6px 14px;border-radius:999px;">✓ T.C. Resmi Kaynak Teyitli</span>` +
-              `<span style="display:inline-flex;align-items:center;background:rgba(245,184,46,0.16);border:1px solid rgba(245,184,46,0.45);color:#FCD34D;font-size:15px;font-weight:800;padding:6px 14px;border-radius:999px;">${escHtml(_templateLabelPill(tpl))}</span>` +
-            `</div>` +
-          `</div>` +
-        `</div>`;
-    } else {
-      // Doğrulanmış Görsel Modu (270px Fotoğraf Çerçevesi)
-      const safePhoto = safeUrl(SS.form.photo_url);
-      const logoBadgeStyle = tpl === "coklu_kadro"
-        ? "position:absolute;left:20px;bottom:16px;"
-        : "position:absolute;right:20px;bottom:16px;";
-      const chipHtml = tpl === "coklu_kadro"
-        ? ""
-        : `<div style="position:absolute;left:20px;bottom:18px;background:rgba(7,17,36,0.84);border:1px solid rgba(255,255,255,0.22);border-radius:999px;padding:7px 16px;font-size:16px;font-weight:700;color:#E2E8F0;">${escHtml(SS.form.institution_chip)}</div>`;
-      heroHtml =
-        `<div style="position:relative;width:100%;height:270px;border-radius:24px;overflow:hidden;border:1.5px solid rgba(245,184,46,0.45);background:#0A152C;">` +
-          (safePhoto ? `<img src="${escHtml(safePhoto)}" alt="" style="width:100%;height:100%;object-fit:cover;display:block;">` : "") +
-          `<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,11,24,0.08),rgba(5,11,24,0.84));"></div>` +
-          chipHtml +
-          (logoUri ? `<div style="${logoBadgeStyle}width:100px;height:100px;border-radius:50%;background:#fff;padding:4px;box-shadow:0 0 0 3px rgba(245,184,46,0.65);"><img src="${logoUri}" alt="" style="width:100%;height:100%;border-radius:50%;object-fit:contain;"></div>` : "") +
-        `</div>`;
-    }
-
-    let centerHtml = "";
-    if (tpl === "kurumsal_ilan") {
-      centerHtml =
-        `<div style="background:linear-gradient(180deg,rgba(16,33,66,0.88),rgba(10,22,46,0.94));border:1.5px solid rgba(147,197,253,0.3);border-radius:22px;padding:16px 26px;">` +
-        SS.form.rows
-          .slice(0, 5)
-          .map(
-            (r, i, arr) =>
-              `<div style="display:flex;align-items:center;gap:14px;padding:13px 0;${i < arr.length - 1 ? "border-bottom:1px solid rgba(255,255,255,0.09);" : ""}">` +
-              `<div style="width:38px;height:38px;border-radius:10px;background:rgba(245,184,46,0.16);border:1px solid rgba(245,184,46,0.4);color:#FCD34D;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;flex-shrink:0;">•</div>` +
-              `<div style="width:190px;font-size:20px;font-weight:600;color:#94A3B8;flex-shrink:0;">${escHtml(r.label)}</div>` +
-              `<div style="flex:1;font-size:22px;font-weight:800;color:#F8FAFC;">${escHtml(r.value)}</div>` +
-              `</div>`
-          )
-          .join("") +
-        `</div>`;
-    } else if (tpl === "coklu_kadro") {
-      centerHtml =
-        `<div style="display:flex;flex-direction:column;gap:12px;">` +
-        SS.form.rows
-          .slice(0, 5)
-          .map(
-            (r, i) =>
-              `<div style="display:flex;align-items:center;justify-content:space-between;gap:14px;background:linear-gradient(90deg,rgba(18,38,74,0.94),rgba(11,24,50,0.92));border:1px solid rgba(255,255,255,0.13);border-left:6px solid ${i % 2 === 0 ? "#F5B82E" : "#EF4444"};border-radius:16px;padding:16px 22px;">` +
-              `<div style="font-size:23px;font-weight:800;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:660px;">${escHtml(r.label)}</div>` +
-              `<div style="background:linear-gradient(135deg,#F5B82E,#D97706);color:#071124;font-weight:900;font-size:19px;padding:7px 18px;border-radius:999px;flex-shrink:0;">${escHtml(r.value)}</div>` +
-              `</div>`
-          )
-          .join("") +
-        `</div>`;
-    } else {
-      centerHtml =
-        `<div style="background:rgba(12,24,48,0.92);border:1.5px solid rgba(125,211,252,0.35);border-radius:22px;overflow:hidden;">` +
-        `<div style="display:grid;grid-template-columns:1fr 1.3fr;background:rgba(56,189,248,0.2);padding:14px 24px;font-size:18px;font-weight:800;color:#7DD3FC;"><div>BİLGİ ALANI</div><div style="text-align:right;">RESMİ DETAY</div></div>` +
-        SS.form.rows
-          .slice(0, 5)
-          .map(
-            (r) =>
-              `<div style="display:grid;grid-template-columns:1fr 1.3fr;padding:15px 24px;border-top:1px solid rgba(255,255,255,0.08);">` +
-              `<div style="font-size:20px;font-weight:700;color:#CBD5E1;">${escHtml(r.label)}</div>` +
-              `<div style="font-size:21px;font-weight:800;color:#FDE68A;text-align:right;">${escHtml(r.value)}</div>` +
-              `</div>`
-          )
-          .join("") +
-        `</div>`;
-    }
+    const tpl = SS.form.template_type || "kurumsal_ilan";
+    const isNews = tpl === "son_dakika_bulten";
+    const bgUrl = safeUrl(SS.form.photo_url) || "/assets/img/stock_library/kamu_resmi/kamu_resmi_01.webp";
+    const [l1, l2, l3] = _splitV1Headline(SS.form);
+    const maxLen = Math.max(l1.length, l2.length, l3.length);
+    const hSize = maxLen <= 20 ? 92 : (maxLen <= 24 ? 82 : (maxLen <= 28 ? 72 : 64));
+    const metaItems = _extractV1MetaItems(SS.form);
+    const statusTxt = trUpper(SS.form.top_badge || (isNews ? "SON DAKİKA" : (tpl === "coklu_kadro" ? "ÇOKLU ALIM" : "YENİ İLAN"))).replace("YENİ İLAN GELDİ", "YENİ İLAN").slice(0, 18);
+    const eyebrowTxt = trUpper(SS.form.top_right_tag || (isNews ? "ÖSYM & KAMU GÜNDEMİ" : (tpl === "coklu_kadro" ? "ÇOKLU KADRO DUYURUSU" : "RESMİ PERSONEL ALIMI"))).slice(0, 32);
+    const dateStamp = `${_todayTrStamp()} • ${isNews ? "BÜLTEN" : "RESMİ"}`;
+    const sourceTxt = `Kaynak: ${String(SS.form.institution_chip || "T.C. Resmi Kaynak").slice(0, 26)}`;
+    const cuePrefix = isNews ? "Resmi duyuru metni ve tüm detaylar" : "Tüm başvuru şartları ve resmi kılavuz bağlantısı";
 
     const scale = Math.min(0.36, Math.max(0.28, (container.clientWidth || 380) / 1080));
     container.style.height = Math.round(1350 * scale) + "px";
 
-    const bgStyle = tpl === "son_dakika_bulten"
-      ? "radial-gradient(circle at 50% -5%,rgba(220,38,38,0.24),transparent 48%),linear-gradient(170deg,#060B16 0%,#0C162B 55%,#11213C 100%)"
-      : "radial-gradient(circle at 50% -8%,rgba(37,99,235,0.34),transparent 52%),linear-gradient(170deg,#050B18 0%,#0A1832 52%,#0D2246 100%)";
+    const metaHtml = metaItems
+      .map((m) => `<span>${escHtml(m)}</span>`)
+      .join('<span style="width:1px;height:14px;background:rgba(245,184,46,0.65);display:inline-block;"></span>');
 
     container.innerHTML =
-      `<div style="width:1080px;height:1350px;transform:scale(${scale});transform-origin:top left;background:${bgStyle};padding:36px 52px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;font-family:'Inter','Plus Jakarta Sans',sans-serif;position:relative;overflow:hidden;border-radius:24px;">` +
-        `<div style="position:absolute;top:0;left:0;right:0;height:6px;background:linear-gradient(90deg,#DC2626,#F5B82E,#38BDF8);"></div>` +
-        `<div style="display:flex;align-items:center;justify-content:space-between;background:rgba(15,29,58,0.75);border:1px solid rgba(255,255,255,0.14);border-radius:999px;padding:10px 20px 10px 12px;">` +
-          `<div style="display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,#EF4444,#B91C1C);color:#fff;font-weight:800;font-size:20px;padding:9px 22px;border-radius:999px;">● ${escHtml(trUpper(SS.form.top_badge))}</div>` +
-          `<span style="font-size:17px;font-weight:700;letter-spacing:1.4px;color:#93C5FD;">${escHtml(SS.form.top_right_tag)}</span>` +
-        `</div>` +
-        heroHtml +
-        `<div style="text-align:center;padding:0 8px;">` +
-          `<div style="font-size:${hPx}px;font-weight:900;line-height:1.14;margin-bottom:8px;">${escHtml(trUpper(SS.form.headline))}</div>` +
-          `<div style="font-size:29px;font-weight:800;color:#F5B82E;line-height:1.2;">${escHtml(trUpper(SS.form.subheadline))}</div>` +
-        `</div>` +
-        centerHtml +
-        `<div style="display:flex;flex-direction:column;align-items:center;gap:12px;">` +
-          `<div style="font-size:21px;font-weight:800;color:#FDE68A;">${escHtml(trUpper(SS.form.cta_text))}</div>` +
-          `<div style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;">` +
-            `<div style="background:rgba(255,255,255,0.09);border:1.5px solid rgba(255,255,255,0.34);border-radius:999px;padding:10px 24px;font-size:19px;font-weight:800;">www.kamupersonelrehberiniz.me</div>` +
-            `<div style="background:rgba(34,197,94,0.14);border:1px solid rgba(34,197,94,0.45);border-radius:999px;padding:9px 16px;font-size:15px;font-weight:800;color:#86EFAC;">✓ T.C. Resmi Kaynak Teyitli</div>` +
-            `<div style="background:rgba(245,184,46,0.16);border:1px solid rgba(245,184,46,0.45);border-radius:999px;padding:9px 18px;font-size:16px;font-weight:700;color:#FCD34D;">🔖 Kaydet &amp; Paylaş</div>` +
+      `<div style="position:relative;width:1080px;height:1350px;transform:scale(${scale});transform-origin:top left;background:#06080c;color:#fff;font-family:'Plus Jakarta Sans','Inter',sans-serif;overflow:hidden;border-radius:18px;">` +
+        `<img src="${escHtml(bgUrl)}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 20%;filter:contrast(1.06) saturate(1.04);">` +
+        `<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,8,12,0.72) 0%,rgba(6,8,12,0.22) 18%,rgba(6,8,12,0.02) 40%,rgba(6,8,12,0.34) 55%,rgba(6,8,12,0.88) 72%,rgba(6,8,12,0.98) 87%,#06080c 100%);"></div>` +
+        `<div style="position:absolute;inset:28px;border:1px solid rgba(255,255,255,0.16);pointer-events:none;"></div>` +
+        `<div style="position:absolute;top:34px;left:56px;right:56px;height:1px;background:linear-gradient(90deg,transparent,rgba(245,184,46,0.28) 20%,rgba(245,184,46,0.28) 80%,transparent);"></div>` +
+        `<div style="position:absolute;top:27px;left:27px;width:22px;height:22px;border-top:2px solid #F5B82E;border-left:2px solid #F5B82E;"></div>` +
+        `<div style="position:absolute;top:27px;right:27px;width:22px;height:22px;border-top:2px solid #F5B82E;border-right:2px solid #F5B82E;"></div>` +
+        `<div style="position:absolute;bottom:27px;left:27px;width:22px;height:22px;border-bottom:2px solid #F5B82E;border-left:2px solid #F5B82E;"></div>` +
+        `<div style="position:absolute;bottom:27px;right:27px;width:22px;height:22px;border-bottom:2px solid #F5B82E;border-right:2px solid #F5B82E;"></div>` +
+        `<div style="position:absolute;top:50%;left:28px;width:12px;height:1px;background:rgba(245,184,46,0.55);"></div>` +
+        `<div style="position:absolute;top:50%;right:28px;width:12px;height:1px;background:rgba(245,184,46,0.55);"></div>` +
+        `<div style="position:absolute;top:28px;left:50%;width:1px;height:11px;background:rgba(245,184,46,0.65);"></div>` +
+        `<div style="position:absolute;right:56px;top:152px;width:102px;height:102px;opacity:0.11;pointer-events:none;">${KPR_WATERMARK_SVG}</div>` +
+
+        `<div style="position:absolute;top:52px;left:56px;right:56px;display:flex;align-items:center;justify-content:space-between;padding-bottom:18px;border-bottom:1px solid rgba(255,255,255,0.14);">` +
+          `<div style="position:absolute;left:0;bottom:-1px;width:72px;height:2px;background:#F5B82E;"></div>` +
+          `<div style="position:absolute;right:0;bottom:-1px;width:72px;height:2px;background:#F5B82E;"></div>` +
+          `<div style="display:flex;align-items:center;gap:14px;">` +
+            `<img src="/assets/img/kpr_brand_logo.png" alt="KPR" style="width:54px;height:54px;border-radius:50%;object-fit:cover;border:1.5px solid rgba(255,255,255,0.3);">` +
+            `<div>` +
+              `<div style="display:flex;align-items:center;gap:8px;"><span style="font-family:'Montserrat',sans-serif;font-weight:900;font-size:21px;letter-spacing:0.045em;color:#fff;">KAMU PERSONEL</span><span style="background:#c81e1e;color:#fff;font-family:'Montserrat',sans-serif;font-weight:800;font-size:14px;letter-spacing:0.1em;padding:4px 9px;border-radius:2px;">REHBERİ</span></div>` +
+              `<div style="font-size:10.5px;font-weight:700;letter-spacing:0.26em;color:rgba(255,255,255,0.74);margin-top:6px;">GÜNCEL • DOĞRU • HIZLI</div>` +
+            `</div>` +
           `</div>` +
+          `<div style="text-align:right;">` +
+            `<div style="display:inline-flex;align-items:center;gap:10px;font-family:'Montserrat',sans-serif;font-weight:800;font-size:18px;letter-spacing:0.14em;color:#F5B82E;"><span style="width:11px;height:11px;border-radius:50%;background:#ef4444;box-shadow:0 0 0 4px rgba(239,68,68,0.28);"></span>${escHtml(statusTxt)}</div>` +
+            `<div style="font-size:11px;font-weight:600;letter-spacing:0.2em;color:rgba(255,255,255,0.62);margin-top:5px;">${escHtml(dateStamp)}</div>` +
+          `</div>` +
+        `</div>` +
+
+        `<div style="position:absolute;left:66px;right:66px;bottom:112px;text-align:center;">` +
+          `<div style="display:inline-flex;align-items:center;gap:14px;margin-bottom:18px;font-family:'Montserrat',sans-serif;font-weight:700;font-size:14px;letter-spacing:0.28em;color:rgba(255,255,255,0.88);">` +
+            `<span style="display:inline-flex;align-items:center;gap:6px;"><span style="width:52px;height:1px;background:linear-gradient(90deg,transparent,#F5B82E);"></span><span style="width:5px;height:5px;background:#F5B82E;transform:rotate(45deg);"></span></span>` +
+            `${escHtml(eyebrowTxt)}` +
+            `<span style="display:inline-flex;align-items:center;gap:6px;"><span style="width:5px;height:5px;background:#F5B82E;transform:rotate(45deg);"></span><span style="width:52px;height:1px;background:linear-gradient(90deg,#F5B82E,transparent);"></span></span>` +
+          `</div>` +
+          `<div style="font-family:'Barlow Condensed','Montserrat',sans-serif;font-weight:800;font-size:${hSize}px;line-height:1.01;letter-spacing:0.015em;color:#fff;text-shadow:0 8px 30px rgba(0,0,0,0.68);">` +
+            `${escHtml(l1)}<br><span style="color:#F5B82E;">${escHtml(l2)}</span><br>${escHtml(l3)}` +
+          `</div>` +
+          `<div style="display:flex;align-items:center;justify-content:center;gap:14px;margin:28px auto 22px;width:560px;">` +
+            `<div style="flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(245,184,46,0.82));"></div>` +
+            `<div style="width:1px;height:10px;background:rgba(255,255,255,0.35);"></div>` +
+            `<div style="width:8px;height:8px;border:1.5px solid #F5B82E;transform:rotate(45deg);"></div>` +
+            `<div style="width:1px;height:10px;background:rgba(255,255,255,0.35);"></div>` +
+            `<div style="flex:1;height:1px;background:linear-gradient(90deg,rgba(245,184,46,0.82),transparent);"></div>` +
+          `</div>` +
+          `<div style="display:inline-flex;align-items:center;justify-content:center;gap:18px;font-family:'Montserrat',sans-serif;font-weight:700;font-size:15.5px;letter-spacing:0.13em;color:rgba(255,255,255,0.92);">${metaHtml}</div>` +
+          `<div style="margin-top:16px;font-size:16px;font-weight:500;letter-spacing:0.04em;color:rgba(255,255,255,0.64);">${escHtml(cuePrefix)} <strong style="color:#F5B82E;font-weight:700;">açıklamada ↓</strong></div>` +
+        `</div>` +
+
+        `<div style="position:absolute;bottom:48px;left:56px;right:56px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding-top:15px;border-top:1px solid rgba(255,255,255,0.14);">` +
+          `<div style="position:absolute;left:50%;top:-1px;transform:translateX(-50%);width:120px;height:2px;background:#F5B82E;"></div>` +
+          `<div style="font-size:14px;font-weight:600;color:rgba(255,255,255,0.62);">@kamupersonelrehberi</div>` +
+          `<div style="padding:0 24px;border-left:1px solid rgba(255,255,255,0.16);border-right:1px solid rgba(255,255,255,0.16);font-family:'Montserrat',sans-serif;font-size:15px;font-weight:800;letter-spacing:0.14em;color:#fff;">KAMUPERSONELREHBERINIZ.ME</div>` +
+          `<div style="text-align:right;font-size:13px;font-weight:600;color:rgba(255,255,255,0.56);">${escHtml(sourceTxt)}</div>` +
         `</div>` +
       `</div>`;
 
@@ -782,7 +937,7 @@
       barEl.style.background = algo.score >= 85 ? "#10B981" : (algo.score >= 70 ? "#F59E0B" : "#EF4444");
     }
     if (tipsEl) {
-      tipsEl.textContent = algo.tips.length ? ("İpucu: " + algo.tips.join(" • ")) : "Mükemmel! Instagram Keşfet algoritması için ideal denge.";
+      tipsEl.textContent = algo.tips.length ? ("İpucu: " + algo.tips.join(" • ")) : "Mükemmel! V1 Master vitrin dengesi hazır.";
     }
   }
 
@@ -840,415 +995,189 @@
   }
 
   async function downloadHD() {
-    toast("1080×1350 Ultra-HD görsel hazırlanıyor...");
+    toast("1080×1350 V1 Master HD görsel hazırlanıyor...");
+    if (document.fonts && document.fonts.ready) {
+      try { await document.fonts.ready; } catch (_) {}
+    }
     const canvas = document.createElement("canvas");
     canvas.width = 1080;
     canvas.height = 1350;
     const ctx = canvas.getContext("2d");
-    const tpl = SS.form.template_type;
-    const brand = SS.logos.find((l) => l.slug === SS.form.institution_slug) || SS.logos[0];
-    const hasPhoto = Boolean(String(SS.form.photo_url || "").trim());
+    const tpl = SS.form.template_type || "kurumsal_ilan";
+    const isNews = tpl === "son_dakika_bulten";
+    const bgUrl = safeUrl(SS.form.photo_url) || "/assets/img/stock_library/kamu_resmi/kamu_resmi_01.webp";
 
-    // Arka plan gradient
-    const bg = ctx.createLinearGradient(0, 0, 200, 1350);
-    if (tpl === "son_dakika_bulten") {
-      bg.addColorStop(0, "#060B16");
-      bg.addColorStop(0.55, "#0C162B");
-      bg.addColorStop(1, "#11213C");
-    } else {
-      bg.addColorStop(0, "#050B18");
-      bg.addColorStop(0.55, "#0A1832");
-      bg.addColorStop(1, "#0D2246");
-    }
-    ctx.fillStyle = bg;
-    ctx.fillRect(0, 0, 1080, 1350);
-
-    // Üst radial glow
-    const topGlow = ctx.createRadialGradient(540, -60, 20, 540, 80, 580);
-    topGlow.addColorStop(0, tpl === "son_dakika_bulten" ? "rgba(220,38,38,0.24)" : "rgba(37,99,235,0.34)");
-    topGlow.addColorStop(1, "rgba(0,0,0,0)");
-    ctx.fillStyle = topGlow;
-    ctx.fillRect(0, 0, 1080, 650);
-
-    // Üst 6px vurgu şeridi
-    const topBarG = ctx.createLinearGradient(0, 0, 1080, 0);
-    topBarG.addColorStop(0, "#DC2626");
-    topBarG.addColorStop(0.5, "#F5B82E");
-    topBarG.addColorStop(1, "#38BDF8");
-    ctx.fillStyle = topBarG;
-    ctx.fillRect(0, 0, 1080, 7);
-
-    // Topbar
-    ctx.fillStyle = "rgba(15,29,58,0.8)";
-    _roundRect(ctx, 52, 36, 976, 66, 33);
-    ctx.fill();
-    ctx.strokeStyle = "rgba(255,255,255,0.16)";
-    ctx.lineWidth = 1.5;
-    ctx.stroke();
-
-    const redG = ctx.createLinearGradient(64, 44, 384, 94);
-    redG.addColorStop(0, "#EF4444");
-    redG.addColorStop(1, "#B91C1C");
-    ctx.fillStyle = redG;
-    _roundRect(ctx, 64, 44, 330, 50, 25);
-    ctx.fill();
-    ctx.fillStyle = "#FFFFFF";
-    ctx.font = "800 20px Inter, Arial, sans-serif";
-    ctx.textAlign = "center";
-    ctx.fillText("● " + trUpper(SS.form.top_badge).slice(0, 22), 229, 76);
-
-    ctx.textAlign = "right";
-    ctx.fillStyle = "#93C5FD";
-    ctx.font = "700 17px Inter, Arial, sans-serif";
-    ctx.fillText(String(SS.form.top_right_tag || "KAMU PERSONEL REHBERİ").slice(0, 32), 1004, 75);
-
-    const [heroImg, logoImg] = await Promise.all([
-      hasPhoto ? _loadImage(safeUrl(SS.form.photo_url)) : Promise.resolve(null),
-      _loadImage(brand ? brand.logo_data_uri : "")
+    const [bgImg, brandImg] = await Promise.all([
+      _loadImage(bgUrl),
+      _loadImage("/assets/img/kpr_brand_logo.png")
     ]);
 
-    let heroBottomY = 334;
-    if (!hasPhoto) {
-      // v3.0 Görselsiz Kurumsal Başlık Kartı (Executive Header Card: y=122, h=212)
-      const hx = 52, hy = 122, hw = 976, hh = 212;
-      heroBottomY = hy + hh;
+    ctx.fillStyle = "#06080c";
+    ctx.fillRect(0, 0, 1080, 1350);
+    if (bgImg) {
+      _drawImageCover(ctx, bgImg, 0, 0, 1080, 1350);
+    }
 
-      ctx.save();
-      _roundRect(ctx, hx, hy, hw, hh, 24);
-      ctx.clip();
+    const scrim = ctx.createLinearGradient(0, 0, 0, 1350);
+    scrim.addColorStop(0.00, "rgba(6,8,12,0.72)");
+    scrim.addColorStop(0.18, "rgba(6,8,12,0.22)");
+    scrim.addColorStop(0.40, "rgba(6,8,12,0.02)");
+    scrim.addColorStop(0.55, "rgba(6,8,12,0.36)");
+    scrim.addColorStop(0.72, "rgba(6,8,12,0.90)");
+    scrim.addColorStop(0.87, "rgba(6,8,12,0.98)");
+    scrim.addColorStop(1.00, "#06080c");
+    ctx.fillStyle = scrim;
+    ctx.fillRect(0, 0, 1080, 1350);
 
-      const cardBg = ctx.createLinearGradient(hx, hy, hx + hw, hy + hh);
-      cardBg.addColorStop(0, "#0E1C3A");
-      cardBg.addColorStop(1, "#081226");
-      ctx.fillStyle = cardBg;
-      ctx.fillRect(hx, hy, hw, hh);
+    // Mimari ince çerçeve + 4 altın L-köşebent + kayıt çentikleri
+    ctx.strokeStyle = "rgba(255,255,255,0.16)";
+    ctx.lineWidth = 1;
+    ctx.strokeRect(28.5, 28.5, 1023, 1293);
 
-      const bGlow = ctx.createRadialGradient(hx + 160, hy + hh / 2, 10, hx + 160, hy + hh / 2, 340);
-      bGlow.addColorStop(0, _hexToRgba(brand?.primary_color || "#1E3A8A", 0.42));
-      bGlow.addColorStop(1, "rgba(0,0,0,0)");
-      ctx.fillStyle = bGlow;
-      ctx.fillRect(hx, hy, hw, hh);
-
-      // İnce kurumsal ızgara çizgileri
-      ctx.strokeStyle = "rgba(255,255,255,0.035)";
-      ctx.lineWidth = 1;
-      for (let gx = hx + 36; gx < hx + hw; gx += 36) {
-        ctx.beginPath(); ctx.moveTo(gx, hy); ctx.lineTo(gx, hy + hh); ctx.stroke();
-      }
-      for (let gy = hy + 36; gy < hy + hh; gy += 36) {
-        ctx.beginPath(); ctx.moveTo(hx, gy); ctx.lineTo(hx + hw, gy); ctx.stroke();
-      }
-      ctx.restore();
-
-      ctx.strokeStyle = tpl === "son_dakika_bulten" ? "rgba(125,211,252,0.45)" : "rgba(245,184,46,0.48)";
-      ctx.lineWidth = 2;
-      _roundRect(ctx, hx, hy, hw, hh, 24);
-      ctx.stroke();
-
-      // Solda 118px dairesel kurum arması
-      const cx = hx + 96, cy = hy + hh / 2, cr = 59;
-      ctx.save();
+    ctx.strokeStyle = "#F5B82E";
+    ctx.lineWidth = 2;
+    const drawCorner = (x, y, dx, dy) => {
       ctx.beginPath();
-      ctx.arc(cx, cy, cr, 0, Math.PI * 2);
-      ctx.fillStyle = "#FFFFFF";
-      ctx.fill();
-      ctx.lineWidth = 4;
-      ctx.strokeStyle = "#F5B82E";
+      ctx.moveTo(x + dx * 22, y); ctx.lineTo(x, y); ctx.lineTo(x, y + dy * 22);
       ctx.stroke();
-      ctx.clip();
-      if (logoImg) {
-        ctx.drawImage(logoImg, cx - 53, cy - 53, 106, 106);
-      } else {
-        ctx.fillStyle = "#0A1832";
-        ctx.font = "900 30px Inter, Arial, sans-serif";
-        ctx.textAlign = "center";
-        ctx.fillText("T.C.", cx, cy + 10);
-      }
-      ctx.restore();
+    };
+    drawCorner(28, 28, 1, 1);
+    drawCorner(1052, 28, -1, 1);
+    drawCorner(28, 1322, 1, -1);
+    drawCorner(1052, 1322, -1, -1);
 
-      // Sağda resmi eyebrow + kurum chip + teyit/şablon rozetleri
-      const rx = cx + cr + 32;
-      const rMaxW = hx + hw - rx - 30;
-      ctx.textAlign = "left";
-      ctx.fillStyle = "#93C5FD";
-      ctx.font = "800 16px Inter, Arial, sans-serif";
-      ctx.fillText(`T.C. RESMİ KAYNAK • ${brand?.abbr || "KAMU"}`, rx, hy + 56);
+    ctx.strokeStyle = "rgba(245,184,46,0.58)";
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(28, 675); ctx.lineTo(40, 675); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(1040, 675); ctx.lineTo(1052, 675); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(540, 28); ctx.lineTo(540, 39); ctx.stroke();
 
-      ctx.fillStyle = "#FFFFFF";
-      ctx.font = "900 30px Inter, Arial, sans-serif";
-      const chipLines = _wrapCanvasLines(ctx, SS.form.institution_chip || "T.C. Resmi Kamu Kurumu", rMaxW, 2);
-      chipLines.forEach((ln, i) => ctx.fillText(ln, rx, hy + 96 + i * 36));
-
-      const pillY = hy + (chipLines.length > 1 ? 148 : 132);
-      ctx.fillStyle = "rgba(34,197,94,0.18)";
-      _roundRect(ctx, rx, pillY, 272, 34, 17);
-      ctx.fill();
-      ctx.strokeStyle = "rgba(34,197,94,0.5)";
-      ctx.lineWidth = 1;
-      ctx.stroke();
-      ctx.fillStyle = "#86EFAC";
-      ctx.font = "800 15px Inter, Arial, sans-serif";
-      ctx.fillText("✓ T.C. Resmi Kaynak Teyitli", rx + 16, pillY + 22);
-
-      const tplBadgeTxt = _templateLabelPill(tpl);
-      ctx.fillStyle = "rgba(245,184,46,0.16)";
-      _roundRect(ctx, rx + 284, pillY, 232, 34, 17);
-      ctx.fill();
-      ctx.strokeStyle = "rgba(245,184,46,0.45)";
-      ctx.stroke();
-      ctx.fillStyle = "#FCD34D";
-      ctx.fillText(tplBadgeTxt, rx + 300, pillY + 22);
-    } else {
-      // Doğrulanmış Görsel Modu (270px Fotoğraf Çerçevesi)
-      const hx = 52, hy = 122, hw = 976, hh = 270;
-      heroBottomY = hy + hh;
-
-      ctx.save();
-      _roundRect(ctx, hx, hy, hw, hh, 24);
-      ctx.clip();
-      if (heroImg) {
-        _drawImageCover(ctx, heroImg, hx, hy, hw, hh);
-      } else {
-        ctx.fillStyle = "#0A152C";
-        ctx.fillRect(hx, hy, hw, hh);
-      }
-      const vig = ctx.createLinearGradient(0, hy, 0, hy + hh);
-      vig.addColorStop(0, "rgba(5,11,24,0.08)");
-      vig.addColorStop(1, "rgba(5,11,24,0.84)");
-      ctx.fillStyle = vig;
-      ctx.fillRect(hx, hy, hw, hh);
-      ctx.restore();
-
-      ctx.strokeStyle = "rgba(245,184,46,0.5)";
-      ctx.lineWidth = 2;
-      _roundRect(ctx, hx, hy, hw, hh, 24);
-      ctx.stroke();
-
-      if (tpl !== "coklu_kadro") {
-        ctx.font = "700 16px Inter, Arial, sans-serif";
-        const chipTxt = String(SS.form.institution_chip || "T.C. Kamu Kurumu").slice(0, 38);
-        const chipW = Math.min(540, ctx.measureText(chipTxt).width + 36);
-        ctx.fillStyle = "rgba(7,17,36,0.84)";
-        _roundRect(ctx, hx + 20, hy + hh - 52, chipW, 34, 17);
-        ctx.fill();
-        ctx.strokeStyle = "rgba(255,255,255,0.22)";
-        ctx.lineWidth = 1;
-        ctx.stroke();
-        ctx.textAlign = "left";
-        ctx.fillStyle = "#E2E8F0";
-        ctx.fillText(chipTxt, hx + 38, hy + hh - 29);
-      }
-
-      if (logoImg) {
-        const lcx = tpl === "coklu_kadro" ? hx + 70 : hx + hw - 70;
-        const lcy = hy + hh - 66;
-        ctx.save();
-        ctx.beginPath();
-        ctx.arc(lcx, lcy, 50, 0, Math.PI * 2);
-        ctx.fillStyle = "#ffffff";
-        ctx.fill();
-        ctx.lineWidth = 3;
-        ctx.strokeStyle = "#F5B82E";
-        ctx.stroke();
-        ctx.clip();
-        ctx.drawImage(logoImg, lcx - 46, lcy - 46, 92, 92);
-        ctx.restore();
-      }
-    }
-
-    // Ana Başlık & Alt Başlık
-    const hlText = trUpper(SS.form.headline);
-    const hlFontSize = hlText.length > 42 ? 36 : (hlText.length > 30 ? 41 : 46);
-    ctx.textAlign = "center";
-    ctx.fillStyle = "#FFFFFF";
-    ctx.font = `900 ${hlFontSize}px Inter, Arial, sans-serif`;
-    const hlLines = _wrapCanvasLines(ctx, hlText, 960, 2);
-    const hlStartY = heroBottomY + (hlLines.length > 1 ? 52 : 60);
-    hlLines.forEach((ln, i) => ctx.fillText(ln, 540, hlStartY + i * (hlFontSize + 6)));
-
-    const subText = trUpper(SS.form.subheadline);
+    // Üst Masthead çizgisi + çift altın uç
+    ctx.strokeStyle = "rgba(255,255,255,0.14)";
+    ctx.beginPath(); ctx.moveTo(56, 124); ctx.lineTo(1024, 124); ctx.stroke();
     ctx.fillStyle = "#F5B82E";
-    ctx.font = "800 28px Inter, Arial, sans-serif";
-    const subLines = _wrapCanvasLines(ctx, subText, 960, 2);
-    const subStartY = hlStartY + hlLines.length * (hlFontSize + 6) + 14;
-    subLines.forEach((ln, i) => ctx.fillText(ln, 540, subStartY + i * 34));
+    ctx.fillRect(56, 123, 72, 2);
+    ctx.fillRect(952, 123, 72, 2);
 
-    // Orta Kart (3 Şablonun Birebir Çizimi)
-    const cardTop = Math.max(hasPhoto ? 535 : 495, subStartY + subLines.length * 34 + 14);
-    const cardBottom = 1138;
-    const cardH = cardBottom - cardTop;
-
-    if (tpl === "kurumsal_ilan") {
-      ctx.fillStyle = "rgba(13,27,54,0.92)";
-      _roundRect(ctx, 52, cardTop, 976, cardH, 22);
-      ctx.fill();
-      ctx.strokeStyle = "rgba(147,197,253,0.3)";
-      ctx.lineWidth = 1.5;
-      ctx.stroke();
-
-      const rows = SS.form.rows.slice(0, 5);
-      const step = cardH / Math.max(1, rows.length);
-      rows.forEach((r, idx) => {
-        const cy = cardTop + step * idx + step / 2;
-        if (idx > 0) {
-          ctx.strokeStyle = "rgba(255,255,255,0.09)";
-          ctx.beginPath();
-          ctx.moveTo(82, cardTop + step * idx);
-          ctx.lineTo(998, cardTop + step * idx);
-          ctx.stroke();
-        }
-        ctx.fillStyle = "rgba(245,184,46,0.18)";
-        _roundRect(ctx, 82, cy - 20, 40, 40, 10);
-        ctx.fill();
-        ctx.strokeStyle = "rgba(245,184,46,0.45)";
-        ctx.lineWidth = 1;
-        ctx.stroke();
-        ctx.fillStyle = "#FCD34D";
-        ctx.textAlign = "center";
-        ctx.font = "800 22px Arial, sans-serif";
-        ctx.fillText("•", 102, cy + 7);
-
-        ctx.textAlign = "left";
-        ctx.fillStyle = "#94A3B8";
-        ctx.font = "600 21px Inter, Arial, sans-serif";
-        ctx.fillText(String(r.label || "").slice(0, 22), 142, cy + 7);
-
-        ctx.fillStyle = "#F8FAFC";
-        ctx.font = "800 22px Inter, Arial, sans-serif";
-        const valLines = _wrapCanvasLines(ctx, String(r.value || "Resmi Kılavuzda"), 595, 2);
-        if (valLines.length === 1) {
-          ctx.fillText(valLines[0], 390, cy + 7, 595);
-        } else {
-          ctx.fillText(valLines[0], 390, cy - 5, 595);
-          ctx.fillText(valLines[1], 390, cy + 21, 595);
-        }
-      });
-    } else if (tpl === "coklu_kadro") {
-      const rows = SS.form.rows.slice(0, 5);
-      const gap = 14;
-      const stripH = Math.min(106, Math.floor((cardH - gap * (rows.length - 1)) / Math.max(1, rows.length)));
-      rows.forEach((r, idx) => {
-        const sy = cardTop + idx * (stripH + gap);
-        ctx.fillStyle = "rgba(15,32,64,0.94)";
-        _roundRect(ctx, 52, sy, 976, stripH, 16);
-        ctx.fill();
-        ctx.strokeStyle = "rgba(255,255,255,0.14)";
-        ctx.lineWidth = 1;
-        ctx.stroke();
-
-        // Sol vurgu çizgisi
-        ctx.fillStyle = idx % 2 === 0 ? "#F5B82E" : "#EF4444";
-        _roundRect(ctx, 52, sy, 8, stripH, 4);
-        ctx.fill();
-
-        ctx.textAlign = "left";
-        ctx.fillStyle = "#FFFFFF";
-        ctx.font = "800 23px Inter, Arial, sans-serif";
-        ctx.fillText(String(r.label || "").slice(0, 38), 82, sy + stripH / 2 + 8);
-
-        const pillTxt = String(r.value || "Detay").slice(0, 18);
-        ctx.font = "900 19px Inter, Arial, sans-serif";
-        const pw = Math.max(140, Math.min(260, ctx.measureText(pillTxt).width + 38));
-        const pg = ctx.createLinearGradient(1004 - pw, sy, 1004, sy + stripH);
-        pg.addColorStop(0, "#F5B82E");
-        pg.addColorStop(1, "#D97706");
-        ctx.fillStyle = pg;
-        _roundRect(ctx, 1004 - pw, sy + (stripH - 42) / 2, pw, 42, 21);
-        ctx.fill();
-
-        ctx.textAlign = "center";
-        ctx.fillStyle = "#071124";
-        ctx.fillText(pillTxt, 1004 - pw / 2, sy + stripH / 2 + 7);
-      });
-    } else {
-      ctx.fillStyle = "rgba(12,24,48,0.92)";
-      _roundRect(ctx, 52, cardTop, 976, cardH, 22);
-      ctx.fill();
-      ctx.strokeStyle = "rgba(125,211,252,0.35)";
-      ctx.lineWidth = 1.5;
-      ctx.stroke();
-
-      // Başlık şeridi
+    if (brandImg) {
       ctx.save();
-      _roundRect(ctx, 52, cardTop, 976, 56, 22);
-      ctx.clip();
-      ctx.fillStyle = "rgba(56,189,248,0.22)";
-      ctx.fillRect(52, cardTop, 976, 56);
+      ctx.beginPath(); ctx.arc(83, 79, 27, 0, Math.PI * 2); ctx.clip();
+      ctx.drawImage(brandImg, 56, 52, 54, 54);
       ctx.restore();
-
-      ctx.fillStyle = "#7DD3FC";
-      ctx.font = "800 18px Inter, Arial, sans-serif";
-      ctx.textAlign = "left";
-      ctx.fillText("BİLGİ ALANI", 82, cardTop + 35);
-      ctx.textAlign = "right";
-      ctx.fillText("RESMİ DETAY", 998, cardTop + 35);
-
-      const rows = SS.form.rows.slice(0, 5);
-      const bodyH = cardH - 56;
-      const step = bodyH / Math.max(1, rows.length);
-      rows.forEach((r, idx) => {
-        const ry = cardTop + 56 + step * idx + step / 2;
-        ctx.strokeStyle = "rgba(255,255,255,0.08)";
-        ctx.beginPath();
-        ctx.moveTo(52, cardTop + 56 + step * idx);
-        ctx.lineTo(1028, cardTop + 56 + step * idx);
-        ctx.stroke();
-
-        ctx.textAlign = "left";
-        ctx.fillStyle = "#CBD5E1";
-        ctx.font = "700 20px Inter, Arial, sans-serif";
-        ctx.fillText(String(r.label || "").slice(0, 26), 82, ry + 7);
-
-        ctx.textAlign = "right";
-        ctx.fillStyle = "#FDE68A";
-        ctx.font = "800 21px Inter, Arial, sans-serif";
-        ctx.fillText(String(r.value || "").slice(0, 38), 998, ry + 7, 520);
-      });
+      ctx.strokeStyle = "rgba(255,255,255,0.3)";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.arc(83, 79, 27, 0, Math.PI * 2); ctx.stroke();
     }
-
-    // Alt CTA & Teyit Mührü Footer Barı
-    ctx.textAlign = "center";
-    ctx.fillStyle = "#FDE68A";
-    ctx.font = "800 21px Inter, Arial, sans-serif";
-    ctx.fillText(trUpper(SS.form.cta_text).slice(0, 48), 540, 1200);
-
-    // Sol: Domain pill
-    ctx.fillStyle = "rgba(255,255,255,0.1)";
-    _roundRect(ctx, 52, 1242, 405, 56, 28);
-    ctx.fill();
-    ctx.strokeStyle = "rgba(255,255,255,0.35)";
-    ctx.lineWidth = 1.5;
-    ctx.stroke();
+    ctx.textAlign = "left";
     ctx.fillStyle = "#FFFFFF";
-    ctx.font = "800 19px Inter, Arial, sans-serif";
-    ctx.fillText("www.kamupersonelrehberiniz.me", 254, 1277);
+    ctx.font = "900 21px Montserrat, Inter, Arial, sans-serif";
+    ctx.fillText("KAMU PERSONEL", 124, 78);
+    const kpW = ctx.measureText("KAMU PERSONEL").width;
+    ctx.fillStyle = "#C81E1E";
+    ctx.fillRect(124 + kpW + 10, 58, 92, 24);
+    ctx.fillStyle = "#FFFFFF";
+    ctx.font = "800 14px Montserrat, Inter, Arial, sans-serif";
+    ctx.fillText("REHBERİ", 124 + kpW + 19, 75);
+    ctx.fillStyle = "rgba(255,255,255,0.74)";
+    ctx.font = "700 10.5px Montserrat, Inter, Arial, sans-serif";
+    ctx.fillText("GÜNCEL  •  DOĞRU  •  HIZLI", 124, 98);
 
-    // Orta: Resmi Kaynak Teyit Mührü
-    ctx.fillStyle = "rgba(34,197,94,0.14)";
-    _roundRect(ctx, 474, 1243, 300, 54, 27);
-    ctx.fill();
-    ctx.strokeStyle = "rgba(34,197,94,0.45)";
-    ctx.lineWidth = 1.2;
-    ctx.stroke();
-    ctx.fillStyle = "#86EFAC";
-    ctx.font = "800 16px Inter, Arial, sans-serif";
-    ctx.fillText("✓ T.C. Resmi Kaynak Teyitli", 624, 1276);
+    const statusTxt = trUpper(SS.form.top_badge || (isNews ? "SON DAKİKA" : "YENİ İLAN")).replace("YENİ İLAN GELDİ", "YENİ İLAN").slice(0, 18);
+    ctx.textAlign = "right";
+    ctx.fillStyle = "#F5B82E";
+    ctx.font = "800 18px Montserrat, Inter, Arial, sans-serif";
+    ctx.fillText(statusTxt, 1024, 77);
+    const stW = ctx.measureText(statusTxt).width;
+    ctx.fillStyle = "#EF4444";
+    ctx.beginPath(); ctx.arc(1024 - stW - 16, 71, 5.5, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "rgba(255,255,255,0.62)";
+    ctx.font = "600 11px Montserrat, Inter, Arial, sans-serif";
+    ctx.fillText(`${_todayTrStamp()} • ${isNews ? "BÜLTEN" : "RESMİ"}`, 1024, 97);
 
-    // Sağ: Kaydet & Paylaş
-    ctx.fillStyle = "rgba(245,184,46,0.16)";
-    _roundRect(ctx, 790, 1243, 238, 54, 27);
-    ctx.fill();
-    ctx.strokeStyle = "rgba(245,184,46,0.45)";
-    ctx.stroke();
-    ctx.fillStyle = "#FCD34D";
-    ctx.font = "700 17px Inter, Arial, sans-serif";
-    ctx.fillText("🔖 Kaydet & Paylaş", 909, 1276);
+    // Saf V1 Barlow Condensed 800 Vitrin Başlığı
+    const [l1, l2, l3] = _splitV1Headline(SS.form);
+    const maxLen = Math.max(l1.length, l2.length, l3.length);
+    const hSize = maxLen <= 20 ? 92 : (maxLen <= 24 ? 82 : (maxLen <= 28 ? 72 : 64));
+    const eyebrowTxt = trUpper(SS.form.top_right_tag || (isNews ? "ÖSYM & KAMU GÜNDEMİ" : "RESMİ PERSONEL ALIMI")).slice(0, 32);
+
+    const baseBottom = 1130;
+    const lineH = Math.round(hSize * 1.03);
+    const y3 = baseBottom - 62;
+    const y2 = y3 - lineH;
+    const y1 = y2 - lineH;
+
+    ctx.textAlign = "center";
+    ctx.fillStyle = "rgba(255,255,255,0.88)";
+    ctx.font = "700 14px Montserrat, Inter, Arial, sans-serif";
+    ctx.fillText(eyebrowTxt, 540, y1 - hSize + 4);
+    const ebW = ctx.measureText(eyebrowTxt).width;
+    ctx.strokeStyle = "#F5B82E";
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(540 - ebW / 2 - 70, y1 - hSize - 1); ctx.lineTo(540 - ebW / 2 - 18, y1 - hSize - 1); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(540 + ebW / 2 + 18, y1 - hSize - 1); ctx.lineTo(540 + ebW / 2 + 70, y1 - hSize - 1); ctx.stroke();
+
+    ctx.shadowColor = "rgba(0,0,0,0.68)";
+    ctx.shadowBlur = 24;
+    ctx.shadowOffsetY = 6;
+    ctx.font = `800 ${hSize}px "Barlow Condensed", Montserrat, Arial, sans-serif`;
+    ctx.fillStyle = "#FFFFFF";
+    ctx.fillText(l1, 540, y1, 950);
+    ctx.fillStyle = "#F5B82E";
+    ctx.fillText(l2, 540, y2, 950);
+    ctx.fillStyle = "#FFFFFF";
+    ctx.fillText(l3, 540, y3, 950);
+    ctx.shadowBlur = 0;
+    ctx.shadowOffsetY = 0;
+
+    // Elmaslı ayırıcı
+    const divY = y3 + 34;
+    ctx.strokeStyle = "rgba(245,184,46,0.75)";
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(260, divY); ctx.lineTo(516, divY); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(564, divY); ctx.lineTo(820, divY); ctx.stroke();
+    ctx.save();
+    ctx.translate(540, divY);
+    ctx.rotate(Math.PI / 4);
+    ctx.strokeStyle = "#F5B82E";
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(-4, -4, 8, 8);
+    ctx.restore();
+
+    const metaItems = _extractV1MetaItems(SS.form);
+    ctx.fillStyle = "rgba(255,255,255,0.92)";
+    ctx.font = "700 15.5px Montserrat, Inter, Arial, sans-serif";
+    ctx.fillText(metaItems.join("   |   "), 540, divY + 38, 940);
+
+    ctx.fillStyle = "rgba(255,255,255,0.64)";
+    ctx.font = "500 16px Inter, Arial, sans-serif";
+    ctx.fillText((isNews ? "Resmi duyuru metni ve tüm detaylar" : "Tüm başvuru şartları ve resmi kılavuz bağlantısı") + " açıklamada ↓", 540, divY + 72);
+
+    ctx.strokeStyle = "rgba(255,255,255,0.14)";
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(56, 1266); ctx.lineTo(1024, 1266); ctx.stroke();
+    ctx.fillStyle = "#F5B82E";
+    ctx.fillRect(480, 1265, 120, 2);
+
+    ctx.textAlign = "left";
+    ctx.fillStyle = "rgba(255,255,255,0.62)";
+    ctx.font = "600 14px Inter, Arial, sans-serif";
+    ctx.fillText("@kamupersonelrehberi", 56, 1296);
+
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#FFFFFF";
+    ctx.font = "800 15px Montserrat, Inter, Arial, sans-serif";
+    ctx.fillText("KAMUPERSONELREHBERINIZ.ME", 540, 1296);
+
+    ctx.textAlign = "right";
+    ctx.fillStyle = "rgba(255,255,255,0.56)";
+    ctx.font = "600 13px Inter, Arial, sans-serif";
+    ctx.fillText("Kaynak: " + String(SS.form.institution_chip || "T.C. Resmi Kaynak").slice(0, 26), 1024, 1296);
 
     const a = document.createElement("a");
-    a.download = `kpr-instagram-1080x1350-${Date.now()}.jpg`;
+    a.download = `kpr-v1-master-1080x1350-${Date.now()}.jpg`;
     a.href = canvas.toDataURL("image/jpeg", 0.94);
     a.click();
-    toast("1080×1350 HD görsel indirildi ✓");
+    toast("1080×1350 V1 Master HD görsel indirildi ✓");
   }
 
   function copyCaption() {
@@ -1298,13 +1227,22 @@
     const algo = computeClientAlgoScore(formObj);
     const waitMin = Number(SS.config.approval_wait_minutes) || 30;
     const mappedType = _normalizeEnqueueSourceType(formObj.source_type);
+    const [l1, l2, l3] = _splitV1Headline(formObj);
+    const metaItems = _extractV1MetaItems(formObj);
     const payloadJson = {
       top_badge: formObj.top_badge,
       top_right_tag: formObj.top_right_tag,
+      eyebrow_text: formObj.top_right_tag,
       institution_chip: formObj.institution_chip,
+      line1: l1,
+      line2: l2,
+      line3: l3,
+      meta_items: metaItems,
+      source_text: `Kaynak: ${String(formObj.institution_chip || "T.C. Resmi Kaynak").slice(0, 26)}`,
       rows: formObj.rows,
       cta_text: formObj.cta_text,
-      photo_url: formObj.photo_url || ""
+      photo_url: formObj.photo_url || "",
+      photo_theme: formObj.photo_theme || ""
     };
     if (formObj.portal_link) payloadJson.portal_link = formObj.portal_link;
     await root.KPRFirebase.patronCallRpc("rpc_patron_social_enqueue", {
@@ -2463,6 +2401,9 @@
     rerunWorkflow,
     pickLogo,
     pickStockByTheme,
+    pickStockPhoto,
+    onPhotoSelectChange,
+    resetStockPhotoAuto,
     loadChannelSettings,
     saveChannelSettings,
     diagnoseAndDiscoverMeta,

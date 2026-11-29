@@ -47,7 +47,9 @@ from graphics.html_studio.renderer import (
     _build_multi_rows,
     _clean_city,
     build_template_html,
+    match_stock_theme,
     render_html_to_image,
+    resolve_stock_photo_data_uri,
     select_best_template_and_payload,
 )
 from graphics.institution_logos import resolve_institution_brand
@@ -385,45 +387,30 @@ def render_three_samples() -> List[Path]:
 
     outputs: List[Path] = []
     specs = [
-        ("sample_1_kurumsal_gorselsiz.jpg", job_imageless, "job", "kurumsal_ilan", True),
-        ("sample_2_kurumsal_gorselli.jpg", job_with_photo, "job", "kurumsal_ilan", False),
-        ("sample_3_coklu_kadro.jpg", job_multi, "job", "coklu_kadro", False),
-        ("sample_4_son_dakika.jpg", news1, "news", "son_dakika_bulten", False),
+        ("sample_1_kurumsal_gorselsiz.jpg", job_imageless, "job", "kurumsal_ilan"),
+        ("sample_2_kurumsal_gorselli.jpg", job_with_photo, "job", "kurumsal_ilan"),
+        ("sample_3_coklu_kadro.jpg", job_multi, "job", "coklu_kadro"),
+        ("sample_4_son_dakika.jpg", news1, "news", "son_dakika_bulten"),
     ]
 
-    for fname, item, itype, force_tpl, force_imageless in specs:
+    for fname, item, itype, force_tpl in specs:
         res = select_best_template_and_payload(item, item_type=itype)
         payload = res["payload"]
-        if force_imageless:
-            payload["photo_data_uri"] = ""
-            payload["photo_theme"] = ""
-
-        if force_tpl == "coklu_kadro" and res["template_type"] != "coklu_kadro":
+        if force_tpl == "coklu_kadro":
             payload["template_type"] = "coklu_kadro"
-            payload["top_badge"] = "GÜNCEL ALIM LİSTESİ"
-            payload["top_right_tag"] = f"2026 İLAN • {res['brand']['abbr']}"
+            payload["top_badge"] = "ÇOKLU ALIM"
+            payload["eyebrow_text"] = "ÇOKLU KADRO DUYURUSU"
             payload["strips"] = _build_multi_rows(item)
-            payload["cta_text"] = "TÜM ŞARTLAR VE KADROLAR HİKAYEMİZDE"
-        elif force_tpl == "kurumsal_ilan" and res["template_type"] != "kurumsal_ilan":
-            quota = int(item.get("total_positions") or 0)
-            quota_val = f"{quota:,}".replace(",", ".") + " Kişi (Resmi Kılavuz)" if quota > 0 else (item.get("quota_display") or "Personel Alımı")
+        elif force_tpl == "kurumsal_ilan":
             payload["template_type"] = "kurumsal_ilan"
-            payload["top_badge"] = "YENİ İLAN GELDİ"
-            payload["rows"] = [
-                {"label": "Kontenjan", "value": quota_val},
-                {"label": "KPSS Şartı", "value": item.get("kpss_requirement") or "Resmi Kılavuzda"},
-                {"label": "Son Başvuru", "value": item.get("end_date_str") or "Resmi Kılavuzda"},
-                {"label": "Öğrenim Düzeyi", "value": item.get("education_level") or "Resmi Kılavuzda"},
-                {"label": "Görev Yeri", "value": _clean_city(item.get("city"))},
-            ]
+            payload["top_badge"] = "YENİ İLAN"
 
         html_str = build_template_html(force_tpl, payload)
         out_path = ROOT_DIR / "website" / "assets" / "img" / "social_samples" / fname
         render_html_to_image(html_str, out_path)
         _sync_to_docs(out_path)
         outputs.append(out_path)
-        mode_tag = "Görselsiz" if not payload.get("photo_data_uri") else "Görselli"
-        print(f"🎨 Örnek 1080×1350 üretildi [{mode_tag}]: {out_path}")
+        print(f"🎨 V1 Master 1080×1350 örnek üretildi [{payload.get('photo_theme')}]: {out_path}")
     return outputs
 
 
@@ -455,35 +442,40 @@ def _render_queue_row_image_if_missing(row: Dict[str, Any]) -> Tuple[Optional[Pa
         for r in rows[:5]
     ]
 
-    # Yerel fotoğrafı data URI'ye çevir (boşsa veya __NONE__ ise Görselsiz Kurumsal Modu koru!)
-    import base64
+    # Arka plan seçimi: Patron Panelinden manuel seçilen photo_url > akıllı keyword eşleme > varsayılan bakanlık
     raw_photo_url = str(raw_payload.get("photo_url") or "").strip()
-    photo_uri = ""
-    eff_theme = ""
-    if raw_photo_url and raw_photo_url != "__NONE__":
-        photo_rel = raw_photo_url.lstrip("/")
-        photo_path = ROOT_DIR / "website" / photo_rel
-        if photo_path.exists() and photo_path.stat().st_size > 500:
-            ext = photo_path.suffix.lower().lstrip(".")
-            mime = "image/webp" if ext == "webp" else ("image/png" if ext == "png" else "image/jpeg")
-            b64 = base64.b64encode(photo_path.read_bytes()).decode("ascii")
-            photo_uri = f"data:{mime};base64,{b64}"
-            eff_theme = str(raw_payload.get("photo_theme") or brand.get("photo_theme") or "")
+    eff_theme = str(raw_payload.get("photo_theme") or "").strip()
+    if not raw_photo_url or raw_photo_url == "__NONE__":
+        matched_theme, matched_url, _ = match_stock_theme(
+            institution=str(raw_payload.get("institution_chip") or row.get("title") or ""),
+            title=str(row.get("title") or ""),
+            position=str(row.get("subtitle") or ""),
+            item_type="news" if tpl == "son_dakika_bulten" else "job",
+        )
+        eff_theme = eff_theme or matched_theme
+        raw_photo_url = matched_url
+    photo_uri = resolve_stock_photo_data_uri(photo_theme=eff_theme, seed=qid, explicit_rel_url=raw_photo_url)
 
     payload = {
         "template_type": tpl,
-        "top_badge": raw_payload.get("top_badge") or ("SON DAKİKA" if tpl == "son_dakika_bulten" else "YENİ İLAN GELDİ"),
-        "top_right_tag": raw_payload.get("top_right_tag") or f"TEYİTLİ • {brand['abbr']}",
+        "top_badge": raw_payload.get("top_badge") or ("SON DAKİKA" if tpl == "son_dakika_bulten" else "YENİ İLAN"),
+        "date_text": raw_payload.get("date_text") or "",
+        "eyebrow_text": raw_payload.get("eyebrow_text") or "",
         "institution_chip": raw_payload.get("institution_chip") or brand["short_name"],
         "headline": row.get("title") or "KAMU PERSONEL DUYURUSU",
         "subheadline": row.get("subtitle") or "RESMİ ALIM & KILAVUZ DETAYLARI",
-        "cta_text": raw_payload.get("cta_text") or "BAŞVURU LİNKİ HİKAYEMİZDE",
-        "primary_color": brand["primary_color"],
-        "accent_color": brand["accent_color"],
+        "line1": raw_payload.get("line1") or "",
+        "line2": raw_payload.get("line2") or "",
+        "line3": raw_payload.get("line3") or "",
+        "meta_items": raw_payload.get("meta_items") or [],
+        "cue_prefix": raw_payload.get("cue_prefix") or "",
+        "cue_highlight": raw_payload.get("cue_highlight") or "",
+        "source_text": raw_payload.get("source_text") or f"Kaynak: {raw_payload.get('institution_chip') or brand['short_name']}",
         "rows": rows,
         "strips": strips,
         "table_rows": raw_payload.get("table_rows") or rows,
         "photo_theme": eff_theme,
+        "photo_url": raw_photo_url,
         "photo_data_uri": photo_uri,
         "logo_data_uri": brand["logo_data_uri"],
     }
