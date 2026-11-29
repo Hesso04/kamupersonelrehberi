@@ -190,6 +190,65 @@ def _wait_threads_container(creation_id: str, access_token: str, max_attempts: i
     return True, "TIMEOUT_FALLBACK"
 
 
+def _maybe_refresh_threads_token(current_token: str) -> str:
+    """
+    60 günlük uzun ömürlü Threads tokenını 30 günden eski olduğunda
+    graph.threads.net/refresh_access_token üzerinden otomatik yeniler ve
+    Supabase system_settings tablosuna kaydeder (sıfır kesinti).
+    """
+    tok = (current_token or "").strip()
+    if not tok:
+        return tok
+    try:
+        last_str = (get_system_setting("THREADS_TOKEN_REFRESHED_AT") or "").strip()
+        now_utc = datetime.now(timezone.utc)
+        should_refresh = False
+        if not last_str:
+            # İlk kayıt zamanını damgala (Meta kuralı: en az 24 saatlik token yenilenebilir)
+            with engine.begin() as conn:
+                conn.execute(
+                    text("INSERT INTO public.system_settings (key, value) VALUES ('THREADS_TOKEN_REFRESHED_AT', :v) ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value"),
+                    {"v": now_utc.isoformat()},
+                )
+            return tok
+        try:
+            last_dt = datetime.fromisoformat(last_str.replace("Z", "+00:00"))
+            if last_dt.tzinfo is None:
+                last_dt = last_dt.replace(tzinfo=timezone.utc)
+            if (now_utc - last_dt).days >= 30:
+                should_refresh = True
+        except Exception:
+            should_refresh = True
+
+        if not should_refresh:
+            return tok
+
+        r = requests.get(
+            "https://graph.threads.net/refresh_access_token",
+            params={"grant_type": "th_refresh_token", "access_token": tok},
+            timeout=15,
+        )
+        if r.status_code == 200:
+            new_tok = str(r.json().get("access_token") or "").strip()
+            if new_tok:
+                with engine.begin() as conn:
+                    conn.execute(
+                        text("INSERT INTO public.system_settings (key, value) VALUES ('THREADS_ACCESS_TOKEN', :v) ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value"),
+                        {"v": new_tok},
+                    )
+                    conn.execute(
+                        text("INSERT INTO public.system_settings (key, value) VALUES ('THREADS_TOKEN_REFRESHED_AT', :v) ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value"),
+                        {"v": now_utc.isoformat()},
+                    )
+                print("🔄 Threads Access Token otomatik yenilendi (+60 gün).")
+                return new_tok
+        else:
+            print(f"⚠️ Threads token yenileme atlandı (HTTP {r.status_code}).")
+    except Exception as ex:
+        print(f"⚠️ Threads token yenileme uyarısı: {ex}")
+    return tok
+
+
 def _is_kill_switch_active(cfg: Dict[str, Any]) -> Tuple[bool, str]:
     if str(get_system_setting("SOCIAL_AUTOPILOT_EMERGENCY_STOP", "false") or "").strip().lower() == "true":
         return True, "Acil Durdurma (Kill Switch) veritabanında aktif!"
@@ -887,8 +946,10 @@ def publish_due_posts(queue_id: Optional[int] = None, force: bool = False) -> bo
 
     # --- KANAL 4: THREADS HESABI (EŞ ZAMANLI, DM İBARESİ YOK, ≤500 KARAKTER) ---
     if want_threads:
-        th_tok = (os.getenv("THREADS_ACCESS_TOKEN") or get_system_setting("THREADS_ACCESS_TOKEN") or "").strip()
-        th_uid = (os.getenv("THREADS_ACCOUNT_ID") or get_system_setting("THREADS_ACCOUNT_ID") or "2048711102458192").strip()
+        th_tok = _maybe_refresh_threads_token(
+            (os.getenv("THREADS_ACCESS_TOKEN") or get_system_setting("THREADS_ACCESS_TOKEN") or "").strip()
+        )
+        th_uid = (os.getenv("THREADS_ACCOUNT_ID") or get_system_setting("THREADS_ACCOUNT_ID") or "29876727898598794").strip()
         if not th_tok or not th_uid:
             err = "Threads token eksik (THREADS_ACCESS_TOKEN tanımlanmalı)"
             channel_results["threads"] = {"ok": False, "error": err}
@@ -1007,6 +1068,7 @@ def main() -> None:
         if args.mode == "render-samples":
             render_three_samples()
         elif args.mode == "prepare":
+            _maybe_refresh_threads_token((os.getenv("THREADS_ACCESS_TOKEN") or get_system_setting("THREADS_ACCESS_TOKEN") or "").strip())
             prepare_next_post(source_type=args.source_type, source_id=args.source_id.strip(), force=args.force)
         elif args.mode == "publish":
             publish_due_posts(queue_id=(args.queue_id or None), force=args.force)
