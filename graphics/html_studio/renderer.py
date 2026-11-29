@@ -989,11 +989,15 @@ def select_best_template_and_payload(item: Dict[str, Any], item_type: str = "job
         except Exception:
             return str(val)
 
-    kpss_short = "KPSS ŞARTSIZ" if item.get("inferred_is_kpss_free") else (
-        f"KPSS {_fmt_kpss_num(item.get('inferred_min_kpss'))}+" if item.get("inferred_min_kpss") else (
-            f"KPSS {re.search(r'(\d{2})', kpss).group(1)}+" if re.search(r"(\d{2})", kpss) else "KPSS / KILAVUZ"
-        )
-    )
+    _kpss_m = re.search(r"(\d{2})", kpss)
+    if item.get("inferred_is_kpss_free"):
+        kpss_short = "KPSS ŞARTSIZ"
+    elif item.get("inferred_min_kpss"):
+        kpss_short = f"KPSS {_fmt_kpss_num(item.get('inferred_min_kpss'))}+"
+    elif _kpss_m:
+        kpss_short = f"KPSS {_kpss_m.group(1)}+"
+    else:
+        kpss_short = "KPSS / KILAVUZ"
     dl_short = f"SON: {tr_upper(deadline)}" if "kılavuz" not in tr_lower(deadline) else "BAŞVURULAR AÇIK"
     meta_items = [kpss_short, _trunc(dl_short, 24), tr_upper(_trunc(city, 20))]
 
