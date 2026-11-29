@@ -233,10 +233,144 @@ STATEMENTS = [
     $$;
     """,
 
+    """
+    CREATE TABLE IF NOT EXISTS public.social_stock_custom (
+        id BIGSERIAL PRIMARY KEY,
+        theme_key TEXT NOT NULL,
+        theme_label TEXT NOT NULL DEFAULT '',
+        label TEXT NOT NULL,
+        keywords TEXT[] NOT NULL DEFAULT ARRAY[]::TEXT[],
+        image_data_uri TEXT NOT NULL,
+        size_kb NUMERIC(8,1) NOT NULL DEFAULT 0,
+        is_active BOOLEAN NOT NULL DEFAULT TRUE,
+        created_at TIMESTAMPTZ NOT NULL DEFAULT timezone('utc'::text, now())
+    );
+    """,
+    "CREATE INDEX IF NOT EXISTS idx_social_stock_custom_theme ON public.social_stock_custom(theme_key, is_active);",
+    "ALTER TABLE public.social_stock_custom ENABLE ROW LEVEL SECURITY;",
+
+    """
+    CREATE OR REPLACE FUNCTION public.rpc_patron_stock_list(
+        p_id_token TEXT,
+        p_admin_uid TEXT
+    )
+    RETURNS JSONB
+    LANGUAGE plpgsql
+    SECURITY DEFINER
+    SET search_path = public, extensions
+    AS $$
+    DECLARE
+        v_rows JSONB;
+    BEGIN
+        PERFORM public._assert_patron_admin(p_id_token, p_admin_uid);
+
+        SELECT COALESCE(jsonb_agg(to_jsonb(s) ORDER BY s.created_at DESC), '[]'::jsonb)
+        INTO v_rows
+        FROM (
+            SELECT id, theme_key, theme_label, label, keywords, image_data_uri, size_kb, created_at
+            FROM public.social_stock_custom
+            WHERE is_active = TRUE
+            ORDER BY created_at DESC
+            LIMIT 120
+        ) s;
+
+        RETURN jsonb_build_object('items', COALESCE(v_rows, '[]'::jsonb));
+    END;
+    $$;
+    """,
+
+    """
+    CREATE OR REPLACE FUNCTION public.rpc_patron_stock_add(
+        p_id_token TEXT,
+        p_admin_uid TEXT,
+        p_item JSONB
+    )
+    RETURNS JSONB
+    LANGUAGE plpgsql
+    SECURITY DEFINER
+    SET search_path = public, extensions
+    AS $$
+    DECLARE
+        v_theme_key TEXT := lower(regexp_replace(trim(COALESCE(p_item ->> 'theme_key', '')), '[^a-z0-9_]+', '_', 'g'));
+        v_theme_label TEXT := trim(COALESCE(p_item ->> 'theme_label', ''));
+        v_label TEXT := trim(COALESCE(p_item ->> 'label', ''));
+        v_img TEXT := trim(COALESCE(p_item ->> 'image_data_uri', ''));
+        v_size NUMERIC := COALESCE((p_item ->> 'size_kb')::numeric, 0);
+        v_kws TEXT[] := ARRAY[]::TEXT[];
+        v_row JSONB;
+    BEGIN
+        PERFORM public._assert_patron_admin(p_id_token, p_admin_uid);
+
+        IF v_theme_key = '' THEN
+            v_theme_key := 'kamu_resmi';
+        END IF;
+        IF v_label = '' THEN
+            v_label := 'Özel Stok Görseli';
+        END IF;
+        IF v_theme_label = '' THEN
+            v_theme_label := v_theme_key;
+        END IF;
+        IF NOT (left(v_img, 11) = 'data:image/' OR left(v_img, 8) = 'https://') THEN
+            RAISE EXCEPTION 'Geçersiz görsel formatı (data:image/ veya https:// bekleniyor)';
+        END IF;
+        IF length(v_img) > 750000 THEN
+            RAISE EXCEPTION 'Görsel boyutu çok büyük (maksimum ~550 KB optimize WEBP)';
+        END IF;
+
+        IF jsonb_typeof(p_item -> 'keywords') = 'array' THEN
+            SELECT COALESCE(array_agg(trim(x)) FILTER (WHERE trim(x) <> ''), ARRAY[]::TEXT[])
+            INTO v_kws
+            FROM jsonb_array_elements_text(p_item -> 'keywords') AS x;
+        END IF;
+
+        INSERT INTO public.social_stock_custom (
+            theme_key, theme_label, label, keywords, image_data_uri, size_kb, is_active
+        )
+        VALUES (
+            v_theme_key, v_theme_label, v_label, v_kws, v_img, v_size, TRUE
+        )
+        RETURNING jsonb_build_object(
+            'id', id,
+            'theme_key', theme_key,
+            'theme_label', theme_label,
+            'label', label,
+            'keywords', keywords,
+            'image_data_uri', image_data_uri,
+            'size_kb', size_kb,
+            'created_at', created_at
+        ) INTO v_row;
+
+        RETURN v_row;
+    END;
+    $$;
+    """,
+
+    """
+    CREATE OR REPLACE FUNCTION public.rpc_patron_stock_delete(
+        p_id_token TEXT,
+        p_admin_uid TEXT,
+        p_stock_id BIGINT
+    )
+    RETURNS JSONB
+    LANGUAGE plpgsql
+    SECURITY DEFINER
+    SET search_path = public, extensions
+    AS $$
+    BEGIN
+        PERFORM public._assert_patron_admin(p_id_token, p_admin_uid);
+        DELETE FROM public.social_stock_custom WHERE id = p_stock_id;
+        RETURN jsonb_build_object('deleted', TRUE, 'id', p_stock_id);
+    END;
+    $$;
+    """,
+
     "GRANT EXECUTE ON FUNCTION public.rpc_patron_social_list(TEXT, TEXT, INT) TO anon, authenticated;",
     "GRANT EXECUTE ON FUNCTION public.rpc_patron_social_enqueue(TEXT, TEXT, JSONB) TO anon, authenticated;",
     "GRANT EXECUTE ON FUNCTION public.rpc_patron_social_decide(TEXT, TEXT, BIGINT, TEXT, TEXT) TO anon, authenticated;",
     "GRANT EXECUTE ON FUNCTION public.rpc_patron_social_config_set(TEXT, TEXT, JSONB) TO anon, authenticated;",
+    "GRANT EXECUTE ON FUNCTION public.rpc_patron_stock_list(TEXT, TEXT) TO anon, authenticated;",
+    "GRANT EXECUTE ON FUNCTION public.rpc_patron_stock_add(TEXT, TEXT, JSONB) TO anon, authenticated;",
+    "GRANT EXECUTE ON FUNCTION public.rpc_patron_stock_delete(TEXT, TEXT, BIGINT) TO anon, authenticated;",
     "NOTIFY pgrst, 'reload schema';",
 ]
 

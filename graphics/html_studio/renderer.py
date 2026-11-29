@@ -123,13 +123,76 @@ def _font_data_uri(path: Path) -> str:
     return ""
 
 
-def load_stock_manifest() -> Dict[str, Any]:
-    if not MANIFEST_PATH.exists():
-        return {"themes": {}, "default_theme": "kamu_resmi"}
+_CUSTOM_STOCK_CACHE: Optional[List[Dict[str, Any]]] = None
+
+
+def _fetch_custom_stock_rows(force_refresh: bool = False) -> List[Dict[str, Any]]:
+    """Supabase public.social_stock_custom tablosundaki özel stok görsellerini (fail-safe) çeker."""
+    global _CUSTOM_STOCK_CACHE
+    if _CUSTOM_STOCK_CACHE is not None and not force_refresh:
+        return _CUSTOM_STOCK_CACHE
+    rows: List[Dict[str, Any]] = []
     try:
-        return json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
+        from sqlalchemy import text
+        from core.database import engine
+        with engine.connect() as conn:
+            res = conn.execute(
+                text(
+                    "SELECT id, theme_key, theme_label, label, keywords, image_data_uri, size_kb "
+                    "FROM public.social_stock_custom WHERE is_active = TRUE ORDER BY created_at DESC LIMIT 120"
+                )
+            ).fetchall()
+            for r in res:
+                rows.append({
+                    "id": int(r[0]),
+                    "theme_key": str(r[1] or "kamu_resmi"),
+                    "theme_label": str(r[2] or r[1] or "Özel Tema"),
+                    "label": str(r[3] or "Özel Görsel"),
+                    "keywords": list(r[4] or []),
+                    "image_data_uri": str(r[5] or ""),
+                    "size_kb": float(r[6] or 0),
+                })
     except Exception:
-        return {"themes": {}, "default_theme": "kamu_resmi"}
+        rows = []
+    _CUSTOM_STOCK_CACHE = rows
+    return rows
+
+
+def load_stock_manifest() -> Dict[str, Any]:
+    base: Dict[str, Any] = {"themes": {}, "default_theme": "kamu_resmi"}
+    if MANIFEST_PATH.exists():
+        try:
+            base = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
+        except Exception:
+            base = {"themes": {}, "default_theme": "kamu_resmi"}
+
+    themes = base.setdefault("themes", {})
+    for c in _fetch_custom_stock_rows():
+        tkey = c["theme_key"]
+        if tkey not in themes:
+            themes[tkey] = {
+                "label": c["theme_label"] or tkey,
+                "priority": 88,
+                "keywords": list(c["keywords"]),
+                "count": 0,
+                "images": [],
+            }
+        else:
+            existing_kws = {tr_lower(k) for k in (themes[tkey].get("keywords") or [])}
+            for kw in c["keywords"]:
+                if kw and tr_lower(kw) not in existing_kws:
+                    themes[tkey].setdefault("keywords", []).append(kw)
+                    existing_kws.add(tr_lower(kw))
+        themes[tkey].setdefault("images", []).append({
+            "file": f"custom_{c['id']}.webp",
+            "url": f"custom:{c['id']}",
+            "data_uri": c["image_data_uri"],
+            "label": c["label"],
+            "source": "custom_db",
+            "size_kb": c["size_kb"],
+        })
+        themes[tkey]["count"] = len(themes[tkey]["images"])
+    return base
 
 
 def match_stock_theme(
@@ -138,6 +201,7 @@ def match_stock_theme(
     position: str = "",
     category: str = "",
     item_type: str = "job",
+    seed: int = 0,
 ) -> Tuple[str, str, str]:
     """
     Kurum, başlık, pozisyon ve kategori metinlerini stock_library_manifest.json'daki
@@ -199,7 +263,8 @@ def match_stock_theme(
 
     tobj = themes[best_key]
     imgs = tobj.get("images") or []
-    rel_url = (imgs[0].get("url") or "").strip() if imgs else ""
+    chosen = imgs[abs(int(seed)) % len(imgs)] if imgs else {}
+    rel_url = (chosen.get("url") or "").strip()
     return best_key, rel_url, str(tobj.get("label") or best_key)
 
 
@@ -232,8 +297,14 @@ def resolve_stock_photo_data_uri(photo_theme: str = "", seed: int = 0, explicit_
             rel_url = (chosen.get("url") or "").strip()
 
     if rel_url:
-        # Tam http URL yerine site içi göreli yol kontrolü
         if rel_url.startswith("data:image/"):
+            return rel_url
+        if rel_url.startswith("custom:"):
+            cid_s = rel_url.split(":", 1)[1].strip()
+            for c in _fetch_custom_stock_rows():
+                if str(c["id"]) == cid_s and c["image_data_uri"]:
+                    return c["image_data_uri"]
+        if rel_url.startswith("https://") or rel_url.startswith("http://"):
             return rel_url
         cand = ROOT_DIR / "website" / rel_url.lstrip("/")
         if cand.exists() and cand.stat().st_size > 500:
@@ -811,6 +882,7 @@ def select_best_template_and_payload(item: Dict[str, Any], item_type: str = "job
             title=headline,
             category=cat_lbl,
             item_type="news",
+            seed=int(item.get("id") or 2),
         )
         photo_uri = resolve_stock_photo_data_uri(theme_key, seed=int(item.get("id") or 2), explicit_rel_url=rel_url)
 
@@ -874,6 +946,7 @@ def select_best_template_and_payload(item: Dict[str, Any], item_type: str = "job
         position=pos,
         category=cat,
         item_type="job",
+        seed=int(item.get("id") or 2),
     )
     photo_uri = resolve_stock_photo_data_uri(theme_key, seed=int(item.get("id") or 2), explicit_rel_url=rel_url)
 

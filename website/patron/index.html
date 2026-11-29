@@ -1222,8 +1222,47 @@
           <div class="field" style="background:rgba(245,184,46,0.05);border:1px solid rgba(245,184,46,0.22);border-radius:10px;padding:10px 12px;">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;flex-wrap:wrap;">
               <span id="ss-stock-match-badge" style="font-size:12px;font-weight:700;color:#f5b82e;">✨ Akıllı Eşleşme: Hazır</span>
-              <button type="button" class="btn-outline btn-sm" style="padding:3px 10px;font-size:11px;" onclick="window.KPRSocialStudio?.resetStockPhotoAuto()">Otomatik Eşlemeye Dön</button>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button type="button" class="btn-outline btn-sm" style="padding:3px 10px;font-size:11px;border-color:rgba(245,184,46,0.55);color:#f5b82e;" onclick="window.KPRSocialStudio?.toggleStockUploadPanel()">+ Kütüphaneye Görsel Ekle</button>
+                <button type="button" class="btn-outline btn-sm" style="padding:3px 10px;font-size:11px;" onclick="window.KPRSocialStudio?.resetStockPhotoAuto()">Otomatik Eşlemeye Dön</button>
+              </div>
             </div>
+
+            <div id="ss-stock-upload-panel" style="display:none;margin-bottom:10px;padding:10px;border-radius:8px;background:rgba(6,8,14,0.72);border:1px solid rgba(245,184,46,0.3);">
+              <div style="font-size:12px;font-weight:700;color:#fff;margin-bottom:8px;">📸 Stok Kütüphanesine Yeni 1080×1350 Arka Plan Ekle</div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
+                <div>
+                  <label for="ss-up-file" style="font-size:11px;display:block;margin-bottom:3px;">Görsel Dosyası (Otomatik 4:5 WEBP kırpılır)</label>
+                  <input type="file" id="ss-up-file" accept="image/*" class="input" style="padding:4px 6px;font-size:11px;" onchange="window.KPRSocialStudio?.onStockFileSelected(this)">
+                </div>
+                <div>
+                  <label for="ss-up-theme-sel" style="font-size:11px;display:block;margin-bottom:3px;">Bağlı Tema</label>
+                  <select id="ss-up-theme-sel" class="select" style="padding:5px 8px;font-size:12px;" onchange="window.KPRSocialStudio?.onUploadThemeChange(this.value)"></select>
+                </div>
+              </div>
+              <div id="ss-up-new-theme-wrap" style="display:none;margin-bottom:8px;">
+                <label for="ss-up-new-theme" style="font-size:11px;display:block;margin-bottom:3px;">Yeni Tema Adı (örn: Diyanet &amp; Vakıf)</label>
+                <input type="text" id="ss-up-new-theme" class="input" style="padding:5px 8px;font-size:12px;" placeholder="Yeni tema adını yazın">
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
+                <div>
+                  <label for="ss-up-label" style="font-size:11px;display:block;margin-bottom:3px;">Görsel Etiketi</label>
+                  <input type="text" id="ss-up-label" class="input" style="padding:5px 8px;font-size:12px;" placeholder="örn: Ankara Bakanlık Gece">
+                </div>
+                <div>
+                  <label for="ss-up-keywords" style="font-size:11px;display:block;margin-bottom:3px;">Ek Anahtar Kelimeler (virgülle, opsiyonel)</label>
+                  <input type="text" id="ss-up-keywords" class="input" style="padding:5px 8px;font-size:12px;" placeholder="örn: diyanet, müftülük, vaiz">
+                </div>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+                <span id="ss-up-status" style="font-size:11px;color:var(--text-3);">Bir görsel seçtiğinizde otomatik 1080×1350 WEBP olarak optimize edilir.</span>
+                <div style="display:flex;gap:6px;">
+                  <button type="button" class="btn-outline btn-sm" style="font-size:11px;" onclick="window.KPRSocialStudio?.toggleStockUploadPanel(false)">Vazgeç</button>
+                  <button type="button" class="btn-white btn-sm" id="ss-up-save-btn" style="font-size:11px;" onclick="window.KPRSocialStudio?.saveCustomStockImage()">Kütüphaneye Kaydet</button>
+                </div>
+              </div>
+            </div>
+
             <div id="ss-stock-gallery" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:6px;max-height:176px;overflow-y:auto;padding-right:2px;"></div>
           </div>
 

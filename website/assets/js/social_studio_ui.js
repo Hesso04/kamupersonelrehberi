@@ -201,6 +201,10 @@
       bar.style.borderColor = "rgba(34,197,94,0.3)";
       if (txt) txt.textContent = `Firebase Yönetici Bağlı: ${user.email} ✓`;
       if (btn) btn.style.display = "none";
+      if (!SS._customStockLoaded) {
+        SS._customStockLoaded = true;
+        loadCustomStock();
+      }
     } else {
       bar.style.borderColor = "rgba(234,179,8,0.35)";
       if (txt) txt.textContent = "Otopilot kontrolü, Acil Durdurma, Kuyruk ve Anahtar Kasası için Yönetici Google oturumunuzu bağlayın.";
@@ -242,6 +246,7 @@
     _bindExplorerEvents();
     if (SS.initialized) {
       await loadQueue();
+      await loadCustomStock();
       await fetchStudioRuns();
       return;
     }
@@ -261,14 +266,8 @@
         SS.logos = ld.institutions || [];
       }
       if (stockR && stockR.ok) {
-        SS.stockManifest = await stockR.json();
-        const flat = [];
-        Object.entries(SS.stockManifest.themes || {}).forEach(([tKey, tVal]) => {
-          (tVal.images || []).forEach((img) => {
-            flat.push({ theme: tKey, themeLabel: tVal.label || tKey, url: img.url, label: img.label || img.file });
-          });
-        });
-        SS.stockList = flat;
+        SS.baseStockManifest = await stockR.json();
+        _rebuildStockCatalog();
       }
       if (jobR && jobR.ok) {
         const jd = await jobR.json();
@@ -311,6 +310,7 @@
       renderExplorer();
       renderHealthTables();
       await loadQueue();
+      await loadCustomStock();
       await fetchStudioRuns();
     } catch (e) {
       console.error("SocialStudio init error:", e);
@@ -381,13 +381,253 @@
     };
   }
 
+  function _rebuildStockCatalog() {
+    const base = SS.baseStockManifest ? JSON.parse(JSON.stringify(SS.baseStockManifest)) : { themes: {}, default_theme: "kamu_resmi" };
+    const themes = base.themes || (base.themes = {});
+    const customs = Array.isArray(SS.customStock) ? SS.customStock : [];
+
+    customs.forEach((c) => {
+      const tKey = c.theme_key || "kamu_resmi";
+      if (!themes[tKey]) {
+        themes[tKey] = {
+          label: c.theme_label || tKey,
+          priority: 88,
+          keywords: Array.isArray(c.keywords) ? c.keywords.slice() : [],
+          count: 0,
+          images: []
+        };
+      } else if (Array.isArray(c.keywords)) {
+        const ex = new Set((themes[tKey].keywords || []).map((k) => trLower(k)));
+        c.keywords.forEach((kw) => {
+          if (kw && !ex.has(trLower(kw))) {
+            themes[tKey].keywords = themes[tKey].keywords || [];
+            themes[tKey].keywords.push(kw);
+            ex.add(trLower(kw));
+          }
+        });
+      }
+      themes[tKey].images = themes[tKey].images || [];
+      themes[tKey].images.push({
+        file: `custom_${c.id}.webp`,
+        url: `custom:${c.id}`,
+        previewSrc: c.image_data_uri,
+        label: c.label || "Özel Görsel",
+        source: "custom_db",
+        customId: c.id,
+        size_kb: Number(c.size_kb || 0)
+      });
+      themes[tKey].count = themes[tKey].images.length;
+    });
+
+    SS.stockManifest = base;
+    const flat = [];
+    Object.entries(themes).forEach(([tKey, tVal]) => {
+      (tVal.images || []).forEach((img) => {
+        flat.push({
+          theme: tKey,
+          themeLabel: tVal.label || tKey,
+          url: img.url,
+          previewSrc: img.previewSrc || img.url,
+          label: img.label || img.file,
+          customId: img.customId || null
+        });
+      });
+    });
+    SS.stockList = flat;
+
+    const stockSel = document.getElementById("ss-photo-sel");
+    if (stockSel) {
+      const prev = stockSel.value;
+      stockSel.innerHTML =
+        '<option value="">✨ Otomatik Anahtar Kelime Eşleştirme (Önerilen)</option>' +
+        SS.stockList
+          .map((s) => `<option value="${escHtml(s.url)}">${s.customId ? "⭐ " : ""}${escHtml(s.themeLabel)} — ${escHtml(s.label)}</option>`)
+          .join("");
+      if (prev) stockSel.value = prev;
+    }
+
+    const upThemeSel = document.getElementById("ss-up-theme-sel");
+    if (upThemeSel) {
+      const curT = upThemeSel.value;
+      upThemeSel.innerHTML =
+        Object.entries(themes)
+          .map(([k, v]) => `<option value="${escHtml(k)}">${escHtml(v.label || k)}</option>`)
+          .join("") +
+        '<option value="__NEW__">+ Yeni Tema Oluştur...</option>';
+      if (curT) upThemeSel.value = curT;
+    }
+
+    renderStockGallery();
+  }
+
+  function resolveStockPreviewSrc(photoUrl) {
+    const u = String(photoUrl || "").trim();
+    if (!u) return "/assets/img/stock_library/kamu_resmi/kamu_resmi_01.webp";
+    if (u.startsWith("data:image/")) return u;
+    const item = SS.stockList.find((x) => x.url === u);
+    if (item && item.previewSrc) return item.previewSrc;
+    return safeUrl(u) || "/assets/img/stock_library/kamu_resmi/kamu_resmi_01.webp";
+  }
+
+  async function loadCustomStock() {
+    if (!root.KPRFirebase || !root.KPRFirebase.getCurrentUser()) return;
+    try {
+      const res = await root.KPRFirebase.patronCallRpc("rpc_patron_stock_list", {});
+      SS.customStock = Array.isArray(res?.items) ? res.items : [];
+      _rebuildStockCatalog();
+    } catch (e) {
+      console.warn("Custom stock load skipped:", e.message);
+    }
+  }
+
+  function toggleStockUploadPanel(forceState) {
+    const p = document.getElementById("ss-stock-upload-panel");
+    if (!p) return;
+    const show = typeof forceState === "boolean" ? forceState : (p.style.display === "none");
+    p.style.display = show ? "block" : "none";
+    if (show && SS.form.photo_theme) {
+      const sel = document.getElementById("ss-up-theme-sel");
+      if (sel && Array.from(sel.options).some((o) => o.value === SS.form.photo_theme)) {
+        sel.value = SS.form.photo_theme;
+      }
+    }
+  }
+
+  function onUploadThemeChange(val) {
+    const wrap = document.getElementById("ss-up-new-theme-wrap");
+    if (wrap) wrap.style.display = val === "__NEW__" ? "block" : "none";
+  }
+
+  function onStockFileSelected(inputEl) {
+    const file = inputEl && inputEl.files && inputEl.files[0];
+    const st = document.getElementById("ss-up-status");
+    if (!file) { SS.pendingUpload = null; return; }
+    if (!file.type || !file.type.startsWith("image/")) {
+      if (st) st.textContent = "❌ Lütfen geçerli bir görsel dosyası (JPG/PNG/WEBP) seçin.";
+      SS.pendingUpload = null;
+      return;
+    }
+    if (st) st.textContent = "⏳ 1080×1350 WEBP formatına optimize ediliyor...";
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const c = document.createElement("canvas");
+        c.width = 1080;
+        c.height = 1350;
+        const ctx = c.getContext("2d");
+        const scale = Math.max(1080 / img.width, 1350 / img.height);
+        const sw = 1080 / scale;
+        const sh = 1350 / scale;
+        const sx = Math.max(0, (img.width - sw) / 2);
+        const sy = Math.max(0, (img.height - sh) * 0.35);
+        ctx.drawImage(img, sx, sy, sw, sh, 0, 0, 1080, 1350);
+
+        let q = 0.86;
+        let dataUri = c.toDataURL("image/webp", q);
+        if (!dataUri.startsWith("data:image/webp")) dataUri = c.toDataURL("image/jpeg", 0.85);
+        while (dataUri.length > 680000 && q > 0.52) {
+          q -= 0.08;
+          dataUri = c.toDataURL("image/webp", q);
+        }
+        const kb = Math.round((dataUri.length * 0.75) / 1024 * 10) / 10;
+        SS.pendingUpload = { dataUri, sizeKb: kb, fileName: file.name };
+        const lblInp = document.getElementById("ss-up-label");
+        if (lblInp && !lblInp.value.trim()) {
+          lblInp.value = file.name.replace(/\.[^.]+$/, "").replace(/[_-]+/g, " ").slice(0, 40);
+        }
+        if (st) st.textContent = `✅ Hazır: 1080×1350 optimize edildi (~${kb} KB). Kaydet'e basabilirsiniz.`;
+      };
+      img.onerror = () => {
+        if (st) st.textContent = "❌ Görsel okunamadı.";
+        SS.pendingUpload = null;
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  async function saveCustomStockImage() {
+    if (!root.KPRFirebase || !root.KPRFirebase.getCurrentUser()) {
+      toast("Görsel eklemek için yönetici Google oturumunuzu bağlayın.");
+      return;
+    }
+    if (!SS.pendingUpload || !SS.pendingUpload.dataUri) {
+      toast("Önce bir görsel dosyası seçin.");
+      return;
+    }
+    const selVal = document.getElementById("ss-up-theme-sel")?.value || "kamu_resmi";
+    let themeKey = selVal;
+    let themeLabel = "";
+    if (selVal === "__NEW__") {
+      themeLabel = (document.getElementById("ss-up-new-theme")?.value || "").trim();
+      if (!themeLabel) { toast("Lütfen yeni tema adını girin."); return; }
+      themeKey = trLower(themeLabel).replace(/ç/g,"c").replace(/ğ/g,"g").replace(/ı/g,"i").replace(/ö/g,"o").replace(/ş/g,"s").replace(/ü/g,"u").replace(/[^a-z0-9]+/g,"_").replace(/^_+|_+$/g,"") || "ozel_tema";
+    } else {
+      themeLabel = (SS.stockManifest?.themes?.[themeKey]?.label) || themeKey;
+    }
+    const label = (document.getElementById("ss-up-label")?.value || "").trim() || themeLabel;
+    const kwRaw = (document.getElementById("ss-up-keywords")?.value || "").trim();
+    const keywords = kwRaw ? kwRaw.split(",").map((x) => x.trim()).filter(Boolean) : [];
+
+    const btn = document.getElementById("ss-up-save-btn");
+    const st = document.getElementById("ss-up-status");
+    if (btn) btn.disabled = true;
+    if (st) st.textContent = "☁️ Kütüphaneye kaydediliyor...";
+    try {
+      const saved = await root.KPRFirebase.patronCallRpc("rpc_patron_stock_add", {
+        p_item: {
+          theme_key: themeKey,
+          theme_label: themeLabel,
+          label,
+          keywords,
+          image_data_uri: SS.pendingUpload.dataUri,
+          size_kb: SS.pendingUpload.sizeKb
+        }
+      });
+      SS.customStock = [saved, ...(SS.customStock || [])];
+      _rebuildStockCatalog();
+      SS.pendingUpload = null;
+      const fi = document.getElementById("ss-up-file"); if (fi) fi.value = "";
+      const li = document.getElementById("ss-up-label"); if (li) li.value = "";
+      const ki = document.getElementById("ss-up-keywords"); if (ki) ki.value = "";
+      const ni = document.getElementById("ss-up-new-theme"); if (ni) ni.value = "";
+      toggleStockUploadPanel(false);
+      pickStockPhoto(`custom:${saved.id}`, saved.theme_key);
+      toast(`✅ "${label}" kütüphaneye eklendi ve seçildi!`);
+    } catch (e) {
+      if (st) st.textContent = "❌ Kayıt hatası: " + e.message;
+      toast("Görsel kayıt hatası: " + e.message);
+    } finally {
+      if (btn) btn.disabled = false;
+    }
+  }
+
+  async function deleteCustomStock(stockId, ev) {
+    if (ev) { ev.stopPropagation(); ev.preventDefault(); }
+    if (!root.KPRFirebase || !root.KPRFirebase.getCurrentUser()) return;
+    if (!confirm("Bu özel stok görselini kütüphaneden kalıcı olarak silmek istiyor musunuz?")) return;
+    try {
+      await root.KPRFirebase.patronCallRpc("rpc_patron_stock_delete", { p_stock_id: Number(stockId) });
+      SS.customStock = (SS.customStock || []).filter((x) => Number(x.id) !== Number(stockId));
+      if (SS.form.photo_url === `custom:${stockId}`) {
+        SS.form.photo_manual = false;
+      }
+      _rebuildStockCatalog();
+      if (!SS.form.photo_manual) resetStockPhotoAuto();
+      toast("Özel stok görseli silindi ✓");
+    } catch (e) {
+      toast("Silme hatası: " + e.message);
+    }
+  }
+
   function renderStockGallery() {
     const gal = document.getElementById("ss-stock-gallery");
     const badge = document.getElementById("ss-stock-match-badge");
     const activeUrl = String(SS.form.photo_url || "").trim();
     if (badge) {
       const matchedItem = SS.stockList.find((x) => x.url === activeUrl);
-      const lbl = matchedItem ? matchedItem.themeLabel : (SS.form.photo_theme || "Varsayılan Bakanlık");
+      const lbl = matchedItem ? `${matchedItem.themeLabel}${matchedItem.customId ? " • " + matchedItem.label : ""}` : (SS.form.photo_theme || "Varsayılan Bakanlık");
       badge.textContent = SS.form.photo_manual
         ? `🎨 Manuel Seçim: ${lbl}`
         : `✨ Otomatik Anahtar Kelime Eşleşmesi: ${lbl}`;
@@ -401,12 +641,17 @@
       .map((s) => {
         const isSel = s.url === activeUrl;
         const border = isSel ? "2px solid #f5b82e;box-shadow:0 0 0 2px rgba(245,184,46,0.35);" : "1px solid rgba(255,255,255,0.14);";
+        const delBtn = s.customId
+          ? `<span title="Özel görseli sil" onclick="window.KPRSocialStudio?.deleteCustomStock(${Number(s.customId)}, event)" style="position:absolute;top:3px;right:3px;width:16px;height:16px;border-radius:50%;background:rgba(220,38,38,0.92);color:#fff;font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center;line-height:1;z-index:3;">×</span>` +
+            `<span style="position:absolute;top:3px;left:3px;padding:1px 4px;border-radius:3px;background:rgba(245,184,46,0.92);color:#090b10;font-size:8px;font-weight:800;z-index:2;">ÖZEL</span>`
+          : "";
         return (
-          `<button type="button" title="${escHtml(s.themeLabel)}" ` +
+          `<button type="button" title="${escHtml(s.themeLabel)} — ${escHtml(s.label)}" ` +
           `onclick="window.KPRSocialStudio?.pickStockPhoto('${escHtml(s.url)}','${escHtml(s.theme)}')" ` +
           `style="position:relative;aspect-ratio:4/5;border-radius:7px;overflow:hidden;padding:0;cursor:pointer;background:#0a0e16;${border}">` +
-            `<img src="${escHtml(s.url)}" alt="${escHtml(s.themeLabel)}" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;">` +
-            `<span style="position:absolute;left:0;right:0;bottom:0;padding:3px 4px;font-size:9px;font-weight:700;line-height:1.15;color:#fff;background:linear-gradient(180deg,transparent,rgba(5,7,11,0.92));text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escHtml(s.themeLabel.split("&")[0].trim())}</span>` +
+            delBtn +
+            `<img src="${escHtml(s.previewSrc || s.url)}" alt="${escHtml(s.label)}" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;">` +
+            `<span style="position:absolute;left:0;right:0;bottom:0;padding:3px 4px;font-size:9px;font-weight:700;line-height:1.15;color:#fff;background:linear-gradient(180deg,transparent,rgba(5,7,11,0.92));text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escHtml(s.customId ? s.label : s.themeLabel.split("&")[0].trim())}</span>` +
           `</button>`
         );
       })
@@ -497,7 +742,7 @@
           .map((s) => `<option value="${escHtml(s.url)}">${escHtml(s.themeLabel)}</option>`)
           .join("");
     }
-    renderStockGallery();
+    _rebuildStockCatalog();
   }
 
   /* =====================================================================
@@ -850,7 +1095,7 @@
     if (!container) return;
     const tpl = SS.form.template_type || "kurumsal_ilan";
     const isNews = tpl === "son_dakika_bulten";
-    const bgUrl = safeUrl(SS.form.photo_url) || "/assets/img/stock_library/kamu_resmi/kamu_resmi_01.webp";
+    const bgUrl = resolveStockPreviewSrc(SS.form.photo_url);
     const [l1, l2, l3] = _splitV1Headline(SS.form);
     const maxLen = Math.max(l1.length, l2.length, l3.length);
     const hSize = maxLen <= 20 ? 92 : (maxLen <= 24 ? 82 : (maxLen <= 28 ? 72 : 64));
@@ -1005,7 +1250,7 @@
     const ctx = canvas.getContext("2d");
     const tpl = SS.form.template_type || "kurumsal_ilan";
     const isNews = tpl === "son_dakika_bulten";
-    const bgUrl = safeUrl(SS.form.photo_url) || "/assets/img/stock_library/kamu_resmi/kamu_resmi_01.webp";
+    const bgUrl = resolveStockPreviewSrc(SS.form.photo_url);
 
     const [bgImg, brandImg] = await Promise.all([
       _loadImage(bgUrl),
@@ -2404,6 +2649,12 @@
     pickStockPhoto,
     onPhotoSelectChange,
     resetStockPhotoAuto,
+    toggleStockUploadPanel,
+    onUploadThemeChange,
+    onStockFileSelected,
+    saveCustomStockImage,
+    deleteCustomStock,
+    loadCustomStock,
     loadChannelSettings,
     saveChannelSettings,
     diagnoseAndDiscoverMeta,
