@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T19:47:52.348703Z",
+  "generated_at": "2026-11-29T22:45:00.990929Z",
   "total_sources": 8,
   "sources": [
     {
@@ -14,8 +14,8 @@
       "source_name": "Resmi Gazete",
       "status": "ok",
       "found": 10,
-      "added": 6,
-      "duplicates": 4,
+      "added": 0,
+      "duplicates": 10,
       "error": ""
     },
     {
@@ -30,8 +30,8 @@
       "source_name": "Kariyer Kapısı (CBİKO)",
       "status": "ok",
       "found": 29,
-      "added": 1,
-      "duplicates": 26,
+      "added": 0,
+      "duplicates": 27,
       "error": ""
     },
     {

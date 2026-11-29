@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T19:43:58.363613Z",
+  "generated_at": "2026-11-29T22:41:19.923389Z",
   "total_sources": 12,
   "sources": [
     {
@@ -69,7 +69,7 @@
       "source_name": "memurlar.net",
       "status": "ok",
       "found": 15,
-      "saved": 1,
+      "saved": 0,
       "error": ""
     },
     {

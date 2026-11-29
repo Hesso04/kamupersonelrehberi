@@ -1,47 +1,48 @@
 {
-  "generated_at": "2026-11-29T19:52:58.012311+00:00",
-  "generated_at_tr": "29.11.2026 22:52 TSİ",
+  "generated_at": "2026-11-29T22:47:06.235658+00:00",
+  "generated_at_tr": "30.11.2026 01:47 TSİ",
   "model": "nvidia/nemotron-3-ultra-550b-a55b",
   "briefing": {
-    "executive_summary": "Son 1000 olayda 782 sayfa görüntülemesi ve 90 başvuru tıklaması ile site %11.5'lik güçlü bir mikro-dönüşüm oranı (APPLY_CLICK / PAGEVIEW) yakalıyor. Son 24 saatte 299 sayfa görüntülemesi ve 26 başvuru tıklaması ile trafik ve ilgi canlı kalmaya devam ediyor. 271 aktif ilan ve 12.569 toplam kontenjan envanteri, içeriğin derinliğini ve otoritesini kanıtlıyor.",
-    "traffic_insight": "Trafiğin %65'i 'Doğrudan' gelerek marka sadakati ve yer imi/uygulama kullanımının baskın olduğunu gösteriyor; Instagram ise %18 payla ikinci büyük kaynak oluyor. Cihaz dağılımında 'Mobil (Android)' %48 ile liderken, 'Instagram Uygulama İçi' tarayıcısı tek başına %20'yi bulup masaüstünü (%15) geride bırakıyor; bu da mobil-öncelikli ve uygulama-içi optimizasyonu zorunlu hale getiriyor.",
-    "content_insight": "Ana Sayfa (357 görüntüleme) ve '2026 Memur Alımları/KPSS'siz İlanlar' başlıklı ana içerik, ilgi çekiminin %45'ini tek başına karşılıyor. 'İstihdam Rehberi' kategorisi (171) ile 'İlan Detay' sayfaları (152) hemen ardından gelerek; kullanıcıların hem rehber/nasıl-yapılır içeriklerini hem de spesifik ilan detaylarını aradığını ortaya koyuyor. Arama verisi boş geldiği için site içi arama/filtre kullanımının düşük ya da takip edilmemiş olabileceği sinyal veriyor.",
+    "executive_summary": "Son 24 saatte 396 sayfa görüntülemesi ve 68 başvuru tıklaması ile site yüksek bir ilgi görüyor; APPLY_CLICK/PAGEVIEW oranı %17.1 seviyesinde güçlü bir dönüşüm sinyali veriyor. Toplam 1.000 olayda JOB_VIEW (166) ve APPLY_CLICK (116) sayısı, ziyaretçilerin sadece okuyup çıkmadığını, iş ilanlarıyla etkileşime girdiğini kanıtlıyor. İçerik envanteri 271 aktif ilan, 392 arşiv ilan ve 12.569 toplam kontenjan ile zengin; bu stok organik trafiği beslemeye devam ediyor.",
+    "traffic_insight": "Trafiğin %67'si Doğrudan/Instagram Uygulama İçi kaynağından geliyor; bu, marka sadakatinin ve sosyal medya stratejisinin (özellikle Instagram) ana trafik motoru olduğunu gösteriyor. Google Arama sadece %11 payla sahip; organik arama potansiyeli henüz tam kullanılamamış. Ziyaretçilerin %86'sı mobil cihazdan (Android %42, iOS %22, Instagram In-App %22) gelmekte; masaüstü payı yalnızca %8.",
+    "content_insight": "En çok görüntülenen sayfa '2026 Güncel Memur Alımları/KPSS'siz İlanlar' (358 view) ve 'İlan Detay' kategorisi (135 view); kullanıcılar listeleme sayfalarından detay sayfalarına akıyor. 'İstihdam Rehberi' kategorisi (128 view) ile rehber içerikler de güçlü ilgi çekiyor. Arama verisi boş geldiği için on-site arama davranışı izlenemiyor; bu boşluk doldurulmalı.",
     "action_items": [
-      "Instagram Uygulama İçi tarayıcısı için sayfa yüklenme hızı, sticky 'Başvur' butonu ve form alanlarının dokunmatik uyumluluğunu öncelikli test edip iyileştirin (trafiğin %20'si bu kanaldan).",
-      "Ana Sayfa ve '2026 Alımlar' sayfasına 'Son Başvuru Tarihi' sayaçları, 'KPSS Puan Hesapla' ve 'Kariyer Kapısı Rehberi' gibi yüksek tıklama alanlı CTA modülleri ekleyerek sayfa başına olay sayısını artırın.",
-      "Site içi arama/filtre altyapısını (kategori, şehir, kurum, son tarih) canlı hale getirin ve arama terimlerini loglayın; boş gelen 'top_searches' verisi, kullanıcı ihtiyaçlarını kaçırdığınız riskini gösteriyor."
+      "Google Search Console'da en çok tıklanan sorguları çekip, başlık/meta description'ları bu sorgulara göre optimize ederek organik payı %11'den %20'ye çıkarın.",
+      "Mobil deneyimini (özellikle Instagram In-App tarayıcısı) test edin; CTA butonları (Başvur, PDF İndir) parmakla tıklanabilir boyutta mı kontrol edin ve AMP/önbellek stratejisi uygulayın.",
+      "On-site arama (site search) event tracking'ini aktif edin; kullanıcıların ne aradığını (ör. 'KPSS 2026', 'Belediye memuru') bileyip içerik takvimini buna göre planlayın."
     ],
     "model": "nvidia/nemotron-3-ultra-550b-a55b"
   },
   "snapshot": {
     "total_events_analyzed": 1000,
     "event_counts": {
-      "PAGEVIEW": 782,
-      "APPLY_CLICK": 90,
-      "JOB_VIEW": 127,
-      "PDF_DOWNLOAD": 1
+      "PAGEVIEW": 713,
+      "APPLY_CLICK": 116,
+      "JOB_VIEW": 166,
+      "PDF_DOWNLOAD": 5
     },
     "last_24h_counts": {
-      "PAGEVIEW": 299,
-      "APPLY_CLICK": 26,
-      "JOB_VIEW": 46
+      "PAGEVIEW": 396,
+      "APPLY_CLICK": 68,
+      "JOB_VIEW": 102,
+      "PDF_DOWNLOAD": 4
     },
     "top_referrers": [
       [
         "Doğrudan (Direct)",
-        654
+        677
       ],
       [
         "Instagram",
-        183
+        206
       ],
       [
         "Google Arama",
-        159
+        110
       ],
       [
         "Facebook",
-        2
+        5
       ],
       [
         "Telegram Kanalı",
@@ -51,83 +52,83 @@
     "device_breakdown": [
       [
         "Mobil (Android)",
-        483
+        418
       ],
       [
         "Instagram Uygulama İçi",
-        203
-      ],
-      [
-        "Masaüstü",
-        146
+        223
       ],
       [
         "Mobil (iOS)",
-        112
+        222
+      ],
+      [
+        "Masaüstü",
+        82
       ],
       [
         "Diğer",
-        56
+        55
       ]
     ],
     "top_jobs": [
       [
         "Kamu Personel Rehberi — 2026 Güncel Memur Alımları, KPSS'siz İlanlar ve Atamalar",
-        357
+        358
       ],
       [
         "Kariyer Kapısı (isealimkariyerkapisi.cbiko.gov.tr) Adım Adım Başvuru Rehberi — Kamu Personel Rehberi",
-        58
-      ],
-      [
-        "Güncel Kamu Haberleri ve Resmi Duyurular — Kamu Personel Rehberi",
-        32
-      ],
-      [
-        "KPSS Şartsız Kamu Personeli ve İşçi Alımı Nasıl Yapılır? (2026 Rehberi) — Kamu Personel Rehberi",
-        24
+        48
       ],
       [
         "Türkiye Su Enstitüsü Başkanlığı Sözleşmeli Personel Alım İlanı",
-        23
+        33
       ],
       [
-        "2026 KPSS Puan ve Net Hesaplama Robotu (P3, P93, P94) — Kamu Personel Rehberi",
+        "KPSS Şartsız Kamu Personeli ve İşçi Alımı Nasıl Yapılır? (2026 Rehberi) — Kamu Personel Rehberi",
+        26
+      ],
+      [
+        "Antalya Gündoğmuş Belediyesi Memur Alım İlanı 05.01.2027",
+        25
+      ],
+      [
+        "Güncel Kamu Haberleri ve Resmi Duyurular — Kamu Personel Rehberi",
         21
       ],
       [
-        "İÇİŞLERİ BAKANLIĞI - 2026 YILI MERKEZ VE TAŞRA TEŞKİLATINDA ÇALIŞTIRILMAK ÜZERE 4/B SÖZLEŞMELİ PERSONEL ALIMINA İLİŞKİN SÖZLÜ SINAV DUYURUSU — Kamu Personel Reh",
-        20
+        "2026 KPSS Puan ve Net Hesaplama Robotu (P3, P93, P94) — Kamu Personel Rehberi",
+        18
       ],
       [
         "2026 KPSS 4/B Sözleşmeli Personel Alım Şartları ve Başvuru Rehberi — Kamu Personel Rehberi",
-        19
+        17
       ]
     ],
     "top_categories": [
       [
         "Ana Sayfa",
-        357
-      ],
-      [
-        "İstihdam Rehberi",
-        171
+        358
       ],
       [
         "İlan Detay",
-        152
+        135
+      ],
+      [
+        "İstihdam Rehberi",
+        128
       ],
       [
         "Kamu Personeli / Diğer",
-        84
+        114
       ],
       [
         "Kamu Haberleri",
-        64
+        59
       ],
       [
-        "Belediye Başkanlıkları",
-        36
+        "Memur & Genel İdari Kadrolar",
+        48
       ]
     ],
     "top_searches": [],
@@ -135,11 +136,11 @@
       "total_jobs": 271,
       "total_archive_jobs": 392,
       "total_quota": 12569,
-      "generated_at": "2026-11-29T19:49:04.577536+00:00"
+      "generated_at": "2026-11-29T22:45:57.812732+00:00"
     },
     "news_meta": {
       "total_approved_news": 18,
-      "generated_at": "2026-11-29T19:52:23.234638+00:00"
+      "generated_at": "2026-11-29T22:46:50.524746+00:00"
     }
   }
 }
