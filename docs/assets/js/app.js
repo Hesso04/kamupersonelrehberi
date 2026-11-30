@@ -231,8 +231,8 @@ function applyFiltersAndPaginate(page = 1) {
       if (state.educationLevel === 'ilkogretim' && !edu.includes('ilköğretim') && !edu.includes('ilkokul') && !edu.includes('ortaokul')) return false;
     }
 
-    // 4. Hızlı Durum Filtreleri
-    if (state.filterOnlyOpen && job.status !== 'BAŞVURUYA AÇIK') return false;
+    // 4. Hızlı Durum Filtreleri (Başvuruya Açık + Yakında Başlayacak aktif ilanlar dahil)
+    if (state.filterOnlyOpen && job.status !== 'BAŞVURUYA AÇIK' && job.status !== 'YAKINDA BAŞLIYOR') return false;
     if (state.filterOnlyCanc && !job.is_cancellation) return false;
     if (state.filterOnlyPdf && !job.has_pdf) return false;
     if (state.filterKpssSartsiz) {
@@ -244,8 +244,8 @@ function applyFiltersAndPaginate(page = 1) {
     return true;
   });
 
-  // Sıralama (Başvuruya açık ilanlar her zaman öncelikli, ardından kontenjan veya tarih)
-  const getOpenScore = (j) => (j.status === 'BAŞVURUYA AÇIK' ? 1 : 0);
+  // Sıralama (Başvuruya açık ve yaklaşan ilanlar her zaman öncelikli, ardından kontenjan veya tarih)
+  const getOpenScore = (j) => (j.status === 'BAŞVURUYA AÇIK' || j.status === 'YAKINDA BAŞLIYOR' ? 1 : 0);
 
   if (state.sortBy === 'quota_desc') {
     state.filteredJobs.sort((a, b) => {
@@ -324,6 +324,7 @@ function renderJobsFeed(jobsToRender) {
 function renderJobRowItem(job) {
   const isCanc = job.is_cancellation;
   const isExpired = job.status === 'SÜRESİ DOLDU';
+  const isUpcoming = job.status === 'YAKINDA BAŞLIYOR' || Boolean(job.is_upcoming);
   const isOpen = job.status === 'BAŞVURUYA AÇIK';
   const emblemChar = (job.institution || 'K').trim()[0].toUpperCase();
   const isExactQuota = job.is_exact_quota !== false;
@@ -340,6 +341,8 @@ function renderJobRowItem(job) {
   let statusBadge = '';
   if (isCanc) {
     statusBadge = `<span class="job-status-pill amber">🚨 İptal / Düzeltme</span>`;
+  } else if (isUpcoming) {
+    statusBadge = `<span class="job-status-pill amber">🕒 Yakında Başlıyor</span>`;
   } else if (isOpen) {
     const kpssLow = (job.kpss_requirement || '').toLowerCase();
     if (kpssLow.includes('şartsız') || kpssLow.includes('aranmamaktadır') || kpssLow.includes('muaf') || kpssLow.includes('kura')) {
@@ -997,7 +1000,7 @@ function populateCategoryTabCounts() {
 
   const counts = {
     all: allJobs.length,
-    open: allJobs.filter(j => j.status === 'BAŞVURUYA AÇIK').length,
+    open: allJobs.filter(j => j.status === 'BAŞVURUYA AÇIK' || j.status === 'YAKINDA BAŞLIYOR').length,
     kpss_sartsiz: allJobs.filter(j => {
       const kpss = (j.kpss_requirement || '').toLocaleLowerCase('tr-TR');
       return kpss.includes('şartsız') || kpss.includes('aranmamaktadır') || kpss.includes('muaf') || kpss.includes('kura');

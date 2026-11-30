@@ -1,0 +1,85 @@
+{
+  "version": "1.0",
+  "generated_by": "generate_music_library.py",
+  "default_music_volume": 0.16,
+  "tracks": [
+    {
+      "id": "prestige_news",
+      "title": "Prestij Haber Bülteni",
+      "artist": "KPR Stüdyo",
+      "license_type": "royalty_free",
+      "license_label": "Telifsiz",
+      "mood": "Kurumsal & Resmi İlan",
+      "bpm": 92,
+      "duration_sec": 18,
+      "default_for": "job",
+      "url": "/assets/audio/library/prestige_news.mp3",
+      "builtin": true
+    },
+    {
+      "id": "breaking_pulse",
+      "title": "Son Dakika Nabız",
+      "artist": "KPR Stüdyo",
+      "license_type": "royalty_free",
+      "license_label": "Telifsiz",
+      "mood": "Son Dakika & Gündem",
+      "bpm": 118,
+      "duration_sec": 18,
+      "default_for": "news",
+      "url": "/assets/audio/library/breaking_pulse.mp3",
+      "builtin": true
+    },
+    {
+      "id": "modern_editorial",
+      "title": "Modern Editoryal",
+      "artist": "KPR Stüdyo",
+      "license_type": "royalty_free",
+      "license_label": "Telifsiz",
+      "mood": "Minimal Elektrik Piyano",
+      "bpm": 100,
+      "duration_sec": 18,
+      "default_for": "any",
+      "url": "/assets/audio/library/modern_editorial.mp3",
+      "builtin": true
+    },
+    {
+      "id": "cinematic_horizon",
+      "title": "Sinematik Ufuk",
+      "artist": "KPR Stüdyo",
+      "license_type": "royalty_free",
+      "license_label": "Telifsiz",
+      "mood": "Derin Atmosferik Yükseliş",
+      "bpm": 84,
+      "duration_sec": 18,
+      "default_for": "any",
+      "url": "/assets/audio/library/cinematic_horizon.mp3",
+      "builtin": true
+    },
+    {
+      "id": "civic_trust",
+      "title": "Resmi Kurum & Güven",
+      "artist": "KPR Stüdyo",
+      "license_type": "royalty_free",
+      "license_label": "Telifsiz",
+      "mood": "Ciddi Belgesel & Kurum",
+      "bpm": 88,
+      "duration_sec": 18,
+      "default_for": "any",
+      "url": "/assets/audio/library/civic_trust.mp3",
+      "builtin": true
+    },
+    {
+      "id": "focus_ambient",
+      "title": "Sade Konuşma Fonu",
+      "artist": "KPR Stüdyo",
+      "license_type": "royalty_free",
+      "license_label": "Telifsiz",
+      "mood": "Ultra-Yumuşak Spiker Fonu",
+      "bpm": 78,
+      "duration_sec": 18,
+      "default_for": "any",
+      "url": "/assets/audio/library/focus_ambient.mp3",
+      "builtin": true
+    }
+  ]
+}

@@ -69,6 +69,50 @@
       .replace(/ı/g, "i").replace(/ö/g, "o").replace(/ç/g, "c");
   }
 
+  function getTodayIstanbulISO() {
+    try {
+      var parts = new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Europe/Istanbul",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit"
+      }).formatToParts(new Date());
+      var map = {};
+      parts.forEach(function (p) { map[p.type] = p.value; });
+      if (map.year && map.month && map.day) return map.year + "-" + map.month + "-" + map.day;
+    } catch (e) {}
+    var d = new Date();
+    var m = String(d.getMonth() + 1).padStart(2, "0");
+    var day = String(d.getDate()).padStart(2, "0");
+    return d.getFullYear() + "-" + m + "-" + day;
+  }
+
+  function formatIsoShortTr(iso) {
+    if (!iso || String(iso).length < 10) return "";
+    var parts = String(iso).slice(0, 10).split("-");
+    var mIdx = parseInt(parts[1], 10) - 1;
+    var day = parseInt(parts[2], 10);
+    if (isNaN(day) || mIdx < 0 || mIdx > 11) return iso;
+    return day + " " + TR_MONTHS[mIdx];
+  }
+
+  function normalizeJobDatesClient(job, todayIso) {
+    if (!job) return job;
+    var endIso = String(job.application_end_date || "").slice(0, 10);
+    var startIso = String(job.application_start_date || "").slice(0, 10);
+    if (endIso && /^\d{4}-\d{2}-\d{2}$/.test(endIso) && endIso < todayIso) {
+      job.status = "SÜRESİ DOLDU";
+      job.is_upcoming = false;
+    } else if (startIso && /^\d{4}-\d{2}-\d{2}$/.test(startIso) && startIso > todayIso) {
+      job.status = "YAKINDA BAŞLIYOR";
+      job.is_upcoming = true;
+      if (!job.start_date_str) job.start_date_str = formatIsoShortTr(startIso) + " " + startIso.slice(0, 4);
+    } else {
+      job.is_upcoming = false;
+    }
+    return job;
+  }
+
   function setTodayDate() {
     var el = document.getElementById("header-today-date");
     if (!el) return;
@@ -114,7 +158,10 @@
 
   function renderVisualCard(job) {
     var photo = pickCategoryPhoto(job);
-    var deadline = job.end_date_str || job.date_interval || "Aktif İlan";
+    var isUpcoming = Boolean(job.is_upcoming || job.status === "YAKINDA BAŞLIYOR");
+    var deadline = isUpcoming
+      ? ("Başl: " + (formatIsoShortTr(job.application_start_date) || job.start_date_str || "Yakında"))
+      : ("Son: " + String(job.end_date_str || job.date_interval || "Aktif İlan").slice(0, 18));
     var quota = job.quota_display || ((job.total_positions || 1) + " Kadro");
     var kpss = job.kpss_requirement || "Kılavuzda";
     var city = job.city || "Türkiye Geneli";
@@ -125,8 +172,8 @@
         '<div class="job-visual-media">' +
           '<img src="' + photo + '" alt="' + esc(job.institution) + '" loading="lazy" width="480" height="270">' +
           '<div class="job-badge-row">' +
-            '<span class="badge-deadline">Son: ' + esc(String(deadline).slice(0, 18)) + '</span>' +
-            '<span class="badge-days-left' + (isKpssFree ? ' urgent' : '') + '">' + (isKpssFree ? "KPSS'siz" : esc(quota)) + '</span>' +
+            '<span class="badge-deadline"' + (isUpcoming ? ' style="background:#b45309;color:#fff;"' : '') + '>' + esc(deadline) + '</span>' +
+            '<span class="badge-days-left' + (isKpssFree ? ' urgent' : '') + '">' + (isUpcoming ? "Yakında" : (isKpssFree ? "KPSS'siz" : esc(quota))) + '</span>' +
           '</div>' +
           '<div class="job-media-inst">' + esc(job.institution) + '</div>' +
         '</div>' +
@@ -328,13 +375,16 @@
     var slice = FILTERED_JOBS.slice(0, SHOWN_COUNT);
     container.innerHTML = slice.map(function (job) {
       var quota = job.quota_display || ((job.total_positions || 1) + " Kadro");
-      var dates = job.date_interval || job.end_date_str || "Resmi Kılavuzda";
+      var isUpcoming = Boolean(job.is_upcoming || job.status === "YAKINDA BAŞLIYOR");
+      var dates = isUpcoming
+        ? ("🕒 Başlangıç: " + (formatIsoShortTr(job.application_start_date) || job.start_date_str || "Yakında"))
+        : (job.date_interval || job.end_date_str || "Resmi Kılavuzda");
       var city = job.city || "Türkiye Geneli";
       var kpss = job.kpss_requirement || "Kılavuzda";
       return (
         '<div class="job-row-item" onclick="openJobModal(' + Number(job.id) + ')">' +
           '<div class="job-row-main">' +
-            '<div class="job-row-inst">' + esc(job.institution) + '</div>' +
+            '<div class="job-row-inst">' + esc(job.institution) + (isUpcoming ? ' <span style="display:inline-block;margin-left:6px;padding:1px 7px;border-radius:99px;background:rgba(217,119,6,0.14);color:#b45309;font-size:11px;font-weight:700;">Yakında Başlıyor</span>' : '') + '</div>' +
             '<div class="job-row-title">' + esc(job.title) + '</div>' +
             '<div class="job-row-tags">' +
               '<span>' + esc(city) + '</span><span>•</span>' +
@@ -398,7 +448,9 @@
     document.getElementById("modal-job-title").textContent = job.title || "";
     var expiredNotice = (job.status === "SÜRESİ DOLDU")
       ? '<div style="margin-bottom:12px;padding:10px 12px;border-radius:8px;background:rgba(220,38,38,0.1);border:1px solid rgba(220,38,38,0.28);color:#b91c1c;font-size:0.84rem;font-weight:600;">Bu ilanın son başvuru tarihi geçmiş olabilir. Güncel ilanlar için ana listeye göz atabilirsiniz.</div>'
-      : '';
+      : ((job.is_upcoming || job.status === "YAKINDA BAŞLIYOR")
+          ? '<div style="margin-bottom:12px;padding:10px 12px;border-radius:8px;background:rgba(217,119,6,0.12);border:1px solid rgba(217,119,6,0.32);color:#92400e;font-size:0.84rem;font-weight:600;">🕒 Başvurular henüz başlamadı — Başlangıç tarihi: ' + esc(job.start_date_str || formatIsoShortTr(job.application_start_date) || "Kılavuzda") + '.</div>'
+          : '');
     document.getElementById("modal-job-body").innerHTML =
       expiredNotice +
       '<div class="modal-meta-grid">' +
@@ -442,31 +494,39 @@
       _renderJobModalObject(job);
       return;
     }
-    // Henüz statik jobs.json önbelleğine düşmemiş yeni ilanlar için Supabase canlı yedek sorgu
-    fetch(SUPA_URL + "/rest/v1/jobs?id=eq." + encodeURIComponent(numId) + "&select=id,title,institution,category,city,position,total_positions,kpss_requirement,education_level,application_end_date,source_name,source_url,pdf_url&limit=1", {
-      headers: { apikey: SUPA_KEY, Authorization: "Bearer " + SUPA_KEY }
+    // Henüz statik jobs.json önbelleğine düşmemiş yeni ilanlar için güvenli SECURITY DEFINER RPC yedeği
+    fetch(SUPA_URL + "/rest/v1/rpc/rpc_public_get_job", {
+      method: "POST",
+      headers: {
+        apikey: SUPA_KEY,
+        Authorization: "Bearer " + SUPA_KEY,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ p_id: numId })
     })
-      .then(function (r) { return r.ok ? r.json() : []; })
-      .then(function (rows) {
-        if (rows && rows.length) {
-          var r0 = rows[0];
-          var liveJob = {
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (r0) {
+        if (r0 && r0.id) {
+          var todayIso = getTodayIstanbulISO();
+          var liveJob = normalizeJobDatesClient({
             id: r0.id,
             title: r0.title,
             institution: r0.institution,
-            category: r0.category,
-            city: r0.city,
+            category: r0.category || "Kamu Personel Alımı",
+            city: r0.city || "Türkiye Geneli",
             position: r0.position,
             total_positions: r0.total_positions,
             quota_display: r0.total_positions ? (r0.total_positions + " Kişi") : "Resmi Kılavuzda",
             kpss_requirement: r0.kpss_requirement || "Resmi Kılavuzda",
             education_level: r0.education_level || "Resmi Kılavuzda",
+            application_start_date: r0.application_start_date ? String(r0.application_start_date).slice(0, 10) : "",
+            application_end_date: r0.application_end_date ? String(r0.application_end_date).slice(0, 10) : "",
             end_date_str: r0.application_end_date ? String(r0.application_end_date).slice(0, 10) : "Resmi Kılavuzda",
             source_name: r0.source_name || "Resmi Kaynak",
             source_url: r0.source_url,
-            pdf_url: r0.pdf_url,
-            status: "AÇIK"
-          };
+            pdf_url: null,
+            status: "BAŞVURUYA AÇIK"
+          }, todayIso);
           ARCHIVE_JOBS.unshift(liveJob);
           _renderJobModalObject(liveJob);
         }
@@ -657,7 +717,10 @@
     fetch("/data/jobs.json")
       .then(function (r) { return r.json(); })
       .then(function (data) {
-        ARCHIVE_JOBS = (data.jobs || []).filter(function (j) { return !j.is_cancellation; });
+        var todayIso = getTodayIstanbulISO();
+        ARCHIVE_JOBS = (data.jobs || [])
+          .filter(function (j) { return !j.is_cancellation; })
+          .map(function (j) { return normalizeJobDatesClient(j, todayIso); });
         ARCHIVE_JOBS.sort(function (a, b) { return (b.sort_key || 0) - (a.sort_key || 0); });
         ALL_JOBS = ARCHIVE_JOBS.filter(function (j) { return j.status !== "SÜRESİ DOLDU"; });
         if (!ALL_JOBS.length) ALL_JOBS = ARCHIVE_JOBS;

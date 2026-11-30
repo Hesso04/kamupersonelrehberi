@@ -407,6 +407,10 @@ def _load_top_job_candidates(limit: int = 5) -> List[Dict[str, Any]]:
     picks: List[Dict[str, Any]] = []
     for j in open_jobs[:limit]:
         days_left, deadline_lbl = _format_deadline_countdown(j, today_tsi)
+        start_iso = str(j.get("application_start_date") or "").strip()[:10]
+        if len(start_iso) == 10 and start_iso > today_tsi.isoformat():
+            st_lbl = str(j.get("start_date_str") or start_iso).strip()
+            deadline_lbl = f"🕒 Başlangıç: {st_lbl} • {deadline_lbl}"
         quota_lbl = _format_quota_label(j)
         kpss_lbl = _format_kpss_badge(j)
         algo_score, theme_label = _compute_item_score_and_theme(j, item_type="job")
@@ -901,7 +905,9 @@ def _send_status_summary(chat_id: str) -> None:
             cfg = conn.execute(
                 text("SELECT value FROM public.site_feature_flags WHERE key='social_studio'")
             ).scalar() or {}
-            open_jobs = conn.execute(text("SELECT count(*) FROM public.jobs")).scalar() or 0
+            open_jobs = conn.execute(
+                text("SELECT count(*) FROM public.job_announcements WHERE application_end_date IS NULL OR application_end_date >= CURRENT_DATE")
+            ).scalar() or 0
     except Exception as ex:
         _tg_send(chat_id, f"⚠️ Durum sorgulanamadı: {html.escape(_safe_err(ex)[:160])}")
         return

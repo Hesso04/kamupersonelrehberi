@@ -18,7 +18,7 @@ import html
 import json
 import os
 import re
-from datetime import datetime, timezone, timedelta
+from datetime import date, datetime, timezone, timedelta
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -357,6 +357,89 @@ def _split_headline_3_lines(text: str, max_chars_per_line: int = 22) -> Tuple[st
     return (lines[0], lines[1], lines[2])
 
 
+_TR_MONTHS_LIST = [
+    "Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran",
+    "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık",
+]
+_TR_MONTH_LOC_UPPER = {
+    1: "OCAK'TA", 2: "ŞUBAT'TA", 3: "MART'TA", 4: "NİSAN'DA",
+    5: "MAYIS'TA", 6: "HAZİRAN'DA", 7: "TEMMUZ'DA", 8: "AĞUSTOS'TA",
+    9: "EYLÜL'DE", 10: "EKİM'DE", 11: "KASIM'DA", 12: "ARALIK'TA",
+}
+_TR_MONTH_REV = {tr_lower(m): idx + 1 for idx, m in enumerate(_TR_MONTHS_LIST)}
+_TR_MONTH_REV.update({"subat": 2, "mayis": 5, "agustos": 8, "eylul": 9, "kasim": 11, "aralik": 12})
+
+
+def resolve_job_start_state(item: Dict[str, Any]) -> Dict[str, Any]:
+    """
+    İlanın başvuru başlangıç tarihini TSİ bugüne göre analiz eder.
+    Başlangıç tarihi gelecekteyse `is_upcoming=True` ve doğru Türkçe ifadeleri döner;
+    böylece henüz alıma başlanmayan ilanlar asla 'BAŞVURULARI BAŞLADI' olarak basılmaz.
+    """
+    today_tsi = (datetime.now(timezone.utc) + timedelta(hours=3)).date()
+    start_dt: Optional[date] = None
+
+    raw_iso = str(item.get("application_start_date") or "").strip()[:10]
+    if len(raw_iso) == 10 and re.match(r"^\d{4}-\d{2}-\d{2}$", raw_iso):
+        try:
+            start_dt = date.fromisoformat(raw_iso)
+        except ValueError:
+            start_dt = None
+
+    # date_interval içinde '14.12.2026 - ...' veya '14 Aralık 2026 - ...' varsa karşılaştır
+    interval = str(item.get("date_interval") or "").strip()
+    if interval and "-" in interval:
+        first_part = interval.split("-", 1)[0].strip()
+        m_dot = re.search(r"(\d{1,2})\.(\d{1,2})\.(\d{4})", first_part)
+        if m_dot:
+            try:
+                parsed = date(int(m_dot.group(3)), int(m_dot.group(2)), int(m_dot.group(1)))
+                if start_dt is None or parsed > start_dt:
+                    start_dt = parsed
+            except ValueError:
+                pass
+        else:
+            m_tr = re.search(r"(\d{1,2})\s+([A-Za-zÇĞİÖŞÜçğıöşü]+)(?:\s+(\d{4}))?", first_part)
+            if m_tr:
+                m_num = _TR_MONTH_REV.get(tr_lower(m_tr.group(2)))
+                if m_num:
+                    yr = int(m_tr.group(3)) if m_tr.group(3) else today_tsi.year
+                    try:
+                        parsed = date(yr, m_num, int(m_tr.group(1)))
+                        if start_dt is None or parsed > start_dt:
+                            start_dt = parsed
+                    except ValueError:
+                        pass
+
+    is_upcoming = bool(
+        (start_dt and start_dt > today_tsi)
+        or item.get("is_upcoming") is True
+        or tr_upper(str(item.get("status") or "")) == "YAKINDA BAŞLIYOR"
+    )
+
+    if start_dt:
+        m_name = _TR_MONTHS_LIST[start_dt.month - 1]
+        m_loc = _TR_MONTH_LOC_UPPER[start_dt.month]
+        short_tr = f"{start_dt.day} {m_name}"
+        full_tr = f"{start_dt.day:02d} {m_name} {start_dt.year}"
+        line3_upcoming = f"{start_dt.day} {m_loc} BAŞLIYOR"
+        meta_upcoming = f"BAŞL: {start_dt.day} {tr_upper(m_name)}"
+    else:
+        short_tr = ""
+        full_tr = str(item.get("start_date_str") or "").strip()
+        line3_upcoming = "BAŞVURULARI YAKINDA"
+        meta_upcoming = "BAŞVURU YAKINDA"
+
+    return {
+        "is_upcoming": is_upcoming,
+        "start_iso": start_dt.isoformat() if start_dt else "",
+        "start_short_tr": short_tr,
+        "start_full_tr": full_tr,
+        "line3_upcoming": line3_upcoming,
+        "meta_upcoming": meta_upcoming,
+    }
+
+
 def _build_headline_lines_from_payload(tpl: str, payload: Dict[str, Any]) -> Tuple[str, str, str]:
     """Payload içinden V1 Master'ın 3 satırlık keskin vitrin başlığını üretir."""
     l1 = str(payload.get("line1") or "").strip()
@@ -374,17 +457,26 @@ def _build_headline_lines_from_payload(tpl: str, payload: Dict[str, Any]) -> Tup
     # İlan modu: Satır 1 = Kurum, Satır 2 (Altın) = Kontenjan / Ana Kanca, Satır 3 = Aksiyon
     inst_u = _trunc(tr_upper(headline or payload.get("institution_chip") or "T.C. KAMU KURUMU"), 28)
     sub_u = tr_upper(sub)
-    # "1.170 PERSONEL ALIMI BAŞLADI!" -> Satır 2: "1.170 PERSONEL ALIMI", Satır 3: "BAŞVURULARI BAŞLADI"
-    m_start = re.match(r"^(.+?)\s+(BAŞLADI!?|AÇILDI!?|YAYIMLANDI!?|YAPILACAK!?)$", sub_u)
+    is_upcoming_p = bool(payload.get("is_upcoming")) or ("YAKLAŞAN" in tr_upper(payload.get("top_badge") or ""))
+    upcoming_tail = tr_upper(str(payload.get("line3_upcoming") or "BAŞVURULARI YAKINDA"))
+
+    # "1.170 PERSONEL ALIMI BAŞLADI!" veya "8 PERSONEL ALIMI YAKINDA"
+    m_start = re.match(r"^(.+?)\s+(BAŞLADI!?|BAŞLIYOR!?|YAKINDA!?|AÇILDI!?|YAYIMLANDI!?|YAPILACAK!?|AÇIKLANDI!?)$", sub_u)
     if m_start:
         mid = _trunc(m_start.group(1).strip(), 26)
         end_word = m_start.group(2).rstrip("!")
-        tail = "BAŞVURULARI BAŞLADI" if "BAŞLA" in end_word else (f"RESMEN {end_word}" if len(end_word) <= 12 else end_word)
+        if is_upcoming_p or end_word in ("BAŞLIYOR", "YAKINDA"):
+            tail = upcoming_tail
+        elif "BAŞLA" in end_word:
+            tail = "BAŞVURULARI BAŞLADI"
+        else:
+            tail = f"RESMEN {end_word}" if len(end_word) <= 12 else end_word
         return (inst_u, mid, tail)
 
+    default_tail = upcoming_tail if is_upcoming_p else "BAŞVURULARI BAŞLADI"
     if sub_u and sub_u != inst_u:
-        return (inst_u, _trunc(sub_u, 26), "BAŞVURULARI BAŞLADI")
-    return (inst_u, "PERSONEL ALIMI", "BAŞVURULARI BAŞLADI")
+        return (inst_u, _trunc(sub_u, 26), default_tail)
+    return (inst_u, "PERSONEL ALIMI", default_tail)
 
 
 def _extract_meta_items(tpl: str, payload: Dict[str, Any]) -> List[str]:
@@ -957,6 +1049,9 @@ def select_best_template_and_payload(item: Dict[str, Any], item_type: str = "job
     )
     photo_uri = resolve_stock_photo_data_uri(theme_key, seed=int(item.get("id") or 2), explicit_rel_url=rel_url)
 
+    start_state = resolve_job_start_state(item)
+    is_upcoming = start_state["is_upcoming"]
+
     quota = int(item.get("total_positions") or 0)
     quota_num_fmt = f"{quota:,}".replace(",", ".") if quota > 0 else ""
     line1 = _trunc(tr_upper(_clean_inst_short(inst, brand)), 26)
@@ -967,7 +1062,7 @@ def select_best_template_and_payload(item: Dict[str, Any], item_type: str = "job
         if tr_lower(pos_clean).startswith(tr_lower(inst)):
             pos_clean = pos_clean[len(inst):].strip(" -–—:")
         line2 = _trunc(tr_upper(pos_clean or "PERSONEL ALIMI"), 25)
-    line3 = "BAŞVURULARI BAŞLADI"
+    line3 = start_state["line3_upcoming"] if is_upcoming else "BAŞVURULARI BAŞLADI"
 
     quota_str = str(item.get("quota_display") or "").strip() or (f"{quota_num_fmt} Personel" if quota > 0 else "Sözleşmeli / Kadrolu Alım")
     raw_deadline = re.sub(r"\s+", " ", str(item.get("end_date_str") or "")).strip()
@@ -988,6 +1083,8 @@ def select_best_template_and_payload(item: Dict[str, Any], item_type: str = "job
         {"label": "Öğrenim Düzeyi", "value": edu},
         {"label": "Görev Yeri", "value": city},
     ]
+    if is_upcoming and start_state["start_full_tr"]:
+        rows[2] = {"label": "Başvuru Tarihleri", "value": f"{start_state['start_full_tr']} — {deadline}"}
 
     def _fmt_kpss_num(val: Any) -> str:
         try:
@@ -1005,19 +1102,26 @@ def select_best_template_and_payload(item: Dict[str, Any], item_type: str = "job
         kpss_short = f"KPSS {_kpss_m.group(1)}+"
     else:
         kpss_short = "KPSS / KILAVUZ"
-    dl_short = f"SON: {tr_upper(deadline)}" if "kılavuz" not in tr_lower(deadline) else "BAŞVURULAR AÇIK"
+    if is_upcoming:
+        dl_short = start_state["meta_upcoming"]
+    else:
+        dl_short = f"SON: {tr_upper(deadline)}" if "kılavuz" not in tr_lower(deadline) else "BAŞVURULAR AÇIK"
     meta_items = [kpss_short, _trunc(dl_short, 24), tr_upper(_trunc(city, 20))]
 
     payload = {
         "template_type": tpl,
-        "top_badge": "ÇOKLU ALIM" if use_multi else "YENİ İLAN",
+        "top_badge": "YAKLAŞAN İLAN" if is_upcoming else ("ÇOKLU ALIM" if use_multi else "YENİ İLAN"),
         "date_text": f"{_today_tr_label()} • RESMİ",
-        "eyebrow_text": "ÇOKLU KADRO DUYURUSU" if use_multi else "RESMİ PERSONEL ALIMI",
+        "eyebrow_text": "BAŞVURU TAKVİMİ AÇIKLANDI" if is_upcoming else ("ÇOKLU KADRO DUYURUSU" if use_multi else "RESMİ PERSONEL ALIMI"),
         "headline": _trunc(inst, 48),
-        "subheadline": _trunc(f"{line2} BAŞLADI", 52),
+        "subheadline": _trunc(f"{line2} {'YAKINDA' if is_upcoming else 'BAŞLADI'}", 52),
         "line1": line1,
         "line2": line2,
         "line3": line3,
+        "is_upcoming": is_upcoming,
+        "application_start_date": start_state["start_iso"],
+        "start_date_str": start_state["start_full_tr"],
+        "line3_upcoming": start_state["line3_upcoming"],
         "meta_items": meta_items,
         "cue_prefix": "Tüm başvuru şartları ve resmi kılavuz bağlantısı",
         "cue_highlight": "açıklamada ↓",
@@ -1037,12 +1141,18 @@ def select_best_template_and_payload(item: Dict[str, Any], item_type: str = "job
     link = f"https://kamupersonelrehberiniz.me/?ilan={jid}" if jid else "https://kamupersonelrehberiniz.me/"
     inst_tag = _clean_hashtag_token(brand["abbr"]) or "KamuKurumu"
     kpss_tag = "#KPSSsizAlım" if item.get("inferred_is_kpss_free") else "#KPSS"
+    start_caption_line = (
+        f"🕒 Başvuru Başlangıcı: {start_state['start_full_tr']} (Henüz başlamadı)\n"
+        if (is_upcoming and start_state["start_full_tr"])
+        else ""
+    )
     caption = (
         f"📢 {inst} — {quota_str}\n\n"
         f"📌 Kadro / Pozisyon: {_trunc(pos, 110)}\n"
         f"🎓 Öğrenim: {edu}\n"
         f"📊 KPSS Şartı: {kpss}\n"
         f"📍 Şehir: {city}\n"
+        f"{start_caption_line}"
         f"🗓 Son Başvuru: {deadline}\n\n"
         f"👉 Resmi kılavuz ve başvuru bağlantısı: {link}\n\n"
         f"#KamuPersoneli #MemurAlımı {kpss_tag} #Yeniİlan #İşİlanları #{inst_tag}"

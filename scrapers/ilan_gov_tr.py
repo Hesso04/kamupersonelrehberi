@@ -62,7 +62,8 @@ class IlanGovTrScraper(BaseScraper):
                     continue
 
                 ad_id = item.get("id") or item.get("idInt") or item.get("adNo") or ""
-                slug = item.get("slugifyTitle") or item.get("slug") or ""
+                slug = str(item.get("slugifyTitle") or item.get("slug") or "").replace("\xa0", "-").strip()
+                slug = "-".join(slug.split())
                 ad_url = f"https://www.ilan.gov.tr/ilan/{ad_id}/{slug}" if ad_id else "https://www.ilan.gov.tr/"
 
                 raw_inst = clean_scraped_text(item.get("advertiserName"))

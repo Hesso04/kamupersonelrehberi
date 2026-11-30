@@ -1431,6 +1431,84 @@
 
             <div id="ss-live-preview-stage" style="width:100%;max-width:100%;overflow:hidden;border-radius:12px;border:1px solid var(--border);margin-bottom:12px;background:#06080c;"></div>
 
+            <!-- Reels Müzik Kütüphanesi & Doğal Türkçe AI Spiker Stüdyosu (Sadece Reels modunda görünür, videonun dışında) -->
+            <div id="ss-reels-audio-panel" style="display:none;padding:12px;border-radius:10px;background:var(--surface-2);border:1px solid var(--border);margin-bottom:12px;">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+                <span style="font-size:12px;font-weight:700;color:var(--text);">🎵 Reels Müzik &amp; Doğal Türkçe Seslendirme</span>
+                <button type="button" class="btn-outline btn-sm" style="font-size:11px;padding:3px 9px;" onclick="window.KPRSocialStudio?.toggleMusicUploadPanel()">+ Müzik Yükle (Telifsiz / Telifli)</button>
+              </div>
+
+              <div class="ss-grid-2" style="margin-bottom:10px;">
+                <div>
+                  <label for="ss-reels-music-sel" style="font-size:11px;display:block;margin-bottom:4px;color:var(--text-2);">Arka Plan Müziği</label>
+                  <select id="ss-reels-music-sel" class="select" style="padding:6px 8px;font-size:12px;" onchange="window.KPRSocialStudio?.onReelsAudioSettingChange()"></select>
+                </div>
+                <div>
+                  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
+                    <label for="ss-reels-vol-inp" style="font-size:11px;color:var(--text-2);">Fon Müzik Sesi</label>
+                    <span class="mono" id="ss-reels-vol-lbl" style="font-size:11px;color:#F5B82E;font-weight:700;">%16 (Kısık)</span>
+                  </div>
+                  <input type="range" id="ss-reels-vol-inp" min="4" max="45" step="1" value="16" style="width:100%;accent-color:#F5B82E;cursor:pointer;" oninput="window.KPRSocialStudio?.onReelsAudioSettingChange()">
+                </div>
+              </div>
+
+              <!-- Özel Müzik Yükleme / Kütüphane Yönetim Paneli -->
+              <div id="ss-music-upload-panel" style="display:none;padding:10px;border-radius:8px;background:var(--bg);border:1px solid var(--border);margin-bottom:10px;">
+                <div style="font-size:11.5px;font-weight:600;margin-bottom:8px;color:var(--text);">Kütüphaneye Yeni Müzik Ekle (Telifsiz veya Telifli)</div>
+                <div class="ss-grid-2" style="margin-bottom:8px;">
+                  <div>
+                    <label for="ss-mup-title" style="font-size:11px;display:block;margin-bottom:3px;">Parça Adı</label>
+                    <input type="text" id="ss-mup-title" class="input" style="padding:5px 8px;font-size:12px;" placeholder="örn: Haber Fonu Özel">
+                  </div>
+                  <div>
+                    <label for="ss-mup-license" style="font-size:11px;display:block;margin-bottom:3px;">Lisans Türü</label>
+                    <select id="ss-mup-license" class="select" style="padding:5px 8px;font-size:12px;">
+                      <option value="royalty_free">🟢 Telifsiz (Royalty-Free — IG Güvenli)</option>
+                      <option value="licensed">🟡 Telifli / Lisanslı Özel Parça</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="ss-grid-2" style="margin-bottom:8px;">
+                  <div>
+                    <label for="ss-mup-file" style="font-size:11px;display:block;margin-bottom:3px;">Ses Dosyası (MP3 / M4A / WAV, maks 3 MB)</label>
+                    <input type="file" id="ss-mup-file" accept="audio/*" class="input" style="padding:4px 6px;font-size:11px;" onchange="window.KPRSocialStudio?.onMusicFileSelected(this)">
+                  </div>
+                  <div>
+                    <label for="ss-mup-url" style="font-size:11px;display:block;margin-bottom:3px;">veya Doğrudan MP3 URL (opsiyonel)</label>
+                    <input type="url" id="ss-mup-url" class="input" style="padding:5px 8px;font-size:12px;" placeholder="https://.../muzik.mp3">
+                  </div>
+                </div>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+                  <span id="ss-mup-status" style="font-size:11px;color:var(--text-3);">MP3/M4A dosya seçin veya doğrudan bağlantı girin.</span>
+                  <div style="display:flex;gap:6px;">
+                    <button type="button" class="btn-outline btn-sm" style="font-size:11px;" onclick="window.KPRSocialStudio?.toggleMusicUploadPanel(false)">Kapat</button>
+                    <button type="button" class="btn-white btn-sm" id="ss-mup-save-btn" style="font-size:11px;" onclick="window.KPRSocialStudio?.saveCustomMusicTrack()">Kütüphaneye Kaydet</button>
+                  </div>
+                </div>
+                <div id="ss-custom-music-list" style="display:flex;flex-direction:column;gap:5px;"></div>
+              </div>
+
+              <!-- Doğal Türkçe AI Spiker (Sesli Anlatım) -->
+              <div style="padding-top:10px;border-top:1px solid var(--border);">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+                  <label style="display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;cursor:pointer;">
+                    <input type="checkbox" class="toggle" id="ss-reels-vo-enabled" checked onchange="window.KPRSocialStudio?.onReelsAudioSettingChange()">
+                    <span>🎙️ Sesli Başlık Anlatımı (Doğal Türkçe AI Spiker)</span>
+                  </label>
+                  <select id="ss-reels-vo-voice" class="select" style="padding:4px 8px;font-size:11.5px;width:auto;" onchange="window.KPRSocialStudio?.onReelsAudioSettingChange()">
+                    <option value="tr-TR-AhmetNeural">Ahmet — Haber Spikeri (Erkek)</option>
+                    <option value="tr-TR-EmelNeural">Emel — Haber Spikeri (Kadın)</option>
+                  </select>
+                </div>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px;">
+                  <label for="ss-reels-vo-text" style="font-size:11px;color:var(--text-3);">Spiker Okuma Metni (İlan başlangıç tarihine göre otomatik uyarlanır)</label>
+                  <button type="button" class="btn-outline btn-sm" style="font-size:10.5px;padding:2px 8px;" onclick="window.KPRSocialStudio?.resetReelsVoiceScript()">↻ Otomatik Metin</button>
+                </div>
+                <textarea id="ss-reels-vo-text" class="textarea" rows="2" style="min-height:54px;font-size:12px;line-height:1.45;" oninput="window.KPRSocialStudio?.onReelsVoiceTextInput(this.value)" placeholder="Dikkat! Kurum personel alımı başvuruları başladı. Tüm detaylar açıklamada."></textarea>
+                <div style="font-size:10.5px;color:var(--text-3);margin-top:5px;">✨ Yayın sırasında <strong>Microsoft Neural Türkçe (Ahmet/Emel)</strong> stüdyo sesiyle üretilir ve spiker konuşurken fon müziği otomatik kısılır (ducking).</div>
+              </div>
+            </div>
+
             <!-- Yayın Hazırlığı & Onay Özeti -->
             <div class="ss-readiness-box" id="ss-publish-readiness-bar">
               <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
@@ -1877,7 +1955,7 @@
       'tab-ai': ['AI Site Asistanı', 'Canlı verilere bağlı yapay zeka sohbeti ve NVIDIA Nemotron-550B brifingi'],
       'tab-traffic': ['Trafik & Aramalar', 'Referrer kanalları, site içi aramalar ve son 25 canlı hareket'],
       'tab-agents': ['Ajan Takibi & Komuta Merkezi', '5 otonom ajanın canlı durumu, özel makale üretimi ve GitHub Actions'],
-      'tab-social': ['Sosyal Medya Stüdyosu', '3 Ultra-HD şablon, 44 kurum logosu, canlı 1080×1350 editör ve 30 dk hibrit onay kuyruğu'],
+      'tab-social': ['Sosyal Medya Stüdyosu', 'V1 Master kapak, 16 tema stok kütüphanesi, sesli 9:16 Reels stüdyosu ve çok kanallı hibrit kuyruk'],
       'tab-robot': ['Atama Robotu & Üye Yönetimi', 'Yayın aç/kapa kontrolü, Firebase üyeleri ve kötüye kullanım moderasyonu'],
       'tab-content': ['İçerik & Stok Görsel Yönetimi', 'Yayındaki AI haberler, kapak blur/karartma ayarları ve stok kütüphanesi'],
       'tab-system': ['Sistem & Ayarlar', 'Ajan anahtarları, GitHub token kasası ve resmi kaynak sağlığı']
@@ -3073,6 +3151,6 @@
       } catch (_) {}
     }
   </script>
-  <script src="/assets/js/social_studio_ui.js?v=4.1.0"></script>
+  <script src="/assets/js/social_studio_ui.js?v=4.2.0"></script>
 </body>
 </html>

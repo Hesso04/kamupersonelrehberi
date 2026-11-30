@@ -9,7 +9,7 @@ import sys
 import json
 import re
 from pathlib import Path
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from typing import Dict, Any, List, Optional
 
 # Proje ana dizinini Python path'e ekle
@@ -267,6 +267,36 @@ def export_data(output_paths: List[Path]) -> None:
             deduped_jobs.append((j, clean_title, inst, pos, quota, is_canc, is_exact, quota_display))
 
         now_naive_utc = datetime.now(timezone.utc).replace(tzinfo=None)
+        today_tsi = (datetime.now(timezone.utc) + timedelta(hours=3)).date()
+
+        def _extract_effective_start_date(job_obj: JobAnnouncement, interval_str: str) -> Optional[date]:
+            """İlanın gerçek başvuru başlangıç tarihini (varsa) çözer."""
+            cand_dt = job_obj.application_start_date.date() if job_obj.application_start_date else None
+            # date_interval içinde '14.12.2026 - ...' veya '14 Aralık 2026 - ...' varsa daha kesin tarih olabilir
+            if interval_str and "-" in interval_str:
+                first_part = interval_str.split("-", 1)[0].strip()
+                m_dot = re.search(r"(\d{1,2})\.(\d{1,2})\.(\d{4})", first_part)
+                if m_dot:
+                    try:
+                        parsed = date(int(m_dot.group(3)), int(m_dot.group(2)), int(m_dot.group(1)))
+                        if cand_dt is None or parsed > cand_dt:
+                            cand_dt = parsed
+                    except ValueError:
+                        pass
+                else:
+                    m_tr = re.search(r"(\d{1,2})\s+([A-Za-zÇĞİÖŞÜçğıöşü]+)(?:\s+(\d{4}))?", first_part)
+                    if m_tr:
+                        m_num = TR_MONTHS_REV.get(m_tr.group(2).lower())
+                        if m_num:
+                            yr = int(m_tr.group(3)) if m_tr.group(3) else (job_obj.application_end_date.year if job_obj.application_end_date else today_tsi.year)
+                            try:
+                                parsed = date(yr, m_num, int(m_tr.group(1)))
+                                if cand_dt is None or parsed > cand_dt:
+                                    cand_dt = parsed
+                            except ValueError:
+                                pass
+            return cand_dt
+
         for j, clean_title, inst, pos, quota, is_canc, is_exact, quota_display in deduped_jobs:
             cat_name, cat_slug, cat_icon = determine_category(inst, clean_title, pos)
 
@@ -274,8 +304,16 @@ def export_data(output_paths: List[Path]) -> None:
             raw = j.raw_content or ""
             m_dates = re.search(r"Başvuru Tarihleri:\s*([^\n\r]+)", raw)
             dates_interval = clean_scraped_text(m_dates.group(1)) if m_dates else ""
-            if not dates_interval and j.application_end_date:
-                dates_interval = f"Son Başvuru: {format_tr_date(j.application_end_date)}"
+            eff_start_date = _extract_effective_start_date(j, dates_interval)
+            eff_start_dt = datetime(eff_start_date.year, eff_start_date.month, eff_start_date.day) if eff_start_date else j.application_start_date
+            is_upcoming = bool(eff_start_date and eff_start_date > today_tsi)
+            if not dates_interval:
+                if is_upcoming and eff_start_dt and j.application_end_date:
+                    dates_interval = f"{format_tr_date(eff_start_dt)} - {format_tr_date(j.application_end_date)}"
+                elif is_upcoming and eff_start_dt:
+                    dates_interval = f"Başlangıç: {format_tr_date(eff_start_dt)}"
+                elif j.application_end_date:
+                    dates_interval = f"Son Başvuru: {format_tr_date(j.application_end_date)}"
 
             date_group, sort_val = parse_date_group_and_sort(dates_interval, j.application_end_date)
 
@@ -283,12 +321,14 @@ def export_data(output_paths: List[Path]) -> None:
             category_counts[cat_name] = category_counts.get(cat_name, 0) + 1
             date_groups_dict[date_group] = date_groups_dict.get(date_group, 0) + 1
 
-            # Durum Tespiti
+            # Durum Tespiti (TSİ bugüne göre: Süresi doldu / Henüz başlamadı / Başvuruya açık)
             status_text = "BAŞVURUYA AÇIK"
             if is_canc:
                 status_text = "İPTAL / DÜZELTME"
-            elif j.application_end_date and j.application_end_date.date() < datetime.now().date():
+            elif j.application_end_date and j.application_end_date.date() < today_tsi:
                 status_text = "SÜRESİ DOLDU"
+            elif is_upcoming:
+                status_text = "YAKINDA BAŞLIYOR"
 
             # Resmi Kılavuz (PDF) Doğrudan Yerel Dosya Eşleştirmesi
             # 404 hatasını önlemek için doğrudan documents/ klasöründeki yerel PDF bağlanır
@@ -316,8 +356,8 @@ def export_data(output_paths: List[Path]) -> None:
             local_pdf_exists = docs_pdf_dest.exists() or website_pdf_dest.exists()
             direct_pdf_url = f"documents/{pdf_filename}" if local_pdf_exists else None
 
-            # Gerçek Resmi Kaynak URL'si
-            raw_source = (j.source_url or "").strip()
+            # Gerçek Resmi Kaynak URL'si (\xa0 ve görünmez karakterlerden arındırılmış)
+            raw_source = re.sub(r"[\xa0\u200b\ufeff\s]+", "-", (j.source_url or "").strip())
             if j.source_name == "SBB Kamu İlan" and ("ilanDetay" in raw_source or not raw_source):
                 real_source_url = "https://kamuilan.sbb.gov.tr/"
             elif raw_source.startswith("http"):
@@ -349,7 +389,9 @@ def export_data(output_paths: List[Path]) -> None:
                 "sort_key": sort_val,
                 "created_at": j.created_at.isoformat() if j.created_at else "",
                 "created_date_str": format_tr_date(j.created_at),
-                "application_start_date": j.application_start_date.isoformat()[:10] if j.application_start_date else "",
+                "application_start_date": eff_start_date.isoformat() if eff_start_date else "",
+                "start_date_str": format_tr_date(eff_start_dt) if eff_start_dt else "",
+                "is_upcoming": is_upcoming,
                 "application_end_date": j.application_end_date.isoformat()[:10] if j.application_end_date else "",
                 "sort_timestamp": sort_ts,
                 "end_date_str": format_tr_date(j.application_end_date),

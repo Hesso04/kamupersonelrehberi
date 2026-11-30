@@ -1,7 +1,7 @@
 /* ==========================================================================
-   KAMU PERSONEL REHBERİ — PATRON PANELİ SOSYAL MEDYA STÜDYOSU v4.1
-   4 Alt Sekme • Mobil-Öncelikli • Canlı 4:5 Feed & 9:16 Sesli Reels Önizleme
-   Web Audio Telifsiz Haber Fon Müziği • Kuyruk Önizleme • Çok Kanallı Otopilot
+   KAMU PERSONEL REHBERİ — PATRON PANELİ SOSYAL MEDYA STÜDYOSU v4.2
+   4 Alt Sekme • Mobil-Öncelikli • Saf 9:16 Video Reels Önizleme
+   Telifsiz/Telifli Müzik Kütüphanesi • Doğal Türkçe AI Spiker & Ducking
    ========================================================================== */
 (function (root) {
   "use strict";
@@ -12,6 +12,14 @@
     haziran: 5, temmuz: 6, agustos: 7, "ağustos": 7, eylul: 8, "eylül": 8,
     ekim: 9, kasim: 10, "kasım": 10, aralik: 11, "aralık": 11
   };
+  const TR_MONTHS_LIST = [
+    "Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran",
+    "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"
+  ];
+  const TR_MONTH_LOC_UPPER = [
+    "OCAK'TA", "ŞUBAT'TA", "MART'TA", "NİSAN'DA", "MAYIS'TA", "HAZİRAN'DA",
+    "TEMMUZ'DA", "AĞUSTOS'TA", "EYLÜL'DE", "EKİM'DE", "KASIM'DA", "ARALIK'TA"
+  ];
 
   const SS = {
     initialized: false,
@@ -23,6 +31,20 @@
     reelsElapsed: 0,
     reelsRafId: null,
     reelsStartTs: 0,
+    reelsAudioEl: null,
+    reelsVoiceTimer: null,
+    reelsMusicId: "auto",
+    reelsMusicVolume: 0.16,
+    reelsVoiceEnabled: true,
+    reelsVoiceId: "tr-TR-AhmetNeural",
+    reelsVoiceText: "",
+    reelsVoiceManual: false,
+    baseMusicTracks: [],
+    customMusicTracks: [],
+    musicCatalog: [],
+    _customMusicLoaded: false,
+    _musicPendingDataUri: "",
+    _musicPreviewEl: null,
     audioCtx: null,
     audioMasterGain: null,
     audioNodes: [],
@@ -55,6 +77,10 @@
       instagram_dm_cta: false,
       instagram_reels_publish: false,
       reels_duration_seconds: 12,
+      reels_music_id: "auto",
+      reels_music_volume: 0.16,
+      reels_voice_enabled: true,
+      reels_voice_id: "tr-TR-AhmetNeural",
       facebook_publish: false,
       threads_publish: false,
       telegram_channel_publish: true,
@@ -66,12 +92,18 @@
       source_id: "",
       template_type: "kurumsal_ilan",
       institution_slug: "tc_genel",
-      top_badge: "YENİ İLAN GELDİ",
-      top_right_tag: "KAMU PERSONEL REHBERİ",
+      top_badge: "YENİ İLAN",
+      top_right_tag: "RESMİ PERSONEL ALIMI",
       institution_chip: "T.C. Resmi Kamu Kurumu",
       headline: "T.C. RESMİ KAMU İLANI",
-      subheadline: "GÜNCEL PERSONEL ALIMI BAŞLADI",
-      cta_text: "BAŞVURU LİNKİ HİKAYEMİZDE",
+      subheadline: "GÜNCEL PERSONEL ALIMI",
+      line3: "",
+      is_upcoming: false,
+      application_start_date: "",
+      start_date_str: "",
+      start_short_tr: "",
+      line3_upcoming: "",
+      cta_text: "Tüm başvuru şartları ve resmi kılavuz bağlantısı açıklamada ↓",
       photo_url: "",
       rows: [
         { label: "Kontenjan", value: "Resmi Kılavuzda" },
@@ -110,6 +142,424 @@
 
   function toast(msg) {
     if (typeof root.toast === "function") root.toast(msg);
+  }
+
+  function _todayIstanbulISO() {
+    try {
+      const parts = new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Europe/Istanbul",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit"
+      }).formatToParts(new Date());
+      const map = {};
+      parts.forEach((p) => { map[p.type] = p.value; });
+      if (map.year && map.month && map.day) return `${map.year}-${map.month}-${map.day}`;
+    } catch (_) {}
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  }
+
+  function _resolveJobStartStateClient(j) {
+    const todayIso = _todayIstanbulISO();
+    let startIso = String(j?.application_start_date || "").trim().slice(0, 10);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(startIso)) startIso = "";
+
+    const interval = String(j?.date_interval || "").trim();
+    if (interval && interval.includes("-")) {
+      const first = interval.split("-", 1)[0].trim();
+      const md = first.match(/(\d{1,2})\.(\d{1,2})\.(\d{4})/);
+      if (md) {
+        const cand = `${md[3]}-${String(md[2]).padStart(2, "0")}-${String(md[1]).padStart(2, "0")}`;
+        if (!startIso || cand > startIso) startIso = cand;
+      } else {
+        const mt = first.match(/(\d{1,2})\s+([A-Za-zÇĞİÖŞÜçğıöşü]+)(?:\s+(\d{4}))?/);
+        if (mt) {
+          const mIdx = TR_MONTHS[trLower(mt[2])];
+          if (mIdx !== undefined) {
+            const yr = mt[3] || todayIso.slice(0, 4);
+            const cand = `${yr}-${String(mIdx + 1).padStart(2, "0")}-${String(mt[1]).padStart(2, "0")}`;
+            if (!startIso || cand > startIso) startIso = cand;
+          }
+        }
+      }
+    }
+
+    const isUpcoming = Boolean(
+      (startIso && startIso > todayIso) ||
+      j?.is_upcoming === true ||
+      trUpper(j?.status || "") === "YAKINDA BAŞLIYOR"
+    );
+
+    let startShortTr = "";
+    let startFullTr = "";
+    let line3Upcoming = "BAŞVURULARI YAKINDA";
+    let metaUpcoming = "BAŞVURU YAKINDA";
+    if (startIso) {
+      const [yy, mm, dd] = startIso.split("-").map((x) => parseInt(x, 10));
+      if (!isNaN(dd) && mm >= 1 && mm <= 12) {
+        const mName = TR_MONTHS_LIST[mm - 1];
+        const mLoc = TR_MONTH_LOC_UPPER[mm - 1];
+        startShortTr = `${dd} ${mName}`;
+        startFullTr = `${String(dd).padStart(2, "0")} ${mName} ${yy}`;
+        line3Upcoming = `${dd} ${mLoc} BAŞLIYOR`;
+        metaUpcoming = `BAŞL: ${dd} ${trUpper(mName)}`;
+      }
+    }
+    return { isUpcoming, startIso, startShortTr, startFullTr, line3Upcoming, metaUpcoming };
+  }
+
+  const _TTS_ACRONYMS = new Set([
+    "KPSS", "ÖSYM", "AFAD", "SGK", "TOKİ", "MEB", "HSK", "MSB", "TCDD", "TÜBİTAK",
+    "YKS", "ALES", "YDTS", "E-YDTS", "İŞKUR", "DSİ", "OGM", "BDDK", "SPK", "BTK",
+    "RTÜK", "KVKK", "TÜİK", "TİKA", "YTB", "YÖK", "KGM", "DHMİ", "BOTAŞ", "EÜAŞ",
+    "TEİAŞ", "TÜRASAŞ", "İBB", "ABB", "İSKİ", "EGO", "İETT", "PTT", "TRT", "TSK"
+  ]);
+
+  function _naturalizeTurkishForTtsClient(textIn) {
+    let s = String(textIn || "").replace(/\s+/g, " ").trim();
+    if (!s) return "";
+    s = s.replace(/[📢🚨📌🎓📊📍🗓👉💬🔗🕒🟢🟡🔴⚡✨🎬🎵🎙️•↓↗✓✕]/g, " ");
+    s = s
+      .replace(/\bÜNV\.?\b/gi, "Üniversitesi")
+      .replace(/\bÜNİ\.?\b/gi, "Üniversitesi")
+      .replace(/\bBŞK\.?\b/gi, "Başkanlığı")
+      .replace(/\bMD\.?\b/gi, "Müdürlüğü")
+      .replace(/\bMÜD\.?\b/gi, "Müdürlüğü")
+      .replace(/\bBAK\.?\b/gi, "Bakanlığı")
+      .replace(/\bBEL\.?\b/gi, "Belediyesi")
+      .replace(/\bT\.C\.?\s*/gi, "")
+      .replace(/\b4\/B\b/gi, "4 B")
+      .replace(/\b4\/D\b/gi, "4 D")
+      .replace(/\b(\d{1,3})\.(\d{3})\b/g, "$1$2");
+
+    const letters = s.match(/[A-Za-zÇĞİÖŞÜçğıöşü]/g) || [];
+    const upperCnt = letters.filter((c) => c === trUpper(c) && c !== trLower(c)).length;
+    if (letters.length && upperCnt / letters.length > 0.65) {
+      s = s
+        .split(" ")
+        .filter(Boolean)
+        .map((w) => {
+          const cleanU = trUpper(w.replace(/[^A-Za-zÇĞİÖŞÜçğıöşü0-9\-]/g, ""));
+          if (_TTS_ACRONYMS.has(cleanU)) return trUpper(w);
+          const low = trLower(w);
+          if (["ve", "ile", "için", "da", "de"].includes(low)) return low;
+          return trUpper(low.slice(0, 1)) + low.slice(1);
+        })
+        .join(" ");
+    }
+    return s.replace(/\s+/g, " ").replace(/^[\s\-–—:,]+|[\s\-–—:,]+$/g, "");
+  }
+
+  function _buildClientVoiceoverScript(formObj = SS.form) {
+    const isNews = (formObj?.template_type || "kurumsal_ilan") === "son_dakika_bulten";
+    const cleanTitle = _naturalizeTurkishForTtsClient(formObj?.headline || "");
+    const cleanSub = _naturalizeTurkishForTtsClient(formObj?.subheadline || "");
+
+    if (isNews) {
+      let head = (cleanTitle || cleanSub || "Önemli kamu gündemi gelişmesi").replace(/[.!?]+$/, "");
+      if (head.length > 120) head = head.slice(0, 118).replace(/\s+\S*$/, "");
+      return `Son dakika! ${head}. Tüm detaylar açıklamada.`;
+    }
+
+    let inst = cleanTitle.replace(/\b(Rektörlüğü|Rektörlüğünden|Başkanlığından|Bakanlığından|Müdürlüğünden)$/i, "").trim();
+    inst = inst || cleanTitle || "Kamu kurumu";
+    let subCore = cleanSub
+      .replace(/\b(başvuruları\s+başladı|başladı|yakında|başlıyor|resmen\s+açıldı)\b!?/gi, "")
+      .replace(/^[\s\-–—:,]+|[\s\-–—:,]+$/g, "");
+    if (!subCore || trLower(subCore) === trLower(inst)) subCore = "personel alımı";
+    else if (!/alım|ilan/i.test(subCore)) subCore = `${subCore} alımı`;
+    if (trLower(subCore).startsWith(trLower(inst))) {
+      subCore = subCore.slice(inst.length).replace(/^[\s\-–—:,]+/, "") || "personel alımı";
+    }
+
+    if (formObj?.is_upcoming) {
+      const st = _naturalizeTurkishForTtsClient(formObj?.start_short_tr || formObj?.start_date_str || "");
+      if (st) {
+        return `Dikkat! ${inst}, ${subCore} başvuruları ${st} tarihinde başlıyor. Tüm başvuru şartları açıklamada.`;
+      }
+      return `Dikkat! ${inst}, ${subCore} başvuru takvimi açıklandı. Tüm detaylar açıklamada.`;
+    }
+    return `Dikkat! ${inst}, ${subCore} başvuruları başladı. Tüm detaylar açıklamada.`;
+  }
+
+  /* =====================================================================
+     REELS MÜZİK KÜTÜPHANESİ (6 TELİFSİZ + ÖZEL TELİFSİZ/TELİFLİ YÜKLEME)
+     ===================================================================== */
+  function _rebuildMusicCatalog() {
+    const builtins = (SS.baseMusicTracks || []).map((t) => ({
+      id: t.id,
+      title: t.title,
+      artist: t.artist || "KPR Stüdyo",
+      license_type: t.license_type || "royalty_free",
+      license_label: t.license_label || "Telifsiz",
+      mood: t.mood || "",
+      url: t.url || `/assets/audio/library/${t.id}.mp3`,
+      builtin: true
+    }));
+    const customs = (SS.customMusicTracks || []).map((m) => ({
+      id: m.track_key,
+      dbId: m.id,
+      title: m.title,
+      artist: m.artist || "Özel Kütüphane",
+      license_type: m.license_type || "royalty_free",
+      license_label: m.license_type === "licensed" ? "Telifli" : "Telifsiz",
+      mood: m.mood || "Özel",
+      url: m.audio_data_uri || m.audio_url || "",
+      builtin: false
+    }));
+    SS.musicCatalog = [...builtins, ...customs];
+    renderMusicSelectors();
+  }
+
+  function renderMusicSelectors() {
+    const sel = document.getElementById("ss-reels-music-sel");
+    if (sel) {
+      const builtins = SS.musicCatalog.filter((x) => x.builtin);
+      const customs = SS.musicCatalog.filter((x) => !x.builtin);
+      let html = '<option value="auto">✨ Otomatik (İlan: Prestij / Haber: Nabız)</option>';
+      if (builtins.length) {
+        html += '<optgroup label="🟢 Dahili Telifsiz Kütüphane (6 Parça)">';
+        builtins.forEach((t) => {
+          html += `<option value="${escHtml(t.id)}">🟢 ${escHtml(t.title)} — ${escHtml(t.mood)}</option>`;
+        });
+        html += "</optgroup>";
+      }
+      if (customs.length) {
+        html += '<optgroup label="🎵 Özel Kütüphanem (Telifsiz / Telifli)">';
+        customs.forEach((t) => {
+          const icon = t.license_type === "licensed" ? "🟡 [Telifli]" : "🟢 [Telifsiz]";
+          html += `<option value="${escHtml(t.id)}">${icon} ${escHtml(t.title)}</option>`;
+        });
+        html += "</optgroup>";
+      }
+      sel.innerHTML = html;
+      sel.value = SS.reelsMusicId || "auto";
+      if (!sel.value) sel.value = "auto";
+    }
+
+    const listEl = document.getElementById("ss-custom-music-list");
+    if (listEl) {
+      const customs = SS.musicCatalog.filter((x) => !x.builtin);
+      if (!customs.length) {
+        listEl.innerHTML = '<div style="font-size:11px;color:var(--text-3);">Henüz özel müzik eklenmedi. Yukarıdan telifsiz veya telifli kendi parçanızı ekleyebilirsiniz.</div>';
+      } else {
+        listEl.innerHTML = customs
+          .map((t) => {
+            const badge = t.license_type === "licensed"
+              ? '<span class="badge badge-warn" style="font-size:10px;padding:1px 6px;">Telifli</span>'
+              : '<span class="badge badge-ok" style="font-size:10px;padding:1px 6px;">Telifsiz</span>';
+            return (
+              `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px;border:1px solid var(--border);border-radius:7px;background:var(--surface-2);">` +
+                `<div style="display:flex;align-items:center;gap:6px;min-width:0;">${badge}<span style="font-size:11.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escHtml(t.title)}</span></div>` +
+                `<div style="display:flex;gap:4px;flex-shrink:0;">` +
+                  `<button type="button" class="btn-outline btn-sm" style="font-size:10.5px;padding:2px 7px;" onclick="window.KPRSocialStudio?.previewCustomMusicTrack('${escHtml(t.id)}')">▶ Dinle</button>` +
+                  `<button type="button" class="btn-outline btn-sm" style="font-size:10.5px;padding:2px 7px;color:#FCA5A5;" onclick="window.KPRSocialStudio?.deleteCustomMusic(${Number(t.dbId)})">Sil</button>` +
+                `</div>` +
+              `</div>`
+            );
+          })
+          .join("");
+      }
+    }
+  }
+
+  async function loadCustomMusic() {
+    if (!root.KPRFirebase || !root.KPRFirebase.getCurrentUser()) return;
+    try {
+      const items = await root.KPRFirebase.patronCallRpc("rpc_patron_music_list");
+      SS.customMusicTracks = Array.isArray(items) ? items : [];
+      _rebuildMusicCatalog();
+    } catch (e) {
+      console.debug("loadCustomMusic:", e);
+    }
+  }
+
+  function toggleMusicUploadPanel(forceState) {
+    const p = document.getElementById("ss-music-upload-panel");
+    if (!p) return;
+    const next = typeof forceState === "boolean" ? forceState : p.style.display === "none";
+    p.style.display = next ? "block" : "none";
+    if (next) renderMusicSelectors();
+  }
+
+  function onMusicFileSelected(inp) {
+    const file = inp?.files?.[0];
+    const st = document.getElementById("ss-mup-status");
+    SS._musicPendingDataUri = "";
+    if (!file) return;
+    if (file.size > 3 * 1024 * 1024) {
+      if (st) st.textContent = "⚠️ Dosya 3 MB sınırını aşıyor. Lütfen 15–30 sn kırpılmış bir MP3/M4A seçin veya URL girin.";
+      inp.value = "";
+      return;
+    }
+    const titleInp = document.getElementById("ss-mup-title");
+    if (titleInp && !titleInp.value.trim()) {
+      titleInp.value = file.name.replace(/\.[^.]+$/, "").slice(0, 60);
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      SS._musicPendingDataUri = String(reader.result || "");
+      if (st) st.textContent = `✓ Hazır: ${file.name} (${(file.size / 1024).toFixed(0)} KB) — Kaydet'e basın.`;
+    };
+    reader.onerror = () => {
+      if (st) st.textContent = "❌ Dosya okunamadı.";
+    };
+    reader.readAsDataURL(file);
+  }
+
+  async function saveCustomMusicTrack() {
+    if (!root.KPRFirebase || !root.KPRFirebase.getCurrentUser()) {
+      toast("Müzik eklemek için Yönetici Google oturumunuzu bağlayın.");
+      return;
+    }
+    const title = (document.getElementById("ss-mup-title")?.value || "").trim();
+    const license = document.getElementById("ss-mup-license")?.value || "royalty_free";
+    const url = (document.getElementById("ss-mup-url")?.value || "").trim();
+    const dataUri = SS._musicPendingDataUri || "";
+    const st = document.getElementById("ss-mup-status");
+    if (title.length < 2) {
+      toast("Lütfen parça adını yazın.");
+      return;
+    }
+    if (!dataUri && !url) {
+      toast("Ses dosyası seçin veya doğrudan MP3 URL girin.");
+      return;
+    }
+    const btn = document.getElementById("ss-mup-save-btn");
+    if (btn) btn.disabled = true;
+    if (st) st.textContent = "Kütüphaneye kaydediliyor...";
+    try {
+      const res = await root.KPRFirebase.patronCallRpc("rpc_patron_music_add", {
+        p_item: {
+          title,
+          artist: license === "licensed" ? "Özel (Telifli)" : "Özel (Telifsiz)",
+          license_type: license,
+          mood: "custom",
+          duration_sec: 15,
+          audio_url: url,
+          audio_data_uri: dataUri
+        }
+      });
+      SS._musicPendingDataUri = "";
+      ["ss-mup-title", "ss-mup-url", "ss-mup-file"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.value = "";
+      });
+      await loadCustomMusic();
+      if (res?.track_key) {
+        SS.reelsMusicId = res.track_key;
+        const sel = document.getElementById("ss-reels-music-sel");
+        if (sel) sel.value = res.track_key;
+      }
+      if (st) st.textContent = "✅ Parça kütüphaneye eklendi ve seçildi!";
+      toast(`🎵 "${title}" müzik kütüphanesine eklendi ✓`);
+    } catch (e) {
+      if (st) st.textContent = "❌ Kayıt hatası: " + e.message;
+      toast("Müzik kayıt hatası: " + e.message);
+    } finally {
+      if (btn) btn.disabled = false;
+    }
+  }
+
+  async function deleteCustomMusic(dbId) {
+    if (!root.KPRFirebase || !root.KPRFirebase.getCurrentUser()) return;
+    if (!confirm("Bu özel müzik parçasını kütüphaneden silmek istiyor musunuz?")) return;
+    try {
+      await root.KPRFirebase.patronCallRpc("rpc_patron_music_delete", { p_music_id: Number(dbId) });
+      await loadCustomMusic();
+      toast("Özel müzik silindi ✓");
+    } catch (e) {
+      toast("Silme hatası: " + e.message);
+    }
+  }
+
+  function previewCustomMusicTrack(trackId) {
+    const tr = SS.musicCatalog.find((x) => x.id === trackId);
+    if (!tr || !tr.url) return;
+    if (SS._musicPreviewEl) {
+      try { SS._musicPreviewEl.pause(); } catch (_) {}
+      SS._musicPreviewEl = null;
+    }
+    const a = new Audio(tr.url);
+    a.volume = Math.max(0.1, Math.min(0.6, Number(SS.reelsMusicVolume) || 0.2));
+    SS._musicPreviewEl = a;
+    a.play().catch(() => toast("Tarayıcı ses oynatmayı engelledi."));
+    setTimeout(() => {
+      if (SS._musicPreviewEl === a) {
+        try { a.pause(); } catch (_) {}
+      }
+    }, 8000);
+    toast(`♪ Önizleme çalıyor: ${tr.title}`);
+  }
+
+  function _resolveActiveMusicUrl(isNews) {
+    const id = SS.reelsMusicId || "auto";
+    if (id !== "auto") {
+      const hit = SS.musicCatalog.find((x) => x.id === id);
+      if (hit && hit.url) return hit.url;
+    }
+    const defId = isNews ? "breaking_pulse" : "prestige_news";
+    const defHit = SS.musicCatalog.find((x) => x.id === defId);
+    return defHit?.url || `/assets/audio/library/${defId}.mp3`;
+  }
+
+  function _syncReelsAudioPanelInputs() {
+    const mSel = document.getElementById("ss-reels-music-sel");
+    if (mSel) mSel.value = SS.reelsMusicId || "auto";
+    const vInp = document.getElementById("ss-reels-vol-inp");
+    const vPct = Math.round(Math.max(4, Math.min(45, (Number(SS.reelsMusicVolume) || 0.16) * 100)));
+    if (vInp) vInp.value = String(vPct);
+    const vLbl = document.getElementById("ss-reels-vol-lbl");
+    if (vLbl) {
+      const tag = vPct <= 14 ? "Çok Kısık" : (vPct <= 22 ? "Kısık Fon" : "Orta");
+      vLbl.textContent = `%${vPct} (${tag})`;
+    }
+    const voChk = document.getElementById("ss-reels-vo-enabled");
+    if (voChk) voChk.checked = Boolean(SS.reelsVoiceEnabled);
+    const voSel = document.getElementById("ss-reels-vo-voice");
+    if (voSel) voSel.value = SS.reelsVoiceId || "tr-TR-AhmetNeural";
+    const voTxt = document.getElementById("ss-reels-vo-text");
+    if (voTxt && !SS.reelsVoiceManual) {
+      SS.reelsVoiceText = _buildClientVoiceoverScript(SS.form);
+      voTxt.value = SS.reelsVoiceText;
+    } else if (voTxt && voTxt.value !== SS.reelsVoiceText) {
+      voTxt.value = SS.reelsVoiceText || "";
+    }
+  }
+
+  function onReelsAudioSettingChange() {
+    const mSel = document.getElementById("ss-reels-music-sel");
+    if (mSel) SS.reelsMusicId = mSel.value || "auto";
+    const vInp = document.getElementById("ss-reels-vol-inp");
+    if (vInp) SS.reelsMusicVolume = Math.max(0.04, Math.min(0.45, (parseInt(vInp.value, 10) || 16) / 100));
+    const voChk = document.getElementById("ss-reels-vo-enabled");
+    if (voChk) SS.reelsVoiceEnabled = Boolean(voChk.checked);
+    const voSel = document.getElementById("ss-reels-vo-voice");
+    if (voSel) SS.reelsVoiceId = voSel.value || "tr-TR-AhmetNeural";
+
+    SS.config.reels_music_id = SS.reelsMusicId;
+    SS.config.reels_music_volume = SS.reelsMusicVolume;
+    SS.config.reels_voice_enabled = SS.reelsVoiceEnabled;
+    SS.config.reels_voice_id = SS.reelsVoiceId;
+
+    if (SS.reelsAudioEl && !SS.reelsMuted) {
+      SS.reelsAudioEl.volume = SS.reelsMusicVolume;
+    }
+    _syncReelsAudioPanelInputs();
+  }
+
+  function onReelsVoiceTextInput(val) {
+    SS.reelsVoiceManual = true;
+    SS.reelsVoiceText = String(val || "");
+  }
+
+  function resetReelsVoiceScript() {
+    SS.reelsVoiceManual = false;
+    SS.reelsVoiceText = _buildClientVoiceoverScript(SS.form);
+    const voTxt = document.getElementById("ss-reels-vo-text");
+    if (voTxt) voTxt.value = SS.reelsVoiceText;
+    toast("Doğal spiker metni güncel başlık ve tarihe göre yenilendi ✓");
   }
 
   /* =====================================================================
@@ -221,6 +671,10 @@
         SS._customStockLoaded = true;
         loadCustomStock();
       }
+      if (!SS._customMusicLoaded) {
+        SS._customMusicLoaded = true;
+        loadCustomMusic();
+      }
     } else {
       bar.style.borderColor = "rgba(234,179,8,0.35)";
       if (txt) txt.textContent = "Otopilot kontrolü, Acil Durdurma, Kuyruk ve Anahtar Kasası için Yönetici Google oturumunuzu bağlayın.";
@@ -296,14 +750,16 @@
       requestAnimationFrame(() => renderLivePreview());
       await loadQueue();
       await loadCustomStock();
+      await loadCustomMusic();
       await fetchStudioRuns();
       return;
     }
     try {
       const ts = Date.now();
-      const [logoR, stockR, jobR, newsR, rawNewsR, shR, nshR] = await Promise.all([
+      const [logoR, stockR, musicR, jobR, newsR, rawNewsR, shR, nshR] = await Promise.all([
         fetch("/data/institution_logos.json?t=" + ts).catch(() => null),
         fetch("/data/stock_library_manifest.json?t=" + ts).catch(() => null),
+        fetch("/data/music_library_manifest.json?t=" + ts).catch(() => null),
         fetch("/data/jobs.json?t=" + ts).catch(() => null),
         fetch("/data/editorial_news.json?t=" + ts).catch(() => null),
         fetch("/data/news.json?t=" + ts).catch(() => null),
@@ -318,10 +774,21 @@
         SS.baseStockManifest = await stockR.json();
         _rebuildStockCatalog();
       }
+      if (musicR && musicR.ok) {
+        const md = await musicR.json();
+        SS.baseMusicTracks = Array.isArray(md.tracks) ? md.tracks : [];
+        _rebuildMusicCatalog();
+      }
       if (jobR && jobR.ok) {
         const jd = await jobR.json();
+        const todayIso = _todayIstanbulISO();
         SS.jobs = (jd.jobs || [])
-          .filter((j) => !j.is_cancellation && j.status !== "SÜRESİ DOLDU")
+          .filter((j) => {
+            if (j.is_cancellation || j.status === "SÜRESİ DOLDU") return false;
+            const endIso = String(j.application_end_date || "").slice(0, 10);
+            if (endIso && /^\d{4}-\d{2}-\d{2}$/.test(endIso) && endIso < todayIso) return false;
+            return true;
+          })
           .sort((a, b) => _compareNewestFirst(a, b, "job"));
       }
       if (newsR && newsR.ok) {
@@ -831,6 +1298,7 @@
      ===================================================================== */
   function _buildStudioDataFromJob(j) {
     const brand = resolveBrandClient(j.institution, j.title);
+    const startSt = _resolveJobStartStateClient(j);
     const pos = String(j.position || j.title || "");
     const parts = pos.split(/[,/;]+|\bve\b/i).map((x) => x.trim()).filter((x) => x.length >= 3);
     const isMulti = parts.length >= 3;
@@ -851,7 +1319,9 @@
       : [
           { label: "Kontenjan", value: quota > 0 ? `${quotaFmt} Kişi (${quotaStr})`.slice(0, 38) : pos.slice(0, 38) },
           { label: "KPSS Şartı", value: String(kpss).slice(0, 40) },
-          { label: "Son Başvuru", value: String(dl).slice(0, 32) },
+          startSt.isUpcoming && startSt.startFullTr
+            ? { label: "Başvuru Başlangıcı", value: `${startSt.startFullTr} (Son: ${dl})`.slice(0, 38) }
+            : { label: "Son Başvuru", value: String(dl).slice(0, 32) },
           { label: "Öğrenim Düzeyi", value: String(edu).slice(0, 38) },
           { label: "Görev Yeri", value: String(city).slice(0, 34) }
         ];
@@ -860,28 +1330,40 @@
     const dmLine = SS.config.instagram_dm_cta
       ? `💬 Yoruma KILAVUZ yazarak da ilana hızlıca ulaşabilirsiniz.\n`
       : ``;
+    const startCaptionLine = startSt.isUpcoming && startSt.startFullTr
+      ? `🕒 Başvuru Başlangıcı: ${startSt.startFullTr} (Henüz başlamadı)\n`
+      : ``;
     const caption =
       `📢 ${j.institution} — ${quotaStr}\n\n` +
       `📌 Kadro / Pozisyon: ${pos.slice(0, 110)}\n` +
       `🎓 Öğrenim: ${edu}\n` +
       `📊 KPSS Şartı: ${kpss}\n` +
       `📍 Şehir: ${city}\n` +
+      startCaptionLine +
       `🗓 Son Başvuru: ${dl}\n\n` +
       `👉 Resmi kılavuz ve başvuru bağlantısı: ${link}\n` +
       `${dmLine}\n` +
       `#KamuPersoneli #MemurAlımı #KPSS #Yeniİlan #İşİlanları #${(brand?.abbr || "KAMU").replace(/\W+/g, "")}`;
 
     const autoBg = matchStockThemeClient(j.institution, j.title, pos, j.category, "job");
+    const coreSub = trUpper(quota > 0 ? `${quotaFmt} PERSONEL ALIMI` : pos).slice(0, 50);
     return {
       source_type: "job",
       source_id: String(j.id || ""),
       template_type: isMulti ? "coklu_kadro" : "kurumsal_ilan",
       institution_slug: brand ? brand.slug : "tc_genel",
-      top_badge: isMulti ? "ÇOKLU ALIM" : "YENİ İLAN",
-      top_right_tag: isMulti ? "ÇOKLU KADRO DUYURUSU" : "RESMİ PERSONEL ALIMI",
+      top_badge: startSt.isUpcoming ? "YAKLAŞAN İLAN" : (isMulti ? "ÇOKLU ALIM" : "YENİ İLAN"),
+      top_right_tag: startSt.isUpcoming ? "BAŞVURU TAKVİMİ AÇIKLANDI" : (isMulti ? "ÇOKLU KADRO DUYURUSU" : "RESMİ PERSONEL ALIMI"),
       institution_chip: brand ? brand.short_name : (j.institution || "T.C. Kamu Kurumu"),
       headline: trUpper(j.institution || "KAMU KURUMU").slice(0, 48),
-      subheadline: trUpper(quota > 0 ? `${quotaFmt} PERSONEL ALIMI` : pos).slice(0, 56),
+      subheadline: startSt.isUpcoming ? `${coreSub} YAKINDA`.slice(0, 56) : coreSub,
+      line3: startSt.isUpcoming ? startSt.line3Upcoming : "BAŞVURULARI BAŞLADI",
+      is_upcoming: startSt.isUpcoming,
+      application_start_date: startSt.startIso,
+      start_date_str: startSt.startFullTr,
+      start_short_tr: startSt.startShortTr,
+      line3_upcoming: startSt.line3Upcoming,
+      meta_upcoming: startSt.metaUpcoming,
       cta_text: "Tüm başvuru şartları ve resmi kılavuz bağlantısı açıklamada ↓",
       photo_url: autoBg.url,
       photo_theme: autoBg.theme,
@@ -947,8 +1429,11 @@
     SS.form.institution_chip = "Resmi Bilgilendirme";
     SS.form.headline = "ÖNEMLİ KAMU DUYURUSU";
     SS.form.subheadline = "DETAYLAR VE BAŞVURU TAKVİMİ AÇIKLANDI";
-    SS.form.cta_text = "DETAYLAR HİKAYEMİZDE VE SİTEMİZDE";
+    SS.form.line3 = "";
+    SS.form.is_upcoming = false;
+    SS.form.cta_text = "Resmi duyuru metni ve tüm detaylar açıklamada ↓";
     SS.form.photo_url = "";
+    SS.reelsVoiceManual = false;
     SS.form.rows = [
       { label: "Konu", value: "Önemli Güncelleme" },
       { label: "Kapsam", value: "Tüm Kamu Adayları" },
@@ -971,14 +1456,18 @@
   function applyJobToStudio(j) {
     if (!j) return;
     SS.form = _buildStudioDataFromJob(j);
+    SS.reelsVoiceManual = false;
     syncFormToInputs();
+    _syncReelsAudioPanelInputs();
     renderLivePreview();
   }
 
   function applyNewsToStudio(n, isRaw = false) {
     if (!n) return;
     SS.form = _buildStudioDataFromNews(n, isRaw);
+    SS.reelsVoiceManual = false;
     syncFormToInputs();
+    _syncReelsAudioPanelInputs();
     renderLivePreview();
   }
 
@@ -1062,6 +1551,7 @@
     SS.form.caption = g("ss-caption-inp");
     const brand = SS.logos.find((l) => l.slug === SS.form.institution_slug);
     if (brand) SS.form.institution_chip = brand.short_name;
+    _syncReelsAudioPanelInputs();
     if (!SS.form.photo_manual) {
       const m = matchStockThemeClient(
         SS.form.institution_chip || SS.form.headline,
@@ -1143,12 +1633,19 @@
       while (lines.length < 3) lines.push(lines.length === 1 ? "RESMİ DUYURU" : "DETAYLAR AÇIKLAMADA");
       return [lines[0].slice(0, 28), lines[1].slice(0, 28), lines[2].slice(0, 28)];
     }
-    const m = sub.match(/^(.+?)\s+(BAŞLADI!?|AÇILDI!?|YAYIMLANDI!?|YAPILACAK!?)$/);
+    const isUpcoming = Boolean(formObj.is_upcoming) || /YAKLAŞAN/.test(trUpper(formObj.top_badge || ""));
+    const upcomingTail = trUpper(formObj.line3_upcoming || "BAŞVURULARI YAKINDA");
+    const m = sub.match(/^(.+?)\s+(BAŞLADI!?|BAŞLIYOR!?|YAKINDA!?|AÇILDI!?|YAYIMLANDI!?|YAPILACAK!?|AÇIKLANDI!?)$/);
     if (m) {
       const endW = m[2].replace(/!$/, "");
-      return [head.slice(0, 28), m[1].trim().slice(0, 26), endW.includes("BAŞLA") ? "BAŞVURULARI BAŞLADI" : `RESMEN ${endW}`];
+      let tail = "BAŞVURULARI BAŞLADI";
+      if (isUpcoming || endW === "BAŞLIYOR" || endW === "YAKINDA") tail = upcomingTail;
+      else if (!endW.includes("BAŞLA")) tail = `RESMEN ${endW}`;
+      return [head.slice(0, 28), m[1].trim().slice(0, 26), tail];
     }
-    return [head.slice(0, 28), (sub || "PERSONEL ALIMI").slice(0, 26), "BAŞVURULARI BAŞLADI"];
+    const explicitL3 = trUpper(String(formObj.line3 || "").trim());
+    const fallbackTail = explicitL3 || (isUpcoming ? upcomingTail : "BAŞVURULARI BAŞLADI");
+    return [head.slice(0, 28), (sub || "PERSONEL ALIMI").slice(0, 26), fallbackTail];
   }
 
   function _extractV1MetaItems(formObj) {
@@ -1167,8 +1664,13 @@
       const mp = kpss.match(/(\d{2})/);
       kpss = mp ? `KPSS ${mp[1]}+` : (kpss.length > 18 ? "KPSS / KILAVUZ" : kpss);
     }
-    let dl = map["son başvuru"] || "GÜNCEL İLAN";
-    if (!/kılavuz|güncel/i.test(dl)) dl = `SON: ${dl}`;
+    let dl = "";
+    if (formObj.is_upcoming) {
+      dl = formObj.meta_upcoming || (formObj.start_short_tr ? `BAŞL: ${trUpper(formObj.start_short_tr)}` : "BAŞVURU YAKINDA");
+    } else {
+      dl = map["son başvuru"] || "GÜNCEL İLAN";
+      if (!/kılavuz|güncel/i.test(dl)) dl = `SON: ${dl}`;
+    }
     let city = map["görev yeri"] || "TÜRKİYE GENELİ";
     if (/81 il|belirtil/i.test(city)) city = "TÜRKİYE GENELİ";
     return [trUpper(kpss).slice(0, 20), trUpper(dl).slice(0, 24), trUpper(city).slice(0, 20)];
@@ -1189,8 +1691,15 @@
   }
 
   function _syncReelsTransportUI() {
+    const isReels = SS.previewMode === "reels";
     const bar = document.getElementById("ss-reels-transport");
-    if (bar) bar.classList.toggle("visible", SS.previewMode === "reels");
+    if (bar) bar.classList.toggle("visible", isReels);
+    const audioPanel = document.getElementById("ss-reels-audio-panel");
+    if (audioPanel) audioPanel.style.display = isReels ? "block" : "none";
+    if (isReels) {
+      renderMusicSelectors();
+      _syncReelsAudioPanelInputs();
+    }
 
     const playBtn = document.getElementById("ss-reels-play-btn");
     if (playBtn) {
@@ -1209,9 +1718,42 @@
   }
 
   /* =====================================================================
-     WEB AUDIO API — TELİFSİZ HABER & PRESTİJ FON MÜZİĞİ SENTEZLEYİCİ
+     GERÇEK MP3 MÜZİK KÜTÜPHANESİ + OTOMATİK DUCKING + SESLİ ANLATIM ÖNİZLEME
      ===================================================================== */
+  function _pickBestTurkishBrowserVoice(preferredVoiceId) {
+    if (!("speechSynthesis" in root)) return null;
+    const voices = root.speechSynthesis.getVoices() || [];
+    const trVoices = voices.filter((v) => /^tr(-|_|$)/i.test(v.lang || ""));
+    if (!trVoices.length) return null;
+    const wantFemale = String(preferredVoiceId || "").toLowerCase().includes("emel");
+    const wantMale = !wantFemale;
+    const scoreVoice = (v) => {
+      const n = String(v.name || "").toLowerCase();
+      let s = 0;
+      if (n.includes("natural") || n.includes("online") || n.includes("neural")) s += 50;
+      if (n.includes("google")) s += 30;
+      if (wantFemale && (n.includes("emel") || n.includes("yelda") || n.includes("female"))) s += 25;
+      if (wantMale && (n.includes("ahmet") || n.includes("tolga") || n.includes("male"))) s += 25;
+      return s;
+    };
+    return trVoices.slice().sort((a, b) => scoreVoice(b) - scoreVoice(a))[0];
+  }
+
   function _stopReelsAudio() {
+    if (SS.reelsVoiceTimer) {
+      clearTimeout(SS.reelsVoiceTimer);
+      SS.reelsVoiceTimer = null;
+    }
+    if ("speechSynthesis" in root) {
+      try { root.speechSynthesis.cancel(); } catch (_) {}
+    }
+    if (SS.reelsAudioEl) {
+      try {
+        SS.reelsAudioEl.pause();
+        SS.reelsAudioEl.currentTime = 0;
+      } catch (_) {}
+      SS.reelsAudioEl = null;
+    }
     if (SS.audioLoopTimer) {
       clearInterval(SS.audioLoopTimer);
       SS.audioLoopTimer = null;
@@ -1236,99 +1778,51 @@
 
   function _startReelsAudio(isNews, durationSec) {
     _stopReelsAudio();
-    const AudioCtx = root.AudioContext || root.webkitAudioContext;
-    if (!AudioCtx) return;
+    const baseVol = Math.max(0.04, Math.min(0.45, Number(SS.reelsMusicVolume) || 0.16));
+    const musicUrl = _resolveActiveMusicUrl(isNews);
+
+    // 1) Gerçek MP3 müzik parçasını kısık arka plan sesinde başlat
     try {
-      if (!SS.audioCtx || SS.audioCtx.state === "closed") {
-        SS.audioCtx = new AudioCtx();
-      }
-      const ctx = SS.audioCtx;
-      if (ctx.state === "suspended") ctx.resume().catch(() => {});
-
-      const now = ctx.currentTime;
-      const dur = Math.max(10, Math.min(15, Number(durationSec) || 12));
-
-      const master = ctx.createGain();
-      const targetVol = SS.reelsMuted ? 0.0001 : 0.22;
-      master.gain.setValueAtTime(0.0001, now);
-      master.gain.exponentialRampToValueAtTime(targetVol, now + 0.35);
-      master.gain.setValueAtTime(targetVol, Math.max(now + 0.4, now + dur - 0.85));
-      master.gain.exponentialRampToValueAtTime(0.0001, now + dur);
-
-      const filter = ctx.createBiquadFilter();
-      filter.type = "lowpass";
-      filter.frequency.setValueAtTime(isNews ? 1280 : 980, now);
-      filter.Q.setValueAtTime(0.7, now);
-
-      filter.connect(master);
-      master.connect(ctx.destination);
-      SS.audioMasterGain = master;
-      SS.audioNodes.push(master, filter);
-
-      // 1) Warm Ambient Pad (Cmaj9 Prestige for jobs, Dm7 Breaking for news)
-      const padFreqs = isNews
-        ? [146.83, 220.0, 261.63, 349.23]           // Dm7 Breaking
-        : [130.81, 196.0, 246.94, 293.66, 329.63];  // Cmaj9 Prestige
-
-      padFreqs.forEach((freq, idx) => {
-        const osc = ctx.createOscillator();
-        const g = ctx.createGain();
-        osc.type = idx % 2 === 0 ? "sine" : "triangle";
-        osc.frequency.setValueAtTime(freq, now);
-        osc.detune.setValueAtTime((idx - 2) * 3.5, now);
-        g.gain.setValueAtTime(isNews ? 0.085 : 0.075, now);
-        osc.connect(g);
-        g.connect(filter);
-        osc.start(now);
-        osc.stop(now + dur + 0.15);
-        SS.audioNodes.push(osc, g);
-      });
-
-      // 2) Subtle Broadcast Bass Pulse
-      const pulseStep = isNews ? 0.5 : 1.0;
-      const bassRoot = isNews ? 73.42 : 65.41; // D2 or C2
-      const bassAlt = isNews ? 110.0 : 98.0;   // A2 or G2
-      for (let t = 0; t < dur - 0.4; t += pulseStep) {
-        const beatIdx = Math.round(t / pulseStep);
-        const osc = ctx.createOscillator();
-        const g = ctx.createGain();
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(beatIdx % 4 === 3 ? bassAlt : bassRoot, now + t);
-        g.gain.setValueAtTime(0.0001, now + t);
-        g.gain.linearRampToValueAtTime(isNews ? 0.24 : 0.2, now + t + 0.03);
-        g.gain.exponentialRampToValueAtTime(0.0001, now + t + Math.min(0.42, pulseStep * 0.8));
-        osc.connect(g);
-        g.connect(master);
-        osc.start(now + t);
-        osc.stop(now + t + Math.min(0.45, pulseStep * 0.85));
-        SS.audioNodes.push(osc, g);
-      }
-
-      // 3) Gentle Broadcast Chime Motif
-      const chimeNotes = isNews
-        ? [440.0, 523.25, 587.33]        // A4 - C5 - D5
-        : [392.0, 493.88, 587.33, 659.25]; // G4 - B4 - D5 - E5
-      const chimePeriod = isNews ? 3.0 : 4.0;
-      for (let cycle = 0; cycle < dur - 1.2; cycle += chimePeriod) {
-        chimeNotes.forEach((f, i) => {
-          const t0 = now + cycle + 0.12 + i * 0.24;
-          if (t0 >= now + dur - 0.5) return;
-          const osc = ctx.createOscillator();
-          const g = ctx.createGain();
-          osc.type = "sine";
-          osc.frequency.setValueAtTime(f, t0);
-          g.gain.setValueAtTime(0.0001, t0);
-          g.gain.linearRampToValueAtTime(0.075, t0 + 0.02);
-          g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.95);
-          osc.connect(g);
-          g.connect(master);
-          osc.start(t0);
-          osc.stop(t0 + 1.0);
-          SS.audioNodes.push(osc, g);
-        });
-      }
+      const a = new Audio(musicUrl);
+      a.loop = true;
+      a.volume = SS.reelsMuted ? 0 : baseVol;
+      SS.reelsAudioEl = a;
+      a.play().catch((err) => console.debug("MP3 önizleme çalınamadı:", err));
     } catch (e) {
-      console.debug("Web Audio preview skipped:", e);
+      console.debug("Audio init:", e);
+    }
+
+    // 2) Doğal Türkçe sesli anlatım önizlemesi + konuşma sırasında müziği daha da kıs (ducking)
+    const voText = (SS.reelsVoiceText || _buildClientVoiceoverScript(SS.form) || "").trim();
+    if (SS.reelsVoiceEnabled && !SS.reelsMuted && voText && ("speechSynthesis" in root)) {
+      SS.reelsVoiceTimer = setTimeout(() => {
+        if (!SS.reelsPlaying || SS.reelsMuted) return;
+        try {
+          root.speechSynthesis.cancel();
+          const utt = new SpeechSynthesisUtterance(voText);
+          utt.lang = "tr-TR";
+          utt.rate = 1.03;
+          utt.pitch = 1.0;
+          const bestV = _pickBestTurkishBrowserVoice(SS.reelsVoiceId);
+          if (bestV) utt.voice = bestV;
+          utt.onstart = () => {
+            if (SS.reelsAudioEl && !SS.reelsMuted) {
+              SS.reelsAudioEl.volume = Math.max(0.03, baseVol * 0.45);
+            }
+          };
+          utt.onend = () => {
+            if (SS.reelsAudioEl && !SS.reelsMuted) {
+              SS.reelsAudioEl.volume = baseVol;
+            }
+          };
+          utt.onerror = () => {
+            if (SS.reelsAudioEl && !SS.reelsMuted) {
+              SS.reelsAudioEl.volume = baseVol;
+            }
+          };
+          root.speechSynthesis.speak(utt);
+        } catch (_) {}
+      }, 420);
     }
   }
 
@@ -1428,12 +1922,11 @@
 
   function toggleReelsMute() {
     SS.reelsMuted = !SS.reelsMuted;
-    if (SS.audioMasterGain && SS.audioCtx) {
-      try {
-        const now = SS.audioCtx.currentTime;
-        SS.audioMasterGain.gain.cancelScheduledValues(now);
-        SS.audioMasterGain.gain.setTargetAtTime(SS.reelsMuted ? 0.0001 : 0.22, now, 0.04);
-      } catch (_) {}
+    if (SS.reelsAudioEl) {
+      SS.reelsAudioEl.volume = SS.reelsMuted ? 0 : Math.max(0.04, Math.min(0.45, Number(SS.reelsMusicVolume) || 0.16));
+    }
+    if (SS.reelsMuted && ("speechSynthesis" in root)) {
+      try { root.speechSynthesis.cancel(); } catch (_) {}
     }
     _syncReelsTransportUI();
   }
@@ -1448,8 +1941,8 @@
     const titleEl = document.getElementById("ss-preview-card-title");
     const subEl = document.getElementById("ss-preview-card-sub");
     if (next === "reels") {
-      if (titleEl) titleEl.textContent = "Canlı 9:16 (1080×1920) Reels Önizleme";
-      if (subEl) subEl.textContent = "Ken Burns animasyonlu • Telifsiz haber fon müzikli Instagram Reels";
+      if (titleEl) titleEl.textContent = "Saf 9:16 (1080×1920) Video Önizleme";
+      if (subEl) subEl.textContent = "Birebir çıktı • Ken Burns + kısık fon müziği + doğal Türkçe sesli anlatım";
     } else {
       if (titleEl) titleEl.textContent = "Canlı 4:5 (1080×1350) Önizleme";
       if (subEl) subEl.textContent = "Birebir Instagram / Facebook / Telegram çıktısı";
@@ -1662,73 +2155,33 @@
     container.style.height = geom.targetH + "px";
 
     if (SS.previewMode === "reels") {
-      const dur = Math.max(10, Math.min(15, Number(SS.reelsDuration) || 12));
-      const moodLbl = isNews ? "Breaking Dm7" : "Prestige Cmaj9";
-      const capLine = trUpper(SS.form.headline || "KAMU PERSONEL İLANI").slice(0, 38);
-
+      // Tertemiz, sıfır Instagram şablonlu saf 9:16 video önizleme (FFmpeg çıktısıyla birebir 1:1)
       container.innerHTML =
         `<div data-ss-scale-box="1" style="position:relative;width:${geom.targetW}px;height:${geom.targetH}px;margin:0 auto;overflow:hidden;border-radius:12px;cursor:pointer;" onclick="window.KPRSocialStudio?.toggleReelsPreviewPlay()">` +
           `<div data-ss-scale-canvas="1" style="position:relative;width:1080px;height:1920px;transform:scale(${geom.scale});transform-origin:top left;background:#05070b;color:#fff;font-family:'Plus Jakarta Sans','Inter',sans-serif;overflow:hidden;">` +
-            // Full-bleed blurred dark cover backdrop
-            `<img id="ss-reels-bg-img" src="${escHtml(bgUrl)}" alt="" style="position:absolute;inset:-44px;width:calc(100% + 88px);height:calc(100% + 88px);object-fit:cover;filter:blur(22px) brightness(0.32) saturate(1.15);transform-origin:center center;will-change:transform;">` +
-            `<div style="position:absolute;inset:0;background:radial-gradient(circle at 50% 44%,rgba(6,8,12,0.12) 0%,rgba(5,7,11,0.72) 82%,rgba(5,7,11,0.92) 100%);"></div>` +
+            // Full-bleed blurred dark cover backdrop (exact match to reels_studio.py)
+            `<img id="ss-reels-bg-img" src="${escHtml(bgUrl)}" alt="" style="position:absolute;inset:-44px;width:calc(100% + 88px);height:calc(100% + 88px);object-fit:cover;filter:blur(28px) brightness(0.28) contrast(1.12);transform-origin:center center;will-change:transform;">` +
+            `<div style="position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,rgba(6,8,12,0.08) 0%,rgba(5,7,11,0.58) 85%,rgba(5,7,11,0.82) 100%);"></div>` +
 
-            // Top Reels Safe-Zone Bar
-            `<div style="position:absolute;top:76px;left:56px;right:56px;display:flex;align-items:center;justify-content:space-between;pointer-events:none;">` +
-              `<div style="display:inline-flex;align-items:center;gap:12px;padding:10px 22px;border-radius:999px;background:rgba(9,9,11,0.55);border:1px solid rgba(255,255,255,0.16);font-family:'Montserrat',sans-serif;font-weight:800;font-size:20px;letter-spacing:0.14em;color:#fff;"><span style="width:12px;height:12px;border-radius:50%;background:#F5B82E;"></span>REELS • 9:16 HD</div>` +
-              `<div id="ss-reels-stage-dur" style="padding:10px 20px;border-radius:999px;background:rgba(245,184,46,0.18);border:1px solid rgba(245,184,46,0.45);font-family:'JetBrains Mono',monospace;font-weight:700;font-size:20px;color:#F5B82E;">${dur} SN</div>` +
-            `</div>` +
-
-            // Centered Gold-Bordered 1080x1350 V1 Master Safe-Zone Frame (scaled to 936x1170)
-            `<div style="position:absolute;top:276px;left:72px;width:936px;height:1170px;border-radius:24px;overflow:hidden;border:2.5px solid rgba(245,184,46,0.78);box-shadow:0 32px 90px rgba(0,0,0,0.82),0 0 0 1px rgba(255,255,255,0.12);background:#06080c;">` +
-              `<div style="width:1080px;height:1350px;transform:scale(0.866667);transform-origin:top left;overflow:hidden;">` +
+            // Centered Gold-Bordered 1080x1350 V1 Master Frame (exact match: 1020x1275 at top 260px)
+            `<div style="position:absolute;top:260px;left:30px;width:1020px;height:1275px;overflow:hidden;border:3px solid #F5B82E;box-shadow:0 28px 80px rgba(0,0,0,0.78);background:#06080c;">` +
+              `<div style="width:1080px;height:1350px;transform:scale(0.944444);transform-origin:top left;overflow:hidden;">` +
                 `<div id="ss-reels-kb-layer" style="position:relative;width:1080px;height:1350px;transform-origin:center center;will-change:transform;">` +
                   v1Inner +
                 `</div>` +
               `</div>` +
             `</div>` +
 
-            // Center Play Overlay Hint (fades out while playing)
-            `<div id="ss-reels-play-overlay" style="position:absolute;top:276px;left:72px;width:936px;height:1170px;display:flex;align-items:center;justify-content:center;transition:opacity 180ms;pointer-events:none;">` +
-              `<div style="width:128px;height:128px;border-radius:50%;background:rgba(9,9,11,0.68);border:2.5px solid rgba(245,184,46,0.88);display:flex;align-items:center;justify-content:center;box-shadow:0 14px 40px rgba(0,0,0,0.65);">` +
-                `<svg width="50" height="50" viewBox="0 0 24 24" fill="#F5B82E"><polygon points="6,4 20,12 6,20"/></svg>` +
+            // Minimal Center Play Button (disappears completely while playing)
+            `<div id="ss-reels-play-overlay" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;transition:opacity 180ms;pointer-events:none;">` +
+              `<div style="width:124px;height:124px;border-radius:50%;background:rgba(9,9,11,0.62);border:2.5px solid rgba(245,184,46,0.9);display:flex;align-items:center;justify-content:center;box-shadow:0 14px 42px rgba(0,0,0,0.65);">` +
+                `<svg width="48" height="48" viewBox="0 0 24 24" fill="#F5B82E"><polygon points="6,4 20,12 6,20"/></svg>` +
               `</div>` +
             `</div>` +
 
-            // Realistic Subtle Instagram Reels Right HUD (70% opacity)
-            `<div style="position:absolute;right:40px;bottom:225px;display:flex;flex-direction:column;align-items:center;gap:34px;opacity:0.72;pointer-events:none;text-shadow:0 4px 12px rgba(0,0,0,0.7);">` +
-              `<div style="display:flex;flex-direction:column;align-items:center;gap:8px;">` +
-                `<svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>` +
-                `<span style="font-size:21px;font-weight:700;">1,4B</span>` +
-              `</div>` +
-              `<div style="display:flex;flex-direction:column;align-items:center;gap:8px;">` +
-                `<svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>` +
-                `<span style="font-size:21px;font-weight:700;">86</span>` +
-              `</div>` +
-              `<div style="display:flex;flex-direction:column;align-items:center;gap:8px;">` +
-                `<svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>` +
-                `<span style="font-size:21px;font-weight:700;">412</span>` +
-              `</div>` +
-              `<svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>` +
-            `</div>` +
-
-            // Bottom-Left Instagram Reels Account & Royalty-Free Audio Ticker
-            `<div style="position:absolute;left:52px;right:160px;bottom:86px;pointer-events:none;">` +
-              `<div style="display:flex;align-items:center;gap:18px;margin-bottom:16px;">` +
-                `<img src="/assets/img/kpr_brand_logo.png" alt="KPR" style="width:62px;height:62px;border-radius:50%;object-fit:cover;border:2px solid rgba(245,184,46,0.85);">` +
-                `<span style="font-size:27px;font-weight:700;color:#fff;text-shadow:0 3px 12px rgba(0,0,0,0.8);">@kamupersonelrehberi</span>` +
-                `<span style="padding:5px 16px;border:1.5px solid rgba(255,255,255,0.65);border-radius:10px;font-size:20px;font-weight:700;color:#fff;">Takip Et</span>` +
-              `</div>` +
-              `<div style="font-size:24px;font-weight:500;color:rgba(255,255,255,0.88);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:18px;">📢 ${escHtml(capLine)} — Kılavuz açıklamada ↓</div>` +
-              `<div style="display:inline-flex;align-items:center;gap:14px;padding:10px 22px;border-radius:999px;background:rgba(9,9,11,0.62);border:1px solid rgba(255,255,255,0.18);">` +
-                `<span class="ss-eq-bars" id="ss-reels-eq" style="transform:scale(1.65);margin:0 4px;"><span></span><span></span><span></span></span>` +
-                `<span style="font-size:21px;font-weight:600;color:#fff;">♪ Telifsiz Haber Fon Müziği • ${escHtml(moodLbl)}</span>` +
-              `</div>` +
-            `</div>` +
-
-            // Animated Sweeping Gold Progress Bar at Bottom
-            `<div style="position:absolute;left:0;right:0;bottom:0;height:10px;background:rgba(255,255,255,0.16);">` +
-              `<div id="ss-reels-progress-fill" style="height:100%;width:0%;background:linear-gradient(90deg,#F5B82E,#FDE68A);"></div>` +
+            // Clean Sweeping 8px Gold Progress Bar at Bottom (exact match to FFmpeg drawbox)
+            `<div style="position:absolute;left:0;right:0;bottom:0;height:8px;background:rgba(255,255,255,0.12);">` +
+              `<div id="ss-reels-progress-fill" style="height:100%;width:0%;background:#F5B82E;"></div>` +
             `</div>` +
           `</div>` +
         `</div>`;
@@ -2053,12 +2506,22 @@
       line1: l1,
       line2: l2,
       line3: l3,
+      is_upcoming: Boolean(formObj.is_upcoming),
+      application_start_date: formObj.application_start_date || "",
+      start_date_str: formObj.start_date_str || "",
+      line3_upcoming: formObj.line3_upcoming || "",
       meta_items: metaItems,
       source_text: `Kaynak: ${String(formObj.institution_chip || "T.C. Resmi Kaynak").slice(0, 26)}`,
       rows: formObj.rows,
       cta_text: formObj.cta_text,
       photo_url: formObj.photo_url || "",
-      photo_theme: formObj.photo_theme || ""
+      photo_theme: formObj.photo_theme || "",
+      reels_duration_seconds: Math.max(10, Math.min(15, Number(SS.reelsDuration) || 12)),
+      reels_music_id: SS.reelsMusicId || "auto",
+      reels_music_volume: Math.max(0.04, Math.min(0.45, Number(SS.reelsMusicVolume) || 0.16)),
+      reels_voice_enabled: Boolean(SS.reelsVoiceEnabled),
+      reels_voice_id: SS.reelsVoiceId || "tr-TR-AhmetNeural",
+      reels_voice_text: (SS.reelsVoiceText || _buildClientVoiceoverScript(formObj) || "").trim()
     };
     if (formObj.portal_link) payloadJson.portal_link = formObj.portal_link;
     await root.KPRFirebase.patronCallRpc("rpc_patron_social_enqueue", {
@@ -2558,6 +3021,12 @@
     const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = String(v); };
     const durVal = Math.max(10, Math.min(15, Number(SS.config.reels_duration_seconds) || 12));
     SS.reelsDuration = durVal;
+    if (SS.config.reels_music_id) SS.reelsMusicId = SS.config.reels_music_id;
+    if (SS.config.reels_music_volume !== undefined) {
+      SS.reelsMusicVolume = Math.max(0.04, Math.min(0.45, Number(SS.config.reels_music_volume) || 0.16));
+    }
+    if (SS.config.reels_voice_enabled !== undefined) SS.reelsVoiceEnabled = Boolean(SS.config.reels_voice_enabled);
+    if (SS.config.reels_voice_id) SS.reelsVoiceId = SS.config.reels_voice_id;
     setChk("ss-cfg-enabled", SS.config.enabled && !SS.config.emergency_stopped);
     setVal("ss-cfg-mode", SS.config.mode || "hybrid_30m");
     setVal("ss-cfg-wait", SS.config.approval_wait_minutes || 30);
@@ -2592,6 +3061,10 @@
       instagram_dm_cta: Boolean(document.getElementById("ss-cfg-ig-dm-cta")?.checked),
       instagram_reels_publish: Boolean(document.getElementById("ss-cfg-ig-reels")?.checked),
       reels_duration_seconds: Math.max(10, Math.min(15, parseInt(document.getElementById("ss-cfg-reels-dur")?.value || "12", 10) || 12)),
+      reels_music_id: SS.reelsMusicId || "auto",
+      reels_music_volume: Math.max(0.04, Math.min(0.45, Number(SS.reelsMusicVolume) || 0.16)),
+      reels_voice_enabled: Boolean(SS.reelsVoiceEnabled),
+      reels_voice_id: SS.reelsVoiceId || "tr-TR-AhmetNeural",
       facebook_publish: Boolean(document.getElementById("ss-cfg-fb")?.checked),
       threads_publish: Boolean(document.getElementById("ss-cfg-threads")?.checked),
       telegram_channel_publish: Boolean(document.getElementById("ss-cfg-tg-channel")?.checked),
@@ -2789,6 +3262,11 @@
       institution_chip: p.institution_chip || (brand ? brand.short_name : "T.C. Resmi Kaynak"),
       headline: q.title || p.line1 || "T.C. RESMİ KAMU İLANI",
       subheadline: q.subtitle || p.line2 || "PERSONEL ALIMI",
+      line3: p.line3 || "",
+      is_upcoming: Boolean(p.is_upcoming),
+      application_start_date: p.application_start_date || "",
+      start_date_str: p.start_date_str || "",
+      line3_upcoming: p.line3_upcoming || "",
       cta_text: p.cta_text || "Tüm başvuru şartları ve resmi kılavuz bağlantısı açıklamada ↓",
       photo_url: photoUrl,
       photo_theme: photoTheme,
@@ -2798,6 +3276,18 @@
         : SS.form.rows,
       caption: q.caption || ""
     };
+
+    if (p.reels_music_id) SS.reelsMusicId = p.reels_music_id;
+    if (p.reels_music_volume !== undefined) SS.reelsMusicVolume = Number(p.reels_music_volume) || 0.16;
+    if (p.reels_voice_enabled !== undefined) SS.reelsVoiceEnabled = Boolean(p.reels_voice_enabled);
+    if (p.reels_voice_id) SS.reelsVoiceId = p.reels_voice_id;
+    if (p.reels_voice_text) {
+      SS.reelsVoiceText = p.reels_voice_text;
+      SS.reelsVoiceManual = true;
+    } else {
+      SS.reelsVoiceManual = false;
+    }
+    _syncReelsAudioPanelInputs();
 
     setSocialSubTab("studio");
     syncFormToInputs();
@@ -3286,6 +3776,15 @@
     setReelsPreviewDuration,
     toggleReelsMute,
     quickToggleReelsChannel,
+    onReelsAudioSettingChange,
+    onReelsVoiceTextInput,
+    resetReelsVoiceScript,
+    toggleMusicUploadPanel,
+    onMusicFileSelected,
+    saveCustomMusicTrack,
+    deleteCustomMusic,
+    previewCustomMusicTrack,
+    loadCustomMusic,
     previewQueueItem,
     renderLivePreview,
     loadQueue,

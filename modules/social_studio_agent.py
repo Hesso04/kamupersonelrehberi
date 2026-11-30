@@ -94,6 +94,10 @@ def _get_social_config() -> Dict[str, Any]:
         "instagram_dm_cta": False,
         "instagram_reels_publish": False,
         "reels_duration_seconds": 12,
+        "reels_music_id": "auto",
+        "reels_music_volume": 0.16,
+        "reels_voice_enabled": True,
+        "reels_voice_id": "tr-TR-AhmetNeural",
         "facebook_publish": False,
         "threads_publish": False,
         "telegram_channel_publish": True,
@@ -164,9 +168,12 @@ def _ensure_item_on_website(stype: str, sid: str) -> None:
 
         if needs_export:
             print(f"🌐 {stype}#{sid_s} web sitesi JSON verisinde bulunamadı — otomatik web senkronizasyonu başlatılıyor...")
-            from modules.web_exporter import WebExporter
-            WebExporter().export_all()
-            print(f"✅ Web sitesi JSON dosyaları (website/data & docs/data) güncellendi.")
+            from scripts.export_website_data import export_data
+            export_data([
+                ROOT_DIR / "website" / "data" / "jobs.json",
+                ROOT_DIR / "docs" / "data" / "jobs.json",
+            ])
+            print("✅ Web sitesi JSON dosyaları (website/data & docs/data) güncellendi.")
     except Exception as ex:
         print(f"⚠️ Web otomatik senkronizasyon uyarısı ({stype}#{sid_s}): {ex}")
 
@@ -469,6 +476,10 @@ def _render_queue_row_image_if_missing(row: Dict[str, Any]) -> Tuple[Optional[Pa
         "line1": raw_payload.get("line1") or "",
         "line2": raw_payload.get("line2") or "",
         "line3": raw_payload.get("line3") or "",
+        "is_upcoming": bool(raw_payload.get("is_upcoming")),
+        "application_start_date": raw_payload.get("application_start_date") or "",
+        "start_date_str": raw_payload.get("start_date_str") or "",
+        "line3_upcoming": raw_payload.get("line3_upcoming") or "",
         "meta_items": raw_payload.get("meta_items") or [],
         "cue_prefix": raw_payload.get("cue_prefix") or "",
         "cue_highlight": raw_payload.get("cue_highlight") or "",
@@ -871,7 +882,7 @@ def publish_due_posts(queue_id: Optional[int] = None, force: bool = False) -> bo
                 channel_results["instagram"] = {"ok": False, "error": err}
                 errors.append(err)
 
-    # --- KANAL 1B: INSTAGRAM REELS (EKSTRA 10-15 SN TELİFSİZ MÜZİKLİ VİDEO) ---
+    # --- KANAL 1B: INSTAGRAM REELS (EKSTRA 10-15 SN MÜZİK KÜTÜPHANELİ + DOĞAL TÜRKÇE SESLİ VİDEO) ---
     if want_reels:
         ig_token = (os.getenv("INSTAGRAM_ACCESS_TOKEN") or get_system_setting("INSTAGRAM_ACCESS_TOKEN") or "").strip()
         ig_acc = (os.getenv("INSTAGRAM_ACCOUNT_ID") or get_system_setting("INSTAGRAM_ACCOUNT_ID") or "").strip()
@@ -882,19 +893,78 @@ def publish_due_posts(queue_id: Optional[int] = None, force: bool = False) -> bo
         else:
             tmp_mp4 = ROOT_DIR / "website" / "assets" / "img" / "social_queue" / f"_tmp_reels_q{qid}.mp4"
             try:
-                from graphics.html_studio.reels_studio import render_reels_video
+                from graphics.html_studio.reels_studio import (
+                    build_reels_voiceover_script,
+                    render_reels_video,
+                )
+                from graphics.html_studio.renderer import resolve_job_start_state
                 from publishers.meta_helper import MetaHelper
 
-                render_reels_video(
+                rp = raw_payload if isinstance(raw_payload, dict) else {}
+                eff_dur = max(10, min(15, int(rp.get("reels_duration_seconds") or reels_dur or 12)))
+                eff_music_id = str(rp.get("reels_music_id") or cfg.get("reels_music_id") or "auto").strip()
+                eff_music_vol = float(
+                    rp.get("reels_music_volume")
+                    if rp.get("reels_music_volume") is not None
+                    else cfg.get("reels_music_volume", 0.16)
+                )
+                eff_voice_on = (
+                    bool(rp.get("reels_voice_enabled"))
+                    if rp.get("reels_voice_enabled") is not None
+                    else bool(cfg.get("reels_voice_enabled", True))
+                )
+                eff_voice_id = str(rp.get("reels_voice_id") or cfg.get("reels_voice_id") or "tr-TR-AhmetNeural").strip()
+                eff_voice_custom = str(rp.get("reels_voice_text") or "").strip()
+
+                is_news_item = stype in ("news", "raw_news")
+                is_upcoming_item = bool(rp.get("is_upcoming"))
+                start_short_tr = str(rp.get("start_date_str") or "").strip()
+                kpss_free_item = False
+
+                if not is_news_item and stype == "job" and sid:
+                    try:
+                        jobs_all = json.loads((ROOT_DIR / "website" / "data" / "jobs.json").read_text(encoding="utf-8")).get("jobs", [])
+                        j_match = next((j for j in jobs_all if str(j.get("id")) == sid), None)
+                        if j_match:
+                            st_info = resolve_job_start_state(j_match)
+                            is_upcoming_item = st_info["is_upcoming"]
+                            start_short_tr = st_info["start_short_tr"] or start_short_tr
+                            kpss_free_item = bool(j_match.get("inferred_is_kpss_free"))
+                    except Exception:
+                        pass
+
+                vo_script = build_reels_voiceover_script(
+                    title=str(rp.get("headline") or row_dict.get("title") or ""),
+                    subtitle=str(rp.get("line2") or rp.get("subheadline") or row_dict.get("subtitle") or ""),
+                    is_news=is_news_item,
+                    is_upcoming=is_upcoming_item,
+                    start_short_tr=start_short_tr,
+                    kpss_free=kpss_free_item,
+                    custom_text=eff_voice_custom,
+                )
+
+                render_info = render_reels_video(
                     cover_image_path=local_img,
                     output_mp4_path=tmp_mp4,
-                    duration_sec=reels_dur,
-                    is_news=(stype in ("news", "raw_news")),
+                    duration_sec=eff_dur,
+                    is_news=is_news_item,
+                    music_id=eff_music_id,
+                    music_volume=eff_music_vol,
+                    custom_music_url=str(rp.get("reels_music_url") or ""),
+                    custom_music_data_uri=str(rp.get("reels_music_data_uri") or ""),
+                    voiceover_enabled=eff_voice_on,
+                    voiceover_text=vo_script,
+                    voiceover_voice=eff_voice_id,
                 )
+                actual_dur = int(render_info.get("duration_sec") or eff_dur)
                 reels_cdn_url, reels_host = MetaHelper.upload_media_multi_host(tmp_mp4)
                 if not reels_cdn_url:
                     raise RuntimeError(f"Reels video CDN yüklenemedi: {reels_host}")
-                print(f"🎬 #{qid} Reels MP4 ({reels_dur}s) CDN'e yüklendi ({reels_host})")
+                print(
+                    f"🎬 #{qid} Reels MP4 ({actual_dur}s, müzik={render_info.get('music_track')}, "
+                    f"spiker={'✓ ' + str(render_info.get('voiceover_voice')) if render_info.get('voiceover_used') else 'kapalı'}) "
+                    f"CDN'e yüklendi ({reels_host})"
+                )
 
                 reels_caption = caption_raw if want_ig_dm_cta else clean_caption
                 r_rc = requests.post(
@@ -947,12 +1017,15 @@ def publish_due_posts(queue_id: Optional[int] = None, force: bool = False) -> bo
                 channel_results["instagram_reels"] = {
                     "ok": True,
                     "id": reels_post_id,
-                    "duration": reels_dur,
+                    "duration": actual_dur,
+                    "music_track": render_info.get("music_track"),
+                    "voiceover_used": bool(render_info.get("voiceover_used")),
+                    "voiceover_voice": render_info.get("voiceover_voice") or "",
                     "comment_ok": r_cmt_ok,
                 }
                 if not ig_post_id:
                     ig_post_id = reels_post_id
-                print(f"🎬 #{qid} Instagram Reels ({reels_dur}s) yayınlandı (ID: {reels_post_id})")
+                print(f"🎬 #{qid} Instagram Reels ({actual_dur}s) yayınlandı (ID: {reels_post_id})")
             except Exception as re_err:
                 err = f"REELS: {str(re_err)[:140]}"
                 channel_results["instagram_reels"] = {"ok": False, "error": err}
