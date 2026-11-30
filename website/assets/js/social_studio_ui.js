@@ -39,6 +39,8 @@
       instagram_publish: true,
       instagram_first_comment: true,
       instagram_dm_cta: false,
+      instagram_reels_publish: false,
+      reels_duration_seconds: 12,
       facebook_publish: false,
       threads_publish: false,
       telegram_channel_publish: true,
@@ -296,11 +298,40 @@
 
       SS.initialized = true;
       populateSelectors();
-      if (SS.jobs.length) {
+      // Telegram "Panelde Aç & Yayınla" derin bağlantısı (?pick=job:1751 veya ?pick=news:slug)
+      let pickedFromUrl = false;
+      try {
+        const pickParam = new URLSearchParams(window.location.search).get("pick") || "";
+        if (pickParam && pickParam.includes(":")) {
+          const [pTyp, ...pRest] = pickParam.split(":");
+          const pId = pRest.join(":");
+          if (pTyp === "job") {
+            const jf = SS.jobs.find((j) => String(j.id) === pId);
+            if (jf) {
+              applyJobToStudio(jf);
+              const candSel = document.getElementById("ss-candidate-sel");
+              if (candSel) candSel.value = "job:" + jf.id;
+              pickedFromUrl = true;
+              toast("🤖 Telegram önerisi stüdyoya yüklendi — tek tıkla yayınlayabilirsiniz ✓");
+            }
+          } else if (pTyp === "news") {
+            const nf = SS.news.find((n) => String(n.slug || n.id) === pId);
+            if (nf) {
+              applyNewsToStudio(nf, false);
+              const candSel = document.getElementById("ss-candidate-sel");
+              if (candSel) candSel.value = "news:" + (nf.slug || nf.id);
+              pickedFromUrl = true;
+              toast("🤖 Telegram haber önerisi stüdyoya yüklendi ✓");
+            }
+          }
+        }
+      } catch (_) {}
+
+      if (!pickedFromUrl && SS.jobs.length) {
         applyJobToStudio(SS.jobs[0]);
         const candSel = document.getElementById("ss-candidate-sel");
         if (candSel) candSel.value = "job:" + SS.jobs[0].id;
-      } else {
+      } else if (!pickedFromUrl) {
         syncFormToInputs();
         renderLivePreview();
       }
@@ -1056,7 +1087,10 @@
         else { lines.push(cur); cur = w; if (lines.length === 2) break; }
       }
       if (cur) lines.push(cur);
-      while (lines.length < 3) lines.push(lines.length === 1 ? "RESMİ DUYURU" : "YAYIMLANDI");
+      const joined = lines.join(" ");
+      const endsAction = /(BAŞLADI|AÇILDI|YAYIMLANDI|AÇIKLANDI|NETLEŞTİ|DUYURULDU|ERTELENDİ|TAMAMLANDI|PLANLANIYOR)$/.test(joined);
+      if (lines.length === 2 && endsAction) return [lines[0].slice(0, 28), lines[1].slice(0, 28), ""];
+      while (lines.length < 3) lines.push(lines.length === 1 ? "RESMİ DUYURU" : "DETAYLAR AÇIKLAMADA");
       return [lines[0].slice(0, 28), lines[1].slice(0, 28), lines[2].slice(0, 28)];
     }
     const m = sub.match(/^(.+?)\s+(BAŞLADI!?|AÇILDI!?|YAYIMLANDI!?|YAPILACAK!?)$/);
@@ -1950,6 +1984,7 @@
       if (sbBadge) sbBadge.textContent = "AKTİF";
       const chList = [];
       if (SS.config.instagram_publish !== false) chList.push("Instagram");
+      if (SS.config.instagram_reels_publish) chList.push(`Reels (${SS.config.reels_duration_seconds || 12}s)`);
       if (SS.config.facebook_publish) chList.push("Facebook");
       if (SS.config.threads_publish) chList.push("Threads");
       if (SS.config.telegram_channel_publish !== false) chList.push("Telegram");
@@ -1969,6 +2004,8 @@
     setChk("ss-cfg-ig", SS.config.instagram_publish !== false);
     setChk("ss-cfg-ig-comment", SS.config.instagram_first_comment !== false);
     setChk("ss-cfg-ig-dm-cta", Boolean(SS.config.instagram_dm_cta));
+    setChk("ss-cfg-ig-reels", Boolean(SS.config.instagram_reels_publish));
+    setVal("ss-cfg-reels-dur", Math.max(10, Math.min(15, Number(SS.config.reels_duration_seconds) || 12)));
     setChk("ss-cfg-fb", Boolean(SS.config.facebook_publish));
     setChk("ss-cfg-threads", Boolean(SS.config.threads_publish));
     setChk("ss-cfg-tg-channel", SS.config.telegram_channel_publish !== false);
@@ -1991,6 +2028,8 @@
       instagram_publish: Boolean(document.getElementById("ss-cfg-ig")?.checked),
       instagram_first_comment: Boolean(document.getElementById("ss-cfg-ig-comment")?.checked),
       instagram_dm_cta: Boolean(document.getElementById("ss-cfg-ig-dm-cta")?.checked),
+      instagram_reels_publish: Boolean(document.getElementById("ss-cfg-ig-reels")?.checked),
+      reels_duration_seconds: Math.max(10, Math.min(15, parseInt(document.getElementById("ss-cfg-reels-dur")?.value || "12", 10) || 12)),
       facebook_publish: Boolean(document.getElementById("ss-cfg-fb")?.checked),
       threads_publish: Boolean(document.getElementById("ss-cfg-threads")?.checked),
       telegram_channel_publish: Boolean(document.getElementById("ss-cfg-tg-channel")?.checked),
@@ -2088,6 +2127,8 @@
     const parts = [];
     if (q.instagram_media_id || ch.instagram?.ok) parts.push('<span class="badge badge-ok" style="font-size:10px;padding:1px 6px;">IG ✓</span>');
     else if (ch.instagram && ch.instagram.ok === false) parts.push('<span class="badge badge-err" style="font-size:10px;padding:1px 6px;">IG ✕</span>');
+    if (ch.instagram_reels?.ok) parts.push('<span class="badge badge-ok" style="font-size:10px;padding:1px 6px;">REELS ✓</span>');
+    else if (ch.instagram_reels && ch.instagram_reels.ok === false) parts.push('<span class="badge badge-err" style="font-size:10px;padding:1px 6px;">REELS ✕</span>');
     if (q.facebook_post_id || ch.facebook?.ok) parts.push('<span class="badge badge-ok" style="font-size:10px;padding:1px 6px;">FB ✓</span>');
     else if (ch.facebook && ch.facebook.ok === false) parts.push('<span class="badge badge-err" style="font-size:10px;padding:1px 6px;">FB ✕</span>');
     if (ch.threads?.ok) parts.push('<span class="badge badge-ok" style="font-size:10px;padding:1px 6px;">TH ✓</span>');

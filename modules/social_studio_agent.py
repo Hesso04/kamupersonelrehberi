@@ -92,6 +92,8 @@ def _get_social_config() -> Dict[str, Any]:
         "instagram_publish": True,
         "instagram_first_comment": True,
         "instagram_dm_cta": False,
+        "instagram_reels_publish": False,
+        "reels_duration_seconds": 12,
         "facebook_publish": False,
         "threads_publish": False,
         "telegram_channel_publish": True,
@@ -771,12 +773,14 @@ def publish_due_posts(queue_id: Optional[int] = None, force: bool = False) -> bo
     want_ig = cfg.get("instagram_publish", True) is not False
     want_ig_comment = cfg.get("instagram_first_comment", True) is not False
     want_ig_dm_cta = bool(cfg.get("instagram_dm_cta", False))
+    want_reels = bool(cfg.get("instagram_reels_publish", False))
+    reels_dur = max(10, min(15, int(cfg.get("reels_duration_seconds") or 12)))
     want_fb = bool(cfg.get("facebook_publish", False))
     want_threads = bool(cfg.get("threads_publish", False))
     want_tg = cfg.get("telegram_channel_publish", True) is not False
 
-    if not (want_ig or want_fb or want_threads or want_tg):
-        msg = "Hiçbir yayın kanalı (Instagram / Facebook / Threads / Telegram) aktif değil."
+    if not (want_ig or want_reels or want_fb or want_threads or want_tg):
+        msg = "Hiçbir yayın kanalı (Instagram / Reels / Facebook / Threads / Telegram) aktif değil."
         print(f"⚠️ #{qid}: {msg}")
         return False
 
@@ -866,6 +870,99 @@ def publish_due_posts(queue_id: Optional[int] = None, force: bool = False) -> bo
                 err = f"IG: {str(ie)[:140]}"
                 channel_results["instagram"] = {"ok": False, "error": err}
                 errors.append(err)
+
+    # --- KANAL 1B: INSTAGRAM REELS (EKSTRA 10-15 SN TELİFSİZ MÜZİKLİ VİDEO) ---
+    if want_reels:
+        ig_token = (os.getenv("INSTAGRAM_ACCESS_TOKEN") or get_system_setting("INSTAGRAM_ACCESS_TOKEN") or "").strip()
+        ig_acc = (os.getenv("INSTAGRAM_ACCOUNT_ID") or get_system_setting("INSTAGRAM_ACCOUNT_ID") or "").strip()
+        if not ig_token or not ig_acc:
+            err = "REELS token/ID eksik"
+            channel_results["instagram_reels"] = {"ok": False, "error": err}
+            errors.append(err)
+        else:
+            tmp_mp4 = ROOT_DIR / "website" / "assets" / "img" / "social_queue" / f"_tmp_reels_q{qid}.mp4"
+            try:
+                from graphics.html_studio.reels_studio import render_reels_video
+                from publishers.meta_helper import MetaHelper
+
+                render_reels_video(
+                    cover_image_path=local_img,
+                    output_mp4_path=tmp_mp4,
+                    duration_sec=reels_dur,
+                    is_news=(stype in ("news", "raw_news")),
+                )
+                reels_cdn_url, reels_host = MetaHelper.upload_media_multi_host(tmp_mp4)
+                if not reels_cdn_url:
+                    raise RuntimeError(f"Reels video CDN yüklenemedi: {reels_host}")
+                print(f"🎬 #{qid} Reels MP4 ({reels_dur}s) CDN'e yüklendi ({reels_host})")
+
+                reels_caption = caption_raw if want_ig_dm_cta else clean_caption
+                r_rc = requests.post(
+                    f"https://graph.facebook.com/v19.0/{ig_acc}/media",
+                    data={
+                        "media_type": "REELS",
+                        "video_url": reels_cdn_url,
+                        "caption": reels_caption,
+                        "share_to_feed": "true",
+                        "access_token": ig_token,
+                    },
+                    timeout=45,
+                )
+                if r_rc.status_code not in (200, 201):
+                    raise RuntimeError(f"Container HTTP {r_rc.status_code}: {r_rc.text[:140]}")
+                rcid = r_rc.json().get("id")
+                if not rcid:
+                    raise RuntimeError(f"Reels creation_id alınamadı: {r_rc.text[:120]}")
+
+                ok_rw, rw_msg = _wait_ig_container(rcid, ig_token, max_attempts=30)
+                if not ok_rw:
+                    raise RuntimeError(rw_msg)
+
+                r_rp = requests.post(
+                    f"https://graph.facebook.com/v19.0/{ig_acc}/media_publish",
+                    data={"creation_id": rcid, "access_token": ig_token},
+                    timeout=30,
+                )
+                if r_rp.status_code not in (200, 201):
+                    raise RuntimeError(f"Publish HTTP {r_rp.status_code}: {r_rp.text[:140]}")
+
+                reels_post_id = str(r_rp.json().get("id") or "")
+                r_cmt_ok = False
+                if want_ig_comment and reels_post_id:
+                    try:
+                        r_first_cmt = (
+                            f"📌 {row_dict['title']} — Resmi Kılavuz ve Başvuru Bağlantısı:\n"
+                            f"👉 {portal_link}"
+                        )
+                        if want_ig_dm_cta:
+                            r_first_cmt += "\n\n💬 Yoruma KILAVUZ veya LİNK yazarak da bağlantıyı anında alabilirsiniz."
+                        rcm2 = requests.post(
+                            f"https://graph.facebook.com/v19.0/{reels_post_id}/comments",
+                            data={"message": r_first_cmt, "access_token": ig_token},
+                            timeout=15,
+                        )
+                        r_cmt_ok = rcm2.status_code in (200, 201)
+                    except Exception:
+                        pass
+                channel_results["instagram_reels"] = {
+                    "ok": True,
+                    "id": reels_post_id,
+                    "duration": reels_dur,
+                    "comment_ok": r_cmt_ok,
+                }
+                if not ig_post_id:
+                    ig_post_id = reels_post_id
+                print(f"🎬 #{qid} Instagram Reels ({reels_dur}s) yayınlandı (ID: {reels_post_id})")
+            except Exception as re_err:
+                err = f"REELS: {str(re_err)[:140]}"
+                channel_results["instagram_reels"] = {"ok": False, "error": err}
+                errors.append(err)
+            finally:
+                try:
+                    if tmp_mp4.exists():
+                        tmp_mp4.unlink()
+                except Exception:
+                    pass
 
     # --- KANAL 2: FACEBOOK SAYFASI (EŞ ZAMANLI, DM İBARESİ YOK) ---
     if want_fb:
@@ -1023,6 +1120,20 @@ def publish_due_posts(queue_id: Optional[int] = None, force: bool = False) -> bo
             },
         )
     print(f"{'🚀' if any_ok else '❌'} #{qid} tamamlandı -> status={final_status} | kanallar={list(channel_results.keys())}")
+
+    # Yayın sonrası Admin Telegram sohbetine anlık Story Link Kiti bildirimi
+    if any_ok and cfg.get("telegram_preview", True) is not False:
+        try:
+            from modules.telegram_patron_bot import send_post_publish_story_kit
+            send_post_publish_story_kit(
+                queue_id=qid,
+                title=str(row_dict.get("title") or "Kamu Duyurusu"),
+                portal_link=portal_link,
+                channel_results=channel_results,
+            )
+        except Exception as sk_err:
+            print(f"⚠️ Story Kiti bildirim uyarısı: {sk_err}")
+
     return any_ok
 
 

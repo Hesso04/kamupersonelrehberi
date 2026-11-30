@@ -345,8 +345,15 @@ def _split_headline_3_lines(text: str, max_chars_per_line: int = 22) -> Tuple[st
     if rem and len(lines) == 3:
         lines[2] = _trunc(f"{lines[2]} {' '.join(rem)}", max_chars_per_line + 4)
 
-    while len(lines) < 3:
-        lines.append("DETAYLAR AÇIKLAMADA" if len(lines) == 2 else "RESMİ DUYURU")
+    # Başlık zaten aksiyon fiiliyle bitiyorsa (BAŞLADI, AÇILDI, YAYIMLANDI vb.) gereksiz 3. satır ekleme
+    action_endings = ("BAŞLADI", "AÇILDI", "YAYIMLANDI", "AÇIKLANDI", "NETLEŞTİ", "DUYURULDU", "ERTELENDİ", "TAMAMLANDI", "PLANLANIYOR")
+    full_joined = " ".join(lines).strip()
+    if len(lines) == 2:
+        if any(full_joined.endswith(a) for a in action_endings):
+            return (lines[0], lines[1], "")
+        lines.append("DETAYLAR AÇIKLAMADA")
+    elif len(lines) == 1:
+        lines.extend(["RESMİ DUYURU", ""])
     return (lines[0], lines[1], lines[2])
 
 
