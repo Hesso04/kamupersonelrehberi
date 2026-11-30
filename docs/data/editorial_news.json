@@ -1,7 +1,7 @@
 {
   "meta": {
-    "generated_at": "2026-11-30T00:32:15.946670+00:00",
-    "total_approved": 18,
+    "generated_at": "2026-11-30T00:41:00.988056+00:00",
+    "total_approved": 17,
     "total_rejected": 0
   },
   "articles": [
@@ -45,27 +45,6 @@
       "cover_credit": "Kamu Personel Rehberi Stok Görsel Kütüphanesi — RESMİ GÜNDEM",
       "generated_by": "nvidia_nemotron_550b_agent",
       "word_count": 423,
-      "reading_time_min": 2
-    },
-    {
-      "id": 579,
-      "slug": "zabita-komiserligi-icin-sadece-zabita-memuru-kadrosu-sayilir",
-      "headline": "Zabıta komiserliği için sadece zabıta memuru kadrosu sayılır",
-      "institution": "memurlar.net",
-      "category": "ATAMA_KADRO",
-      "category_label": "YEREL YÖNETİM",
-      "publish_date": "2026-11-28T19:23:28.441824",
-      "publish_date_formatted": "28 Kasım 2026",
-      "source_name": "memurlar.net Kamu Gündemi",
-      "source_url": "https://www.memurlar.net/haber/1185167/jandarma-hizmeti-suresi-zabita-komiserliginde-sayilir-mi.html",
-      "meta_description": "Çevre, Şehircilik ve İklim Değişikliği Bakanlığı Yerel Yönetimler Genel Müdürlüğü, zabıta komiserliği görevde yükselme sınavına başvuru şartları konusunda kes",
-      "excerpt": "Çevre, Şehircilik ve İklim Değişikliği Bakanlığı Yerel Yönetimler Genel Müdürlüğü, zabıta komiserliği görevde yükselme sınavına başvuru şartları konusunda kesin bir yorum getirdi. Buna göre komiserlik için aranan asgari ",
-      "body_html": "<h2>Bakanlık netleştirdi: Jandarma ve memur kadrosu süreleri komiserlik şartına yazılmaz</h2>\n<p>Çevre, Şehircilik ve İklim Değişikliği Bakanlığı Yerel Yönetimler Genel Müdürlüğü, zabıta komiserliği görevde yükselme sınavına başvuru şartları konusunda kesin bir yorum getirdi. Buna göre komiserlik için aranan asgari dört yıllık hizmet süresi, yalnızca zabıta memuru kadrosunda geçirilmiş olmalıdır. Jandarmada uzman çavuşluk veya belediyelerdeki diğer memurluk kadrolarında geçen süreler bu şartı karşılamak için hesaba katılmamaktadır.</p>\n\n<h2>Somut başvuru üzerine verilen kararda detaylar netleşti</h2>\n<p>Konu, bir belediye başkanlığının Bakanlığa yönelttiği soru üzerine gündeme geldi. İlgili kişi lise mezunu olup, 2 Aralık 2015 ile 31 Aralık 2023 tarihleri arasında Jandarma Genel Komutanlığında uzman onbaşı ve uzman çavuş olarak görev yapmıştı. Ardından 4 Ocak 2024'te belediyede memur kadrosuna, 8 Şubat 2024'ten itibaren ise zabıta memuru kadrosuna atanmıştı. Belediye, bu kişinin jandarma ve ilk memur kadrosu sürelerini de hesaba katarak komiserlik sınavına başvurup başvuramayacağını sormuştu.</p>\n\n<h2>Yönetmelik maddeleri ve Genelge yorumu nasıl yapıldı?</h2>\n<p>Bakanlık, kararının dayanağını 11 Nisan 2007 tarihli ve 26490 sayılı Resmi Gazete'de yayımlanan Belediye Zabıta Yönetmeliği'nin 17'nci maddesinde buldu. Değerlendirme sürecinde öne çıkan hukuki gerekçeler şöyledir:</p>\n<ul>\n    <li><strong>17. Madde 1. Fıkra (c) Bendi:</strong> Lise mezunları için zabıta komiserliği şartı olarak \"zabıta memuru kadrosunda dört yıl çalışmış olmak\" kesin olarak öngörülmüştür.</li>\n    <li><strong>17. Madde 2. Fıkra ve 657 Sayılı Kanun 68/B Maddesi:</strong> Diğer kurumlardaki hizmetlerin dikkate alınabilmesi hükmü, yönetmelikteki (c) bendiyle öngörülen \"dört yıllık zabıta memuru kadrosu\" şartını ortadan kaldırmaz.</li>\n    <li><strong>17. Madde 3. Fıkra:</strong> Aranan sürenin en az iki yılının zabıta teşkilatında geçirilmesi şartı, bu sürenin zabıta hizmetine özgü olduğunu kanıtlar.</li>\n    <li><strong>2024/7 Sayılı Cumhurbaşkanlığı Genelgesi:</strong> 68/B maddesiyle atamanın yalnızca yönetici kadrolarına (şef dahil) yapıldığı, zabıta komiseri kadrosunun ise yönetici kadrolar arasında yer almadığı vurgulanmıştır.</li>\n</ul>\n\n<h2>Sonuç: Dört yıl şartı kadroya özel, geçmiş hizmetler sayılmaz</h2>\n<p>Yerel Yönetimler Genel Müdürlüğü'nün 23 Kasım 2026 tarihli ve E-53773008-622.02-17361867 sayılı görüşüne göre; ilgilinin Jandarma Genel Komutanlığında uzman çavuş olarak geçirdiği süre ile belediyede memur kadrosunda geçirdiği süre, zabıta komiserliği için aranan \"dört yıllık zabıta memuru kadrosunda çalışma\" şartını karşılamaz. İlgili kişi, zabıta memuru kadrosunda dört yıl süresini tamamladığında görevde yükselme sınavına başvuru hakkı kazanacaktır.</p>",
-      "cover_image": "/assets/img/covers/zabita-komiserligi-icin-sadece-zabita-memuru-kadrosu-sayilir.webp",
-      "cover_alt": "Zabıta komiserliği için sadece zabıta memuru kadrosu sayılır — memurlar.net",
-      "cover_credit": "Kamu Personel Rehberi Stok Görsel Kütüphanesi — YEREL YÖNETİM",
-      "generated_by": "nvidia_nemotron_550b_agent",
-      "word_count": 331,
       "reading_time_min": 2
     },
     {
