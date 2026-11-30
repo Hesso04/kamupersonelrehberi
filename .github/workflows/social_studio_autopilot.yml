@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
     inputs:
       action:
-        description: 'Çalışma Modu (prepare / publish / comments / render_samples / digest / bot_poll)'
+        description: 'Çalışma Modu (prepare / publish / comments / render_samples / digest / bot_poll / setup_commands)'
         required: true
         default: 'prepare'
         type: choice
@@ -22,6 +22,7 @@ on:
           - render_samples
           - digest
           - bot_poll
+          - setup_commands
       source_type:
         description: 'İçerik Türü (auto / job / news / raw_news)'
         required: false
@@ -74,7 +75,7 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
-          if [ "$ACTION_INPUT" != "comments" ] && [ "$ACTION_INPUT" != "digest" ] && [ "$ACTION_INPUT" != "bot_poll" ]; then
+          if [ "$ACTION_INPUT" != "comments" ] && [ "$ACTION_INPUT" != "digest" ] && [ "$ACTION_INPUT" != "bot_poll" ] && [ "$ACTION_INPUT" != "setup_commands" ]; then
             sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
             pip install playwright
             python -m playwright install --with-deps chromium
@@ -129,6 +130,8 @@ jobs:
             python modules/telegram_patron_bot.py --mode digest
           elif [ "$MODE" = "bot_poll" ]; then
             python modules/telegram_patron_bot.py --mode poll
+          elif [ "$MODE" = "setup_commands" ]; then
+            python modules/telegram_patron_bot.py --mode setup-commands
           elif [ "$MODE" = "prepare" ]; then
             python modules/telegram_patron_bot.py --mode poll || true
             python modules/social_studio_agent.py --mode prepare --source-type "$SOURCE_TYPE_INPUT" --source-id "$SOURCE_ID_INPUT" $FORCE_FLAG

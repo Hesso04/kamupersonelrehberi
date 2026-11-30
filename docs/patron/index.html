@@ -296,6 +296,214 @@
     input[type="checkbox"].toggle:checked { background: #FAFAFA; }
     input[type="checkbox"].toggle:checked::after { background: #09090B; transform: translateX(16px); }
 
+    /* Input / Grid overflow safety */
+    .input, .select, .textarea { min-width: 0; }
+    .card { min-width: 0; max-width: 100%; }
+
+    /* Social Studio Responsive Grids & Sub-Tabs */
+    .ss-grid-2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+    .ss-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .ss-studio-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(300px, 0.92fr);
+      gap: 16px;
+      margin-bottom: 16px;
+      align-items: start;
+    }
+    .ss-switch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .ss-table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .ss-table-wrap .tbl { min-width: 620px; }
+    .cmd-custom-grid {
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: minmax(200px, 1.5fr) minmax(140px, 0.7fr) auto;
+      gap: 8px;
+      align-items: center;
+    }
+    .ss-row-edit-line {
+      display: grid;
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    /* Social Sub-Navigation */
+    .ss-subnav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      margin-bottom: 14px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .ss-subnav::-webkit-scrollbar { display: none; }
+    .ss-subtab-btn {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-2);
+      border: 1px solid transparent;
+      background: transparent;
+      white-space: nowrap;
+      transition: background 140ms, color 140ms, border-color 140ms;
+    }
+    .ss-subtab-btn:hover { background: var(--surface-2); color: var(--text); }
+    .ss-subtab-btn.active {
+      background: #FAFAFA;
+      color: #09090B;
+      font-weight: 600;
+      border-color: #FAFAFA;
+    }
+    .ss-subtab-badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 99px;
+      background: var(--surface-2);
+      color: var(--text-2);
+      border: 1px solid var(--border);
+    }
+    .ss-subtab-btn.active .ss-subtab-badge {
+      background: #18181B;
+      color: #FAFAFA;
+      border-color: #27272A;
+    }
+    .ss-subpane { display: none; }
+    .ss-subpane.active { display: block; }
+
+    /* Studio Summary Strip */
+    .ss-studio-summary {
+      padding: 11px 15px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Preview Mode Segmented Control & Reels Transport */
+    .ss-seg-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 3px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    .ss-seg-btn {
+      padding: 5px 11px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-2);
+      white-space: nowrap;
+      transition: background 140ms, color 140ms;
+    }
+    .ss-seg-btn:hover { color: var(--text); }
+    .ss-seg-btn.active { background: #FAFAFA; color: #09090B; }
+
+    .ss-reels-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 9px 11px;
+      margin-bottom: 10px;
+      border-radius: 9px;
+      background: linear-gradient(180deg, rgba(245,184,46,0.08), rgba(24,24,27,0.92));
+      border: 1px solid rgba(245,184,46,0.28);
+    }
+    .ss-reels-bar.visible { display: flex; }
+    .ss-dur-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--bg);
+      padding: 2px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+    .ss-dur-pill {
+      padding: 3px 8px;
+      border-radius: 5px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-2);
+      transition: all 120ms;
+    }
+    .ss-dur-pill:hover { color: var(--text); }
+    .ss-dur-pill.active { background: #F5B82E; color: #09090B; }
+
+    /* Publish Readiness & Channel Chips */
+    .ss-readiness-box {
+      padding: 12px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+    .ss-ch-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 9px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-3);
+      white-space: nowrap;
+      transition: all 140ms;
+    }
+    .ss-ch-chip.on {
+      color: #86EFAC;
+      border-color: rgba(34,197,94,0.35);
+      background: rgba(34,197,94,0.1);
+    }
+    .ss-ch-chip.reels-on {
+      color: #FDE047;
+      border-color: rgba(245,184,46,0.5);
+      background: rgba(245,184,46,0.14);
+    }
+    .ss-ch-chip.clickable { cursor: pointer; }
+    .ss-ch-chip.clickable:hover { border-color: #F5B82E; color: #FAFAFA; }
+
+    /* Reels Equalizer Bars */
+    @keyframes kprEqBar {
+      0%, 100% { transform: scaleY(0.3); }
+      50% { transform: scaleY(1); }
+    }
+    .ss-eq-bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; }
+    .ss-eq-bars span {
+      width: 3px; height: 100%; background: #F5B82E; border-radius: 2px;
+      transform-origin: bottom; transform: scaleY(0.35);
+    }
+    .ss-eq-bars.playing span:nth-child(1) { animation: kprEqBar 0.55s ease-in-out infinite; }
+    .ss-eq-bars.playing span:nth-child(2) { animation: kprEqBar 0.42s ease-in-out 0.12s infinite; }
+    .ss-eq-bars.playing span:nth-child(3) { animation: kprEqBar 0.62s ease-in-out 0.24s infinite; }
+
     /* Toast */
     #toast {
       position: fixed; right: 20px; bottom: 20px; z-index: 9999;
@@ -303,13 +511,80 @@
       padding: 10px 16px; border-radius: 6px; display: none; box-shadow: 0 10px 30px rgba(0,0,0,0.4);
     }
 
+    @media (max-width: 1040px) {
+      .ss-studio-grid { grid-template-columns: 1fr; }
+    }
+
     @media (max-width: 860px) {
+      html, body { height: auto !important; min-height: 100%; overflow-x: hidden; }
       body { flex-direction: column; }
-      .sidebar { width: 100%; height: auto; position: relative; }
-      .sb-nav { flex-direction: row; overflow-x: auto; padding: 8px; }
+      .sidebar {
+        width: 100%;
+        height: auto;
+        position: sticky;
+        top: 0;
+        z-index: 60;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        background: rgba(17, 17, 19, 0.96);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+      }
+      .sb-head { padding: 10px 14px; }
+      .sb-nav {
+        flex-direction: row;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        gap: 6px;
+        padding: 8px 10px;
+        scrollbar-width: none;
+      }
+      .sb-nav::-webkit-scrollbar { display: none; }
       .sb-group, .sb-foot { display: none; }
-      .nav-item { width: auto; white-space: nowrap; }
-      .workspace { padding: 16px 14px 48px 14px; }
+      .nav-item {
+        width: auto;
+        flex-shrink: 0;
+        padding: 7px 12px;
+        font-size: 12.5px;
+        border: 1px solid var(--border);
+        background: var(--bg);
+        white-space: nowrap;
+        gap: 6px;
+      }
+      .nav-item.active { background: #FAFAFA; color: #09090B; border-color: #FAFAFA; }
+      .nav-item.active .nav-count { color: #3F3F46; }
+      .workspace {
+        padding: 14px 12px 64px 12px;
+        overflow: visible !important;
+        height: auto !important;
+        width: 100%;
+      }
+      .card { padding: 14px 12px; }
+      .ws-h1 { font-size: 17px; }
+      .kpi-grid, #ss-kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px !important; }
+      .kpi { padding: 12px; min-width: 0; }
+      .kpi-val { font-size: 20px; }
+      .ss-subnav { padding: 5px; gap: 5px; }
+      .ss-subtab-btn { padding: 7px 11px; font-size: 12.5px; }
+      .cmd-custom-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .ss-grid-2, .ss-grid-3, .ss-switch-grid { grid-template-columns: 1fr !important; }
+      .btn-white, .btn-outline {
+        white-space: normal;
+        text-align: center;
+        height: auto;
+        min-height: 34px;
+        padding: 6px 11px;
+        line-height: 1.3;
+      }
+      .btn-sm { min-height: 30px; padding: 5px 10px; }
+      .ss-seg-toggle { width: 100%; }
+      .ss-seg-btn { flex: 1; text-align: center; }
+      .chat-box { height: 460px; }
+      .msg { max-width: 94%; }
+      #toast { left: 12px; right: 12px; bottom: 14px; text-align: center; }
     }
   </style>
 </head>
@@ -441,10 +716,12 @@
 
         <div class="card">
           <div class="card-head"><div class="card-title">En Çok İlgi Gören Sayfa &amp; İlanlar</div></div>
-          <table class="tbl">
-            <thead><tr><th>Sayfa / İlan</th><th>Tür</th><th style="text-align:right;">Görüntüleme</th></tr></thead>
-            <tbody id="top-pages-tbody"><tr><td colspan="3" style="color:var(--text-3);">Yükleniyor...</td></tr></tbody>
-          </table>
+          <div class="ss-table-wrap">
+            <table class="tbl">
+              <thead><tr><th>Sayfa / İlan</th><th>Tür</th><th style="text-align:right;">Görüntüleme</th></tr></thead>
+              <tbody id="top-pages-tbody"><tr><td colspan="3" style="color:var(--text-3);">Yükleniyor...</td></tr></tbody>
+            </table>
+          </div>
         </div>
       </div>
     </section>
@@ -548,7 +825,7 @@
         </div>
 
         <!-- Özel AI Haber Yazdır -->
-        <div style="padding-top:14px;border-top:1px solid var(--border);display:grid;grid-template-columns:minmax(220px,1.5fr) minmax(150px,0.7fr) auto;gap:8px;align-items:center;">
+        <div class="cmd-custom-grid">
           <input type="text" id="custom-topic-inp" class="input" placeholder="NVIDIA Nemotron-550B'ye özel haber/rehber konusu yazdır (örn: 2026 KPSS Tercih Takvimi)...">
           <select id="custom-cat-sel" class="select">
             <option value="RESMI_HABER">Resmi Gündem</option>
@@ -745,7 +1022,7 @@
               <option value="nvidia/nemotron-3.5-super-vl-120b-a12b">nvidia/nemotron-3.5-super-vl-120b-a12b (Hızlı)</option>
             </select>
           </div>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div class="ss-grid-2">
             <div class="field"><label for="cfg-min-words">Min. Kelime Eşiği</label><input type="number" id="cfg-min-words" class="input" value="200"></div>
             <div class="field"><label for="cfg-max-art">Çalışma Başı Max Haber</label><input type="number" id="cfg-max-art" class="input" value="35"></div>
           </div>
@@ -945,501 +1222,589 @@
       </div>
     </section>
 
-    <!-- 8. SOSYAL MEDYA STÜDYOSU & KOMUTA MERKEZİ v3.0 -->
+    <!-- 8. SOSYAL MEDYA STÜDYOSU & KOMUTA MERKEZİ v4.1 -->
     <section class="tab-pane" id="tab-social">
       <!-- Firebase Yönetici Bağlantı Şeridi -->
-      <div class="card" id="ss-fb-auth-bar" style="margin-bottom:14px;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+      <div class="card" id="ss-fb-auth-bar" style="margin-bottom:12px;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
         <div style="font-size:12.5px;color:var(--text-2);" id="ss-fb-auth-text">Yönetici Firebase bağlantısı kontrol ediliyor...</div>
         <button class="btn-white btn-sm" id="ss-fb-auth-btn" onclick="patronConnectFirebaseAdmin()">Yönetici Google Hesabıyla Bağlan</button>
       </div>
 
-      <!-- 1. ACİL DURDURMA (KILL SWITCH) & ÇOK KANALLI OTOPİLOT KONTROLÜ -->
-      <div class="card" id="ss-killswitch-card" style="margin-bottom:16px;border-width:1.5px;">
-        <div class="card-head">
-          <div>
-            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:4px;">
-              <div class="card-title">Çok Kanallı Otopilot &amp; Acil Durdurma Merkezi</div>
-              <span class="badge badge-warn" id="ss-autopilot-pill">Durum yükleniyor...</span>
+      <!-- 4 ALT SEKME ÇUBUĞU -->
+      <nav class="ss-subnav" aria-label="Sosyal Medya Stüdyosu Alt Sekmeleri">
+        <button type="button" class="ss-subtab-btn active" data-ss-sub="studio" onclick="window.KPRSocialStudio?.setSocialSubTab('studio')">
+          <span>🎨 Stüdyo &amp; Önizleme</span>
+          <span class="ss-subtab-badge" id="ss-sub-badge-queue">0</span>
+        </button>
+        <button type="button" class="ss-subtab-btn" data-ss-sub="pool" onclick="window.KPRSocialStudio?.setSocialSubTab('pool')">
+          <span>📋 İlan &amp; Haber Havuzu</span>
+          <span class="ss-subtab-badge" id="ss-sub-badge-pool">0</span>
+        </button>
+        <button type="button" class="ss-subtab-btn" data-ss-sub="ops" onclick="window.KPRSocialStudio?.setSocialSubTab('ops')">
+          <span>⚙️ Otopilot &amp; Komuta</span>
+          <span class="ss-subtab-badge" id="ss-sub-badge-ops">—</span>
+        </button>
+        <button type="button" class="ss-subtab-btn" data-ss-sub="vault" onclick="window.KPRSocialStudio?.setSocialSubTab('vault')">
+          <span>🔐 Anahtar Kasası &amp; Manuel İlan</span>
+        </button>
+      </nav>
+
+      <!-- ================================================================
+           ALT SEKME 1: STÜDYO & ÖNİZLEME + ONAY KUYRUĞU (VARSAYILAN AKTİF)
+           ================================================================ -->
+      <div class="ss-subpane active" data-ss-subpane="studio">
+        <!-- Kompakt Otopilot Özet Şeridi -->
+        <div class="card ss-studio-summary">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0;">
+            <span class="badge badge-warn" id="ss-studio-ap-pill">Otopilot kontrol ediliyor...</span>
+            <span id="ss-studio-ap-desc" style="font-size:12px;color:var(--text-3);">Aktif kanallar ve onay politikası yükleniyor...</span>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn-outline btn-sm" onclick="window.KPRSocialStudio?.setSocialSubTab('pool')">📋 Havuzdan Seç</button>
+            <button type="button" class="btn-outline btn-sm" onclick="window.KPRSocialStudio?.setSocialSubTab('ops')">⚙️ Otopilot Ayarları</button>
+          </div>
+        </div>
+
+        <!-- 3. CANLI STÜDYO EDİTÖRÜ + BİREBİR 4:5 FEED & 9:16 REELS ÖNİZLEME -->
+        <div id="ss-studio-editor-section" class="ss-studio-grid">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <div class="card-title">Ultra-HD Şablon &amp; İçerik Stüdyosu</div>
+                <div class="card-sub">Canlı ilan/haber seçin veya sıfırdan özel duyuru oluşturup kuyruğa gönderin.</div>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button class="btn-outline btn-sm" onclick="window.KPRSocialStudio?.startCustomPost()">✨ Özel Duyuru</button>
+                <button class="btn-outline btn-sm" onclick="window.KPRSocialStudio?.suggestBestCandidate()">En İyi İlanı Öner</button>
+              </div>
             </div>
-            <div class="card-sub" id="ss-autopilot-status-desc">Hazırlık (TSİ): 09:30, 14:30, 19:30 • Yayın (TSİ): 10:00, 15:00, 20:00</div>
-          </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button class="btn-outline btn-sm" id="ss-btn-kill" style="color:#FCA5A5;border-color:rgba(239,68,68,0.55);background:rgba(239,68,68,0.12);font-weight:700;" onclick="window.KPRSocialStudio?.emergencyStop()">🛑 ACİL DURDUR (KILL SWITCH)</button>
-            <button class="btn-outline btn-sm" id="ss-btn-resume" style="color:#86EFAC;border-color:rgba(34,197,94,0.45);background:rgba(34,197,94,0.1);font-weight:600;display:none;" onclick="window.KPRSocialStudio?.resumeAutopilot()">▶️ Otopilotu Başlat</button>
-            <button class="btn-white btn-sm" onclick="window.KPRSocialStudio?.saveConfig()">Ayarları Kaydet</button>
-          </div>
-        </div>
 
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px;align-items:center;margin-bottom:12px;">
-          <div class="switch-row" style="border:none;padding:0;">
-            <div><div class="switch-lbl">Otopilot Ana Anahtar</div><div class="switch-desc">Zamanlı hazırlık/yayın</div></div>
-            <input type="checkbox" class="toggle" id="ss-cfg-enabled">
-          </div>
-          <div class="field" style="margin-bottom:0;">
-            <label for="ss-cfg-mode">Onay Politikası</label>
-            <select id="ss-cfg-mode" class="select">
-              <option value="hybrid_30m">Hibrit 30 Dk Otomatik Onay</option>
-              <option value="manual_only">Tam Manuel Onay (Onaysız Paylaşma)</option>
-            </select>
-          </div>
-          <div class="field" style="margin-bottom:0;">
-            <label for="ss-cfg-wait">Onay Bekleme (Dakika)</label>
-            <input type="number" id="ss-cfg-wait" class="input" value="30" min="5" max="1440">
-          </div>
-        </div>
+            <div class="field">
+              <label for="ss-candidate-sel">Canlı İlan / Resmi Haber Seç</label>
+              <select id="ss-candidate-sel" class="select" onchange="window.KPRSocialStudio?.onCandidateChange(this.value)"></select>
+            </div>
 
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:10px;padding-top:12px;border-top:1px solid var(--border);">
-          <div class="switch-row" style="border:1px solid var(--border);border-radius:8px;padding:10px 12px;background:var(--bg);">
-            <div><div class="switch-lbl">Instagram Feed</div><div class="switch-desc">1080×1350 Ultra-HD</div></div>
-            <input type="checkbox" class="toggle" id="ss-cfg-ig" checked>
-          </div>
-          <div class="switch-row" style="border:1px solid var(--border);border-radius:8px;padding:10px 12px;background:var(--bg);">
-            <div><div class="switch-lbl">IG İlk Yorum</div><div class="switch-desc">Otomatik site linki</div></div>
-            <input type="checkbox" class="toggle" id="ss-cfg-ig-comment" checked>
-          </div>
-          <div class="switch-row" style="border:1px solid rgba(245,184,46,0.35);border-radius:8px;padding:10px 12px;background:var(--bg);">
-            <div>
-              <div class="switch-lbl">Instagram Reels <span style="font-size:10px;color:#f5b82e;">EKSTRA</span></div>
-              <div class="switch-desc" style="display:flex;align-items:center;gap:6px;margin-top:3px;">
-                <span>Telifsiz müzikli</span>
-                <select id="ss-cfg-reels-dur" class="select" style="padding:1px 6px;font-size:11px;width:auto;height:22px;">
-                  <option value="10">10 sn</option>
-                  <option value="12" selected>12 sn</option>
-                  <option value="15">15 sn</option>
+            <div class="ss-grid-3" style="margin-bottom:12px;">
+              <button type="button" class="btn-outline btn-sm" onclick="window.KPRSocialStudio?.selectTemplate('kurumsal_ilan')">1. V1 Master İlan</button>
+              <button type="button" class="btn-outline btn-sm" onclick="window.KPRSocialStudio?.selectTemplate('coklu_kadro')">2. V1 Çoklu Alım</button>
+              <button type="button" class="btn-outline btn-sm" onclick="window.KPRSocialStudio?.selectTemplate('son_dakika_bulten')">3. V1 Son Dakika</button>
+            </div>
+
+            <div class="ss-grid-2">
+              <div class="field">
+                <label for="ss-tpl-sel">V1 Master Yayın Modu</label>
+                <select id="ss-tpl-sel" class="select" onchange="window.KPRSocialStudio?.onFieldInput()">
+                  <option value="kurumsal_ilan">V1 Master — Resmi İlan</option>
+                  <option value="coklu_kadro">V1 Master — Çoklu Alım</option>
+                  <option value="son_dakika_bulten">V1 Master — Son Dakika Bülten</option>
                 </select>
               </div>
+              <div class="field">
+                <label for="ss-logo-sel">Kaynak Kurum (44 Kurum)</label>
+                <select id="ss-logo-sel" class="select" onchange="window.KPRSocialStudio?.onFieldInput()"></select>
+              </div>
             </div>
-            <input type="checkbox" class="toggle" id="ss-cfg-ig-reels">
-          </div>
-          <div class="switch-row" style="border:1px solid var(--border);border-radius:8px;padding:10px 12px;background:var(--bg);">
-            <div><div class="switch-lbl">Facebook Sayfası</div><div class="switch-desc">Eş zamanlı fotoğraf</div></div>
-            <input type="checkbox" class="toggle" id="ss-cfg-fb">
-          </div>
-          <div class="switch-row" style="border:1px solid var(--border);border-radius:8px;padding:10px 12px;background:var(--bg);">
-            <div><div class="switch-lbl">Threads Hesabı</div><div class="switch-desc">@kamupersonelrehberi</div></div>
-            <input type="checkbox" class="toggle" id="ss-cfg-threads">
-          </div>
-          <div class="switch-row" style="border:1px solid var(--border);border-radius:8px;padding:10px 12px;background:var(--bg);">
-            <div><div class="switch-lbl">Telegram Kanalı</div><div class="switch-desc">URL butonlu paylaşım</div></div>
-            <input type="checkbox" class="toggle" id="ss-cfg-tg-channel" checked>
-          </div>
-          <div class="switch-row" style="border:1px solid var(--border);border-radius:8px;padding:10px 12px;background:var(--bg);">
-            <div><div class="switch-lbl">IG DM / Kılavuz Çağrısı</div><div class="switch-desc">Sadece IG (DM engeli varken kapalı)</div></div>
-            <input type="checkbox" class="toggle" id="ss-cfg-ig-dm-cta">
-          </div>
-          <div class="switch-row" style="border:1px solid var(--border);border-radius:8px;padding:10px 12px;background:var(--bg);">
-            <div><div class="switch-lbl">Admin Önizleme</div><div class="switch-desc">Telegram özel mesaj</div></div>
-            <input type="checkbox" class="toggle" id="ss-cfg-tg" checked>
-          </div>
-        </div>
-      </div>
 
-      <!-- 1B. SOSYAL STÜDYO & HAVUZ ÖZET KPI ŞERİDİ -->
-      <div id="ss-kpi-strip" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:12px;margin-bottom:16px;">
-        <div class="kpi">
-          <span class="kpi-label">Kuyrukta Onay Bekleyen</span>
-          <div class="kpi-val" id="ss-kpi-pending-val">-</div>
-          <div class="kpi-foot" id="ss-kpi-pending-sub">0 İlan • 0 Haber</div>
-        </div>
-        <div class="kpi">
-          <span class="kpi-label">Onaylı (Yayına Hazır)</span>
-          <div class="kpi-val" id="ss-kpi-approved-val">-</div>
-          <div class="kpi-foot" id="ss-kpi-approved-sub">0 İlan • 0 Haber</div>
-        </div>
-        <div class="kpi">
-          <span class="kpi-label">Yayın / Durak / Hata</span>
-          <div class="kpi-val" id="ss-kpi-pub-val">-</div>
-          <div class="kpi-foot" id="ss-kpi-pub-sub">0 Duraklatıldı • 0 Hata</div>
-        </div>
-        <div class="kpi">
-          <span class="kpi-label">Çekilen İlan Havuzu</span>
-          <div class="kpi-val" id="ss-kpi-pool-val">-</div>
-          <div class="kpi-foot" id="ss-kpi-pool-sub">- Henüz Paylaşılmamış</div>
-        </div>
-        <div class="kpi">
-          <span class="kpi-label">Haber &amp; Kaynak Sağlığı</span>
-          <div class="kpi-val" id="ss-kpi-health-val" style="font-size:19px;line-height:1.25;">- AI / - Ham</div>
-          <div class="kpi-foot" id="ss-kpi-health-sub">İlan: -/8 ✓ • Haber: -/- ✓</div>
-        </div>
-      </div>
+            <div class="ss-grid-2">
+              <div class="field">
+                <label for="ss-badge-inp">Üst Canlı Rozet</label>
+                <input type="text" id="ss-badge-inp" class="input" oninput="window.KPRSocialStudio?.onFieldInput()">
+              </div>
+              <div class="field">
+                <label for="ss-photo-sel">Arka Plan Görseli (16 Temalı Stok)</label>
+                <select id="ss-photo-sel" class="select" onchange="window.KPRSocialStudio?.onPhotoSelectChange()"></select>
+              </div>
+            </div>
 
-      <!-- 2. MANUEL TARAMA & BULUT OPERASYON KOMUTA MERKEZİ -->
-      <div class="card" style="margin-bottom:16px;">
-        <div class="card-head">
-          <div>
-            <div class="card-title">Manuel Tarama &amp; Anlık Bulut Komuta Merkezi</div>
-            <div class="card-sub">Beklemeden tek tıkla 8 resmi siteden ilan taraması, haber taraması, IG yorum yanıtlama veya yayın başlatın.</div>
-          </div>
-          <button class="btn-outline btn-sm" onclick="window.KPRSocialStudio?.fetchStudioRuns()">Durumu Yenile</button>
-        </div>
+            <div class="field" style="background:rgba(245,184,46,0.05);border:1px solid rgba(245,184,46,0.22);border-radius:10px;padding:10px 12px;">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;flex-wrap:wrap;">
+                <span id="ss-stock-match-badge" style="font-size:12px;font-weight:700;color:#f5b82e;">✨ Akıllı Eşleşme: Hazır</span>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                  <button type="button" class="btn-outline btn-sm" style="padding:3px 10px;font-size:11px;border-color:rgba(245,184,46,0.55);color:#f5b82e;" onclick="window.KPRSocialStudio?.toggleStockUploadPanel()">+ Kütüphaneye Görsel Ekle</button>
+                  <button type="button" class="btn-outline btn-sm" style="padding:3px 10px;font-size:11px;" onclick="window.KPRSocialStudio?.resetStockPhotoAuto()">Otomatik Eşlemeye Dön</button>
+                </div>
+              </div>
 
-        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
-          <button class="btn-white btn-sm" onclick="window.KPRSocialStudio?.dispatchAutoSync('jobs_only','Manuel İlan Taraması (8 Kaynak)')">🔍 Manuel İlan Taraması (8 Kaynak)</button>
-          <button class="btn-white btn-sm" onclick="window.KPRSocialStudio?.dispatchAutoSync('news_only','Manuel Haber Taraması & AI Editör')">📰 Manuel Haber Taraması</button>
-          <button class="btn-outline btn-sm" onclick="window.KPRSocialStudio?.dispatchAutoSync('full_sync','Tam Senkronizasyon (İlan+Haber+Site)')">⚡ Tam Senkronizasyon</button>
-          <button class="btn-outline btn-sm" onclick="window.KPRSocialStudio?.dispatchAutoSync('hygiene_only','Hijyen & Eski Kayıt Temizliği')">🧹 Eski/Sahte Temizliği</button>
-          <button class="btn-outline btn-sm" onclick="window.KPRSocialStudio?.triggerCloudStudio('prepare', true)">🎨 Taslak Hazırla</button>
-          <button class="btn-outline btn-sm" onclick="window.KPRSocialStudio?.triggerCloudStudio('publish', true)">🚀 Onaylıyı Yayınla</button>
-          <button class="btn-outline btn-sm" style="border-color:rgba(56,189,248,0.45);color:#38bdf8;" onclick="window.KPRSocialStudio?.triggerCloudStudio('digest', true)">🤖 Telegram Günlük Öneri Gönder</button>
-          <button class="btn-outline btn-sm" onclick="window.KPRSocialStudio?.triggerCloudStudio('bot_poll', true)">🔄 Telegram Komutlarını İşle</button>
-          <button class="btn-outline btn-sm" onclick="window.KPRSocialStudio?.triggerCloudStudio('comments', true)">💬 IG Yorumları Yanıtla</button>
-        </div>
-        <p id="ss-ops-status" style="font-size:12px;color:var(--text-3);margin-bottom:10px;"></p>
+              <div id="ss-stock-upload-panel" style="display:none;margin-bottom:10px;padding:10px;border-radius:8px;background:rgba(6,8,14,0.72);border:1px solid rgba(245,184,46,0.3);">
+                <div style="font-size:12px;font-weight:700;color:#fff;margin-bottom:8px;">📸 Stok Kütüphanesine Yeni 1080×1350 Arka Plan Ekle</div>
+                <div class="ss-grid-2" style="margin-bottom:8px;">
+                  <div>
+                    <label for="ss-up-file" style="font-size:11px;display:block;margin-bottom:3px;">Görsel Dosyası (Otomatik 4:5 WEBP kırpılır)</label>
+                    <input type="file" id="ss-up-file" accept="image/*" class="input" style="padding:4px 6px;font-size:11px;" onchange="window.KPRSocialStudio?.onStockFileSelected(this)">
+                  </div>
+                  <div>
+                    <label for="ss-up-theme-sel" style="font-size:11px;display:block;margin-bottom:3px;">Bağlı Tema</label>
+                    <select id="ss-up-theme-sel" class="select" style="padding:5px 8px;font-size:12px;" onchange="window.KPRSocialStudio?.onUploadThemeChange(this.value)"></select>
+                  </div>
+                </div>
+                <div id="ss-up-new-theme-wrap" style="display:none;margin-bottom:8px;">
+                  <label for="ss-up-new-theme" style="font-size:11px;display:block;margin-bottom:3px;">Yeni Tema Adı (örn: Diyanet &amp; Vakıf)</label>
+                  <input type="text" id="ss-up-new-theme" class="input" style="padding:5px 8px;font-size:12px;" placeholder="Yeni tema adını yazın">
+                </div>
+                <div class="ss-grid-2" style="margin-bottom:8px;">
+                  <div>
+                    <label for="ss-up-label" style="font-size:11px;display:block;margin-bottom:3px;">Görsel Etiketi</label>
+                    <input type="text" id="ss-up-label" class="input" style="padding:5px 8px;font-size:12px;" placeholder="örn: Ankara Bakanlık Gece">
+                  </div>
+                  <div>
+                    <label for="ss-up-keywords" style="font-size:11px;display:block;margin-bottom:3px;">Ek Anahtar Kelimeler (virgülle, opsiyonel)</label>
+                    <input type="text" id="ss-up-keywords" class="input" style="padding:5px 8px;font-size:12px;" placeholder="örn: diyanet, müftülük, vaiz">
+                  </div>
+                </div>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+                  <span id="ss-up-status" style="font-size:11px;color:var(--text-3);">Bir görsel seçtiğinizde otomatik 1080×1350 WEBP olarak optimize edilir.</span>
+                  <div style="display:flex;gap:6px;">
+                    <button type="button" class="btn-outline btn-sm" style="font-size:11px;" onclick="window.KPRSocialStudio?.toggleStockUploadPanel(false)">Vazgeç</button>
+                    <button type="button" class="btn-white btn-sm" id="ss-up-save-btn" style="font-size:11px;" onclick="window.KPRSocialStudio?.saveCustomStockImage()">Kütüphaneye Kaydet</button>
+                  </div>
+                </div>
+              </div>
 
-        <div style="overflow-x:auto;border-top:1px solid var(--border);padding-top:10px;">
-          <table class="tbl">
-            <thead><tr><th>Durum</th><th>Bulut Görevi (GitHub Actions)</th><th style="text-align:right;">Zaman</th><th style="text-align:right;">Log</th></tr></thead>
-            <tbody id="ss-gh-runs-tbody"><tr><td colspan="4" style="color:var(--text-3);">Yükleniyor...</td></tr></tbody>
-          </table>
-        </div>
-      </div>
+              <div id="ss-stock-gallery" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:6px;max-height:176px;overflow-y:auto;padding-right:2px;"></div>
+            </div>
 
-      <!-- 2B. ÇEKİLEN VERİLER GEZGİNİ (TARİHE GÖRE SIRALI İLAN & HABER HAVUZU) -->
-      <div class="card" id="ss-explorer-card" style="margin-bottom:16px;">
-        <div class="card-head">
-          <div>
-            <div class="card-title">Çekilen İlan &amp; Haber Havuzu (Tarihe Göre Sıralı)</div>
-            <div class="card-sub">Tüm resmi kaynaklardan çekilen açık ilanlar, AI editoryal makaleler, ham haberler ve kaynak sağlığı raporu.</div>
-          </div>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            <button type="button" class="btn-white btn-sm" data-ss-exptab="jobs" onclick="window.KPRSocialStudio?.setExplorerTab('jobs')">📋 İlanlar (<span id="ss-exp-cnt-jobs">0</span>)</button>
-            <button type="button" class="btn-outline btn-sm" data-ss-exptab="editorial" onclick="window.KPRSocialStudio?.setExplorerTab('editorial')">📰 AI Editoryal Haberler (<span id="ss-exp-cnt-editorial">0</span>)</button>
-            <button type="button" class="btn-outline btn-sm" data-ss-exptab="raw_news" onclick="window.KPRSocialStudio?.setExplorerTab('raw_news')">🏛️ Ham Resmi Haberler (<span id="ss-exp-cnt-raw">0</span>)</button>
-            <button type="button" class="btn-outline btn-sm" data-ss-exptab="health" onclick="window.KPRSocialStudio?.setExplorerTab('health')">📡 Kaynak Sağlığı (İlan + Haber)</button>
-          </div>
-        </div>
+            <div class="field">
+              <label for="ss-headline-inp">Ana Başlık (Kurum / Gündem)</label>
+              <input type="text" id="ss-headline-inp" class="input" oninput="window.KPRSocialStudio?.onFieldInput()">
+            </div>
+            <div class="ss-grid-2">
+              <div class="field">
+                <label for="ss-sub-inp">Altın Vurgu Alt Başlığı</label>
+                <input type="text" id="ss-sub-inp" class="input" oninput="window.KPRSocialStudio?.onFieldInput()">
+              </div>
+              <div class="field">
+                <label for="ss-cta-inp">Alt Yönlendirme (CTA)</label>
+                <input type="text" id="ss-cta-inp" class="input" oninput="window.KPRSocialStudio?.onFieldInput()">
+              </div>
+            </div>
 
-        <div id="ss-exp-controls" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;margin-bottom:12px;">
-          <input type="text" id="ss-exp-search" class="input" placeholder="Kurum, başlık, kadro ara..." oninput="window.KPRSocialStudio?.onExplorerFilterChange()">
-          <select id="ss-exp-sort" class="select" onchange="window.KPRSocialStudio?.onExplorerFilterChange()">
-            <option value="date_desc" selected>Tarihe Göre (En Yeni Üstte)</option>
-            <option value="deadline_asc">Son Başvuru (En Yakın)</option>
-            <option value="quota_desc">Kontenjan (En Yüksek)</option>
-          </select>
-          <select id="ss-exp-source" class="select" onchange="window.KPRSocialStudio?.onExplorerFilterChange()">
-            <option value="">Tüm Kaynaklar</option>
-          </select>
-          <select id="ss-exp-pubfilter" class="select" onchange="window.KPRSocialStudio?.onExplorerFilterChange()">
-            <option value="all">Paylaşım: Tümü</option>
-            <option value="unshared">Henüz Paylaşılmamış</option>
-            <option value="queued">Kuyrukta / Onaylı</option>
-            <option value="published">Yayınlandı</option>
-          </select>
-        </div>
+            <div class="field">
+              <label>Kart Satırları / Kadro Şeritleri (Max 5)</label>
+              <div id="ss-rows-editor"></div>
+            </div>
 
-        <div id="ss-exp-table-wrap">
-          <div style="overflow-x:auto;">
-            <table class="tbl">
-              <thead>
-                <tr>
-                  <th>Tarih</th>
-                  <th>Kurum &amp; Başlık</th>
-                  <th>Kontenjan / Kategori</th>
-                  <th>Kaynak</th>
-                  <th>Paylaşım Durumu</th>
-                  <th style="text-align:right;">İşlem</th>
-                </tr>
-              </thead>
-              <tbody id="ss-exp-tbody">
-                <tr><td colspan="6" style="color:var(--text-3);">Veriler yükleniyor...</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <div id="ss-exp-pagination" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding-top:12px;border-top:1px solid var(--border);margin-top:8px;">
-            <span id="ss-exp-count-info" class="mono" style="font-size:12px;color:var(--text-3);">0 kayıt</span>
+            <div class="field">
+              <label for="ss-caption-inp">Sosyal Medya Açıklaması (IG / FB / TG Caption &amp; Hashtag)</label>
+              <textarea id="ss-caption-inp" class="textarea" style="min-height:110px;" oninput="window.KPRSocialStudio?.onFieldInput()"></textarea>
+            </div>
+
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <button type="button" class="btn-outline btn-sm" id="ss-exp-more-btn" onclick="window.KPRSocialStudio?.showMoreExplorer(25)">Daha Fazla Göster (+25)</button>
-              <button type="button" class="btn-outline btn-sm" id="ss-exp-all-btn" onclick="window.KPRSocialStudio?.showMoreExplorer(Infinity)">Tümünü Göster</button>
+              <button class="btn-white" onclick="window.KPRSocialStudio?.enqueuePost(false)">Onay Kuyruğuna Al</button>
+              <button class="btn-outline" onclick="window.KPRSocialStudio?.enqueuePost(true)">Anında Onaylı Ekle</button>
+              <button class="btn-outline" onclick="window.KPRSocialStudio?.copyCaption()">Açıklamayı Kopyala</button>
+            </div>
+          </div>
+
+          <!-- Sağ Sütun: Canlı 4:5 Feed & 9:16 Reels Sesli Önizleme + Yayın Hazırlığı -->
+          <div class="card" id="ss-preview-card">
+            <div class="card-head" style="margin-bottom:10px;">
+              <div>
+                <div class="card-title" id="ss-preview-card-title">Canlı 4:5 (1080×1350) Önizleme</div>
+                <div class="card-sub" id="ss-preview-card-sub">Birebir Instagram / Facebook / Telegram çıktısı</div>
+              </div>
+              <button class="btn-outline btn-sm" onclick="window.KPRSocialStudio?.downloadHD()">HD İndir (JPG)</button>
+            </div>
+
+            <!-- Feed / Reels Mod Seçici -->
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+              <div class="ss-seg-toggle" role="tablist" aria-label="Önizleme Formatı">
+                <button type="button" class="ss-seg-btn active" data-ss-pmode="feed" onclick="window.KPRSocialStudio?.setPreviewMode('feed')">🖼️ Feed (4:5)</button>
+                <button type="button" class="ss-seg-btn" data-ss-pmode="reels" onclick="window.KPRSocialStudio?.setPreviewMode('reels')">🎬 Reels (9:16 Sesli)</button>
+              </div>
+            </div>
+
+            <!-- Reels Oynatma & Süre Çubuğu (Sadece Reels modunda görünür) -->
+            <div id="ss-reels-transport" class="ss-reels-bar">
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                <button type="button" class="btn-white btn-sm" id="ss-reels-play-btn" onclick="window.KPRSocialStudio?.toggleReelsPreviewPlay()">▶ Reels Oynat (Sesli)</button>
+                <button type="button" class="btn-outline btn-sm" id="ss-reels-mute-btn" title="Sesi Aç / Kapat" onclick="window.KPRSocialStudio?.toggleReelsMute()">🔊</button>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <div class="ss-dur-group" role="group" aria-label="Reels Süresi">
+                  <button type="button" class="ss-dur-pill" data-ss-rdur="10" onclick="window.KPRSocialStudio?.setReelsPreviewDuration(10)">10 sn</button>
+                  <button type="button" class="ss-dur-pill active" data-ss-rdur="12" onclick="window.KPRSocialStudio?.setReelsPreviewDuration(12)">12 sn</button>
+                  <button type="button" class="ss-dur-pill" data-ss-rdur="15" onclick="window.KPRSocialStudio?.setReelsPreviewDuration(15)">15 sn</button>
+                </div>
+                <span class="mono" id="ss-reels-timer" style="font-size:11.5px;color:#F5B82E;font-weight:600;">00:00 / 00:12</span>
+              </div>
+            </div>
+
+            <div id="ss-live-preview-stage" style="width:100%;max-width:100%;overflow:hidden;border-radius:12px;border:1px solid var(--border);margin-bottom:12px;background:#06080c;"></div>
+
+            <!-- Yayın Hazırlığı & Onay Özeti -->
+            <div class="ss-readiness-box" id="ss-publish-readiness-bar">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+                <span style="font-size:12px;font-weight:600;color:var(--text);">Yayın Hazırlığı &amp; Hedef Kanallar</span>
+                <button type="button" style="font-size:11.5px;color:var(--text-3);text-decoration:underline;" onclick="window.KPRSocialStudio?.setSocialSubTab('ops')">Kanalları Yönet ↗</button>
+              </div>
+              <div id="ss-readiness-chips" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;"></div>
+              <div class="ss-grid-2">
+                <button type="button" class="btn-white btn-sm" style="height:34px;" onclick="window.KPRSocialStudio?.enqueuePost(true)">✅ Onayla &amp; Kuyruğa Al</button>
+                <button type="button" class="btn-outline btn-sm" style="height:34px;" onclick="window.KPRSocialStudio?.enqueuePost(false)">⏳ Onay Kuyruğuna Ekle</button>
+              </div>
+            </div>
+
+            <div style="padding:12px;border-radius:10px;background:var(--surface-2);border:1px solid var(--border);">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                <span style="font-size:12px;font-weight:600;">Instagram Algoritma Skoru</span>
+                <span class="mono" id="ss-algo-score" style="font-weight:700;">-</span>
+              </div>
+              <div style="width:100%;height:7px;background:rgba(255,255,255,0.08);border-radius:999px;overflow:hidden;margin-bottom:6px;">
+                <div id="ss-algo-bar" style="height:100%;width:0%;transition:width 0.3s;"></div>
+              </div>
+              <div id="ss-algo-tips" style="font-size:11.5px;color:var(--text-3);line-height:1.45;">-</div>
             </div>
           </div>
         </div>
 
-        <div id="ss-exp-health-wrap" style="display:none;">
-          <div class="grid-2-eq" style="margin-bottom:0;">
-            <div style="background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:14px;">
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
-                <div style="font-size:13px;font-weight:600;">8 Resmi İlan Kaynağı</div>
-                <span class="mono" id="ss-health-jobs-ts" style="font-size:11px;color:var(--text-3);">-</span>
-              </div>
-              <div style="overflow-x:auto;">
-                <table class="tbl">
-                  <thead><tr><th>Kaynak</th><th>Durum</th><th style="text-align:right;">Bulunan</th><th style="text-align:right;">Yeni</th><th style="text-align:right;">Mükerrer</th><th>Hata / Not</th></tr></thead>
-                  <tbody id="ss-health-jobs-tbody"><tr><td colspan="6" style="color:var(--text-3);">Yükleniyor...</td></tr></tbody>
-                </table>
-              </div>
-            </div>
-            <div style="background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:14px;">
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
-                <div style="font-size:13px;font-weight:600;">Resmi Haber Kaynakları</div>
-                <span class="mono" id="ss-health-news-ts" style="font-size:11px;color:var(--text-3);">-</span>
-              </div>
-              <div style="overflow-x:auto;">
-                <table class="tbl">
-                  <thead><tr><th>Kaynak</th><th>Durum</th><th style="text-align:right;">Bulunan</th><th style="text-align:right;">Yeni</th><th style="text-align:right;">Mükerrer</th><th>Hata / Not</th></tr></thead>
-                  <tbody id="ss-health-news-tbody"><tr><td colspan="6" style="color:var(--text-3);">Yükleniyor...</td></tr></tbody>
-                </table>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 3. CANLI STÜDYO EDİTÖRÜ + BİREBİR 1080x1350 ÖNİZLEME -->
-      <div id="ss-studio-editor-section" style="display:grid;grid-template-columns:minmax(320px,1.25fr) minmax(300px,0.9fr);gap:16px;margin-bottom:16px;align-items:start;">
-        <div class="card">
+        <!-- 4. HİBRİT ONAY KUYRUĞU & ÇOKLU KANAL YAYIN GEÇMİŞİ -->
+        <div class="card" style="margin-bottom:16px;">
           <div class="card-head">
             <div>
-              <div class="card-title">Ultra-HD Şablon &amp; İçerik Stüdyosu</div>
-              <div class="card-sub">Canlı ilan/haber seçin veya sıfırdan özel duyuru oluşturup kuyruğa gönderin.</div>
+              <div class="card-title">Hibrit Onay Kuyruğu &amp; Çok Kanallı Yayın Geçmişi</div>
+              <div class="card-sub">Gönderileri tek tıkla önizleyin, onaylayın, duraklatın, metnini düzenleyin veya hemen buluttan yayınlayın.</div>
             </div>
             <div style="display:flex;gap:6px;flex-wrap:wrap;">
-              <button class="btn-outline btn-sm" onclick="window.KPRSocialStudio?.startCustomPost()">✨ Özel Duyuru</button>
-              <button class="btn-outline btn-sm" onclick="window.KPRSocialStudio?.suggestBestCandidate()">En İyi İlanı Öner</button>
+              <button class="btn-white btn-sm" data-ss-qflt="all" onclick="window.KPRSocialStudio?.setQueueFilter('all')">Tümü</button>
+              <button class="btn-outline btn-sm" data-ss-qflt="pending_approval" onclick="window.KPRSocialStudio?.setQueueFilter('pending_approval')">Onay Bekleyen</button>
+              <button class="btn-outline btn-sm" data-ss-qflt="approved" onclick="window.KPRSocialStudio?.setQueueFilter('approved')">Onaylı</button>
+              <button class="btn-outline btn-sm" data-ss-qflt="paused" onclick="window.KPRSocialStudio?.setQueueFilter('paused')">Duraklatıldı</button>
+              <button class="btn-outline btn-sm" data-ss-qflt="published" onclick="window.KPRSocialStudio?.setQueueFilter('published')">Yayında</button>
+              <button class="btn-outline btn-sm" data-ss-qflt="failed" onclick="window.KPRSocialStudio?.setQueueFilter('failed')">Hatalı</button>
+              <button class="btn-outline btn-sm" onclick="window.KPRSocialStudio?.loadQueue()">Yenile</button>
+            </div>
+          </div>
+          <div class="ss-table-wrap">
+            <table class="tbl">
+              <thead>
+                <tr><th>Gönderi &amp; Şablon</th><th>Skor</th><th>Durum / Geri Sayım</th><th>Kanallar</th><th>Tarih</th><th style="text-align:right;">Karar</th></tr>
+              </thead>
+              <tbody id="ss-queue-tbody"><tr><td colspan="6" style="color:var(--text-3);">Yükleniyor...</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================================================================
+           ALT SEKME 2: İLAN & HABER HAVUZU (KPI + VERİ GEZGİNİ)
+           ================================================================ -->
+      <div class="ss-subpane" data-ss-subpane="pool">
+        <!-- 1B. SOSYAL STÜDYO & HAVUZ ÖZET KPI ŞERİDİ -->
+        <div id="ss-kpi-strip" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:12px;margin-bottom:16px;">
+          <div class="kpi">
+            <span class="kpi-label">Kuyrukta Onay Bekleyen</span>
+            <div class="kpi-val" id="ss-kpi-pending-val">-</div>
+            <div class="kpi-foot" id="ss-kpi-pending-sub">0 İlan • 0 Haber</div>
+          </div>
+          <div class="kpi">
+            <span class="kpi-label">Onaylı (Yayına Hazır)</span>
+            <div class="kpi-val" id="ss-kpi-approved-val">-</div>
+            <div class="kpi-foot" id="ss-kpi-approved-sub">0 İlan • 0 Haber</div>
+          </div>
+          <div class="kpi">
+            <span class="kpi-label">Yayın / Durak / Hata</span>
+            <div class="kpi-val" id="ss-kpi-pub-val">-</div>
+            <div class="kpi-foot" id="ss-kpi-pub-sub">0 Duraklatıldı • 0 Hata</div>
+          </div>
+          <div class="kpi">
+            <span class="kpi-label">Çekilen İlan Havuzu</span>
+            <div class="kpi-val" id="ss-kpi-pool-val">-</div>
+            <div class="kpi-foot" id="ss-kpi-pool-sub">- Henüz Paylaşılmamış</div>
+          </div>
+          <div class="kpi">
+            <span class="kpi-label">Haber &amp; Kaynak Sağlığı</span>
+            <div class="kpi-val" id="ss-kpi-health-val" style="font-size:19px;line-height:1.25;">- AI / - Ham</div>
+            <div class="kpi-foot" id="ss-kpi-health-sub">İlan: -/8 ✓ • Haber: -/- ✓</div>
+          </div>
+        </div>
+
+        <!-- 2B. ÇEKİLEN VERİLER GEZGİNİ (TARİHE GÖRE SIRALI İLAN & HABER HAVUZU) -->
+        <div class="card" id="ss-explorer-card" style="margin-bottom:16px;">
+          <div class="card-head">
+            <div>
+              <div class="card-title">Çekilen İlan &amp; Haber Havuzu (Tarihe Göre Sıralı)</div>
+              <div class="card-sub">Tüm resmi kaynaklardan çekilen açık ilanlar, AI editoryal makaleler, ham haberler ve kaynak sağlığı raporu.</div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button type="button" class="btn-white btn-sm" data-ss-exptab="jobs" onclick="window.KPRSocialStudio?.setExplorerTab('jobs')">📋 İlanlar (<span id="ss-exp-cnt-jobs">0</span>)</button>
+              <button type="button" class="btn-outline btn-sm" data-ss-exptab="editorial" onclick="window.KPRSocialStudio?.setExplorerTab('editorial')">📰 AI Editoryal Haberler (<span id="ss-exp-cnt-editorial">0</span>)</button>
+              <button type="button" class="btn-outline btn-sm" data-ss-exptab="raw_news" onclick="window.KPRSocialStudio?.setExplorerTab('raw_news')">🏛️ Ham Resmi Haberler (<span id="ss-exp-cnt-raw">0</span>)</button>
+              <button type="button" class="btn-outline btn-sm" data-ss-exptab="health" onclick="window.KPRSocialStudio?.setExplorerTab('health')">📡 Kaynak Sağlığı (İlan + Haber)</button>
             </div>
           </div>
 
-          <div class="field">
-            <label for="ss-candidate-sel">Canlı İlan / Resmi Haber Seç</label>
-            <select id="ss-candidate-sel" class="select" onchange="window.KPRSocialStudio?.onCandidateChange(this.value)"></select>
+          <div id="ss-exp-controls" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;margin-bottom:12px;">
+            <input type="text" id="ss-exp-search" class="input" placeholder="Kurum, başlık, kadro ara..." oninput="window.KPRSocialStudio?.onExplorerFilterChange()">
+            <select id="ss-exp-sort" class="select" onchange="window.KPRSocialStudio?.onExplorerFilterChange()">
+              <option value="date_desc" selected>Tarihe Göre (En Yeni Üstte)</option>
+              <option value="deadline_asc">Son Başvuru (En Yakın)</option>
+              <option value="quota_desc">Kontenjan (En Yüksek)</option>
+            </select>
+            <select id="ss-exp-source" class="select" onchange="window.KPRSocialStudio?.onExplorerFilterChange()">
+              <option value="">Tüm Kaynaklar</option>
+            </select>
+            <select id="ss-exp-pubfilter" class="select" onchange="window.KPRSocialStudio?.onExplorerFilterChange()">
+              <option value="all">Paylaşım: Tümü</option>
+              <option value="unshared">Henüz Paylaşılmamış</option>
+              <option value="queued">Kuyrukta / Onaylı</option>
+              <option value="published">Yayınlandı</option>
+            </select>
           </div>
 
-          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px;">
-            <button type="button" class="btn-outline btn-sm" onclick="window.KPRSocialStudio?.selectTemplate('kurumsal_ilan')">1. V1 Master İlan</button>
-            <button type="button" class="btn-outline btn-sm" onclick="window.KPRSocialStudio?.selectTemplate('coklu_kadro')">2. V1 Çoklu Alım</button>
-            <button type="button" class="btn-outline btn-sm" onclick="window.KPRSocialStudio?.selectTemplate('son_dakika_bulten')">3. V1 Son Dakika</button>
+          <div id="ss-exp-table-wrap">
+            <div class="ss-table-wrap">
+              <table class="tbl">
+                <thead>
+                  <tr>
+                    <th>Tarih</th>
+                    <th>Kurum &amp; Başlık</th>
+                    <th>Kontenjan / Kategori</th>
+                    <th>Kaynak</th>
+                    <th>Paylaşım Durumu</th>
+                    <th style="text-align:right;">İşlem</th>
+                  </tr>
+                </thead>
+                <tbody id="ss-exp-tbody">
+                  <tr><td colspan="6" style="color:var(--text-3);">Veriler yükleniyor...</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div id="ss-exp-pagination" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding-top:12px;border-top:1px solid var(--border);margin-top:8px;">
+              <span id="ss-exp-count-info" class="mono" style="font-size:12px;color:var(--text-3);">0 kayıt</span>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="btn-outline btn-sm" id="ss-exp-more-btn" onclick="window.KPRSocialStudio?.showMoreExplorer(25)">Daha Fazla Göster (+25)</button>
+                <button type="button" class="btn-outline btn-sm" id="ss-exp-all-btn" onclick="window.KPRSocialStudio?.showMoreExplorer(Infinity)">Tümünü Göster</button>
+              </div>
+            </div>
           </div>
 
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-            <div class="field">
-              <label for="ss-tpl-sel">V1 Master Yayın Modu</label>
-              <select id="ss-tpl-sel" class="select" onchange="window.KPRSocialStudio?.onFieldInput()">
-                <option value="kurumsal_ilan">V1 Master — Resmi İlan</option>
-                <option value="coklu_kadro">V1 Master — Çoklu Alım</option>
-                <option value="son_dakika_bulten">V1 Master — Son Dakika Bülten</option>
+          <div id="ss-exp-health-wrap" style="display:none;">
+            <div class="grid-2-eq" style="margin-bottom:0;">
+              <div style="background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:14px;min-width:0;">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+                  <div style="font-size:13px;font-weight:600;">8 Resmi İlan Kaynağı</div>
+                  <span class="mono" id="ss-health-jobs-ts" style="font-size:11px;color:var(--text-3);">-</span>
+                </div>
+                <div class="ss-table-wrap">
+                  <table class="tbl">
+                    <thead><tr><th>Kaynak</th><th>Durum</th><th style="text-align:right;">Bulunan</th><th style="text-align:right;">Yeni</th><th style="text-align:right;">Mükerrer</th><th>Hata / Not</th></tr></thead>
+                    <tbody id="ss-health-jobs-tbody"><tr><td colspan="6" style="color:var(--text-3);">Yükleniyor...</td></tr></tbody>
+                  </table>
+                </div>
+              </div>
+              <div style="background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:14px;min-width:0;">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+                  <div style="font-size:13px;font-weight:600;">Resmi Haber Kaynakları</div>
+                  <span class="mono" id="ss-health-news-ts" style="font-size:11px;color:var(--text-3);">-</span>
+                </div>
+                <div class="ss-table-wrap">
+                  <table class="tbl">
+                    <thead><tr><th>Kaynak</th><th>Durum</th><th style="text-align:right;">Bulunan</th><th style="text-align:right;">Yeni</th><th style="text-align:right;">Mükerrer</th><th>Hata / Not</th></tr></thead>
+                    <tbody id="ss-health-news-tbody"><tr><td colspan="6" style="color:var(--text-3);">Yükleniyor...</td></tr></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================================================================
+           ALT SEKME 3: OTOPİLOT & BULUT KOMUTA MERKEZİ
+           ================================================================ -->
+      <div class="ss-subpane" data-ss-subpane="ops">
+        <!-- 1. ACİL DURDURMA (KILL SWITCH) & ÇOK KANALLI OTOPİLOT KONTROLÜ -->
+        <div class="card" id="ss-killswitch-card" style="margin-bottom:16px;border-width:1.5px;">
+          <div class="card-head">
+            <div>
+              <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:4px;">
+                <div class="card-title">Çok Kanallı Otopilot &amp; Acil Durdurma Merkezi</div>
+                <span class="badge badge-warn" id="ss-autopilot-pill">Durum yükleniyor...</span>
+              </div>
+              <div class="card-sub" id="ss-autopilot-status-desc">Hazırlık (TSİ): 09:30, 14:30, 19:30 • Yayın (TSİ): 10:00, 15:00, 20:00</div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn-outline btn-sm" id="ss-btn-kill" style="color:#FCA5A5;border-color:rgba(239,68,68,0.55);background:rgba(239,68,68,0.12);font-weight:700;" onclick="window.KPRSocialStudio?.emergencyStop()">🛑 ACİL DURDUR (KILL SWITCH)</button>
+              <button class="btn-outline btn-sm" id="ss-btn-resume" style="color:#86EFAC;border-color:rgba(34,197,94,0.45);background:rgba(34,197,94,0.1);font-weight:600;display:none;" onclick="window.KPRSocialStudio?.resumeAutopilot()">▶️ Otopilotu Başlat</button>
+              <button class="btn-white btn-sm" onclick="window.KPRSocialStudio?.saveConfig()">Ayarları Kaydet</button>
+            </div>
+          </div>
+
+          <div class="ss-grid-3" style="align-items:center;margin-bottom:12px;">
+            <div class="switch-row" style="border:none;padding:0;">
+              <div><div class="switch-lbl">Otopilot Ana Anahtar</div><div class="switch-desc">Zamanlı hazırlık/yayın</div></div>
+              <input type="checkbox" class="toggle" id="ss-cfg-enabled">
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label for="ss-cfg-mode">Onay Politikası</label>
+              <select id="ss-cfg-mode" class="select">
+                <option value="hybrid_30m">Hibrit 30 Dk Otomatik Onay</option>
+                <option value="manual_only">Tam Manuel Onay (Onaysız Paylaşma)</option>
               </select>
             </div>
-            <div class="field">
-              <label for="ss-logo-sel">Kaynak Kurum (44 Kurum)</label>
-              <select id="ss-logo-sel" class="select" onchange="window.KPRSocialStudio?.onFieldInput()"></select>
+            <div class="field" style="margin-bottom:0;">
+              <label for="ss-cfg-wait">Onay Bekleme (Dakika)</label>
+              <input type="number" id="ss-cfg-wait" class="input" value="30" min="5" max="1440">
             </div>
           </div>
 
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-            <div class="field">
-              <label for="ss-badge-inp">Üst Canlı Rozet</label>
-              <input type="text" id="ss-badge-inp" class="input" oninput="window.KPRSocialStudio?.onFieldInput()">
+          <div class="ss-switch-grid">
+            <div class="switch-row" style="border:1px solid var(--border);border-radius:8px;padding:10px 12px;background:var(--bg);">
+              <div><div class="switch-lbl">Instagram Feed</div><div class="switch-desc">1080×1350 Ultra-HD</div></div>
+              <input type="checkbox" class="toggle" id="ss-cfg-ig" checked>
             </div>
-            <div class="field">
-              <label for="ss-photo-sel">Arka Plan Görseli (16 Temalı Stok)</label>
-              <select id="ss-photo-sel" class="select" onchange="window.KPRSocialStudio?.onPhotoSelectChange()"></select>
+            <div class="switch-row" style="border:1px solid var(--border);border-radius:8px;padding:10px 12px;background:var(--bg);">
+              <div><div class="switch-lbl">IG İlk Yorum</div><div class="switch-desc">Otomatik site linki</div></div>
+              <input type="checkbox" class="toggle" id="ss-cfg-ig-comment" checked>
             </div>
-          </div>
-
-          <div class="field" style="background:rgba(245,184,46,0.05);border:1px solid rgba(245,184,46,0.22);border-radius:10px;padding:10px 12px;">
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;flex-wrap:wrap;">
-              <span id="ss-stock-match-badge" style="font-size:12px;font-weight:700;color:#f5b82e;">✨ Akıllı Eşleşme: Hazır</span>
-              <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                <button type="button" class="btn-outline btn-sm" style="padding:3px 10px;font-size:11px;border-color:rgba(245,184,46,0.55);color:#f5b82e;" onclick="window.KPRSocialStudio?.toggleStockUploadPanel()">+ Kütüphaneye Görsel Ekle</button>
-                <button type="button" class="btn-outline btn-sm" style="padding:3px 10px;font-size:11px;" onclick="window.KPRSocialStudio?.resetStockPhotoAuto()">Otomatik Eşlemeye Dön</button>
-              </div>
-            </div>
-
-            <div id="ss-stock-upload-panel" style="display:none;margin-bottom:10px;padding:10px;border-radius:8px;background:rgba(6,8,14,0.72);border:1px solid rgba(245,184,46,0.3);">
-              <div style="font-size:12px;font-weight:700;color:#fff;margin-bottom:8px;">📸 Stok Kütüphanesine Yeni 1080×1350 Arka Plan Ekle</div>
-              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
-                <div>
-                  <label for="ss-up-file" style="font-size:11px;display:block;margin-bottom:3px;">Görsel Dosyası (Otomatik 4:5 WEBP kırpılır)</label>
-                  <input type="file" id="ss-up-file" accept="image/*" class="input" style="padding:4px 6px;font-size:11px;" onchange="window.KPRSocialStudio?.onStockFileSelected(this)">
-                </div>
-                <div>
-                  <label for="ss-up-theme-sel" style="font-size:11px;display:block;margin-bottom:3px;">Bağlı Tema</label>
-                  <select id="ss-up-theme-sel" class="select" style="padding:5px 8px;font-size:12px;" onchange="window.KPRSocialStudio?.onUploadThemeChange(this.value)"></select>
+            <div class="switch-row" style="border:1px solid rgba(245,184,46,0.35);border-radius:8px;padding:10px 12px;background:var(--bg);">
+              <div>
+                <div class="switch-lbl">Instagram Reels <span style="font-size:10px;color:#f5b82e;">EKSTRA</span></div>
+                <div class="switch-desc" style="display:flex;align-items:center;gap:6px;margin-top:3px;">
+                  <span>Telifsiz müzikli</span>
+                  <select id="ss-cfg-reels-dur" class="select" style="padding:1px 6px;font-size:11px;width:auto;height:22px;" onchange="window.KPRSocialStudio?.setReelsPreviewDuration(this.value)">
+                    <option value="10">10 sn</option>
+                    <option value="12" selected>12 sn</option>
+                    <option value="15">15 sn</option>
+                  </select>
                 </div>
               </div>
-              <div id="ss-up-new-theme-wrap" style="display:none;margin-bottom:8px;">
-                <label for="ss-up-new-theme" style="font-size:11px;display:block;margin-bottom:3px;">Yeni Tema Adı (örn: Diyanet &amp; Vakıf)</label>
-                <input type="text" id="ss-up-new-theme" class="input" style="padding:5px 8px;font-size:12px;" placeholder="Yeni tema adını yazın">
-              </div>
-              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
-                <div>
-                  <label for="ss-up-label" style="font-size:11px;display:block;margin-bottom:3px;">Görsel Etiketi</label>
-                  <input type="text" id="ss-up-label" class="input" style="padding:5px 8px;font-size:12px;" placeholder="örn: Ankara Bakanlık Gece">
-                </div>
-                <div>
-                  <label for="ss-up-keywords" style="font-size:11px;display:block;margin-bottom:3px;">Ek Anahtar Kelimeler (virgülle, opsiyonel)</label>
-                  <input type="text" id="ss-up-keywords" class="input" style="padding:5px 8px;font-size:12px;" placeholder="örn: diyanet, müftülük, vaiz">
-                </div>
-              </div>
-              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
-                <span id="ss-up-status" style="font-size:11px;color:var(--text-3);">Bir görsel seçtiğinizde otomatik 1080×1350 WEBP olarak optimize edilir.</span>
-                <div style="display:flex;gap:6px;">
-                  <button type="button" class="btn-outline btn-sm" style="font-size:11px;" onclick="window.KPRSocialStudio?.toggleStockUploadPanel(false)">Vazgeç</button>
-                  <button type="button" class="btn-white btn-sm" id="ss-up-save-btn" style="font-size:11px;" onclick="window.KPRSocialStudio?.saveCustomStockImage()">Kütüphaneye Kaydet</button>
-                </div>
-              </div>
+              <input type="checkbox" class="toggle" id="ss-cfg-ig-reels">
             </div>
-
-            <div id="ss-stock-gallery" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:6px;max-height:176px;overflow-y:auto;padding-right:2px;"></div>
-          </div>
-
-          <div class="field">
-            <label for="ss-headline-inp">Ana Başlık (Kurum / Gündem)</label>
-            <input type="text" id="ss-headline-inp" class="input" oninput="window.KPRSocialStudio?.onFieldInput()">
-          </div>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-            <div class="field">
-              <label for="ss-sub-inp">Altın Vurgu Alt Başlığı</label>
-              <input type="text" id="ss-sub-inp" class="input" oninput="window.KPRSocialStudio?.onFieldInput()">
+            <div class="switch-row" style="border:1px solid var(--border);border-radius:8px;padding:10px 12px;background:var(--bg);">
+              <div><div class="switch-lbl">Facebook Sayfası</div><div class="switch-desc">Eş zamanlı fotoğraf</div></div>
+              <input type="checkbox" class="toggle" id="ss-cfg-fb">
             </div>
-            <div class="field">
-              <label for="ss-cta-inp">Alt Yönlendirme (CTA)</label>
-              <input type="text" id="ss-cta-inp" class="input" oninput="window.KPRSocialStudio?.onFieldInput()">
+            <div class="switch-row" style="border:1px solid var(--border);border-radius:8px;padding:10px 12px;background:var(--bg);">
+              <div><div class="switch-lbl">Threads Hesabı</div><div class="switch-desc">@kamupersonelrehberi</div></div>
+              <input type="checkbox" class="toggle" id="ss-cfg-threads">
             </div>
-          </div>
-
-          <div class="field">
-            <label>Kart Satırları / Kadro Şeritleri (Max 5)</label>
-            <div id="ss-rows-editor"></div>
-          </div>
-
-          <div class="field">
-            <label for="ss-caption-inp">Sosyal Medya Açıklaması (IG / FB / TG Caption &amp; Hashtag)</label>
-            <textarea id="ss-caption-inp" class="textarea" style="min-height:110px;" oninput="window.KPRSocialStudio?.onFieldInput()"></textarea>
-          </div>
-
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button class="btn-white" onclick="window.KPRSocialStudio?.enqueuePost(false)">Onay Kuyruğuna Al</button>
-            <button class="btn-outline" onclick="window.KPRSocialStudio?.enqueuePost(true)">Anında Onaylı Ekle</button>
-            <button class="btn-outline" onclick="window.KPRSocialStudio?.copyCaption()">Açıklamayı Kopyala</button>
+            <div class="switch-row" style="border:1px solid var(--border);border-radius:8px;padding:10px 12px;background:var(--bg);">
+              <div><div class="switch-lbl">Telegram Kanalı</div><div class="switch-desc">URL butonlu paylaşım</div></div>
+              <input type="checkbox" class="toggle" id="ss-cfg-tg-channel" checked>
+            </div>
+            <div class="switch-row" style="border:1px solid var(--border);border-radius:8px;padding:10px 12px;background:var(--bg);">
+              <div><div class="switch-lbl">IG DM / Kılavuz Çağrısı</div><div class="switch-desc">Sadece IG (DM engeli varken kapalı)</div></div>
+              <input type="checkbox" class="toggle" id="ss-cfg-ig-dm-cta">
+            </div>
+            <div class="switch-row" style="border:1px solid var(--border);border-radius:8px;padding:10px 12px;background:var(--bg);">
+              <div><div class="switch-lbl">Admin Önizleme</div><div class="switch-desc">Telegram özel mesaj</div></div>
+              <input type="checkbox" class="toggle" id="ss-cfg-tg" checked>
+            </div>
           </div>
         </div>
 
-        <!-- Sağ Sütun: Canlı 1080x1350 Önizleme & Algoritma Skoru -->
-        <div class="card">
+        <!-- 2. MANUEL TARAMA & BULUT OPERASYON KOMUTA MERKEZİ -->
+        <div class="card" style="margin-bottom:16px;">
           <div class="card-head">
             <div>
-              <div class="card-title">Canlı 4:5 (1080×1350) Önizleme</div>
-              <div class="card-sub">Birebir Instagram / Facebook / Telegram çıktısı</div>
+              <div class="card-title">Manuel Tarama &amp; Anlık Bulut Komuta Merkezi</div>
+              <div class="card-sub">Beklemeden tek tıkla 8 resmi siteden ilan taraması, haber taraması, IG yorum yanıtlama veya yayın başlatın.</div>
             </div>
-            <button class="btn-white btn-sm" onclick="window.KPRSocialStudio?.downloadHD()">HD İndir (JPG)</button>
+            <button class="btn-outline btn-sm" onclick="window.KPRSocialStudio?.fetchStudioRuns()">Durumu Yenile</button>
           </div>
 
-          <div id="ss-live-preview-stage" style="width:100%;overflow:hidden;border-radius:12px;border:1px solid var(--border);margin-bottom:12px;"></div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+            <button class="btn-white btn-sm" onclick="window.KPRSocialStudio?.dispatchAutoSync('jobs_only','Manuel İlan Taraması (8 Kaynak)')">🔍 Manuel İlan Taraması (8 Kaynak)</button>
+            <button class="btn-white btn-sm" onclick="window.KPRSocialStudio?.dispatchAutoSync('news_only','Manuel Haber Taraması & AI Editör')">📰 Manuel Haber Taraması</button>
+            <button class="btn-outline btn-sm" onclick="window.KPRSocialStudio?.dispatchAutoSync('full_sync','Tam Senkronizasyon (İlan+Haber+Site)')">⚡ Tam Senkronizasyon</button>
+            <button class="btn-outline btn-sm" onclick="window.KPRSocialStudio?.dispatchAutoSync('hygiene_only','Hijyen & Eski Kayıt Temizliği')">🧹 Eski/Sahte Temizliği</button>
+            <button class="btn-outline btn-sm" onclick="window.KPRSocialStudio?.triggerCloudStudio('prepare', true)">🎨 Taslak Hazırla</button>
+            <button class="btn-outline btn-sm" onclick="window.KPRSocialStudio?.triggerCloudStudio('publish', true)">🚀 Onaylıyı Yayınla</button>
+            <button class="btn-outline btn-sm" style="border-color:rgba(56,189,248,0.45);color:#38bdf8;" onclick="window.KPRSocialStudio?.triggerCloudStudio('digest', true)">🤖 Telegram Günlük Öneri Gönder</button>
+            <button class="btn-outline btn-sm" onclick="window.KPRSocialStudio?.triggerCloudStudio('bot_poll', true)">🔄 Telegram Komutlarını İşle</button>
+            <button class="btn-outline btn-sm" onclick="window.KPRSocialStudio?.triggerCloudStudio('comments', true)">💬 IG Yorumları Yanıtla</button>
+          </div>
+          <p id="ss-ops-status" style="font-size:12px;color:var(--text-3);margin-bottom:10px;"></p>
 
-          <div style="padding:12px;border-radius:10px;background:var(--surface-2);border:1px solid var(--border);">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-              <span style="font-size:12px;font-weight:600;">Instagram Algoritma Skoru</span>
-              <span class="mono" id="ss-algo-score" style="font-weight:700;">-</span>
-            </div>
-            <div style="width:100%;height:7px;background:rgba(255,255,255,0.08);border-radius:999px;overflow:hidden;margin-bottom:6px;">
-              <div id="ss-algo-bar" style="height:100%;width:0%;transition:width 0.3s;"></div>
-            </div>
-            <div id="ss-algo-tips" style="font-size:11.5px;color:var(--text-3);line-height:1.45;">-</div>
+          <div class="ss-table-wrap" style="border-top:1px solid var(--border);padding-top:10px;">
+            <table class="tbl">
+              <thead><tr><th>Durum</th><th>Bulut Görevi (GitHub Actions)</th><th style="text-align:right;">Zaman</th><th style="text-align:right;">Log</th></tr></thead>
+              <tbody id="ss-gh-runs-tbody"><tr><td colspan="4" style="color:var(--text-3);">Yükleniyor...</td></tr></tbody>
+            </table>
           </div>
         </div>
       </div>
 
-      <!-- 4. HİBRİT ONAY KUYRUĞU & ÇOKLU KANAL YAYIN GEÇMİŞİ -->
-      <div class="card" style="margin-bottom:16px;">
-        <div class="card-head">
-          <div>
-            <div class="card-title">Hibrit Onay Kuyruğu &amp; Çok Kanallı Yayın Geçmişi</div>
-            <div class="card-sub">Gönderileri tek tıkla onaylayın, duraklatın, metnini düzenleyin veya hemen buluttan yayınlayın.</div>
+      <!-- ================================================================
+           ALT SEKME 4: ANAHTAR KASASI, MANUEL İLAN & 44 KURUM LOGOSU
+           ================================================================ -->
+      <div class="ss-subpane" data-ss-subpane="vault">
+        <!-- 6. GÜVENLİK KALKANI, META TOKEN ASİSTANI & MANUEL İLAN -->
+        <div class="grid-2-eq" style="margin-bottom:16px;">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <div class="card-title">Güvenlik Kalkanı &amp; Sosyal Medya Anahtar Kasası</div>
+                <div class="card-sub" id="ss-db-keys-summary">Veritabanı anahtar durumu yükleniyor...</div>
+              </div>
+              <a href="https://business.facebook.com/settings/system-users" target="_blank" rel="noopener noreferrer" class="btn-outline btn-sm">Süresiz System User ↗</a>
+            </div>
+            <div id="ss-security-health-bar" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;"></div>
+            <div class="field">
+              <label for="ss-ig-tok-inp">Yeni Instagram / Meta Access Token (Boş bırakılırsa DB'deki mevcut korunur)</label>
+              <input type="password" id="ss-ig-tok-inp" class="input" placeholder="EAA... süresiz System User token yapıştırın veya test edin">
+            </div>
+            <div class="ss-grid-2">
+              <div class="field"><label for="ss-ig-acc-inp">Instagram Account ID</label><input type="text" id="ss-ig-acc-inp" class="input"></div>
+              <div class="field"><label for="ss-fb-page-inp">Facebook Page ID</label><input type="text" id="ss-fb-page-inp" class="input"></div>
+            </div>
+            <div class="ss-grid-2">
+              <div class="field"><label for="ss-meta-appid">Meta App ID (60 Günlük Dönüştürücü)</label><input type="text" id="ss-meta-appid" class="input" placeholder="Opsiyonel"></div>
+              <div class="field"><label for="ss-meta-appsec">Meta App Secret</label><input type="password" id="ss-meta-appsec" class="input" placeholder="Opsiyonel"></div>
+            </div>
+            <div class="ss-grid-3">
+              <div class="field"><label for="ss-tg-bot-inp">Yeni Telegram Bot Token</label><input type="password" id="ss-tg-bot-inp" class="input" placeholder="BotFather yeni token"></div>
+              <div class="field"><label for="ss-tg-ch-inp">Telegram Kanal ID</label><input type="text" id="ss-tg-ch-inp" class="input" placeholder="@kamupersonelrehberi"></div>
+              <div class="field"><label for="ss-tg-adm-inp">Admin Önizleme Chat ID</label><input type="text" id="ss-tg-adm-inp" class="input" placeholder="Örn: 987654321"></div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn-white btn-sm" onclick="window.KPRSocialStudio?.saveChannelSettings()">Anahtarları DB'ye Kaydet</button>
+              <button class="btn-outline btn-sm" onclick="window.KPRSocialStudio?.diagnoseAndDiscoverMeta()">Meta İzin &amp; ID Teşhis</button>
+              <button class="btn-outline btn-sm" onclick="window.KPRSocialStudio?.exchangeMetaLongLivedToken()">60 Günlüğe Uzat</button>
+              <button class="btn-outline btn-sm" onclick="window.KPRSocialStudio?.testAndCleanTelegramBot()">🛡️ TG Test &amp; Webhook Temizle</button>
+              <button class="btn-outline btn-sm" onclick="window.KPRSocialStudio?.discoverTelegramAdminChatId()">🔍 Admin Chat ID Bul</button>
+            </div>
+            <p id="ss-meta-diag-out" style="margin-top:8px;font-size:12px;color:var(--text-2);line-height:1.55;"></p>
           </div>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            <button class="btn-white btn-sm" data-ss-qflt="all" onclick="window.KPRSocialStudio?.setQueueFilter('all')">Tümü</button>
-            <button class="btn-outline btn-sm" data-ss-qflt="pending_approval" onclick="window.KPRSocialStudio?.setQueueFilter('pending_approval')">Onay Bekleyen</button>
-            <button class="btn-outline btn-sm" data-ss-qflt="approved" onclick="window.KPRSocialStudio?.setQueueFilter('approved')">Onaylı</button>
-            <button class="btn-outline btn-sm" data-ss-qflt="paused" onclick="window.KPRSocialStudio?.setQueueFilter('paused')">Duraklatıldı</button>
-            <button class="btn-outline btn-sm" data-ss-qflt="published" onclick="window.KPRSocialStudio?.setQueueFilter('published')">Yayında</button>
-            <button class="btn-outline btn-sm" data-ss-qflt="failed" onclick="window.KPRSocialStudio?.setQueueFilter('failed')">Hatalı</button>
-            <button class="btn-outline btn-sm" onclick="window.KPRSocialStudio?.loadQueue()">Yenile</button>
-          </div>
-        </div>
-        <div style="overflow-x:auto;">
-          <table class="tbl">
-            <thead>
-              <tr><th>Gönderi &amp; Şablon</th><th>Skor</th><th>Durum / Geri Sayım</th><th>Kanallar</th><th>Tarih</th><th style="text-align:right;">Karar</th></tr>
-            </thead>
-            <tbody id="ss-queue-tbody"><tr><td colspan="6" style="color:var(--text-3);">Yükleniyor...</td></tr></tbody>
-          </table>
-        </div>
-      </div>
 
-      <!-- 5. 44 KURUM LOGOSU VİTRİNİ -->
-      <div class="card" style="margin-bottom:16px;">
-        <div class="card-head">
-          <div>
-            <div class="card-title">Kurum Logo &amp; Arma Kütüphanesi (44 Kurumsal Profil)</div>
-            <div class="card-sub">Herhangi bir logoya tıklayarak aktif önizlemeye tek tıkla uygulayabilirsiniz.</div>
+          <!-- Manuel Resmi İlan Ekle -->
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <div class="card-title">Manuel Resmi İlan Ekle</div>
+                <div class="card-sub">Hızlıca veritabanına doğrulanmış resmi kamu ilanı ekleyin.</div>
+              </div>
+            </div>
+            <div class="ss-grid-2">
+              <div class="field"><label for="ss-mj-inst">Kurum Adı</label><input type="text" id="ss-mj-inst" class="input" placeholder="T.C. Sağlık Bakanlığı"></div>
+              <div class="field"><label for="ss-mj-pos">Pozisyon</label><input type="text" id="ss-mj-pos" class="input" placeholder="Sözleşmeli Sağlık Personeli"></div>
+            </div>
+            <div class="field"><label for="ss-mj-title">İlan Başlığı</label><input type="text" id="ss-mj-title" class="input" placeholder="Sağlık Bakanlığı Sözleşmeli Personel Alım İlanı"></div>
+            <div class="ss-grid-3">
+              <div class="field"><label for="ss-mj-quota">Kontenjan</label><input type="number" id="ss-mj-quota" class="input" value="1" min="1"></div>
+              <div class="field"><label for="ss-mj-city">Şehir</label><input type="text" id="ss-mj-city" class="input" value="Türkiye Geneli"></div>
+              <div class="field"><label for="ss-mj-end">Son Başvuru (YYYY-MM-DD)</label><input type="date" id="ss-mj-end" class="input"></div>
+            </div>
+            <div class="ss-grid-2">
+              <div class="field"><label for="ss-mj-edu">Öğrenim</label><input type="text" id="ss-mj-edu" class="input" placeholder="Lisans / Ön Lisans"></div>
+              <div class="field"><label for="ss-mj-kpss">KPSS Şartı</label><input type="text" id="ss-mj-kpss" class="input" placeholder="KPSS P3/P93 En Az 60"></div>
+            </div>
+            <div class="field"><label for="ss-mj-url">Resmi Kaynak URL (.gov.tr / Resmi Gazete)</label><input type="url" id="ss-mj-url" class="input" placeholder="https://yhgm.saglik.gov.tr/..."></div>
+            <button class="btn-white" onclick="window.KPRSocialStudio?.submitManualJob()">Doğrulanmış İlanı DB'ye Ekle</button>
+            <p id="ss-mj-status" style="margin-top:8px;font-size:12px;color:var(--text-2);"></p>
           </div>
         </div>
-        <div id="ss-logos-showcase" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px;"></div>
-      </div>
 
-      <!-- 6. GÜVENLİK KALKANI, META TOKEN ASİSTANI & MANUEL İLAN -->
-      <div class="grid-2-eq" style="margin-bottom:16px;">
-        <div class="card">
+        <!-- 5. 44 KURUM LOGOSU VİTRİNİ -->
+        <div class="card" style="margin-bottom:16px;">
           <div class="card-head">
             <div>
-              <div class="card-title">Güvenlik Kalkanı &amp; Sosyal Medya Anahtar Kasası</div>
-              <div class="card-sub" id="ss-db-keys-summary">Veritabanı anahtar durumu yükleniyor...</div>
-            </div>
-            <a href="https://business.facebook.com/settings/system-users" target="_blank" rel="noopener noreferrer" class="btn-outline btn-sm">Süresiz System User ↗</a>
-          </div>
-          <div id="ss-security-health-bar" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;"></div>
-          <div class="field">
-            <label for="ss-ig-tok-inp">Yeni Instagram / Meta Access Token (Boş bırakılırsa DB'deki mevcut korunur)</label>
-            <input type="password" id="ss-ig-tok-inp" class="input" placeholder="EAA... süresiz System User token yapıştırın veya test edin">
-          </div>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-            <div class="field"><label for="ss-ig-acc-inp">Instagram Account ID</label><input type="text" id="ss-ig-acc-inp" class="input"></div>
-            <div class="field"><label for="ss-fb-page-inp">Facebook Page ID</label><input type="text" id="ss-fb-page-inp" class="input"></div>
-          </div>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-            <div class="field"><label for="ss-meta-appid">Meta App ID (60 Günlük Dönüştürücü)</label><input type="text" id="ss-meta-appid" class="input" placeholder="Opsiyonel"></div>
-            <div class="field"><label for="ss-meta-appsec">Meta App Secret</label><input type="password" id="ss-meta-appsec" class="input" placeholder="Opsiyonel"></div>
-          </div>
-          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;">
-            <div class="field"><label for="ss-tg-bot-inp">Yeni Telegram Bot Token</label><input type="password" id="ss-tg-bot-inp" class="input" placeholder="BotFather yeni token"></div>
-            <div class="field"><label for="ss-tg-ch-inp">Telegram Kanal ID</label><input type="text" id="ss-tg-ch-inp" class="input" placeholder="@kamupersonelrehberi"></div>
-            <div class="field"><label for="ss-tg-adm-inp">Admin Önizleme Chat ID</label><input type="text" id="ss-tg-adm-inp" class="input" placeholder="Örn: 987654321"></div>
-          </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button class="btn-white btn-sm" onclick="window.KPRSocialStudio?.saveChannelSettings()">Anahtarları DB'ye Kaydet</button>
-            <button class="btn-outline btn-sm" onclick="window.KPRSocialStudio?.diagnoseAndDiscoverMeta()">Meta İzin &amp; ID Teşhis</button>
-            <button class="btn-outline btn-sm" onclick="window.KPRSocialStudio?.exchangeMetaLongLivedToken()">60 Günlüğe Uzat</button>
-            <button class="btn-outline btn-sm" onclick="window.KPRSocialStudio?.testAndCleanTelegramBot()">🛡️ TG Test &amp; Webhook Temizle</button>
-            <button class="btn-outline btn-sm" onclick="window.KPRSocialStudio?.discoverTelegramAdminChatId()">🔍 Admin Chat ID Bul</button>
-          </div>
-          <p id="ss-meta-diag-out" style="margin-top:8px;font-size:12px;color:var(--text-2);line-height:1.55;"></p>
-        </div>
-
-        <!-- Manuel Resmi İlan Ekle -->
-        <div class="card">
-          <div class="card-head">
-            <div>
-              <div class="card-title">Manuel Resmi İlan Ekle</div>
-              <div class="card-sub">Hızlıca veritabanına doğrulanmış resmi kamu ilanı ekleyin.</div>
+              <div class="card-title">Kurum Logo &amp; Arma Kütüphanesi (44 Kurumsal Profil)</div>
+              <div class="card-sub">Herhangi bir logoya tıklayarak aktif önizlemeye tek tıkla uygulayabilirsiniz.</div>
             </div>
           </div>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-            <div class="field"><label for="ss-mj-inst">Kurum Adı</label><input type="text" id="ss-mj-inst" class="input" placeholder="T.C. Sağlık Bakanlığı"></div>
-            <div class="field"><label for="ss-mj-pos">Pozisyon</label><input type="text" id="ss-mj-pos" class="input" placeholder="Sözleşmeli Sağlık Personeli"></div>
-          </div>
-          <div class="field"><label for="ss-mj-title">İlan Başlığı</label><input type="text" id="ss-mj-title" class="input" placeholder="Sağlık Bakanlığı Sözleşmeli Personel Alım İlanı"></div>
-          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;">
-            <div class="field"><label for="ss-mj-quota">Kontenjan</label><input type="number" id="ss-mj-quota" class="input" value="1" min="1"></div>
-            <div class="field"><label for="ss-mj-city">Şehir</label><input type="text" id="ss-mj-city" class="input" value="Türkiye Geneli"></div>
-            <div class="field"><label for="ss-mj-end">Son Başvuru (YYYY-MM-DD)</label><input type="date" id="ss-mj-end" class="input"></div>
-          </div>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-            <div class="field"><label for="ss-mj-edu">Öğrenim</label><input type="text" id="ss-mj-edu" class="input" placeholder="Lisans / Ön Lisans"></div>
-            <div class="field"><label for="ss-mj-kpss">KPSS Şartı</label><input type="text" id="ss-mj-kpss" class="input" placeholder="KPSS P3/P93 En Az 60"></div>
-          </div>
-          <div class="field"><label for="ss-mj-url">Resmi Kaynak URL (.gov.tr / Resmi Gazete)</label><input type="url" id="ss-mj-url" class="input" placeholder="https://yhgm.saglik.gov.tr/..."></div>
-          <button class="btn-white" onclick="window.KPRSocialStudio?.submitManualJob()">Doğrulanmış İlanı DB'ye Ekle</button>
-          <p id="ss-mj-status" style="margin-top:8px;font-size:12px;color:var(--text-2);"></p>
+          <div id="ss-logos-showcase" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px;"></div>
         </div>
       </div>
     </section>
@@ -1487,6 +1852,12 @@
         try { localStorage.setItem('kpr_patron_preview_exp', String(Date.now() + 12 * 3600 * 1000)); } catch(e){}
         document.getElementById('login-overlay').style.display = 'none';
         initPanel();
+        try {
+          const sp = new URLSearchParams(window.location.search);
+          if (sp.get('tab') === 'social' || sp.get('pick')) {
+            setTimeout(() => switchTabById('tab-social'), 80);
+          }
+        } catch (_) {}
       } else {
         document.getElementById('login-error').style.display = 'block';
         document.getElementById('patron-password').value = '';
@@ -1560,6 +1931,7 @@
     }
 
     function switchTab(id, btn) {
+      if (id !== 'tab-social') window.KPRSocialStudio?.stopReelsPreview?.();
       document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
       document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
       document.getElementById(id)?.classList.add('active');
@@ -2701,6 +3073,6 @@
       } catch (_) {}
     }
   </script>
-  <script src="/assets/js/social_studio_ui.js?v=4.0.0"></script>
+  <script src="/assets/js/social_studio_ui.js?v=4.1.0"></script>
 </body>
 </html>
