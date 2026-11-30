@@ -161,7 +161,15 @@ def _load_candidates_for_digest(limit_jobs: int = 4, limit_news: int = 1) -> Lis
     def _job_rank(j: Dict[str, Any]) -> Tuple[int, float, int]:
         quota = int(j.get("total_positions") or 0)
         kpss_free = 1 if j.get("inferred_is_kpss_free") else 0
-        ts = float(j.get("sort_timestamp") or j.get("sort_key") or 0)
+        ts = 0.0
+        raw_ts = j.get("sort_key") or j.get("sort_timestamp") or 0
+        try:
+            ts = float(raw_ts)
+        except Exception:
+            try:
+                ts = datetime.fromisoformat(str(raw_ts).replace("Z", "+00:00")).timestamp()
+            except Exception:
+                ts = 0.0
         score = min(quota, 5000) + (250 if kpss_free else 0)
         return (score, ts, int(j.get("id") or 0))
 
