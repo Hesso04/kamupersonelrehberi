@@ -1,9 +1,24 @@
 {
   "meta": {
-    "generated_at": "2026-11-30T00:41:38.032982+00:00",
-    "total_news": 18
+    "generated_at": "2026-11-30T19:19:31.712538+00:00",
+    "total_news": 19
   },
   "news": [
+    {
+      "id": 582,
+      "title": "📚 \"MAARİFİN YÜZ AKI\" DERGİSİNİN 5. SAYISI İÇİN BAŞVURU KILAVUZU YAYIMLANDI",
+      "institution": "T.C. Millî Eğitim Bakanlığı",
+      "category": "ATAMA_KADRO",
+      "category_label": "📢 Resmi Açıklama",
+      "summary": "Millî Eğitim Bakanlığı resmi duyurusu: \"MAARİFİN YÜZ AKI\" DERGİSİNİN 5. SAYISI İÇİN BAŞVURU KILAVUZU YAYIMLANDI",
+      "content": "T.C. Millî Eğitim Bakanlığı tarafından yayımlanan güncel kamu bülteni: \"MAARİFİN YÜZ AKI\" DERGİSİNİN 5. SAYISI İÇİN BAŞVURU KILAVUZU YAYIMLANDI",
+      "source_name": "MEB Haber Portalı",
+      "source_url": "https://www.meb.gov.tr/quotmaarifin-yuz-akiquot-dergisinin-5-sayisi-icin-basvuru-kilavuzu-yayimlandi/haber/42710/tr",
+      "publish_date": "2026-11-30T19:14:17.445627",
+      "publish_date_formatted": "30 Kasım 2026",
+      "created_at": "2026-11-30T19:14:51.952916",
+      "is_verified": true
+    },
     {
       "id": 581,
       "title": "Kök aylık formülü masada: Emekli maaşına nasıl zam yapılacak?",

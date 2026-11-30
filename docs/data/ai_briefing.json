@@ -1,146 +1,146 @@
 {
-  "generated_at": "2026-11-29T22:47:06.235658+00:00",
-  "generated_at_tr": "30.11.2026 01:47 TSİ",
+  "generated_at": "2026-11-30T19:21:35.715179+00:00",
+  "generated_at_tr": "30.11.2026 22:21 TSİ",
   "model": "nvidia/nemotron-3-ultra-550b-a55b",
   "briefing": {
-    "executive_summary": "Son 24 saatte 396 sayfa görüntülemesi ve 68 başvuru tıklaması ile site yüksek bir ilgi görüyor; APPLY_CLICK/PAGEVIEW oranı %17.1 seviyesinde güçlü bir dönüşüm sinyali veriyor. Toplam 1.000 olayda JOB_VIEW (166) ve APPLY_CLICK (116) sayısı, ziyaretçilerin sadece okuyup çıkmadığını, iş ilanlarıyla etkileşime girdiğini kanıtlıyor. İçerik envanteri 271 aktif ilan, 392 arşiv ilan ve 12.569 toplam kontenjan ile zengin; bu stok organik trafiği beslemeye devam ediyor.",
-    "traffic_insight": "Trafiğin %67'si Doğrudan/Instagram Uygulama İçi kaynağından geliyor; bu, marka sadakatinin ve sosyal medya stratejisinin (özellikle Instagram) ana trafik motoru olduğunu gösteriyor. Google Arama sadece %11 payla sahip; organik arama potansiyeli henüz tam kullanılamamış. Ziyaretçilerin %86'sı mobil cihazdan (Android %42, iOS %22, Instagram In-App %22) gelmekte; masaüstü payı yalnızca %8.",
-    "content_insight": "En çok görüntülenen sayfa '2026 Güncel Memur Alımları/KPSS'siz İlanlar' (358 view) ve 'İlan Detay' kategorisi (135 view); kullanıcılar listeleme sayfalarından detay sayfalarına akıyor. 'İstihdam Rehberi' kategorisi (128 view) ile rehber içerikler de güçlü ilgi çekiyor. Arama verisi boş geldiği için on-site arama davranışı izlenemiyor; bu boşluk doldurulmalı.",
+    "executive_summary": "Son 24 saatte 1.000 olay kaydedildi; 434 sayfa görüntülemesi karşılığında 343 iş ilanı detay görüntülemesi ve 203 başvuru tıklaması gerçekleşti. İş ilanı detay sayfalarına giren her 100 ziyaretçiden yaklaşık 59'u (203/343) başvuru butonuna tıkladı; bu, içeriğin hedef kitapla güçlü uyumlu olduğunu ve dönüşüm hunisinin sağlıklı çalıştığını kanıtlar. PDF indirme sayısı (20) düşük seyrediyor, belge tabanlı içerik talebi sınırlı.",
+    "traffic_insight": "Trafiğin %66'sı (659) doğrudan giriş ve Instagram uygulama içi trafik (%21, 213) ile mobil kaynaklı; Google Arama payı sadece %9.5 (95) ile organik arama görünürlüğünün zayıf olduğunu gösteriyor. Cihaz dağılımında mobil (iOS %42, Android %33, Instagram içi %22) toplam %97'yi oluştururken masaüstü sadece %2.4 (24) ile marjinal; mobil-öncelikli UX optimizasyonu kritik.",
+    "content_insight": "En popüler içerik '2026 Güncel Memur Alımları/KPSS'siz İlanlar' ana sayfası (371 görüntüleme) ve 'Kamu Personeli / Diğer' kategorisi (249); kullanıcılar geniş kapsamlı listeleme sayfalarını ve KPSS'siz fırsatları tercih ediyor. Sağlık Bilimleri Üniversitesi (146) ve SGK Müfettiş Yardımcısı (64) gibi kurum bazlı büyük kontenjanlı ilanlar ikinci seviye ilgi çekiyor. Arama verisi boş gelmiş; site içi arama kullanımı ya da loglanması eksik olabilir.",
     "action_items": [
-      "Google Search Console'da en çok tıklanan sorguları çekip, başlık/meta description'ları bu sorgulara göre optimize ederek organik payı %11'den %20'ye çıkarın.",
-      "Mobil deneyimini (özellikle Instagram In-App tarayıcısı) test edin; CTA butonları (Başvur, PDF İndir) parmakla tıklanabilir boyutta mı kontrol edin ve AMP/önbellek stratejisi uygulayın.",
-      "On-site arama (site search) event tracking'ini aktif edin; kullanıcıların ne aradığını (ör. 'KPSS 2026', 'Belediye memuru') bileyip içerik takvimini buna göre planlayın."
+      "Google Search Console'da indeksleme hatalarını kontrol et, şema.org (JobPosting) işaretlemesini doğrula ve 'KPSS'siz', '2026 memur alımı' odaklı köşe taşi içerikler üreterek organik trafiği %9.5'ten %20+'ye çıkarmayı hedefle.",
+      "Mobil sayfa yükleme hızı (LCP < 2.5s) ve 'Başvur' butonunun parmakla erişilebilirliği (sticky CTA) test edilip iyileştirilsin; Instagram referanslı trafiğin anlık yüklenme deneyimi için AMP veya önbellek stratejisi değerlendirilsin.",
+      "Site içi arama motoru (Algolia/Meilisearch) entegre edilip 'top_searches' loglaması aktif hale getirilsin; kullanıcı niyet verisi ile ilan öneri motoru (ilgili ilanlar) beslensin."
     ],
     "model": "nvidia/nemotron-3-ultra-550b-a55b"
   },
   "snapshot": {
     "total_events_analyzed": 1000,
     "event_counts": {
-      "PAGEVIEW": 713,
-      "APPLY_CLICK": 116,
-      "JOB_VIEW": 166,
-      "PDF_DOWNLOAD": 5
+      "APPLY_CLICK": 203,
+      "JOB_VIEW": 343,
+      "PAGEVIEW": 434,
+      "PDF_DOWNLOAD": 20
     },
     "last_24h_counts": {
-      "PAGEVIEW": 396,
-      "APPLY_CLICK": 68,
-      "JOB_VIEW": 102,
-      "PDF_DOWNLOAD": 4
+      "APPLY_CLICK": 203,
+      "JOB_VIEW": 343,
+      "PAGEVIEW": 434,
+      "PDF_DOWNLOAD": 20
     },
     "top_referrers": [
       [
         "Doğrudan (Direct)",
-        677
+        659
       ],
       [
         "Instagram",
-        206
+        213
       ],
       [
         "Google Arama",
-        110
+        95
+      ],
+      [
+        "l.threads.com",
+        17
       ],
       [
         "Facebook",
-        5
+        12
       ],
       [
-        "Telegram Kanalı",
-        2
+        "Diğer Arama Motoru",
+        4
       ]
     ],
     "device_breakdown": [
       [
+        "Mobil (iOS)",
+        424
+      ],
+      [
         "Mobil (Android)",
-        418
+        328
       ],
       [
         "Instagram Uygulama İçi",
-        223
-      ],
-      [
-        "Mobil (iOS)",
-        222
+        224
       ],
       [
         "Masaüstü",
-        82
-      ],
-      [
-        "Diğer",
-        55
+        24
       ]
     ],
     "top_jobs": [
       [
         "Kamu Personel Rehberi — 2026 Güncel Memur Alımları, KPSS'siz İlanlar ve Atamalar",
-        358
+        371
       ],
       [
-        "Kariyer Kapısı (isealimkariyerkapisi.cbiko.gov.tr) Adım Adım Başvuru Rehberi — Kamu Personel Rehberi",
-        48
+        "Sağlık Bilimleri Üniversitesi Rektörlüğünden",
+        146
       ],
       [
-        "Türkiye Su Enstitüsü Başkanlığı Sözleşmeli Personel Alım İlanı",
-        33
+        "SOSYAL GÜVENLİK KURUMU BAŞKANLIĞI - 50 MÜFETTİŞ YARDIMCISI ALACAK",
+        64
       ],
       [
-        "KPSS Şartsız Kamu Personeli ve İşçi Alımı Nasıl Yapılır? (2026 Rehberi) — Kamu Personel Rehberi",
-        26
+        "KAHRAMANMARAŞ SÜTÇÜ İMAM ÜNİVERSİTESİ - 55 ÖĞRETİM ELEMANI ALACAK",
+        59
       ],
       [
-        "Antalya Gündoğmuş Belediyesi Memur Alım İlanı 05.01.2027",
-        25
+        "REKABET KURUMU BAŞKANLIĞI - 55 REKABET UZMAN YARDIMCISI ALACAK",
+        40
       ],
       [
-        "Güncel Kamu Haberleri ve Resmi Duyurular — Kamu Personel Rehberi",
+        "Dışişleri Bakanlığı Avrupa Birliği Başkanlığı 4B Sözleşmeli Destek Personeli Şoför Alım İlanı 14.12.2026",
         21
       ],
       [
-        "2026 KPSS Puan ve Net Hesaplama Robotu (P3, P93, P94) — Kamu Personel Rehberi",
-        18
+        "Antalya Gündoğmuş Belediyesi Memur Alım İlanı 05.01.2027",
+        21
       ],
       [
-        "2026 KPSS 4/B Sözleşmeli Personel Alım Şartları ve Başvuru Rehberi — Kamu Personel Rehberi",
-        17
+        "Türkiye Su Enstitüsü Başkanlığı Sözleşmeli Personel Alım İlanı",
+        19
       ]
     ],
     "top_categories": [
       [
         "Ana Sayfa",
-        358
-      ],
-      [
-        "İlan Detay",
-        135
-      ],
-      [
-        "İstihdam Rehberi",
-        128
+        371
       ],
       [
         "Kamu Personeli / Diğer",
-        114
-      ],
-      [
-        "Kamu Haberleri",
-        59
+        249
       ],
       [
         "Memur & Genel İdari Kadrolar",
-        48
+        141
+      ],
+      [
+        "Akademik Kadrolar",
+        88
+      ],
+      [
+        "Sürekli İşçi Alımları",
+        33
+      ],
+      [
+        "Belediye Başkanlıkları",
+        32
       ]
     ],
     "top_searches": [],
     "jobs_meta": {
-      "total_jobs": 271,
-      "total_archive_jobs": 392,
-      "total_quota": 12569,
-      "generated_at": "2026-11-29T22:45:57.812732+00:00"
+      "total_jobs": 305,
+      "total_archive_jobs": 417,
+      "total_quota": 12473,
+      "generated_at": "2026-11-30T19:19:24.657263+00:00"
     },
     "news_meta": {
       "total_approved_news": 18,
-      "generated_at": "2026-11-29T22:46:50.524746+00:00"
+      "generated_at": "2026-11-30T19:20:50.884937+00:00"
     }
   }
 }

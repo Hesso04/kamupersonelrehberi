@@ -1,8 +1,8 @@
 {
   "meta": {
-    "generated_at": "2026-11-30T00:41:00.988056+00:00",
-    "total_approved": 17,
-    "total_rejected": 0
+    "generated_at": "2026-11-30T19:20:50.884937+00:00",
+    "total_approved": 18,
+    "total_rejected": 1
   },
   "articles": [
     {
@@ -45,6 +45,27 @@
       "cover_credit": "Kamu Personel Rehberi Stok Görsel Kütüphanesi — RESMİ GÜNDEM",
       "generated_by": "nvidia_nemotron_550b_agent",
       "word_count": 423,
+      "reading_time_min": 2
+    },
+    {
+      "id": 579,
+      "slug": "zabita-komiserligi-icin-sadece-zabita-memurlugu-sayiliyor",
+      "headline": "Zabıta komiserliği için sadece zabıta memurluğu sayılıyor",
+      "institution": "memurlar.net",
+      "category": "ATAMA_KADRO",
+      "category_label": "YEREL YÖNETİM",
+      "publish_date": "2026-11-28T19:23:28.441824",
+      "publish_date_formatted": "28 Kasım 2026",
+      "source_name": "memurlar.net Kamu Gündemi",
+      "source_url": "https://www.memurlar.net/haber/1185167/jandarma-hizmeti-suresi-zabita-komiserliginde-sayilir-mi.html",
+      "meta_description": "Çevre, Şehircilik ve İklim Değişikliği Bakanlığı Yerel Yönetimler Genel Müdürlüğü, zabıta komiserliği için aranan asgari hizmet süresinin yalnızca zabıta memu",
+      "excerpt": "Çevre, Şehircilik ve İklim Değişikliği Bakanlığı Yerel Yönetimler Genel Müdürlüğü, zabıta komiserliği için aranan asgari hizmet süresinin yalnızca zabıta memuru kadrosunda geçirilmesi gerektiğini netleştirdi. 23 Kasım 20",
+      "body_html": "<h2>Bakanlık görüşü: Komiserlik şartı sadece zabıta memuru kadrosunda dolduruluyor</h2>\n<p>Çevre, Şehircilik ve İklim Değişikliği Bakanlığı Yerel Yönetimler Genel Müdürlüğü, zabıta komiserliği için aranan asgari hizmet süresinin yalnızca zabıta memuru kadrosunda geçirilmesi gerektiğini netleştirdi. 23 Kasım 2026 tarihli ve E-53773008-622.02-17361867 sayılı görüşe göre, uzman çavuşluk, jandarma hizmeti veya belediyelerdeki diğer memurluk süreleri bu dört yıllık şarta dahil edilmiyor. Bakanlık, bu yorumu Belediye Zabıta Yönetmeliği'nin 17'nci maddesi ve 657 sayılı Devlet Memurları Kanunu'nun ilgili hükümleri çerçevesinde yaptı.</p>\n\n<h2>Somut olayda jandarma ve memur süreleri hesaba katılmadı</h2>\n<p>Görüşün konusu olan kişi lise mezunu olup, 2 Aralık 2015 ile 31 Aralık 2023 tarihleri arasında Jandarma Genel Komutanlığında uzman onbaşı ve uzman çavuş olarak görev yapmış. Ardından 4 Ocak 2024'te belediyede memur kadrosuna, 8 Şubat 2024'ten itibaren de zabıta memuru kadrosuna atanmış. Belediye başkanlığı, bu kişinin jandarma ve ilk memur kadrosu sürelerinin de sayılıp sayılmayacağını sormuş, Bakanlık ise olumsuz yanıt vermişti.</p>\n\n<h2>Yönetmelik ve Kanun hükümleri nasıl yorumlandı?</h2>\n<p>Bakanlık, değerlendirmesinde Belediye Zabıta Yönetmeliği'nin 17. maddesinin (c) bendindeki \"lise mezunları için dört yıl zabıta memuru kadrosunda çalışma\" şartının kesin olduğunu vurguladı. 657 sayılı Kanun'un 68. maddesi (B) bendi uyarınca diğer kurumlardaki hizmetlerin dikkate alınabileceği hükmünün, bu özel dört yıllık şartı ortadan kaldırmadığı belirtildi. Ayrıca 2024/7 sayılı Cumhurbaşkanlığı Genelgesi'ne atıf yapılarak, 68/B uyarındaki atamaların yalnızca yönetici kadrolarına (şef dahil) yapıldığı, zabıta komiseri kadrosunun ise yönetici kadro sayılmadığı hatırlatıldı.</p>\n\n<h2>Kamu personeli için pratik özet</h2>\n<ul>\n  <li>Zabıta komiserliği sınavına girmek için aranan asgari süre (lise mezununda 4 yıl) <strong>yalnızca zabıta memuru kadrosunda</strong> geçirilmelidir.</li>\n  <li>Jandarma, polis veya diğer kurumlarda geçen uzman çavuş/onbaşı süreleri bu şarta <strong>sayılmaz</strong>.</li>\n  <li>Zabıta memurluğundan önce aynı belediyede veya farklı kurumlarda geçen memur kadrosu süreleri de hesaba <strong>katılmaz</strong>.</li>\n  <li>657 sayılı Kanun'un 68/B maddesi kapsamındaki \"diğer kurum hizmetleri\" hükmü, komiserlik için aranan bu özel dört yıllık şartı değiştirmez.</li>\n  <li>Zabıta komiseri kadrosu yönetici kadro sayılmadığı için 2024/7 sayılı Genelge kapsamında değerlendirilmez.</li>\n</ul>",
+      "cover_image": "/assets/img/covers/zabita-komiserligi-icin-sadece-zabita-memurlugu-sayiliyor.webp",
+      "cover_alt": "Zabıta komiserliği için sadece zabıta memurluğu sayılıyor — memurlar.net",
+      "cover_credit": "Kamu Personel Rehberi Stok Görsel Kütüphanesi — YEREL YÖNETİM",
+      "generated_by": "nvidia_nemotron_550b_agent",
+      "word_count": 301,
       "reading_time_min": 2
     },
     {
