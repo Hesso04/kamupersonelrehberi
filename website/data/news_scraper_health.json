@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-11-30T19:14:52.141016Z",
+  "generated_at": "2026-12-02T02:32:00.294781Z",
   "total_sources": 12,
   "sources": [
     {
       "source_name": "ÖSYM Duyuruları",
       "status": "ok",
-      "found": 8,
-      "saved": 0,
+      "found": 7,
+      "saved": 3,
       "error": ""
     },
     {
@@ -20,7 +20,7 @@
       "source_name": "MEB Haber Portalı",
       "status": "ok",
       "found": 8,
-      "saved": 1,
+      "saved": 0,
       "error": ""
     },
     {
@@ -69,7 +69,7 @@
       "source_name": "memurlar.net",
       "status": "ok",
       "found": 15,
-      "saved": 0,
+      "saved": 2,
       "error": ""
     },
     {

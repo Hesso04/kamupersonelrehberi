@@ -1,146 +1,146 @@
 {
-  "generated_at": "2026-11-30T19:21:35.715179+00:00",
-  "generated_at_tr": "30.11.2026 22:21 TSİ",
+  "generated_at": "2026-12-02T02:40:08.748431+00:00",
+  "generated_at_tr": "02.12.2026 05:40 TSİ",
   "model": "nvidia/nemotron-3-ultra-550b-a55b",
   "briefing": {
-    "executive_summary": "Son 24 saatte 1.000 olay kaydedildi; 434 sayfa görüntülemesi karşılığında 343 iş ilanı detay görüntülemesi ve 203 başvuru tıklaması gerçekleşti. İş ilanı detay sayfalarına giren her 100 ziyaretçiden yaklaşık 59'u (203/343) başvuru butonuna tıkladı; bu, içeriğin hedef kitapla güçlü uyumlu olduğunu ve dönüşüm hunisinin sağlıklı çalıştığını kanıtlar. PDF indirme sayısı (20) düşük seyrediyor, belge tabanlı içerik talebi sınırlı.",
-    "traffic_insight": "Trafiğin %66'sı (659) doğrudan giriş ve Instagram uygulama içi trafik (%21, 213) ile mobil kaynaklı; Google Arama payı sadece %9.5 (95) ile organik arama görünürlüğünün zayıf olduğunu gösteriyor. Cihaz dağılımında mobil (iOS %42, Android %33, Instagram içi %22) toplam %97'yi oluştururken masaüstü sadece %2.4 (24) ile marjinal; mobil-öncelikli UX optimizasyonu kritik.",
-    "content_insight": "En popüler içerik '2026 Güncel Memur Alımları/KPSS'siz İlanlar' ana sayfası (371 görüntüleme) ve 'Kamu Personeli / Diğer' kategorisi (249); kullanıcılar geniş kapsamlı listeleme sayfalarını ve KPSS'siz fırsatları tercih ediyor. Sağlık Bilimleri Üniversitesi (146) ve SGK Müfettiş Yardımcısı (64) gibi kurum bazlı büyük kontenjanlı ilanlar ikinci seviye ilgi çekiyor. Arama verisi boş gelmiş; site içi arama kullanımı ya da loglanması eksik olabilir.",
+    "executive_summary": "Son 24 saatte 1.000 etkinlik kaydedildi; 494 sayfa görüntülemesi karşılığında 186 başvuru tıklaması (%37,7 CTR) ve 306 ilan detay görüntülemesi alındı. Yüksek başvuru tıklama oranı, trafiğin güçlü bir 'niyetli' (high-intent) profilde olduğunu ve içeriklerin hedef kitapla doğrudan buluştuğunu kanıtlıyor. PDF indirme sayısının (14) düşük olması, kullanıcıların doğrudan ilan sayfalarından başvuru yapmayı tercih ettiğini gösteriyor.",
+    "traffic_insight": "Trafiğin %58'i 'Doğrudan' gelerek marka sadakati ve yer imi/uygulama kullanımının güçlü olduğunu; %21'i Google Arama'dan gelerek organik görünürlüğün sağlıklı olduğunu gösteriyor. Instagram (%19) ve Threads (%2) sosyal kanalların mobil trafiğin ana motoru olduğunu kanıtlıyor. Ziyaretçilerin %92'si mobil cihazdan (Android %44, iOS %29, Instagram In-App %19) gelmekte; masaüstü payı sadece %7'dir.",
+    "content_insight": "En popüler içerik '2026 Memur Alımları/KPSS'siz İlanlar' ana sayfası (381 görüntüleme) ve 'Bursa Büyükşehir Zabıta' ilanı (150 görüntüleme) olarak belirli, somut kadrolara odaklanıyor. Kategori bazında 'Memur & Genel İdari Kadrolar' (%252) ve 'Akademik Kadrolar' (%57) en çok talep gören segmentler. Arama verisi boş geldiği için site içi arama davranışı izlenemiyor; bu bir veri eksikliğidir.",
     "action_items": [
-      "Google Search Console'da indeksleme hatalarını kontrol et, şema.org (JobPosting) işaretlemesini doğrula ve 'KPSS'siz', '2026 memur alımı' odaklı köşe taşi içerikler üreterek organik trafiği %9.5'ten %20+'ye çıkarmayı hedefle.",
-      "Mobil sayfa yükleme hızı (LCP < 2.5s) ve 'Başvur' butonunun parmakla erişilebilirliği (sticky CTA) test edilip iyileştirilsin; Instagram referanslı trafiğin anlık yüklenme deneyimi için AMP veya önbellek stratejisi değerlendirilsin.",
-      "Site içi arama motoru (Algolia/Meilisearch) entegre edilip 'top_searches' loglaması aktif hale getirilsin; kullanıcı niyet verisi ile ilan öneri motoru (ilgili ilanlar) beslensin."
+      "Mobil öncelikli (Mobile-First) tasarım ve hız optimizasyonunu (Core Web Vitals) mutlaka önceliklendirin; masaüstü deneyimi ikinci planda kalsın.",
+      "Instagram/Threads trafiğini yakalamak için 'Story/Reels' formatında 'Günlük İlan Özeti' ve 'Başvuru Son Tarihi Hatırlatmaları' serisi başlatın; bio/linktree'e 'Kariyer Kapısı Rehberi' gibi yüksek dönüşümlü sayfaları sabitleyin.",
+      "Site içi arama (search) event tracking'ini acil aktif edin; kullanıcıların hangi kelimelerle (örn: 'KPSS şartsız', 'Belediye zabıta') arama yaptığını bilmek içerik stratejinizi ve SEO hedeflerinizi keskinleştirecektir."
     ],
     "model": "nvidia/nemotron-3-ultra-550b-a55b"
   },
   "snapshot": {
     "total_events_analyzed": 1000,
     "event_counts": {
-      "APPLY_CLICK": 203,
-      "JOB_VIEW": 343,
-      "PAGEVIEW": 434,
-      "PDF_DOWNLOAD": 20
+      "PAGEVIEW": 494,
+      "APPLY_CLICK": 186,
+      "JOB_VIEW": 306,
+      "PDF_DOWNLOAD": 14
     },
     "last_24h_counts": {
-      "APPLY_CLICK": 203,
-      "JOB_VIEW": 343,
-      "PAGEVIEW": 434,
-      "PDF_DOWNLOAD": 20
+      "PAGEVIEW": 494,
+      "APPLY_CLICK": 186,
+      "JOB_VIEW": 306,
+      "PDF_DOWNLOAD": 14
     },
     "top_referrers": [
       [
         "Doğrudan (Direct)",
-        659
-      ],
-      [
-        "Instagram",
-        213
+        581
       ],
       [
         "Google Arama",
-        95
+        208
+      ],
+      [
+        "Instagram",
+        188
       ],
       [
         "l.threads.com",
-        17
+        22
       ],
       [
         "Facebook",
-        12
-      ],
-      [
-        "Diğer Arama Motoru",
-        4
+        1
       ]
     ],
     "device_breakdown": [
       [
-        "Mobil (iOS)",
-        424
+        "Mobil (Android)",
+        444
       ],
       [
-        "Mobil (Android)",
-        328
+        "Mobil (iOS)",
+        285
       ],
       [
         "Instagram Uygulama İçi",
-        224
+        194
       ],
       [
         "Masaüstü",
-        24
+        74
+      ],
+      [
+        "Diğer",
+        3
       ]
     ],
     "top_jobs": [
       [
         "Kamu Personel Rehberi — 2026 Güncel Memur Alımları, KPSS'siz İlanlar ve Atamalar",
-        371
+        381
+      ],
+      [
+        "Bursa Büyükşehir Belediyesi Zabıta Memuru Alım İlanı 08.01.2027",
+        150
       ],
       [
         "Sağlık Bilimleri Üniversitesi Rektörlüğünden",
-        146
-      ],
-      [
-        "SOSYAL GÜVENLİK KURUMU BAŞKANLIĞI - 50 MÜFETTİŞ YARDIMCISI ALACAK",
-        64
-      ],
-      [
-        "KAHRAMANMARAŞ SÜTÇÜ İMAM ÜNİVERSİTESİ - 55 ÖĞRETİM ELEMANI ALACAK",
-        59
-      ],
-      [
-        "REKABET KURUMU BAŞKANLIĞI - 55 REKABET UZMAN YARDIMCISI ALACAK",
-        40
-      ],
-      [
-        "Dışişleri Bakanlığı Avrupa Birliği Başkanlığı 4B Sözleşmeli Destek Personeli Şoför Alım İlanı 14.12.2026",
-        21
+        38
       ],
       [
         "Antalya Gündoğmuş Belediyesi Memur Alım İlanı 05.01.2027",
+        28
+      ],
+      [
+        "SOSYAL GÜVENLİK KURUMU BAŞKANLIĞI - 50 MÜFETTİŞ YARDIMCISI ALACAK",
+        27
+      ],
+      [
+        "Kariyer Kapısı (isealimkariyerkapisi.cbiko.gov.tr) Adım Adım Başvuru Rehberi — Kamu Personel Rehberi",
         21
       ],
       [
-        "Türkiye Su Enstitüsü Başkanlığı Sözleşmeli Personel Alım İlanı",
-        19
+        "KAHRAMANMARAŞ SÜTÇÜ İMAM ÜNİVERSİTESİ - 55 ÖĞRETİM ELEMANI ALACAK",
+        21
+      ],
+      [
+        "Bursa Büyükşehir Belediye Başkanlığından",
+        18
       ]
     ],
     "top_categories": [
       [
         "Ana Sayfa",
-        371
-      ],
-      [
-        "Kamu Personeli / Diğer",
-        249
+        381
       ],
       [
         "Memur & Genel İdari Kadrolar",
-        141
+        252
+      ],
+      [
+        "Kamu Personeli / Diğer",
+        119
       ],
       [
         "Akademik Kadrolar",
-        88
+        57
       ],
       [
-        "Sürekli İşçi Alımları",
-        33
+        "İstihdam Rehberi",
+        49
       ],
       [
-        "Belediye Başkanlıkları",
-        32
+        "İlan Detay",
+        41
       ]
     ],
     "top_searches": [],
     "jobs_meta": {
-      "total_jobs": 305,
-      "total_archive_jobs": 417,
-      "total_quota": 12473,
-      "generated_at": "2026-11-30T19:19:24.657263+00:00"
+      "total_jobs": 292,
+      "total_archive_jobs": 387,
+      "total_quota": 12420,
+      "generated_at": "2026-12-02T02:36:57.303528+00:00"
     },
     "news_meta": {
-      "total_approved_news": 18,
-      "generated_at": "2026-11-30T19:20:50.884937+00:00"
+      "total_approved_news": 7,
+      "generated_at": "2026-12-02T02:39:36.284744+00:00"
     }
   }
 }
