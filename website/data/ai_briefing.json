@@ -1,48 +1,52 @@
 {
-  "generated_at": "2026-12-02T02:40:08.748431+00:00",
-  "generated_at_tr": "02.12.2026 05:40 TSİ",
+  "generated_at": "2026-12-03T07:29:11.358974+00:00",
+  "generated_at_tr": "03.12.2026 10:29 TSİ",
   "model": "nvidia/nemotron-3-ultra-550b-a55b",
   "briefing": {
-    "executive_summary": "Son 24 saatte 1.000 etkinlik kaydedildi; 494 sayfa görüntülemesi karşılığında 186 başvuru tıklaması (%37,7 CTR) ve 306 ilan detay görüntülemesi alındı. Yüksek başvuru tıklama oranı, trafiğin güçlü bir 'niyetli' (high-intent) profilde olduğunu ve içeriklerin hedef kitapla doğrudan buluştuğunu kanıtlıyor. PDF indirme sayısının (14) düşük olması, kullanıcıların doğrudan ilan sayfalarından başvuru yapmayı tercih ettiğini gösteriyor.",
-    "traffic_insight": "Trafiğin %58'i 'Doğrudan' gelerek marka sadakati ve yer imi/uygulama kullanımının güçlü olduğunu; %21'i Google Arama'dan gelerek organik görünürlüğün sağlıklı olduğunu gösteriyor. Instagram (%19) ve Threads (%2) sosyal kanalların mobil trafiğin ana motoru olduğunu kanıtlıyor. Ziyaretçilerin %92'si mobil cihazdan (Android %44, iOS %29, Instagram In-App %19) gelmekte; masaüstü payı sadece %7'dir.",
-    "content_insight": "En popüler içerik '2026 Memur Alımları/KPSS'siz İlanlar' ana sayfası (381 görüntüleme) ve 'Bursa Büyükşehir Zabıta' ilanı (150 görüntüleme) olarak belirli, somut kadrolara odaklanıyor. Kategori bazında 'Memur & Genel İdari Kadrolar' (%252) ve 'Akademik Kadrolar' (%57) en çok talep gören segmentler. Arama verisi boş geldiği için site içi arama davranışı izlenemiyor; bu bir veri eksikliğidir.",
+    "executive_summary": "Son 24 saatte 480 sayfa görüntülemesi ve 124 başvuru tıklaması ile site yüksek bir trafik ve güçlü bir dönüşüm performansı sergiliyor. Başvuru tıklama oranı (APPLY_CLICK/PAGEVIEW) yaklaşık %25,8 seviyesinde olup, hedef kitlenizin (kamu personeli adayları) ilanlara yönlendirme butonlarıyla çok güçlü etkileşim kurduğunu kanıtlıyor. Toplam 301 aktif ilan ve 12.446 kontenjan envanteri, içeriğinizin genişliğini ve otoritesini gösteriyor.",
+    "traffic_insight": "Trafiğin %55'i 'Doğrudan' gelmekte, bu da marka sadakatinin ve yer imi/uygulama kullanımının çok yüksek olduğunu gösteriyor; Instagram ise %26'lık payla ikinci büyük kaynak olarak mobil topluluk yönetiminin başarılı olduğunu kanıtlıyor. Ziyaretçilerin %87'si mobil cihazdan (Android, iOS, Instagram Uygulama İçi) gelmekte, masaüstü payı sadece %13'e düşmüş durumda.",
+    "content_insight": "Trafiğin %59'u '2026 Güncel Memur Alımları' ana sayfasına odaklanmış; kategori bazında 'Memur & Genel İdari Kadrolar' ve 'İlan Detay' sayfaları ilgi sıralamasında takip ediyor. Bursa Büyükşehir Zabıta ilanı (83 görüntüleme) ve akademik kadro ilanları (toplam ~60+ görüntüleme) niche ilgi alanlarını çekiyor; arama verisi boş geldiği için site içi arama optimizasyonu öncelikli değil.",
     "action_items": [
-      "Mobil öncelikli (Mobile-First) tasarım ve hız optimizasyonunu (Core Web Vitals) mutlaka önceliklendirin; masaüstü deneyimi ikinci planda kalsın.",
-      "Instagram/Threads trafiğini yakalamak için 'Story/Reels' formatında 'Günlük İlan Özeti' ve 'Başvuru Son Tarihi Hatırlatmaları' serisi başlatın; bio/linktree'e 'Kariyer Kapısı Rehberi' gibi yüksek dönüşümlü sayfaları sabitleyin.",
-      "Site içi arama (search) event tracking'ini acil aktif edin; kullanıcıların hangi kelimelerle (örn: 'KPSS şartsız', 'Belediye zabıta') arama yaptığını bilmek içerik stratejinizi ve SEO hedeflerinizi keskinleştirecektir."
+      "Masaüstü deneyimini (sadece %13 trafik) test edip kırık link/buton varsa düzeltin; ana odak mobilde 'Sticky Apply Button' (Sabit Başvur Butonu) ve hızlı yükleme (Core Web Vitals) olmalı.",
+      "Instagram'dan gelen %26 trafiği 'Kaydet' butonuna (Bookmark) veya 'Profil Linki' stratejisiyle sadık okuyucuya dönüştürün; 'Haftalık İlan Özeti' Reels/Story serisi başlatın.",
+      "En çok görüntülenen 'Ana Sayfa' ve 'Memur Kadroları' sayfalarına 'İlgili İlanlar' ve 'Kategori Filtreleme' modülleri ekleyerek sayfa başına görüntülemeyi (Pages/Session) artırın."
     ],
     "model": "nvidia/nemotron-3-ultra-550b-a55b"
   },
   "snapshot": {
     "total_events_analyzed": 1000,
     "event_counts": {
-      "PAGEVIEW": 494,
-      "APPLY_CLICK": 186,
-      "JOB_VIEW": 306,
-      "PDF_DOWNLOAD": 14
+      "PAGEVIEW": 601,
+      "APPLY_CLICK": 152,
+      "JOB_VIEW": 232,
+      "PDF_DOWNLOAD": 15
     },
     "last_24h_counts": {
-      "PAGEVIEW": 494,
-      "APPLY_CLICK": 186,
-      "JOB_VIEW": 306,
-      "PDF_DOWNLOAD": 14
+      "PAGEVIEW": 480,
+      "APPLY_CLICK": 124,
+      "JOB_VIEW": 191,
+      "PDF_DOWNLOAD": 11
     },
     "top_referrers": [
       [
         "Doğrudan (Direct)",
-        581
-      ],
-      [
-        "Google Arama",
-        208
+        548
       ],
       [
         "Instagram",
-        188
+        249
+      ],
+      [
+        "Google Arama",
+        196
       ],
       [
         "l.threads.com",
-        22
+        4
+      ],
+      [
+        "Telegram Kanalı",
+        2
       ],
       [
         "Facebook",
@@ -52,95 +56,95 @@
     "device_breakdown": [
       [
         "Mobil (Android)",
-        444
-      ],
-      [
-        "Mobil (iOS)",
-        285
+        410
       ],
       [
         "Instagram Uygulama İçi",
-        194
+        246
+      ],
+      [
+        "Mobil (iOS)",
+        213
       ],
       [
         "Masaüstü",
-        74
+        127
       ],
       [
         "Diğer",
-        3
+        4
       ]
     ],
     "top_jobs": [
       [
         "Kamu Personel Rehberi — 2026 Güncel Memur Alımları, KPSS'siz İlanlar ve Atamalar",
-        381
+        356
       ],
       [
         "Bursa Büyükşehir Belediyesi Zabıta Memuru Alım İlanı 08.01.2027",
-        150
-      ],
-      [
-        "Sağlık Bilimleri Üniversitesi Rektörlüğünden",
-        38
-      ],
-      [
-        "Antalya Gündoğmuş Belediyesi Memur Alım İlanı 05.01.2027",
-        28
-      ],
-      [
-        "SOSYAL GÜVENLİK KURUMU BAŞKANLIĞI - 50 MÜFETTİŞ YARDIMCISI ALACAK",
-        27
+        83
       ],
       [
         "Kariyer Kapısı (isealimkariyerkapisi.cbiko.gov.tr) Adım Adım Başvuru Rehberi — Kamu Personel Rehberi",
-        21
+        34
       ],
       [
         "KAHRAMANMARAŞ SÜTÇÜ İMAM ÜNİVERSİTESİ - 55 ÖĞRETİM ELEMANI ALACAK",
         21
       ],
       [
-        "Bursa Büyükşehir Belediye Başkanlığından",
+        "Sağlık Bilimleri Üniversitesi Rektörlüğünden",
+        21
+      ],
+      [
+        "Kahramanmaraş Sütçü İmam Üniversitesi Rektörlüğü Öğretim Görevlisi Alım İlanı",
+        21
+      ],
+      [
+        "Antalya Gündoğmuş Belediyesi Memur Alım İlanı 05.01.2027",
         18
+      ],
+      [
+        "KPSS Şartsız Kamu Personeli ve İşçi Alımı Nasıl Yapılır? (2026 Rehberi) — Kamu Personel Rehberi",
+        14
       ]
     ],
     "top_categories": [
       [
         "Ana Sayfa",
-        381
+        356
       ],
       [
         "Memur & Genel İdari Kadrolar",
-        252
-      ],
-      [
-        "Kamu Personeli / Diğer",
-        119
-      ],
-      [
-        "Akademik Kadrolar",
-        57
-      ],
-      [
-        "İstihdam Rehberi",
-        49
+        162
       ],
       [
         "İlan Detay",
-        41
+        120
+      ],
+      [
+        "Kamu Personeli / Diğer",
+        107
+      ],
+      [
+        "İstihdam Rehberi",
+        93
+      ],
+      [
+        "Akademik Kadrolar",
+        64
       ]
     ],
     "top_searches": [],
     "jobs_meta": {
-      "total_jobs": 292,
-      "total_archive_jobs": 387,
-      "total_quota": 12420,
-      "generated_at": "2026-12-02T02:36:57.303528+00:00"
+      "total_jobs": 301,
+      "total_archive_jobs": 406,
+      "total_quota": 12446,
+      "generated_at": "2026-12-03T07:26:07.571922+00:00"
     },
     "news_meta": {
-      "total_approved_news": 7,
-      "generated_at": "2026-12-02T02:39:36.284744+00:00"
+      "total_approved_news": 8,
+      "generated_at": "2026-12-03T07:28:42.707735+00:00"
     }
   }
 }

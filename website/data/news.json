@@ -1,9 +1,39 @@
 {
   "meta": {
-    "generated_at": "2026-12-02T02:37:01.909609+00:00",
-    "total_news": 7
+    "generated_at": "2026-12-03T07:26:11.012499+00:00",
+    "total_news": 9
   },
   "news": [
+    {
+      "id": 590,
+      "title": "Ak Parti'de Hayati Yazżcż'nżn yerine atama yapżldż 19:54",
+      "institution": "memurlar.net",
+      "category": "ATAMA_KADRO",
+      "category_label": "📢 Resmi Açıklama",
+      "summary": "memurlar.net kamu gündemi: Ak Parti'de Hayati Yazżcż'nżn yerine atama yapżldż 19:54",
+      "content": "Ak Parti'de Hayati Yazżcż'nżn yerine atama yapżldż 19:54",
+      "source_name": "memurlar.net Kamu Gündemi",
+      "source_url": "https://www.memurlar.net/haber/1185943/ak-parti-de-hayati-yazici-nin-yerine-atama-yapildi.html",
+      "publish_date": "2026-12-03T07:21:31.559238",
+      "publish_date_formatted": "03 Aralık 2026",
+      "created_at": "2026-12-03T07:21:46.407506",
+      "is_verified": true
+    },
+    {
+      "id": 588,
+      "title": "🎯 2026 Elektronik Yabancı Dil Sınavı (2026 e-YDS) Kılavuzu",
+      "institution": "T.C. Ölçme, Seçme ve Yerleştirme Merkezi (ÖSYM)",
+      "category": "ATAMA_KADRO",
+      "category_label": "📢 Resmi Açıklama",
+      "summary": "ÖSYM Başkanlığı resmi duyurusu yayımlandı: 2026 Elektronik Yabancı Dil Sınavı (2026 e-YDS) Kılavuzu. Kılavuz ve başvuru ekranı erişime açılmıştır.",
+      "content": "Ölçme, Seçme ve Yerleştirme Merkezi (ÖSYM) tarafından yayımlanan resmi duyuru metni: 2026 Elektronik Yabancı Dil Sınavı (2026 e-YDS) Kılavuzu. Adaylar AİS (ais.osym.gov.tr) üzerinden işlemlerini gerçekleştirebilirler.",
+      "source_name": "ÖSYM Resmi Duyurular",
+      "source_url": "https://dokuman.osym.gov.tr/web/2026/8/2026-elektronik-yabanci-dil-sinavi-2026-e-yds-kilavuzu-1zhshr-05113115.pdf",
+      "publish_date": "2026-12-03T07:21:17.662037",
+      "publish_date_formatted": "03 Aralık 2026",
+      "created_at": "2026-12-03T07:21:46.407503",
+      "is_verified": true
+    },
     {
       "id": 587,
       "title": "8 yıl 9 ay süren atama davası için AYM'den tazminat kararı Anayasa Mahkemesi, 8 yıl 9 ay süren kadro atama davasında makul sürede yargılanma hakkının ihlal edildiđine hükmederek tazminata karar verdi.",
@@ -65,6 +95,21 @@
       "is_verified": true
     },
     {
+      "id": 589,
+      "title": "🏠 Adana Sarıçam’da 956 Sosyal Konut Teslimatı Başladı",
+      "institution": "T.C. Çevre, Şehircilik ve İklim Değişikliği Bakanlığı (TOKİ)",
+      "category": "SOSYAL_HAK_TOKI",
+      "category_label": "📢 Resmi Açıklama",
+      "summary": "TOKİ resmi duyurusu: Adana Sarıçam’da 956 Sosyal Konut Teslimatı Başladı. Sosyal konut teslimleri, kura tarihleri ve başvuru süreci detayları.",
+      "content": "Toplu Konut İdaresi Başkanlığı (TOKİ) tarafından paylaşılan resmi kamu duyurusu: Adana Sarıçam’da 956 Sosyal Konut Teslimatı Başladı. Detaylar ve takvim toki.gov.tr adresinde ilan edilmiştir.",
+      "source_name": "TOKİ Haber Portalı",
+      "source_url": "https://www.toki.gov.tr/haber/adana-saricamda-956-sosyal-konut-teslimati-basladi",
+      "publish_date": "2026-12-02T00:00:00",
+      "publish_date_formatted": "02 Aralık 2026",
+      "created_at": "2026-12-03T07:21:46.407505",
+      "is_verified": true
+    },
+    {
       "id": 583,
       "title": "🎯 2026 Zorunlu Yabancı Dil Hazırlık Sınıflarında Başarısız Olan Öğrencilerin Türkçe Öğretim Yapan Yükseköğretim Programlarına Yerleştirme Sonuçları Açıklandı",
       "institution": "T.C. Ölçme, Seçme ve Yerleştirme Merkezi (ÖSYM)",
@@ -92,21 +137,6 @@
       "publish_date": "2026-11-30T19:14:17.445627",
       "publish_date_formatted": "30 Kasım 2026",
       "created_at": "2026-11-30T19:14:51.952916",
-      "is_verified": true
-    },
-    {
-      "id": 581,
-      "title": "Kök aylık formülü masada: Emekli maaşına nasıl zam yapılacak?",
-      "institution": "memurlar.net",
-      "category": "OZLUK_MAAS",
-      "category_label": "📊 Özlük & Mali Haklar",
-      "summary": "memurlar.net kamu gündemi: Kök aylık formülü masada: Emekli maaşına nasıl zam yapılacak?",
-      "content": "Kök aylık formülü masada: Emekli maaşına nasıl zam yapılacak?",
-      "source_name": "memurlar.net Kamu Gündemi",
-      "source_url": "https://www.memurlar.net/haber/1185569/kok-aylik-formulu-masada-emekli-maasina-nasil-zam-yapilacak.html",
-      "publish_date": "2026-11-29T19:43:32.797581",
-      "publish_date_formatted": "29 Kasım 2026",
-      "created_at": "2026-11-29T19:43:58.080431",
       "is_verified": true
     }
   ]

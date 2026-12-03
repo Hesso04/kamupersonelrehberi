@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-02T02:40:08.791326+00:00",
-  "generated_at_tr": "02.12.2026 05:40 TSİ",
+  "generated_at": "2026-12-03T07:29:11.411836+00:00",
+  "generated_at_tr": "03.12.2026 10:29 TSİ",
   "schedule": "Günde 3 kez otomatik (09:17 / 14:17 / 19:17 TSİ — GitHub Actions)",
   "agents": [
     {
@@ -9,10 +9,10 @@
       "module": "ArticleFetcherAgent",
       "role": "Resmi kurumlardan tam metin çekimi ve mükerrer kayıt eleme",
       "status": "active",
-      "last_run": "2026-12-02T02:37:01.909609+00:00",
+      "last_run": "2026-12-03T07:26:11.012499+00:00",
       "metrics": {
-        "Taranan Ham Bülten": 7,
-        "Benzersiz Kaynak": 7,
+        "Taranan Ham Bülten": 9,
+        "Benzersiz Kaynak": 9,
         "Elenen Mükerrer": 0
       }
     },
@@ -23,10 +23,10 @@
       "role": "NVIDIA Nemotron-3-Ultra-550B ile özgün Türkçe haber üretimi",
       "status": "active",
       "model": "nvidia/nemotron-3-ultra-550b-a55b",
-      "last_run": "2026-12-02T02:39:36.284744+00:00",
+      "last_run": "2026-12-03T07:28:42.707735+00:00",
       "metrics": {
-        "Üretilen Makale": 7,
-        "Ort. Kelime": 321,
+        "Üretilen Makale": 8,
+        "Ort. Kelime": 308,
         "Min / Max Kelime": "248 / 368"
       }
     },
@@ -36,11 +36,11 @@
       "module": "VisualCuratorAgent",
       "role": "Stok kütüphanesi + blur/karartma ile 1200x675 WebP dergi kapağı üretimi",
       "status": "active",
-      "last_run": "2026-12-02T02:39:36.284744+00:00",
+      "last_run": "2026-12-03T07:28:42.707735+00:00",
       "metrics": {
-        "WebP Kapak": 42,
+        "WebP Kapak": 46,
         "Stok Havuzu": 16,
-        "Ort. Boyut": "37.1 KB"
+        "Ort. Boyut": "37.3 KB"
       }
     },
     {
@@ -49,11 +49,11 @@
       "module": "QualityGateAgent",
       "role": "Kelime, kesik metin ([...]), encoding ve görsel yayın denetimi",
       "status": "active",
-      "last_run": "2026-12-02T02:39:36.284744+00:00",
+      "last_run": "2026-12-03T07:28:42.707735+00:00",
       "metrics": {
-        "Onaylanan": 7,
-        "Reddedilen": 0,
-        "Onay Oranı": "%100.0"
+        "Onaylanan": 8,
+        "Reddedilen": 1,
+        "Onay Oranı": "%88.9"
       }
     },
     {
@@ -62,15 +62,31 @@
       "module": "SSGBuilder + PatronAIBriefing",
       "role": "Statik HTML derleme, temiz sitemap ve NVIDIA yönetici brifingi",
       "status": "active",
-      "last_run": "2026-12-02T02:40:08.748431+00:00",
+      "last_run": "2026-12-03T07:29:11.358974+00:00",
       "metrics": {
-        "Statik Sayfa": 89,
-        "Aktif İlan": 292,
+        "Statik Sayfa": 85,
+        "Aktif İlan": 301,
         "Brifing": "Nemotron-550B"
       }
     }
   ],
   "recent_outputs": [
+    {
+      "headline": "AK Parti Siyasi ve Hukuki İşler Başkanlığına Haydar Ali Yıldız Atandı",
+      "institution": "memurlar.net",
+      "slug": "ak-parti-siyasi-ve-hukuki-isler-baskanligina-haydar-ali-yildiz-atandi",
+      "word_count": 310,
+      "generated_by": "nvidia_nemotron_550b_agent",
+      "publish_date": "03 Aralık 2026"
+    },
+    {
+      "headline": "2026 e-YDS Kılavuzu Yayımlandı Başvurular Başladı",
+      "institution": "T.C. Ölçme, Seçme ve Yerleştirme Merkezi (ÖSYM)",
+      "slug": "2026-e-yds-kilavuzu-yayimlandi-basvurular-basladi",
+      "word_count": 327,
+      "generated_by": "nvidia_nemotron_550b_agent",
+      "publish_date": "03 Aralık 2026"
+    },
     {
       "headline": "Anayasa Mahkemesi 8 yıl 9 aylık atama davasında tazminata karar verdi",
       "institution": "memurlar.net",
@@ -80,10 +96,10 @@
       "publish_date": "02 Aralık 2026"
     },
     {
-      "headline": "Emeklilere ek artış için 700-800 milyar lira ayrılma gündeminde",
+      "headline": "Emeklilere ek zam için 700-800 milyar lira kaynağı ayrıldı",
       "institution": "memurlar.net",
-      "slug": "emeklilere-ek-artis-icin-700-800-milyar-lira-ayrilma-gundeminde",
-      "word_count": 343,
+      "slug": "emeklilere-ek-zam-icin-700-800-milyar-lira-kaynagi-ayrildi",
+      "word_count": 338,
       "generated_by": "nvidia_nemotron_550b_agent",
       "publish_date": "02 Aralık 2026"
     },
@@ -104,28 +120,20 @@
       "publish_date": "02 Aralık 2026"
     },
     {
+      "headline": "Adana Sarıçam'da 956 Sosyal Konut Hak Sahiplerine Teslim Ediliyor",
+      "institution": "T.C. Çevre, Şehircilik ve İklim Değişikliği Bakanlığı (TOKİ)",
+      "slug": "adana-saricam-da-956-sosyal-konut-hak-sahiplerine-teslim-ediliyor",
+      "word_count": 272,
+      "generated_by": "nvidia_nemotron_550b_agent",
+      "publish_date": "02 Aralık 2026"
+    },
+    {
       "headline": "ÖSYM 2026 zorunlu hazırlık başarısızları yerleştirme sonuçlarını açıkladı",
       "institution": "T.C. Ölçme, Seçme ve Yerleştirme Merkezi (ÖSYM)",
       "slug": "osym-2026-zorunlu-hazirlik-basarisizlari-yerlestirme-sonuclarini",
       "word_count": 252,
       "generated_by": "nvidia_nemotron_550b_agent",
       "publish_date": "01 Aralık 2026"
-    },
-    {
-      "headline": "MEB \"Maarifin Yüz Aki\" Dergisi 5. Sayı Başvuru Kılavuzunu Yayınladı",
-      "institution": "T.C. Millî Eğitim Bakanlığı",
-      "slug": "meb-maarifin-yuz-aki-dergisi-5-sayi-basvuru-kilavuzunu-yayinladi",
-      "word_count": 318,
-      "generated_by": "nvidia_nemotron_550b_agent",
-      "publish_date": "30 Kasım 2026"
-    },
-    {
-      "headline": "Emeklilere enflasyon farkı ve ilave artış planlanıyor",
-      "institution": "memurlar.net",
-      "slug": "emeklilere-enflasyon-farki-ve-ilave-artis-planlaniyor",
-      "word_count": 365,
-      "generated_by": "nvidia_nemotron_550b_agent",
-      "publish_date": "29 Kasım 2026"
     }
   ]
 }
