@@ -2,49 +2,49 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://kamupersonelrehberiniz.me/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://kamupersonelrehberiniz.me/kariyer-robotu/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
     <loc>https://kamupersonelrehberiniz.me/hakkimizda/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://kamupersonelrehberiniz.me/iletisim/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://kamupersonelrehberiniz.me/gizlilik-politikasi/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://kamupersonelrehberiniz.me/kullanim-kosullari/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://kamupersonelrehberiniz.me/sss/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://kamupersonelrehberiniz.me/araclar/kpss-puan-hesaplama/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -122,9 +122,27 @@
   </url>
   <url>
     <loc>https://kamupersonelrehberiniz.me/rehber/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://kamupersonelrehberiniz.me/haber/hsk-adli-yargi-adaylari-atama-kararini-yayinladi/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kamupersonelrehberiniz.me/haber/turkiye-kamu-sen-genel-baskani-onder-kahveci-2027-butcesi-icin-ek-zam/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kamupersonelrehberiniz.me/haber/memur-sen-genel-baskani-yalcin-yil-sonu-oncesi-acil-seyyanen-zam-cagrisi/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://kamupersonelrehberiniz.me/haber/ak-parti-siyasi-ve-hukuki-isler-baskanligina-haydar-ali-yildiz-atandi/</loc>
@@ -134,6 +152,12 @@
   </url>
   <url>
     <loc>https://kamupersonelrehberiniz.me/haber/2026-e-yds-kilavuzu-yayimlandi-basvurular-basladi/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kamupersonelrehberiniz.me/haber/2026-tus-2-donem-ek-yerlestirme-sonuclari-aciklandi/</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -163,350 +187,356 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://kamupersonelrehberiniz.me/haber/adana-saricam-da-956-sosyal-konut-hak-sahiplerine-teslim-ediliyor/</loc>
+    <loc>https://kamupersonelrehberiniz.me/haber/adana-saricam-da-956-sosyal-konutun-teslimati-basladi/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://kamupersonelrehberiniz.me/haber/osym-2026-zorunlu-hazirlik-basarisizlari-yerlestirme-sonuclarini/</loc>
-    <lastmod>2026-12-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://kamupersonelrehberiniz.me/haberler/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://kamupersonelrehberiniz.me/ilan/saglik-bakanligi-teftis-kurulu-baskanligi-mufettis-yardimciligi-giris-sinavi/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://kamupersonelrehberiniz.me/ilan/gelir-idaresi-baskanligi-gelir-idaresi-baskanligi-devlet-gelir-uzman/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://kamupersonelrehberiniz.me/ilan/bursa-buyuksehir-belediyesi-bursa-buyuksehir-belediyesi-zabita-memuru-alim/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://kamupersonelrehberiniz.me/ilan/antalya-gundogmus-belediyesi-antalya-gundogmus-belediyesi-memur-1375/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://kamupersonelrehberiniz.me/ilan/saglik-bakanligi-saglik-bakanligi-mufettis-yardimciligi-sinav-ilani-31-12/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://kamupersonelrehberiniz.me/ilan/yurtdisi-turkler-ve-akraba-topluluklar-baskanligi-yurtdisi-turkler-ve-akraba/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://kamupersonelrehberiniz.me/ilan/antalya-akseki-belediyesi-antalya-akseki-belediyesi-memur-1374/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://kamupersonelrehberiniz.me/ilan/turkiye-su-enstitusu-baskanligi-turkiye-su-enstitusu-baskanligi-sozlesmeli/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://kamupersonelrehberiniz.me/ilan/kultur-ve-turizm-bakanligi-kultur-ve-turizm-bakanligi-kultur-ve-turizm-uzman/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://kamupersonelrehberiniz.me/ilan/rekabet-kurumu-baskanligi-rekabet-kurumu-baskanligi-rekabet-uzman/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://kamupersonelrehberiniz.me/ilan/cumhurbaskanligi-savunma-sanayii-baskanligi-cumhurbaskanligi-savunma-sanayii/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://kamupersonelrehberiniz.me/ilan/ula-belediye-baskanligi-zabita-memuru-1567/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://kamupersonelrehberiniz.me/ilan/rekabet-kurumu-baskanligi-rekabet-uzman-yardimciligi-giris-sinavi-1724/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://kamupersonelrehberiniz.me/ilan/akseki-belediye-baskanligi-memur-1563/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://kamupersonelrehberiniz.me/ilan/bozkoy-belediye-baskanligi-itfaiye-eri-1560/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://kamupersonelrehberiniz.me/ilan/sosyal-guvenlik-kurumu-baskanligi-mufettis-yardimciligi-giris-sinavi-duyurusu/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://kamupersonelrehberiniz.me/ilan/selcuk-universitesi-rektorlugu-selcuk-universitesi-rektorlugu-sozlesmeli-4-b/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://kamupersonelrehberiniz.me/ilan/dicle-kalkinma-ajansi-4-uzman-personel-alim-ilani-1836/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://kamupersonelrehberiniz.me/ilan/turkiye-bilimler-akademisi-baskanligi-2026-yili-tuba-uzmani-alim-ilani-1858/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://kamupersonelrehberiniz.me/ilan/tarim-ve-orman-bakanligi-doga-koruma-ve-milli-parklar-genel-mudurlugu/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://kamupersonelrehberiniz.me/ilan/giresun-universitesi-rektorlugu-giresun-universitesi-rektorlugunden-1850/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://kamupersonelrehberiniz.me/ilan/batman-universitesi-rektorlugu-batman-universitesi-rektorlugunden-1849/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://kamupersonelrehberiniz.me/ilan/bahcesehir-universitesi-rektorlugu-bahcesehir-universitesi-rektorlugunden-1848/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://kamupersonelrehberiniz.me/ilan/alanya-universitesi-rektorlugu-alanya-universitesi-rektorlugunden-1847/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://kamupersonelrehberiniz.me/ilan/kuzey-anadolu-kalkinma-ajansi-kuzey-anadolu-kalkinma-ajansindan-1846/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://kamupersonelrehberiniz.me/ilan/tarim-ve-orman-bakanligi-doga-koruma-ve-milli-parklar-genel-mudurlugu-tarim/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://kamupersonelrehberiniz.me/ilan/nevsehir-haci-bektas-veli-universitesi-rektorlugu-nevsehir-haci-bektas-veli/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://kamupersonelrehberiniz.me/ilan/anadolu-universitesi-rektorlugu-anadolu-universitesi-rektorlugunden-1843/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://kamupersonelrehberiniz.me/ilan/tarim-ve-orman-bakanligi-devlet-su-isleri-genel-mudurlugu-tarim-ve-orman/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://kamupersonelrehberiniz.me/ilan/tarim-ve-orman-bakanligi-tarim-ve-orman-bakanligindan-1841/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://kamupersonelrehberiniz.me/ilan/enerji-ve-tabii-kaynaklar-bakanligi-boru-hatlari-ile-petrol-tasima-a-s-genel/</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://kamupersonelrehberiniz.me/ilan/hakimler-ve-savcilar-kurulu-hakimler-ve-savcilar-kurulu-personel-alim-ilani/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://kamupersonelrehberiniz.me/ilan/sosyal-guvenlik-kurumu-sosyal-guvenlik-kurumu-mufettis-yardimciligi-sinav/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://kamupersonelrehberiniz.me/ilan/konya-karatay-belediyesi-konya-karatay-belediyesi-zabita-memuru-1260/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://kamupersonelrehberiniz.me/ilan/karadeniz-teknik-universitesi-rektorlugu-karadeniz-teknik-universitesi/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://kamupersonelrehberiniz.me/ilan/bahcesehir-universitesi-rektorlugu-bahcesehir-universitesi-rektorlugunden/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://kamupersonelrehberiniz.me/ilan/kuzey-anadolu-kalkinma-ajansi-kuzey-anadolu-kalkinma-ajansi-personel-alim/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://kamupersonelrehberiniz.me/ilan/batman-universitesi-rektorlugu-batman-universitesi-rektorlugunden-ogretim/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://kamupersonelrehberiniz.me/ilan/giresun-universitesi-rektorlugu-giresun-universitesi-rektorlugunden-ogretim/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://kamupersonelrehberiniz.me/ilan/t-c-alanya-universitesi-rektorlugu-alanya-universitesi-ogretim-uyesi-alim/</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://kamupersonelrehberiniz.me/ilan/ankara-haci-bayram-veli-universitesi-rektorlugu-ankara-haci-bayram-veli/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://kamupersonelrehberiniz.me/ilan/tobb-ekonomi-ve-teknoloji-universitesi-rektorlugu-tobb-ekonomi-ve-teknoloji/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://kamupersonelrehberiniz.me/ilan/kirsehir-ili-mucur-belediye-baskanligi-kirsehir-ili-mucur-belediye/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://kamupersonelrehberiniz.me/ilan/ankara-bilim-universitesi-rektorlugu-ankara-bilim-universitesi-rektorlugunden/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://kamupersonelrehberiniz.me/ilan/izmir-ili-bergama-belediye-baskanligi-izmir-ili-bergama-belediye/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://kamupersonelrehberiniz.me/ilan/ankara-universitesi-rektorlugu-ankara-universitesi-rektorlugunden-1813/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://kamupersonelrehberiniz.me/ilan/karayollari-genel-mudurlugu-karayollari-genel-mudurlugunden-1812/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://kamupersonelrehberiniz.me/ilan/milli-egitim-bakanligi-ortaogretim-genel-mudurlugu-milli-egitim-bakanligi/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://kamupersonelrehberiniz.me/ilan/karayollari-genel-mudurlugu-karayollari-genel-mudurlugu-sozlesmeli-personel/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://kamupersonelrehberiniz.me/ilan/karayollari-genel-mudurlugu-sozlesmeli-personel-alim-14-adet-1835/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://kamupersonelrehberiniz.me/ilan/yurtdisi-turkler-ve-akraba-topluluklar-baskanligi-alan-uzmani-alim-ilani-2026/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://kamupersonelrehberiniz.me/ilan/ankara-bilim-universitesi-rektorlugu-ankara-bilim-universitesi-rektorlugu/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://kamupersonelrehberiniz.me/ilan/mucur-belediye-baskanligi-kirsehir-ili-mucur-belediye-baskanligindan-memur/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://kamupersonelrehberiniz.me/ilan/istanbul-medeniyet-universitesi-rektorlugu-istanbul-medeniyet-universitesi/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://kamupersonelrehberiniz.me/ilan/bandirma-onyedi-eylul-universitesi-rektorlugu-bandirma-onyedi-eylul/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://kamupersonelrehberiniz.me/ilan/mersin-universitesi-rektorlugu-mersin-universitesi-rektorlugunden-ogretim/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://kamupersonelrehberiniz.me/ilan/tobb-ekonomi-ve-teknoloji-universitesi-tobb-ekonomi-ve-teknoloji-universitesi/</loc>
-    <lastmod>2026-12-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://kamupersonelrehberiniz.me/ilan/yalova-universitesi-rektorlugu-yalova-universitesi-rektorlugunden-1801/</loc>
-    <lastmod>2026-12-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://kamupersonelrehberiniz.me/ilan/cukurova-universitesi-rektorlugu-cukurova-universitesi-rektorlugunden-1800/</loc>
-    <lastmod>2026-12-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://kamupersonelrehberiniz.me/ilan/sakarya-uygulamali-bilimler-universitesi-rektorlugu-sakarya-uygulamali/</loc>
-    <lastmod>2026-12-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://kamupersonelrehberiniz.me/ilan/milli-egitim-bakanligi-temel-egitim-genel-mudurlugu-milli-egitim-bakanligi/</loc>
-    <lastmod>2026-12-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://kamupersonelrehberiniz.me/ilan/milli-egitim-bakanligi-destek-hizmetleri-genel-mudurlugu-milli-egitim/</loc>
-    <lastmod>2026-12-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://kamupersonelrehberiniz.me/ilan/kultur-ve-turizm-bakanligi-vakiflar-genel-mudurlugu-kultur-ve-turizm/</loc>
-    <lastmod>2026-12-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://kamupersonelrehberiniz.me/ilan/icisleri-bakanligi-icisleri-bakanligi-jandarma-genel-komutanligindan-1794/</loc>
-    <lastmod>2026-12-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://kamupersonelrehberiniz.me/ilan/icisleri-bakanligi-iller-idaresi-genel-mudurlugu-icisleri-bakanligi-iller/</loc>
-    <lastmod>2026-12-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://kamupersonelrehberiniz.me/ilan/enerji-ve-tabii-kaynaklar-bakanligi-turkiye-komur-isletmeleri-kurumu-genel/</loc>
-    <lastmod>2026-12-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://kamupersonelrehberiniz.me/ilan/enerji-ve-tabii-kaynaklar-bakanligi-elektrik-uretim-a-s-genel-mudurlugu/</loc>
-    <lastmod>2026-12-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://kamupersonelrehberiniz.me/ilan/saglik-bakanligi-saglik-bakanligi-strateji-gelistirme-baskanligindan-1790/</loc>
-    <lastmod>2026-12-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://kamupersonelrehberiniz.me/ilan/gelir-idaresi-baskanligi-sozlesmeli-tekniker-giris-sinavi-1719/</loc>
-    <lastmod>2026-12-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://kamupersonelrehberiniz.me/ilan/gelir-idaresi-baskanligi-sozlesmeli-avukat-1718/</loc>
-    <lastmod>2026-12-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://kamupersonelrehberiniz.me/ilan/gelir-idaresi-baskanligi-sozlesmeli-destek-personeli-sofor-giris-sinavi-1717/</loc>
-    <lastmod>2026-12-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://kamupersonelrehberiniz.me/ilan/yuksekogretim-kalite-kurulu-baskanligi-5-adet-yuksekogretim-kalite-kurulu/</loc>
-    <lastmod>2026-12-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://kamupersonelrehberiniz.me/ilan/et-ve-sut-kurumu-genel-mudurlugu-et-ve-sut-kurumu-genel-mudurlugunden-engelli/</loc>
-    <lastmod>2026-12-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://kamupersonelrehberiniz.me/ilan/et-ve-sut-kurumu-genel-mudurlugu-et-ve-sut-kurumu-genel-mudurlugunden-surekli/</loc>
-    <lastmod>2026-12-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://kamupersonelrehberiniz.me/ilan/tanoba-belediye-baskanligi-memur-1566/</loc>
-    <lastmod>2026-12-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://kamupersonelrehberiniz.me/ilan/turk-alman-universitesi-rektorlugu-sozlesmeli-bilisim-personeli-alim-ilani-30/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>

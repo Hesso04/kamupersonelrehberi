@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T07:21:46.576092Z",
+  "generated_at": "2026-12-04T07:20:52.371733Z",
   "total_sources": 12,
   "sources": [
     {
@@ -13,7 +13,7 @@
       "source_name": "TOKİ Haber Portalı",
       "status": "ok",
       "found": 8,
-      "saved": 1,
+      "saved": 0,
       "error": ""
     },
     {
@@ -69,7 +69,7 @@
       "source_name": "memurlar.net",
       "status": "ok",
       "found": 15,
-      "saved": 1,
+      "saved": 3,
       "error": ""
     },
     {
