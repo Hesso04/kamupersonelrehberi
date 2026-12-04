@@ -1,150 +1,150 @@
 {
-  "generated_at": "2026-12-04T07:28:03.408905+00:00",
-  "generated_at_tr": "04.12.2026 10:28 TSİ",
+  "generated_at": "2026-12-04T19:50:45.566152+00:00",
+  "generated_at_tr": "04.12.2026 22:50 TSİ",
   "model": "nvidia/nemotron-3-ultra-550b-a55b",
   "briefing": {
-    "executive_summary": "Son 24 saatte 478 sayfa görüntülemesi ve 203 başvuru tıklaması ile site %42.5'lik çok yüksek bir 'Başvuru Tıklama / Sayfa Görüntüleme' oranına ulaştı; bu da trafiğin nitelikli ve niyet odaklı olduğunu kanıtlıyor. Toplam 306 aktif ilan ve 12.458 kontenjan stokunda varken sadece 11 onaylı haber bulunuyor; içerik stratejisi ilan yoğun, haber/haberleşme tarafı ise zayıf. PDF indirme sayısı (9) neredeyse yok denecek kadar düşük, rehber içeriklerinin tüketim formatı sorunu olduğunu gösteriyor.",
-    "traffic_insight": "Trafiğin %47'si Doğrudan, %29'u Instagram, %24'ü Google Arama'dan geliyor; Instagram Uygulama İçi (303) ve Mobil Android (380) birleşimiyle ziyaretçilerin %68'i mobil/uygulama içi ortamdan geliyor. Masaüstü payı yalnızca %15 seviyesinde; bu da AMP/şema optimizasyonu ve mobil-first tasarımın kritik olduğunu gösteriyor.",
-    "content_insight": "En çok görüntülenen sayfa '2026 Güncel Memur Alımları/KPSS'siz İlanlar' ana sayfası (305 view) ve 'Kamu Personeli / Diğer' kategorisi (235 view); kullanıcılar genel listeleme sayfalarını tekil ilan detaylarından (en yüksek 46 view) çok daha fazla tercih ediyor. Arama verisi boş geldiği için site içi arama davranışı izlenemiyor; bu boşluk doldurulmalı.",
+    "executive_summary": "Son 24 saatte 473 sayfa görüntülemesi ve 185 başvuru tıklaması ile site yüksek bir dönüşüm potansiyeli sergiliyor; JOB_VIEW/PAGEVIEW oranı %54, APPLY_CLICK/JOB_VIEW oranı ise %73 seviyesinde güçlü bir ilgi ve eylem eğilimi gösteriyor. Toplam 310 aktif ilan ve 12.464 kontenjan envanteri, içerik derinliğinin ve arama görünürlüğünün sağlam bir temel oluşturduğunu kanıtlıyor. Trafiğin %51'i doğrudan ve Instagram'dan gelmesi, marka sadakatinin ve sosyal medya çekim gücünün organik aramayı (%26) aştığını ortaya koyuyor.",
+    "traffic_insight": "Trafiğin yarısından fazlası (%49) 'Doğrudan' kaynaklı gelirken Instagram uygulama içi trafiği (%25) Google Arama'dan (%26) neredeyse eşit seviyede; bu durum SEO'dan ziyade marka hatırlaması ve sosyal paylaşımların ana trafik motoru olduğunu gösteriyor. Cihaz dağılımında Mobil (Android %37 + iOS %24) ve Instagram Uygulama İçi (%25) toplam %86'lık bir mobil hakimiyeti yaratıyor; masaüstü kullanımı sadece %14'e düşmüş durumda.",
+    "content_insight": "'2026 Güncel Memur Alımları' ana sayfa içeriği 285 görüntüleme ile tek başına toplam JOB_VIEW'ların %39'unu çekerken, 'Kariyer Kapısı Başvuru Rehberi' (66) ve 'MEB Ortaöğretim' (39) ilanları pratik rehber ihtiyacının ve büyük kurum ilanlarının çekim gücünü kanıtlıyor. Kategori bazında 'Ana Sayfa' ve 'Kamu Personeli / Diğer' (%237) trafiğin %52'sini oluştururken 'İstihdam Rehberi' (%123) bilgilendirme içeriğine olan talep boşluğunu ortaya koyuyor.",
     "action_items": [
-      "Instagram'dan gelen %29'luk trafiği yakalamak için 'Swipe-up/Link in Bio' özel landing sayfası ve mobil hız optimizasyonu (LCP < 2.5s) uygula.",
-      "Haftada en az 3 'Kariyer Rehberi / Başvuru İpuçları' formatında evergreen blog/haber içeriği üret; PDF yerine HTML tabanlı hızlı okuma kartları sunarak indirme oranını artır.",
-      "Site içi arama motoru (Algolia/Meilisearch) entegre et ve 'top_searches' loglamasını aktif et; kullanıcı niyet verisini biriktirip ilan öneri motorunu besle."
+      "Mobil ve Instagram uygulama içi deneyimi (AMP, anlık yükleme, CTA buton boyutları) öncelikli optimize edin; masaüstü tasarımını ikinci planda tutun.",
+      "'Kariyer Kapısı Rehberi' gibi yüksek dönüşümlü pratik içerikleri şablonlaştırıp her büyük ilan için 'Adım Adım Başvuru' alt sayfası üretin; iç linkleme ile otorite dağıtın.",
+      "Doğrudan trafiğin yüksekliğini e-posta/Telegram abone listesi ve push bildirimi ile 'sahip medyaya' dönüştürün; Google organik payını artırmak için ilan sayfalarına FAQ/JSON-LD şeması ekleyin."
     ],
     "model": "nvidia/nemotron-3-ultra-550b-a55b"
   },
   "snapshot": {
     "total_events_analyzed": 1000,
     "event_counts": {
-      "PAGEVIEW": 495,
-      "APPLY_CLICK": 207,
-      "JOB_VIEW": 289,
-      "PDF_DOWNLOAD": 9
+      "PAGEVIEW": 514,
+      "JOB_VIEW": 277,
+      "PDF_DOWNLOAD": 12,
+      "APPLY_CLICK": 197
     },
     "last_24h_counts": {
-      "PAGEVIEW": 478,
-      "APPLY_CLICK": 203,
-      "JOB_VIEW": 282,
-      "PDF_DOWNLOAD": 9
+      "PAGEVIEW": 473,
+      "JOB_VIEW": 255,
+      "PDF_DOWNLOAD": 12,
+      "APPLY_CLICK": 185
     },
     "top_referrers": [
       [
         "Doğrudan (Direct)",
-        469
-      ],
-      [
-        "Instagram",
-        287
+        491
       ],
       [
         "Google Arama",
+        260
+      ],
+      [
+        "Instagram",
         240
       ],
       [
         "l.threads.com",
-        2
+        4
+      ],
+      [
+        "Telegram Kanalı",
+        3
       ],
       [
         "search.brave.com",
-        1
-      ],
-      [
-        "nextgeeker.com",
         1
       ]
     ],
     "device_breakdown": [
       [
         "Mobil (Android)",
-        380
+        368
       ],
       [
         "Instagram Uygulama İçi",
-        303
+        251
       ],
       [
         "Mobil (iOS)",
-        166
+        239
       ],
       [
         "Masaüstü",
-        148
+        140
       ],
       [
         "Diğer",
-        3
+        2
       ]
     ],
     "top_jobs": [
       [
         "Kamu Personel Rehberi — 2026 Güncel Memur Alımları, KPSS'siz İlanlar ve Atamalar",
-        305
+        285
       ],
       [
         "Kariyer Kapısı (isealimkariyerkapisi.cbiko.gov.tr) Adım Adım Başvuru Rehberi — Kamu Personel Rehberi",
-        70
-      ],
-      [
-        "Bursa Büyükşehir Belediyesi Zabıta Memuru Alım İlanı 08.01.2027",
-        46
+        66
       ],
       [
         "Milli Eğitim Bakanlığı Ortaöğretim Genel Müdürlüğünden",
-        45
+        39
+      ],
+      [
+        "Bursa Büyükşehir Belediyesi Zabıta Memuru Alım İlanı 08.01.2027",
+        38
       ],
       [
         "Karayolları Genel Müdürlüğü Sözleşmeli Personel Alım İlanı 17.12.2026",
-        37
+        28
       ],
       [
         "Antalya Gündoğmuş Belediyesi Memur Alım İlanı 05.01.2027",
-        17
-      ],
-      [
-        "Cumhurbaşkanlığı Savunma Sanayii Başkanlığı Proje Bazlı Sözleşmeli Personel Alım İlanı 21.12.2026",
         16
       ],
       [
-        "SAĞLIK BAKANLIĞI - TEFTİŞ KURULU BAŞKANLIĞI MÜFETTİŞ YARDIMCILIĞI GİRİŞ SINAVI İLANI",
-        15
+        "TARIM VE ORMAN BAKANLIĞI - DOĞA KORUMA VE MİLLİ PARKLAR GENEL MÜDÜRLÜĞÜ- SÖZLEŞMELİ PERSONEL ALIMI İLANI",
+        16
+      ],
+      [
+        "Türkiye Su Enstitüsü Başkanlığı Sözleşmeli Personel Alım İlanı",
+        14
       ]
     ],
     "top_categories": [
       [
         "Ana Sayfa",
-        305
+        285
       ],
       [
         "Kamu Personeli / Diğer",
-        235
-      ],
-      [
-        "Memur & Genel İdari Kadrolar",
-        132
+        237
       ],
       [
         "İstihdam Rehberi",
-        113
+        123
+      ],
+      [
+        "Memur & Genel İdari Kadrolar",
+        94
       ],
       [
         "İlan Detay",
-        48
+        73
       ],
       [
-        "Belediye Başkanlıkları",
-        40
+        "Sürekli İşçi Alımları",
+        43
       ]
     ],
     "top_searches": [],
     "jobs_meta": {
-      "total_jobs": 306,
-      "total_archive_jobs": 415,
-      "total_quota": 12458,
-      "generated_at": "2026-12-04T07:25:34.868232+00:00"
+      "total_jobs": 310,
+      "total_archive_jobs": 421,
+      "total_quota": 12464,
+      "generated_at": "2026-12-04T19:50:18.586235+00:00"
     },
     "news_meta": {
       "total_approved_news": 11,
-      "generated_at": "2026-12-04T07:27:44.036246+00:00"
+      "generated_at": "2026-12-04T19:50:25.192571+00:00"
     }
   }
 }
