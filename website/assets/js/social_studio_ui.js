@@ -52,6 +52,13 @@
     _lastStageWidth: 0,
     _previewResizeBound: false,
     _previewRO: null,
+    studioEditMode: true,
+    activeEditField: null,
+    _stageClickBound: false,
+    _suggestedHistoryIds: [],
+    _pickedFromUrl: false,
+    _userTouchedStudio: false,
+    _autoPickedFreshOnQueue: false,
     logos: [],
     stockManifest: null,
     stockList: [],
@@ -97,7 +104,19 @@
       institution_chip: "T.C. Resmi Kamu Kurumu",
       headline: "T.C. RESMİ KAMU İLANI",
       subheadline: "GÜNCEL PERSONEL ALIMI",
+      line1_manual: "",
+      line2_manual: "",
       line3: "",
+      line3_manual: false,
+      date_text: "",
+      meta_manual: [null, null, null],
+      cue_prefix: "",
+      cue_highlight: "",
+      source_text: "",
+      headline_scale: 1.0,
+      bg_pos_y: 20,
+      scrim_strength: 1.0,
+      show_watermark: true,
       is_upcoming: false,
       application_start_date: "",
       start_date_str: "",
@@ -841,6 +860,7 @@
         }
       } catch (_) {}
 
+      SS._pickedFromUrl = pickedFromUrl;
       if (!pickedFromUrl && SS.jobs.length) {
         applyJobToStudio(SS.jobs[0]);
         const candSel = document.getElementById("ss-candidate-sel");
@@ -1250,9 +1270,113 @@
     toast(`Otomatik eşleşmeye dönüldü: ${m.label} ✓`);
   }
 
+  const _ACTIVE_QUEUE_BLOCK_STATUSES = new Set(["published", "approved", "pending_approval", "paused"]);
+  const _QUEUE_STATUS_PRIO = { published: 4, approved: 3, pending_approval: 2, paused: 1 };
+
+  function _normDedupKey(s) {
+    return trLower(String(s || "")).replace(/[^a-z0-9çğıöşü]+/g, "").slice(0, 40);
+  }
+
+  function _getQueueBlockInfo() {
+    const jobStatusMap = new Map();
+    const newsStatusMap = new Map();
+    const blockedJobIds = new Set();
+    const blockedJobFingerprints = new Set();
+    const blockedNewsKeys = new Set();
+
+    const setHigher = (map, key, q) => {
+      if (!key) return;
+      const prev = map.get(key);
+      const pNew = _QUEUE_STATUS_PRIO[q.status] || 0;
+      const pOld = prev ? (_QUEUE_STATUS_PRIO[prev.status] || 0) : -1;
+      if (pNew >= pOld) map.set(key, { status: q.status, id: q.id });
+    };
+
+    (SS.queue || []).forEach((q) => {
+      if (!q || !_ACTIVE_QUEUE_BLOCK_STATUSES.has(q.status)) return;
+      const st = String(q.source_type || "").trim().toLowerCase();
+      const sid = String(q.source_id || "").trim();
+      if (st === "job") {
+        if (sid) {
+          blockedJobIds.add(sid);
+          setHigher(jobStatusMap, sid, q);
+        }
+        const tKey = _normDedupKey(q.title || q.payload_json?.line1 || "");
+        const sKey = _normDedupKey(q.subtitle || q.payload_json?.line2 || "").slice(0, 32);
+        if (tKey.length >= 8 && sKey.length >= 4) {
+          blockedJobFingerprints.add(`${tKey}|${sKey}`);
+        }
+      } else if (st === "news" || st === "editorial" || st === "raw_news") {
+        if (sid) {
+          blockedNewsKeys.add(sid);
+          setHigher(newsStatusMap, sid, q);
+        }
+      }
+    });
+
+    return { jobStatusMap, newsStatusMap, blockedJobIds, blockedJobFingerprints, blockedNewsKeys };
+  }
+
+  function _isJobBlockedByQueue(j, blockInfo) {
+    if (!j || !blockInfo) return { blocked: false, info: null };
+    const idStr = String(j.id ?? "");
+    if (idStr && blockInfo.blockedJobIds.has(idStr)) {
+      return { blocked: true, info: blockInfo.jobStatusMap.get(idStr) || null };
+    }
+    const instKey = _normDedupKey(j.institution || "");
+    const qn = Number(j.total_positions) || 0;
+    const subCand = qn > 0 ? `${qn} personel alımı` : String(j.position || j.title || "");
+    const subKey = _normDedupKey(subCand).slice(0, 32);
+    if (instKey.length >= 8 && subKey.length >= 4 && blockInfo.blockedJobFingerprints.has(`${instKey}|${subKey}`)) {
+      return { blocked: true, info: { status: "published", id: 0 } };
+    }
+    return { blocked: false, info: null };
+  }
+
+  function _getJobAgeDays(j, todayIso) {
+    const raw = String(j?.created_at || j?.sort_timestamp || "").trim();
+    if (!raw) return 30;
+    try {
+      const dStr = raw.slice(0, 10);
+      if (/^\d{4}-\d{2}-\d{2}$/.test(dStr)) {
+        const diff = Math.round((new Date(todayIso + "T00:00:00Z") - new Date(dStr + "T00:00:00Z")) / 86400000);
+        return Math.max(0, diff);
+      }
+    } catch (_) {}
+    return 30;
+  }
+
+  function _rankFreshUnsharedJobs(blockInfo) {
+    const todayIso = _todayIstanbulISO();
+    const eligible = (SS.jobs || []).filter((j) => {
+      if (!j || j.is_cancellation || j.status === "SÜRESİ DOLDU") return false;
+      const endIso = String(j.application_end_date || "").slice(0, 10);
+      if (endIso && /^\d{4}-\d{2}-\d{2}$/.test(endIso) && endIso < todayIso) return false;
+      if (_isJobBlockedByQueue(j, blockInfo).blocked) return false;
+      return true;
+    });
+
+    return eligible.slice().sort((a, b) => {
+      const score = (j) => {
+        const age = _getJobAgeDays(j, todayIso);
+        const freshBonus = age <= 3 ? 4000 : (age <= 7 ? 2500 : (age <= 14 ? 1000 : 0));
+        const quota = Math.min(Number(j.total_positions) || 0, 1500);
+        const kpssBonus = j.inferred_is_kpss_free ? 300 : 0;
+        return freshBonus + quota + kpssBonus;
+      };
+      const diff = score(b) - score(a);
+      if (diff !== 0) return diff;
+      const cmp = _compareNewestFirst(a, b, "job");
+      if (cmp !== 0) return cmp;
+      return (Number(b.id) || 0) - (Number(a.id) || 0);
+    });
+  }
+
   function populateSelectors() {
     const candSel = document.getElementById("ss-candidate-sel");
     if (candSel) {
+      const prevVal = candSel.value;
+      const blockInfo = _getQueueBlockInfo();
       let opts = '<option value="">— Canlı İlan veya Haber Seçin —</option>';
       const seenJobs = new Set();
       SS.jobs.forEach((j) => {
@@ -1262,7 +1386,11 @@
         const tag = _shortDateTag(j, "job");
         const q = Number(j.total_positions) || 0;
         const qTxt = q > 0 ? ` (${q.toLocaleString("tr-TR")} Kişi)` : "";
-        opts += `<option value="job:${escHtml(key)}">[${escHtml(tag)}] ${escHtml(trUpper(j.institution || "").slice(0, 42))}${escHtml(qTxt)}</option>`;
+        const stInfo = blockInfo.jobStatusMap.get(key);
+        const stPrefix = stInfo
+          ? (stInfo.status === "published" ? "✅ [YAYINDA] " : "⏳ [KUYRUKTA] ")
+          : "";
+        opts += `<option value="job:${escHtml(key)}">${stPrefix}[${escHtml(tag)}] ${escHtml(trUpper(j.institution || "").slice(0, 42))}${escHtml(qTxt)}</option>`;
       });
       const seenNews = new Set();
       SS.news.forEach((n) => {
@@ -1270,9 +1398,14 @@
         if (!key || seenNews.has(key) || seenNews.size >= 30) return;
         seenNews.add(key);
         const tag = _shortDateTag(n, "editorial");
-        opts += `<option value="news:${escHtml(key)}">[${escHtml(tag)}] [HABER] ${escHtml((n.headline || "").slice(0, 46))}</option>`;
+        const stInfo = blockInfo.newsStatusMap.get(key) || (n.id ? blockInfo.newsStatusMap.get(String(n.id)) : null);
+        const stPrefix = stInfo
+          ? (stInfo.status === "published" ? "✅ [YAYINDA] " : "⏳ [KUYRUKTA] ")
+          : "";
+        opts += `<option value="news:${escHtml(key)}">${stPrefix}[${escHtml(tag)}] [HABER] ${escHtml((n.headline || "").slice(0, 46))}</option>`;
       });
       candSel.innerHTML = opts;
+      if (prevVal) candSel.value = prevVal;
     }
 
     const logoSel = document.getElementById("ss-logo-sel");
@@ -1291,6 +1424,23 @@
           .join("");
     }
     _rebuildStockCatalog();
+  }
+
+  function _defaultStudioOverrides() {
+    return {
+      line1_manual: "",
+      line2_manual: "",
+      line3_manual: false,
+      date_text: "",
+      meta_manual: [null, null, null],
+      cue_prefix: "",
+      cue_highlight: "",
+      source_text: "",
+      headline_scale: 1.0,
+      bg_pos_y: 20,
+      scrim_strength: 1.0,
+      show_watermark: true
+    };
   }
 
   /* =====================================================================
@@ -1347,7 +1497,7 @@
 
     const autoBg = matchStockThemeClient(j.institution, j.title, pos, j.category, "job");
     const coreSub = trUpper(quota > 0 ? `${quotaFmt} PERSONEL ALIMI` : pos).slice(0, 50);
-    return {
+    return Object.assign(_defaultStudioOverrides(), {
       source_type: "job",
       source_id: String(j.id || ""),
       template_type: isMulti ? "coklu_kadro" : "kurumsal_ilan",
@@ -1370,7 +1520,7 @@
       photo_manual: false,
       rows,
       caption
-    };
+    });
   }
 
   function _isPrivateCompetitorSource(val) {
@@ -1397,7 +1547,7 @@
       : (publicSrcUrl || "https://kamupersonelrehberiniz.me/haberler/");
     const autoBg = matchStockThemeClient(inst, headlineTxt, "", n.category_label || "", "news");
 
-    return {
+    return Object.assign(_defaultStudioOverrides(), {
       source_type: isRaw ? "raw_news" : "news",
       source_id: String(isRaw ? (n.id || "") : (n.slug || n.id || "")),
       portal_link: newsUrl,
@@ -1426,10 +1576,11 @@
         `📝 Özet: ${String(excerptTxt).slice(0, 220)}\n\n` +
         `👉 Resmi metin ve kılavuz: ${newsUrl}\n\n` +
         `#SonDakika #KamuPersoneli #KPSS #Atama #MemurHaber`
-    };
+    });
   }
 
   function startCustomPost() {
+    Object.assign(SS.form, _defaultStudioOverrides());
     SS.form.source_type = "custom";
     SS.form.source_id = "";
     SS.form.template_type = "son_dakika_bulten";
@@ -1444,6 +1595,8 @@
     SS.form.cta_text = "Resmi duyuru metni ve tüm detaylar açıklamada ↓";
     SS.form.photo_url = "";
     SS.reelsVoiceManual = false;
+    SS._userTouchedStudio = true;
+    closeInlineEditor(true);
     SS.form.rows = [
       { label: "Konu", value: "Önemli Güncelleme" },
       { label: "Kapsam", value: "Tüm Kamu Adayları" },
@@ -1467,6 +1620,7 @@
     if (!j) return;
     SS.form = _buildStudioDataFromJob(j);
     SS.reelsVoiceManual = false;
+    closeInlineEditor(true);
     syncFormToInputs();
     _syncReelsAudioPanelInputs();
     renderLivePreview();
@@ -1476,6 +1630,7 @@
     if (!n) return;
     SS.form = _buildStudioDataFromNews(n, isRaw);
     SS.reelsVoiceManual = false;
+    closeInlineEditor(true);
     syncFormToInputs();
     _syncReelsAudioPanelInputs();
     renderLivePreview();
@@ -1508,10 +1663,12 @@
         )
         .join("");
     }
+    _syncStudioVisualInputs();
   }
 
   function onCandidateChange(val) {
     if (!val) return;
+    SS._userTouchedStudio = true;
     const [typ, ...rest] = val.split(":");
     const id = rest.join(":");
     if (typ === "job") {
@@ -1524,17 +1681,38 @@
   }
 
   function suggestBestCandidate() {
-    if (!SS.jobs.length) return;
-    const byQuota = SS.jobs.slice().sort((a, b) => (Number(b.total_positions) || 0) - (Number(a.total_positions) || 0));
-    const topPool = byQuota.slice(0, Math.min(12, byQuota.length));
-    const pick = topPool[Math.floor(Math.random() * topPool.length)];
+    if (!SS.jobs.length) {
+      toast("İlan listesi henüz yüklenmedi.");
+      return;
+    }
+    SS._userTouchedStudio = true;
+    const blockInfo = _getQueueBlockInfo();
+    const ranked = _rankFreshUnsharedJobs(blockInfo);
+    if (!ranked.length) {
+      toast("ℹ️ Paylaşılmamış veya onay kuyruğunda olmayan güncel ilan kalmadı — tüm aktif ilanlar yayında veya kuyrukta.");
+      return;
+    }
+    const pool = ranked.slice(0, Math.min(18, ranked.length));
+    const currId = SS.form.source_type === "job" ? String(SS.form.source_id || "") : "";
+    let freshPool = pool.filter((j) => !SS._suggestedHistoryIds.includes(String(j.id)) && String(j.id) !== currId);
+    if (!freshPool.length) {
+      SS._suggestedHistoryIds = [];
+      freshPool = pool.filter((j) => String(j.id) !== currId);
+      if (!freshPool.length) freshPool = pool;
+    }
+    const pick = freshPool[0];
+    SS._suggestedHistoryIds.push(String(pick.id));
+    if (SS._suggestedHistoryIds.length > 40) SS._suggestedHistoryIds.shift();
+
     const candSel = document.getElementById("ss-candidate-sel");
     if (candSel) candSel.value = "job:" + pick.id;
     applyJobToStudio(pick);
-    toast("En yüksek kontenjanlı ilanlardan biri yüklendi ✓");
+    const instShort = String(pick.institution || "Yeni İlan").slice(0, 34);
+    toast(`✨ Paylaşılmamış güncel ilan: ${instShort} (${ranked.length} taze aday) ✓`);
   }
 
   function selectTemplate(tpl) {
+    SS._userTouchedStudio = true;
     SS.form.template_type = tpl;
     if (tpl === "son_dakika_bulten") {
       SS.form.top_badge = "SON DAKİKA";
@@ -1551,7 +1729,11 @@
   }
 
   function onFieldInput() {
+    SS._userTouchedStudio = true;
     const g = (id) => document.getElementById(id)?.value ?? "";
+    const prevHead = SS.form.headline;
+    const prevSub = SS.form.subheadline;
+    const prevCta = SS.form.cta_text;
     SS.form.template_type = g("ss-tpl-sel") || "kurumsal_ilan";
     SS.form.institution_slug = g("ss-logo-sel") || "tc_genel";
     SS.form.top_badge = g("ss-badge-inp");
@@ -1559,6 +1741,12 @@
     SS.form.subheadline = g("ss-sub-inp");
     SS.form.cta_text = g("ss-cta-inp");
     SS.form.caption = g("ss-caption-inp");
+    if (SS.form.headline !== prevHead) SS.form.line1_manual = "";
+    if (SS.form.subheadline !== prevSub) SS.form.line2_manual = "";
+    if (SS.form.cta_text !== prevCta) {
+      SS.form.cue_prefix = "";
+      SS.form.cue_highlight = "";
+    }
     const brand = SS.logos.find((l) => l.slug === SS.form.institution_slug);
     if (brand) SS.form.institution_chip = brand.short_name;
     _syncReelsAudioPanelInputs();
@@ -1627,6 +1815,7 @@
     const tpl = formObj.template_type || "kurumsal_ilan";
     const head = trUpper(String(formObj.headline || "KAMU KURUMU").replace(/\s+/g, " ").trim());
     const sub = trUpper(String(formObj.subheadline || "").replace(/\s+/g, " ").trim());
+    let autoLines;
     if (tpl === "son_dakika_bulten") {
       const words = head.split(" ").filter(Boolean);
       const lines = [];
@@ -1639,23 +1828,31 @@
       if (cur) lines.push(cur);
       const joined = lines.join(" ");
       const endsAction = /(BAŞLADI|AÇILDI|YAYIMLANDI|AÇIKLANDI|NETLEŞTİ|DUYURULDU|ERTELENDİ|TAMAMLANDI|PLANLANIYOR)$/.test(joined);
-      if (lines.length === 2 && endsAction) return [lines[0].slice(0, 28), lines[1].slice(0, 28), ""];
-      while (lines.length < 3) lines.push(lines.length === 1 ? "RESMİ DUYURU" : "DETAYLAR AÇIKLAMADA");
-      return [lines[0].slice(0, 28), lines[1].slice(0, 28), lines[2].slice(0, 28)];
+      if (lines.length === 2 && endsAction) autoLines = [lines[0].slice(0, 28), lines[1].slice(0, 28), ""];
+      else {
+        while (lines.length < 3) lines.push(lines.length === 1 ? "RESMİ DUYURU" : "DETAYLAR AÇIKLAMADA");
+        autoLines = [lines[0].slice(0, 28), lines[1].slice(0, 28), lines[2].slice(0, 28)];
+      }
+    } else {
+      const isUpcoming = Boolean(formObj.is_upcoming) || /YAKLAŞAN/.test(trUpper(formObj.top_badge || ""));
+      const upcomingTail = trUpper(formObj.line3_upcoming || "BAŞVURULARI YAKINDA");
+      const m = sub.match(/^(.+?)\s+(BAŞLADI!?|BAŞLIYOR!?|YAKINDA!?|AÇILDI!?|YAYIMLANDI!?|YAPILACAK!?|AÇIKLANDI!?)$/);
+      if (m) {
+        const endW = m[2].replace(/!$/, "");
+        let tail = "BAŞVURULARI BAŞLADI";
+        if (isUpcoming || endW === "BAŞLIYOR" || endW === "YAKINDA") tail = upcomingTail;
+        else if (!endW.includes("BAŞLA")) tail = `RESMEN ${endW}`;
+        autoLines = [head.slice(0, 28), m[1].trim().slice(0, 26), tail];
+      } else {
+        const explicitL3 = trUpper(String(formObj.line3 || "").trim());
+        const fallbackTail = explicitL3 || (isUpcoming ? upcomingTail : "BAŞVURULARI BAŞLADI");
+        autoLines = [head.slice(0, 28), (sub || "PERSONEL ALIMI").slice(0, 26), fallbackTail];
+      }
     }
-    const isUpcoming = Boolean(formObj.is_upcoming) || /YAKLAŞAN/.test(trUpper(formObj.top_badge || ""));
-    const upcomingTail = trUpper(formObj.line3_upcoming || "BAŞVURULARI YAKINDA");
-    const m = sub.match(/^(.+?)\s+(BAŞLADI!?|BAŞLIYOR!?|YAKINDA!?|AÇILDI!?|YAYIMLANDI!?|YAPILACAK!?|AÇIKLANDI!?)$/);
-    if (m) {
-      const endW = m[2].replace(/!$/, "");
-      let tail = "BAŞVURULARI BAŞLADI";
-      if (isUpcoming || endW === "BAŞLIYOR" || endW === "YAKINDA") tail = upcomingTail;
-      else if (!endW.includes("BAŞLA")) tail = `RESMEN ${endW}`;
-      return [head.slice(0, 28), m[1].trim().slice(0, 26), tail];
-    }
-    const explicitL3 = trUpper(String(formObj.line3 || "").trim());
-    const fallbackTail = explicitL3 || (isUpcoming ? upcomingTail : "BAŞVURULARI BAŞLADI");
-    return [head.slice(0, 28), (sub || "PERSONEL ALIMI").slice(0, 26), fallbackTail];
+    const l1 = formObj.line1_manual ? trUpper(String(formObj.line1_manual).trim()).slice(0, 34) : autoLines[0];
+    const l2 = formObj.line2_manual ? trUpper(String(formObj.line2_manual).trim()).slice(0, 32) : autoLines[1];
+    const l3 = formObj.line3_manual ? trUpper(String(formObj.line3 || "").trim()).slice(0, 32) : autoLines[2];
+    return [l1, l2, l3];
   }
 
   function _extractV1MetaItems(formObj) {
@@ -1663,27 +1860,333 @@
     const rows = formObj.rows || [];
     const map = {};
     rows.forEach((r) => { map[trLower(r.label || "")] = String(r.value || "").trim(); });
+    let base;
     if (tpl === "son_dakika_bulten") {
       const cat = map["kategori"] || "RESMİ BÜLTEN";
       const dt = map["yayın tarihi"] || _todayTrStamp();
-      return [trUpper(cat).slice(0, 22), trUpper(dt).slice(0, 22), "KILAVUZ YAYINDA"];
-    }
-    let kpss = map["kpss şartı"] || "RESMİ KILAVUZ";
-    if (/aranmıyor|şartsız/i.test(kpss)) kpss = "KPSS ŞARTSIZ";
-    else {
-      const mp = kpss.match(/(\d{2})/);
-      kpss = mp ? `KPSS ${mp[1]}+` : (kpss.length > 18 ? "KPSS / KILAVUZ" : kpss);
-    }
-    let dl = "";
-    if (formObj.is_upcoming) {
-      dl = formObj.meta_upcoming || (formObj.start_short_tr ? `BAŞL: ${trUpper(formObj.start_short_tr)}` : "BAŞVURU YAKINDA");
+      base = [trUpper(cat).slice(0, 22), trUpper(dt).slice(0, 22), "KILAVUZ YAYINDA"];
     } else {
-      dl = map["son başvuru"] || "GÜNCEL İLAN";
-      if (!/kılavuz|güncel/i.test(dl)) dl = `SON: ${dl}`;
+      let kpss = map["kpss şartı"] || "RESMİ KILAVUZ";
+      if (/aranmıyor|şartsız/i.test(kpss)) kpss = "KPSS ŞARTSIZ";
+      else {
+        const mp = kpss.match(/(\d{2})/);
+        kpss = mp ? `KPSS ${mp[1]}+` : (kpss.length > 18 ? "KPSS / KILAVUZ" : kpss);
+      }
+      let dl = "";
+      if (formObj.is_upcoming) {
+        dl = formObj.meta_upcoming || (formObj.start_short_tr ? `BAŞL: ${trUpper(formObj.start_short_tr)}` : "BAŞVURU YAKINDA");
+      } else {
+        dl = map["son başvuru"] || "GÜNCEL İLAN";
+        if (!/kılavuz|güncel/i.test(dl)) dl = `SON: ${dl}`;
+      }
+      let city = map["görev yeri"] || "TÜRKİYE GENELİ";
+      if (/81 il|belirtil/i.test(city)) city = "TÜRKİYE GENELİ";
+      base = [trUpper(kpss).slice(0, 20), trUpper(dl).slice(0, 24), trUpper(city).slice(0, 20)];
     }
-    let city = map["görev yeri"] || "TÜRKİYE GENELİ";
-    if (/81 il|belirtil/i.test(city)) city = "TÜRKİYE GENELİ";
-    return [trUpper(kpss).slice(0, 20), trUpper(dl).slice(0, 24), trUpper(city).slice(0, 20)];
+    if (Array.isArray(formObj.meta_manual)) {
+      for (let i = 0; i < 3; i++) {
+        const ov = formObj.meta_manual[i];
+        if (ov !== null && ov !== undefined && String(ov).trim() !== "") {
+          base[i] = trUpper(String(ov).trim()).slice(0, 28);
+        }
+      }
+    }
+    return base;
+  }
+
+  function _resolveV1RenderModel(formObj) {
+    const tpl = formObj.template_type || "kurumsal_ilan";
+    const isNews = tpl === "son_dakika_bulten";
+    const bgUrl = resolveStockPreviewSrc(formObj.photo_url);
+    const [l1, l2, l3] = _splitV1Headline(formObj);
+    const maxLen = Math.max(l1.length, l2.length, l3.length);
+    const baseHSize = maxLen <= 20 ? 92 : (maxLen <= 24 ? 82 : (maxLen <= 28 ? 72 : 64));
+    const headlineScale = Math.max(0.75, Math.min(1.25, Number(formObj.headline_scale) || 1.0));
+    const hSize = Math.round(baseHSize * headlineScale);
+    const bgPosY = Math.max(0, Math.min(80, Number.isFinite(Number(formObj.bg_pos_y)) ? Number(formObj.bg_pos_y) : 20));
+    const scrimStrength = Math.max(0.70, Math.min(1.25, Number(formObj.scrim_strength) || 1.0));
+    const showWatermark = formObj.show_watermark !== false;
+    const metaItems = _extractV1MetaItems(formObj);
+    const statusTxt = trUpper(formObj.top_badge || (isNews ? "SON DAKİKA" : (tpl === "coklu_kadro" ? "ÇOKLU ALIM" : "YENİ İLAN"))).replace("YENİ İLAN GELDİ", "YENİ İLAN").slice(0, 22);
+    const eyebrowTxt = trUpper(formObj.top_right_tag || (isNews ? "ÖSYM & KAMU GÜNDEMİ" : (tpl === "coklu_kadro" ? "ÇOKLU KADRO DUYURUSU" : "RESMİ PERSONEL ALIMI"))).slice(0, 36);
+    const dateStamp = trUpper(String(formObj.date_text || "").trim() || `${_todayTrStamp()} • ${isNews ? "BÜLTEN" : "RESMİ"}`).slice(0, 36);
+    const sourceTxt = (String(formObj.source_text || "").trim() || `Kaynak: ${String(formObj.institution_chip || "T.C. Resmi Kaynak").slice(0, 26)}`).slice(0, 36);
+    const defaultCuePrefix = isNews ? "Resmi duyuru metni ve tüm detaylar" : "Tüm başvuru şartları ve resmi kılavuz bağlantısı";
+    const cuePrefix = (String(formObj.cue_prefix || "").trim() || defaultCuePrefix).slice(0, 66);
+    const cueHighlight = (String(formObj.cue_highlight || "").trim() || "açıklamada ↓").slice(0, 26);
+    const sAlpha = (a) => Math.min(1, Math.max(0, Number((a * scrimStrength).toFixed(3))));
+    return {
+      tpl, isNews, bgUrl, l1, l2, l3, hSize, headlineScale, bgPosY, scrimStrength, sAlpha,
+      showWatermark, metaItems, statusTxt, eyebrowTxt, dateStamp, sourceTxt, cuePrefix, cueHighlight
+    };
+  }
+
+  /* =====================================================================
+     CANLI GÖRSEL STÜDYO (TIKLA-DÜZENLE & MANUEL İNCE AYAR MOTORU)
+     ===================================================================== */
+  const STUDIO_EDIT_FIELDS = {
+    top_badge: { label: "Üst Canlı Rozet", presets: ["YENİ İLAN", "YAKLAŞAN İLAN", "SON DAKİKA", "ÇOKLU ALIM", "KPSS ŞARTSIZ", "ACİL DUYURU"], maxLen: 22 },
+    date_text: { label: "Üst Tarih Damgası", presets: [], maxLen: 36 },
+    eyebrow_text: { label: "Üst Altın Etiket", presets: ["RESMİ PERSONEL ALIMI", "BAŞVURU TAKVİMİ AÇIKLANDI", "ÇOKLU KADRO DUYURUSU", "ÖSYM & KAMU GÜNDEMİ", "RESMİ BÜLTEN"], maxLen: 36 },
+    line1: { label: "1. Satır — Kurum / Başlık", presets: [], maxLen: 34 },
+    line2: { label: "2. Satır — Altın Vurgu", presets: ["PERSONEL ALIMI", "MEMUR ALIMI", "SÖZLEŞMELİ PERSONEL", "İŞÇİ ALIMI"], maxLen: 32 },
+    line3: { label: "3. Satır — Durum / Aksiyon", presets: ["BAŞVURULARI BAŞLADI", "BAŞVURULARI YAKINDA", "RESMEN YAYIMLANDI", "DETAYLAR AÇIKLAMADA", "__EMPTY__"], maxLen: 32 },
+    meta0: { label: "Alt Şerit 1 — KPSS / Kategori", presets: ["KPSS ŞARTSIZ", "KPSS 60+", "KPSS 70+", "KPSS / KILAVUZ"], maxLen: 24 },
+    meta1: { label: "Alt Şerit 2 — Tarih / Son Başvuru", presets: ["GÜNCEL İLAN", "BAŞVURU YAKINDA", "SON GÜN YAKLAŞIYOR"], maxLen: 28 },
+    meta2: { label: "Alt Şerit 3 — Şehir / Kapsam", presets: ["TÜRKİYE GENELİ", "ANKARA", "İSTANBUL", "81 İL", "KILAVUZ YAYINDA"], maxLen: 24 },
+    cue_prefix: { label: "Alt Yönlendirme Metni", presets: ["Tüm başvuru şartları ve resmi kılavuz bağlantısı", "Resmi duyuru metni ve tüm detaylar", "Başvuru ekranı ve kadro dağılımı"], maxLen: 64 },
+    cue_highlight: { label: "Alt Altın Vurgu", presets: ["açıklamada ↓", "hikayemizde ↓", "profil linkinde ↓", "web sitemizde ↓"], maxLen: 24 },
+    source_text: { label: "Sağ Alt Kaynak Yazısı", presets: ["Kaynak: T.C. Resmi Kaynak", "Kaynak: Resmi Gazete", "Kaynak: Kariyer Kapısı", "Kaynak: ÖSYM"], maxLen: 34 }
+  };
+
+  function _getStudioFieldValue(key) {
+    const m = _resolveV1RenderModel(SS.form);
+    switch (key) {
+      case "top_badge": return m.statusTxt;
+      case "date_text": return m.dateStamp;
+      case "eyebrow_text": return m.eyebrowTxt;
+      case "line1": return m.l1;
+      case "line2": return m.l2;
+      case "line3": return m.l3;
+      case "meta0": return m.metaItems[0] || "";
+      case "meta1": return m.metaItems[1] || "";
+      case "meta2": return m.metaItems[2] || "";
+      case "cue_prefix": return m.cuePrefix;
+      case "cue_highlight": return m.cueHighlight;
+      case "source_text": return m.sourceTxt;
+      default: return "";
+    }
+  }
+
+  function _syncStudioVisualInputs() {
+    const hScalePct = Math.round(Math.max(0.75, Math.min(1.25, Number(SS.form.headline_scale) || 1.0)) * 100);
+    const bgY = Math.round(Math.max(0, Math.min(80, Number.isFinite(Number(SS.form.bg_pos_y)) ? Number(SS.form.bg_pos_y) : 20)));
+    const scrimPct = Math.round(Math.max(0.70, Math.min(1.25, Number(SS.form.scrim_strength) || 1.0)) * 100);
+    const wm = SS.form.show_watermark !== false;
+
+    const hs = document.getElementById("ss-vtool-hscale");
+    const hsLbl = document.getElementById("ss-vtool-hscale-lbl");
+    if (hs) hs.value = String(hScalePct);
+    if (hsLbl) hsLbl.textContent = `%${hScalePct}`;
+
+    const by = document.getElementById("ss-vtool-bgy");
+    const byLbl = document.getElementById("ss-vtool-bgy-lbl");
+    if (by) by.value = String(bgY);
+    if (byLbl) byLbl.textContent = `%${bgY}`;
+
+    const sc = document.getElementById("ss-vtool-scrim");
+    const scLbl = document.getElementById("ss-vtool-scrim-lbl");
+    if (sc) sc.value = String(scrimPct);
+    if (scLbl) scLbl.textContent = `%${scrimPct}`;
+
+    const wmEl = document.getElementById("ss-vtool-wm");
+    if (wmEl) wmEl.checked = wm;
+
+    const tBtn = document.getElementById("ss-studio-edit-toggle");
+    if (tBtn) {
+      tBtn.classList.toggle("off", !SS.studioEditMode);
+      tBtn.textContent = SS.studioEditMode ? "✏️ Tıkla-Düzenle: AÇIK" : "✏️ Tıkla-Düzenle: KAPALI";
+    }
+    document.querySelectorAll("[data-ss-qf]").forEach((btn) => {
+      btn.classList.toggle("active", btn.getAttribute("data-ss-qf") === SS.activeEditField);
+    });
+  }
+
+  function toggleStudioEditMode() {
+    SS.studioEditMode = !SS.studioEditMode;
+    if (!SS.studioEditMode) closeInlineEditor(true);
+    _syncStudioVisualInputs();
+    renderLivePreview();
+  }
+
+  function openInlineEditor(fieldKey) {
+    const meta = STUDIO_EDIT_FIELDS[fieldKey];
+    if (!meta) return;
+    if (SS.previewMode !== "feed") setPreviewMode("feed");
+    if (!SS.studioEditMode) SS.studioEditMode = true;
+    SS.activeEditField = fieldKey;
+
+    const box = document.getElementById("ss-inline-editor");
+    const lbl = document.getElementById("ss-inline-field-lbl");
+    const inp = document.getElementById("ss-inline-edit-inp");
+    const presetsEl = document.getElementById("ss-inline-presets");
+    if (lbl) lbl.textContent = `✏️ ${meta.label}`;
+    if (inp) {
+      inp.maxLength = meta.maxLen || 60;
+      inp.value = _getStudioFieldValue(fieldKey);
+    }
+    if (presetsEl) {
+      let presetList = meta.presets.slice();
+      if (fieldKey === "date_text") {
+        presetList = [`${_todayTrStamp()} • RESMİ`, `${_todayTrStamp()} • BÜLTEN`, `${_todayTrStamp()} • SON DAKİKA`];
+      } else if (fieldKey === "line3" && SS.form.line3_upcoming) {
+        presetList = [SS.form.line3_upcoming, ...presetList];
+      }
+      presetsEl.innerHTML = presetList
+        .map((p) => {
+          const isEmp = p === "__EMPTY__";
+          const labelTxt = isEmp ? "Boş Bırak (2 Satır)" : p;
+          const argVal = isEmp ? "" : p;
+          return `<button type="button" class="ss-preset-chip" data-ss-preset="${escHtml(argVal)}">${escHtml(labelTxt)}</button>`;
+        })
+        .join("");
+      presetsEl.querySelectorAll("[data-ss-preset]").forEach((btn) => {
+        btn.addEventListener("click", () => applyInlinePreset(btn.getAttribute("data-ss-preset") ?? ""));
+      });
+    }
+    if (box) box.classList.add("open");
+    _syncStudioVisualInputs();
+    renderLivePreview();
+    if (inp) {
+      inp.focus();
+      try { inp.setSelectionRange(inp.value.length, inp.value.length); } catch (_) {}
+    }
+  }
+
+  function onInlineEditInput(val) {
+    const key = SS.activeEditField;
+    if (!key) return;
+    SS._userTouchedStudio = true;
+    const raw = String(val ?? "");
+    const setInp = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+    switch (key) {
+      case "top_badge":
+        SS.form.top_badge = raw;
+        setInp("ss-badge-inp", raw);
+        break;
+      case "date_text":
+        SS.form.date_text = raw;
+        break;
+      case "eyebrow_text":
+        SS.form.top_right_tag = raw;
+        break;
+      case "line1":
+        SS.form.line1_manual = raw;
+        if (SS.form.template_type !== "son_dakika_bulten") {
+          SS.form.headline = raw;
+          setInp("ss-headline-inp", raw);
+        }
+        break;
+      case "line2":
+        SS.form.line2_manual = raw;
+        if (SS.form.template_type !== "son_dakika_bulten") {
+          SS.form.subheadline = raw;
+          setInp("ss-sub-inp", raw);
+        }
+        break;
+      case "line3":
+        SS.form.line3 = raw;
+        SS.form.line3_manual = true;
+        break;
+      case "meta0":
+      case "meta1":
+      case "meta2": {
+        const idx = Number(key.slice(-1));
+        if (!Array.isArray(SS.form.meta_manual)) SS.form.meta_manual = [null, null, null];
+        SS.form.meta_manual[idx] = raw;
+        break;
+      }
+      case "cue_prefix":
+        SS.form.cue_prefix = raw;
+        break;
+      case "cue_highlight":
+        SS.form.cue_highlight = raw;
+        break;
+      case "source_text":
+        SS.form.source_text = raw;
+        break;
+      default:
+        break;
+    }
+    _syncReelsAudioPanelInputs();
+    renderLivePreview();
+  }
+
+  function applyInlinePreset(val) {
+    const inp = document.getElementById("ss-inline-edit-inp");
+    if (inp) inp.value = val;
+    onInlineEditInput(val);
+    if (inp) inp.focus();
+  }
+
+  function resetInlineField() {
+    const key = SS.activeEditField;
+    if (!key) return;
+    switch (key) {
+      case "date_text": SS.form.date_text = ""; break;
+      case "line1": SS.form.line1_manual = ""; break;
+      case "line2": SS.form.line2_manual = ""; break;
+      case "line3": SS.form.line3_manual = false; SS.form.line3 = SS.form.is_upcoming ? (SS.form.line3_upcoming || "BAŞVURULARI YAKINDA") : "BAŞVURULARI BAŞLADI"; break;
+      case "meta0":
+      case "meta1":
+      case "meta2": {
+        const idx = Number(key.slice(-1));
+        if (!Array.isArray(SS.form.meta_manual)) SS.form.meta_manual = [null, null, null];
+        SS.form.meta_manual[idx] = null;
+        break;
+      }
+      case "cue_prefix": SS.form.cue_prefix = ""; break;
+      case "cue_highlight": SS.form.cue_highlight = ""; break;
+      case "source_text": SS.form.source_text = ""; break;
+      case "top_badge":
+        SS.form.top_badge = SS.form.template_type === "son_dakika_bulten" ? "SON DAKİKA" : (SS.form.is_upcoming ? "YAKLAŞAN İLAN" : "YENİ İLAN");
+        break;
+      case "eyebrow_text":
+        SS.form.top_right_tag = SS.form.template_type === "son_dakika_bulten" ? "RESMİ BÜLTEN" : "RESMİ PERSONEL ALIMI";
+        break;
+      default: break;
+    }
+    syncFormToInputs();
+    const inp = document.getElementById("ss-inline-edit-inp");
+    if (inp) inp.value = _getStudioFieldValue(key);
+    renderLivePreview();
+    toast("Alan varsayılan değerine döndürüldü ✓");
+  }
+
+  function closeInlineEditor(silent = false) {
+    SS.activeEditField = null;
+    const box = document.getElementById("ss-inline-editor");
+    if (box) box.classList.remove("open");
+    _syncStudioVisualInputs();
+    if (!silent) renderLivePreview();
+  }
+
+  function onStudioVisualChange() {
+    SS._userTouchedStudio = true;
+    const hs = Number(document.getElementById("ss-vtool-hscale")?.value || 100);
+    const by = Number(document.getElementById("ss-vtool-bgy")?.value ?? 20);
+    const sc = Number(document.getElementById("ss-vtool-scrim")?.value || 100);
+    const wm = Boolean(document.getElementById("ss-vtool-wm")?.checked);
+    SS.form.headline_scale = Math.max(0.75, Math.min(1.25, hs / 100));
+    SS.form.bg_pos_y = Math.max(0, Math.min(80, by));
+    SS.form.scrim_strength = Math.max(0.70, Math.min(1.25, sc / 100));
+    SS.form.show_watermark = wm;
+    _syncStudioVisualInputs();
+    renderLivePreview();
+  }
+
+  function resetStudioVisuals() {
+    Object.assign(SS.form, _defaultStudioOverrides());
+    closeInlineEditor(true);
+    syncFormToInputs();
+    renderLivePreview();
+    toast("Tüm manuel görsel ve metin ince ayarları sıfırlandı ✓");
+  }
+
+  function _bindStageDirectEdit() {
+    if (SS._stageClickBound) return;
+    const stage = document.getElementById("ss-live-preview-stage");
+    if (!stage) return;
+    SS._stageClickBound = true;
+    stage.addEventListener("click", (ev) => {
+      if (SS.previewMode !== "feed" || !SS.studioEditMode) return;
+      const target = ev.target && ev.target.closest ? ev.target.closest("[data-ss-edit]") : null;
+      if (!target) return;
+      ev.preventDefault();
+      ev.stopPropagation();
+      const key = target.getAttribute("data-ss-edit");
+      if (key) openInlineEditor(key);
+    });
   }
 
   function _formatMmSs(sec) {
@@ -1706,9 +2209,20 @@
     if (bar) bar.classList.toggle("visible", isReels);
     const audioPanel = document.getElementById("ss-reels-audio-panel");
     if (audioPanel) audioPanel.style.display = isReels ? "block" : "none";
+    const editToggle = document.getElementById("ss-studio-edit-toggle");
+    if (editToggle) editToggle.style.display = isReels ? "none" : "inline-flex";
+    const editHint = document.getElementById("ss-edit-hint-bar");
+    if (editHint) editHint.style.display = (!isReels && SS.studioEditMode) ? "flex" : "none";
+    const vTools = document.getElementById("ss-studio-visual-tools");
+    if (vTools) vTools.style.display = isReels ? "none" : "block";
+    const stage = document.getElementById("ss-live-preview-stage");
+    if (stage) stage.classList.toggle("ss-edit-mode", !isReels && SS.studioEditMode);
     if (isReels) {
+      closeInlineEditor(true);
       renderMusicSelectors();
       _syncReelsAudioPanelInputs();
+    } else {
+      _syncStudioVisualInputs();
     }
 
     const playBtn = document.getElementById("ss-reels-play-btn");
@@ -2008,41 +2522,51 @@
   /* =====================================================================
      V1 MASTER 1080x1350 + 9:16 REELS CANLI ÖNİZLEME & RESIZEOBSERVER
      ===================================================================== */
-  function _buildV1MasterInnerHtml(formObj) {
-    const tpl = formObj.template_type || "kurumsal_ilan";
-    const isNews = tpl === "son_dakika_bulten";
-    const bgUrl = resolveStockPreviewSrc(formObj.photo_url);
-    const [l1, l2, l3] = _splitV1Headline(formObj);
-    const maxLen = Math.max(l1.length, l2.length, l3.length);
-    const hSize = maxLen <= 20 ? 92 : (maxLen <= 24 ? 82 : (maxLen <= 28 ? 72 : 64));
-    const metaItems = _extractV1MetaItems(formObj);
-    const statusTxt = trUpper(formObj.top_badge || (isNews ? "SON DAKİKA" : (tpl === "coklu_kadro" ? "ÇOKLU ALIM" : "YENİ İLAN"))).replace("YENİ İLAN GELDİ", "YENİ İLAN").slice(0, 18);
-    const eyebrowTxt = trUpper(formObj.top_right_tag || (isNews ? "ÖSYM & KAMU GÜNDEMİ" : (tpl === "coklu_kadro" ? "ÇOKLU KADRO DUYURUSU" : "RESMİ PERSONEL ALIMI"))).slice(0, 32);
-    const dateStamp = `${_todayTrStamp()} • ${isNews ? "BÜLTEN" : "RESMİ"}`;
-    const sourceTxt = `Kaynak: ${String(formObj.institution_chip || "T.C. Resmi Kaynak").slice(0, 26)}`;
-    const cuePrefix = isNews ? "Resmi duyuru metni ve tüm detaylar" : "Tüm başvuru şartları ve resmi kılavuz bağlantısı";
+  function _buildV1MasterInnerHtml(formObj, interactive = false) {
+    const m = _resolveV1RenderModel(formObj);
+    const ea = (key) => {
+      if (!interactive) return "";
+      const act = SS.activeEditField === key ? ' class="ss-edit-active"' : "";
+      return `${act} data-ss-edit="${key}" title="Düzenlemek için tıklayın"`;
+    };
 
-    const metaHtml = metaItems
-      .map((m) => `<span>${escHtml(m)}</span>`)
+    const metaHtml = m.metaItems
+      .map((item, idx) => `<span${ea(`meta${idx}`)} style="display:inline-block;">${escHtml(item)}</span>`)
       .join('<span style="width:1px;height:14px;background:rgba(245,184,46,0.65);display:inline-block;"></span>');
 
-    return (
-      `<img src="${escHtml(bgUrl)}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 20%;filter:contrast(1.06) saturate(1.04);">` +
-      `<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,8,12,0.72) 0%,rgba(6,8,12,0.22) 18%,rgba(6,8,12,0.02) 40%,rgba(6,8,12,0.34) 55%,rgba(6,8,12,0.88) 72%,rgba(6,8,12,0.98) 87%,#06080c 100%);"></div>` +
-      `<div style="position:absolute;inset:28px;border:1px solid rgba(255,255,255,0.16);pointer-events:none;"></div>` +
-      `<div style="position:absolute;top:34px;left:56px;right:56px;height:1px;background:linear-gradient(90deg,transparent,rgba(245,184,46,0.28) 20%,rgba(245,184,46,0.28) 80%,transparent);"></div>` +
-      `<div style="position:absolute;top:27px;left:27px;width:22px;height:22px;border-top:2px solid #F5B82E;border-left:2px solid #F5B82E;"></div>` +
-      `<div style="position:absolute;top:27px;right:27px;width:22px;height:22px;border-top:2px solid #F5B82E;border-right:2px solid #F5B82E;"></div>` +
-      `<div style="position:absolute;bottom:27px;left:27px;width:22px;height:22px;border-bottom:2px solid #F5B82E;border-left:2px solid #F5B82E;"></div>` +
-      `<div style="position:absolute;bottom:27px;right:27px;width:22px;height:22px;border-bottom:2px solid #F5B82E;border-right:2px solid #F5B82E;"></div>` +
-      `<div style="position:absolute;top:50%;left:28px;width:12px;height:1px;background:rgba(245,184,46,0.55);"></div>` +
-      `<div style="position:absolute;top:50%;right:28px;width:12px;height:1px;background:rgba(245,184,46,0.55);"></div>` +
-      `<div style="position:absolute;top:28px;left:50%;width:1px;height:11px;background:rgba(245,184,46,0.65);"></div>` +
-      `<div style="position:absolute;right:56px;top:152px;width:102px;height:102px;opacity:0.11;pointer-events:none;">${KPR_WATERMARK_SVG}</div>` +
+    const line3Html = m.l3
+      ? `<br><span${ea("line3")} style="display:inline-block;">${escHtml(m.l3)}</span>`
+      : "";
 
-      `<div style="position:absolute;top:52px;left:56px;right:56px;display:flex;align-items:center;justify-content:space-between;padding-bottom:18px;border-bottom:1px solid rgba(255,255,255,0.14);">` +
-        `<div style="position:absolute;left:0;bottom:-1px;width:72px;height:2px;background:#F5B82E;"></div>` +
-        `<div style="position:absolute;right:0;bottom:-1px;width:72px;height:2px;background:#F5B82E;"></div>` +
+    const scrimBg =
+      `linear-gradient(180deg,` +
+      `rgba(6,8,12,${m.sAlpha(0.72)}) 0%,` +
+      `rgba(6,8,12,${m.sAlpha(0.22)}) 18%,` +
+      `rgba(6,8,12,${m.sAlpha(0.02)}) 40%,` +
+      `rgba(6,8,12,${m.sAlpha(0.34)}) 55%,` +
+      `rgba(6,8,12,${m.sAlpha(0.88)}) 72%,` +
+      `rgba(6,8,12,${m.sAlpha(0.98)}) 87%,` +
+      `#06080c 100%)`;
+
+    const wmOpacity = m.showWatermark ? "0.11" : "0";
+
+    return (
+      `<img src="${escHtml(m.bgUrl)}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center ${m.bgPosY}%;filter:contrast(1.06) saturate(1.04);pointer-events:none;">` +
+      `<div style="position:absolute;inset:0;background:${scrimBg};pointer-events:none;"></div>` +
+      `<div style="position:absolute;inset:28px;border:1px solid rgba(255,255,255,0.16);pointer-events:none;"></div>` +
+      `<div style="position:absolute;top:34px;left:56px;right:56px;height:1px;background:linear-gradient(90deg,transparent,rgba(245,184,46,0.28) 20%,rgba(245,184,46,0.28) 80%,transparent);pointer-events:none;"></div>` +
+      `<div style="position:absolute;top:27px;left:27px;width:22px;height:22px;border-top:2px solid #F5B82E;border-left:2px solid #F5B82E;pointer-events:none;"></div>` +
+      `<div style="position:absolute;top:27px;right:27px;width:22px;height:22px;border-top:2px solid #F5B82E;border-right:2px solid #F5B82E;pointer-events:none;"></div>` +
+      `<div style="position:absolute;bottom:27px;left:27px;width:22px;height:22px;border-bottom:2px solid #F5B82E;border-left:2px solid #F5B82E;pointer-events:none;"></div>` +
+      `<div style="position:absolute;bottom:27px;right:27px;width:22px;height:22px;border-bottom:2px solid #F5B82E;border-right:2px solid #F5B82E;pointer-events:none;"></div>` +
+      `<div style="position:absolute;top:50%;left:28px;width:12px;height:1px;background:rgba(245,184,46,0.55);pointer-events:none;"></div>` +
+      `<div style="position:absolute;top:50%;right:28px;width:12px;height:1px;background:rgba(245,184,46,0.55);pointer-events:none;"></div>` +
+      `<div style="position:absolute;top:28px;left:50%;width:1px;height:11px;background:rgba(245,184,46,0.65);pointer-events:none;"></div>` +
+      `<div style="position:absolute;right:56px;top:152px;width:102px;height:102px;opacity:${wmOpacity};pointer-events:none;">${KPR_WATERMARK_SVG}</div>` +
+
+      `<div style="position:absolute;top:52px;left:56px;right:56px;display:flex;align-items:center;justify-content:space-between;padding-bottom:18px;border-bottom:1px solid rgba(255,255,255,0.14);z-index:4;">` +
+        `<div style="position:absolute;left:0;bottom:-1px;width:72px;height:2px;background:#F5B82E;pointer-events:none;"></div>` +
+        `<div style="position:absolute;right:0;bottom:-1px;width:72px;height:2px;background:#F5B82E;pointer-events:none;"></div>` +
         `<div style="display:flex;align-items:center;gap:14px;">` +
           `<img src="/assets/img/kpr_brand_logo.png" alt="KPR" style="width:54px;height:54px;border-radius:50%;object-fit:cover;border:1.5px solid rgba(255,255,255,0.3);">` +
           `<div>` +
@@ -2051,21 +2575,23 @@
           `</div>` +
         `</div>` +
         `<div style="text-align:right;">` +
-          `<div style="display:inline-flex;align-items:center;gap:10px;font-family:'Montserrat',sans-serif;font-weight:800;font-size:18px;letter-spacing:0.14em;color:#F5B82E;"><span style="width:11px;height:11px;border-radius:50%;background:#ef4444;box-shadow:0 0 0 4px rgba(239,68,68,0.28);"></span>${escHtml(statusTxt)}</div>` +
-          `<div style="font-size:11px;font-weight:600;letter-spacing:0.2em;color:rgba(255,255,255,0.62);margin-top:5px;">${escHtml(dateStamp)}</div>` +
+          `<div${ea("top_badge")} style="display:inline-flex;align-items:center;gap:10px;font-family:'Montserrat',sans-serif;font-weight:800;font-size:18px;letter-spacing:0.14em;color:#F5B82E;"><span style="width:11px;height:11px;border-radius:50%;background:#ef4444;box-shadow:0 0 0 4px rgba(239,68,68,0.28);"></span>${escHtml(m.statusTxt)}</div>` +
+          `<div style="margin-top:5px;"><span${ea("date_text")} style="display:inline-block;font-size:11px;font-weight:600;letter-spacing:0.2em;color:rgba(255,255,255,0.62);">${escHtml(m.dateStamp)}</span></div>` +
         `</div>` +
       `</div>` +
 
-      `<div style="position:absolute;left:66px;right:66px;bottom:112px;text-align:center;">` +
+      `<div style="position:absolute;left:66px;right:66px;bottom:112px;text-align:center;z-index:4;">` +
         `<div style="display:inline-flex;align-items:center;gap:14px;margin-bottom:18px;font-family:'Montserrat',sans-serif;font-weight:700;font-size:14px;letter-spacing:0.28em;color:rgba(255,255,255,0.88);">` +
-          `<span style="display:inline-flex;align-items:center;gap:6px;"><span style="width:52px;height:1px;background:linear-gradient(90deg,transparent,#F5B82E);"></span><span style="width:5px;height:5px;background:#F5B82E;transform:rotate(45deg);"></span></span>` +
-          `${escHtml(eyebrowTxt)}` +
-          `<span style="display:inline-flex;align-items:center;gap:6px;"><span style="width:5px;height:5px;background:#F5B82E;transform:rotate(45deg);"></span><span style="width:52px;height:1px;background:linear-gradient(90deg,#F5B82E,transparent);"></span></span>` +
+          `<span style="display:inline-flex;align-items:center;gap:6px;pointer-events:none;"><span style="width:52px;height:1px;background:linear-gradient(90deg,transparent,#F5B82E);"></span><span style="width:5px;height:5px;background:#F5B82E;transform:rotate(45deg);"></span></span>` +
+          `<span${ea("eyebrow_text")} style="display:inline-block;">${escHtml(m.eyebrowTxt)}</span>` +
+          `<span style="display:inline-flex;align-items:center;gap:6px;pointer-events:none;"><span style="width:5px;height:5px;background:#F5B82E;transform:rotate(45deg);"></span><span style="width:52px;height:1px;background:linear-gradient(90deg,#F5B82E,transparent);"></span></span>` +
         `</div>` +
-        `<div style="font-family:'Barlow Condensed','Montserrat',sans-serif;font-weight:800;font-size:${hSize}px;line-height:1.01;letter-spacing:0.015em;color:#fff;text-shadow:0 8px 30px rgba(0,0,0,0.68);">` +
-          `${escHtml(l1)}<br><span style="color:#F5B82E;">${escHtml(l2)}</span><br>${escHtml(l3)}` +
+        `<div style="font-family:'Barlow Condensed','Montserrat',sans-serif;font-weight:800;font-size:${m.hSize}px;line-height:1.01;letter-spacing:0.015em;color:#fff;text-shadow:0 8px 30px rgba(0,0,0,0.68);">` +
+          `<span${ea("line1")} style="display:inline-block;">${escHtml(m.l1)}</span><br>` +
+          `<span${ea("line2")} style="display:inline-block;color:#F5B82E;">${escHtml(m.l2)}</span>` +
+          line3Html +
         `</div>` +
-        `<div style="display:flex;align-items:center;justify-content:center;gap:14px;margin:28px auto 22px;width:560px;">` +
+        `<div style="display:flex;align-items:center;justify-content:center;gap:14px;margin:28px auto 22px;width:560px;pointer-events:none;">` +
           `<div style="flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(245,184,46,0.82));"></div>` +
           `<div style="width:1px;height:10px;background:rgba(255,255,255,0.35);"></div>` +
           `<div style="width:8px;height:8px;border:1.5px solid #F5B82E;transform:rotate(45deg);"></div>` +
@@ -2073,14 +2599,14 @@
           `<div style="flex:1;height:1px;background:linear-gradient(90deg,rgba(245,184,46,0.82),transparent);"></div>` +
         `</div>` +
         `<div style="display:inline-flex;align-items:center;justify-content:center;gap:18px;font-family:'Montserrat',sans-serif;font-weight:700;font-size:15.5px;letter-spacing:0.13em;color:rgba(255,255,255,0.92);">${metaHtml}</div>` +
-        `<div style="margin-top:16px;font-size:16px;font-weight:500;letter-spacing:0.04em;color:rgba(255,255,255,0.64);">${escHtml(cuePrefix)} <strong style="color:#F5B82E;font-weight:700;">açıklamada ↓</strong></div>` +
+        `<div style="margin-top:16px;font-size:16px;font-weight:500;letter-spacing:0.04em;color:rgba(255,255,255,0.64);"><span${ea("cue_prefix")} style="display:inline-block;">${escHtml(m.cuePrefix)}</span> <strong${ea("cue_highlight")} style="color:#F5B82E;font-weight:700;display:inline-block;">${escHtml(m.cueHighlight)}</strong></div>` +
       `</div>` +
 
-      `<div style="position:absolute;bottom:48px;left:56px;right:56px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding-top:15px;border-top:1px solid rgba(255,255,255,0.14);">` +
-        `<div style="position:absolute;left:50%;top:-1px;transform:translateX(-50%);width:120px;height:2px;background:#F5B82E;"></div>` +
+      `<div style="position:absolute;bottom:48px;left:56px;right:56px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding-top:15px;border-top:1px solid rgba(255,255,255,0.14);z-index:4;">` +
+        `<div style="position:absolute;left:50%;top:-1px;transform:translateX(-50%);width:120px;height:2px;background:#F5B82E;pointer-events:none;"></div>` +
         `<div style="font-size:14px;font-weight:600;color:rgba(255,255,255,0.62);">@kamupersonelrehberi</div>` +
         `<div style="padding:0 24px;border-left:1px solid rgba(255,255,255,0.16);border-right:1px solid rgba(255,255,255,0.16);font-family:'Montserrat',sans-serif;font-size:15px;font-weight:800;letter-spacing:0.14em;color:#fff;">KAMUPERSONELREHBERINIZ.ME</div>` +
-        `<div style="text-align:right;font-size:13px;font-weight:600;color:rgba(255,255,255,0.56);">${escHtml(sourceTxt)}</div>` +
+        `<div style="text-align:right;"><span${ea("source_text")} style="display:inline-block;font-size:13px;font-weight:600;color:rgba(255,255,255,0.56);">${escHtml(m.sourceTxt)}</span></div>` +
       `</div>`
     );
   }
@@ -2154,12 +2680,12 @@
   function renderLivePreview() {
     const container = document.getElementById("ss-live-preview-stage");
     if (!container) return;
+    _bindStageDirectEdit();
     if (SS.reelsPlaying) stopReelsPreview();
 
-    const tpl = SS.form.template_type || "kurumsal_ilan";
-    const isNews = tpl === "son_dakika_bulten";
     const bgUrl = resolveStockPreviewSrc(SS.form.photo_url);
-    const v1Inner = _buildV1MasterInnerHtml(SS.form);
+    const isInteractive = SS.previewMode === "feed" && SS.studioEditMode;
+    const v1Inner = _buildV1MasterInnerHtml(SS.form, isInteractive);
     const geom = _computeStageGeometry(container);
     SS._lastStageWidth = container.clientWidth || geom.availW;
     container.style.height = geom.targetH + "px";
@@ -2238,14 +2764,15 @@
     ctx.closePath();
   }
 
-  function _drawImageCover(ctx, img, x, y, w, h) {
+  function _drawImageCover(ctx, img, x, y, w, h, posYFrac = 0.2) {
     const iw = img.naturalWidth || img.width || w;
     const ih = img.naturalHeight || img.height || h;
     const scale = Math.max(w / iw, h / ih);
     const sw = w / scale;
     const sh = h / scale;
     const sx = Math.max(0, (iw - sw) / 2);
-    const sy = Math.max(0, (ih - sh) / 2);
+    const clampedY = Math.max(0, Math.min(1, Number.isFinite(posYFrac) ? posYFrac : 0.2));
+    const sy = Math.max(0, (ih - sh) * clampedY);
     ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
   }
 
@@ -2282,28 +2809,28 @@
     canvas.width = 1080;
     canvas.height = 1350;
     const ctx = canvas.getContext("2d");
-    const tpl = SS.form.template_type || "kurumsal_ilan";
-    const isNews = tpl === "son_dakika_bulten";
-    const bgUrl = resolveStockPreviewSrc(SS.form.photo_url);
+    const m = _resolveV1RenderModel(SS.form);
+    const wmUri = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(KPR_WATERMARK_SVG);
 
-    const [bgImg, brandImg] = await Promise.all([
-      _loadImage(bgUrl),
-      _loadImage("/assets/img/kpr_brand_logo.png")
+    const [bgImg, brandImg, wmImg] = await Promise.all([
+      _loadImage(m.bgUrl),
+      _loadImage("/assets/img/kpr_brand_logo.png"),
+      m.showWatermark ? _loadImage(wmUri) : Promise.resolve(null)
     ]);
 
     ctx.fillStyle = "#06080c";
     ctx.fillRect(0, 0, 1080, 1350);
     if (bgImg) {
-      _drawImageCover(ctx, bgImg, 0, 0, 1080, 1350);
+      _drawImageCover(ctx, bgImg, 0, 0, 1080, 1350, m.bgPosY / 100);
     }
 
     const scrim = ctx.createLinearGradient(0, 0, 0, 1350);
-    scrim.addColorStop(0.00, "rgba(6,8,12,0.72)");
-    scrim.addColorStop(0.18, "rgba(6,8,12,0.22)");
-    scrim.addColorStop(0.40, "rgba(6,8,12,0.02)");
-    scrim.addColorStop(0.55, "rgba(6,8,12,0.36)");
-    scrim.addColorStop(0.72, "rgba(6,8,12,0.90)");
-    scrim.addColorStop(0.87, "rgba(6,8,12,0.98)");
+    scrim.addColorStop(0.00, `rgba(6,8,12,${m.sAlpha(0.72)})`);
+    scrim.addColorStop(0.18, `rgba(6,8,12,${m.sAlpha(0.22)})`);
+    scrim.addColorStop(0.40, `rgba(6,8,12,${m.sAlpha(0.02)})`);
+    scrim.addColorStop(0.55, `rgba(6,8,12,${m.sAlpha(0.36)})`);
+    scrim.addColorStop(0.72, `rgba(6,8,12,${m.sAlpha(0.90)})`);
+    scrim.addColorStop(0.87, `rgba(6,8,12,${m.sAlpha(0.98)})`);
     scrim.addColorStop(1.00, "#06080c");
     ctx.fillStyle = scrim;
     ctx.fillRect(0, 0, 1080, 1350);
@@ -2330,6 +2857,13 @@
     ctx.beginPath(); ctx.moveTo(28, 675); ctx.lineTo(40, 675); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(1040, 675); ctx.lineTo(1052, 675); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(540, 28); ctx.lineTo(540, 39); ctx.stroke();
+
+    if (m.showWatermark && wmImg) {
+      ctx.save();
+      ctx.globalAlpha = 0.11;
+      ctx.drawImage(wmImg, 922, 152, 102, 102);
+      ctx.restore();
+    }
 
     // Üst Masthead çizgisi + çift altın uç
     ctx.strokeStyle = "rgba(255,255,255,0.14)";
@@ -2361,55 +2895,53 @@
     ctx.font = "700 10.5px Montserrat, Inter, Arial, sans-serif";
     ctx.fillText("GÜNCEL  •  DOĞRU  •  HIZLI", 124, 98);
 
-    const statusTxt = trUpper(SS.form.top_badge || (isNews ? "SON DAKİKA" : "YENİ İLAN")).replace("YENİ İLAN GELDİ", "YENİ İLAN").slice(0, 18);
     ctx.textAlign = "right";
     ctx.fillStyle = "#F5B82E";
     ctx.font = "800 18px Montserrat, Inter, Arial, sans-serif";
-    ctx.fillText(statusTxt, 1024, 77);
-    const stW = ctx.measureText(statusTxt).width;
+    ctx.fillText(m.statusTxt, 1024, 77);
+    const stW = ctx.measureText(m.statusTxt).width;
     ctx.fillStyle = "#EF4444";
     ctx.beginPath(); ctx.arc(1024 - stW - 16, 71, 5.5, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = "rgba(255,255,255,0.62)";
     ctx.font = "600 11px Montserrat, Inter, Arial, sans-serif";
-    ctx.fillText(`${_todayTrStamp()} • ${isNews ? "BÜLTEN" : "RESMİ"}`, 1024, 97);
+    ctx.fillText(m.dateStamp, 1024, 97);
 
-    // Saf V1 Barlow Condensed 800 Vitrin Başlığı
-    const [l1, l2, l3] = _splitV1Headline(SS.form);
-    const maxLen = Math.max(l1.length, l2.length, l3.length);
-    const hSize = maxLen <= 20 ? 92 : (maxLen <= 24 ? 82 : (maxLen <= 28 ? 72 : 64));
-    const eyebrowTxt = trUpper(SS.form.top_right_tag || (isNews ? "ÖSYM & KAMU GÜNDEMİ" : "RESMİ PERSONEL ALIMI")).slice(0, 32);
-
+    // Saf V1 Barlow Condensed 800 Vitrin Başlığı (2 veya 3 satır + headline_scale birebir)
     const baseBottom = 1130;
-    const lineH = Math.round(hSize * 1.03);
-    const y3 = baseBottom - 62;
-    const y2 = y3 - lineH;
+    const lineH = Math.round(m.hSize * 1.03);
+    const hasL3 = Boolean(m.l3);
+    const yBottomLine = baseBottom - 62;
+    const y3 = yBottomLine;
+    const y2 = hasL3 ? (y3 - lineH) : yBottomLine;
     const y1 = y2 - lineH;
 
     ctx.textAlign = "center";
     ctx.fillStyle = "rgba(255,255,255,0.88)";
     ctx.font = "700 14px Montserrat, Inter, Arial, sans-serif";
-    ctx.fillText(eyebrowTxt, 540, y1 - hSize + 4);
-    const ebW = ctx.measureText(eyebrowTxt).width;
+    ctx.fillText(m.eyebrowTxt, 540, y1 - m.hSize + 4);
+    const ebW = ctx.measureText(m.eyebrowTxt).width;
     ctx.strokeStyle = "#F5B82E";
     ctx.lineWidth = 1;
-    ctx.beginPath(); ctx.moveTo(540 - ebW / 2 - 70, y1 - hSize - 1); ctx.lineTo(540 - ebW / 2 - 18, y1 - hSize - 1); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(540 + ebW / 2 + 18, y1 - hSize - 1); ctx.lineTo(540 + ebW / 2 + 70, y1 - hSize - 1); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(540 - ebW / 2 - 70, y1 - m.hSize - 1); ctx.lineTo(540 - ebW / 2 - 18, y1 - m.hSize - 1); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(540 + ebW / 2 + 18, y1 - m.hSize - 1); ctx.lineTo(540 + ebW / 2 + 70, y1 - m.hSize - 1); ctx.stroke();
 
     ctx.shadowColor = "rgba(0,0,0,0.68)";
     ctx.shadowBlur = 24;
     ctx.shadowOffsetY = 6;
-    ctx.font = `800 ${hSize}px "Barlow Condensed", Montserrat, Arial, sans-serif`;
+    ctx.font = `800 ${m.hSize}px "Barlow Condensed", Montserrat, Arial, sans-serif`;
     ctx.fillStyle = "#FFFFFF";
-    ctx.fillText(l1, 540, y1, 950);
+    ctx.fillText(m.l1, 540, y1, 950);
     ctx.fillStyle = "#F5B82E";
-    ctx.fillText(l2, 540, y2, 950);
-    ctx.fillStyle = "#FFFFFF";
-    ctx.fillText(l3, 540, y3, 950);
+    ctx.fillText(m.l2, 540, y2, 950);
+    if (hasL3) {
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fillText(m.l3, 540, y3, 950);
+    }
     ctx.shadowBlur = 0;
     ctx.shadowOffsetY = 0;
 
     // Elmaslı ayırıcı
-    const divY = y3 + 34;
+    const divY = yBottomLine + 34;
     ctx.strokeStyle = "rgba(245,184,46,0.75)";
     ctx.lineWidth = 1;
     ctx.beginPath(); ctx.moveTo(260, divY); ctx.lineTo(516, divY); ctx.stroke();
@@ -2422,14 +2954,23 @@
     ctx.strokeRect(-4, -4, 8, 8);
     ctx.restore();
 
-    const metaItems = _extractV1MetaItems(SS.form);
     ctx.fillStyle = "rgba(255,255,255,0.92)";
     ctx.font = "700 15.5px Montserrat, Inter, Arial, sans-serif";
-    ctx.fillText(metaItems.join("   |   "), 540, divY + 38, 940);
+    ctx.fillText(m.metaItems.join("   |   "), 540, divY + 38, 940);
 
+    // Alt yönlendirme + altın vurgu (yan yana ortalı)
+    ctx.font = "500 16px Inter, Arial, sans-serif";
+    const preW = ctx.measureText(m.cuePrefix + " ").width;
+    ctx.font = "700 16px Inter, Arial, sans-serif";
+    const hiW = ctx.measureText(m.cueHighlight).width;
+    const startX = 540 - (preW + hiW) / 2;
+    ctx.textAlign = "left";
     ctx.fillStyle = "rgba(255,255,255,0.64)";
     ctx.font = "500 16px Inter, Arial, sans-serif";
-    ctx.fillText((isNews ? "Resmi duyuru metni ve tüm detaylar" : "Tüm başvuru şartları ve resmi kılavuz bağlantısı") + " açıklamada ↓", 540, divY + 72);
+    ctx.fillText(m.cuePrefix + " ", startX, divY + 72);
+    ctx.fillStyle = "#F5B82E";
+    ctx.font = "700 16px Inter, Arial, sans-serif";
+    ctx.fillText(m.cueHighlight, startX + preW, divY + 72);
 
     ctx.strokeStyle = "rgba(255,255,255,0.14)";
     ctx.lineWidth = 1;
@@ -2450,7 +2991,7 @@
     ctx.textAlign = "right";
     ctx.fillStyle = "rgba(255,255,255,0.56)";
     ctx.font = "600 13px Inter, Arial, sans-serif";
-    ctx.fillText("Kaynak: " + String(SS.form.institution_chip || "T.C. Resmi Kaynak").slice(0, 26), 1024, 1296);
+    ctx.fillText(m.sourceTxt, 1024, 1296);
 
     const a = document.createElement("a");
     a.download = `kpr-v1-master-1080x1350-${Date.now()}.jpg`;
@@ -2503,25 +3044,47 @@
       toast("Kuyruğa eklemek için yukarıdan Yönetici Google oturumunuzu bağlayın.");
       return false;
     }
+    const mappedType = _normalizeEnqueueSourceType(formObj.source_type);
+    const sidStr = String(formObj.source_id || "").trim();
+    if (sidStr && ["job", "news", "editorial", "raw_news"].includes(mappedType)) {
+      const blockInfo = _getQueueBlockInfo();
+      const dupMatch = mappedType === "job"
+        ? blockInfo.jobStatusMap.get(sidStr)
+        : blockInfo.newsStatusMap.get(sidStr);
+      if (dupMatch) {
+        const stLabel = dupMatch.status === "published"
+          ? "YAYINLANMIŞ (Yayında)"
+          : (dupMatch.status === "approved" ? "ONAYLI KUYRUKTA" : (dupMatch.status === "paused" ? "DURAKLATILMIŞ" : "ONAY KUYRUĞUNDA"));
+        if (!confirm(`⚠️ DİKKAT: Bu içerik zaten #${dupMatch.id} numaralı kayıt ile "${stLabel}" durumunda!\n\nAynı içeriği tekrar kuyruğa eklemek istediğinizden emin misiniz?`)) {
+          return false;
+        }
+      }
+    }
     const algo = computeClientAlgoScore(formObj);
     const waitMin = Number(SS.config.approval_wait_minutes) || 30;
-    const mappedType = _normalizeEnqueueSourceType(formObj.source_type);
-    const [l1, l2, l3] = _splitV1Headline(formObj);
-    const metaItems = _extractV1MetaItems(formObj);
+    const m = _resolveV1RenderModel(formObj);
     const payloadJson = {
-      top_badge: formObj.top_badge,
-      top_right_tag: formObj.top_right_tag,
-      eyebrow_text: formObj.top_right_tag,
+      top_badge: m.statusTxt,
+      top_right_tag: m.eyebrowTxt,
+      eyebrow_text: m.eyebrowTxt,
+      date_text: m.dateStamp,
       institution_chip: formObj.institution_chip,
-      line1: l1,
-      line2: l2,
-      line3: l3,
+      line1: m.l1,
+      line2: m.l2,
+      line3: m.l3,
+      line3_manual: Boolean(formObj.line3_manual),
       is_upcoming: Boolean(formObj.is_upcoming),
       application_start_date: formObj.application_start_date || "",
       start_date_str: formObj.start_date_str || "",
       line3_upcoming: formObj.line3_upcoming || "",
-      meta_items: metaItems,
-      source_text: `Kaynak: ${String(formObj.institution_chip || "T.C. Resmi Kaynak").slice(0, 26)}`,
+      meta_items: m.metaItems,
+      cue_prefix: m.cuePrefix,
+      cue_highlight: m.cueHighlight,
+      source_text: m.sourceTxt,
+      headline_scale: m.headlineScale,
+      bg_pos_y: m.bgPosY,
+      scrim_strength: m.scrimStrength,
+      show_watermark: m.showWatermark,
       rows: formObj.rows,
       cta_text: formObj.cta_text,
       photo_url: formObj.photo_url || "",
@@ -2537,7 +3100,7 @@
     await root.KPRFirebase.patronCallRpc("rpc_patron_social_enqueue", {
       p_item: {
         source_type: mappedType,
-        source_id: String(formObj.source_id || ""),
+        source_id: sidStr,
         template_type: formObj.template_type,
         institution_slug: formObj.institution_slug,
         title: formObj.headline,
@@ -2578,10 +3141,24 @@
       return;
     }
     try {
-      const res = await root.KPRFirebase.patronCallRpc("rpc_patron_social_list", { p_limit: 40 });
+      const res = await root.KPRFirebase.patronCallRpc("rpc_patron_social_list", { p_limit: 200 });
       SS.queue = (res && res.queue) || [];
       if (res && res.config && Object.keys(res.config).length) {
         SS.config = Object.assign({}, SS.config, res.config);
+      }
+      populateSelectors();
+      if (!SS._autoPickedFreshOnQueue && !SS._pickedFromUrl && !SS._userTouchedStudio && SS.jobs.length) {
+        SS._autoPickedFreshOnQueue = true;
+        const blockInfo = _getQueueBlockInfo();
+        const currBlocked = SS.form.source_type === "job" && SS.form.source_id && blockInfo.blockedJobIds.has(String(SS.form.source_id));
+        if (currBlocked) {
+          const fresh = _rankFreshUnsharedJobs(blockInfo);
+          if (fresh.length) {
+            applyJobToStudio(fresh[0]);
+            const candSel = document.getElementById("ss-candidate-sel");
+            if (candSel) candSel.value = "job:" + fresh[0].id;
+          }
+        }
       }
       renderConfigUI();
       renderAutopilotBanner();
@@ -3261,7 +3838,11 @@
       photoTheme = m.theme || "";
     }
 
-    SS.form = {
+    const restoredMeta = Array.isArray(p.meta_items) && p.meta_items.length
+      ? [p.meta_items[0] || null, p.meta_items[1] || null, p.meta_items[2] || null]
+      : [null, null, null];
+
+    SS.form = Object.assign(_defaultStudioOverrides(), {
       source_type: q.source_type || "custom",
       source_id: String(q.source_id || ""),
       portal_link: p.portal_link || "",
@@ -3269,10 +3850,22 @@
       institution_slug: instSlug,
       top_badge: p.top_badge || (isNews ? "SON DAKİKA" : "YENİ İLAN"),
       top_right_tag: p.top_right_tag || p.eyebrow_text || (isNews ? "RESMİ BÜLTEN" : "RESMİ PERSONEL ALIMI"),
+      date_text: p.date_text || "",
       institution_chip: p.institution_chip || (brand ? brand.short_name : "T.C. Resmi Kaynak"),
       headline: q.title || p.line1 || "T.C. RESMİ KAMU İLANI",
       subheadline: q.subtitle || p.line2 || "PERSONEL ALIMI",
-      line3: p.line3 || "",
+      line1_manual: p.line1 || "",
+      line2_manual: p.line2 || "",
+      line3: p.line3 !== undefined ? String(p.line3) : "",
+      line3_manual: Boolean(p.line3_manual) || (p.line3 !== undefined),
+      meta_manual: restoredMeta,
+      cue_prefix: p.cue_prefix || "",
+      cue_highlight: p.cue_highlight || "",
+      source_text: p.source_text || "",
+      headline_scale: Number(p.headline_scale) || 1.0,
+      bg_pos_y: Number.isFinite(Number(p.bg_pos_y)) ? Number(p.bg_pos_y) : 20,
+      scrim_strength: Number(p.scrim_strength) || 1.0,
+      show_watermark: p.show_watermark !== false,
       is_upcoming: Boolean(p.is_upcoming),
       application_start_date: p.application_start_date || "",
       start_date_str: p.start_date_str || "",
@@ -3285,7 +3878,9 @@
         ? p.rows.map((r) => ({ label: String(r.label || ""), value: String(r.value || "") }))
         : SS.form.rows,
       caption: q.caption || ""
-    };
+    });
+    SS._userTouchedStudio = true;
+    closeInlineEditor(true);
 
     if (p.reels_music_id) SS.reelsMusicId = p.reels_music_id;
     if (p.reels_music_volume !== undefined) SS.reelsMusicVolume = Number(p.reels_music_volume) || 0.16;
@@ -3781,6 +4376,14 @@
     init,
     setSocialSubTab,
     setPreviewMode,
+    toggleStudioEditMode,
+    openInlineEditor,
+    onInlineEditInput,
+    applyInlinePreset,
+    resetInlineField,
+    closeInlineEditor,
+    onStudioVisualChange,
+    resetStudioVisuals,
     toggleReelsPreviewPlay,
     stopReelsPreview,
     setReelsPreviewDuration,

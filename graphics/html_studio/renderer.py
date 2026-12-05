@@ -558,15 +558,37 @@ def build_template_html(template_type: str, payload: Dict[str, Any]) -> str:
     eyebrow_text = _esc(tr_upper(_trunc(str(payload.get("eyebrow_text") or eyebrow_default), 32)))
 
     line1, line2, line3 = _build_headline_lines_from_payload(tpl, payload)
+    if payload.get("line3_manual") and not str(payload.get("line3") or "").strip():
+        line3 = ""
     max_line_len = max(len(line1), len(line2), len(line3))
     if max_line_len <= 20:
-        h_size = "92px"
+        base_h = 92
     elif max_line_len <= 24:
-        h_size = "82px"
+        base_h = 82
     elif max_line_len <= 28:
-        h_size = "72px"
+        base_h = 72
     else:
-        h_size = "64px"
+        base_h = 64
+    try:
+        h_scale = max(0.75, min(1.30, float(payload.get("headline_scale") or 1.0)))
+    except Exception:
+        h_scale = 1.0
+    h_size = f"{round(base_h * h_scale)}px"
+
+    try:
+        bg_pos_y = max(0, min(80, int(round(float(payload.get("bg_pos_y") if payload.get("bg_pos_y") is not None else 20)))))
+    except Exception:
+        bg_pos_y = 20
+    try:
+        scrim_k = max(0.70, min(1.25, float(payload.get("scrim_strength") or 1.0)))
+    except Exception:
+        scrim_k = 1.0
+    s_top = min(0.92, round(0.72 * scrim_k, 3))
+    s_mid1 = min(0.55, round(0.22 * scrim_k, 3))
+    s_mid2 = min(0.65, round(0.34 * scrim_k, 3))
+    s_bot1 = min(0.98, round(0.88 * scrim_k, 3))
+    s_bot2 = min(1.00, round(0.98 * scrim_k, 3))
+    watermark_opacity = "0.11" if payload.get("show_watermark", True) is not False else "0"
 
     meta_items = _extract_meta_items(tpl, payload)
     meta_html = '<span class="meta-tick"></span>'.join(f"<span>{_esc(m)}</span>" for m in meta_items)
@@ -611,19 +633,19 @@ def build_template_html(template_type: str, payload: Dict[str, Any]) -> str:
   .canvas {{ position: relative; width: 1080px; height: 1350px; overflow: hidden; background: #06080c; }}
   .bg {{
     position: absolute; inset: 0; width: 100%; height: 100%;
-    object-fit: cover; object-position: center 20%;
+    object-fit: cover; object-position: center {bg_pos_y}%;
     filter: contrast(1.06) saturate(1.04);
   }}
   .scrim {{
     position: absolute; inset: 0;
     background:
       linear-gradient(180deg,
-        rgba(6,8,12,0.72) 0%,
-        rgba(6,8,12,0.22) 18%,
+        rgba(6,8,12,{s_top}) 0%,
+        rgba(6,8,12,{s_mid1}) 18%,
         rgba(6,8,12,0.02) 40%,
-        rgba(6,8,12,0.34) 55%,
-        rgba(6,8,12,0.88) 72%,
-        rgba(6,8,12,0.98) 87%,
+        rgba(6,8,12,{s_mid2}) 55%,
+        rgba(6,8,12,{s_bot1}) 72%,
+        rgba(6,8,12,{s_bot2}) 87%,
         #06080c 100%);
   }}
   .vignette {{
@@ -665,7 +687,7 @@ def build_template_html(template_type: str, payload: Dict[str, Any]) -> str:
   }}
   .watermark {{
     position: absolute; right: 56px; top: 152px; width: 102px; height: 102px;
-    opacity: 0.11; pointer-events: none; z-index: 4;
+    opacity: {watermark_opacity}; pointer-events: none; z-index: 4;
   }}
 
   /* Üst Masthead */

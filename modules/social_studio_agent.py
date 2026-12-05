@@ -68,7 +68,15 @@ def _load_jobs_and_news() -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
     news_p = ROOT_DIR / "website" / "data" / "editorial_news.json"
     jobs = json.loads(jobs_p.read_text(encoding="utf-8")).get("jobs", []) if jobs_p.exists() else []
     articles = json.loads(news_p.read_text(encoding="utf-8")).get("articles", []) if news_p.exists() else []
-    open_jobs = [j for j in jobs if not j.get("is_cancellation") and j.get("status") != "SÜRESİ DOLDU"]
+    today_iso = (datetime.now(timezone.utc) + timedelta(hours=3)).date().isoformat()
+    open_jobs = []
+    for j in jobs:
+        if j.get("is_cancellation") or j.get("status") == "SÜRESİ DOLDU":
+            continue
+        end_iso = str(j.get("application_end_date") or "").strip()[:10]
+        if len(end_iso) == 10 and end_iso < today_iso:
+            continue
+        open_jobs.append(j)
     return open_jobs, articles
 
 
@@ -271,13 +279,15 @@ def _is_kill_switch_active(cfg: Dict[str, Any]) -> Tuple[bool, str]:
     return False, ""
 
 
-def _recent_queued_sources(days: int = 14) -> set:
-    cutoff = datetime.now(timezone.utc) - timedelta(days=days)
+def _recent_queued_sources(days: int = 365) -> set:
+    """Paylaşılmış veya onay/durak kuyruğundaki tüm ilan/haberleri kalıcı olarak döner."""
     seen = set()
     with engine.connect() as conn:
         rows = conn.execute(
-            text("SELECT source_type, source_id FROM public.social_publish_queue WHERE created_at >= :dt AND status <> 'rejected'"),
-            {"dt": cutoff},
+            text(
+                "SELECT source_type, source_id FROM public.social_publish_queue "
+                "WHERE status IN ('published', 'approved', 'pending_approval', 'paused')"
+            )
         ).fetchall()
         for r in rows:
             seen.add((str(r[0]), str(r[1])))
@@ -476,6 +486,7 @@ def _render_queue_row_image_if_missing(row: Dict[str, Any]) -> Tuple[Optional[Pa
         "line1": raw_payload.get("line1") or "",
         "line2": raw_payload.get("line2") or "",
         "line3": raw_payload.get("line3") or "",
+        "line3_manual": bool(raw_payload.get("line3_manual")),
         "is_upcoming": bool(raw_payload.get("is_upcoming")),
         "application_start_date": raw_payload.get("application_start_date") or "",
         "start_date_str": raw_payload.get("start_date_str") or "",
@@ -484,6 +495,10 @@ def _render_queue_row_image_if_missing(row: Dict[str, Any]) -> Tuple[Optional[Pa
         "cue_prefix": raw_payload.get("cue_prefix") or "",
         "cue_highlight": raw_payload.get("cue_highlight") or "",
         "source_text": raw_payload.get("source_text") or f"Kaynak: {raw_payload.get('institution_chip') or brand['short_name']}",
+        "headline_scale": raw_payload.get("headline_scale", 1.0),
+        "bg_pos_y": raw_payload.get("bg_pos_y", 20),
+        "scrim_strength": raw_payload.get("scrim_strength", 1.0),
+        "show_watermark": raw_payload.get("show_watermark", True),
         "rows": rows,
         "strips": strips,
         "table_rows": raw_payload.get("table_rows") or rows,
@@ -584,7 +599,21 @@ def prepare_next_post(source_type: str = "auto", source_id: str = "", force: boo
             chosen_item = next((j for j in open_jobs if str(j.get("id")) == str(source_id)), None)
             chosen_type = "job"
     else:
-        ranked_jobs = sorted(open_jobs, key=lambda x: int(x.get("total_positions") or 0), reverse=True)
+        today_tsi_d = (datetime.now(timezone.utc) + timedelta(hours=3)).date()
+
+        def _auto_job_rank(j: Dict[str, Any]) -> Tuple[int, int]:
+            quota = int(j.get("total_positions") or 0)
+            age_d = 30
+            rc = str(j.get("created_at") or j.get("sort_timestamp") or "").strip()
+            if rc:
+                try:
+                    age_d = max(0, (today_tsi_d - datetime.fromisoformat(rc.replace("Z", "+00:00")).date()).days)
+                except Exception:
+                    pass
+            fresh_b = 4000 if age_d <= 3 else (2500 if age_d <= 7 else (1000 if age_d <= 14 else 0))
+            return (fresh_b + min(quota, 1500) + (300 if j.get("inferred_is_kpss_free") else 0), int(j.get("id") or 0))
+
+        ranked_jobs = sorted(open_jobs, key=_auto_job_rank, reverse=True)
         if source_type in ("auto", "job"):
             chosen_item = next((j for j in ranked_jobs if ("job", str(j.get("id"))) not in seen), None)
             chosen_type = "job"

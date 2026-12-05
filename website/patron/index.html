@@ -455,6 +455,143 @@
     .ss-dur-pill:hover { color: var(--text); }
     .ss-dur-pill.active { background: #F5B82E; color: #09090B; }
 
+    /* Interactive Click-to-Edit Visual Cover Studio */
+    .ss-edit-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 7px;
+      font-size: 11.5px;
+      font-weight: 700;
+      border: 1px solid rgba(245,184,46,0.45);
+      background: rgba(245,184,46,0.12);
+      color: #FDE047;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 140ms;
+    }
+    .ss-edit-toggle-btn:hover { background: rgba(245,184,46,0.22); }
+    .ss-edit-toggle-btn.off {
+      border-color: var(--border);
+      background: var(--surface-2);
+      color: var(--text-3);
+    }
+
+    .ss-edit-hint-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 7px 10px;
+      margin-bottom: 10px;
+      border-radius: 8px;
+      background: rgba(245,184,46,0.06);
+      border: 1px dashed rgba(245,184,46,0.3);
+      font-size: 11.5px;
+      color: var(--text-2);
+    }
+
+    #ss-live-preview-stage.ss-edit-mode [data-ss-edit] {
+      cursor: text;
+      border-radius: 6px;
+      outline: 2px dashed rgba(245,184,46,0.34);
+      outline-offset: 6px;
+      transition: outline-color 120ms, background-color 120ms;
+    }
+    #ss-live-preview-stage.ss-edit-mode [data-ss-edit]:hover {
+      outline: 3px dashed rgba(245,184,46,0.92);
+      background: rgba(245,184,46,0.14);
+    }
+    #ss-live-preview-stage.ss-edit-mode [data-ss-edit].ss-edit-active {
+      outline: 3px solid #F5B82E !important;
+      background: rgba(245,184,46,0.22) !important;
+    }
+
+    .ss-inline-editor {
+      display: none;
+      padding: 11px 12px;
+      margin-bottom: 10px;
+      border-radius: 10px;
+      background: linear-gradient(180deg, rgba(245,184,46,0.10), rgba(18,20,28,0.98));
+      border: 1px solid rgba(245,184,46,0.58);
+      box-shadow: 0 8px 26px rgba(0,0,0,0.36);
+    }
+    .ss-inline-editor.open { display: block; }
+    .ss-inline-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .ss-inline-presets {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+    .ss-preset-chip {
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text-2);
+      cursor: pointer;
+      transition: all 120ms;
+    }
+    .ss-preset-chip:hover {
+      border-color: #F5B82E;
+      color: #FDE047;
+      background: rgba(245,184,46,0.12);
+    }
+
+    .ss-studio-visual-tools {
+      padding: 11px 12px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+    .ss-vtool-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    @media (max-width: 640px) {
+      .ss-vtool-grid { grid-template-columns: 1fr; gap: 8px; }
+    }
+    .ss-quick-fields {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+    .ss-qf-pill {
+      padding: 3px 8px;
+      border-radius: 5px;
+      font-size: 10.5px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text-2);
+      cursor: pointer;
+      transition: all 120ms;
+    }
+    .ss-qf-pill:hover, .ss-qf-pill.active {
+      border-color: #F5B82E;
+      color: #FDE047;
+      background: rgba(245,184,46,0.14);
+    }
+
     /* Publish Readiness & Channel Chips */
     .ss-readiness-box {
       padding: 12px;
@@ -1275,7 +1412,7 @@
               </div>
               <div style="display:flex;gap:6px;flex-wrap:wrap;">
                 <button class="btn-outline btn-sm" onclick="window.KPRSocialStudio?.startCustomPost()">✨ Özel Duyuru</button>
-                <button class="btn-outline btn-sm" onclick="window.KPRSocialStudio?.suggestBestCandidate()">En İyi İlanı Öner</button>
+                <button class="btn-outline btn-sm" id="ss-btn-suggest-best" title="Paylaşılmış ve onay kuyruğundaki ilanları atlayarak en güncel yeni ilanı önerir" onclick="window.KPRSocialStudio?.suggestBestCandidate()">✨ Yeni İlan Öner</button>
               </div>
             </div>
 
@@ -1405,12 +1542,31 @@
               <button class="btn-outline btn-sm" onclick="window.KPRSocialStudio?.downloadHD()">HD İndir (JPG)</button>
             </div>
 
-            <!-- Feed / Reels Mod Seçici -->
+            <!-- Feed / Reels Mod Seçici + Tıkla-Düzenle Anahtarı -->
             <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
               <div class="ss-seg-toggle" role="tablist" aria-label="Önizleme Formatı">
-                <button type="button" class="ss-seg-btn active" data-ss-pmode="feed" onclick="window.KPRSocialStudio?.setPreviewMode('feed')">🖼️ Feed (4:5)</button>
+                <button type="button" class="ss-seg-btn active" data-ss-pmode="feed" onclick="window.KPRSocialStudio?.setPreviewMode('feed')">🖼️ Feed Stüdyo (4:5)</button>
                 <button type="button" class="ss-seg-btn" data-ss-pmode="reels" onclick="window.KPRSocialStudio?.setPreviewMode('reels')">🎬 Reels (9:16 Sesli)</button>
               </div>
+              <button type="button" id="ss-studio-edit-toggle" class="ss-edit-toggle-btn" title="Önizleme görselinin üzerindeki herhangi bir metne tıklayarak düzenleme modunu aç/kapat" onclick="window.KPRSocialStudio?.toggleStudioEditMode()">✏️ Tıkla-Düzenle: AÇIK</button>
+            </div>
+
+            <!-- Canlı Görsel Tıkla-Düzenle Bilgi Şeridi (Sadece Feed modunda) -->
+            <div id="ss-edit-hint-bar" class="ss-edit-hint-bar">
+              <span>✨ <strong>Görsel Stüdyo:</strong> Önizlemedeki herhangi bir metne tıklayın — anında değiştirin.</span>
+            </div>
+
+            <!-- Canva Tarzı Anlık Metin Düzenleme Barı (Görsel üzerindeki bir metne tıklandığında açılır) -->
+            <div id="ss-inline-editor" class="ss-inline-editor" role="region" aria-label="Canlı Görsel Metin Editörü">
+              <div class="ss-inline-head">
+                <span id="ss-inline-field-lbl" style="font-size:12px;font-weight:700;color:#FDE047;">✏️ Alan Düzenle</span>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                  <button type="button" class="btn-outline btn-sm" style="font-size:11px;padding:3px 8px;" onclick="window.KPRSocialStudio?.resetInlineField()">↺ Varsayılan</button>
+                  <button type="button" class="btn-white btn-sm" style="font-size:11px;padding:3px 9px;" onclick="window.KPRSocialStudio?.closeInlineEditor()">✓ Tamam</button>
+                </div>
+              </div>
+              <input type="text" id="ss-inline-edit-inp" class="input" style="font-size:14px;padding:8px 10px;border-color:rgba(245,184,46,0.5);" placeholder="Metni buraya yazın — görsel anlık güncellenir..." oninput="window.KPRSocialStudio?.onInlineEditInput(this.value)" onkeydown="if(event.key==='Enter'||event.key==='Escape'){event.preventDefault();window.KPRSocialStudio?.closeInlineEditor();}">
+              <div id="ss-inline-presets" class="ss-inline-presets"></div>
             </div>
 
             <!-- Reels Oynatma & Süre Çubuğu (Sadece Reels modunda görünür) -->
@@ -1429,7 +1585,57 @@
               </div>
             </div>
 
-            <div id="ss-live-preview-stage" style="width:100%;max-width:100%;overflow:hidden;border-radius:12px;border:1px solid var(--border);margin-bottom:12px;background:#06080c;"></div>
+            <div id="ss-live-preview-stage" class="ss-edit-mode" style="width:100%;max-width:100%;overflow:hidden;border-radius:12px;border:1px solid var(--border);margin-bottom:12px;background:#06080c;"></div>
+
+            <!-- Görsel Stüdyo İnce Ayar & Hızlı Metin Çubuğu (Sadece Feed modunda görünür) -->
+            <div id="ss-studio-visual-tools" class="ss-studio-visual-tools">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:9px;">
+                <span style="font-size:12px;font-weight:700;color:var(--text);">🎨 Görsel Stüdyo Manuel İnce Ayar</span>
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <label style="display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--text-2);cursor:pointer;margin:0;">
+                    <input type="checkbox" id="ss-vtool-wm" checked onchange="window.KPRSocialStudio?.onStudioVisualChange()"> Filigran (K)
+                  </label>
+                  <button type="button" class="btn-outline btn-sm" style="font-size:10.5px;padding:2px 8px;" onclick="window.KPRSocialStudio?.resetStudioVisuals()">↺ Görseli Sıfırla</button>
+                </div>
+              </div>
+              <div class="ss-vtool-grid">
+                <div>
+                  <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:3px;">
+                    <label for="ss-vtool-hscale" style="color:var(--text-2);margin:0;">Başlık Boyutu</label>
+                    <span class="mono" id="ss-vtool-hscale-lbl" style="color:#F5B82E;font-weight:700;">%100</span>
+                  </div>
+                  <input type="range" id="ss-vtool-hscale" min="75" max="125" step="5" value="100" style="width:100%;accent-color:#F5B82E;cursor:pointer;" oninput="window.KPRSocialStudio?.onStudioVisualChange()">
+                </div>
+                <div>
+                  <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:3px;">
+                    <label for="ss-vtool-bgy" style="color:var(--text-2);margin:0;">Fotoğraf Odak</label>
+                    <span class="mono" id="ss-vtool-bgy-lbl" style="color:#F5B82E;font-weight:700;">%20</span>
+                  </div>
+                  <input type="range" id="ss-vtool-bgy" min="0" max="80" step="5" value="20" style="width:100%;accent-color:#F5B82E;cursor:pointer;" oninput="window.KPRSocialStudio?.onStudioVisualChange()">
+                </div>
+                <div>
+                  <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:3px;">
+                    <label for="ss-vtool-scrim" style="color:var(--text-2);margin:0;">Karartma</label>
+                    <span class="mono" id="ss-vtool-scrim-lbl" style="color:#F5B82E;font-weight:700;">%100</span>
+                  </div>
+                  <input type="range" id="ss-vtool-scrim" min="70" max="125" step="5" value="100" style="width:100%;accent-color:#F5B82E;cursor:pointer;" oninput="window.KPRSocialStudio?.onStudioVisualChange()">
+                </div>
+              </div>
+              <div class="ss-quick-fields" aria-label="Hızlı Metin Alanı Seçici">
+                <span style="font-size:10.5px;color:var(--text-3);margin-right:2px;">Hızlı Düzenle:</span>
+                <button type="button" class="ss-qf-pill" data-ss-qf="top_badge" onclick="window.KPRSocialStudio?.openInlineEditor('top_badge')">Rozet</button>
+                <button type="button" class="ss-qf-pill" data-ss-qf="date_text" onclick="window.KPRSocialStudio?.openInlineEditor('date_text')">Tarih</button>
+                <button type="button" class="ss-qf-pill" data-ss-qf="eyebrow_text" onclick="window.KPRSocialStudio?.openInlineEditor('eyebrow_text')">Üst Etiket</button>
+                <button type="button" class="ss-qf-pill" data-ss-qf="line1" onclick="window.KPRSocialStudio?.openInlineEditor('line1')">1. Satır</button>
+                <button type="button" class="ss-qf-pill" data-ss-qf="line2" onclick="window.KPRSocialStudio?.openInlineEditor('line2')">2. Satır</button>
+                <button type="button" class="ss-qf-pill" data-ss-qf="line3" onclick="window.KPRSocialStudio?.openInlineEditor('line3')">3. Satır</button>
+                <button type="button" class="ss-qf-pill" data-ss-qf="meta0" onclick="window.KPRSocialStudio?.openInlineEditor('meta0')">KPSS</button>
+                <button type="button" class="ss-qf-pill" data-ss-qf="meta1" onclick="window.KPRSocialStudio?.openInlineEditor('meta1')">Son Tarih</button>
+                <button type="button" class="ss-qf-pill" data-ss-qf="meta2" onclick="window.KPRSocialStudio?.openInlineEditor('meta2')">Şehir</button>
+                <button type="button" class="ss-qf-pill" data-ss-qf="cue_prefix" onclick="window.KPRSocialStudio?.openInlineEditor('cue_prefix')">Alt Metin</button>
+                <button type="button" class="ss-qf-pill" data-ss-qf="source_text" onclick="window.KPRSocialStudio?.openInlineEditor('source_text')">Kaynak</button>
+              </div>
+            </div>
 
             <!-- Reels Müzik Kütüphanesi & Doğal Türkçe AI Spiker Stüdyosu (Sadece Reels modunda görünür, videonun dışında) -->
             <div id="ss-reels-audio-panel" style="display:none;padding:12px;border-radius:10px;background:var(--surface-2);border:1px solid var(--border);margin-bottom:12px;">
@@ -3151,6 +3357,6 @@
       } catch (_) {}
     }
   </script>
-  <script src="/assets/js/social_studio_ui.js?v=4.2.1"></script>
+  <script src="/assets/js/social_studio_ui.js?v=4.3.0"></script>
 </body>
 </html>

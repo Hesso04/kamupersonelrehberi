@@ -239,23 +239,33 @@ def send_post_publish_story_kit(
     return _tg_send(admin_chat, msg, buttons=buttons, disable_preview=True)
 
 
-def _fetch_recent_seen_sources(days: int = 14) -> set:
-    seen = set()
+def _fetch_recent_seen_sources(days: int = 365) -> Tuple[set, set]:
+    """
+    Paylaşılmış veya onay/durak kuyruğunda bekleyen (published, approved, pending_approval, paused)
+    TÜM ilan ve haberleri kalıcı olarak döner (14 gün sınırı yok; paylaşılan asla tekrar önerilmez).
+    """
+    seen_ids = set()
+    seen_fingerprints = set()
     try:
-        cutoff = datetime.now(timezone.utc) - timedelta(days=days)
         with engine.connect() as conn:
             rows = conn.execute(
                 text(
-                    "SELECT source_type, source_id FROM public.social_publish_queue "
-                    "WHERE created_at >= :dt AND status <> 'rejected'"
-                ),
-                {"dt": cutoff},
+                    "SELECT source_type, source_id, title, subtitle FROM public.social_publish_queue "
+                    "WHERE status IN ('published', 'approved', 'pending_approval', 'paused')"
+                )
             ).fetchall()
             for r in rows:
-                seen.add((str(r[0]), str(r[1])))
+                st = str(r[0] or "").strip().lower()
+                sid = str(r[1] or "").strip()
+                if st and sid:
+                    seen_ids.add((st, sid))
+                ttl = re.sub(r"[^a-z0-9çğıöşü]", "", tr_lower(r[2] or ""))[:40]
+                sub = re.sub(r"[^a-z0-9çğıöşü]", "", tr_lower(r[3] or ""))[:32]
+                if len(ttl) >= 8 and len(sub) >= 4:
+                    seen_fingerprints.add((st, ttl, sub))
     except Exception:
         pass
-    return seen
+    return seen_ids, seen_fingerprints
 
 
 def _parse_deadline_date(job: Dict[str, Any]) -> Optional[date]:
@@ -374,14 +384,21 @@ def _compute_item_score_and_theme(item: Dict[str, Any], item_type: str) -> Tuple
 def _load_top_job_candidates(limit: int = 5) -> List[Dict[str, Any]]:
     jobs_p = ROOT_DIR / "website" / "data" / "jobs.json"
     jobs = json.loads(jobs_p.read_text(encoding="utf-8")).get("jobs", []) if jobs_p.exists() else []
-    seen = _fetch_recent_seen_sources(days=14)
+    seen_ids, seen_fingerprints = _fetch_recent_seen_sources()
     today_tsi = datetime.now(TSI_TZ).date()
 
     open_jobs: List[Dict[str, Any]] = []
     for j in jobs:
         if j.get("is_cancellation") or j.get("status") == "SÜRESİ DOLDU":
             continue
-        if ("job", str(j.get("id"))) in seen:
+        jid_str = str(j.get("id") or "")
+        if ("job", jid_str) in seen_ids:
+            continue
+        inst_norm = re.sub(r"[^a-z0-9çğıöşü]", "", tr_lower(j.get("institution") or ""))[:40]
+        quota_n = int(j.get("total_positions") or 0)
+        sub_cand = f"{quota_n} personel alımı" if quota_n > 0 else str(j.get("position") or j.get("title") or "")
+        sub_norm = re.sub(r"[^a-z0-9çğıöşü]", "", tr_lower(sub_cand))[:32]
+        if inst_norm and sub_norm and ("job", inst_norm, sub_norm) in seen_fingerprints:
             continue
         days_left, _ = _format_deadline_countdown(j, today_tsi)
         if days_left is not None and days_left < 0:
@@ -392,15 +409,18 @@ def _load_top_job_candidates(limit: int = 5) -> List[Dict[str, Any]]:
         quota = int(j.get("total_positions") or 0)
         kpss_free = 1 if j.get("inferred_is_kpss_free") else 0
         ts = 0.0
-        raw_ts = j.get("sort_key") or j.get("sort_timestamp") or 0
-        try:
-            ts = float(raw_ts)
-        except Exception:
+        age_days = 30
+        raw_created = str(j.get("created_at") or j.get("sort_timestamp") or "").strip()
+        if raw_created:
             try:
-                ts = datetime.fromisoformat(str(raw_ts).replace("Z", "+00:00")).timestamp()
+                dt_c = datetime.fromisoformat(raw_created.replace("Z", "+00:00"))
+                ts = dt_c.timestamp()
+                age_days = max(0, (today_tsi - dt_c.date()).days)
             except Exception:
-                ts = 0.0
-        score = min(quota, 5000) + (250 if kpss_free else 0)
+                pass
+        # Tazelik öncelikli puanlama: yeni eklenen ilanlar eski yüksek kontenjanlıların önünde gelsin
+        fresh_bonus = 4000 if age_days <= 3 else (2500 if age_days <= 7 else (1000 if age_days <= 14 else 0))
+        score = fresh_bonus + min(quota, 1500) + (300 if kpss_free else 0)
         return (score, ts, int(j.get("id") or 0))
 
     open_jobs.sort(key=_job_rank, reverse=True)
@@ -434,7 +454,7 @@ def _load_top_job_candidates(limit: int = 5) -> List[Dict[str, Any]]:
 def _load_top_news_candidates(limit: int = 5) -> List[Dict[str, Any]]:
     news_p = ROOT_DIR / "website" / "data" / "editorial_news.json"
     articles = json.loads(news_p.read_text(encoding="utf-8")).get("articles", []) if news_p.exists() else []
-    seen = _fetch_recent_seen_sources(days=14)
+    seen_ids, _ = _fetch_recent_seen_sources()
 
     picks: List[Dict[str, Any]] = []
     for a in articles:
@@ -443,7 +463,7 @@ def _load_top_news_candidates(limit: int = 5) -> List[Dict[str, Any]]:
         canonical_id = slug or aid
         if not canonical_id:
             continue
-        if ("news", canonical_id) in seen or (aid and ("news", aid) in seen):
+        if ("news", canonical_id) in seen_ids or (aid and ("news", aid) in seen_ids) or (aid and ("raw_news", aid) in seen_ids):
             continue
 
         headline = str(a.get("headline") or a.get("title") or "Resmi Kamu Gündemi").strip()
