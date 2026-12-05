@@ -1,18 +1,18 @@
 {
-  "generated_at": "2026-12-04T19:50:19.694558+00:00",
-  "total_open_jobs": 310,
-  "total_open_quotas": 11994,
+  "generated_at": "2026-12-05T15:43:17.916898+00:00",
+  "total_open_jobs": 280,
+  "total_open_quotas": 11687,
   "education_distribution": {
-    "lisans": 297,
-    "onlisans": 172,
+    "lisans": 267,
+    "onlisans": 166,
     "ortaogretim": 13
   },
   "score_band_distribution": {
     "KPSS_SIZ": 12,
-    "60_69": 16,
-    "70_79": 66,
+    "60_69": 15,
+    "70_79": 61,
     "80_PLUS": 0,
-    "BELIRTILMEMIS": 216
+    "BELIRTILMEMIS": 192
   },
   "top_dept_codes": [
     [
@@ -21,14 +21,10 @@
     ],
     [
       "3003",
-      5
+      4
     ],
     [
       "4419",
-      3
-    ],
-    [
-      "4453",
       3
     ],
     [
@@ -36,11 +32,11 @@
       2
     ],
     [
-      "4431",
-      2
+      "4503",
+      1
     ],
     [
-      "4503",
+      "4431",
       1
     ],
     [
@@ -49,6 +45,10 @@
     ],
     [
       "3005",
+      1
+    ],
+    [
+      "4453",
       1
     ],
     [
@@ -97,18 +97,18 @@
       "end_date_str": "06 Aralık 2026"
     },
     {
-      "id": 1213,
-      "institution": "İZMİR BÜYÜKŞEHİR BELEDİYE BAŞKANLIĞI",
-      "title": "İZMİR BÜYÜKŞEHİR BELEDİYE BAŞKANLIĞI - 90 ZABITA MEMURU ALACAK",
-      "quota_display": "90 Kişi",
-      "end_date_str": "04 Aralık 2026"
-    },
-    {
       "id": 1499,
       "institution": "İÇİŞLERİ BAKANLIĞI",
       "title": "İÇİŞLERİ BAKANLIĞI - 60 KAYMAKAM ADAYI ALACAK",
       "quota_display": "60 Kişi",
       "end_date_str": "07 Aralık 2026"
+    },
+    {
+      "id": 1670,
+      "institution": "KAHRAMANMARAŞ SÜTÇÜ İMAM ÜNİVERSİTESİ",
+      "title": "KAHRAMANMARAŞ SÜTÇÜ İMAM ÜNİVERSİTESİ - 55 ÖĞRETİM ELEMANI ALACAK",
+      "quota_display": "55 Kişi",
+      "end_date_str": "10 Aralık 2026"
     }
   ],
   "member_aggregate": {
