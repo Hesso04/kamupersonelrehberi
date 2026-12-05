@@ -817,12 +817,13 @@ def build_news_pages(website_dir: Path, cfg: Optional[Dict[str, Any]] = None) ->
         others = [a for a in articles if a.get("slug") not in feat_set]
         articles = featured + others
 
-    # Gizlenen haberlerin eski HTML klasörlerini temizle
+    # Gizlenen veya yayından kaldırılan yetim haberlerin eski HTML klasörlerini temizle
     haber_root = website_dir / "haber"
-    for hs in hidden_slugs:
-        hd = haber_root / hs
-        if hd.exists():
-            shutil.rmtree(hd, ignore_errors=True)
+    active_slugs = {a.get("slug") for a in articles if a.get("slug")}
+    if haber_root.exists():
+        for hd in haber_root.iterdir():
+            if hd.is_dir() and (hd.name in hidden_slugs or hd.name not in active_slugs):
+                shutil.rmtree(hd, ignore_errors=True)
 
     cards_html = []
     for a in articles:
@@ -831,13 +832,26 @@ def build_news_pages(website_dir: Path, cfg: Optional[Dict[str, Any]] = None) ->
         alt = a.get("cover_alt") or a["headline"]
         pub_iso = (a.get("publish_date") or today)[:10]
 
+        from modules.content_hygiene import sanitize_public_source
+
+        pub_sn, pub_inst, pub_url = sanitize_public_source(
+            source_name=a.get("source_name") or "",
+            institution=a.get("institution") or "",
+            source_url=a.get("source_url") or "",
+            title=a.get("headline") or "",
+        )
+        a = dict(a)
+        a["source_name"] = pub_sn
+        a["institution"] = pub_inst
+        a["source_url"] = pub_url
+
         cards_html.append(f"""
         <article class="editorial-card apple-glass">
           <a href="/haber/{esc(slug)}/">
             <img src="{esc(cover)}" alt="{esc(alt)}" class="editorial-card-thumb" loading="lazy" width="1200" height="675">
           </a>
           <div class="editorial-card-body">
-            <span class="editorial-card-cat">{esc(a.get('category_label', 'Resmi Duyuru'))} • {esc(a.get('institution', ''))}</span>
+            <span class="editorial-card-cat">{esc(a.get('category_label', 'Resmi Duyuru'))} • {esc(pub_inst)}</span>
             <h2 class="editorial-card-title"><a href="/haber/{esc(slug)}/">{esc(a['headline'])}</a></h2>
             <p class="editorial-card-excerpt">{esc(a.get('excerpt', ''))}</p>
             <div class="editorial-card-footer">
@@ -850,13 +864,13 @@ def build_news_pages(website_dir: Path, cfg: Optional[Dict[str, Any]] = None) ->
 
         related_news = [x for x in articles if x["slug"] != slug][:5]
         rel_list = "".join(
-            f'<li><a href="/haber/{esc(r["slug"])}/">{esc(r["headline"])}<small>{esc(r.get("institution",""))} • {esc(r.get("publish_date_formatted",""))}</small></a></li>'
+            f'<li><a href="/haber/{esc(r["slug"])}/">{esc(r["headline"])}<small>{esc(sanitize_public_source(r.get("source_name",""), r.get("institution",""), r.get("source_url",""), r.get("headline",""))[1])} • {esc(r.get("publish_date_formatted",""))}</small></a></li>'
             for r in related_news
         )
 
         src_btn = ""
-        if a.get("source_url"):
-            src_btn = f'<a href="{esc(a["source_url"])}" target="_blank" rel="noopener noreferrer nofollow" class="btn-editorial-primary">Resmi Kaynağa Git ({esc(a.get("source_name","Kurum"))}) ↗</a>'
+        if pub_url:
+            src_btn = f'<a href="{esc(pub_url)}" target="_blank" rel="noopener noreferrer nofollow" class="btn-editorial-primary">Resmi Kaynağa Git ({esc(pub_sn)}) ↗</a>'
 
         detail_body = f"""
         <nav class="breadcrumb-nav" aria-label="Konum">
@@ -1153,8 +1167,16 @@ def sync_website_to_docs(website_dir: Path, docs_dir: Path) -> None:
     dirs_to_sync = [
         "hakkimizda", "iletisim", "gizlilik-politikasi", "kullanim-kosullari",
         "sss", "araclar", "rehber", "haberler", "haber", "ilan", "patron", "kariyer-robotu",
-        "assets/css", "assets/js", "assets/img", "data",
+        "assets/css", "assets/js", "assets/img", "assets/audio", "data",
     ]
+    # docs/haber içinde website/haber'de artık olmayan yetim haber klasörlerini temizle
+    w_haber = website_dir / "haber"
+    d_haber = docs_dir / "haber"
+    if w_haber.exists() and d_haber.exists():
+        w_names = {p.name for p in w_haber.iterdir() if p.is_dir()}
+        for dh in d_haber.iterdir():
+            if dh.is_dir() and dh.name not in w_names:
+                shutil.rmtree(dh, ignore_errors=True)
     for rel in dirs_to_sync:
         src = website_dir / rel
         dst = docs_dir / rel

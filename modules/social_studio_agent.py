@@ -617,8 +617,12 @@ def prepare_next_post(source_type: str = "auto", source_id: str = "", force: boo
     rel_img_url = f"/assets/img/social_queue/{fname}"
     slim_payload = {k: v for k, v in payload.items() if k not in ("photo_data_uri", "logo_data_uri")}
     if chosen_type == "raw_news":
+        from modules.content_hygiene import is_private_or_competitor_source
         raw_src_url = str(chosen_item.get("source_url") or "").strip()
-        slim_payload["portal_link"] = raw_src_url if raw_src_url.startswith("http") else "https://kamupersonelrehberiniz.me/#resmi-haberler"
+        if raw_src_url.startswith("http") and not is_private_or_competitor_source(source_url=raw_src_url):
+            slim_payload["portal_link"] = raw_src_url
+        else:
+            slim_payload["portal_link"] = "https://kamupersonelrehberiniz.me/haberler/"
     sid = str(chosen_item.get("slug") or chosen_item.get("id") or "")
     wait_min = int(cfg.get("approval_wait_minutes", 30))
     now_utc = datetime.now(timezone.utc)
@@ -755,12 +759,14 @@ def publish_due_posts(queue_id: Optional[int] = None, force: bool = False) -> bo
             raw_payload = {}
     explicit_portal = str(raw_payload.get("portal_link") or "").strip() if isinstance(raw_payload, dict) else ""
 
-    if explicit_portal.startswith("http"):
+    from modules.content_hygiene import is_private_or_competitor_source
+
+    if explicit_portal.startswith("http") and not is_private_or_competitor_source(source_url=explicit_portal):
         portal_link = explicit_portal
     elif stype == "raw_news":
         raw_match = next((n for n in _load_raw_news() if str(n.get("id")) == sid), None)
         raw_u = str((raw_match or {}).get("source_url") or "").strip()
-        portal_link = raw_u if raw_u.startswith("http") else "https://kamupersonelrehberiniz.me/#resmi-haberler"
+        portal_link = raw_u if (raw_u.startswith("http") and not is_private_or_competitor_source(source_url=raw_u)) else "https://kamupersonelrehberiniz.me/haberler/"
     elif stype == "news":
         # Sayısal ID gelirse editorial_news slug'ına çöz; yoksa haberler sayfasına yönlendir (asla 404 /haber/580/ üretme!)
         if sid and not sid.isdigit():
@@ -773,7 +779,7 @@ def publish_due_posts(queue_id: Optional[int] = None, force: bool = False) -> bo
             else:
                 raw_match = next((n for n in _load_raw_news() if str(n.get("id")) == sid), None)
                 raw_u = str((raw_match or {}).get("source_url") or "").strip()
-                portal_link = raw_u if raw_u.startswith("http") else "https://kamupersonelrehberiniz.me/haberler/"
+                portal_link = raw_u if (raw_u.startswith("http") and not is_private_or_competitor_source(source_url=raw_u)) else "https://kamupersonelrehberiniz.me/haberler/"
     elif stype == "custom":
         portal_link = "https://kamupersonelrehberiniz.me/"
     else:

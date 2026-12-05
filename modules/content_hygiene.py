@@ -12,6 +12,7 @@ sürekli koruma sağlar:
 """
 
 import argparse
+import hashlib
 import json
 import re
 import shutil
@@ -20,6 +21,7 @@ import unicodedata
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
+from urllib.parse import urlparse
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 if str(ROOT_DIR) not in sys.path:
@@ -62,8 +64,126 @@ OFFICIAL_DOMAIN_HINTS = (
     ".gov.tr", ".edu.tr", ".bel.tr", ".org.tr", ".pol.tr", ".tsk.tr",
     ".av.tr", ".k12.tr", "ilan.gov.tr", "resmigazete.gov.tr", "iskur.gov.tr",
     "cbiko.gov.tr", "osym.gov.tr", "toki.gov.tr", "aa.com.tr", "trt.net.tr",
+    "kamupersonelrehberiniz.me",
 )
 NEWS_EXTRA_DOMAIN_HINTS = ("memurlar.net",)
+
+PRIVATE_COMPETITOR_DOMAINS = (
+    "memurlar.net", "isinolsa.com", "kamupersoneli.net", "kamuajans.com",
+    "mymemur.com", "kpsscafe.com.tr", "kamubulteni.com", "kamuhaber.com",
+    "kamupersonelialimi.com", "personelalim.com", "kariyer.net", "eleman.net",
+    "haberler.com", "mynet.com", "sabah.com.tr", "hurriyet.com.tr",
+    "sozcu.com.tr", "milliyet.com.tr", "haber7.com", "ensonhaber.com",
+    "ntv.com.tr", "cnnturk.com", "haberturk.com", "yenisafak.com",
+    "star.com.tr", "takvim.com.tr", "aksam.com.tr", "cumhuriyet.com.tr",
+)
+
+PRIVATE_COMPETITOR_NAME_RX = re.compile(
+    r"(?:https?://)?(?:www\.)?(?:"
+    r"memurlar\.net|memurlernet|isinolsa(?:\.com)?|kamupersoneli(?:\.net)?|"
+    r"kamuajans(?:\.com)?|mymemur(?:\.com)?|kpsscafe(?:\.com\.tr)?|"
+    r"kamubulteni(?:\.com)?|kamupersonelialimi(?:\.com)?|haberler\.com|"
+    r"mynet(?:\.com)?|kariyer\.net|eleman\.net"
+    r")(?:/[^\s<>\"']*)?",
+    re.I,
+)
+
+MOJIBAKE_GARBLED_RX = re.compile(r"[żēš]|Ã¼|Ä±|ÅŸ|Ã¶|Ã§|ÄŸ|Ã‡|Ä°")
+
+_PUBLIC_INSTITUTION_RULES = (
+    (r"\b(ösym|osym|e-yds|e-ydts|ydts|yks|ales|dgs|tus|dus|eus|hmgs|ekpss|kpss)\b", "ÖSYM"),
+    (r"\b(hsk|hakimler ve savcılar)\b", "Hakimler ve Savcılar Kurulu"),
+    (r"\b(resmi gazete|resmî gazete|cumhurbaşkanlığı kararnamesi)\b", "Resmi Gazete"),
+    (r"\b(meb|milli eğitim|öğretmen)\b", "Milli Eğitim Bakanlığı"),
+    (r"\b(sağlık bakanlığı|hastane|hekim|hemşire)\b", "Sağlık Bakanlığı"),
+    (r"\b(adalet bakanlığı|cte|infaz koruma|zabıt katibi|arabulucu)\b", "Adalet Bakanlığı"),
+    (r"\b(içişleri bakanlığı|emniyet|polis|jandarma|afad)\b", "İçişleri Bakanlığı"),
+    (r"\b(çsgb|çalışma ve sosyal güvenlik|işkur)\b", "Çalışma ve Sosyal Güvenlik Bakanlığı"),
+    (r"\b(sgk|sosyal güvenlik kurumu|emekli)\b", "Sosyal Güvenlik Kurumu"),
+    (r"\b(toki|sosyal konut)\b", "TOKİ"),
+    (r"\b(hazine ve maliye|bütçe|gelir idaresi|gib)\b", "Hazine ve Maliye Bakanlığı"),
+    (r"\b(aile ve sosyal hizmetler)\b", "Aile ve Sosyal Hizmetler Bakanlığı"),
+    (r"\b(tarım ve orman|ogm|dsi)\b", "Tarım ve Orman Bakanlığı"),
+    (r"\b(ulaştırma|tcdd|karayolları|kgm|ptt|dhmi)\b", "Ulaştırma ve Altyapı Bakanlığı"),
+    (r"\b(msb|milli savunma|tsk)\b", "Milli Savunma Bakanlığı"),
+    (r"\b(yök|üniversite|rektörlük)\b", "Yükseköğretim & Üniversiteler"),
+    (r"\b(memur-sen|kamu-sen|kesk|sendika|toplu sözleşme|seyyanen|ek zam|refah payı)\b", "Kamu Sendikaları & Özlük Hakları"),
+)
+
+
+def make_source_hash(source_url: Optional[str]) -> str:
+    """İç eşleştirme için rakip URL'yi dışarı sızdırmadan kısa SHA-1 özeti üretir."""
+    u = str(source_url or "").strip().rstrip("/")
+    if not u:
+        return ""
+    return hashlib.sha1(u.encode("utf-8")).hexdigest()[:16]
+
+
+def is_private_or_competitor_source(
+    source_name: Optional[str] = "",
+    institution: Optional[str] = "",
+    source_url: Optional[str] = "",
+) -> bool:
+    """Kaynak adı, kurum alanı veya URL özel/rakip bir haber veya kariyer sitesine aitse True döner."""
+    combined = f"{source_name or ''} {institution or ''} {source_url or ''}"
+    if PRIVATE_COMPETITOR_NAME_RX.search(combined):
+        return True
+    u = str(source_url or "").strip()
+    if u:
+        try:
+            host = (urlparse(u).netloc or "").lower().split(":")[0]
+        except Exception:
+            host = ""
+        if host:
+            if any(d in host for d in PRIVATE_COMPETITOR_DOMAINS):
+                return True
+            if not any(host.endswith(h) or h in host for h in OFFICIAL_DOMAIN_HINTS):
+                return True
+    return False
+
+
+def infer_public_institution_from_title(title: Optional[str], fallback: str = "Kamu Gündemi") -> str:
+    """Haber başlığından ilgili gerçek kamu kurumunu veya gündem başlığını çıkarır."""
+    low = tr_lower(title or "")
+    for pat, label in _PUBLIC_INSTITUTION_RULES:
+        if re.search(pat, low):
+            return label
+    return fallback
+
+
+def scrub_competitor_mentions(text_in: Optional[str]) -> str:
+    """Metin veya HTML içindeki özel/rakip site adı, URL ve kalıplarını temizler."""
+    if not text_in:
+        return ""
+    s = str(text_in)
+    s = re.sub(r"(?:memurlar\.net|isinolsa|kamupersoneli\.net|kamuajans|mymemur)\s*(?:kamu\s+gündemi|kamu\s+personeli|genel\s+haberler|ekonomi\s*&?\s*maaş|kpss|haberi)?\s*[:\-–—]?\s*", "", s, flags=re.I)
+    s = PRIVATE_COMPETITOR_NAME_RX.sub("Kamu Personel Rehberi", s)
+    s = re.sub(r"\s{2,}", " ", s)
+    return s.strip()
+
+
+def sanitize_public_source(
+    source_name: Optional[str] = "",
+    institution: Optional[str] = "",
+    source_url: Optional[str] = "",
+    title: Optional[str] = "",
+) -> Tuple[str, str, str]:
+    """
+    Kamuya açık tüm JSON, HTML ve sosyal medya çıktılarında özel/rakip site adlarını
+    ve giden bağlantılarını gizler; resmi devlet kurumlarını (.gov.tr vb.) aynen korur.
+    Dönüş: (public_source_name, public_institution, public_source_url)
+    """
+    sn = str(source_name or "").strip()
+    inst = str(institution or "").strip()
+    su = str(source_url or "").strip()
+
+    if is_private_or_competitor_source(sn, inst, su):
+        pub_inst = inst if (inst and not is_private_or_competitor_source("", inst, "")) else infer_public_institution_from_title(title)
+        return ("Kamu Personel Rehberi — Gündem Masası", pub_inst, "")
+
+    clean_sn = scrub_competitor_mentions(sn) or "Resmi Kamu Kaynağı"
+    clean_inst = scrub_competitor_mentions(inst) or infer_public_institution_from_title(title, fallback="T.C. Resmi Kurum")
+    return (clean_sn, clean_inst, su)
 
 
 GENERIC_NEWS_NAV_TITLES = {
@@ -314,6 +434,8 @@ def validate_news_record(
 
     if len(t) < 18 or t_nav in GENERIC_NEWS_NAV_TITLES:
         return False, "baslik_cok_kisa_veya_genel_navigasyon"
+    if MOJIBAKE_GARBLED_RX.search(t):
+        return False, "bozuk_karakter_kodlamasi"
     if FAKE_OR_TEST_RX.search(t_low):
         return False, "sahte_veya_test_haber"
     if any(s in t_low for s in SYNTHETIC_NEWS_TITLES):

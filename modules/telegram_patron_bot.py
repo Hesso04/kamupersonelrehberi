@@ -451,12 +451,14 @@ def _load_top_news_candidates(limit: int = 5) -> List[Dict[str, Any]]:
         if not pub_date:
             raw_pub = str(a.get("publish_date") or "").strip()
             pub_date = raw_pub[:10] if len(raw_pub) >= 10 else "Güncel"
-        inst = str(a.get("institution") or "").strip()
-        src = str(a.get("source_name") or "").strip()
-        if inst and src and tr_lower(inst) not in tr_lower(src):
-            source_lbl = f"{inst} ({src})"
-        else:
-            source_lbl = inst or src or "Resmi Kaynak"
+        from modules.content_hygiene import sanitize_public_source
+        pub_sn, pub_inst, _ = sanitize_public_source(
+            source_name=str(a.get("source_name") or "").strip(),
+            institution=str(a.get("institution") or "").strip(),
+            source_url=str(a.get("source_url") or "").strip(),
+            title=headline,
+        )
+        source_lbl = pub_inst or pub_sn or "Kamu Gündemi"
 
         algo_score, theme_label = _compute_item_score_and_theme(a, item_type="news")
         cb_id = aid if aid else canonical_id[:45]

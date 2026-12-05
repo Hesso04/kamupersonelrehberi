@@ -78,27 +78,39 @@ def fix_turkish_encoding(text: str) -> str:
 def decode_response_text(resp: requests.Response) -> str:
     """
     HTTP yanıtını doğru encoding ile decode eder.
-    Türk devlet siteleri için UTF-8 öncelikli; başarısız olursa
-    apparent_encoding (chardet) ve son çare ISO-8859-9 dener.
+    Türkçe sitelerde UTF-8 değilse Windows-1254 / ISO-8859-9 önceliklidir;
+    chardet/charset_normalizer'ın Türkçe baytları Lehçe/Baltık (iso-8859-2 / windows-1257)
+    olarak yanlış çözümleyip 'ı->ż, ç->ē, ğ->š' bozulması üretmesini engeller.
     """
     content = resp.content
-    # 1. Önce UTF-8 dene (BOM dahil)
+    # 1. Önce katı UTF-8 (BOM dahil) dene
     try:
         return content.decode("utf-8-sig")
     except (UnicodeDecodeError, LookupError):
         pass
-    # 2. chardet/cchardet ile otomatik tespit
+
+    # 2. HTTP header veya HTML <meta charset> açıkça Türkçe ise doğrudan windows-1254 kullan
+    head_snip = content[:2500].decode("ascii", errors="ignore").lower()
+    hdr_ct = (resp.headers.get("Content-Type") or "").lower()
+    if any(enc in hdr_ct or enc in head_snip for enc in ("windows-1254", "iso-8859-9", "latin5", "cp1254")):
+        return content.decode("windows-1254", errors="replace")
+
+    # 3. Türk siteleri için UTF-8 olmayan neredeyse tüm sayfalar windows-1254 (Latin-5) kodlamalıdır
     try:
-        detected = resp.apparent_encoding
-        if detected and detected.lower() not in ("ascii", "windows-1254"):
+        tr_decoded = content.decode("windows-1254")
+        if not any(ch in tr_decoded for ch in ("Ã¼", "Ä±", "ÅŸ", "Ã¶", "Ã§")):
+            return tr_decoded
+    except Exception:
+        pass
+
+    # 4. Son yedek olarak apparent_encoding (yalnızca bilinen güvenli kodlamalar) veya utf-8 replace
+    try:
+        detected = (resp.apparent_encoding or "").lower()
+        if detected and detected not in ("ascii", "windows-1257", "iso-8859-2", "cp1250", "iso-8859-13"):
             return content.decode(detected, errors="replace")
     except Exception:
         pass
-    # 3. Türkçe'ye özgü Latin-5 (ISO-8859-9)
-    try:
-        return content.decode("iso-8859-9", errors="replace")
-    except Exception:
-        return content.decode("utf-8", errors="replace")
+    return content.decode("windows-1254", errors="replace")
 
 
 _TR_MONTHS = {
@@ -270,7 +282,7 @@ class OfficialNewsScraper:
             ("Hazine ve Maliye Bakanlığı", self.fetch_hmb_duyurular),
             ("Aile ve Sosyal Hizmetler Bakanlığı", self.fetch_aile_duyurular),
             ("Mevzuat Bilgi Sistemi", self.fetch_mevzuat_updates),
-            ("memurlar.net", self.fetch_memurlernet_rss),
+            ("Kamu Gündem Akışı", self.fetch_memurlernet_rss),
             ("Anadolu Ajansı", self.fetch_aa_egitim_kariyer),
             ("SGK Duyuruları", self.fetch_sgk_duyurular),
         ]
@@ -748,33 +760,48 @@ class OfficialNewsScraper:
                 if filter_res.category and filter_res.category != "RESMI_HABER":
                     item["category"] = filter_res.category
 
+                safe_title = str(item["title"] or "").strip()[:380]
+                safe_inst = str(item["institution"] or "Kamu Gündemi").strip()[:240]
+                safe_src = str(item["source_name"] or "Resmi Kaynak").strip()[:190]
+                safe_url = str(item["source_url"] or "").strip()[:490]
+
                 # 2. Başlık veya kaynak URL kontrolü
                 existing = db.query(OfficialNews).filter(
-                    (OfficialNews.title == item["title"]) |
-                    (OfficialNews.source_url == item["source_url"])
+                    (OfficialNews.title == safe_title) |
+                    (OfficialNews.source_url == safe_url)
                 ).first()
 
                 if not existing:
-                    social_text = self.generate_social_post_text(item)
-                    news_entry = OfficialNews(
-                        title=item["title"],
-                        institution=item["institution"],
-                        category=item.get("category", "RESMI_HABER"),
-                        summary=item.get("summary", ""),
-                        content=item.get("content", ""),
-                        source_name=item["source_name"],
-                        source_url=item["source_url"],
-                        image_url=item.get("image_url"),
-                        social_post_text=social_text,
-                        publish_date=pub_date,
-                        is_verified=True,
-                        is_social_published=False
-                    )
-                    db.add(news_entry)
-                    saved_count += 1
-                    src_key = item.get("_health_source") or item.get("source_name") or ""
-                    if src_key:
-                        saved_by_source[src_key] = saved_by_source.get(src_key, 0) + 1
+                    try:
+                        with db.begin_nested():
+                            social_text = self.generate_social_post_text({
+                                **item,
+                                "title": safe_title,
+                                "institution": safe_inst,
+                                "source_name": safe_src,
+                            })
+                            news_entry = OfficialNews(
+                                title=safe_title,
+                                institution=safe_inst,
+                                category=item.get("category", "RESMI_HABER"),
+                                summary=str(item.get("summary") or "")[:900],
+                                content=str(item.get("content") or ""),
+                                source_name=safe_src,
+                                source_url=safe_url,
+                                image_url=item.get("image_url"),
+                                social_post_text=social_text,
+                                publish_date=pub_date,
+                                is_verified=True,
+                                is_social_published=False
+                            )
+                            db.add(news_entry)
+                            db.flush()
+                        saved_count += 1
+                        src_key = item.get("_health_source") or safe_src or ""
+                        if src_key:
+                            saved_by_source[src_key] = saved_by_source.get(src_key, 0) + 1
+                    except Exception as row_ex:
+                        logger.warning(f"⚠️ Haber DB kayıt atlandı ('{safe_title[:48]}'): {row_ex}")
             db.commit()
 
         if self._last_source_stats:
@@ -807,7 +834,7 @@ class OfficialNewsScraper:
                 xml_bytes = resp.content.lstrip(b"\xef\xbb\xbf")
                 root = ET.fromstring(xml_bytes)
                 for item in root.findall(".//item")[:15]:
-                    title = clean_text(item.findtext("title"))
+                    title = re.sub(r"\s+\d{1,2}:\d{2}\s*$", "", clean_text(item.findtext("title"))).strip()
                     link = clean_text(item.findtext("link"))
                     desc = clean_text(item.findtext("description"))
                     pub_date = _parse_news_date(item.findtext("pubDate"), title, allow_fallback_today=False)
@@ -816,13 +843,15 @@ class OfficialNewsScraper:
                     if link in seen_urls:
                         continue
                     seen_urls.add(link)
+                    from modules.content_hygiene import infer_public_institution_from_title
+                    inferred_inst = infer_public_institution_from_title(title)
                     results.append({
                         "title": title,
-                        "institution": "memurlar.net",
+                        "institution": inferred_inst,
                         "category": "RESMI_HABER",
-                        "summary": desc[:400] if desc else f"memurlar.net haberi: {title}",
-                        "content": desc[:400],
-                        "source_name": source_label,
+                        "summary": desc[:400] if desc else title,
+                        "content": desc[:400] if desc else title,
+                        "source_name": "Kamu Personel Rehberi — Gündem Masası",
                         "source_url": link,
                         "publish_date": pub_date,
                     })
@@ -867,34 +896,51 @@ class OfficialNewsScraper:
                 if full_url in seen_urls:
                     continue
 
-                raw_title = clean_text(a.get_text(" "))
-                if len(raw_title) < 22:
+                raw_full = re.sub(r"\s+\d{1,2}:\d{1,2}\s*$", "", clean_text(a.get_text(" "))).strip()
+                if len(raw_full) < 22:
+                    continue
+                low_full = tr_lower(raw_full)
+                # Sponsorlu ilan, reklam veya rakip site kanal promosyonlarını doğrudan atla
+                if any(ad in low_full for ad in ("ilandır", "ilandir", "kanalına katılın", "kanalımıza abone", "memurlar.net", "whatsapp kanal")):
                     continue
 
+                # Kart içinde hem başlık hem özet paragrafı varsa sadece başlığı ayıkla
+                head_tag = a.find(["h1", "h2", "h3", "h4", "strong"])
+                raw_title = clean_text(head_tag.get_text(" ")) if head_tag else raw_full
+                if len(raw_title) < 18:
+                    raw_title = raw_full
+                raw_title = re.sub(r"\s+\d{1,2}:\d{1,2}\s*$", "", raw_title).strip()
+
                 if is_homepage:
-                    pub_date = _parse_news_date(None, raw_title, allow_fallback_today=True)
+                    pub_date = _parse_news_date(None, raw_full, allow_fallback_today=True)
                     clean_title = raw_title
                 else:
                     # Kategori listelerinde baştaki "9 Kasım ..." tarihini ayıkla
-                    pub_date = _parse_news_date(raw_title, raw_title, allow_fallback_today=False)
+                    pub_date = _parse_news_date(raw_full, raw_full, allow_fallback_today=False)
                     if pub_date is None:
                         continue
                     clean_title = re.sub(r"^\d{1,2}\s+[A-Za-zÇĞİÖŞÜçğıöşü]+(?:\s+\d{4})?\s*", "", raw_title).strip()
 
+                clean_title = re.sub(r"\s+\d{1,2}:\d{1,2}\s*$", "", clean_title).strip()
+                if len(clean_title) > 160:
+                    m_sent = re.match(r"^(.{25,155}?[.!?])(?:\s|$)", clean_title)
+                    clean_title = m_sent.group(1).strip() if m_sent else clean_title[:155].rsplit(" ", 1)[0].strip()
                 if len(clean_title) < 20:
                     continue
                 low_t = tr_lower(clean_title)
                 if not any(kw in low_t for kw in kamu_keywords):
                     continue
 
+                from modules.content_hygiene import infer_public_institution_from_title
+                inferred_inst = infer_public_institution_from_title(clean_title)
                 seen_urls.add(full_url)
                 results.append({
                     "title": clean_title,
-                    "institution": "memurlar.net",
+                    "institution": inferred_inst,
                     "category": "RESMI_HABER",
-                    "summary": f"memurlar.net kamu gündemi: {clean_title}",
-                    "content": clean_title,
-                    "source_name": source_label,
+                    "summary": raw_full[:400],
+                    "content": raw_full[:1200],
+                    "source_name": "Kamu Personel Rehberi — Gündem Masası",
                     "source_url": full_url,
                     "publish_date": pub_date,
                 })

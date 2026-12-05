@@ -1373,18 +1373,28 @@
     };
   }
 
+  function _isPrivateCompetitorSource(val) {
+    return /(?:memurlar\.net|memurlernet|isinolsa|kamupersoneli\.net|kamuajans|mymemur|kpsscafe|kamubulteni|haberler\.com|mynet\.com|kariyer\.net|eleman\.net)/i.test(String(val || ""));
+  }
+
   function _buildStudioDataFromNews(n, isRaw = false) {
     const rawHeadline = String(isRaw ? (n.title || n.headline || "") : (n.headline || n.title || "")).replace(/^[\p{Emoji_Presentation}\p{Extended_Pictographic}\s]+/u, "").trim();
     const headlineTxt = rawHeadline || "KAMU GÜNDEMİ";
-    const inst = n.institution || "Resmi Kurum";
+    const rawInst = String(n.institution || "Kamu Gündemi");
+    const inst = _isPrivateCompetitorSource(rawInst) ? "Kamu Gündemi" : rawInst;
     const brand = resolveBrandClient(inst, headlineTxt);
-    const excerptTxt = isRaw ? (n.summary || n.content || "") : (n.excerpt || n.meta_description || "");
+    const excerptTxt = String(isRaw ? (n.summary || n.content || "") : (n.excerpt || n.meta_description || ""))
+      .replace(/memurlar\.net[^:]*:\s*/gi, "")
+      .trim();
     const pubDate = n.publish_date_formatted || _formatDateDisplay(n, isRaw ? "raw_news" : "editorial");
     const slugPart = !isRaw ? String(n.slug || "").trim() : "";
-    const srcClean = String(n.source_name || "Resmi Kaynak").replace(/\s*[—–-]\s*.*$/, "").trim() || "Resmi Kaynak";
+    const rawSrcClean = String(n.source_name || "Resmi Kaynak").replace(/\s*[—–-]\s*.*$/, "").trim() || "Resmi Kaynak";
+    const srcClean = _isPrivateCompetitorSource(rawSrcClean) ? "Kamu Personel Rehberi" : rawSrcClean;
+    const rawSafeUrl = safeUrl(n.source_url);
+    const publicSrcUrl = (rawSafeUrl && !_isPrivateCompetitorSource(rawSafeUrl)) ? rawSafeUrl : "";
     const newsUrl = slugPart
       ? `https://kamupersonelrehberiniz.me/haber/${slugPart}/`
-      : (safeUrl(n.source_url) || "https://kamupersonelrehberiniz.me/#resmi-haberler");
+      : (publicSrcUrl || "https://kamupersonelrehberiniz.me/haberler/");
     const autoBg = matchStockThemeClient(inst, headlineTxt, "", n.category_label || "", "news");
 
     return {

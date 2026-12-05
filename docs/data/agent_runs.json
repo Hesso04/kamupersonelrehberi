@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-05T15:43:43.145149+00:00",
-  "generated_at_tr": "05.12.2026 18:43 TSİ",
+  "generated_at": "2026-12-05T22:18:15.650710+00:00",
+  "generated_at_tr": "06.12.2026 01:18 TSİ",
   "schedule": "Günde 3 kez otomatik (09:17 / 14:17 / 19:17 TSİ — GitHub Actions)",
   "agents": [
     {
@@ -9,7 +9,7 @@
       "module": "ArticleFetcherAgent",
       "role": "Resmi kurumlardan tam metin çekimi ve mükerrer kayıt eleme",
       "status": "active",
-      "last_run": "2026-12-05T15:43:19.811468+00:00",
+      "last_run": "2026-12-05T22:16:01.493769+00:00",
       "metrics": {
         "Taranan Ham Bülten": 6,
         "Benzersiz Kaynak": 6,
@@ -23,11 +23,11 @@
       "role": "NVIDIA Nemotron-3-Ultra-550B ile özgün Türkçe haber üretimi",
       "status": "active",
       "model": "nvidia/nemotron-3-ultra-550b-a55b",
-      "last_run": "2026-12-05T15:43:20.277231+00:00",
+      "last_run": "2026-12-05T22:18:14.330189+00:00",
       "metrics": {
         "Üretilen Makale": 6,
-        "Ort. Kelime": 304,
-        "Min / Max Kelime": "242 / 368"
+        "Ort. Kelime": 338,
+        "Min / Max Kelime": "255 / 414"
       }
     },
     {
@@ -36,11 +36,11 @@
       "module": "VisualCuratorAgent",
       "role": "Stok kütüphanesi + blur/karartma ile 1200x675 WebP dergi kapağı üretimi",
       "status": "active",
-      "last_run": "2026-12-05T15:43:20.277231+00:00",
+      "last_run": "2026-12-05T22:18:14.330189+00:00",
       "metrics": {
-        "WebP Kapak": 51,
+        "WebP Kapak": 53,
         "Stok Havuzu": 16,
-        "Ort. Boyut": "37.4 KB"
+        "Ort. Boyut": "37.7 KB"
       }
     },
     {
@@ -49,7 +49,7 @@
       "module": "QualityGateAgent",
       "role": "Kelime, kesik metin ([...]), encoding ve görsel yayın denetimi",
       "status": "active",
-      "last_run": "2026-12-05T15:43:20.277231+00:00",
+      "last_run": "2026-12-05T22:18:14.330189+00:00",
       "metrics": {
         "Onaylanan": 6,
         "Reddedilen": 0,
@@ -65,43 +65,43 @@
       "last_run": "2026-12-05T15:43:43.092454+00:00",
       "metrics": {
         "Statik Sayfa": 88,
-        "Aktif İlan": 280,
+        "Aktif İlan": 271,
         "Brifing": "Nemotron-550B"
       }
     }
   ],
   "recent_outputs": [
     {
-      "headline": "HSK Adli Yargı Adayları Atama Kararını Yayınladı",
-      "institution": "memurlar.net",
-      "slug": "hsk-adli-yargi-adaylari-atama-kararini-yayinladi",
-      "word_count": 242,
+      "headline": "Akademik kadro ilanlarında şeffaflık ve adalet arayışı",
+      "institution": "Kamu Gündemi",
+      "slug": "akademik-kadro-ilanlarinda-seffaflik-ve-adalet-arayisi",
+      "word_count": 347,
       "generated_by": "nvidia_nemotron_550b_agent",
-      "publish_date": "04 Aralık 2026"
+      "publish_date": "05 Aralık 2026"
     },
     {
-      "headline": "Türkiye Kamu-Sen Genel Başkanı Önder Kahveci 2027 Bütçesi İçin Ek Zam ve Kalıcı Refah Payı İstedi",
-      "institution": "memurlar.net",
-      "slug": "turkiye-kamu-sen-genel-baskani-onder-kahveci-2027-butcesi-icin-ek-zam",
-      "word_count": 292,
+      "headline": "KDK tüp bebek tedavisi için öğretmene yer değiştirme hakkı tanıdı",
+      "institution": "Kamu Gündemi",
+      "slug": "kdk-tup-bebek-tedavisi-icin-ogretmene-yer-degistirme-hakki-tanidi",
+      "word_count": 414,
       "generated_by": "nvidia_nemotron_550b_agent",
-      "publish_date": "04 Aralık 2026"
+      "publish_date": "05 Aralık 2026"
     },
     {
-      "headline": "Memur-Sen Genel Başkanı Yalçın: Yıl Sonu Öncesi Acil Seyyanen Zam Çağrısı",
-      "institution": "memurlar.net",
-      "slug": "memur-sen-genel-baskani-yalcin-yil-sonu-oncesi-acil-seyyanen-zam-cagrisi",
-      "word_count": 341,
+      "headline": "ÖSYM 2026 Elektronik İngilizce Yeterlik Sınavı Kılavuzunu Yayınladı",
+      "institution": "T.C. Ölçme, Seçme ve Yerleştirme Merkezi (ÖSYM)",
+      "slug": "osym-2026-elektronik-ingilizce-yeterlik-sinavi-kilavuzunu-yayinladi",
+      "word_count": 311,
       "generated_by": "nvidia_nemotron_550b_agent",
-      "publish_date": "04 Aralık 2026"
+      "publish_date": "05 Aralık 2026"
     },
     {
-      "headline": "AK Parti Siyasi ve Hukuki İşler Başkanlığına Haydar Ali Yıldız Atandı",
-      "institution": "memurlar.net",
-      "slug": "ak-parti-siyasi-ve-hukuki-isler-baskanligina-haydar-ali-yildiz-atandi",
-      "word_count": 368,
+      "headline": "ÖSYM Aday İşlemleri Sistemi Engelli Başvuru Kılavuzunu Yayınladı",
+      "institution": "T.C. Ölçme, Seçme ve Yerleştirme Merkezi (ÖSYM)",
+      "slug": "osym-aday-islemleri-sistemi-engelli-basvuru-kilavuzunu-yayinladi",
+      "word_count": 371,
       "generated_by": "nvidia_nemotron_550b_agent",
-      "publish_date": "03 Aralık 2026"
+      "publish_date": "05 Aralık 2026"
     },
     {
       "headline": "2026 e-YDS Kılavuzu Yayımlandı Başvurular Başladı",

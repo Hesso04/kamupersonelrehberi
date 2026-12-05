@@ -29,6 +29,9 @@ from modules.career_engine import extract_job_requirements
 from modules.content_hygiene import (
     make_institution_quota_key,
     make_job_fingerprint,
+    make_source_hash,
+    sanitize_public_source,
+    scrub_competitor_mentions,
     validate_job_record,
     validate_news_record,
 )
@@ -613,16 +616,28 @@ def export_news_data(news_paths: List[Path]) -> None:
             if not n_ok:
                 continue
 
+            # Rakip / özel haber sitelerinin adlarını ve URL'lerini kamuya açık JSON'dan gizle
+            pub_src_name, pub_inst, pub_src_url = sanitize_public_source(
+                source_name=clean_scraped_text(_fix_tr_encoding(item.source_name or "")),
+                institution=institution_fixed,
+                source_url=item.source_url,
+                title=title_fixed,
+            )
+            clean_title_pub = scrub_competitor_mentions(title_fixed)
+            clean_summary_pub = scrub_competitor_mentions(summary_fixed) or clean_title_pub
+            clean_content_pub = scrub_competitor_mentions(content_fixed) or clean_summary_pub
+
             exported_news.append({
                 "id": item.id,
-                "title": title_fixed,
-                "institution": institution_fixed,
+                "title": clean_title_pub,
+                "institution": pub_inst,
                 "category": item.category or "RESMI_HABER",
                 "category_label": cat_label,
-                "summary": summary_fixed,
-                "content": content_fixed,
-                "source_name": clean_scraped_text(_fix_tr_encoding(item.source_name or "")),
-                "source_url": item.source_url,
+                "summary": clean_summary_pub,
+                "content": clean_content_pub,
+                "source_name": pub_src_name,
+                "source_url": pub_src_url,
+                "source_hash": make_source_hash(item.source_url),
                 "publish_date": item.publish_date.isoformat() if item.publish_date else "",
                 "publish_date_formatted": pub_date_str,
                 "created_at": item.created_at.isoformat() if item.created_at else "",

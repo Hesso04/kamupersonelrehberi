@@ -380,12 +380,20 @@ class EditorialWriterAgent:
         return headline, llm_html
 
     def write_article(self, item: Dict[str, Any], full_source_text: str) -> Dict[str, Any]:
-        raw_title = item.get("clean_title") or strip_emojis(item.get("title", ""))
-        institution = item.get("institution") or "T.C. Resmi Kurum"
-        source_name = item.get("source_name") or institution
+        from modules.content_hygiene import sanitize_public_source, scrub_competitor_mentions
+
+        raw_title = scrub_competitor_mentions(item.get("clean_title") or strip_emojis(item.get("title", "")))
+        source_name, institution, _ = sanitize_public_source(
+            source_name=item.get("source_name") or "",
+            institution=item.get("institution") or "",
+            source_url=item.get("source_url") or "",
+            title=raw_title,
+        )
         pub_date = item.get("publish_date_formatted") or "Güncel"
 
-        source_context = full_source_text.strip() or clean_whitespace(item.get("summary") or item.get("content") or raw_title)
+        source_context = scrub_competitor_mentions(
+            full_source_text.strip() or clean_whitespace(item.get("summary") or item.get("content") or raw_title)
+        )
         if self.has_llm and len(raw_title) >= 12:
             prompt = f"""
 Aşağıdaki resmi kamu duyurusundan Türkiye'deki kamu personeli ve memur adayları için 420-620 kelimelik %100 özgün, akıcı ve bilgilendirici bir Türkçe haber makalesi yaz.
@@ -395,8 +403,9 @@ Format Kuralları:
 2. Ardından saf HTML gövdesini yaz (yalnızca <h2>, <h3>, <p>, <ul>, <li>, <strong> kullan; <html>, <body>, <h1> veya markdown kullanma).
 3. İlk paragraf güçlü, net bir haber spotu olsun.
 4. En az 3 adet anlamlı <h2> alt başlığı kullan ve madde işaretli (<ul><li>...</li></ul>) pratik bir özet listesi ekle.
-5. Başlıkta 'Duran' geçiyorsa adını ASLA 'Fahrettin Altun' yazma; sadece başlıkta/kaynakta geçen ismi veya makam unvanını kullan.
+5. Başlıkta 'Duran' geçiyorsa adını ASLA 'Fahrettin Altun' yazma; kaynak metinde açıkça geçmeyen hiçbir kişi adını, kurum yetkilisini veya atanan ismi ASLA uydurma.
 6. Kesinlikle uydurma tarih, saat, kontenjan veya puan ekleme; kesik metin ([...]) asla yazma.
+7. Özel/rakip haber veya kariyer sitelerinin (örn. memurlar.net vb.) adını, markasını veya URL bağlantısını ASLA yazma; yalnızca ilgili resmi kamu kurumunu veya 'Kamu Personel Rehberi' ifadesini kullan.
 
 Ham Başlık: {raw_title}
 Kurum: {institution}
@@ -408,8 +417,10 @@ Kaynak Metin:
             llm_html = self._call_llm(prompt)
             if llm_html and len(BeautifulSoup(llm_html, "html.parser").get_text().split()) >= 220:
                 clean_title, clean_body = self._extract_headline_and_clean(raw_title, llm_html)
+                clean_title = scrub_competitor_mentions(clean_title)
+                clean_body = scrub_competitor_mentions(clean_body)
                 lead = BeautifulSoup(clean_body, "html.parser").find("p")
-                lead_text = clean_whitespace(lead.get_text(" ")) if lead else clean_title
+                lead_text = scrub_competitor_mentions(clean_whitespace(lead.get_text(" "))) if lead else clean_title
                 return {
                     "headline": clean_title,
                     "meta_description": lead_text[:158],
@@ -692,12 +703,14 @@ class VisualCuratorAgent:
 # 4. KALİTE & DOĞRULUK DENETÇİ AJANI (QA Gatekeeper)
 # =============================================================================
 class QualityGateAgent:
-    """Yayına çıkmadan önce her içeriği AdSense/SEO ve halüsinasyon kurallarına göre denetler."""
+    """Yayına çıkmadan önce her içeriği AdSense/SEO, karakter kodlaması, rakip gizleme ve halüsinasyon kurallarına göre denetler."""
 
-    BAD_MARKERS = ["[...]", "Ã¼", "Ä±", "ÅŸ", "Ã¶", "Ã§", "undefined", "null"]
+    BAD_MARKERS = ["[...]", "Ã¼", "Ä±", "ÅŸ", "Ã¶", "Ã§", "undefined", "null", "ż", "ē", "š"]
 
     def sanitize_hallucinations(self, article: Dict[str, Any]) -> Dict[str, Any]:
-        """Bilinen model halüsinasyonlarını ve kesik metin artıklarını düzeltir."""
+        """Bilinen model halüsinasyonlarını, kesik metin artıklarını ve rakip site referanslarını temizler."""
+        from modules.content_hygiene import sanitize_public_source, scrub_competitor_mentions
+
         a = dict(article)
         hl = (a.get("headline") or "").lower()
         if "duran" in hl:
@@ -707,9 +720,24 @@ class QualityGateAgent:
                 val = val.replace("Fahrettin Altun", "Burhanettin Duran")
                 val = val.replace("Başkan Altun", "Başkan Duran")
                 a[field] = val
+
+        pub_sn, pub_inst, pub_url = sanitize_public_source(
+            source_name=a.get("source_name") or "",
+            institution=a.get("institution") or "",
+            source_url=a.get("source_url") or "",
+            title=a.get("headline") or "",
+        )
+        a["source_name"] = pub_sn
+        a["institution"] = pub_inst
+        a["source_url"] = pub_url
+        for field in ("headline", "excerpt", "meta_description", "body_html"):
+            if a.get(field):
+                a[field] = scrub_competitor_mentions(a[field])
         return a
 
     def audit(self, article: Dict[str, Any], min_words: int = 160) -> Tuple[bool, str, int]:
+        from modules.content_hygiene import PRIVATE_COMPETITOR_NAME_RX
+
         body_html = article.get("body_html") or ""
         if not body_html.strip():
             return False, "Kaynak tam metni yetersiz", 0
@@ -722,6 +750,11 @@ class QualityGateAgent:
         for bad in self.BAD_MARKERS:
             if bad in text or bad in (article.get("headline") or ""):
                 return False, f"Bozuk/kesik metin tespit edildi: {bad}", word_count
+
+        if PRIVATE_COMPETITOR_NAME_RX.search(
+            f"{article.get('source_name', '')} {article.get('institution', '')} {article.get('source_url', '')}"
+        ):
+            return False, "Rakip site referansı tespit edildi", word_count
 
         hl_low = (article.get("headline") or "").lower()
         if "duran" in hl_low and "altun" in text.lower():
@@ -910,15 +943,32 @@ def run_editorial_pipeline(
     raw_data = json.loads(raw_news_path.read_text(encoding="utf-8"))
     raw_news = raw_data.get("news", [])
 
-    existing_by_url: Dict[str, Dict[str, Any]] = {}
+    existing_by_key: Dict[str, Dict[str, Any]] = {}
     if out_path.exists() and not force_refresh:
         try:
             prev = json.loads(out_path.read_text(encoding="utf-8"))
             for item in prev.get("articles", []):
                 if item.get("source_url"):
-                    existing_by_url[item["source_url"]] = item
+                    existing_by_key[f"url:{item['source_url']}"] = item
+                if item.get("source_hash"):
+                    existing_by_key[f"hash:{item['source_hash']}"] = item
+                if item.get("id") is not None:
+                    existing_by_key[f"id:{item['id']}"] = item
         except Exception:
             pass
+
+    # Gizlenen (rakip/özel) haber URL'lerinin tam metnini yalnızca iç okuma için DB'den çöz
+    internal_urls_by_id: Dict[int, str] = {}
+    try:
+        from core.database import get_db
+        from core.models import OfficialNews
+
+        with get_db() as db:
+            for nid, surl in db.query(OfficialNews.id, OfficialNews.source_url).all():
+                if nid and surl:
+                    internal_urls_by_id[int(nid)] = str(surl).strip()
+    except Exception:
+        pass
 
     fetcher = ArticleFetcherAgent()
     writer = EditorialWriterAgent(cfg)
@@ -931,10 +981,23 @@ def run_editorial_pipeline(
     approved_articles: List[Dict[str, Any]] = []
     rejected_count = 0
 
+    from modules.content_hygiene import make_source_hash, sanitize_public_source
+
     for item in unique_news[:max_count]:
         src_url = (item.get("source_url") or "").strip()
-        if src_url in existing_by_url and existing_by_url[src_url].get("word_count", 0) >= min_words:
-            cached = qa.sanitize_hallucinations(existing_by_url[src_url])
+        src_hash = (item.get("source_hash") or make_source_hash(src_url)).strip()
+        nid_key = f"id:{item.get('id')}" if item.get("id") is not None else ""
+        cached_hit = (
+            existing_by_key.get(f"url:{src_url}") if src_url else None
+        ) or (
+            existing_by_key.get(f"hash:{src_hash}") if src_hash else None
+        ) or (
+            existing_by_key.get(nid_key) if nid_key else None
+        )
+        if cached_hit and cached_hit.get("word_count", 0) >= min_words:
+            cached = qa.sanitize_hallucinations(cached_hit)
+            if src_hash and not cached.get("source_hash"):
+                cached["source_hash"] = src_hash
             if rebuild_covers:
                 c_url, c_alt, c_cred = curator.ensure_cover(
                     slug=cached["slug"],
@@ -949,33 +1012,42 @@ def run_editorial_pipeline(
             approved_articles.append(cached)
             continue
 
-        full_text = fetcher.fetch_full_text(src_url) if agents_on.get("fetcher", True) else ""
+        fetch_url = src_url or internal_urls_by_id.get(int(item["id"]), "") if item.get("id") is not None else src_url
+        full_text = fetcher.fetch_full_text(fetch_url) if (fetch_url and agents_on.get("fetcher", True)) else ""
         written = writer.write_article(item, full_text)
         slug = slugify(written["headline"] or item.get("clean_title") or f"haber-{item.get('id')}")
+
+        pub_src_name, pub_inst, pub_src_url = sanitize_public_source(
+            source_name=item.get("source_name") or "",
+            institution=item.get("institution") or "",
+            source_url=src_url,
+            title=written["headline"] or item.get("clean_title") or "",
+        )
 
         if agents_on.get("visual", True):
             cover_url, alt_text, credit = curator.ensure_cover(
                 slug=slug,
                 title=written["headline"],
-                institution=item.get("institution") or "T.C. Resmi Kurum",
+                institution=pub_inst,
                 category=item.get("category") or "RESMI_HABER",
                 force_regen=rebuild_covers,
             )
         else:
             cover_url, alt_text, credit = "/assets/img/og-banner.png", written["headline"], "Kamu Personel Rehberi"
 
-        _, theme_label = classify_visual_topic(written["headline"], item.get("institution", ""), item.get("category", ""))
+        _, theme_label = classify_visual_topic(written["headline"], pub_inst, item.get("category", ""))
         article_record = {
             "id": item.get("id"),
             "slug": slug,
             "headline": written["headline"],
-            "institution": item.get("institution") or "T.C. Resmi Kurum",
+            "institution": pub_inst,
             "category": item.get("category") or "RESMI_HABER",
             "category_label": theme_label,
             "publish_date": item.get("publish_date") or datetime.now(timezone.utc).isoformat(),
             "publish_date_formatted": item.get("publish_date_formatted") or datetime.now().strftime("%d.%m.%Y"),
-            "source_name": item.get("source_name") or item.get("institution") or "Resmi Kaynak",
-            "source_url": src_url,
+            "source_name": pub_src_name,
+            "source_url": pub_src_url,
+            "source_hash": src_hash or make_source_hash(fetch_url),
             "meta_description": written["meta_description"],
             "excerpt": written["excerpt"],
             "body_html": written["body_html"],

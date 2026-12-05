@@ -52,8 +52,8 @@ def build_agent_telemetry() -> Dict[str, Any]:
         if not j.get("is_cancellation") and j.get("status") != "SÜRESİ DOLDU"
     ]
 
-    # Benzersiz kaynak URL sayısı (Muhabir Ajanı tekilleştirme verisi)
-    unique_urls = len({(x.get("source_url") or "").strip() for x in raw_list if x.get("source_url")})
+    # Benzersiz kaynak sayısı (Muhabir Ajanı tekilleştirme verisi — gizli/maskeli kaynaklar dahil)
+    unique_urls = len({str(x.get("source_hash") or x.get("source_url") or x.get("id") or "").strip() for x in raw_list if (x.get("source_hash") or x.get("source_url") or x.get("id"))})
     duplicates_removed = max(0, len(raw_list) - unique_urls)
 
     # Kelime istatistikleri (Editör Ajanı)

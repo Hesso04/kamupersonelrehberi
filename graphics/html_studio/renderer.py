@@ -970,8 +970,15 @@ def _clean_hashtag_token(raw: str) -> str:
 def select_best_template_and_payload(item: Dict[str, Any], item_type: str = "job") -> Dict[str, Any]:
     """İlan veya haber kaydını analiz edip V1 Master şablon payload'ı, akıllı stok eşlemesi, caption ve skor döner."""
     if item_type == "news":
-        inst_raw = item.get("institution") or "Resmi Kurum"
-        headline = item.get("headline") or item.get("title") or "Kamu Personel Gündemi"
+        from modules.content_hygiene import sanitize_public_source, scrub_competitor_mentions
+
+        headline = scrub_competitor_mentions(item.get("headline") or item.get("title") or "Kamu Personel Gündemi")
+        pub_src_name, inst_raw, pub_src_url = sanitize_public_source(
+            source_name=item.get("source_name") or "",
+            institution=item.get("institution") or "",
+            source_url=item.get("source_url") or "",
+            title=headline,
+        )
         cat_lbl = item.get("category_label") or "RESMİ BÜLTEN"
         brand = resolve_institution_brand(inst_raw, headline)
         inst = _clean_inst_short(inst_raw, brand)
@@ -986,8 +993,8 @@ def select_best_template_and_payload(item: Dict[str, Any], item_type: str = "job
         photo_uri = resolve_stock_photo_data_uri(theme_key, seed=int(item.get("id") or 2), explicit_rel_url=rel_url)
 
         pub_dt = item.get("publish_date_formatted") or _today_tr_label()
-        src_clean = re.sub(r"\s*[—–-]\s*.*$", "", str(item.get("source_name") or inst)).strip() or inst
-        excerpt = item.get("excerpt") or item.get("summary") or ""
+        src_clean = re.sub(r"\s*[—–-]\s*.*$", "", str(pub_src_name or inst)).strip() or inst
+        excerpt = scrub_competitor_mentions(item.get("excerpt") or item.get("summary") or "")
         l1, l2, l3 = _split_headline_3_lines(headline, max_chars_per_line=22)
 
         payload = {
