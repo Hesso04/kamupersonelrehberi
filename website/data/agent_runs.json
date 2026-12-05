@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-05T22:18:15.650710+00:00",
-  "generated_at_tr": "06.12.2026 01:18 TSİ",
+  "generated_at": "2026-12-05T22:47:50.253930+00:00",
+  "generated_at_tr": "06.12.2026 01:47 TSİ",
   "schedule": "Günde 3 kez otomatik (09:17 / 14:17 / 19:17 TSİ — GitHub Actions)",
   "agents": [
     {
@@ -9,7 +9,7 @@
       "module": "ArticleFetcherAgent",
       "role": "Resmi kurumlardan tam metin çekimi ve mükerrer kayıt eleme",
       "status": "active",
-      "last_run": "2026-12-05T22:16:01.493769+00:00",
+      "last_run": "2026-12-05T22:47:29.208424+00:00",
       "metrics": {
         "Taranan Ham Bülten": 6,
         "Benzersiz Kaynak": 6,
@@ -23,7 +23,7 @@
       "role": "NVIDIA Nemotron-3-Ultra-550B ile özgün Türkçe haber üretimi",
       "status": "active",
       "model": "nvidia/nemotron-3-ultra-550b-a55b",
-      "last_run": "2026-12-05T22:18:14.330189+00:00",
+      "last_run": "2026-12-05T22:47:31.371853+00:00",
       "metrics": {
         "Üretilen Makale": 6,
         "Ort. Kelime": 338,
@@ -36,7 +36,7 @@
       "module": "VisualCuratorAgent",
       "role": "Stok kütüphanesi + blur/karartma ile 1200x675 WebP dergi kapağı üretimi",
       "status": "active",
-      "last_run": "2026-12-05T22:18:14.330189+00:00",
+      "last_run": "2026-12-05T22:47:31.371853+00:00",
       "metrics": {
         "WebP Kapak": 53,
         "Stok Havuzu": 16,
@@ -49,7 +49,7 @@
       "module": "QualityGateAgent",
       "role": "Kelime, kesik metin ([...]), encoding ve görsel yayın denetimi",
       "status": "active",
-      "last_run": "2026-12-05T22:18:14.330189+00:00",
+      "last_run": "2026-12-05T22:47:31.371853+00:00",
       "metrics": {
         "Onaylanan": 6,
         "Reddedilen": 0,
@@ -62,10 +62,10 @@
       "module": "SSGBuilder + PatronAIBriefing",
       "role": "Statik HTML derleme, temiz sitemap ve NVIDIA yönetici brifingi",
       "status": "active",
-      "last_run": "2026-12-05T15:43:43.092454+00:00",
+      "last_run": "2026-12-05T22:47:50.201098+00:00",
       "metrics": {
         "Statik Sayfa": 88,
-        "Aktif İlan": 271,
+        "Aktif İlan": 272,
         "Brifing": "Nemotron-550B"
       }
     }
