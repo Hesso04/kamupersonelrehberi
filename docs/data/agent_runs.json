@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-06T15:46:09.922476+00:00",
-  "generated_at_tr": "06.12.2026 18:46 TSİ",
+  "generated_at": "2026-12-06T22:53:08.886895+00:00",
+  "generated_at_tr": "07.12.2026 01:53 TSİ",
   "schedule": "Günde 3 kez otomatik (09:17 / 14:17 / 19:17 TSİ — GitHub Actions)",
   "agents": [
     {
@@ -9,10 +9,10 @@
       "module": "ArticleFetcherAgent",
       "role": "Resmi kurumlardan tam metin çekimi ve mükerrer kayıt eleme",
       "status": "active",
-      "last_run": "2026-12-06T15:45:05.337614+00:00",
+      "last_run": "2026-12-06T22:52:20.803658+00:00",
       "metrics": {
-        "Taranan Ham Bülten": 6,
-        "Benzersiz Kaynak": 6,
+        "Taranan Ham Bülten": 7,
+        "Benzersiz Kaynak": 7,
         "Elenen Mükerrer": 0
       }
     },
@@ -23,10 +23,10 @@
       "role": "NVIDIA Nemotron-3-Ultra-550B ile özgün Türkçe haber üretimi",
       "status": "active",
       "model": "nvidia/nemotron-3-ultra-550b-a55b",
-      "last_run": "2026-12-06T15:45:32.910677+00:00",
+      "last_run": "2026-12-06T22:52:42.642956+00:00",
       "metrics": {
-        "Üretilen Makale": 6,
-        "Ort. Kelime": 364,
+        "Üretilen Makale": 7,
+        "Ort. Kelime": 362,
         "Min / Max Kelime": "311 / 415"
       }
     },
@@ -36,11 +36,11 @@
       "module": "VisualCuratorAgent",
       "role": "Stok kütüphanesi + blur/karartma ile 1200x675 WebP dergi kapağı üretimi",
       "status": "active",
-      "last_run": "2026-12-06T15:45:32.910677+00:00",
+      "last_run": "2026-12-06T22:52:42.642956+00:00",
       "metrics": {
-        "WebP Kapak": 54,
+        "WebP Kapak": 55,
         "Stok Havuzu": 16,
-        "Ort. Boyut": "37.5 KB"
+        "Ort. Boyut": "37.4 KB"
       }
     },
     {
@@ -49,9 +49,9 @@
       "module": "QualityGateAgent",
       "role": "Kelime, kesik metin ([...]), encoding ve görsel yayın denetimi",
       "status": "active",
-      "last_run": "2026-12-06T15:45:32.910677+00:00",
+      "last_run": "2026-12-06T22:52:42.642956+00:00",
       "metrics": {
-        "Onaylanan": 6,
+        "Onaylanan": 7,
         "Reddedilen": 0,
         "Onay Oranı": "%100.0"
       }
@@ -62,15 +62,23 @@
       "module": "SSGBuilder + PatronAIBriefing",
       "role": "Statik HTML derleme, temiz sitemap ve NVIDIA yönetici brifingi",
       "status": "active",
-      "last_run": "2026-12-06T15:46:09.883903+00:00",
+      "last_run": "2026-12-06T22:53:08.827808+00:00",
       "metrics": {
-        "Statik Sayfa": 85,
-        "Aktif İlan": 184,
+        "Statik Sayfa": 86,
+        "Aktif İlan": 181,
         "Brifing": "Nemotron-550B"
       }
     }
   ],
   "recent_outputs": [
+    {
+      "headline": "Danıştay: Yargı kararını şeklen uygulayan atama hukuka aykırı",
+      "institution": "Kamu Gündemi",
+      "slug": "danistay-yargi-kararini-seklen-uygulayan-atama-hukuka-aykiri",
+      "word_count": 351,
+      "generated_by": "nvidia_nemotron_550b_agent",
+      "publish_date": "06 Aralık 2026"
+    },
     {
       "headline": "Rize Güneysu'da cinayet sonrası emniyet ve jandarma komutanları görevden alındı",
       "institution": "İçişleri Bakanlığı",

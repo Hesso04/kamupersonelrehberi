@@ -1,9 +1,25 @@
 {
   "meta": {
-    "generated_at": "2026-12-06T15:45:05.337614+00:00",
-    "total_news": 6
+    "generated_at": "2026-12-06T22:52:20.803658+00:00",
+    "total_news": 7
   },
   "news": [
+    {
+      "id": 608,
+      "title": "Yargı kararını şeklen uygulayan atama işlemi hukuka aykırı mıdır?",
+      "institution": "Kamu Gündemi",
+      "category": "ATAMA_KADRO",
+      "category_label": "📢 Resmi Açıklama",
+      "summary": "Yargı kararını şeklen uygulayan atama işlemi hukuka aykırı mıdır? Danıştay, mahkeme kararıyla göreve dönen il milli eğitim müdürünün kısa süre sonra yeniden araştırmacı yapılmasını yargı kararını etkisiz kılma saydı.",
+      "content": "Yargı kararını şeklen uygulayan atama işlemi hukuka aykırı mıdır? Danıştay, mahkeme kararıyla göreve dönen il milli eğitim müdürünün kısa süre sonra yeniden araştırmacı yapılmasını yargı kararını etkisiz kılma saydı.",
+      "source_name": "Kamu Personel Rehberi — Gündem Masası",
+      "source_url": "",
+      "source_hash": "213fa62ecb4c9555",
+      "publish_date": "2026-12-06T22:47:52.913824",
+      "publish_date_formatted": "06 Aralık 2026",
+      "created_at": "2026-12-06T22:48:10.763265",
+      "is_verified": true
+    },
     {
       "id": 607,
       "title": "Güneysu'da emniyet müdürü ve jandarma komutanı görevden alındı",

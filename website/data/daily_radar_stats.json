@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-06T15:45:01.978795+00:00",
-  "total_open_jobs": 184,
-  "total_open_quotas": 11143,
+  "generated_at": "2026-12-06T22:52:17.459357+00:00",
+  "total_open_jobs": 181,
+  "total_open_quotas": 10960,
   "education_distribution": {
-    "lisans": 173,
-    "onlisans": 86,
-    "ortaogretim": 75,
+    "lisans": 170,
+    "onlisans": 83,
+    "ortaogretim": 73,
     "ilkogretim": 4
   },
   "score_band_distribution": {
@@ -13,7 +13,7 @@
     "60_69": 5,
     "70_79": 18,
     "80_PLUS": 0,
-    "BELIRTILMEMIS": 88
+    "BELIRTILMEMIS": 85
   },
   "top_dept_codes": [
     [
@@ -87,13 +87,6 @@
       "end_date_str": "11 Aralık 2026"
     },
     {
-      "id": 1583,
-      "institution": "ADLİ TIP KURUMU BAŞKANLIĞI",
-      "title": "ADLİ TIP KURUMU BAŞKANLIĞI - 181 SÖZLEŞMELİ PERSONEL ALACAK",
-      "quota_display": "181 Kişi",
-      "end_date_str": "06 Aralık 2026"
-    },
-    {
       "id": 1499,
       "institution": "İÇİŞLERİ BAKANLIĞI",
       "title": "İÇİŞLERİ BAKANLIĞI - 60 KAYMAKAM ADAYI ALACAK",
@@ -106,6 +99,13 @@
       "title": "KAHRAMANMARAŞ SÜTÇÜ İMAM ÜNİVERSİTESİ - 55 ÖĞRETİM ELEMANI ALACAK",
       "quota_display": "55 Kişi",
       "end_date_str": "10 Aralık 2026"
+    },
+    {
+      "id": 1656,
+      "institution": "REKABET KURUMU BAŞKANLIĞI",
+      "title": "REKABET KURUMU BAŞKANLIĞI - 55 REKABET UZMAN YARDIMCISI ALACAK",
+      "quota_display": "55 Kişi",
+      "end_date_str": "21 Aralık 2026"
     }
   ],
   "member_aggregate": {

@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-06T15:41:01.355702Z",
+  "generated_at": "2026-12-06T22:48:14.402673Z",
   "total_sources": 12,
   "sources": [
     {
       "source_name": "ÖSYM Duyuruları",
       "status": "ok",
       "found": 7,
-      "saved": 1,
+      "saved": 0,
       "error": ""
     },
     {

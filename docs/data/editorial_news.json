@@ -1,10 +1,32 @@
 {
   "meta": {
-    "generated_at": "2026-12-06T15:45:32.910677+00:00",
-    "total_approved": 6,
+    "generated_at": "2026-12-06T22:52:42.642956+00:00",
+    "total_approved": 7,
     "total_rejected": 0
   },
   "articles": [
+    {
+      "id": 608,
+      "slug": "danistay-yargi-kararini-seklen-uygulayan-atama-hukuka-aykiri",
+      "headline": "Danıştay: Yargı kararını şeklen uygulayan atama hukuka aykırı",
+      "institution": "Kamu Gündemi",
+      "category": "ATAMA_KADRO",
+      "category_label": "RESMİ GÜNDEM",
+      "publish_date": "2026-12-06T22:47:52.913824",
+      "publish_date_formatted": "06 Aralık 2026",
+      "source_name": "Kamu Personel Rehberi — Gündem Masası",
+      "source_url": "",
+      "source_hash": "213fa62ecb4c9555",
+      "meta_description": "Danıştay İkinci Dairesi, mahkeme kararıyla göreve iade edilen bir il milli eğitim müdürünün kısa süre sonra yeniden araştırmacı kadrosuna atanmasının, yargı k",
+      "excerpt": "Danıştay İkinci Dairesi, mahkeme kararıyla göreve iade edilen bir il milli eğitim müdürünün kısa süre sonra yeniden araştırmacı kadrosuna atanmasının, yargı kararını \"şeklen uygulama\" ve etkisiz hale getirme sayıldığına",
+      "body_html": "<h2>Danıştay, yargı kararını etkisiz kılma niteliğinde olan atamayı onaylamadı</h2>\n<p>Danıştay İkinci Dairesi, mahkeme kararıyla göreve iade edilen bir il milli eğitim müdürünün kısa süre sonra yeniden araştırmacı kadrosuna atanmasının, yargı kararını \"şeklen uygulama\" ve etkisiz hale getirme sayıldığına dair kesin bir karar verdi. Daire, 9 Ekim 2025 tarihli ve oybirliğiyle verilen kararında Milli Eğitim Bakanlığı ile Cumhurbaşkanlığının temyiz istemlerini reddederek, bölge idare mahkemesi iptal kararını onadı. Bu karar, idarenin yargı kararlarını içeriğine uygun olarak yerine getirme yükümlülüğünü bir kez daha vurguladı.</p> <h2>Süreçte yaşanan gelişmeler ve idarenin işlemleri</h2>\n<p>Davacı, 1990 yılında başladığı kamu görevine 2016'da il milli eğitim müdürü olarak atanmış, 2018'de asaleten bu göreve getirilmişti. 11 Kasım 2019 tarihli Cumhurbaşkanı kararıyla görevden alınan ve araştırmacı kadrosuna atanan müdür, açtığı davada kazanıp yargı kararının 28 Mart 2022'de uygulanmasıyla göreve dönmüştü. Ancak idare, müdürü 19 Nisan 2022'de Bakanlık merkez teşkilatında geçici görevlendirmiş, ardından 20 Mayıs 2022'de ikinci kez görevden alarak 375 sayılı Kanun Hükmünde Kararname'nin ek 35. maddesine dayanarak yeniden araştırmacı olarak atamıştı. Mahkemeler, idarenin görevden almayı gerektiren somut bir hizmet gereği veya yetersizlik tespiti ortaya koyamadığına, tek başına verilen uyarma cezasının da bu sonucu gerektirmediğine hükmetmişti.</p> <h2>Danıştay'ın hukuki değerlendirmesi ve vurguları</h2>\n<p>Danıştay, kararında Anayasa'nın 138. maddesinde yer alan \"mahkeme kararları değiştirilemez, geciktirilemez\" hükmünün, kararın sadece biçimsel değil, içeriğine uygun olarak yerinde getirilmesini ifade ettiğini kaydetti. 2577 sayılı İdari Yargılama Usulü Kanunu'nun 28. maddesi uyarınca idarenin yargı kararlarını en geç 30 gün içinde uygulamakla yükümlü olduğu hatırlatıldı. Daire, iptal kararı sonucu göreve dönen memurun, aynı gerekçelerle yeniden görevden alınıp araştırmacı yapılması işleminin yargı kararını etkisiz kılma ve şeklen uygulama niteliğinde olduğunun açıkça belirtildiğini, böyle işlemlerde hukuka uygunluk bulunmadığını tespit etti.</p> <h2>Kamu personeli için pratik özet</h2>\n<ul> <li>Yargı kararıyla kazanan memurun, idare tarafından aynı veya benzer gerekçelerle yeniden işlem yapılarak eski durumuna getirilmesi \"şeklen uygulama\" sayılır ve hukuka aykırıdır.</li> <li>İdareler, yargı kararlarını geciktirmeden ve en geç 30 gün içinde, kararın içeriğine tam olarak uygun biçimde yerine getirmek zorundadır.</li> <li>Yönetici atama ve görevden alma yetkisi geniş takdirli olsa bile, bu yetki yargı kararlarını etkisiz hale getirecek şekilde kullanılamaz.</li> <li>Tek başına bir uyarma cezası veya somut bir yetersizlik tespiti olmaksızın yapılan görevden alma işlemleri mahkemelerce iptal edilebilir.</li>\n</ul>",
+      "cover_image": "/assets/img/covers/danistay-yargi-kararini-seklen-uygulayan-atama-hukuka-aykiri.webp",
+      "cover_alt": "Danıştay: Yargı kararını şeklen uygulayan atama hukuka aykırı — Kamu Gündemi",
+      "cover_credit": "Kamu Personel Rehberi Stok Görsel Kütüphanesi — RESMİ GÜNDEM",
+      "generated_by": "nvidia_nemotron_550b_agent",
+      "word_count": 351,
+      "reading_time_min": 2
+    },
     {
       "id": 607,
       "slug": "rize-guneysu-da-cinayet-sonrasi-emniyet-ve-jandarma-komutanlari",
