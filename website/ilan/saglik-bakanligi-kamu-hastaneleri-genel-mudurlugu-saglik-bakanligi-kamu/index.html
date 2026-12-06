@@ -40,7 +40,7 @@
   "@type": "JobPosting",
   "title": "Sağlık Bakanlığı Kamu Hastaneleri Genel Müdürlüğünden",
   "description": "Sağlık Bakanlığı Kamu Hastaneleri Genel Müdürlüğü tarafından yayımlanan Sağlık Bakanlığı Kamu Hastaneleri Genel Müdürlüğünden alım ilanı. Kontenjan: Resmi Kılavuzda. KPSS: Resmi İlanda Belirtilmiştir. Başvuru tarihleri: Son Başvuru: 20 Aralık 2026.",
-  "datePosted": "2026-12-05",
+  "datePosted": "2026-12-06",
   "hiringOrganization": {
     "@type": "Organization",
     "name": "Sağlık Bakanlığı Kamu Hastaneleri Genel Müdürlüğü"
@@ -73,7 +73,7 @@
       <div class="ticker-viewport">
         <span class="ticker-item">T.C. Resmi Gazete, SBB Kamu İlan Portalı ve Kariyer Kapısı teyitli güncel alım duyuruları</span>
       </div>
-      <span class="ticker-date">05.12.2026</span>
+      <span class="ticker-date">06.12.2026</span>
     </div>
   </div>
 
@@ -127,7 +127,7 @@
         <div class="editorial-article-layout">
           <div>
             <section class="page-hero-card apple-glass">
-              <span class="page-kicker">Sağlık Personeli • TEYİTLİ RESMİ İLAN</span>
+              <span class="page-kicker">Kamu Personeli / Diğer • TEYİTLİ RESMİ İLAN</span>
               <h1 class="page-h1">Sağlık Bakanlığı Kamu Hastaneleri Genel Müdürlüğünden</h1>
               <p class="page-lead"><strong>Sağlık Bakanlığı Kamu Hastaneleri Genel Müdürlüğü</strong> bünyesinde istihdam edilmek üzere yayımlanan <strong>Sağlık Bakanlığı Kamu Hastaneleri Genel Müdürlüğünden</strong> alımına ilişkin kontenjan, öğrenim, KPSS şartı ve resmi başvuru adımları.</p>
             </section>
@@ -302,13 +302,28 @@
           }),
           keepalive: true
         }).catch(function(){});
-        fetch('https://lxffirosgbrfptnbjvdg.supabase.co/rest/v1/site_feature_flags?key=eq.career_robot&select=value', {
+        fetch('https://lxffirosgbrfptnbjvdg.supabase.co/rest/v1/rpc/rpc_public_get_career_robot_flag', {
+          method: 'POST',
           headers: {
             'apikey': 'sb_publishable_VHW7Sg89AM9NV6DqOHLTzQ_BMO4BBV9',
-            'Authorization': 'Bearer sb_publishable_VHW7Sg89AM9NV6DqOHLTzQ_BMO4BBV9'
-          }
-        }).then(function(r){ return r.ok ? r.json() : []; }).then(function(rows){
-          var on = Boolean(rows && rows.length && rows[0].value && rows[0].value.enabled);
+            'Authorization': 'Bearer sb_publishable_VHW7Sg89AM9NV6DqOHLTzQ_BMO4BBV9',
+            'Content-Type': 'application/json'
+          },
+          body: '{}',
+          cache: 'no-store'
+        }).then(function(r){
+          if (r.ok) return r.json();
+          return fetch('https://lxffirosgbrfptnbjvdg.supabase.co/rest/v1/site_feature_flags?key=eq.career_robot&select=value', {
+            headers: {
+              'apikey': 'sb_publishable_VHW7Sg89AM9NV6DqOHLTzQ_BMO4BBV9',
+              'Authorization': 'Bearer sb_publishable_VHW7Sg89AM9NV6DqOHLTzQ_BMO4BBV9'
+            },
+            cache: 'no-store'
+          }).then(function(fr){ return fr.ok ? fr.json() : []; });
+        }).then(function(data){
+          var on = Array.isArray(data)
+            ? Boolean(data.length && data[0].value && data[0].value.enabled)
+            : Boolean(data && data.enabled);
           document.querySelectorAll('[data-career-robot-entry="1"]').forEach(function(el){ el.style.display = on ? '' : 'none'; });
           document.querySelectorAll('[data-career-robot-fallback="1"]').forEach(function(el){ el.style.display = on ? 'none' : ''; });
         }).catch(function(){});

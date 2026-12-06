@@ -77,7 +77,7 @@
       <div class="ticker-viewport">
         <span class="ticker-item">T.C. Resmi Gazete, SBB Kamu İlan Portalı ve Kariyer Kapısı teyitli güncel alım duyuruları</span>
       </div>
-      <span class="ticker-date">05.12.2026</span>
+      <span class="ticker-date">06.12.2026</span>
     </div>
   </div>
 
@@ -167,7 +167,7 @@
           <aside class="editorial-sidebar">
             <div class="sidebar-card apple-glass">
               <h3 class="sidebar-card-title">Son Resmi Duyurular</h3>
-              <ul class="sidebar-list"><li><a href="/haber/akademik-kadro-ilanlarinda-seffaflik-ve-adalet-arayisi/">Akademik kadro ilanlarında şeffaflık ve adalet arayışı<small>Kamu Gündemi • 05 Aralık 2026</small></a></li><li><a href="/haber/osym-2026-elektronik-ingilizce-yeterlik-sinavi-kilavuzunu-yayinladi/">ÖSYM 2026 Elektronik İngilizce Yeterlik Sınavı Kılavuzunu Yayınladı<small>T.C. Ölçme, Seçme ve Yerleştirme Merkezi (ÖSYM) • 05 Aralık 2026</small></a></li><li><a href="/haber/osym-aday-islemleri-sistemi-engelli-basvuru-kilavuzunu-yayinladi/">ÖSYM Aday İşlemleri Sistemi Engelli Başvuru Kılavuzunu Yayınladı<small>T.C. Ölçme, Seçme ve Yerleştirme Merkezi (ÖSYM) • 05 Aralık 2026</small></a></li><li><a href="/haber/2026-e-yds-kilavuzu-yayimlandi-basvurular-basladi/">2026 e-YDS Kılavuzu Yayımlandı Başvurular Başladı<small>T.C. Ölçme, Seçme ve Yerleştirme Merkezi (ÖSYM) • 03 Aralık 2026</small></a></li><li><a href="/haber/2026-tus-2-donem-ek-yerlestirme-sonuclari-aciklandi/">2026 TUS 2. Dönem Ek Yerleştirme Sonuçları Açıklandı<small>T.C. Ölçme, Seçme ve Yerleştirme Merkezi (ÖSYM) • 03 Aralık 2026</small></a></li></ul>
+              <ul class="sidebar-list"><li><a href="/haber/rize-guneysu-da-cinayet-sonrasi-emniyet-ve-jandarma-komutanlari/">Rize Güneysu&#x27;da cinayet sonrası emniyet ve jandarma komutanları görevden alındı<small>İçişleri Bakanlığı • 06 Aralık 2026</small></a></li><li><a href="/haber/2026-e-yds-kilavuzu-yayimlandi-basvurular-basladi/">2026 e-YDS Kılavuzu Yayımlandı Başvurular Başladı<small>T.C. Ölçme, Seçme ve Yerleştirme Merkezi (ÖSYM) • 03 Aralık 2026</small></a></li><li><a href="/haber/akademik-kadro-ilanlarinda-seffaflik-ve-adalet-arayisi/">Akademik kadro ilanlarında şeffaflık ve adalet arayışı<small>Kamu Gündemi • 05 Aralık 2026</small></a></li><li><a href="/haber/osym-2026-elektronik-ingilizce-yeterlik-sinavi-kilavuzunu-yayinladi/">ÖSYM 2026 Elektronik İngilizce Yeterlik Sınavı Kılavuzunu Yayınladı<small>T.C. Ölçme, Seçme ve Yerleştirme Merkezi (ÖSYM) • 05 Aralık 2026</small></a></li><li><a href="/haber/osym-aday-islemleri-sistemi-engelli-basvuru-kilavuzunu-yayinladi/">ÖSYM Aday İşlemleri Sistemi Engelli Başvuru Kılavuzunu Yayınladı<small>T.C. Ölçme, Seçme ve Yerleştirme Merkezi (ÖSYM) • 05 Aralık 2026</small></a></li></ul>
             </div>
             <div class="sidebar-card apple-glass">
               <h3 class="sidebar-card-title">Öne Çıkan Rehberler</h3>
@@ -302,13 +302,28 @@
           }),
           keepalive: true
         }).catch(function(){});
-        fetch('https://lxffirosgbrfptnbjvdg.supabase.co/rest/v1/site_feature_flags?key=eq.career_robot&select=value', {
+        fetch('https://lxffirosgbrfptnbjvdg.supabase.co/rest/v1/rpc/rpc_public_get_career_robot_flag', {
+          method: 'POST',
           headers: {
             'apikey': 'sb_publishable_VHW7Sg89AM9NV6DqOHLTzQ_BMO4BBV9',
-            'Authorization': 'Bearer sb_publishable_VHW7Sg89AM9NV6DqOHLTzQ_BMO4BBV9'
-          }
-        }).then(function(r){ return r.ok ? r.json() : []; }).then(function(rows){
-          var on = Boolean(rows && rows.length && rows[0].value && rows[0].value.enabled);
+            'Authorization': 'Bearer sb_publishable_VHW7Sg89AM9NV6DqOHLTzQ_BMO4BBV9',
+            'Content-Type': 'application/json'
+          },
+          body: '{}',
+          cache: 'no-store'
+        }).then(function(r){
+          if (r.ok) return r.json();
+          return fetch('https://lxffirosgbrfptnbjvdg.supabase.co/rest/v1/site_feature_flags?key=eq.career_robot&select=value', {
+            headers: {
+              'apikey': 'sb_publishable_VHW7Sg89AM9NV6DqOHLTzQ_BMO4BBV9',
+              'Authorization': 'Bearer sb_publishable_VHW7Sg89AM9NV6DqOHLTzQ_BMO4BBV9'
+            },
+            cache: 'no-store'
+          }).then(function(fr){ return fr.ok ? fr.json() : []; });
+        }).then(function(data){
+          var on = Array.isArray(data)
+            ? Boolean(data.length && data[0].value && data[0].value.enabled)
+            : Boolean(data && data.enabled);
           document.querySelectorAll('[data-career-robot-entry="1"]').forEach(function(el){ el.style.display = on ? '' : 'none'; });
           document.querySelectorAll('[data-career-robot-fallback="1"]').forEach(function(el){ el.style.display = on ? 'none' : ''; });
         }).catch(function(){});
