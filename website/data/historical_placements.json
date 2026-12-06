@@ -1,7 +1,7 @@
 {
   "meta": {
-    "version": "1.0",
-    "generated_at": "2026-12-05T22:47:29.483868+00:00",
+    "version": "2.0",
+    "generated_at": "2026-12-06T01:27:21.963377+00:00",
     "total": 92
   },
   "placements": [
@@ -13,6 +13,9 @@
       "title": "Veri Hazırlama ve Kontrol İşletmeni (VHKİ)",
       "city": "İstanbul",
       "education_level": "lisans",
+      "education_levels": [
+        "lisans"
+      ],
       "score_type": "P3",
       "min_score": 84.12,
       "max_score": 89.4,
@@ -23,6 +26,7 @@
       "required_cert_codes": [
         "6225"
       ],
+      "special_conditions": [],
       "min_yds_level": null,
       "max_age": null,
       "notes": "4001 genel lisans + 6225 Bilgisayar Sertifikası zorunlu."
@@ -35,6 +39,9 @@
       "title": "Veri Hazırlama ve Kontrol İşletmeni (VHKİ)",
       "city": "Ankara",
       "education_level": "lisans",
+      "education_levels": [
+        "lisans"
+      ],
       "score_type": "P3",
       "min_score": 85.64,
       "max_score": 90.15,
@@ -43,11 +50,13 @@
         "4421",
         "4431",
         "4453",
-        "4459"
+        "4459",
+        "4463"
       ],
       "required_cert_codes": [
         "6225"
       ],
+      "special_conditions": [],
       "min_yds_level": null,
       "max_age": null,
       "notes": "İİBF bölümleri + 6225."
@@ -60,6 +69,9 @@
       "title": "Memur (Genel İdare Hizmetleri)",
       "city": "İzmir",
       "education_level": "lisans",
+      "education_levels": [
+        "lisans"
+      ],
       "score_type": "P3",
       "min_score": 83.48,
       "max_score": 88.2,
@@ -69,9 +81,11 @@
         "4429",
         "4431",
         "4453",
-        "4459"
+        "4459",
+        "4463"
       ],
       "required_cert_codes": [],
+      "special_conditions": [],
       "min_yds_level": null,
       "max_age": null,
       "notes": "Sertifikasız doğrudan İİBF memur kadrosu."
@@ -84,14 +98,18 @@
       "title": "Mühendis (İnşaat Mühendisliği)",
       "city": "Konya",
       "education_level": "lisans",
+      "education_levels": [
+        "lisans"
+      ],
       "score_type": "P3",
       "min_score": 84.9,
       "max_score": 91.05,
       "quota": 18,
       "required_dept_codes": [
-        "4669"
+        "4661"
       ],
       "required_cert_codes": [],
+      "special_conditions": [],
       "min_yds_level": null,
       "max_age": null,
       "notes": "İnşaat Mühendisliği taşra kadrosu."
@@ -104,17 +122,21 @@
       "title": "Mühendis (İnşaat / Harita)",
       "city": "Bursa",
       "education_level": "lisans",
+      "education_levels": [
+        "lisans"
+      ],
       "score_type": "P3",
       "min_score": 85.2,
       "max_score": 92.3,
       "quota": 14,
       "required_dept_codes": [
-        "4669",
+        "4661",
         "4507"
       ],
       "required_cert_codes": [
         "6519"
       ],
+      "special_conditions": [],
       "min_yds_level": null,
       "max_age": null,
       "notes": "B sınıfı ehliyet şartlı saha mühendisliği."
@@ -127,6 +149,9 @@
       "title": "Bilgisayar Mühendisi",
       "city": "Ankara",
       "education_level": "lisans",
+      "education_levels": [
+        "lisans"
+      ],
       "score_type": "P3",
       "min_score": 86.1,
       "max_score": 93.4,
@@ -135,6 +160,7 @@
         "4531"
       ],
       "required_cert_codes": [],
+      "special_conditions": [],
       "min_yds_level": "D",
       "max_age": null,
       "notes": "4531 + en az YDS D düzeyi (60+)."
@@ -147,6 +173,9 @@
       "title": "Elektrik-Elektronik Mühendisi",
       "city": "Antalya",
       "education_level": "lisans",
+      "education_levels": [
+        "lisans"
+      ],
       "score_type": "P3",
       "min_score": 83.75,
       "max_score": 89.8,
@@ -155,6 +184,7 @@
         "4611"
       ],
       "required_cert_codes": [],
+      "special_conditions": [],
       "min_yds_level": null,
       "max_age": null,
       "notes": "İl Müdürlüğü teknik kadro."
@@ -167,6 +197,9 @@
       "title": "Makine Mühendisi",
       "city": "Eskişehir",
       "education_level": "lisans",
+      "education_levels": [
+        "lisans"
+      ],
       "score_type": "P3",
       "min_score": 84.35,
       "max_score": 90.0,
@@ -175,6 +208,7 @@
         "4639"
       ],
       "required_cert_codes": [],
+      "special_conditions": [],
       "min_yds_level": "D",
       "max_age": null,
       "notes": "6519 veya 7257 saha şartları eşliğinde."
@@ -187,16 +221,20 @@
       "title": "Veteriner Hekim",
       "city": "Erzurum",
       "education_level": "lisans",
+      "education_levels": [
+        "lisans"
+      ],
       "score_type": "P3",
       "min_score": 76.4,
       "max_score": 84.2,
       "quota": 22,
       "required_dept_codes": [
-        "4703"
+        "4617"
       ],
       "required_cert_codes": [
         "6519"
       ],
+      "special_conditions": [],
       "min_yds_level": null,
       "max_age": null,
       "notes": "Doğu illerinde taban puan 76 bandına inmiştir."
@@ -206,17 +244,22 @@
       "period": "KPSS 2025/2",
       "placement_type": "merkezi",
       "institution": "Toprak Mahsulleri Ofisi (TMO)",
-      "title": "Ziraat Mühendisi",
+      "title": "Ziraat / Orman Mühendisi",
       "city": "Şanlıurfa",
       "education_level": "lisans",
+      "education_levels": [
+        "lisans"
+      ],
       "score_type": "P3",
       "min_score": 78.95,
       "max_score": 85.1,
       "quota": 30,
       "required_dept_codes": [
-        "4677"
+        "4677",
+        "4669"
       ],
       "required_cert_codes": [],
+      "special_conditions": [],
       "min_yds_level": null,
       "max_age": null,
       "notes": "Ziraat ve Orman Mühendisleri."
@@ -229,6 +272,9 @@
       "title": "Gıda Mühendisi",
       "city": "Adana",
       "education_level": "lisans",
+      "education_levels": [
+        "lisans"
+      ],
       "score_type": "P3",
       "min_score": 84.1,
       "max_score": 89.5,
@@ -237,6 +283,7 @@
         "4581"
       ],
       "required_cert_codes": [],
+      "special_conditions": [],
       "min_yds_level": null,
       "max_age": null,
       "notes": "Gıda denetim kadrosu."
@@ -249,6 +296,9 @@
       "title": "Gümrük Muayene Memuru",
       "city": "Mersin",
       "education_level": "lisans",
+      "education_levels": [
+        "lisans"
+      ],
       "score_type": "P3",
       "min_score": 82.15,
       "max_score": 88.9,
@@ -258,9 +308,11 @@
         "4431",
         "4453",
         "4459",
+        "4463",
         "4419"
       ],
       "required_cert_codes": [],
+      "special_conditions": [],
       "min_yds_level": "C",
       "max_age": 35,
       "notes": "YDS C (70+) + 35 yaş sınırı."
@@ -273,6 +325,9 @@
       "title": "Bilgisayar İşletmeni",
       "city": "Kayseri",
       "education_level": "lisans",
+      "education_levels": [
+        "lisans"
+      ],
       "score_type": "P3",
       "min_score": 82.3,
       "max_score": 86.7,
@@ -283,6 +338,7 @@
       "required_cert_codes": [
         "6225"
       ],
+      "special_conditions": [],
       "min_yds_level": null,
       "max_age": null,
       "notes": "4001 tüm lisanslar + 6225 sertifika."
@@ -295,6 +351,9 @@
       "title": "Kütüphaneci",
       "city": "Trabzon",
       "education_level": "lisans",
+      "education_levels": [
+        "lisans"
+      ],
       "score_type": "P3",
       "min_score": 75.8,
       "max_score": 82.4,
@@ -303,6 +362,7 @@
         "4197"
       ],
       "required_cert_codes": [],
+      "special_conditions": [],
       "min_yds_level": null,
       "max_age": null,
       "notes": "Bilgi ve Belge Yönetimi mezunları."
@@ -315,6 +375,9 @@
       "title": "VHKİ (Nüfus Hizmetleri)",
       "city": "Gaziantep",
       "education_level": "lisans",
+      "education_levels": [
+        "lisans"
+      ],
       "score_type": "P3",
       "min_score": 82.9,
       "max_score": 87.6,
@@ -325,6 +388,7 @@
       "required_cert_codes": [
         "6225"
       ],
+      "special_conditions": [],
       "min_yds_level": null,
       "max_age": null,
       "notes": "Nüfus daireleri VHKİ alımı."
@@ -337,6 +401,9 @@
       "title": "Memur / ARFF / Apron",
       "city": "Muğla",
       "education_level": "lisans",
+      "education_levels": [
+        "lisans"
+      ],
       "score_type": "P3",
       "min_score": 88.45,
       "max_score": 94.1,
@@ -349,6 +416,7 @@
       "required_cert_codes": [
         "6519"
       ],
+      "special_conditions": [],
       "min_yds_level": "C",
       "max_age": null,
       "notes": "Yüksek maaşlı KİT kadrosu, YDS C ve ehliyet."
@@ -361,6 +429,9 @@
       "title": "Endüstri Mühendisi",
       "city": "Balıkesir",
       "education_level": "lisans",
+      "education_levels": [
+        "lisans"
+      ],
       "score_type": "P3",
       "min_score": 87.3,
       "max_score": 92.8,
@@ -369,6 +440,7 @@
         "4689"
       ],
       "required_cert_codes": [],
+      "special_conditions": [],
       "min_yds_level": "D",
       "max_age": null,
       "notes": "KİT mühendis kadrosu."
@@ -381,6 +453,9 @@
       "title": "Elektrik-Elektronik Mühendisi",
       "city": "Diyarbakır",
       "education_level": "lisans",
+      "education_levels": [
+        "lisans"
+      ],
       "score_type": "P3",
       "min_score": 82.85,
       "max_score": 88.9,
@@ -388,12 +463,13 @@
       "required_dept_codes": [
         "4611"
       ],
-      "required_cert_codes": [
+      "required_cert_codes": [],
+      "special_conditions": [
         "7257"
       ],
       "min_yds_level": null,
       "max_age": null,
-      "notes": "Bölge müdürlükleri."
+      "notes": "Bölge müdürlükleri (7257 arazi/seyahat özel şartı)."
     },
     {
       "id": "hp-019",
@@ -403,6 +479,9 @@
       "title": "Sosyal Çalışmacı (4/B & Kadrolu)",
       "city": "İstanbul",
       "education_level": "lisans",
+      "education_levels": [
+        "lisans"
+      ],
       "score_type": "P3",
       "min_score": 73.2,
       "max_score": 81.5,
@@ -411,6 +490,7 @@
         "4177"
       ],
       "required_cert_codes": [],
+      "special_conditions": [],
       "min_yds_level": null,
       "max_age": null,
       "notes": "Sosyal Hizmet lisansı."
@@ -423,14 +503,18 @@
       "title": "Psikolog",
       "city": "Ankara",
       "education_level": "lisans",
+      "education_levels": [
+        "lisans"
+      ],
       "score_type": "P3",
       "min_score": 77.6,
       "max_score": 85.4,
       "quota": 65,
       "required_dept_codes": [
-        "4148"
+        "4133"
       ],
       "required_cert_codes": [],
+      "special_conditions": [],
       "min_yds_level": null,
       "max_age": null,
       "notes": "Psikoloji / PDR."
@@ -443,6 +527,9 @@
       "title": "Hemşire (Lisans)",
       "city": "İstanbul",
       "education_level": "lisans",
+      "education_levels": [
+        "lisans"
+      ],
       "score_type": "P3",
       "min_score": 68.4,
       "max_score": 79.8,
@@ -451,6 +538,7 @@
         "4605"
       ],
       "required_cert_codes": [],
+      "special_conditions": [],
       "min_yds_level": null,
       "max_age": null,
       "notes": "Yüksek kontenjanlı merkezi sağlık alımı."
@@ -463,18 +551,22 @@
       "title": "Diyetisyen / Fizyoterapist",
       "city": "İzmir",
       "education_level": "lisans",
+      "education_levels": [
+        "lisans"
+      ],
       "score_type": "P3",
       "min_score": 82.7,
       "max_score": 88.4,
       "quota": 80,
       "required_dept_codes": [
-        "4581",
-        "4747"
+        "4747",
+        "4591"
       ],
       "required_cert_codes": [],
+      "special_conditions": [],
       "min_yds_level": null,
       "max_age": null,
-      "notes": "Sağlık bilimleri yüksek rekabetli kadro."
+      "notes": "Beslenme ve Diyetetik (4747) ile Fizyoterapi (4591) kadroları."
     },
     {
       "id": "hp-023",
@@ -484,6 +576,9 @@
       "title": "Çevre / İnşaat / Jeoloji Mühendisi",
       "city": "Hatay",
       "education_level": "lisans",
+      "education_levels": [
+        "lisans"
+      ],
       "score_type": "P3",
       "min_score": 79.1,
       "max_score": 86.2,
@@ -491,9 +586,10 @@
       "required_dept_codes": [
         "4575",
         "4587",
-        "4669"
+        "4661"
       ],
       "required_cert_codes": [],
+      "special_conditions": [],
       "min_yds_level": null,
       "max_age": null,
       "notes": "Deprem bölgesi teknik kadroları."
@@ -506,15 +602,20 @@
       "title": "İstatistikçi / Mühendis",
       "city": "Ankara",
       "education_level": "lisans",
+      "education_levels": [
+        "lisans"
+      ],
       "score_type": "P3",
       "min_score": 85.4,
       "max_score": 91.0,
       "quota": 16,
       "required_dept_codes": [
         "4409",
-        "4531"
+        "4531",
+        "4502"
       ],
       "required_cert_codes": [],
+      "special_conditions": [],
       "min_yds_level": "D",
       "max_age": null,
       "notes": "Analitik kadro + YDS D."
@@ -527,6 +628,9 @@
       "title": "Avukat",
       "city": "Kocaeli",
       "education_level": "lisans",
+      "education_levels": [
+        "lisans"
+      ],
       "score_type": "P3",
       "min_score": 83.2,
       "max_score": 88.7,
@@ -535,6 +639,7 @@
         "4419"
       ],
       "required_cert_codes": [],
+      "special_conditions": [],
       "min_yds_level": null,
       "max_age": null,
       "notes": "Hukuk + Avukatlık ruhsatı."
@@ -547,6 +652,9 @@
       "title": "Yurt Yönetim Personeli (4/B)",
       "city": "Türkiye Geneli",
       "education_level": "lisans",
+      "education_levels": [
+        "lisans"
+      ],
       "score_type": "P3",
       "min_score": 74.8,
       "max_score": 83.6,
@@ -555,10 +663,12 @@
         "4001",
         "4431",
         "4459",
-        "4148",
-        "4177"
+        "4133",
+        "4177",
+        "4148"
       ],
       "required_cert_codes": [],
+      "special_conditions": [],
       "min_yds_level": null,
       "max_age": null,
       "notes": "Sözlü mülakat + B/Grup P3 60+ baraj; nihai taban ~75."
@@ -571,6 +681,9 @@
       "title": "İnfaz ve Koruma Memuru (İKM - Lisans)",
       "city": "Türkiye Geneli",
       "education_level": "lisans",
+      "education_levels": [
+        "lisans"
+      ],
       "score_type": "P3",
       "min_score": 71.5,
       "max_score": 79.2,
@@ -579,6 +692,7 @@
         "4001"
       ],
       "required_cert_codes": [],
+      "special_conditions": [],
       "min_yds_level": null,
       "max_age": 30,
       "notes": "30 yaş sınırı + boy-kilo şartı."
@@ -591,6 +705,9 @@
       "title": "Zabıt Katibi (4/B - Lisans)",
       "city": "İstanbul",
       "education_level": "lisans",
+      "education_levels": [
+        "lisans"
+      ],
       "score_type": "P3",
       "min_score": 72.1,
       "max_score": 80.5,
@@ -602,6 +719,7 @@
       "required_cert_codes": [
         "6506"
       ],
+      "special_conditions": [],
       "min_yds_level": null,
       "max_age": null,
       "notes": "3 dakikada 90 kelime klavye uygulama sınavı zorunlu (6506)."
@@ -614,6 +732,9 @@
       "title": "Zabıta Memuru (Lisans)",
       "city": "İstanbul",
       "education_level": "lisans",
+      "education_levels": [
+        "lisans"
+      ],
       "score_type": "P3",
       "min_score": 73.4,
       "max_score": 82.0,
@@ -626,6 +747,7 @@
       "required_cert_codes": [
         "6519"
       ],
+      "special_conditions": [],
       "min_yds_level": null,
       "max_age": 30,
       "notes": "B sınıfı ehliyet (6519) + 30 yaş + boy şartı."
@@ -638,6 +760,9 @@
       "title": "İtfaiye Eri (Lisans)",
       "city": "Ankara",
       "education_level": "lisans",
+      "education_levels": [
+        "lisans"
+      ],
       "score_type": "P3",
       "min_score": 71.8,
       "max_score": 79.4,
@@ -648,6 +773,7 @@
       "required_cert_codes": [
         "6551"
       ],
+      "special_conditions": [],
       "min_yds_level": null,
       "max_age": 30,
       "notes": "C sınıfı ehliyet (6551) + 30 yaş sınırı."
@@ -660,6 +786,9 @@
       "title": "4/B İmam-Hatip / Kur'an Kursu Öğr.",
       "city": "Türkiye Geneli",
       "education_level": "lisans",
+      "education_levels": [
+        "lisans"
+      ],
       "score_type": "P3",
       "min_score": 62.4,
       "max_score": 74.1,
@@ -668,6 +797,7 @@
         "4355"
       ],
       "required_cert_codes": [],
+      "special_conditions": [],
       "min_yds_level": null,
       "max_age": null,
       "notes": "DHBT puanı ile sözlü alım."
@@ -680,6 +810,9 @@
       "title": "Büro Personeli (4/B)",
       "city": "Türkiye Geneli",
       "education_level": "lisans",
+      "education_levels": [
+        "lisans"
+      ],
       "score_type": "P3",
       "min_score": 76.2,
       "max_score": 84.5,
@@ -691,6 +824,7 @@
         "4459"
       ],
       "required_cert_codes": [],
+      "special_conditions": [],
       "min_yds_level": null,
       "max_age": 35,
       "notes": "İl Nüfus ve Valilikler 4/B büro alımı."
@@ -703,15 +837,20 @@
       "title": "Sözleşmeli Bilişim / Programcı",
       "city": "Ankara",
       "education_level": "lisans",
+      "education_levels": [
+        "lisans"
+      ],
       "score_type": "P3",
       "min_score": 74.0,
       "max_score": 86.0,
       "quota": 30,
       "required_dept_codes": [
         "4531",
-        "4611"
+        "4611",
+        "4502"
       ],
       "required_cert_codes": [],
+      "special_conditions": [],
       "min_yds_level": "C",
       "max_age": null,
       "notes": "KPSS P3 (%70) + YDS (%30) sıralaması (7103)."
@@ -724,6 +863,9 @@
       "title": "Uzman Yardımcısı / Araştırmacı",
       "city": "Kocaeli",
       "education_level": "lisans",
+      "education_levels": [
+        "lisans"
+      ],
       "score_type": "P3",
       "min_score": 81.0,
       "max_score": 90.0,
@@ -735,6 +877,7 @@
         "4689"
       ],
       "required_cert_codes": [],
+      "special_conditions": [],
       "min_yds_level": "B",
       "max_age": 35,
       "notes": "YDS B (80+) ve proje değerlendirmesi."
@@ -747,6 +890,9 @@
       "title": "Büro Personeli (4/B)",
       "city": "Anadolu İlleri",
       "education_level": "lisans",
+      "education_levels": [
+        "lisans"
+      ],
       "score_type": "P3",
       "min_score": 77.15,
       "max_score": 83.2,
@@ -757,6 +903,7 @@
       "required_cert_codes": [
         "6225"
       ],
+      "special_conditions": [],
       "min_yds_level": null,
       "max_age": 35,
       "notes": "Mülakatsız KPSS puan üstünlüğü + 6225 sertifika."
@@ -769,6 +916,9 @@
       "title": "Memur (Ön Lisans)",
       "city": "İstanbul",
       "education_level": "onlisans",
+      "education_levels": [
+        "onlisans"
+      ],
       "score_type": "P93",
       "min_score": 83.4,
       "max_score": 88.9,
@@ -779,6 +929,7 @@
         "3225"
       ],
       "required_cert_codes": [],
+      "special_conditions": [],
       "min_yds_level": null,
       "max_age": null,
       "notes": "3001 her önlisans ve İİBF önlisans."
@@ -791,6 +942,9 @@
       "title": "Veri Hazırlama ve Kontrol İşletmeni (VHKİ)",
       "city": "Bursa",
       "education_level": "onlisans",
+      "education_levels": [
+        "onlisans"
+      ],
       "score_type": "P93",
       "min_score": 84.1,
       "max_score": 88.5,
@@ -803,6 +957,7 @@
       "required_cert_codes": [
         "6225"
       ],
+      "special_conditions": [],
       "min_yds_level": null,
       "max_age": null,
       "notes": "3001 + 6225 Bilgisayar Sertifikası zorunlu."
@@ -815,6 +970,9 @@
       "title": "VHKİ (Ön Lisans)",
       "city": "Ankara",
       "education_level": "onlisans",
+      "education_levels": [
+        "onlisans"
+      ],
       "score_type": "P93",
       "min_score": 82.8,
       "max_score": 87.9,
@@ -828,6 +986,7 @@
       "required_cert_codes": [
         "6225"
       ],
+      "special_conditions": [],
       "min_yds_level": null,
       "max_age": null,
       "notes": "Muhasebe, Büro Yönetimi, İşletme + 6225."
@@ -840,6 +999,9 @@
       "title": "Tekniker (Harita / Tapu Kadastro)",
       "city": "Kocaeli",
       "education_level": "onlisans",
+      "education_levels": [
+        "onlisans"
+      ],
       "score_type": "P93",
       "min_score": 77.6,
       "max_score": 84.1,
@@ -849,6 +1011,7 @@
         "3331"
       ],
       "required_cert_codes": [],
+      "special_conditions": [],
       "min_yds_level": null,
       "max_age": null,
       "notes": "Tapu ve Kadastro önlisans bölüm avantajı."
@@ -861,6 +1024,9 @@
       "title": "Tekniker (Bilgisayar / Elektrik / İnşaat)",
       "city": "Samsun",
       "education_level": "onlisans",
+      "education_levels": [
+        "onlisans"
+      ],
       "score_type": "P93",
       "min_score": 81.2,
       "max_score": 86.4,
@@ -873,6 +1039,7 @@
       "required_cert_codes": [
         "6519"
       ],
+      "special_conditions": [],
       "min_yds_level": null,
       "max_age": null,
       "notes": "Teknikerlik + B sınıfı ehliyet."
@@ -885,6 +1052,9 @@
       "title": "Tekniker (Makine / Elektrik / İnşaat)",
       "city": "Erzurum",
       "education_level": "onlisans",
+      "education_levels": [
+        "onlisans"
+      ],
       "score_type": "P93",
       "min_score": 79.4,
       "max_score": 85.0,
@@ -895,6 +1065,7 @@
         "3331"
       ],
       "required_cert_codes": [],
+      "special_conditions": [],
       "min_yds_level": null,
       "max_age": null,
       "notes": "Bölge müdürlükleri tekniker kadroları."
@@ -907,6 +1078,9 @@
       "title": "Memur / İcra / Şoför",
       "city": "Antalya",
       "education_level": "onlisans",
+      "education_levels": [
+        "onlisans"
+      ],
       "score_type": "P93",
       "min_score": 81.9,
       "max_score": 86.7,
@@ -917,6 +1091,7 @@
       "required_cert_codes": [
         "6225"
       ],
+      "special_conditions": [],
       "min_yds_level": null,
       "max_age": null,
       "notes": "Adalet MYO + 6225."
@@ -929,6 +1104,9 @@
       "title": "Şoför / Ulaştırma Memuru",
       "city": "İzmir",
       "education_level": "onlisans",
+      "education_levels": [
+        "onlisans"
+      ],
       "score_type": "P93",
       "min_score": 77.3,
       "max_score": 83.1,
@@ -941,6 +1119,7 @@
         "6519",
         "6555"
       ],
+      "special_conditions": [],
       "min_yds_level": null,
       "max_age": null,
       "notes": "B ehliyet + SRC2/SRC4 (6555) şartı."
@@ -953,6 +1132,9 @@
       "title": "Gişe ve Büro Görevlisi / Memur",
       "city": "Konya",
       "education_level": "onlisans",
+      "education_levels": [
+        "onlisans"
+      ],
       "score_type": "P93",
       "min_score": 84.8,
       "max_score": 90.2,
@@ -963,6 +1145,7 @@
         "3411"
       ],
       "required_cert_codes": [],
+      "special_conditions": [],
       "min_yds_level": null,
       "max_age": null,
       "notes": "KİT kadrosu, yüksek tercih oranı."
@@ -975,6 +1158,9 @@
       "title": "İlk ve Acil Yardım Teknikeri (Paramedik)",
       "city": "İstanbul",
       "education_level": "onlisans",
+      "education_levels": [
+        "onlisans"
+      ],
       "score_type": "P93",
       "min_score": 78.6,
       "max_score": 84.9,
@@ -983,6 +1169,7 @@
         "3011"
       ],
       "required_cert_codes": [],
+      "special_conditions": [],
       "min_yds_level": null,
       "max_age": null,
       "notes": "Paramedik önlisans bölümü."
@@ -995,6 +1182,9 @@
       "title": "Tıbbi Dokümantasyon ve Sekreter",
       "city": "Ankara",
       "education_level": "onlisans",
+      "education_levels": [
+        "onlisans"
+      ],
       "score_type": "P93",
       "min_score": 79.4,
       "max_score": 85.6,
@@ -1003,6 +1193,7 @@
         "3021"
       ],
       "required_cert_codes": [],
+      "special_conditions": [],
       "min_yds_level": null,
       "max_age": null,
       "notes": "Yüksek kontenjanlı merkezi TDS ataması."
@@ -1012,20 +1203,29 @@
       "period": "KPSS 2025/2",
       "placement_type": "merkezi",
       "institution": "T.C. Sağlık Bakanlığı",
-      "title": "Tıbbi Görüntüleme / Anestezi / Laboratuvar",
+      "title": "Tıbbi Görüntüleme / Anestezi / Laboratuvar / Diyaliz",
       "city": "Adana",
       "education_level": "onlisans",
+      "education_levels": [
+        "onlisans"
+      ],
       "score_type": "P93",
       "min_score": 81.5,
       "max_score": 86.8,
       "quota": 420,
       "required_dept_codes": [
-        "3007",
+        "3009",
         "3017",
         "3047",
-        "3053"
+        "3053",
+        "3027",
+        "3037",
+        "3023",
+        "3007",
+        "3039"
       ],
       "required_cert_codes": [],
+      "special_conditions": [],
       "min_yds_level": null,
       "max_age": null,
       "notes": "Sağlık teknikeri kadroları."
@@ -1038,6 +1238,9 @@
       "title": "Koruma ve Güvenlik Görevlisi",
       "city": "Kayseri",
       "education_level": "onlisans",
+      "education_levels": [
+        "onlisans"
+      ],
       "score_type": "P93",
       "min_score": 73.9,
       "max_score": 80.4,
@@ -1049,6 +1252,7 @@
       "required_cert_codes": [
         "6217"
       ],
+      "special_conditions": [],
       "min_yds_level": null,
       "max_age": 35,
       "notes": "3001 tüm önlisanslar + ÖGG Kimlik Kartı (6217)."
@@ -1061,6 +1265,9 @@
       "title": "Bilgisayar İşletmeni",
       "city": "Eskişehir",
       "education_level": "onlisans",
+      "education_levels": [
+        "onlisans"
+      ],
       "score_type": "P93",
       "min_score": 81.8,
       "max_score": 86.2,
@@ -1072,6 +1279,7 @@
       "required_cert_codes": [
         "6225"
       ],
+      "special_conditions": [],
       "min_yds_level": null,
       "max_age": null,
       "notes": "3001 + 6225 veya 3249 Bilgisayar Programcılığı."
@@ -1084,6 +1292,9 @@
       "title": "Arama ve Kurtarma Teknikeri",
       "city": "Muğla",
       "education_level": "onlisans",
+      "education_levels": [
+        "onlisans"
+      ],
       "score_type": "P93",
       "min_score": 71.2,
       "max_score": 78.9,
@@ -1094,6 +1305,7 @@
       "required_cert_codes": [
         "6519"
       ],
+      "special_conditions": [],
       "min_yds_level": null,
       "max_age": 30,
       "notes": "3005 mezuniyeti + B ehliyet + 30 yaş."
@@ -1106,6 +1318,9 @@
       "title": "İnfaz ve Koruma Memuru (İKM - Ön Lisans)",
       "city": "Türkiye Geneli",
       "education_level": "onlisans",
+      "education_levels": [
+        "onlisans"
+      ],
       "score_type": "P93",
       "min_score": 70.8,
       "max_score": 78.4,
@@ -1115,6 +1330,7 @@
         "3003"
       ],
       "required_cert_codes": [],
+      "special_conditions": [],
       "min_yds_level": null,
       "max_age": 30,
       "notes": "KPSS 70+ ve 30 yaş şartı."
@@ -1127,6 +1343,9 @@
       "title": "Zabıt Katibi (4/B - Ön Lisans)",
       "city": "Türkiye Geneli",
       "education_level": "onlisans",
+      "education_levels": [
+        "onlisans"
+      ],
       "score_type": "P93",
       "min_score": 71.3,
       "max_score": 79.9,
@@ -1139,6 +1358,7 @@
       "required_cert_codes": [
         "6506"
       ],
+      "special_conditions": [],
       "min_yds_level": null,
       "max_age": null,
       "notes": "70 barajı + klavye uygulama sınavı (6506)."
@@ -1151,6 +1371,9 @@
       "title": "Zabıta Memuru (Ön Lisans)",
       "city": "Bursa",
       "education_level": "onlisans",
+      "education_levels": [
+        "onlisans"
+      ],
       "score_type": "P93",
       "min_score": 72.1,
       "max_score": 80.3,
@@ -1162,6 +1385,7 @@
       "required_cert_codes": [
         "6519"
       ],
+      "special_conditions": [],
       "min_yds_level": null,
       "max_age": 30,
       "notes": "B sınıfı ehliyet (6519) + boy/kilo + 30 yaş."
@@ -1174,6 +1398,9 @@
       "title": "İtfaiye Eri (Ön Lisans)",
       "city": "İzmir",
       "education_level": "onlisans",
+      "education_levels": [
+        "onlisans"
+      ],
       "score_type": "P93",
       "min_score": 66.5,
       "max_score": 76.2,
@@ -1185,6 +1412,7 @@
       "required_cert_codes": [
         "6551"
       ],
+      "special_conditions": [],
       "min_yds_level": null,
       "max_age": 30,
       "notes": "3005 İtfaiyecilik mezunu veya 3001 + C sınıfı ehliyet (6551)."
@@ -1197,6 +1425,9 @@
       "title": "Koruma ve Güvenlik Görevlisi (4/B)",
       "city": "Ankara",
       "education_level": "onlisans",
+      "education_levels": [
+        "onlisans"
+      ],
       "score_type": "P93",
       "min_score": 68.4,
       "max_score": 77.1,
@@ -1208,6 +1439,7 @@
       "required_cert_codes": [
         "6217"
       ],
+      "special_conditions": [],
       "min_yds_level": null,
       "max_age": 35,
       "notes": "60/65+ KPSS + ÖGG kimliği (6217) ile yüksek yerleşme şansı."
@@ -1220,6 +1452,9 @@
       "title": "Destek Personeli — Şoför",
       "city": "Türkiye Geneli",
       "education_level": "onlisans",
+      "education_levels": [
+        "onlisans"
+      ],
       "score_type": "P93",
       "min_score": 69.2,
       "max_score": 76.8,
@@ -1231,6 +1466,7 @@
         "6519",
         "6555"
       ],
+      "special_conditions": [],
       "min_yds_level": null,
       "max_age": 35,
       "notes": "B/C/D ehliyet + SRC2/4 şartlı mülakatsız 4/B."
@@ -1243,6 +1479,9 @@
       "title": "Büro Personeli (Mülakatsız 4/B)",
       "city": "Türkiye Geneli",
       "education_level": "onlisans",
+      "education_levels": [
+        "onlisans"
+      ],
       "score_type": "P93",
       "min_score": 76.9,
       "max_score": 83.4,
@@ -1255,6 +1494,7 @@
       "required_cert_codes": [
         "6225"
       ],
+      "special_conditions": [],
       "min_yds_level": null,
       "max_age": 35,
       "notes": "6225 Bilgisayar Sertifikalı üniversite 4/B alımları."
@@ -1267,6 +1507,9 @@
       "title": "Destek Personeli (Temizlik / Bakım - 4/B)",
       "city": "Türkiye Geneli",
       "education_level": "onlisans",
+      "education_levels": [
+        "onlisans"
+      ],
       "score_type": "P93",
       "min_score": 67.1,
       "max_score": 75.5,
@@ -1275,6 +1518,7 @@
         "3001"
       ],
       "required_cert_codes": [],
+      "special_conditions": [],
       "min_yds_level": null,
       "max_age": 35,
       "notes": "Sertifikasız mülakatsız taban puanla 4/B destek."
@@ -1287,6 +1531,9 @@
       "title": "Büro Personeli / Çocuk Gelişimi",
       "city": "Türkiye Geneli",
       "education_level": "onlisans",
+      "education_levels": [
+        "onlisans"
+      ],
       "score_type": "P93",
       "min_score": 75.4,
       "max_score": 82.9,
@@ -1297,6 +1544,7 @@
         "3249"
       ],
       "required_cert_codes": [],
+      "special_conditions": [],
       "min_yds_level": null,
       "max_age": null,
       "notes": "Özel eğitim ve rehberlik destek merkezleri."
@@ -1309,6 +1557,9 @@
       "title": "İş ve Meslek Danışmanı / Büro",
       "city": "Türkiye Geneli",
       "education_level": "onlisans",
+      "education_levels": [
+        "onlisans"
+      ],
       "score_type": "P93",
       "min_score": 77.8,
       "max_score": 84.1,
@@ -1322,6 +1573,7 @@
       "required_cert_codes": [
         "6225"
       ],
+      "special_conditions": [],
       "min_yds_level": null,
       "max_age": null,
       "notes": "Sosyal güvenlik ve istihdam bürosu."
@@ -1334,6 +1586,9 @@
       "title": "Şoför (Ortaöğretim)",
       "city": "İstanbul",
       "education_level": "ortaogretim",
+      "education_levels": [
+        "ortaogretim"
+      ],
       "score_type": "P94",
       "min_score": 77.4,
       "max_score": 83.9,
@@ -1345,6 +1600,7 @@
         "6519",
         "6555"
       ],
+      "special_conditions": [],
       "min_yds_level": null,
       "max_age": null,
       "notes": "2001 Lise + B/C ehliyet + SRC2/SRC4 (6555)."
@@ -1357,6 +1613,9 @@
       "title": "Hizmetli (Yardımcı Hizmetler Sınıfı)",
       "city": "Ankara",
       "education_level": "ortaogretim",
+      "education_levels": [
+        "ortaogretim"
+      ],
       "score_type": "P94",
       "min_score": 86.2,
       "max_score": 91.8,
@@ -1365,6 +1624,7 @@
         "2001"
       ],
       "required_cert_codes": [],
+      "special_conditions": [],
       "min_yds_level": null,
       "max_age": null,
       "notes": "2001 genel lise merkezi hizmetli tabanı yüksektir."
@@ -1377,6 +1637,9 @@
       "title": "Teknisyen (Elektrik / Makine / İnşaat)",
       "city": "Sivas",
       "education_level": "ortaogretim",
+      "education_levels": [
+        "ortaogretim"
+      ],
       "score_type": "P94",
       "min_score": 76.5,
       "max_score": 82.9,
@@ -1387,6 +1650,7 @@
         "2055"
       ],
       "required_cert_codes": [],
+      "special_conditions": [],
       "min_yds_level": null,
       "max_age": null,
       "notes": "Meslek lisesi alan kodu avantajıyla 76'ya düşer."
@@ -1399,6 +1663,9 @@
       "title": "Teknisyen / Memur (Lise)",
       "city": "Kastamonu",
       "education_level": "ortaogretim",
+      "education_levels": [
+        "ortaogretim"
+      ],
       "score_type": "P94",
       "min_score": 78.1,
       "max_score": 84.0,
@@ -1410,6 +1677,7 @@
       "required_cert_codes": [
         "6519"
       ],
+      "special_conditions": [],
       "min_yds_level": null,
       "max_age": null,
       "notes": "Motorlu araçlar + B sınıfı ehliyet."
@@ -1422,6 +1690,9 @@
       "title": "Teknisyen (Bilişim / Tesisat)",
       "city": "İzmir",
       "education_level": "ortaogretim",
+      "education_levels": [
+        "ortaogretim"
+      ],
       "score_type": "P94",
       "min_score": 79.3,
       "max_score": 85.4,
@@ -1431,6 +1702,7 @@
         "2061"
       ],
       "required_cert_codes": [],
+      "special_conditions": [],
       "min_yds_level": null,
       "max_age": null,
       "notes": "Bilişim ve tesisat meslek lisesi."
@@ -1443,6 +1715,9 @@
       "title": "Sağlık Teknisyeni (ATT / Hemşire Yrd.)",
       "city": "Türkiye Geneli",
       "education_level": "ortaogretim",
+      "education_levels": [
+        "ortaogretim"
+      ],
       "score_type": "P94",
       "min_score": 80.1,
       "max_score": 86.5,
@@ -1452,6 +1727,7 @@
         "2085"
       ],
       "required_cert_codes": [],
+      "special_conditions": [],
       "min_yds_level": null,
       "max_age": null,
       "notes": "Sağlık Meslek Lisesi mezunları."
@@ -1464,6 +1740,9 @@
       "title": "Koruma ve Güvenlik Görevlisi (Lise)",
       "city": "Bursa",
       "education_level": "ortaogretim",
+      "education_levels": [
+        "ortaogretim"
+      ],
       "score_type": "P94",
       "min_score": 74.6,
       "max_score": 81.2,
@@ -1474,6 +1753,7 @@
       "required_cert_codes": [
         "6217"
       ],
+      "special_conditions": [],
       "min_yds_level": null,
       "max_age": 35,
       "notes": "2001 + ÖGG Kimlik Kartı (6217) puanı 10+ puan düşürür."
@@ -1486,6 +1766,9 @@
       "title": "İnfaz ve Koruma Memuru (İKM - Lise)",
       "city": "Türkiye Geneli",
       "education_level": "ortaogretim",
+      "education_levels": [
+        "ortaogretim"
+      ],
       "score_type": "P94",
       "min_score": 71.4,
       "max_score": 78.9,
@@ -1494,6 +1777,7 @@
         "2001"
       ],
       "required_cert_codes": [],
+      "special_conditions": [],
       "min_yds_level": null,
       "max_age": 30,
       "notes": "En yoğun lise 4/B/memur kapısı (30 yaş + boy/kilo)."
@@ -1506,6 +1790,9 @@
       "title": "Zabıt Katibi / Mübaşir (4/B - Lise)",
       "city": "Türkiye Geneli",
       "education_level": "ortaogretim",
+      "education_levels": [
+        "ortaogretim"
+      ],
       "score_type": "P94",
       "min_score": 72.0,
       "max_score": 81.0,
@@ -1516,6 +1803,7 @@
       "required_cert_codes": [
         "6506"
       ],
+      "special_conditions": [],
       "min_yds_level": null,
       "max_age": null,
       "notes": "70 barajı + klavye sınavı (6506)."
@@ -1528,6 +1816,9 @@
       "title": "Destek Personeli — Temizlik / Bahçıvan (4/B)",
       "city": "Türkiye Geneli",
       "education_level": "ortaogretim",
+      "education_levels": [
+        "ortaogretim"
+      ],
       "score_type": "P94",
       "min_score": 66.8,
       "max_score": 74.9,
@@ -1536,6 +1827,7 @@
         "2001"
       ],
       "required_cert_codes": [],
+      "special_conditions": [],
       "min_yds_level": null,
       "max_age": 35,
       "notes": "Lise puanı 65–74 arası adaylar için yüksek şanslı 4/B."
@@ -1548,6 +1840,9 @@
       "title": "Destek Personeli — Aşçı / Mutfak (4/B)",
       "city": "Türkiye Geneli",
       "education_level": "ortaogretim",
+      "education_levels": [
+        "ortaogretim"
+      ],
       "score_type": "P94",
       "min_score": 61.5,
       "max_score": 71.2,
@@ -1559,6 +1854,7 @@
       "required_cert_codes": [
         "6229"
       ],
+      "special_conditions": [],
       "min_yds_level": null,
       "max_age": 35,
       "notes": "6229 Hijyen / Aşçılık belgesiyle 61 puana kadar atama!"
@@ -1571,6 +1867,9 @@
       "title": "Koruma ve Güvenlik Görevlisi (4/B - Lise)",
       "city": "Türkiye Geneli",
       "education_level": "ortaogretim",
+      "education_levels": [
+        "ortaogretim"
+      ],
       "score_type": "P94",
       "min_score": 65.9,
       "max_score": 74.5,
@@ -1581,6 +1880,7 @@
       "required_cert_codes": [
         "6217"
       ],
+      "special_conditions": [],
       "min_yds_level": null,
       "max_age": 35,
       "notes": "Silahlı/Silahsız ÖGG (6217) ile 65+ P94 puanlı yoğun alım."
@@ -1593,6 +1893,9 @@
       "title": "İtfaiye Eri (Lise)",
       "city": "Kocaeli",
       "education_level": "ortaogretim",
+      "education_levels": [
+        "ortaogretim"
+      ],
       "score_type": "P94",
       "min_score": 64.2,
       "max_score": 73.8,
@@ -1603,6 +1906,7 @@
       "required_cert_codes": [
         "6551"
       ],
+      "special_conditions": [],
       "min_yds_level": null,
       "max_age": 30,
       "notes": "C sınıfı ehliyet (6551) + 30 yaş + spor mülakatı."
@@ -1615,6 +1919,9 @@
       "title": "Kaloriferci / Sıhhi Tesisat / Teknik Destek",
       "city": "Türkiye Geneli",
       "education_level": "ortaogretim",
+      "education_levels": [
+        "ortaogretim"
+      ],
       "score_type": "P94",
       "min_score": 62.1,
       "max_score": 71.8,
@@ -1626,6 +1933,7 @@
       "required_cert_codes": [
         "6341"
       ],
+      "special_conditions": [],
       "min_yds_level": null,
       "max_age": 35,
       "notes": "MYK Kaloriferci/Teknik belgesi (6341) ile düşük KPSS ile alım."
@@ -1638,6 +1946,9 @@
       "title": "Hasta ve Yaşlı Bakım / Temizlik (4/B)",
       "city": "İstanbul",
       "education_level": "ortaogretim",
+      "education_levels": [
+        "ortaogretim"
+      ],
       "score_type": "P94",
       "min_score": 68.3,
       "max_score": 75.1,
@@ -1647,6 +1958,7 @@
         "2035"
       ],
       "required_cert_codes": [],
+      "special_conditions": [],
       "min_yds_level": null,
       "max_age": null,
       "notes": "Hastane destek kadroları."
@@ -1659,6 +1971,9 @@
       "title": "Şoför (Destek Personeli - 4/B)",
       "city": "Türkiye Geneli",
       "education_level": "ortaogretim",
+      "education_levels": [
+        "ortaogretim"
+      ],
       "score_type": "P94",
       "min_score": 67.5,
       "max_score": 75.4,
@@ -1670,6 +1985,7 @@
         "6519",
         "6555"
       ],
+      "special_conditions": [],
       "min_yds_level": null,
       "max_age": 35,
       "notes": "B/D ehliyet + SRC2/4 ile P94 67–75 bandında alım."
@@ -1682,6 +1998,9 @@
       "title": "Bilgisayar / Büro Destek",
       "city": "Türkiye Geneli",
       "education_level": "ortaogretim",
+      "education_levels": [
+        "ortaogretim"
+      ],
       "score_type": "P94",
       "min_score": 78.9,
       "max_score": 84.5,
@@ -1694,6 +2013,7 @@
       "required_cert_codes": [
         "6225"
       ],
+      "special_conditions": [],
       "min_yds_level": null,
       "max_age": null,
       "notes": "Meslek lisesi + 6225 sertifika."
@@ -1706,6 +2026,12 @@
       "title": "Sürekli İşçi — Temizlik Görevlisi (Noter Kurası)",
       "city": "Türkiye Geneli",
       "education_level": "ortaogretim",
+      "education_levels": [
+        "ilkogretim",
+        "ortaogretim",
+        "onlisans",
+        "lisans"
+      ],
       "score_type": "KPSS_SIZ",
       "min_score": 0.0,
       "max_score": 0.0,
@@ -1714,6 +2040,7 @@
         "2001"
       ],
       "required_cert_codes": [],
+      "special_conditions": [],
       "min_yds_level": null,
       "max_age": 40,
       "notes": "KPSS şartı yoktur; İŞKUR üzerinden noter kurasıyla atanır."
@@ -1726,6 +2053,11 @@
       "title": "Sürekli İşçi — Güvenlik Görevlisi (Silahsız)",
       "city": "Türkiye Geneli",
       "education_level": "ortaogretim",
+      "education_levels": [
+        "ortaogretim",
+        "onlisans",
+        "lisans"
+      ],
       "score_type": "KPSS_SIZ",
       "min_score": 0.0,
       "max_score": 0.0,
@@ -1736,6 +2068,7 @@
       "required_cert_codes": [
         "6217"
       ],
+      "special_conditions": [],
       "min_yds_level": null,
       "max_age": 40,
       "notes": "KPSS şartı yoktur; sadece 6217 ÖGG Kimlik Kartı + noter kurası."
@@ -1748,6 +2081,11 @@
       "title": "Sürekli İşçi — Klinik Destek Elemanı / Bilgisayar",
       "city": "Türkiye Geneli",
       "education_level": "ortaogretim",
+      "education_levels": [
+        "ortaogretim",
+        "onlisans",
+        "lisans"
+      ],
       "score_type": "KPSS_SIZ",
       "min_score": 0.0,
       "max_score": 0.0,
@@ -1759,6 +2097,7 @@
       "required_cert_codes": [
         "6225"
       ],
+      "special_conditions": [],
       "min_yds_level": null,
       "max_age": 40,
       "notes": "KPSS'siz kura; bilgisayar/hasta bakım sertifikalı."
@@ -1771,6 +2110,12 @@
       "title": "Geçici / Daimi İşçi — Orman İşçisi & Arazöz Şoförü",
       "city": "Türkiye Geneli",
       "education_level": "ortaogretim",
+      "education_levels": [
+        "ilkogretim",
+        "ortaogretim",
+        "onlisans",
+        "lisans"
+      ],
       "score_type": "KPSS_SIZ",
       "min_score": 0.0,
       "max_score": 0.0,
@@ -1782,6 +2127,7 @@
         "6551",
         "6555"
       ],
+      "special_conditions": [],
       "min_yds_level": null,
       "max_age": 35,
       "notes": "Arazöz şoförlüğü için C sınıfı ehliyet + SRC; düz işçi için belge gerekmez."
@@ -1794,6 +2140,12 @@
       "title": "Sürekli İşçi — İş Makinesi Operatörü",
       "city": "Türkiye Geneli",
       "education_level": "ortaogretim",
+      "education_levels": [
+        "ilkogretim",
+        "ortaogretim",
+        "onlisans",
+        "lisans"
+      ],
       "score_type": "KPSS_SIZ",
       "min_score": 0.0,
       "max_score": 0.0,
@@ -1804,6 +2156,7 @@
       "required_cert_codes": [
         "6514"
       ],
+      "special_conditions": [],
       "min_yds_level": null,
       "max_age": 40,
       "notes": "KPSS'siz kura/sözlü; G sınıfı operatör belgesi (6514) zorunlu."
@@ -1816,6 +2169,11 @@
       "title": "Sürekli İşçi — Ekskavatör / Bakım / Sondaj",
       "city": "Türkiye Geneli",
       "education_level": "ortaogretim",
+      "education_levels": [
+        "ortaogretim",
+        "onlisans",
+        "lisans"
+      ],
       "score_type": "KPSS_SIZ",
       "min_score": 0.0,
       "max_score": 0.0,
@@ -1829,6 +2187,7 @@
         "6514",
         "6341"
       ],
+      "special_conditions": [],
       "min_yds_level": null,
       "max_age": 40,
       "notes": "6514 İş Makinesi veya 6341 MYK belgesi."
@@ -1841,6 +2200,12 @@
       "title": "Okul Güvenliği & Temizlik Personeli",
       "city": "Türkiye Geneli",
       "education_level": "ortaogretim",
+      "education_levels": [
+        "ilkogretim",
+        "ortaogretim",
+        "onlisans",
+        "lisans"
+      ],
       "score_type": "KPSS_SIZ",
       "min_score": 0.0,
       "max_score": 0.0,
@@ -1849,6 +2214,7 @@
         "2001"
       ],
       "required_cert_codes": [],
+      "special_conditions": [],
       "min_yds_level": null,
       "max_age": null,
       "notes": "KPSS şartı olmadan İŞKUR İşgücü Uyum Programı / daimi kadro."
@@ -1860,16 +2226,24 @@
       "institution": "İl Özel İdareleri & Belediyeler",
       "title": "Şirket / Daimi İşçi — Beden İşçisi & Büro",
       "city": "Türkiye Geneli",
-      "education_level": "onlisans",
+      "education_level": "ortaogretim",
+      "education_levels": [
+        "ilkogretim",
+        "ortaogretim",
+        "onlisans",
+        "lisans"
+      ],
       "score_type": "KPSS_SIZ",
       "min_score": 0.0,
       "max_score": 0.0,
       "quota": 3800,
       "required_dept_codes": [
         "2001",
-        "3001"
+        "3001",
+        "4001"
       ],
       "required_cert_codes": [],
+      "special_conditions": [],
       "min_yds_level": null,
       "max_age": null,
       "notes": "KPSS'siz belediye iştirak alımları (ikamet şartlı)."
@@ -1882,6 +2256,11 @@
       "title": "Sürekli İşçi — Cankurtaran / Mekaniker / Aşçı",
       "city": "Türkiye Geneli",
       "education_level": "ortaogretim",
+      "education_levels": [
+        "ortaogretim",
+        "onlisans",
+        "lisans"
+      ],
       "score_type": "KPSS_SIZ",
       "min_score": 0.0,
       "max_score": 0.0,
@@ -1894,6 +2273,7 @@
         "6229",
         "6325"
       ],
+      "special_conditions": [],
       "min_yds_level": null,
       "max_age": 35,
       "notes": "6229 veya 6325 belge şartlı İŞKUR alımı."
@@ -1905,7 +2285,11 @@
       "institution": "Makine ve Kimya Endüstrisi (MKE) / TCDD",
       "title": "İşçi — Makine / Elektrik Bakım Onarım",
       "city": "Kırıkkale",
-      "education_level": "onlisans",
+      "education_level": "ortaogretim",
+      "education_levels": [
+        "ortaogretim",
+        "onlisans"
+      ],
       "score_type": "KPSS_SIZ",
       "min_score": 0.0,
       "max_score": 0.0,
@@ -1919,6 +2303,7 @@
       "required_cert_codes": [
         "6341"
       ],
+      "special_conditions": [],
       "min_yds_level": null,
       "max_age": 35,
       "notes": "KİT sürekli işçi (MYK belgesi 6341 veya meslek mezuniyeti)."
@@ -1931,6 +2316,11 @@
       "title": "Otobüs Şoförü (KPSS'siz)",
       "city": "İstanbul",
       "education_level": "ortaogretim",
+      "education_levels": [
+        "ortaogretim",
+        "onlisans",
+        "lisans"
+      ],
       "score_type": "KPSS_SIZ",
       "min_score": 0.0,
       "max_score": 0.0,
@@ -1939,12 +2329,14 @@
         "2001"
       ],
       "required_cert_codes": [
-        "6551",
-        "6555"
+        "6552",
+        "6555",
+        "6556"
       ],
+      "special_conditions": [],
       "min_yds_level": null,
       "max_age": 40,
-      "notes": "D sınıfı ehliyet (6551) + SRC-2/Psikoteknik (6555)."
+      "notes": "D sınıfı ehliyet (6552) + SRC-2 (6555) + Psikoteknik (6556)."
     },
     {
       "id": "hp-089",
@@ -1954,6 +2346,11 @@
       "title": "Hasta Bakımı & Teknik Hizmetler İşçisi",
       "city": "Ankara",
       "education_level": "ortaogretim",
+      "education_levels": [
+        "ortaogretim",
+        "onlisans",
+        "lisans"
+      ],
       "score_type": "KPSS_SIZ",
       "min_score": 0.0,
       "max_score": 0.0,
@@ -1965,6 +2362,7 @@
       "required_cert_codes": [
         "6229"
       ],
+      "special_conditions": [],
       "min_yds_level": null,
       "max_age": 35,
       "notes": "KPSS'siz noter kurası + hijyen/hasta bakım."
@@ -1977,17 +2375,22 @@
       "title": "VHKİ / Bilgisayar İşletmeni (Sertifikasız Bilişim)",
       "city": "İstanbul",
       "education_level": "lisans",
+      "education_levels": [
+        "lisans"
+      ],
       "score_type": "P3",
       "min_score": 82.6,
       "max_score": 87.9,
       "quota": 20,
       "required_dept_codes": [
         "4531",
-        "4431"
+        "4431",
+        "4502"
       ],
       "required_cert_codes": [
         "6225"
       ],
+      "special_conditions": [],
       "min_yds_level": null,
       "max_age": null,
       "notes": "6225 belgesi veya örgün bilgisayar dersi zorunlu."
@@ -2000,6 +2403,9 @@
       "title": "Kütüphaneci / Müze / Koruma Güvenlik (4/B)",
       "city": "Türkiye Geneli",
       "education_level": "lisans",
+      "education_levels": [
+        "lisans"
+      ],
       "score_type": "P3",
       "min_score": 74.2,
       "max_score": 81.9,
@@ -2007,11 +2413,14 @@
       "required_dept_codes": [
         "4001",
         "4197",
-        "4131"
+        "4131",
+        "4125",
+        "4127"
       ],
       "required_cert_codes": [
         "6217"
       ],
+      "special_conditions": [],
       "min_yds_level": null,
       "max_age": 35,
       "notes": "Güvenlik kadrolarında 6217 ÖGG şartı."
@@ -2024,6 +2433,9 @@
       "title": "Tahsildar / Veznedar / Memur",
       "city": "Antalya",
       "education_level": "onlisans",
+      "education_levels": [
+        "onlisans"
+      ],
       "score_type": "P93",
       "min_score": 80.5,
       "max_score": 85.4,
@@ -2035,6 +2447,7 @@
       "required_cert_codes": [
         "6225"
       ],
+      "special_conditions": [],
       "min_yds_level": null,
       "max_age": null,
       "notes": "3173/3225 + 6225 Bilgisayar Sertifikası."

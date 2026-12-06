@@ -296,13 +296,28 @@ def render_page_shell(
           }}),
           keepalive: true
         }}).catch(function(){{}});
-        fetch('https://lxffirosgbrfptnbjvdg.supabase.co/rest/v1/site_feature_flags?key=eq.career_robot&select=value', {{
+        fetch('https://lxffirosgbrfptnbjvdg.supabase.co/rest/v1/rpc/rpc_public_get_career_robot_flag', {{
+          method: 'POST',
           headers: {{
             'apikey': 'sb_publishable_VHW7Sg89AM9NV6DqOHLTzQ_BMO4BBV9',
-            'Authorization': 'Bearer sb_publishable_VHW7Sg89AM9NV6DqOHLTzQ_BMO4BBV9'
-          }}
-        }}).then(function(r){{ return r.ok ? r.json() : []; }}).then(function(rows){{
-          var on = Boolean(rows && rows.length && rows[0].value && rows[0].value.enabled);
+            'Authorization': 'Bearer sb_publishable_VHW7Sg89AM9NV6DqOHLTzQ_BMO4BBV9',
+            'Content-Type': 'application/json'
+          }},
+          body: '{{}}',
+          cache: 'no-store'
+        }}).then(function(r){{
+          if (r.ok) return r.json();
+          return fetch('https://lxffirosgbrfptnbjvdg.supabase.co/rest/v1/site_feature_flags?key=eq.career_robot&select=value', {{
+            headers: {{
+              'apikey': 'sb_publishable_VHW7Sg89AM9NV6DqOHLTzQ_BMO4BBV9',
+              'Authorization': 'Bearer sb_publishable_VHW7Sg89AM9NV6DqOHLTzQ_BMO4BBV9'
+            }},
+            cache: 'no-store'
+          }}).then(function(fr){{ return fr.ok ? fr.json() : []; }});
+        }}).then(function(data){{
+          var on = Array.isArray(data)
+            ? Boolean(data.length && data[0].value && data[0].value.enabled)
+            : Boolean(data && data.enabled);
           document.querySelectorAll('[data-career-robot-entry="1"]').forEach(function(el){{ el.style.display = on ? '' : 'none'; }});
           document.querySelectorAll('[data-career-robot-fallback="1"]').forEach(function(el){{ el.style.display = on ? 'none' : ''; }});
         }}).catch(function(){{}});
@@ -1217,6 +1232,23 @@ def clean_orphan_non_ascii_covers(website_dir: Path, docs_dir: Path) -> int:
     return removed
 
 
+def is_career_robot_enabled(cfg: Dict[str, Any]) -> bool:
+    """Atama Robotu'nun canlı DB bayrağına veya patron_config.json ayarına göre aktif olup olmadığını döner."""
+    try:
+        from sqlalchemy import text
+        from core.database import engine
+
+        with engine.connect() as conn:
+            val = conn.execute(
+                text("SELECT COALESCE((value ->> 'enabled')::boolean, false) FROM public.site_feature_flags WHERE key = 'career_robot'")
+            ).scalar()
+            if val is not None:
+                return bool(val)
+    except Exception:
+        pass
+    return bool((cfg.get("career_robot") or {}).get("enabled", False))
+
+
 def build_all(sync_docs: bool = True, rebuild_covers: bool = False) -> None:
     cfg = load_patron_config()
     if not cfg.get("agents_enabled", {}).get("publisher", True):
@@ -1230,7 +1262,8 @@ def build_all(sync_docs: bool = True, rebuild_covers: bool = False) -> None:
     curator = VisualCuratorAgent(covers_dir, cfg)
 
     all_urls: List[Tuple[str, str, str]] = []
-    all_urls.append(("/kariyer-robotu/", datetime.now().strftime("%Y-%m-%d"), "0.95"))
+    if is_career_robot_enabled(cfg):
+        all_urls.append(("/kariyer-robotu/", datetime.now().strftime("%Y-%m-%d"), "0.95"))
     all_urls.extend(build_static_core_pages(website_dir))
     all_urls.extend(build_guides_pages(website_dir, curator, rebuild_covers=rebuild_covers))
     all_urls.extend(build_news_pages(website_dir, cfg))

@@ -762,18 +762,39 @@
       .catch(function () {});
 
     // Atama Robotu Özellik Bayrağı Kontrolü (Patron Panelinden Aktif Edildiğinde Göster)
-    fetch(SUPA_URL + "/rest/v1/site_feature_flags?key=eq.career_robot&select=value", {
-      headers: { apikey: SUPA_KEY, Authorization: "Bearer " + SUPA_KEY }
+    var applyRobotFlag = function (enabled) {
+      document.querySelectorAll('[data-career-robot-entry="1"]').forEach(function (el) {
+        el.style.display = enabled ? "" : "none";
+      });
+      document.querySelectorAll('[data-career-robot-fallback="1"]').forEach(function (el) {
+        el.style.display = enabled ? "none" : "";
+      });
+    };
+    fetch(SUPA_URL + "/rest/v1/rpc/rpc_public_get_career_robot_flag", {
+      method: "POST",
+      headers: {
+        apikey: SUPA_KEY,
+        Authorization: "Bearer " + SUPA_KEY,
+        "Content-Type": "application/json"
+      },
+      body: "{}",
+      cache: "no-store"
     })
-      .then(function (r) { return r.ok ? r.json() : []; })
-      .then(function (rows) {
-        var enabled = Boolean(rows && rows.length && rows[0].value && rows[0].value.enabled);
-        document.querySelectorAll('[data-career-robot-entry="1"]').forEach(function (el) {
-          el.style.display = enabled ? "" : "none";
-        });
-        document.querySelectorAll('[data-career-robot-fallback="1"]').forEach(function (el) {
-          el.style.display = enabled ? "none" : "";
-        });
+      .then(function (r) {
+        if (r.ok) return r.json();
+        return fetch(SUPA_URL + "/rest/v1/site_feature_flags?key=eq.career_robot&select=value", {
+          headers: { apikey: SUPA_KEY, Authorization: "Bearer " + SUPA_KEY },
+          cache: "no-store"
+        }).then(function (fr) { return fr.ok ? fr.json() : []; });
+      })
+      .then(function (data) {
+        var enabled = false;
+        if (Array.isArray(data)) {
+          enabled = Boolean(data.length && data[0].value && data[0].value.enabled);
+        } else if (data && typeof data === "object") {
+          enabled = Boolean(data.enabled);
+        }
+        applyRobotFlag(enabled);
       })
       .catch(function () {});
   }

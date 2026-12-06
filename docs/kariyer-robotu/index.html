@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kamu Atama &amp; Kariyer Rehber Robotu — KPSS Eşleştirme &amp; Strateji SaaS | Kamu Personel Rehberi</title>
+  <title>Kamu Atama &amp; Kariyer Rehber Robotu — KPSS Eşleştirme, 4/B &amp; ÖSYM Strateji | Kamu Personel Rehberi</title>
   <link rel="canonical" href="https://kamupersonelrehberiniz.me/kariyer-robotu/">
-  <meta name="description" content="ÖSYM nitelik kodları, geçmiş atama taban puanları, 2 yıllık KPSS geçerliliği ve kıl payı kaçan fırsat analizleriyle kişiselleştirilmiş kamu atama ve kariyer rehber robotu.">
+  <meta name="description" content="ÖSYM 2026 nitelik kodları, 3-durumlu uygunluk analizi, geçmiş taban puanlar, What-If simülatörü, 4/B kural denetimi ve tercih sepetiyle kişiselleştirilmiş kamu atama rehberi.">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#133B5C">
 
@@ -16,12 +16,18 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/portal.css?v=8.5.0">
-  <link rel="stylesheet" href="/assets/css/career-robot.css?v=2.0.0">
+  <link rel="stylesheet" href="/assets/css/career-robot.css?v=4.0.0">
 
   <script>
     (function(){
       try {
-        if (localStorage.getItem('kpr_theme') === 'dark') document.documentElement.classList.add('dark');
+        var isDark = localStorage.getItem('kpr_theme') === 'dark';
+        if (isDark) {
+          document.documentElement.classList.add('dark');
+          document.documentElement.setAttribute('data-theme', 'dark');
+        } else {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
       } catch(e){}
     })();
   </script>
@@ -29,11 +35,11 @@
 <body>
   <div class="top-ticker-bar">
     <div class="portal-container top-ticker-inner">
-      <span class="ticker-badge"><span class="ticker-dot"></span> ÖSYM &amp; KPSS KARİYER ROBOTU</span>
+      <span class="ticker-badge"><span class="ticker-dot"></span> ATAMA &amp; KARİYER ROBOTU</span>
       <div class="ticker-viewport">
-        <span class="ticker-item">Nitelik Kodu Eşleştirme • Geçmiş Taban Puan Hafızası • Kıl Payı Fırsat &amp; Strateji Analizi</span>
+        <span class="ticker-item" id="ticker-live-summary">Aktif Kamu İlanı • ÖSYM 2026 Nitelik Kodu Kılavuzu Uyumlu • 3-Durumlu Uygunluk &amp; 4/B Analizi</span>
       </div>
-      <span class="ticker-date">v1.0 SaaS</span>
+      <span class="ticker-date" id="ticker-live-badge">ÖSYM 2026</span>
     </div>
   </div>
 
@@ -51,7 +57,7 @@
         </a>
         <div class="header-right-tools">
           <a href="https://t.me/kamupersonelrehberi" target="_blank" rel="noopener noreferrer" class="header-tg-btn" title="Telegram İlan Kanalı"><span>Telegram</span></a>
-          <button class="icon-tool-btn" id="theme-toggle-btn" aria-label="Temayı Değiştir" title="Tema Değiştir"></button>
+          <button type="button" class="icon-tool-btn" id="theme-toggle-btn" aria-label="Temayı Değiştir" title="Tema Değiştir"></button>
         </div>
       </div>
     </div>
@@ -59,7 +65,7 @@
       <div class="portal-container">
         <div class="header-nav-list">
           <a href="/" class="header-nav-link">Güncel İlanlar</a>
-          <a href="/kariyer-robotu/" class="header-nav-link active">Atama Robotu</a>
+          <a href="/kariyer-robotu/" class="header-nav-link active" aria-current="page">Atama Robotu</a>
           <a href="/haberler/" class="header-nav-link">Kamu Haberleri</a>
           <a href="/rehber/" class="header-nav-link">İstihdam Rehberi</a>
           <a href="/araclar/kpss-puan-hesaplama/" class="header-nav-link">KPSS Hesapla</a>
@@ -69,323 +75,759 @@
     </nav>
   </header>
 
-  <main class="robot-shell">
+  <main class="robot-shell" id="robot-main">
     <div class="portal-container">
-      <!-- ÜST DURUM BANDI -->
-      <section class="robot-top-banner">
-        <div class="robot-title-wrap">
-          <span class="robot-kicker">AKILLI ATAMA &amp; KARİYER YÖNETİM MODÜLÜ</span>
-          <h1 class="robot-h1">Kamu Atama ve Kariyer Rehber Robotu</h1>
-          <p class="robot-sub">Öğrenim düzeyin, KPSS/YDS puanın ve sertifikalarınla ÖSYM nitelik kodlarını otomatik eşleştir; canlı ilanlara ve geçmiş taban puanlara göre atanma olasılığını ve kişisel yol haritanı yönet.</p>
-        </div>
-        <div class="robot-auth-status">
-          <span class="status-pill" id="robot-cloud-pill">Yükleniyor...</span>
-          <button type="button" class="btn-robot-secondary" id="robot-login-cta" style="display:none;" onclick="robotOpenAuthView()">Buluta Kaydet / Giriş Yap</button>
-          <button type="button" class="btn-robot-secondary" id="robot-logout-btn" style="display:none;" onclick="robotLogout()">Çıkış Yap</button>
-        </div>
-      </section>
-
-      <!-- 0. PASİF / BAKIM EKRANI & ENGELLİ HESAP EKRANI -->
-      <section class="robot-auth-card" id="robot-passive-view" style="display:none;grid-template-columns:1fr;text-align:center;max-width:680px;padding:38px 28px;">
-        <div>
-          <span class="status-pill" style="margin-bottom:14px;">GELİŞTİRME AŞAMASINDA</span>
-          <h2 style="font-family:var(--font-editorial,'Fraunces',serif);font-size:1.55rem;margin-bottom:10px;color:var(--text-primary);">Kamu Atama ve Kariyer Rehber Robotu Yakında Yayında</h2>
-          <p id="robot-passive-msg" style="color:var(--text-secondary);font-size:0.95rem;line-height:1.65;margin-bottom:20px;">Kamu Atama ve Kariyer Rehber Robotu şu anda geliştirme ve test aşamasındadır. Tamamlandığında burada aktif edilecektir.</p>
-          <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;">
-            <a href="/" class="btn-robot-primary">Güncel Kamu İlanlarına Dön</a>
-            <a href="/araclar/kpss-puan-hesaplama/" class="btn-robot-secondary">KPSS Puan Hesapla</a>
+      <!-- KOMPAKT KOMUT ÇUBUĞU -->
+      <section class="robot-command-bar" id="robot-command-bar" aria-label="Kariyer Robotu Kontrol Çubuğu">
+        <div class="cmd-left">
+          <div class="cmd-brand-row">
+            <span class="cmd-kicker">ATAMA ROBOTU</span>
+            <span class="status-pill" id="robot-cloud-pill">Yükleniyor...</span>
           </div>
+          <div class="cmd-profile-summary" id="cmd-profile-summary">ÖSYM 2026 Nitelik Kodu &amp; KPSS Karar Destek Sistemi</div>
         </div>
-      </section>
-
-      <section class="robot-auth-card" id="robot-blocked-view" style="display:none;grid-template-columns:1fr;text-align:center;max-width:640px;padding:34px 28px;">
-        <div>
-          <span class="prob-badge prob-kilpayi" style="display:inline-block;margin-bottom:12px;">HESAP ASKIYA ALINDI</span>
-          <h2 style="font-size:1.35rem;font-weight:800;margin-bottom:8px;color:var(--text-primary);">Erişiminiz Yönetici Tarafından Kısıtlandı</h2>
-          <p id="robot-blocked-reason" style="color:var(--text-secondary);font-size:0.92rem;line-height:1.6;margin-bottom:18px;">Kötüye kullanım veya kural ihlali nedeniyle hesabınız engellenmiştir.</p>
-          <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;">
-            <button type="button" class="btn-robot-secondary" onclick="robotLogout()">Oturumu Kapat</button>
-            <a href="/iletisim/" class="btn-robot-primary">İletişime Geç</a>
-          </div>
-        </div>
-      </section>
-
-      <div id="patron-preview-banner" style="display:none;background:rgba(180,83,9,0.14);border:1px solid rgba(180,83,9,0.38);color:var(--text-primary);padding:10px 16px;border-radius:10px;margin-bottom:16px;font-size:0.84rem;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
-        <span><strong>Yönetici Önizleme Modu:</strong> Atama Robotu şu an ziyaretçilere <strong>PASİF</strong> durumdadır; yalnızca siz yönetici oturumuyla görüntülüyorsunuz.</span>
-        <a href="/patron/" class="btn-robot-secondary" style="padding:5px 12px;font-size:0.78rem;">Patron Paneline Dön</a>
-      </div>
-
-      <div id="email-verify-banner" style="display:none;background:var(--brand-blue-soft);border:1px solid rgba(29,91,140,0.3);color:var(--text-primary);padding:12px 16px;border-radius:10px;margin-bottom:16px;font-size:0.85rem;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
-        <span><strong>E-posta Doğrulaması Bekleniyor:</strong> Hesap güvenliği için e-postanıza gönderilen doğrulama bağlantısına tıklayın.</span>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button type="button" class="btn-robot-secondary" style="padding:6px 12px;font-size:0.78rem;" onclick="robotResendVerification()">Tekrar Gönder</button>
-          <button type="button" class="btn-robot-primary" style="padding:6px 12px;font-size:0.78rem;" onclick="robotCheckVerification()">Doğruladım, Kontrol Et</button>
-        </div>
-      </div>
-
-      <!-- 1. GİRİŞ / KAYIT / GOOGLE AUTH / MİSAFİR EKRANI -->
-      <section class="robot-auth-card" id="robot-auth-view" style="display:none;">
-        <div>
-          <div class="inapp-browser-banner" id="inapp-browser-banner" style="display:none;">
-            <div><strong>Uygulama İçi Tarayıcı Algılandı (<span id="inapp-browser-name">Instagram/Telegram</span>):</strong> Google güvenli girişi bu tarayıcılarda pop-up'ı engelleyebilir. Aşağıdan linki kopyalayıp <strong>Chrome/Safari</strong>'de açabilir veya doğrudan <strong>E-posta ile devam</strong> edebilirsiniz.</div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
-              <button type="button" class="btn-robot-secondary" style="font-size:0.78rem;padding:6px 10px;" onclick="robotCopyCurrentUrl()">Bağlantıyı Kopyala</button>
-            </div>
-          </div>
-
-          <button type="button" class="btn-robot-secondary" id="google-signin-btn" onclick="robotGoogleSignIn()" style="width:100%;margin-bottom:14px;padding:11px 16px;font-weight:700;">
-            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/><path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/></svg>
-            <span>Google ile Hızlı Giriş Yap</span>
+        <div class="cmd-actions">
+          <button type="button" class="btn-robot-secondary btn-cmd" id="cmd-edit-profile-btn" style="display:none;" onclick="openProfileModal()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+            <span>Profili Düzenle</span>
           </button>
-
-          <div style="text-align:center;font-size:0.76rem;color:var(--text-muted);margin:10px 0 14px 0;text-transform:uppercase;letter-spacing:0.06em;">veya e-posta ile devam et</div>
-
-          <div class="auth-tabs">
-            <button type="button" class="auth-tab-btn active" id="auth-tab-login" onclick="robotSwitchAuthMode('login')">Giriş Yap</button>
-            <button type="button" class="auth-tab-btn" id="auth-tab-signup" onclick="robotSwitchAuthMode('signup')">Kayıt Ol</button>
-          </div>
-          <form onsubmit="robotHandleAuthSubmit(event)">
-            <div class="robot-field" id="auth-name-wrap" style="display:none;">
-              <label for="auth-fullname">Ad Soyad</label>
-              <input type="text" id="auth-fullname" class="robot-input" placeholder="Örn: Zeynep Kaya">
-            </div>
-            <div class="robot-field">
-              <label for="auth-email">E-posta Adresi</label>
-              <input type="email" id="auth-email" class="robot-input" placeholder="ornek@eposta.com" required>
-            </div>
-            <div class="robot-field">
-              <label for="auth-password">Şifre (En az 6 karakter)</label>
-              <input type="password" id="auth-password" class="robot-input" placeholder="••••••••" minlength="6" required>
-            </div>
-            <div class="kvkk-consent-box">
-              <label>
-                <input type="checkbox" id="kvkk-consent-chk" style="margin-top:3px;" checked>
-                <span><a href="/gizlilik-politikasi/" target="_blank" rel="noopener noreferrer" style="color:var(--brand-link);text-decoration:underline;">KVKK Aydınlatma Metni</a> ve Gizlilik Politikasını okudum; öğrenim, KPSS ve sertifika bilgilerimin yalnızca kişiye özel atama analizi amacıyla işlenmesine açık rıza veriyorum.</span>
-              </label>
-            </div>
-            <button type="submit" class="btn-robot-primary" id="auth-submit-btn" style="width:100%;">Giriş Yap</button>
-          </form>
-          <div style="margin-top:8px;text-align:right;">
-            <button type="button" onclick="robotResetPassword()" style="font-size:0.78rem;color:var(--brand-link);font-weight:600;">Şifremi Unuttum</button>
-          </div>
-          <div class="auth-msg-box" id="auth-msg-box"></div>
-        </div>
-
-        <div class="auth-benefits-box">
-          <h3>Sistem Size Neler Sunar?</h3>
-          <ul class="auth-benefits-list">
-            <li>✓ <strong>Firebase Güvenli Üyelik:</strong> Google hesabınızla tek tıkla veya doğrulanmış e-posta ile kalıcı profil.</li>
-            <li>✓ <strong>Sohbet Tabanlı Akıllı Profil:</strong> Bölüm ve belgelerinizi 97+ ÖSYM nitelik koduyla otomatik eşler.</li>
-            <li>✓ <strong>2 Yıllık KPSS &amp; Üst Öğrenim Denetimi:</strong> Puan geçerliliği ve mezuniyet kısıtlarına %100 uyumlu tarama.</li>
-            <li>✓ <strong>Kıl Payı Kaçan Fırsatlar:</strong> Tek bir sertifika eksikliği yüzünden kaçan kadroları ve etkisini hesaplar.</li>
-          </ul>
-          <button type="button" class="btn-robot-secondary" id="guest-start-btn" style="width:100%;" onclick="robotStartGuest()">Üyeliksiz Hızlı Dene (Misafir Olarak Başla) →</button>
+          <button type="button" class="btn-robot-secondary btn-cmd" id="cmd-shortlist-btn" style="display:none;" onclick="openShortlistModal('list')">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <span>Tercih Sepeti</span>
+            <span class="cmd-count-pill" id="cmd-shortlist-count">0</span>
+          </button>
+          <button type="button" class="btn-robot-secondary btn-cmd" id="cmd-print-btn" style="display:none;" onclick="robotPrintReport()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            <span>PDF Rapor</span>
+          </button>
+          <button type="button" class="btn-robot-primary btn-cmd" id="robot-login-cta" style="display:none;" onclick="openAuthModal('login')">Buluta Kaydet / Giriş Yap</button>
+          <button type="button" class="btn-robot-secondary btn-cmd" id="robot-logout-btn" style="display:none;" onclick="robotLogout()">Çıkış Yap</button>
         </div>
       </section>
 
-      <!-- 2. SOHBET TABANLI ONBOARDING -->
-      <section class="onboarding-grid" id="robot-onboarding-view" style="display:none;">
-        <div class="chat-wizard-card">
-          <div class="wizard-head">
-            <div>
-              <div style="font-weight:800;font-size:0.95rem;color:var(--text-primary);">Kariyer Rehberi Asistanı</div>
-              <div style="font-size:0.76rem;color:var(--text-muted);">Adım adım akıllı profil oluşturma</div>
-            </div>
-            <div class="wizard-progress-wrap">
-              <div class="wizard-progress-label" id="wiz-step-label">Adım 1 / 8</div>
-              <div class="wizard-progress-bar"><div class="wizard-progress-fill" id="wiz-progress-fill" style="width:12%;"></div></div>
-            </div>
-          </div>
-          <div class="wizard-messages" id="wiz-messages"></div>
-          <div class="wizard-controls" id="wiz-controls"></div>
-        </div>
+      <!-- SİSTEM BİLDİRİM ŞERİTLERİ -->
+      <div id="patron-preview-banner" class="sys-banner sys-banner-warn" style="display:none;" role="status">
+        <span><strong>Yönetici Önizleme Modu:</strong> Atama Robotu şu an ziyaretçilere <strong>PASİF</strong> durumdadır; yalnızca siz yönetici oturumuyla görüntülüyorsunuz.</span>
+        <a href="/patron/" class="btn-robot-secondary btn-sm">Patron Paneline Dön</a>
+      </div>
 
-        <aside class="live-profile-card">
-          <h3>Anlık Aday Profilin &amp; ÖSYM Kodları</h3>
-          <div class="profile-summary-dl" id="wiz-live-summary"></div>
-        </aside>
+      <div id="cloud-sync-error-banner" class="sys-banner sys-banner-err" style="display:none;" role="alert">
+        <span id="cloud-sync-error-text">Bulut profilinize şu an erişilemedi. Yerel verileriniz korundu; bağlantınız düzeldiğinde yeniden deneyebilirsiniz.</span>
+        <button type="button" class="btn-robot-secondary btn-sm" onclick="robotRetryCloudSync()">Tekrar Dene</button>
+      </div>
+
+      <div id="email-verify-banner" class="sys-banner sys-banner-info" style="display:none;" role="status">
+        <span><strong>E-posta Doğrulaması Bekleniyor:</strong> Hesap güvenliği ve bulut senkronizasyonu için e-postanıza gönderilen doğrulama bağlantısına tıklayın.</span>
+        <div class="sys-banner-actions">
+          <button type="button" class="btn-robot-secondary btn-sm" onclick="robotResendVerification()">Tekrar Gönder</button>
+          <button type="button" class="btn-robot-primary btn-sm" onclick="robotCheckVerification()">Doğruladım, Kontrol Et</button>
+        </div>
+      </div>
+
+      <!-- 0. PASİF / BAKIM EKRANI -->
+      <section class="robot-state-card" id="robot-passive-view" style="display:none;">
+        <span class="status-pill">GELİŞTİRME AŞAMASINDA</span>
+        <h1 class="state-card-h1">Kamu Atama ve Kariyer Rehber Robotu Yakında Yayında</h1>
+        <p id="robot-passive-msg" class="state-card-desc">Kamu Atama ve Kariyer Rehber Robotu şu anda geliştirme ve test aşamasındadır. Tamamlandığında burada aktif edilecektir.</p>
+        <div class="state-card-actions">
+          <a href="/" class="btn-robot-primary">Güncel Kamu İlanlarına Dön</a>
+          <a href="/araclar/kpss-puan-hesaplama/" class="btn-robot-secondary">KPSS Puan Hesapla</a>
+        </div>
       </section>
 
-      <!-- 3. KULLANICI KARİYER PANELİ (5 SEKME) -->
+      <!-- 0B. ENGELLİ HESAP EKRANI -->
+      <section class="robot-state-card" id="robot-blocked-view" style="display:none;">
+        <span class="ms-pill ms-fail">HESAP ASKIYA ALINDI</span>
+        <h1 class="state-card-h1">Erişiminiz Yönetici Tarafından Kısıtlandı</h1>
+        <p id="robot-blocked-reason" class="state-card-desc">Kötüye kullanım veya kural ihlali nedeniyle hesabınız engellenmiştir.</p>
+        <div class="state-card-actions">
+          <button type="button" class="btn-robot-secondary" onclick="robotLogout()">Oturumu Kapat</button>
+          <a href="/iletisim/" class="btn-robot-primary">İletişime Geç</a>
+        </div>
+      </section>
+
+      <!-- 0C. ZORUNLU E-POSTA DOĞRULAMA EKRANI -->
+      <section class="robot-state-card" id="robot-verify-view" style="display:none;">
+        <span class="ms-pill ms-warn">DOĞRULAMA GEREKLİ</span>
+        <h1 class="state-card-h1">E-posta Adresinizi Doğrulayın</h1>
+        <p class="state-card-desc">Hesabınızı etkinleştirmek ve kişisel kariyer profilinizi buluta kaydetmek için <strong id="verify-view-email">e-posta adresinize</strong> gönderilen bağlantıya tıklayın.</p>
+        <div class="state-card-actions">
+          <button type="button" class="btn-robot-primary" onclick="robotCheckVerification()">Doğruladım, Devam Et</button>
+          <button type="button" class="btn-robot-secondary" onclick="robotResendVerification()">Doğrulama Mailini Tekrar Gönder</button>
+          <button type="button" class="btn-robot-secondary" onclick="robotLogout()">Çıkış Yap</button>
+        </div>
+      </section>
+
+      <!-- 0D. SADECE ÜYE GİRİŞİ KAPISI (allow_guest === false) -->
+      <section class="robot-state-card" id="robot-login-required-view" style="display:none;">
+        <span class="status-pill">ÜYELİK GEREKLİ</span>
+        <h1 class="state-card-h1">Kamu Atama &amp; Kariyer Robotu</h1>
+        <p class="state-card-desc">Bu modülü kullanmak ve ÖSYM nitelik kodlarınızı tüm güncel kamu ilanlarıyla eşleştirmek için ücretsiz üye girişi yapın.</p>
+        <div class="state-card-actions">
+          <button type="button" class="btn-robot-primary" onclick="openAuthModal('login')">Giriş Yap / Ücretsiz Kayıt Ol</button>
+        </div>
+      </section>
+
+      <!-- 1. 4 ADIMLI REHBERLİ PROFİL SİHİRBAZI (DEĞER ODAKLI İLK GİRİŞ) -->
+      <section class="wizard-shell" id="robot-onboarding-view" style="display:none;">
+        <div class="wizard-hero-strip">
+          <div class="wizard-hero-copy">
+            <span class="robot-kicker">ÖSYM 2026 NİTELİK KODU &amp; 4/B KARAR DESTEK</span>
+            <h1 class="robot-h1">Kişisel Kamu Atama &amp; Kariyer Danışmanı</h1>
+            <p class="robot-sub">Üyelik gerektirmeden 30 saniyede öğrenim, KPSS ve belgelerini seç; tüm aktif ilanlarda 3-durumlu uygunluk, kıl payı fırsatlar ve 4/B kural analizini anında gör.</p>
+          </div>
+          <div class="wiz-live-counter-pill" id="wiz-live-match-pill" role="status" aria-live="polite">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span id="wiz-live-match-text">Canlı ilanlar analiz ediliyor...</span>
+          </div>
+        </div>
+
+        <!-- TEK TIK HIZLI BAŞLANGIÇ PERSONA ÖN AYARLARI -->
+        <div class="persona-preset-bar" aria-label="Hızlı Başlangıç Profilleri">
+          <div class="persona-bar-head">
+            <span class="persona-bar-label">Tek Tıkla Örnek Profille Hemen İncele:</span>
+            <span class="persona-bar-hint">Veya aşağıdan 4 adımda kendi profilini oluştur</span>
+          </div>
+          <div class="persona-preset-grid">
+            <button type="button" class="persona-btn" onclick="applyQuickPersona('lisans_iibf')">
+              <span class="persona-title">Lisans İİBF • P3 82</span>
+              <span class="persona-sub">İşletme / İktisat + 6225</span>
+            </button>
+            <button type="button" class="persona-btn" onclick="applyQuickPersona('onlisans_buro')">
+              <span class="persona-title">Ön Lisans Büro/Adalet • P93 78</span>
+              <span class="persona-sub">Büro / Adalet MYO + 6225</span>
+            </button>
+            <button type="button" class="persona-btn" onclick="applyQuickPersona('saglik_hemsire')">
+              <span class="persona-title">Sağlık / Hemşirelik • P3 76</span>
+              <span class="persona-sub">4/B Sağlık &amp; Üniversite</span>
+            </button>
+            <button type="button" class="persona-btn" onclick="applyQuickPersona('lise_kura')">
+              <span class="persona-title">Lise / KPSS'siz Kura</span>
+              <span class="persona-sub">2001 + İŞKUR Kura + B Ehliyet</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="onboarding-grid">
+          <div class="guided-wizard-card">
+            <nav class="wiz-stepper" aria-label="Profil Oluşturma Adımları">
+              <button type="button" class="wiz-step-tab active" data-step="0" onclick="wizGoToStep(0)">
+                <span class="wiz-step-num">1</span>
+                <span class="wiz-step-lbl">Öğrenim &amp; Bölüm</span>
+              </button>
+              <button type="button" class="wiz-step-tab" data-step="1" onclick="wizGoToStep(1)">
+                <span class="wiz-step-num">2</span>
+                <span class="wiz-step-lbl">KPSS &amp; Dil</span>
+              </button>
+              <button type="button" class="wiz-step-tab" data-step="2" onclick="wizGoToStep(2)">
+                <span class="wiz-step-num">3</span>
+                <span class="wiz-step-lbl">Belgeler &amp; Şartlar</span>
+              </button>
+              <button type="button" class="wiz-step-tab" data-step="3" onclick="wizGoToStep(3)">
+                <span class="wiz-step-num">4</span>
+                <span class="wiz-step-lbl">Şehir &amp; Kanal</span>
+              </button>
+            </nav>
+
+            <div class="wiz-step-body" id="wiz-step-body"></div>
+
+            <div class="wiz-step-footer" id="wiz-step-footer"></div>
+          </div>
+
+          <aside class="live-profile-card" aria-label="Anlık Aday Profili Özeti">
+            <h3>Anlık Aday Profilin</h3>
+            <div class="profile-summary-dl" id="wiz-live-summary"></div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- 2. PROFESYONEL 5 SEKMELİ KARİYER DANIŞMANI PANELİ -->
       <section id="robot-dashboard-view" style="display:none;">
-        <div class="print-watermark-head">
-          <strong>Kamu Personel Rehberi — Kişisel Atama &amp; Kariyer Raporu</strong> | <span id="print-report-date"></span> | kamupersonelrehberiniz.me/kariyer-robotu/
-        </div>
-
         <div class="guest-convert-banner" id="guest-convert-banner" style="display:none;">
-          <div>💾 <strong>Analizin hazır!</strong> Girdiğin KPSS, bölüm ve sertifika verilerini kaybetmemek ve yeni eşleşen ilanlardan haberdar olmak için hesabına bağla.</div>
-          <button type="button" class="btn-robot-primary" style="font-size:0.8rem;padding:7px 14px;" onclick="robotOpenAuthView()">1 Tıkla Buluta Bağla &amp; Kaydet →</button>
+          <div><strong>Yerel Modda Çalışıyorsun:</strong> Profilini, 30 slotlu Tercih Sepetini ve evrak listeni farklı cihazlardan erişmek için ücretsiz buluta bağla.</div>
+          <button type="button" class="btn-robot-primary btn-sm" onclick="openAuthModal('signup')">1 Tıkla Buluta Kaydet →</button>
         </div>
 
-        <div class="new-match-alert" id="new-match-alert" style="display:none;">
-          <div>🎯 Profilinizle yüksek oranda eşleşen <strong id="new-match-count">0</strong> yeni güncel kamu ilanı sisteme eklendi!</div>
-          <button type="button" class="btn-robot-secondary" style="padding:6px 12px;font-size:0.78rem;" onclick="acknowledgeNewMatches()">İnceledim</button>
+        <div class="new-match-alert" id="new-match-alert" style="display:none;" role="status">
+          <div>Profilinizle yüksek oranda eşleşen <strong id="new-match-count">0</strong> yeni güncel kamu ilanı sisteme eklendi.</div>
+          <button type="button" class="btn-robot-secondary btn-sm" onclick="acknowledgeNewMatches()">İnceledim</button>
         </div>
 
+        <!-- 4 TIKLANABİLİR KPI KARTI -->
         <div class="kpi-grid-4">
-          <div class="kpi-box">
+          <button type="button" class="kpi-box kpi-clickable" onclick="kpiJumpToMatches('all')">
             <div class="kpi-lbl">Uygun Aktif İlan</div>
             <div class="kpi-val" id="kpi-active-cnt">0</div>
             <div class="kpi-sub" id="kpi-active-sub">-</div>
-          </div>
-          <div class="kpi-box">
-            <div class="kpi-lbl">Kıl Payı Kaçan Fırsat</div>
+          </button>
+          <button type="button" class="kpi-box kpi-clickable" onclick="kpiJumpToMatches('urgent')">
+            <div class="kpi-lbl">Acil &amp; Yakında</div>
+            <div class="kpi-val" id="kpi-urgent-cnt">0</div>
+            <div class="kpi-sub" id="kpi-urgent-sub">-</div>
+          </button>
+          <button type="button" class="kpi-box kpi-clickable" onclick="robotSwitchTab('tab-nearmiss')">
+            <div class="kpi-lbl">Kıl Payı (+Belge)</div>
             <div class="kpi-val" id="kpi-near-cnt">0</div>
-            <div class="kpi-sub">Tek/iki belgeyle açılabilir</div>
-          </div>
-          <div class="kpi-box">
-            <div class="kpi-lbl">Geçmiş Atama Referansı</div>
-            <div class="kpi-val" id="kpi-hist-cnt">0</div>
-            <div class="kpi-sub">2024–2026 Merkezi / 4B / Kura</div>
-          </div>
-          <div class="kpi-box">
-            <div class="kpi-lbl">KPSS &amp; Geçerlilik</div>
-            <div class="kpi-val" id="kpi-kpss-val">-</div>
-            <div class="kpi-sub" id="kpi-kpss-sub">-</div>
+            <div class="kpi-sub" id="kpi-near-sub">1–2 belge/dil ile açılabilir</div>
+          </button>
+          <button type="button" class="kpi-box kpi-clickable" onclick="openShortlistModal('list')">
+            <div class="kpi-lbl">Tercih Sepetim</div>
+            <div class="kpi-val" id="kpi-shortlist-cnt">0</div>
+            <div class="kpi-sub" id="kpi-shortlist-sub">30 slot • Karşılaştır &amp; Evrak</div>
+          </button>
+        </div>
+
+        <!-- 5 SEKMELİ WAI-ARIA TAB BAR -->
+        <div class="robot-tabs-wrap">
+          <div class="robot-tabs-bar" role="tablist" aria-label="Kariyer Analiz Sekmeleri">
+            <button type="button" class="robot-tab-btn active" role="tab" id="tab-btn-matches" aria-selected="true" aria-controls="tab-matches" tabindex="0" data-tab="tab-matches" onclick="robotSwitchTab('tab-matches')">
+              <span>Uygun İlanlar</span>
+              <span class="tab-count-badge" id="badge-matches">0</span>
+            </button>
+            <button type="button" class="robot-tab-btn" role="tab" id="tab-btn-nearmiss" aria-selected="false" aria-controls="tab-nearmiss" tabindex="-1" data-tab="tab-nearmiss" onclick="robotSwitchTab('tab-nearmiss')">
+              <span>Kıl Payı &amp; Simülatör</span>
+              <span class="tab-count-badge" id="badge-nearmiss">0</span>
+            </button>
+            <button type="button" class="robot-tab-btn" role="tab" id="tab-btn-eliminated" aria-selected="false" aria-controls="tab-eliminated" tabindex="-1" data-tab="tab-eliminated" onclick="robotSwitchTab('tab-eliminated')">
+              <span>Neden Elendi?</span>
+              <span class="tab-count-badge" id="badge-eliminated">0</span>
+            </button>
+            <button type="button" class="robot-tab-btn" role="tab" id="tab-btn-history" aria-selected="false" aria-controls="tab-history" tabindex="-1" data-tab="tab-history" onclick="robotSwitchTab('tab-history')">
+              <span>Geçmiş Tabanlar</span>
+              <span class="tab-count-badge" id="badge-history">0</span>
+            </button>
+            <button type="button" class="robot-tab-btn" role="tab" id="tab-btn-roadmap" aria-selected="false" aria-controls="tab-roadmap" tabindex="-1" data-tab="tab-roadmap" onclick="robotSwitchTab('tab-roadmap')">
+              <span>Yol Haritası &amp; AI</span>
+            </button>
           </div>
         </div>
 
-        <div class="robot-tabs-bar" role="tablist">
-          <button type="button" class="robot-tab-btn active" data-tab="tab-matches" onclick="robotSwitchTab('tab-matches')">Canlı Uygun İlanlar</button>
-          <button type="button" class="robot-tab-btn" data-tab="tab-nearmiss" onclick="robotSwitchTab('tab-nearmiss')">Kıl Payı Kaçan Fırsatlar</button>
-          <button type="button" class="robot-tab-btn" data-tab="tab-history" onclick="robotSwitchTab('tab-history')">Geçmiş Atama Hafızası</button>
-          <button type="button" class="robot-tab-btn" data-tab="tab-roadmap" onclick="robotSwitchTab('tab-roadmap')">Strateji &amp; AI Danışman</button>
-          <button type="button" class="robot-tab-btn" data-tab="tab-profile" onclick="robotSwitchTab('tab-profile')">Aday Profili &amp; Kariyer Dosyası</button>
-        </div>
+        <!-- SEKME 1: UYGUN İLANLAR -->
+        <div class="tab-panel active" id="tab-matches" role="tabpanel" aria-labelledby="tab-btn-matches">
+          <!-- SON BAŞVURU ACİLİYET TAKVİMİ -->
+          <details class="urgency-calendar-box" id="urgency-calendar-details" open>
+            <summary class="urgency-calendar-head">
+              <span class="urgency-cal-title">Son Başvuru Aciliyet Takvimi</span>
+              <span class="urgency-cal-hint">Tıklayarak hızlı süz</span>
+            </summary>
+            <div class="urgency-strip-grid" id="urgency-calendar-strip"></div>
+          </details>
 
-        <!-- SEKME 1: CANLI UYGUN İLANLAR -->
-        <div class="tab-panel active" id="tab-matches">
           <div class="match-toolbar">
-            <input type="search" id="match-search-inp" class="robot-input" style="flex:1;min-width:200px;" placeholder="Kurum, kadro veya şehir ara..." oninput="renderActiveMatchesTab()">
-            <select id="match-prob-sel" class="robot-select" style="width:auto;min-width:210px;" onchange="renderActiveMatchesTab()">
-              <option value="all">Tüm Uygun İlanlar</option>
-              <option value="high">Yüksek Atanma Olasılığı</option>
-              <option value="med">Orta Atanma Olasılığı</option>
-              <option value="kpss_free">KPSS'siz / Kura İlanları</option>
-              <option value="city">Şehir Tercihime Uygun</option>
-            </select>
+            <div class="toolbar-search-wrap">
+              <label for="match-search-inp" class="sr-only">İlanlarda ara</label>
+              <input type="search" id="match-search-inp" class="robot-input" placeholder="Kurum, unvan, şehir veya ÖSYM kodu ara..." oninput="onMatchSearchOrSort()">
+            </div>
+            <div class="toolbar-sort-wrap">
+              <label for="match-sort-sel" class="sr-only">Sıralama ölçütü</label>
+              <select id="match-sort-sel" class="robot-select" onchange="onMatchSearchOrSort()">
+                <option value="score_desc">Sırala: En Yüksek Uyum</option>
+                <option value="deadline_asc">Sırala: Son Başvuru Yakın</option>
+                <option value="quota_desc">Sırala: En Yüksek Kontenjan</option>
+                <option value="newest">Sırala: En Yeni Eşleşmeler</option>
+              </select>
+            </div>
           </div>
+
+          <div class="filter-chip-rail" id="match-filter-rail" role="group" aria-label="Hızlı İlan Filtreleri"></div>
+
+          <div class="results-meta-bar" id="matches-meta-bar"></div>
           <div class="match-cards-list" id="active-matches-list"></div>
+          <div class="pagination-wrap" id="matches-load-more-wrap" style="display:none;">
+            <button type="button" class="btn-robot-secondary" id="matches-load-more-btn" onclick="loadMoreMatches()">Daha Fazla Göster</button>
+          </div>
+
+          <!-- KILAVUZU İNCELENMELİ (BELİRSİZ BAŞLIKLI RESMİ GAZETE) -->
+          <details class="verify-guide-box" id="verify-guide-section" style="display:none;">
+            <summary class="verify-guide-head">
+              <div>
+                <span class="ms-pill ms-warn">KILAVUZ İNCELENMELİ</span>
+                <span class="verify-guide-title">Belirsiz Başlıklı Resmi Gazete Duyuruları (<span id="verify-guide-count">0</span>)</span>
+              </div>
+              <span class="verify-guide-hint">Kadro ayrıntısı yalnızca resmi PDF kılavuzda yer alan ilanlar</span>
+            </summary>
+            <div class="match-cards-list verify-guide-list" id="verify-guide-list"></div>
+          </details>
         </div>
 
-        <!-- SEKME 2: KIL PAYI KAÇAN FIRSATLAR -->
-        <div class="tab-panel" id="tab-nearmiss">
+        <!-- SEKME 2: KIL PAYI & WHAT-IF SİMÜLATÖRÜ -->
+        <div class="tab-panel" id="tab-nearmiss" role="tabpanel" aria-labelledby="tab-btn-nearmiss">
+          <section class="simulator-card" id="whatif-simulator-card" aria-label="What-If Puan ve Belge Simülatörü">
+            <div class="sim-head">
+              <div>
+                <div class="robot-kicker">ETKİLEŞİMLİ WHAT-IF SİMÜLATÖRÜ</div>
+                <h2 class="sim-title">Puanın Artsa veya Yeni Belge Alsan Kaç Yeni Kadro Açılır?</h2>
+              </div>
+              <button type="button" class="btn-robot-secondary btn-sm" onclick="resetWhatIfSimulator()">Sıfırla</button>
+            </div>
+
+            <div class="sim-controls-grid">
+              <div class="sim-slider-box">
+                <div class="sim-slider-top">
+                  <label for="whatif-score-slider" class="sim-label">KPSS Puan Artışı Simülasyonu</label>
+                  <strong class="sim-slider-val" id="whatif-score-val">+0.0 puan</strong>
+                </div>
+                <input type="range" id="whatif-score-slider" class="sim-range" min="0" max="10" step="0.5" value="0" oninput="runWhatIfSimulation()">
+                <div class="sim-slider-scale">
+                  <span>Mevcut Puan</span>
+                  <span id="whatif-simulated-score-hint">Simüle: -</span>
+                  <span>+10 Puan</span>
+                </div>
+              </div>
+
+              <div class="sim-certs-box">
+                <div class="sim-label">Ek Sertifika / YDS Ekle (Test Et)</div>
+                <div class="quick-chip-row" id="whatif-cert-chips"></div>
+              </div>
+            </div>
+
+            <div class="sim-result-strip" id="whatif-result-summary" aria-live="polite"></div>
+            <div class="sim-unlocked-list" id="whatif-unlocked-list"></div>
+          </section>
+
+          <h3 class="section-sub-h">En Yüksek Getirili Sertifika &amp; Dil Fırsatları (ROI)</h3>
           <div class="cert-impact-grid" id="cert-impact-grid"></div>
+
+          <h3 class="section-sub-h">Kıl Payı Kaçan İlanlar &amp; Kadrolar</h3>
           <div class="match-cards-list" id="near-miss-list"></div>
         </div>
 
-        <!-- SEKME 3: GEÇMİŞ ATAMA HAFIZASI -->
-        <div class="tab-panel" id="tab-history">
+        <!-- SEKME 3: NEDEN ELENDİ? (ŞEFFAF ELEME DENETİMİ) -->
+        <div class="tab-panel" id="tab-eliminated" role="tabpanel" aria-labelledby="tab-btn-eliminated">
           <div class="match-toolbar">
-            <select id="hist-type-sel" class="robot-select" style="max-width:300px;" onchange="renderHistoricalTab()">
-              <option value="all">Tüm Geçmiş Atama Kanalları</option>
-              <option value="merkezi">ÖSYM Merkezi Atamalar (2024–2025)</option>
-              <option value="aciktan_4b">Açıktan &amp; 4/B Sözleşmeli Alımlar</option>
-              <option value="iskur_kura">İŞKUR Sürekli İşçi / Noter Kurası</option>
-            </select>
+            <div class="toolbar-search-wrap">
+              <label for="elim-search-inp" class="sr-only">Elenen ilanlarda ara</label>
+              <input type="search" id="elim-search-inp" class="robot-input" placeholder="Aradığın ilan neden listede yok? Kurum veya kadro ara..." oninput="renderEliminatedTab()">
+            </div>
+          </div>
+          <div class="filter-chip-rail" id="elim-filter-rail" role="group" aria-label="Eleme Nedeni Filtreleri"></div>
+          <div class="results-meta-bar" id="elim-meta-bar"></div>
+          <div class="match-cards-list" id="eliminated-list"></div>
+        </div>
+
+        <!-- SEKME 4: GEÇMİŞ TABAN PUANLAR -->
+        <div class="tab-panel" id="tab-history" role="tabpanel" aria-labelledby="tab-btn-history">
+          <div class="match-toolbar">
+            <div class="toolbar-search-wrap">
+              <label for="hist-search-inp" class="sr-only">Geçmiş atamalarda ara</label>
+              <input type="search" id="hist-search-inp" class="robot-input" placeholder="Kurum, kadro, şehir veya dönem ara..." oninput="renderHistoricalTab()">
+            </div>
+            <div class="toolbar-sort-wrap">
+              <label for="hist-type-sel" class="sr-only">Atama kanalı</label>
+              <select id="hist-type-sel" class="robot-select" onchange="renderHistoricalTab()">
+                <option value="all">Tüm Geçmiş Atama Kanalları</option>
+                <option value="merkezi">ÖSYM Merkezi Atamalar (2024–2025)</option>
+                <option value="aciktan_4b">Açıktan &amp; 4/B Sözleşmeli Alımlar</option>
+                <option value="iskur_kura">İŞKUR Sürekli İşçi / Noter Kurası</option>
+              </select>
+            </div>
           </div>
           <div class="match-cards-list" id="historical-matches-list"></div>
         </div>
 
-        <!-- SEKME 4: PROAKTİF STRATEJİ & AI DANIŞMAN -->
-        <div class="tab-panel" id="tab-roadmap">
-          <div class="profile-section-card">
-            <div style="font-size:0.75rem;font-weight:800;color:var(--brand-link);text-transform:uppercase;">KİŞİSEL ATAMA STRATEJİSİ</div>
-            <h2 style="font-size:1.15rem;font-weight:800;margin-top:4px;color:var(--text-primary);" id="roadmap-tier-title">-</h2>
+        <!-- SEKME 5: YOL HARİTASI & AI DANIŞMAN -->
+        <div class="tab-panel" id="tab-roadmap" role="tabpanel" aria-labelledby="tab-btn-roadmap">
+          <div class="roadmap-top-grid">
+            <!-- KPSS 2 YILLIK GEÇERLİLİK ÇUBUĞU -->
+            <div class="profile-section-card kpss-validity-card" id="kpss-validity-card">
+              <div class="robot-kicker">KPSS 2 YILLIK YASAL GEÇERLİLİK</div>
+              <div class="kpss-val-headline" id="rm-kpss-headline">-</div>
+              <div class="kpss-progress-track" aria-hidden="true">
+                <div class="kpss-progress-fill" id="rm-kpss-bar" style="width:0%;"></div>
+              </div>
+              <div class="kpss-val-sub" id="rm-kpss-sub">-</div>
+            </div>
+
+            <!-- KİŞİSEL SEGMENT KARTI -->
+            <div class="profile-section-card">
+              <div class="robot-kicker">KİŞİSEL ATAMA STRATEJİ SEGMENTİ</div>
+              <h2 class="roadmap-tier-h" id="roadmap-tier-title">-</h2>
+              <p class="roadmap-edu-note" id="roadmap-edu-note" style="display:none;"></p>
+            </div>
           </div>
+
+          <!-- 657/4-B 1 YIL BEKLEME CEZASI REHBER KARTI -->
+          <section class="law-4b-guide-card" aria-label="657/4-B 1 Yıl Bekleme Kuralı Rehberi">
+            <div class="law-4b-head">
+              <div>
+                <span class="ms-pill ms-warn">MEVZUAT REHBERİ • 657/4-B</span>
+                <h3 class="law-4b-title">Sözleşmeli Personel (4/B) 1 Yıl Bekleme Cezası &amp; İstisnaları</h3>
+              </div>
+              <span class="status-pill" id="rm-4b-user-status">Durum: Engel Yok</span>
+            </div>
+            <p class="law-4b-desc">657 sayılı Kanunun 4/B maddesi gereğince, sözleşmesini kendi isteğiyle fesheden personel <strong>fesih tarihinden itibaren 1 yıl geçmedikçe</strong> başka bir kurumun 4/B sözleşmeli pozisyonuna atanamaz. Bu kısıt <strong>657/4-A (ÖSYM Merkezi Kadrolu)</strong> ve <strong>4/D (İŞKUR İşçi)</strong> alımlarını etkilemez.</p>
+            <div class="law-4b-exceptions">
+              <div class="law-ex-item"><strong>1. Unvan Değişikliği İstisnası:</strong> Öğrenim durumu itibarıyla ihraz edilen daha üst veya farklı bir mesleki unvana (örn. Büro → Mühendis/Hemşire) geçişte 1 yıl şartı aranmaz.</div>
+              <div class="law-ex-item"><strong>2. Eş / Sağlık Mazereti &amp; Kısmi Zamanlı:</strong> Eş durumu veya sağlık nedeniyle yer değişikliği yapılamayan durumlar ile kısmi zamanlı/proje süreli görevler kapsam dışıdır.</div>
+              <div class="law-ex-item"><strong>3. Kurum İçi Kadroya Geçiş:</strong> 3+1 yıl sözleşmeli çalışma sonrası 4/A memur kadrosuna geçişte kurum değişikliği kısıtları ayrı değerlendirilir.</div>
+            </div>
+          </section>
+
           <div class="roadmap-grid">
             <div class="roadmap-col"><h4>İlk 30 Gün (Acil Aksiyon)</h4><ul id="rm-30d"></ul></div>
             <div class="roadmap-col"><h4>90 Gün (Belge &amp; Kanal Geliştirme)</h4><ul id="rm-90d"></ul></div>
             <div class="roadmap-col"><h4>180 Gün (Uzun Vadeli Hedef)</h4><ul id="rm-180d"></ul></div>
           </div>
-          <div class="advisor-box">
+
+          <div class="advisor-box" id="advisor-box">
             <div class="wizard-head">
               <div>
-                <div style="font-weight:800;font-size:0.95rem;color:var(--text-primary);">AI Kariyer &amp; Atama Danışmanı</div>
-                <div style="font-size:0.76rem;color:var(--text-muted);">Örn: "Hangi sertifikayı almalıyım?", "Bilgisayar sertifikası aldım", "Puanım 84 oldu"</div>
+                <div class="advisor-head-title">AI Kariyer &amp; Atama Danışmanı</div>
+                <div class="advisor-head-sub">Sertifika getirisi, 4/B kuralları, puan simülasyonu veya profil güncelleme komutları yazın.</div>
               </div>
+              <span class="status-pill" id="advisor-quota-badge">Kota: -</span>
             </div>
-            <div class="advisor-log" id="advisor-log"></div>
+            <div class="advisor-prompt-chips" role="group" aria-label="Hızlı Danışman Soruları">
+              <button type="button" class="quick-chip" onclick="askAdvisorPrompt('En yüksek getirili sertifika hangisi?')">En yüksek getirili sertifika?</button>
+              <button type="button" class="quick-chip" onclick="askAdvisorPrompt('4/B 1 yıl cezası istisnaları neler?')">4/B 1 yıl cezası istisnaları?</button>
+              <button type="button" class="quick-chip" onclick="askAdvisorPrompt('Puanım +3 artsa ne değişir?')">Puanım +3 artsa ne değişir?</button>
+              <button type="button" class="quick-chip" onclick="askAdvisorPrompt('KPSS geçerliliğim ve öncelikli adımım nedir?')">KPSS geçerliliğim ne durumda?</button>
+            </div>
+            <div class="advisor-log" id="advisor-log" aria-live="polite"></div>
             <form class="advisor-form" onsubmit="handleAdvisorSubmit(event)">
-              <input type="text" id="advisor-input" class="robot-input" placeholder="Strateji sor veya profilini sohbetle güncelle...">
+              <label for="advisor-input" class="sr-only">AI Danışmana sorunuz</label>
+              <input type="text" id="advisor-input" class="robot-input" placeholder="Örn: 'Puanım +3 artsa ne değişir?' veya 'Bilgisayar sertifikası aldım'">
               <button type="submit" class="btn-robot-primary">Gönder</button>
             </form>
           </div>
-        </div>
-
-        <!-- SEKME 5: ADAY PROFİLİ & KARİYER DOSYASI -->
-        <div class="tab-panel" id="tab-profile">
-          <form onsubmit="saveProfileFromForm(event)">
-            <div class="profile-section-card">
-              <h3>Öğrenim, KPSS &amp; Yabancı Dil Bilgileri</h3>
-              <div class="profile-edit-grid">
-                <div class="robot-field"><label for="prof-fullname">Ad Soyad</label><input type="text" id="prof-fullname" class="robot-input"></div>
-                <div class="robot-field"><label for="prof-edu">Öğrenim Düzeyi</label><select id="prof-edu" class="robot-select"><option value="ortaogretim">Ortaöğretim (Lise)</option><option value="onlisans">Ön Lisans</option><option value="lisans">Lisans</option></select></div>
-                <div class="robot-field"><label for="prof-grad">Mezuniyet Durumu</label><select id="prof-grad" class="robot-select"><option value="mezun">Mezun</option><option value="ogrenci">Öğrenci (Devam Ediyor)</option></select></div>
-                <div class="robot-field"><label for="prof-dept">Mezun Olunan Bölüm</label><input type="text" id="prof-dept" class="robot-input"></div>
-                <div class="robot-field"><label for="prof-kpss-score">Geçerli KPSS Puanı</label><input type="number" step="0.01" min="40" max="100" id="prof-kpss-score" class="robot-input"></div>
-                <div class="robot-field"><label for="prof-kpss-date">KPSS Sınav Tarihi</label><input type="date" id="prof-kpss-date" class="robot-input"></div>
-                <div class="robot-field"><label for="prof-yds">YDS / YÖKDİL Puanı</label><input type="number" step="0.5" min="0" max="100" id="prof-yds" class="robot-input"></div>
-                <div class="robot-field"><label for="prof-birth">Doğum Yılı</label><input type="number" min="1965" max="2009" id="prof-birth" class="robot-input"></div>
-              </div>
-              <div class="robot-field" style="margin-top:8px;"><label for="prof-cities">Tercih Edilen Şehirler (virgülle ayırın)</label><input type="text" id="prof-cities" class="robot-input"></div>
-            </div>
-
-            <div class="profile-section-card">
-              <h3>Sertifikalar, Ehliyetler &amp; Eşleşen ÖSYM Nitelik Kodları</h3>
-              <div class="quick-chip-row" id="prof-cert-checks"></div>
-              <div class="robot-field"><label for="prof-certs-text">Ek Belgeler (Serbest Metin)</label><input type="text" id="prof-certs-text" class="robot-input"></div>
-              <div style="font-size:0.78rem;color:var(--text-muted);font-weight:700;margin-top:8px;">AKTİF ÖSYM KODLARINIZ</div>
-              <div class="osym-chip-list" id="prof-osym-chips"></div>
-            </div>
-
-            <div class="profile-section-card">
-              <h3>Bildirimler, Telegram &amp; Arkadaş Davet Bağlantısı</h3>
-              <div class="profile-edit-grid" style="margin-bottom:10px;">
-                <div class="robot-field"><label for="prof-telegram-id">Telegram Chat ID / Kullanıcı Adı (Opsiyonel)</label><input type="text" id="prof-telegram-id" class="robot-input" placeholder="Örn: @kullaniciadi veya 123456789"></div>
-                <div class="robot-field"><label>Üyelik &amp; Kota Durumu</label><div class="robot-input" id="prof-plan-badge" style="background:var(--bg-subtle);font-weight:700;">Ücretsiz (Free)</div></div>
-              </div>
-              <div style="display:grid;gap:8px;font-size:0.86rem;margin-bottom:14px;">
-                <label style="display:flex;gap:8px;align-items:center;"><input type="checkbox" id="prof-notif-high" checked> Yüksek eşleşmeli yeni ilan bildirimi</label>
-                <label style="display:flex;gap:8px;align-items:center;"><input type="checkbox" id="prof-notif-weekly" checked> Haftalık atama &amp; fırsat özeti</label>
-                <label style="display:flex;gap:8px;align-items:center;"><input type="checkbox" id="prof-notif-expiry" checked> KPSS 2 yıllık süre bitimi hatırlatıcısı</label>
-              </div>
-              <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-top:10px;border-top:1px solid var(--border-color);">
-                <span style="font-size:0.82rem;color:var(--text-secondary);">Davet Kodun: <strong id="prof-ref-code">-</strong></span>
-                <button type="button" class="btn-robot-secondary" style="padding:6px 12px;font-size:0.78rem;" onclick="copyReferralLink()">Davet Bağlantısını Kopyala</button>
-              </div>
-            </div>
-
-            <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;">
-              <div style="display:flex;flex-wrap:wrap;gap:10px;">
-                <button type="submit" class="btn-robot-primary">Değişiklikleri Kaydet &amp; Yeniden Analiz Et</button>
-                <button type="button" class="btn-robot-secondary" onclick="restartOnboarding()">Sohbet Asistanını Yeniden Başlat</button>
-              </div>
-              <div style="display:flex;flex-wrap:wrap;gap:10px;">
-                <button type="button" class="btn-robot-secondary" onclick="window.print()">Kariyer Raporu Yazdır</button>
-                <button type="button" class="btn-robot-secondary" onclick="exportProfileJson()">JSON İndir</button>
-                <button type="button" class="btn-robot-danger" id="prof-delete-btn" onclick="robotDeleteAccount()" style="display:none;">Hesabımı ve Verilerimi Sil</button>
-              </div>
-            </div>
-          </form>
-        </div>
-
-        <div class="print-watermark-foot">
-          Kamu Personel Rehberi (https://kamupersonelrehberiniz.me/kariyer-robotu/) • ÖSYM Nitelik Kodları ve Resmi Kılavuz Verileriyle Hazırlanmıştır.
         </div>
       </section>
     </div>
   </main>
 
-  <!-- EŞLEŞME HATA BİLDİRİM MODALI -->
-  <div class="portal-modal-backdrop" id="feedback-modal" role="dialog" aria-modal="true">
+  <!-- SABİT ALT TERCİH SEPETİ TEPSİSİ -->
+  <aside class="shortlist-tray" id="shortlist-tray" style="display:none;" aria-label="Tercih Sepeti Hızlı Çubuğu">
+    <div class="shortlist-tray-inner">
+      <div class="shortlist-tray-info">
+        <span class="tray-star" aria-hidden="true">★</span>
+        <span>Tercih Sepeti: <strong id="tray-shortlist-count">0 / 30</strong></span>
+      </div>
+      <div class="shortlist-tray-actions">
+        <button type="button" class="btn-robot-secondary btn-sm" onclick="openShortlistModal('list')">Listeyi Aç</button>
+        <button type="button" class="btn-robot-primary btn-sm" onclick="openShortlistModal('compare')">Karşılaştır</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MODAL 1: İSTEĞE BAĞLI GİRİŞ / KAYIT / GOOGLE AUTH -->
+  <div class="portal-modal-backdrop" id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title" onclick="onBackdropClose(event, 'auth-modal')">
+    <div class="portal-modal-dialog auth-modal-dialog">
+      <div class="portal-modal-head">
+        <div>
+          <div class="robot-kicker">BULUT SENKRONİZASYONU &amp; ÜYELİK</div>
+          <h2 id="auth-modal-title" class="modal-h2">Hesabına Bağlan &amp; Verilerini Sakla</h2>
+        </div>
+        <button type="button" onclick="closeModal('auth-modal')" class="modal-close-btn" aria-label="Pencereyi Kapat">&times;</button>
+      </div>
+      <div class="portal-modal-body">
+        <div class="inapp-browser-banner" id="inapp-browser-banner" style="display:none;">
+          <div><strong>Uygulama İçi Tarayıcı Algılandı (<span id="inapp-browser-name">Instagram/Telegram</span>):</strong> Google girişi bu tarayıcılarda kısıtlanabilir. Bağlantıyı kopyalayıp <strong>Chrome/Safari</strong>'de açabilir veya doğrudan <strong>E-posta ile devam</strong> edebilirsiniz.</div>
+          <div style="margin-top:8px;">
+            <button type="button" class="btn-robot-secondary btn-sm" onclick="robotCopyCurrentUrl()">Bağlantıyı Kopyala</button>
+          </div>
+        </div>
+
+        <div class="kvkk-consent-box">
+          <label for="kvkk-consent-chk">
+            <input type="checkbox" id="kvkk-consent-chk">
+            <span><a href="/gizlilik-politikasi/" target="_blank" rel="noopener noreferrer" class="inline-link">KVKK Aydınlatma Metni</a> ve Gizlilik Politikasını okudum; öğrenim, KPSS ve sertifika bilgilerimin yalnızca kişiye özel atama analizi amacıyla işlenmesine açık rıza veriyorum.</span>
+          </label>
+        </div>
+
+        <button type="button" class="btn-robot-secondary google-btn" id="google-signin-btn" onclick="robotGoogleSignIn()">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/><path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/></svg>
+          <span>Google ile Hızlı Giriş Yap</span>
+        </button>
+
+        <div class="auth-divider"><span>veya e-posta ile devam et</span></div>
+
+        <div class="auth-tabs" role="tablist">
+          <button type="button" class="auth-tab-btn active" id="auth-tab-login" onclick="robotSwitchAuthMode('login')">Giriş Yap</button>
+          <button type="button" class="auth-tab-btn" id="auth-tab-signup" onclick="robotSwitchAuthMode('signup')">Kayıt Ol</button>
+        </div>
+
+        <form onsubmit="robotHandleAuthSubmit(event)">
+          <div class="robot-field" id="auth-name-wrap" style="display:none;">
+            <label for="auth-fullname">Ad Soyad</label>
+            <input type="text" id="auth-fullname" class="robot-input" autocomplete="name" placeholder="Örn: Zeynep Kaya">
+          </div>
+          <div class="robot-field">
+            <label for="auth-email">E-posta Adresi</label>
+            <input type="email" id="auth-email" class="robot-input" autocomplete="email" placeholder="ornek@eposta.com" required>
+          </div>
+          <div class="robot-field">
+            <label for="auth-password">Şifre (En az 6 karakter)</label>
+            <input type="password" id="auth-password" class="robot-input" autocomplete="current-password" placeholder="••••••••" minlength="6" required>
+          </div>
+          <button type="submit" class="btn-robot-primary" id="auth-submit-btn" style="width:100%;">Giriş Yap</button>
+        </form>
+
+        <div class="auth-sub-links">
+          <button type="button" class="text-link-btn" onclick="robotResetPassword()">Şifremi Unuttum</button>
+          <button type="button" class="text-link-btn" id="guest-modal-continue-btn" onclick="closeModal('auth-modal')">Üyeliksiz Devam Et</button>
+        </div>
+        <div class="auth-msg-box" id="auth-msg-box" role="alert"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: ADAY PROFİLİ DÜZENLEME (TÜM v2.0 ALANLARI) -->
+  <div class="portal-modal-backdrop" id="profile-modal" role="dialog" aria-modal="true" aria-labelledby="profile-modal-title" onclick="onBackdropClose(event, 'profile-modal')">
+    <div class="portal-modal-dialog profile-modal-dialog">
+      <div class="portal-modal-head">
+        <div>
+          <div class="robot-kicker">ADAY PROFİLİ &amp; KARİYER DOSYASI</div>
+          <h2 id="profile-modal-title" class="modal-h2">Profilini Düzenle &amp; Yeniden Analiz Et</h2>
+        </div>
+        <button type="button" onclick="closeModal('profile-modal')" class="modal-close-btn" aria-label="Pencereyi Kapat">&times;</button>
+      </div>
+      <form id="profile-editor-form" onsubmit="saveProfileFromForm(event)">
+        <div class="portal-modal-body">
+          <div class="auth-msg-box" id="profile-save-msg" role="alert"></div>
+
+          <div class="profile-section-card">
+            <h3>1. Öğrenim, Bölüm &amp; Özel Durumlar</h3>
+            <div class="profile-edit-grid">
+              <div class="robot-field">
+                <label for="prof-fullname">Ad Soyad</label>
+                <input type="text" id="prof-fullname" class="robot-input" placeholder="Opsiyonel">
+              </div>
+              <div class="robot-field">
+                <label for="prof-edu">Öğrenim Düzeyi</label>
+                <select id="prof-edu" class="robot-select" onchange="onProfileEduChange()">
+                  <option value="ortaogretim">Ortaöğretim (Lise)</option>
+                  <option value="onlisans">Ön Lisans</option>
+                  <option value="lisans">Lisans</option>
+                </select>
+              </div>
+              <div class="robot-field">
+                <label for="prof-grad">Mezuniyet Durumu</label>
+                <select id="prof-grad" class="robot-select" onchange="onProfileEduChange()">
+                  <option value="mezun">Mezun</option>
+                  <option value="ogrenci">Öğrenci (Devam Ediyor)</option>
+                </select>
+              </div>
+              <div class="robot-field">
+                <label for="prof-dept">Mezun Olunan / Okunan Bölüm</label>
+                <input type="text" id="prof-dept" class="robot-input" placeholder="Örn: İşletme, Adalet, Hemşirelik...">
+              </div>
+              <div class="robot-field">
+                <label for="prof-academic">Akademik Derece (Opsiyonel)</label>
+                <select id="prof-academic" class="robot-select">
+                  <option value="">Yok (Standart)</option>
+                  <option value="yl">Yüksek Lisans (Tezli/Tezsiz)</option>
+                  <option value="doktora">Doktora</option>
+                  <option value="docent">Doçent</option>
+                </select>
+              </div>
+              <div class="robot-field">
+                <label for="prof-disability">Engel / EKPSS Durumu (Opsiyonel)</label>
+                <select id="prof-disability" class="robot-select">
+                  <option value="">Yok</option>
+                  <option value="var">Engelli Raporum / EKPSS Hakkım Var</option>
+                </select>
+              </div>
+            </div>
+            <label class="checkbox-row" id="prof-prior-onlisans-wrap" style="display:none;">
+              <input type="checkbox" id="prof-prior-onlisans">
+              <span>Daha önce bitirdiğim <strong>Ön Lisans (MYO)</strong> diplomam var (P93 ile başvurabilirim).</span>
+            </label>
+          </div>
+
+          <div class="profile-section-card">
+            <h3>2. KPSS Puanları (P3 / P93 / P94) &amp; Yabancı Dil</h3>
+            <div class="profile-edit-grid-3">
+              <div class="robot-field">
+                <label for="prof-kpss-p3">KPSS P3 (Lisans)</label>
+                <input type="number" step="0.01" min="40" max="100" id="prof-kpss-p3" class="robot-input" placeholder="Örn: 82.40">
+              </div>
+              <div class="robot-field">
+                <label for="prof-kpss-p93">KPSS P93 (Ön Lisans)</label>
+                <input type="number" step="0.01" min="40" max="100" id="prof-kpss-p93" class="robot-input" placeholder="Örn: 78.50">
+              </div>
+              <div class="robot-field">
+                <label for="prof-kpss-p94">KPSS P94 (Ortaöğretim)</label>
+                <input type="number" step="0.01" min="40" max="100" id="prof-kpss-p94" class="robot-input" placeholder="Örn: 75.00">
+              </div>
+            </div>
+            <div class="profile-edit-grid" style="margin-top:8px;">
+              <div class="robot-field">
+                <label for="prof-kpss-date">KPSS Sınav Tarihi (2 Yıllık Geçerlilik)</label>
+                <input type="date" id="prof-kpss-date" class="robot-input">
+              </div>
+              <div class="robot-field">
+                <label for="prof-yds">YDS / YÖKDİL Puanı (0–100)</label>
+                <input type="number" step="0.5" min="0" max="100" id="prof-yds" class="robot-input" placeholder="Boş bırakılabilir">
+              </div>
+            </div>
+          </div>
+
+          <div class="profile-section-card">
+            <h3>3. Belgeler, 6225 Muafiyeti &amp; 4/B Durumu</h3>
+            <div class="quick-chip-row" id="prof-cert-checks"></div>
+            <label class="checkbox-row" style="margin-bottom:10px;">
+              <input type="checkbox" id="prof-6225-transcript">
+              <span><strong>Üniversite transkriptimde bilgisayar dersi var</strong> (6225 Bilgisayar İşletmenliği muafiyeti uygula)</span>
+            </label>
+            <div class="robot-field">
+              <label for="prof-certs-text">Ek Belgeler (Serbest Metin)</label>
+              <input type="text" id="prof-certs-text" class="robot-input" placeholder="Örn: F klavye, SRC-4, psikoteknik, hijyen...">
+            </div>
+            <div class="profile-edit-grid">
+              <div class="robot-field">
+                <label for="prof-birth">Doğum Yılı</label>
+                <input type="number" min="1965" max="2010" id="prof-birth" class="robot-input">
+              </div>
+              <div class="robot-field">
+                <label for="prof-gender">Cinsiyet</label>
+                <select id="prof-gender" class="robot-select">
+                  <option value="belirtilmedi">Belirtmek İstemiyorum</option>
+                  <option value="erkek">Erkek</option>
+                  <option value="kadin">Kadın</option>
+                </select>
+              </div>
+              <div class="robot-field">
+                <label for="prof-military">Askerlik Durumu</label>
+                <select id="prof-military" class="robot-select">
+                  <option value="muaf">Muaf / İlişiği Yok</option>
+                  <option value="yapildi">Tamamlandı</option>
+                  <option value="tecilli">Tecilli</option>
+                </select>
+              </div>
+              <div class="robot-field">
+                <label for="prof-4b-status">657/4-B Sözleşme Durumu</label>
+                <select id="prof-4b-status" class="robot-select">
+                  <option value="">Hiç 4/B çalışmadım / Fesihten >1 yıl geçti</option>
+                  <option value="active">Halen 4/B sözleşmeli olarak çalışıyorum</option>
+                  <option value="resigned_lt_1y">Son 1 yılda 4/B sözleşmemi feshettim (1 yıl yasağı)</option>
+                  <option value="resigned_gt_1y">1 yıldan uzun süre önce 4/B feshettim</option>
+                </select>
+              </div>
+            </div>
+            <div class="field-mini-kicker">AKTİF ÖSYM KODLARINIZ (detay için tıklayın)</div>
+            <div class="osym-chip-list" id="prof-osym-chips"></div>
+          </div>
+
+          <div class="profile-section-card">
+            <h3>4. Şehir, Alım Kanalları &amp; Hesap Ayarları</h3>
+            <div class="robot-field">
+              <label for="prof-cities">Tercih Edilen Şehirler (virgülle ayırın)</label>
+              <input type="text" id="prof-cities" class="robot-input" placeholder="Örn: Türkiye Geneli veya Ankara, İstanbul">
+            </div>
+            <div class="checkbox-stack">
+              <label class="checkbox-row"><input type="checkbox" id="prof-open-4b"> <span>4/B Sözleşmeli personel alımları dahil</span></label>
+              <label class="checkbox-row"><input type="checkbox" id="prof-open-iskur"> <span>İŞKUR Sürekli İşçi / KPSS'siz Kura alımları dahil</span></label>
+              <label class="checkbox-row"><input type="checkbox" id="prof-open-askeri"> <span>Askeri / Emniyet / Jandarma (TSK-MSB-EGM) alımları dahil</span></label>
+            </div>
+            <div class="profile-edit-grid" style="margin-top:12px;">
+              <div class="robot-field">
+                <label for="prof-telegram-id">Telegram Chat ID / Kullanıcı Adı</label>
+                <input type="text" id="prof-telegram-id" class="robot-input" placeholder="Opsiyonel">
+              </div>
+              <div class="robot-field">
+                <label>Üyelik &amp; Kota Durumu</label>
+                <div class="robot-input readonly-box" id="prof-plan-badge">Ücretsiz (Free)</div>
+              </div>
+            </div>
+            <div class="checkbox-stack" style="margin-top:8px;">
+              <label class="checkbox-row"><input type="checkbox" id="prof-notif-high"> <span>Yüksek eşleşmeli yeni ilan bildirimi</span></label>
+              <label class="checkbox-row"><input type="checkbox" id="prof-notif-weekly"> <span>Haftalık atama &amp; fırsat özeti</span></label>
+              <label class="checkbox-row"><input type="checkbox" id="prof-notif-expiry"> <span>KPSS 2 yıllık süre bitimi hatırlatıcısı</span></label>
+            </div>
+            <div class="profile-utility-row">
+              <span>Davet Kodun: <strong id="prof-ref-code">-</strong></span>
+              <div class="utility-btn-group">
+                <button type="button" class="btn-robot-secondary btn-sm" onclick="copyReferralLink()">Davet Linki</button>
+                <button type="button" class="btn-robot-secondary btn-sm" onclick="exportProfileJson()">JSON İndir</button>
+                <button type="button" class="btn-robot-secondary btn-sm" onclick="restartOnboarding()">Sihirbazı Aç</button>
+                <button type="button" class="btn-robot-danger btn-sm" id="prof-delete-btn" onclick="robotDeleteAccount()" style="display:none;">Hesabımı Sil (KVKK)</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="portal-modal-foot">
+          <button type="button" class="btn-robot-secondary" onclick="closeModal('profile-modal')">Vazgeç</button>
+          <button type="submit" class="btn-robot-primary" id="profile-save-submit-btn">Kaydet &amp; Yeniden Analiz Et</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 3: TERCİH SEPETİ (30 SLOT) & YAN YANA KARŞILAŞTIRMA -->
+  <div class="portal-modal-backdrop" id="shortlist-modal" role="dialog" aria-modal="true" aria-labelledby="shortlist-modal-title" onclick="onBackdropClose(event, 'shortlist-modal')">
+    <div class="portal-modal-dialog shortlist-modal-dialog">
+      <div class="portal-modal-head">
+        <div>
+          <div class="robot-kicker">TERCİH SEPETİ &amp; KARAR MATRİSİ (30 SLOT)</div>
+          <h2 id="shortlist-modal-title" class="modal-h2">Tercih Listem &amp; Karşılaştırma</h2>
+        </div>
+        <button type="button" onclick="closeModal('shortlist-modal')" class="modal-close-btn" aria-label="Pencereyi Kapat">&times;</button>
+      </div>
+      <div class="portal-modal-body">
+        <div class="auth-tabs" role="tablist">
+          <button type="button" class="auth-tab-btn active" id="sl-tab-list" onclick="switchShortlistTab('list')">Tercih Listem (<span id="sl-tab-list-cnt">0</span>)</button>
+          <button type="button" class="auth-tab-btn" id="sl-tab-compare" onclick="switchShortlistTab('compare')">Yan Yana Karşılaştır (<span id="sl-tab-cmp-cnt">0</span>/3)</button>
+        </div>
+        <div id="shortlist-panel-list"></div>
+        <div id="shortlist-panel-compare" style="display:none;"></div>
+      </div>
+      <div class="portal-modal-foot">
+        <button type="button" class="btn-robot-secondary" onclick="robotPrintReport()">Tercih Dosyasını Yazdır / PDF</button>
+        <button type="button" class="btn-robot-primary" onclick="closeModal('shortlist-modal')">Tamam</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 4: KILAVUZ EVRAK KONTROL LİSTESİ (6 MADDE / İLAN BAZLI) -->
+  <div class="portal-modal-backdrop" id="checklist-modal" role="dialog" aria-modal="true" aria-labelledby="checklist-modal-title" onclick="onBackdropClose(event, 'checklist-modal')">
+    <div class="portal-modal-dialog" style="max-width:520px;">
+      <div class="portal-modal-head">
+        <div>
+          <div class="robot-kicker">BAŞVURU ÖNCESİ EVRAK KONTROLÜ</div>
+          <h2 id="checklist-modal-title" class="modal-h2">Evrak Kontrol Listesi</h2>
+        </div>
+        <button type="button" onclick="closeModal('checklist-modal')" class="modal-close-btn" aria-label="Pencereyi Kapat">&times;</button>
+      </div>
+      <div class="portal-modal-body">
+        <div class="checklist-job-meta" id="checklist-job-meta"></div>
+        <div class="checklist-progress-row">
+          <span id="checklist-progress-label">0 / 6 hazır</span>
+          <div class="kpss-progress-track" aria-hidden="true"><div class="kpss-progress-fill" id="checklist-progress-bar" style="width:0%;"></div></div>
+        </div>
+        <div class="checklist-items-list" id="checklist-items-list"></div>
+      </div>
+      <div class="portal-modal-foot">
+        <button type="button" class="btn-robot-primary" onclick="closeModal('checklist-modal')">Kaydet &amp; Kapat</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 5: ÖSYM NİTELİK KODU DETAY POPOVER -->
+  <div class="portal-modal-backdrop" id="osym-popover" role="dialog" aria-modal="true" aria-labelledby="osym-pop-title" onclick="onBackdropClose(event, 'osym-popover')">
     <div class="portal-modal-dialog" style="max-width:460px;">
       <div class="portal-modal-head">
         <div>
-          <div style="font-size:0.74rem;font-weight:800;color:var(--brand-link);">EŞLEŞME KALİTE BİLDİRİMİ</div>
-          <h3 style="font-size:1.05rem;font-weight:800;margin-top:2px;" id="fb-job-title">İlan</h3>
+          <div class="robot-kicker" id="osym-pop-kicker">ÖSYM NİTELİK KODU</div>
+          <h2 id="osym-pop-title" class="modal-h2">Kod Detayı</h2>
         </div>
-        <button type="button" onclick="closeFeedbackModal()" class="modal-close-btn" aria-label="Kapat">&times;</button>
+        <button type="button" onclick="closeModal('osym-popover')" class="modal-close-btn" aria-label="Pencereyi Kapat">&times;</button>
+      </div>
+      <div class="portal-modal-body" id="osym-pop-body"></div>
+      <div class="portal-modal-foot" id="osym-pop-foot">
+        <button type="button" class="btn-robot-primary" onclick="closeModal('osym-popover')">Kapat</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 6: EŞLEŞME HATA BİLDİRİMİ -->
+  <div class="portal-modal-backdrop" id="feedback-modal" role="dialog" aria-modal="true" aria-labelledby="fb-job-title" onclick="onBackdropClose(event, 'feedback-modal')">
+    <div class="portal-modal-dialog" style="max-width:460px;">
+      <div class="portal-modal-head">
+        <div>
+          <div class="robot-kicker">EŞLEŞME KALİTE BİLDİRİMİ</div>
+          <h2 class="modal-h2" id="fb-job-title">İlan</h2>
+        </div>
+        <button type="button" onclick="closeModal('feedback-modal')" class="modal-close-btn" aria-label="Pencereyi Kapat">&times;</button>
       </div>
       <div class="portal-modal-body">
         <input type="hidden" id="fb-job-id">
@@ -405,19 +847,23 @@
         </div>
       </div>
       <div class="portal-modal-foot">
-        <button type="button" class="btn-robot-secondary" onclick="closeFeedbackModal()">Vazgeç</button>
+        <button type="button" class="btn-robot-secondary" onclick="closeModal('feedback-modal')">Vazgeç</button>
         <button type="button" class="btn-robot-primary" onclick="submitMatchFeedbackForm()">Bildirimi Gönder</button>
       </div>
     </div>
   </div>
 
-  <div id="robot-toast" style="position:fixed;bottom:84px;right:18px;background:var(--brand-navy);color:#FFFFFF;padding:10px 16px;border-radius:8px;font-size:0.84rem;font-weight:700;z-index:999;display:none;box-shadow:0 10px 24px rgba(0,0,0,0.28);"></div>
+  <!-- YAZDIRMA / PDF ÖZEL YÖNETİCİ KARİYER DOSYASI (SADECE @media print'TE GÖRÜNÜR) -->
+  <section id="robot-print-report" class="print-dossier" aria-hidden="true"></section>
+
+  <!-- TOAST BİLDİRİMİ -->
+  <div id="robot-toast" class="robot-toast" role="status" aria-live="polite"></div>
 
   <footer class="portal-footer">
     <div class="portal-container">
       <div class="footer-bottom">
         <div>© 2026 Kamu Personel Rehberi (kamupersonelrehberiniz.me) — Kamu Atama &amp; Kariyer Rehber Robotu</div>
-        <div>Resmi Gazete, SBB ve ÖSYM nitelik kılavuzlarıyla uyumlu karar destek platformu.</div>
+        <div>Resmi Gazete, SBB ve ÖSYM 2026 nitelik kılavuzlarıyla uyumlu karar destek platformu.</div>
       </div>
     </div>
   </footer>
@@ -427,7 +873,7 @@
       <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="9" x2="17" y2="9"/><line x1="7" y1="13" x2="13" y2="13"/></svg>
       <span>İlanlar</span>
     </a>
-    <a href="/kariyer-robotu/" class="mob-nav-btn active">
+    <a href="/kariyer-robotu/" class="mob-nav-btn active" aria-current="page">
       <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2a4 4 0 0 1 4 4v2h2a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2V6a4 4 0 0 1 4-4z"/><circle cx="9" cy="13" r="1"/><circle cx="15" cy="13" r="1"/></svg>
       <span>Robot</span>
     </a>
@@ -451,6 +897,7 @@
       function syncIcon() {
         if (!btn) return;
         var isDark = document.documentElement.classList.contains('dark');
+        document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
         btn.innerHTML = isDark
           ? '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>'
           : '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>';
@@ -460,6 +907,7 @@
       if (btn) {
         btn.addEventListener('click', function(){
           var isDark = document.documentElement.classList.toggle('dark');
+          document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
           try { localStorage.setItem('kpr_theme', isDark ? 'dark' : 'light'); } catch(e){}
           syncIcon();
         });
@@ -469,9 +917,9 @@
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-  <script src="/assets/js/firebase_client.js?v=2.0.0"></script>
-  <script src="/assets/js/career_entitlements.js?v=1.0.0"></script>
-  <script src="/assets/js/career_engine.js?v=2.0.0"></script>
-  <script src="/assets/js/career_robot_app.js?v=3.0.0"></script>
+  <script src="/assets/js/firebase_client.js?v=4.0.0"></script>
+  <script src="/assets/js/career_entitlements.js?v=4.0.0"></script>
+  <script src="/assets/js/career_engine.js?v=4.0.0"></script>
+  <script src="/assets/js/career_robot_app.js?v=4.0.0"></script>
 </body>
 </html>

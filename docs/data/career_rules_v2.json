@@ -1,0 +1,654 @@
+{
+  "version": "2.0",
+  "generated_at": "2026-12-06T01:27:21.968589+00:00",
+  "cert_implications": {
+    "6218": [
+      "6217"
+    ],
+    "6551": [
+      "6519"
+    ],
+    "6552": [
+      "6519"
+    ]
+  },
+  "cert_6225_exempt_dept_codes": [
+    "2005",
+    "3249",
+    "4502",
+    "4529",
+    "4531"
+  ],
+  "kpss_validity_calendar": [
+    {
+      "cycle": "2024-KPSS-LISANS-B",
+      "score_type": "P3",
+      "education_level": "lisans",
+      "exam_date": "2024-07-14",
+      "result_date": "2024-08-23",
+      "valid_until": "2026-08-23",
+      "notes": "2024 çift yıl B Grubu Lisans P3 puanı; yeni çift yıl KPSS sonuçları açıklanana kadar (2 yıl) geçerlidir."
+    },
+    {
+      "cycle": "2024-KPSS-ONLISANS",
+      "score_type": "P93",
+      "education_level": "onlisans",
+      "exam_date": "2024-09-01",
+      "result_date": "2024-09-20",
+      "valid_until": "2026-09-20",
+      "notes": "2024 Ön Lisans P93 puanı 2 yıl geçerlidir."
+    },
+    {
+      "cycle": "2024-KPSS-ORTAOGRETIM",
+      "score_type": "P94",
+      "education_level": "ortaogretim",
+      "exam_date": "2024-09-15",
+      "result_date": "2024-10-04",
+      "valid_until": "2026-10-04",
+      "notes": "2024 Ortaöğretim P94 puanı 2 yıl geçerlidir."
+    },
+    {
+      "cycle": "2025-KPSS-A-OABT",
+      "score_type": "KPSS_A",
+      "education_level": "lisans",
+      "exam_date": "2025-09-07",
+      "result_date": "2025-10-10",
+      "valid_until": "2027-10-10",
+      "notes": "2025 tek yıl KPSS yalnızca A Grubu ve Öğretmenlik içindir; B Grubu merkezi tercihlerde çift yıl puanı kullanılır."
+    },
+    {
+      "cycle": "2026-KPSS-LISANS-B",
+      "score_type": "P3",
+      "education_level": "lisans",
+      "exam_date": "2026-09-06",
+      "result_date": "2026-10-02",
+      "valid_until": "2028-10-02",
+      "notes": "2026 çift yıl B Grubu Lisans P3 puanı 2 yıl geçerlidir."
+    },
+    {
+      "cycle": "2026-KPSS-ONLISANS",
+      "score_type": "P93",
+      "education_level": "onlisans",
+      "exam_date": "2026-10-04",
+      "result_date": "2026-10-30",
+      "valid_until": "2028-10-30",
+      "notes": "2026 Ön Lisans P93 puanı 2 yıl geçerlidir."
+    },
+    {
+      "cycle": "2026-KPSS-ORTAOGRETIM",
+      "score_type": "P94",
+      "education_level": "ortaogretim",
+      "exam_date": "2026-10-25",
+      "result_date": "2026-11-19",
+      "valid_until": "2028-11-19",
+      "notes": "2026 Ortaöğretim P94 puanı 2 yıl geçerlidir."
+    }
+  ],
+  "role_market_cutoff_offsets": {
+    "KPSS_B_MERKEZI_GENEL": {
+      "typical_min": 83.0,
+      "offset_above_baraj": 13.0,
+      "label": "Merkezi Genel (4001/3001/2001)"
+    },
+    "KPSS_B_MERKEZI_BRANS": {
+      "typical_min": 78.0,
+      "offset_above_baraj": 8.0,
+      "label": "Merkezi Branş Kadroları"
+    },
+    "KPSS_B_4B_BURO": {
+      "typical_min": 75.0,
+      "offset_above_baraj": 10.0,
+      "label": "4/B Büro Personeli"
+    },
+    "KPSS_B_4B_DESTEK": {
+      "typical_min": 66.0,
+      "offset_above_baraj": 6.0,
+      "label": "4/B Destek & Temizlik"
+    },
+    "KPSS_B_4B_GUVENLIK": {
+      "typical_min": 67.0,
+      "offset_above_baraj": 7.0,
+      "label": "4/B Koruma ve Güvenlik (6217)"
+    },
+    "KPSS_B_4B_SAGLIK": {
+      "typical_min": 70.0,
+      "offset_above_baraj": 5.0,
+      "label": "4/B Sağlık Personeli"
+    },
+    "KPSS_B_4B_ADALET": {
+      "typical_min": 71.5,
+      "offset_above_baraj": 1.5,
+      "label": "Adalet 4/B (İKM / Zabıt Katibi)"
+    },
+    "BELEDIYE_ZABITA": {
+      "typical_min": 72.0,
+      "offset_above_baraj": 12.0,
+      "label": "Belediye Zabıta Memuru"
+    },
+    "BELEDIYE_ITFAIYE": {
+      "typical_min": 66.0,
+      "offset_above_baraj": 6.0,
+      "label": "Belediye İtfaiye Eri"
+    },
+    "BILISIM_375": {
+      "typical_min": 74.0,
+      "offset_above_baraj": 4.0,
+      "label": "375 KHK Sözleşmeli Bilişim"
+    },
+    "KPSS_A_KARIYER": {
+      "typical_min": 80.0,
+      "offset_above_baraj": 10.0,
+      "label": "KPSS A Grubu Uzman / Müfettiş Yrd."
+    }
+  },
+  "turkish_cities_81": [
+    {
+      "plate": 1,
+      "norm": "adana",
+      "name": "Adana"
+    },
+    {
+      "plate": 2,
+      "norm": "adiyaman",
+      "name": "Adıyaman"
+    },
+    {
+      "plate": 3,
+      "norm": "afyonkarahisar",
+      "name": "Afyonkarahisar"
+    },
+    {
+      "plate": 4,
+      "norm": "agri",
+      "name": "Ağrı"
+    },
+    {
+      "plate": 5,
+      "norm": "amasya",
+      "name": "Amasya"
+    },
+    {
+      "plate": 6,
+      "norm": "ankara",
+      "name": "Ankara"
+    },
+    {
+      "plate": 7,
+      "norm": "antalya",
+      "name": "Antalya"
+    },
+    {
+      "plate": 8,
+      "norm": "artvin",
+      "name": "Artvin"
+    },
+    {
+      "plate": 9,
+      "norm": "aydin",
+      "name": "Aydın"
+    },
+    {
+      "plate": 10,
+      "norm": "balikesir",
+      "name": "Balıkesir"
+    },
+    {
+      "plate": 11,
+      "norm": "bilecik",
+      "name": "Bilecik"
+    },
+    {
+      "plate": 12,
+      "norm": "bingol",
+      "name": "Bingöl"
+    },
+    {
+      "plate": 13,
+      "norm": "bitlis",
+      "name": "Bitlis"
+    },
+    {
+      "plate": 14,
+      "norm": "bolu",
+      "name": "Bolu"
+    },
+    {
+      "plate": 15,
+      "norm": "burdur",
+      "name": "Burdur"
+    },
+    {
+      "plate": 16,
+      "norm": "bursa",
+      "name": "Bursa"
+    },
+    {
+      "plate": 17,
+      "norm": "canakkale",
+      "name": "Çanakkale"
+    },
+    {
+      "plate": 18,
+      "norm": "cankiri",
+      "name": "Çankırı"
+    },
+    {
+      "plate": 19,
+      "norm": "corum",
+      "name": "Çorum"
+    },
+    {
+      "plate": 20,
+      "norm": "denizli",
+      "name": "Denizli"
+    },
+    {
+      "plate": 21,
+      "norm": "diyarbakir",
+      "name": "Diyarbakır"
+    },
+    {
+      "plate": 22,
+      "norm": "edirne",
+      "name": "Edirne"
+    },
+    {
+      "plate": 23,
+      "norm": "elazig",
+      "name": "Elazığ"
+    },
+    {
+      "plate": 24,
+      "norm": "erzincan",
+      "name": "Erzincan"
+    },
+    {
+      "plate": 25,
+      "norm": "erzurum",
+      "name": "Erzurum"
+    },
+    {
+      "plate": 26,
+      "norm": "eskisehir",
+      "name": "Eskişehir"
+    },
+    {
+      "plate": 27,
+      "norm": "gaziantep",
+      "name": "Gaziantep"
+    },
+    {
+      "plate": 28,
+      "norm": "giresun",
+      "name": "Giresun"
+    },
+    {
+      "plate": 29,
+      "norm": "gumushane",
+      "name": "Gümüşhane"
+    },
+    {
+      "plate": 30,
+      "norm": "hakkari",
+      "name": "Hakkari"
+    },
+    {
+      "plate": 31,
+      "norm": "hatay",
+      "name": "Hatay"
+    },
+    {
+      "plate": 32,
+      "norm": "isparta",
+      "name": "Isparta"
+    },
+    {
+      "plate": 33,
+      "norm": "mersin",
+      "name": "Mersin"
+    },
+    {
+      "plate": 34,
+      "norm": "istanbul",
+      "name": "İstanbul"
+    },
+    {
+      "plate": 35,
+      "norm": "izmir",
+      "name": "İzmir"
+    },
+    {
+      "plate": 36,
+      "norm": "kars",
+      "name": "Kars"
+    },
+    {
+      "plate": 37,
+      "norm": "kastamonu",
+      "name": "Kastamonu"
+    },
+    {
+      "plate": 38,
+      "norm": "kayseri",
+      "name": "Kayseri"
+    },
+    {
+      "plate": 39,
+      "norm": "kirklareli",
+      "name": "Kırklareli"
+    },
+    {
+      "plate": 40,
+      "norm": "kirsehir",
+      "name": "Kırşehir"
+    },
+    {
+      "plate": 41,
+      "norm": "kocaeli",
+      "name": "Kocaeli"
+    },
+    {
+      "plate": 42,
+      "norm": "konya",
+      "name": "Konya"
+    },
+    {
+      "plate": 43,
+      "norm": "kutahya",
+      "name": "Kütahya"
+    },
+    {
+      "plate": 44,
+      "norm": "malatya",
+      "name": "Malatya"
+    },
+    {
+      "plate": 45,
+      "norm": "manisa",
+      "name": "Manisa"
+    },
+    {
+      "plate": 46,
+      "norm": "kahramanmaras",
+      "name": "Kahramanmaraş"
+    },
+    {
+      "plate": 47,
+      "norm": "mardin",
+      "name": "Mardin"
+    },
+    {
+      "plate": 48,
+      "norm": "mugla",
+      "name": "Muğla"
+    },
+    {
+      "plate": 49,
+      "norm": "mus",
+      "name": "Muş"
+    },
+    {
+      "plate": 50,
+      "norm": "nevsehir",
+      "name": "Nevşehir"
+    },
+    {
+      "plate": 51,
+      "norm": "nigde",
+      "name": "Niğde"
+    },
+    {
+      "plate": 52,
+      "norm": "ordu",
+      "name": "Ordu"
+    },
+    {
+      "plate": 53,
+      "norm": "rize",
+      "name": "Rize"
+    },
+    {
+      "plate": 54,
+      "norm": "sakarya",
+      "name": "Sakarya"
+    },
+    {
+      "plate": 55,
+      "norm": "samsun",
+      "name": "Samsun"
+    },
+    {
+      "plate": 56,
+      "norm": "siirt",
+      "name": "Siirt"
+    },
+    {
+      "plate": 57,
+      "norm": "sinop",
+      "name": "Sinop"
+    },
+    {
+      "plate": 58,
+      "norm": "sivas",
+      "name": "Sivas"
+    },
+    {
+      "plate": 59,
+      "norm": "tekirdag",
+      "name": "Tekirdağ"
+    },
+    {
+      "plate": 60,
+      "norm": "tokat",
+      "name": "Tokat"
+    },
+    {
+      "plate": 61,
+      "norm": "trabzon",
+      "name": "Trabzon"
+    },
+    {
+      "plate": 62,
+      "norm": "tunceli",
+      "name": "Tunceli"
+    },
+    {
+      "plate": 63,
+      "norm": "sanliurfa",
+      "name": "Şanlıurfa"
+    },
+    {
+      "plate": 64,
+      "norm": "usak",
+      "name": "Uşak"
+    },
+    {
+      "plate": 65,
+      "norm": "van",
+      "name": "Van"
+    },
+    {
+      "plate": 66,
+      "norm": "yozgat",
+      "name": "Yozgat"
+    },
+    {
+      "plate": 67,
+      "norm": "zonguldak",
+      "name": "Zonguldak"
+    },
+    {
+      "plate": 68,
+      "norm": "aksaray",
+      "name": "Aksaray"
+    },
+    {
+      "plate": 69,
+      "norm": "bayburt",
+      "name": "Bayburt"
+    },
+    {
+      "plate": 70,
+      "norm": "karaman",
+      "name": "Karaman"
+    },
+    {
+      "plate": 71,
+      "norm": "kirikkale",
+      "name": "Kırıkkale"
+    },
+    {
+      "plate": 72,
+      "norm": "batman",
+      "name": "Batman"
+    },
+    {
+      "plate": 73,
+      "norm": "sirnak",
+      "name": "Şırnak"
+    },
+    {
+      "plate": 74,
+      "norm": "bartin",
+      "name": "Bartın"
+    },
+    {
+      "plate": 75,
+      "norm": "ardahan",
+      "name": "Ardahan"
+    },
+    {
+      "plate": 76,
+      "norm": "igdir",
+      "name": "Iğdır"
+    },
+    {
+      "plate": 77,
+      "norm": "yalova",
+      "name": "Yalova"
+    },
+    {
+      "plate": 78,
+      "norm": "karabuk",
+      "name": "Karabük"
+    },
+    {
+      "plate": 79,
+      "norm": "kilis",
+      "name": "Kilis"
+    },
+    {
+      "plate": 80,
+      "norm": "osmaniye",
+      "name": "Osmaniye"
+    },
+    {
+      "plate": 81,
+      "norm": "duzce",
+      "name": "Düzce"
+    }
+  ],
+  "scoring_weights": {
+    "base_kpss": 40,
+    "base_kura": 42,
+    "dept_specific_bonus": 18,
+    "dept_generic_bonus": 6,
+    "kura_bonus": 8,
+    "city_exact_bonus": 8,
+    "city_nationwide_bonus": 4,
+    "cert_ready_bonus": 6,
+    "cert_none_bonus": 2,
+    "medium_confidence_penalty": -4,
+    "verify_guide_cap": 55,
+    "verify_guide_base": 45,
+    "near_miss_gap_penalty": 15,
+    "min_eligible_score": 15,
+    "max_eligible_score": 98,
+    "high_band_threshold": 76,
+    "medium_band_threshold": 55,
+    "historical_warn_floor": -3.5
+  },
+  "yds_level_order": {
+    "": 0,
+    "E": 1,
+    "D": 2,
+    "C": 3,
+    "B": 4,
+    "A": 5
+  },
+  "yds_thresholds": {
+    "E": 50,
+    "D": 60,
+    "C": 70,
+    "B": 80,
+    "A": 90
+  },
+  "vakif_university_keywords": [
+    "tobb ekonomi",
+    "halic universitesi",
+    "bilkent",
+    "koc universitesi",
+    "sabanci universitesi",
+    "yeditepe",
+    "bahcesehir",
+    "ozyegin",
+    "medipol",
+    "acibadem",
+    "baskent universitesi",
+    "atilim universitesi",
+    "cankaya universitesi",
+    "ted universitesi",
+    "isik universitesi",
+    "kadir has",
+    "istanbul kultur",
+    "istanbul aydin",
+    "istanbul arel",
+    "beykent",
+    "biruni",
+    "dogus universitesi",
+    "fatih sultan mehmet",
+    "fenerbahce universitesi",
+    "gedik universitesi",
+    "gelisim universitesi",
+    "ibn haldun",
+    "istinye universitesi",
+    "kent universitesi",
+    "maltepe universitesi",
+    "nisantasi universitesi",
+    "okan universitesi",
+    "piri reis",
+    "topkapi universitesi",
+    "uskudar universitesi",
+    "yeni yuzyil",
+    "yasar universitesi",
+    "izmir ekonomi",
+    "hasan kalyoncu",
+    "toros universitesi",
+    "cag universitesi",
+    "ufuk universitesi",
+    "lokman hekim",
+    "ostim teknik",
+    "yuksek ihtisas",
+    "antalya bilim",
+    "alanya universitesi",
+    "kapadokya universitesi",
+    "kto karatay",
+    "mudanya universitesi",
+    "demiroglu bilim",
+    "bezmialem",
+    "beykoz universitesi",
+    "galata universitesi",
+    "altinbas universitesi",
+    "atlas universitesi",
+    "rumeli universitesi",
+    "sanko universitesi",
+    "avrupa meslek",
+    "ticaret universitesi",
+    "esenyurt universitesi",
+    "saglik ve teknoloji universitesi",
+    "kibris",
+    "yakin dogu",
+    "girne amerikan",
+    "uluslararasi final"
+  ]
+}

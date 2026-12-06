@@ -79,7 +79,7 @@ def main() -> None:
     print("\n=== 3. 4 FARKLI ADAY PROFİLİYLE EŞLEŞTİRME & KIL PAYI TESTİ ===")
     recent_date = (date.today() - timedelta(days=180)).isoformat()
 
-    # Profil A: Yüksek Puanlı Lisans Mühendis (6225 yok -> VHKİ'ler kıl payı kaçmalı)
+    # Profil A: Yüksek Puanlı Lisans Mühendis (4531 -> 6225 resmi bilişim muafiyeti otomatik çalışmalı!)
     prof_a = {
         "education_level": "lisans",
         "graduation_status": "mezun",
@@ -93,21 +93,22 @@ def main() -> None:
     }
     res_a = evaluate_profile_matches(prof_a, jobs_list, HISTORICAL_PLACEMENTS)
     assert res_a["effective_education"] == "lisans"
-    # Lisans mezunu KPSS'li alt öğrenim kadrosuna (P93/P94) uygun olmamalı (üst öğrenim kısıtı);
-    # ancak "en az lise" KPSS'siz İŞKUR sürekli işçi kuralarına başvurabilir.
     assert all(
         h["education_level"] == "lisans" or h["score_type"] == "KPSS_SIZ"
         for h in res_a["historical_matches"]
     ), "Üst öğrenim kısıtı ihlali!"
     assert not any(h["score_type"] in ("P93", "P94") for h in res_a["historical_matches"]), "P93/P94 sızıntısı!"
-    assert any("6225" in nm.get("missing_certs", []) for nm in res_a["near_misses"]), "6225 kıl payı fırsatı yakalanamadı!"
+    assert not any("6225" in nm.get("missing_certs", []) for nm in res_a["near_misses"]), "4531 Bilgisayar Mühendisi 6225'ten muaf olmalı!"
 
-    # 6225 eklendiğinde VHKİ kıl payından çıkıp uygun kadroya dönüşmeli
-    nm_before = len(res_a["near_misses"])
-    prof_a_with_cert = dict(prof_a, cert_osym_codes=["6225"])
-    res_a2 = evaluate_profile_matches(prof_a_with_cert, jobs_list, HISTORICAL_PLACEMENTS)
-    assert len(res_a2["historical_matches"]) > len(res_a["historical_matches"])
-    assert len(res_a2["near_misses"]) < nm_before
+    # Profil A2: Bilişim dışı Lisans (İşletme, 6225 yok -> VHKİ'ler kıl payı kaçmalı, 6225 eklenince açılmalı)
+    prof_a_iibf = dict(prof_a, department_text="İşletme", has_6225_transcript_exemption=False)
+    res_iibf = evaluate_profile_matches(prof_a_iibf, jobs_list, HISTORICAL_PLACEMENTS)
+    assert any("6225" in nm.get("missing_certs", []) for nm in res_iibf["near_misses"]), "6225 kıl payı fırsatı yakalanamadı!"
+    nm_before = len(res_iibf["near_misses"])
+    prof_iibf_with_cert = dict(prof_a_iibf, cert_osym_codes=["6225"])
+    res_iibf2 = evaluate_profile_matches(prof_iibf_with_cert, jobs_list, HISTORICAL_PLACEMENTS)
+    assert len(res_iibf2["historical_matches"]) > len(res_iibf["historical_matches"])
+    assert len(res_iibf2["near_misses"]) < nm_before
 
     # Profil B: Sınırda Ön Lisans (6225 & 6217 yok)
     prof_b = {
@@ -137,17 +138,19 @@ def main() -> None:
     res_c = evaluate_profile_matches(prof_c, jobs_list, HISTORICAL_PLACEMENTS)
     assert any(h["score_type"] == "KPSS_SIZ" for h in res_c["historical_matches"]), "KPSS'siz kura kadroları bulunamadı!"
 
-    # Profil D: Lisans Öğrencisi -> Ön Lisans/alt öğrenime yönelmeli
+    # Profil D: Lisans Öğrencisi -> Önceki MYO yoksa ortaöğretim (P94), varsa ön lisans (P93)
     prof_d = {
         "education_level": "lisans",
         "graduation_status": "ogrenci",
         "department_text": "İşletme",
-        "kpss_scores": {"P93": 80.2},
+        "kpss_scores": {"P94": 80.2, "P93": 80.2},
         "kpss_exam_date": recent_date,
         "cert_osym_codes": ["6519"],
     }
     res_d = evaluate_profile_matches(prof_d, jobs_list, HISTORICAL_PLACEMENTS)
-    assert res_d["effective_education"] == "onlisans" and res_d["education_note"] is not None
+    assert res_d["effective_education"] == "ortaogretim" and res_d["education_note"] is not None
+    res_d_myo = evaluate_profile_matches(dict(prof_d, has_prior_onlisans=True), jobs_list, HISTORICAL_PLACEMENTS)
+    assert res_d_myo["effective_education"] == "onlisans" and res_d_myo["education_note"] is not None
     print("✅ 4 aday profili, üst öğrenim kuralı, kıl payı geçişi ve yol haritası doğrulandı.")
 
     print("\n=== 4. POSTGRESQL RLS, SAAS GÜVENLİK & SİTE PARİTE KONTROLÜ ===")
@@ -181,7 +184,7 @@ def main() -> None:
         sens_grants = conn.execute(text(
             "SELECT count(*) FROM information_schema.role_table_grants "
             "WHERE table_schema = 'public' "
-            "AND table_name IN ('system_settings','admin_users','career_members','payment_events','social_publish_queue') "
+            "AND table_name IN ('system_settings','admin_users','career_members','payment_events','social_publish_queue','candidate_shortlist','match_feedback') "
             "AND grantee IN ('anon','authenticated','PUBLIC')"
         )).scalar()
         assert sens_grants == 0, f"Hassas tablolarda doğrudan anon/authenticated GRANT kalmış: {sens_grants}"
@@ -247,6 +250,19 @@ def main() -> None:
 
     mj_rpc, _ = _http_req("POST", "/rest/v1/rpc/rpc_patron_add_manual_job", {"p_id_token": "fake.jwt.token", "p_admin_uid": "fake", "p_job": {}})
     assert mj_rpc >= 400, f"Sahte manual job RPC reddedilmedi: HTTP {mj_rpc}"
+
+    # v2.1 Güvenlik Regresyonları: rpc_public_get_career_robot_flag, social_studio gizliliği, candidate_shortlist & webhook kilidi
+    rf_rpc, rf_body = _http_req("POST", "/rest/v1/rpc/rpc_public_get_career_robot_flag", {})
+    assert rf_rpc == 200 and '"enabled"' in rf_body, f"rpc_public_get_career_robot_flag HTTP 200 dönmeli: {rf_rpc} {rf_body[:120]}"
+
+    ff_get, ff_body = _http_req("GET", "/rest/v1/site_feature_flags?select=key")
+    assert ff_get == 200 and "social_studio" not in ff_body, f"site_feature_flags social_studio sızdırıyor: {ff_body[:160]}"
+
+    sl_get, _ = _http_req("GET", "/rest/v1/candidate_shortlist?select=id")
+    assert sl_get in (401, 403), f"Anon candidate_shortlist 401/403 dönmeli: HTTP {sl_get}"
+
+    wh_rpc, _ = _http_req("POST", "/rest/v1/rpc/rpc_apply_payment_webhook", {})
+    assert wh_rpc in (401, 403, 404), f"Anon rpc_apply_payment_webhook 401/403/404 dönmeli: HTTP {wh_rpc}"
     print("✅ PostgreSQL RLS & Supabase anon/RPC güvenlik kontrolleri geçti")
 
     # Ödeme webhook imza testleri
@@ -324,10 +340,12 @@ def main() -> None:
         "assets/js/career_robot_app.js",
         "assets/js/firebase_client.js",
         "assets/js/career_entitlements.js",
+        "assets/js/portal.js",
         "assets/js/social_studio_ui.js",
         "assets/js/app.js",
         "patron/index.html",
         "gizlilik-politikasi/index.html",
+        "data/career_rules_v2.json",
         "data/daily_radar_stats.json",
         "data/institution_logos.json",
         "data/patron_config.json",

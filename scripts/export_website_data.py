@@ -25,7 +25,8 @@ except Exception:
 
 from core.database import get_db
 from core.models import JobAnnouncement, JobStatus, OfficialNews
-from modules.career_engine import extract_job_requirements
+from modules.career_engine import extract_job_requirements_v2, normalize_tr
+from modules.career_knowledge_base import export_knowledge_json
 from modules.content_hygiene import (
     make_institution_quota_key,
     make_job_fingerprint,
@@ -42,6 +43,18 @@ TR_MONTHS = {
     7: "Temmuz", 8: "Ağustos", 9: "Eylül", 10: "Ekim", 11: "Kasım", 12: "Aralık"
 }
 TR_MONTHS_REV = {v.lower(): k for k, v in TR_MONTHS.items()}
+TR_MONTHS_NORM = {normalize_tr(v): k for k, v in TR_MONTHS.items()}
+
+SOURCE_PRIORITY = {
+    "SBB Kamu İlan": 5,
+    "ÖSYM Merkezi Atama": 5,
+    "Kariyer Kapısı (CBİKO)": 4,
+    "Bakanlık Personel Portalları": 4,
+    "İŞKUR Kamu": 3,
+    "Yerel Yönetimler & ÇSB": 3,
+    "ilan.gov.tr (BİK)": 2,
+    "Resmi Gazete": 1,
+}
 
 
 def format_tr_date(dt: Optional[datetime]) -> str:
@@ -54,24 +67,31 @@ def format_tr_date(dt: Optional[datetime]) -> str:
 
 def parse_date_group_and_sort(raw_dates_str: str, end_dt: Optional[datetime]) -> tuple:
     """
-    Başvuru tarihleri metninden (örn: '12 Ekim - 26 Ekim' veya '28 Eylül - 2 Ekim')
-    SBB Kamu İlan tarzı tarih grubunu ('9 Ekim', '28 Eylül' vb.) ve sıralama anahtarını üretir.
+    Başvuru tarihleri metninden (örn: '20 Aralık 2026 - 04 Ocak 2027' veya '28 Eylül - 2 Ekim')
+    tarih grubunu ve yıl geçişi güvenli sıralama anahtarını üretir.
     """
     cur_year = datetime.now().year
     if not raw_dates_str and not end_dt:
         return ("Süregelen İlanlar", cur_year * 10000 + 101)
 
-    # raw_dates_str'den başlangıç tarihini yakala
     if raw_dates_str:
         parts = raw_dates_str.split("-")
         start_part = parts[0].strip()
-        # Örnek: '28 Eylül', '2 Ekim', '3 Ağustos'
-        m = re.match(r"^(\d{1,2})\s+([A-Za-zÇĞİÖŞÜçğıöşü]+)", start_part)
+        start_part = re.sub(r"^(?:Son Başvuru|Başlangıç)\s*:\s*", "", start_part, flags=re.IGNORECASE).strip()
+        # Örnek: '20 Aralık 2026', '28 Eylül', '2 Ekim'
+        m = re.match(r"^(\d{1,2})\s+([A-Za-zÇĞİÖŞÜçğıöşü]+)(?:\s+(20\d{2}))?", start_part)
         if m:
             day = int(m.group(1))
-            m_name = m.group(2).capitalize()
-            m_num = TR_MONTHS_REV.get(m_name.lower(), datetime.now().month)
-            ref_yr = end_dt.year if end_dt else cur_year
+            m_norm = normalize_tr(m.group(2))
+            m_num = TR_MONTHS_NORM.get(m_norm, end_dt.month if end_dt else datetime.now().month)
+            m_name = TR_MONTHS.get(m_num, m.group(2).capitalize())
+            if m.group(3):
+                ref_yr = int(m.group(3))
+            elif end_dt:
+                # Yıl geçişi düzeltmesi: örn '20 Aralık - 04 Ocak' (end_dt = 2027-01-04 -> Aralık 2026)
+                ref_yr = end_dt.year - 1 if m_num > end_dt.month + 1 else end_dt.year
+            else:
+                ref_yr = cur_year
             sort_key = (ref_yr * 10000) + (m_num * 100) + day
             return (f"{day} {m_name}", sort_key)
 
@@ -81,6 +101,124 @@ def parse_date_group_and_sort(raw_dates_str: str, end_dt: Optional[datetime]) ->
         return (f"{end_dt.day} {m_name}", sort_key)
 
     return ("Güncel İlanlar", cur_year * 10000 + 1010)
+
+
+_QUOTA_DATE_TR_RX = re.compile(
+    r"\b0?(\d{1,2})\s+(?:ocak|subat|mart|nisan|mayis|haziran|temmuz|agustos|eylul|ekim|kasim|aralik)(?:\s+20\d{2})?\b",
+    re.IGNORECASE,
+)
+_QUOTA_DATE_NUM_RX = re.compile(r"\b0?(\d{1,2})[./]0?(\d{1,2})[./](20\d{2}|\d{2})\b")
+_QUOTA_CYCLE_RX = re.compile(r"\b20\d{2}\s*[/\-]\s*0?(\d{1,2})\b")
+_QUOTA_4B_RX = re.compile(r"\b(?:657\s*/\s*)?(?:4\s*[/\-]\s*[bd]|[bd]\s*[/\-]\s*4)\b", re.IGNORECASE)
+_QUOTA_EXPLICIT_RX = re.compile(
+    r"\b(\d{1,4}(?:[.,]\d{3})?)\s*(?:adet|kisi|kisilik|personel|memur|uzman|isci|ogretim|arastirma|sozlesmeli|erbas|subay|astsubay|muhendis|hemsire|tekniker|teknisyen|zabita|itfaiye|sofor|guvenlik)\b",
+    re.IGNORECASE,
+)
+
+
+def _extract_clean_quota(title: str, raw_content: str, default_val: Optional[int]) -> Dict[str, Any]:
+    """
+    Tarih günleri ('08.01.2027'->8, '5 ARALIK'->5), '4/B'->4 ve '2026/2'->2
+    gibi yanıltıcı sayıları temizleyerek gerçek kontenjanı çıkarır.
+    """
+    from core.quota_validator import extract_verified_quota
+
+    t_norm = normalize_tr(title)
+    suspicious_nums = set()
+
+    for m in _QUOTA_DATE_NUM_RX.finditer(t_norm):
+        suspicious_nums.add(int(m.group(1)))
+        suspicious_nums.add(int(m.group(2)))
+    for m in _QUOTA_DATE_TR_RX.finditer(t_norm):
+        suspicious_nums.add(int(m.group(1)))
+    for m in _QUOTA_CYCLE_RX.finditer(t_norm):
+        suspicious_nums.add(int(m.group(1)))
+    if _QUOTA_4B_RX.search(t_norm):
+        suspicious_nums.add(4)
+
+    # Temizlenmiş başlık metni (tarih, 4/B, 2026/2, saat kalıpları arındırılmış)
+    def _scrub_for_quota(txt: str) -> str:
+        s = normalize_tr(txt)
+        s = _QUOTA_DATE_NUM_RX.sub(" ", s)
+        s = _QUOTA_DATE_TR_RX.sub(" ", s)
+        s = _QUOTA_CYCLE_RX.sub(" ", s)
+        s = _QUOTA_4B_RX.sub(" ", s)
+        s = re.sub(r"\b\d{1,2}:\d{2}\b", " ", s)
+        s = re.sub(r"\b(?:375|657|4857|2547|5188|7315)\s*(?:sayili|khk|kanun|madde)?\b", " ", s)
+        return re.sub(r"\s+", " ", s).strip()
+
+    scrubbed_title = _scrub_for_quota(title)
+    scrubbed_raw = _scrub_for_quota((raw_content or "")[:1200])
+
+    # Explicit "9000 uzman erbas" gibi kesin tamlamalar varsa doğrudan kabul et
+    explicit_matches = _QUOTA_EXPLICIT_RX.findall(scrubbed_title)
+    explicit_vals = set()
+    for em in explicit_matches:
+        try:
+            explicit_vals.add(int(em.replace(".", "").replace(",", "")))
+        except ValueError:
+            pass
+
+    safe_default = default_val
+    if safe_default is not None:
+        if safe_default in suspicious_nums and safe_default not in explicit_vals:
+            safe_default = None
+
+    q_res = extract_verified_quota(scrubbed_title, scrubbed_raw, default_val=safe_default)
+    if q_res["is_exact"] and q_res["quota"] in suspicious_nums and q_res["quota"] not in explicit_vals:
+        return {
+            "quota": 1,
+            "is_exact": False,
+            "display_text": "Resmi Kılavuzda",
+            "is_high_quota": False,
+        }
+    return q_res
+
+
+def _extract_qual_snippet(ai_summary: Optional[str], raw_content: Optional[str]) -> str:
+    """ai_summary ve raw_content'ten kurum adı satırları hariç kısa nitelik özeti çıkarır."""
+    parts: List[str] = []
+    if ai_summary and len(ai_summary.strip()) > 10:
+        parts.append(clean_scraped_text(ai_summary)[:500])
+
+    if raw_content:
+        keep_lines: List[str] = []
+        for line in raw_content.splitlines():
+            ln = clean_scraped_text(line)
+            if not ln:
+                continue
+            low = normalize_tr(ln)
+            # Kurum/Başlık/URL meta satırlarını tekrar alma (kurum adı sızmasın!)
+            if low.startswith(("kurum:", "resmi belge", "resmi portal", "resmi baglanti", "resmi kilavuz", "ilan no:", "resmi gazete yayim")):
+                continue
+            if any(
+                k in low
+                for k in [
+                    "kpss", "ekpss", "p3", "p93", "p94", "lisans", "onlisans", "ortaogretim",
+                    "lise", "yds", "yokdil", "yas", "sertifika", "ehliyet", "6225", "6217",
+                    "6519", "6551", "src", "4/b", "sozlesmeli", "kategori:", "pozisyon / kadro:",
+                    "erkek", "kadin", "mezun", "muhendis", "tekniker", "teknisyen", "hemsire",
+                ]
+            ):
+                keep_lines.append(ln)
+            if len(" ".join(keep_lines)) >= 450:
+                break
+        if keep_lines:
+            parts.append(" ".join(keep_lines)[:500])
+
+    return " ".join(parts).strip()[:700]
+
+
+def _extract_city_from_raw(raw_content: Optional[str]) -> str:
+    """j.city boşsa raw_content içindeki 'Şehir: ...' satırından ili çıkarır."""
+    if not raw_content:
+        return ""
+    m = re.search(r"Şehir\s*:\s*([^\n\r|]+)", raw_content, re.IGNORECASE)
+    if m:
+        val = clean_scraped_text(m.group(1)).strip(" -:,")
+        if val and len(val) <= 45 and normalize_tr(val) not in ("none", "belirtilmemis", "yok"):
+            return val.title() if val.isupper() else val
+    return ""
 
 
 INSTITUTION_SUFFIXES = [
@@ -168,9 +306,8 @@ def clean_institution_and_position(job: JobAnnouncement) -> tuple:
     else:
         position = clean_scraped_text(pos_src)
 
-    # 3. Teyitli Kontenjan Çözümleme
-    from core.quota_validator import extract_verified_quota
-    q_res = extract_verified_quota(title, job.raw_content or "", default_val=job.total_positions)
+    # 3. Teyitli Kontenjan Çözümleme (tarih/4B/2026-2 korumalı)
+    q_res = _extract_clean_quota(title, job.raw_content or "", default_val=job.total_positions)
     quota = q_res["quota"]
     is_exact = q_res["is_exact"]
     quota_display = q_res["display_text"]
@@ -178,40 +315,146 @@ def clean_institution_and_position(job: JobAnnouncement) -> tuple:
     return inst, position, quota, is_cancellation, is_exact, quota_display
 
 
-def determine_category(inst: str, title: str, position: str) -> tuple:
-    """İlanın kategorisini ve kategori kısa adını (slug) belirler."""
-    combined = f"{inst} {title} {position}".upper()
+def determine_category(inst: str, title: str, position: str, req_v2: Optional[Dict[str, Any]] = None) -> tuple:
+    """
+    İlanın kategorisini ve kategori kısa adını (slug) normalize_tr() kullanarak ve
+    kesin öncelik sırasıyla belirler:
+    İPTAL/NON_RECRUITMENT > ASKERI_EMNIYET > AKADEMIK_YOK > BILISIM_375 > KPSS_B_4B >
+    ISKUR_4D_KURA > KPSS_A_KARIYER > BELEDIYE > SAGLIK > MEMUR > DIGER.
+    """
+    inst_n = normalize_tr(inst)
+    title_n = normalize_tr(title)
+    pos_n = normalize_tr(position)
+    combined = f"{inst_n} {title_n} {pos_n}"
+    track = (req_v2 or {}).get("track") or ""
 
-    if "BELEDİYE" in combined or "BELEDİYESİ" in combined:
-        return ("Belediye Başkanlıkları", "belediye", "🏛")
-    elif any(k in combined for k in ["ÖĞRETİM ÜYESİ", "ÖĞRETİM ELEMANI", "ARAŞTIRMA GÖREVLİSİ", "DOÇENT", "PROFESÖR", "ÜNİVERSİTE", "ÖĞR. GÖR."]):
-        return ("Akademik Kadrolar", "akademik", "🎓")
-    elif any(k in combined for k in ["BİLİŞİM", "YAZILIM", "MÜHENDİS", "MİMAR", "TEKNİKER", "TEKNİSYEN", "PROGRAMCI"]):
-        return ("Bilişim & Teknik Kadrolar", "bilisim", "💻")
-    elif any(k in combined for k in ["TABİP", "DİŞ TABİBİ", "HEMŞİRE", "EBELER", "SAĞLIK MEMURU", "HASTANE", "DİYETİSYEN"]):
-        return ("Sağlık Personeli", "saglik", "🏥")
-    elif any(k in combined for k in ["SUBAY", "ASTSUBAY", "JANDARMA", "EMNİYET", "POLİS", "BEKÇİ", "PİLOT", "MİLLİ SAVUNMA"]):
-        return ("Askeri & Emniyet Personeli", "askeri", "🛡")
-    elif any(k in combined for k in ["SÜREKLİ İŞÇİ", "İŞÇİ ALACAK", "İŞÇİ", "TEMİZLİK GÖREVLİSİ", "GÜVENLİK GÖREVLİSİ", "ŞOFÖR"]):
-        return ("Sürekli İşçi Alımları", "isci", "⚙")
-    elif any(k in combined for k in ["SÖZLEŞMELİ", "4/B", "DESTEK PERSONELİ", "BÜRO PERSONELİ"]):
-        return ("Sözleşmeli Personel", "sozlesmeli", "📑")
-    elif any(k in combined for k in ["MEMUR", "UZMAN", "MÜFETTİŞ", "KAYMAKAM", "İCRA MÜDÜR", "DENETÇİ"]):
-        return ("Memur & Genel İdari Kadrolar", "memur", "👔")
-    else:
+    # 1. İPTAL / NON_RECRUITMENT
+    if track == "NON_RECRUITMENT" or any(k in title_n for k in ["iptal", "duzeltme ilani", "(duzeltme", "duzeltme)"]):
         return ("Kamu Personeli / Diğer", "diger", "📋")
+
+    # 2. ASKERI_EMNIYET
+    if track == "ASKERI_EMNIYET" or any(
+        k in combined for k in ["uzman erbas", "sozlesmeli er", "subay", "astsubay", "pomem", "pmyo", "bekci", "sozlesmeli pilot"]
+    ):
+        return ("Askeri & Emniyet Personeli", "askeri", "🛡")
+
+    # 3. AKADEMIK_YOK (ASLA çıplak 'üniversite' kelimesinden 4/B veya bilişimi akademik yapma!)
+    if track == "AKADEMIK_YOK" or any(
+        k in title_n or k in pos_n
+        for k in ["ogretim uyesi", "ogretim elemani", "ogretim gorevlisi", "arastirma gorevlisi", "docent", "profesor", "ogr. gor.", "ars. gor."]
+    ):
+        return ("Akademik Kadrolar", "akademik", "🎓")
+
+    # 4. BILISIM_375
+    if track == "BILISIM_375" or any(
+        k in title_n or k in pos_n for k in ["bilisim personeli", "sozlesmeli bilisim", "375 sayili", "programci", "yazilim"]
+    ):
+        return ("Bilişim & Teknik Kadrolar", "bilisim", "💻")
+
+    # 5. KPSS_B_4B
+    if track == "KPSS_B_4B" or any(
+        k in title_n or k in pos_n for k in ["4/b", "4-b", "sozlesmeli personel", "sozlesmeli", "destek personeli", "buro personeli"]
+    ):
+        return ("Sözleşmeli Personel", "sozlesmeli", "📑")
+
+    # 6. ISKUR_4D_KURA
+    if track == "ISKUR_4D_KURA" or any(
+        k in title_n or k in pos_n for k in ["surekli isci", "daimi isci", "gecici isci", "isci alim", "isci alacak", "noter kurasi", "4/d"]
+    ):
+        return ("Sürekli İşçi Alımları", "isci", "⚙")
+
+    # 7. KPSS_A_KARIYER
+    if track == "KPSS_A_KARIYER" or any(
+        k in title_n or k in pos_n for k in ["uzman yardimci", "mufettis", "kaymakam", "denetci", "alan uzmani", "tuba uzmani"]
+    ):
+        return ("Memur & Genel İdari Kadrolar", "memur", "👔")
+
+    # 8. BELEDIYE
+    if "belediye" in inst_n or "belediye" in title_n:
+        return ("Belediye Başkanlıkları", "belediye", "🏛")
+
+    # 9. SAGLIK (yalnızca tıbbi rol varsa; çıplak 'Sağlık Bilimleri Üniversitesi' değil!)
+    if any(
+        k in title_n or k in pos_n
+        for k in ["tabip", "dis tabibi", "hemsire", "ebelik", "saglik memuru", "diyetisyen", "fizyoterapist", "paramedik", "eczaci"]
+    ):
+        return ("Sağlık Personeli", "saglik", "🏥")
+
+    # 10. MEMUR / TEKNİK
+    if any(k in title_n or k in pos_n for k in ["muhendis", "mimar", "tekniker", "teknisyen"]):
+        return ("Bilişim & Teknik Kadrolar", "bilisim", "💻")
+    if any(k in title_n or k in pos_n for k in ["memur", "zabita", "itfaiye", "vhki", "avukat", "icra mudur", "kutuphaneci"]):
+        return ("Memur & Genel İdari Kadrolar", "memur", "👔")
+
+    # 11. DIGER
+    return ("Kamu Personeli / Diğer", "diger", "📋")
+
+
+def _canonical_inst_key(inst: str) -> str:
+    """Kaynaklar arası tekilleştirme için kanonik kurum anahtarı."""
+    s = normalize_tr(inst)
+    s = re.sub(r"^t\.?\s*c\.?\s+", "", s).strip()
+    s = re.sub(
+        r"\s*(?:rektorlugunden|rektorlugu|baskanligindan|baskanligi|genel mudurlugunden|genel mudurlugu|"
+        r"bakanligindan|bakanligi|komutanligindan|komutanligi|belediye baskanligindan|belediye baskanligi|"
+        r"belediyesinden|belediyesi|mudurlugunden|mudurlugu|kurumundan|kurumu)$",
+        "",
+        s,
+    ).strip()
+    return re.sub(r"[^a-z0-9]", "", s)
+
+
+def _dedup_role_bucket(title: str, req_v2: Dict[str, Any]) -> str:
+    """Aynı kurumun farklı alımlarını korurken aynı ilanın kaynak kopyalarını birleştirir."""
+    t = normalize_tr(title)
+    track = req_v2.get("track") or ""
+    if req_v2.get("confidence") == "low":
+        return "opaque_stub"
+    if track == "AKADEMIK_YOK":
+        if "ogretim uyesi" in t or "docent" in t or "profesor" in t:
+            return "akademik_uye"
+        if "ogretim elemani" in t or "ogretim gorevlisi" in t or "arastirma gorevlisi" in t:
+            return "akademik_eleman"
+        return "akademik_other"
+    if track == "ASKERI_EMNIYET":
+        if "uzman erbas" in t:
+            return "uzman_erbas"
+        if "subay" in t:
+            return "subay"
+        if "astsubay" in t:
+            return "astsubay"
+        if "pilot" in t:
+            return "pilot"
+        return "askeri_other"
+    if track == "BILISIM_375":
+        return "bilisim_375"
+    if track == "KPSS_B_4B":
+        return "sozlesmeli_4b"
+    if track == "ISKUR_4D_KURA":
+        return "iskur_4d"
+    if track == "KPSS_A_KARIYER":
+        if "uzman" in t:
+            return "kpss_a_uzman"
+        if "mufettis" in t:
+            return "kpss_a_mufettis"
+        return "kpss_a_other"
+    if "zabita" in t:
+        return "zabita"
+    if "itfaiye" in t:
+        return "itfaiye"
+    if "iptal" in t or "duzeltme" in t:
+        return "iptal_duzeltme"
+    return f"track_{track.lower()}"
 
 
 def export_data(output_paths: List[Path]) -> None:
-    """Veritabanından tüm ilanları çekip jobs.json oluşturur."""
+    """Veritabanından tüm ilanları çekip v2.0 jobs.json + bilgi tabanı dosyalarını oluşturur."""
     print("🔄 Veritabanından ilanlar okunuyor...")
 
     with get_db() as db:
         from sqlalchemy.orm import defer
         jobs = db.query(JobAnnouncement).options(
-            defer(JobAnnouncement.raw_content),
             defer(JobAnnouncement.social_post_text),
-            defer(JobAnnouncement.ai_summary),
             defer(JobAnnouncement.image_path)
         ).order_by(JobAnnouncement.id.desc()).all()
         print(f"✅ Toplam {len(jobs)} ilan bulundu.")
@@ -223,7 +466,11 @@ def export_data(output_paths: List[Path]) -> None:
         featured_candidates = []
         seen_job_fps = set()
         seen_iq_keys = set()
+        # Cross-source dedup tabloları: (inst_key, role_bucket) -> list[Optional[date]]
+        seen_inst_role_dates: Dict[tuple, List[Optional[date]]] = {}
+        seen_rich_inst_dates: Dict[str, List[Optional[date]]] = {}
         skipped_hygiene = 0
+        skipped_cross_source = 0
         valid_jobs = []
 
         for j in jobs:
@@ -246,36 +493,85 @@ def export_data(output_paths: List[Path]) -> None:
             valid_jobs.append(j)
 
         def _export_richness_key(job_obj: JobAnnouncement) -> tuple:
-            is_sbb = 1 if (job_obj.source_name or "") == "SBB Kamu İlan" else 0
+            src_prio = SOURCE_PRIORITY.get(clean_scraped_text(job_obj.source_name), 2)
             has_doc = 1 if (job_obj.official_doc_url or "").strip() else 0
             has_pdf = 1 if (job_obj.pdf_path or "").strip() else 0
             inst_val = clean_scraped_text(job_obj.institution)
             has_real_inst = 1 if inst_val not in ("", "Kamu Kurumu", "T.C. Kamu Kurumu", "T.C. Resmi Kurumu") else 0
             has_end = 1 if job_obj.application_end_date is not None else 0
-            return (is_sbb, has_doc, has_pdf, has_real_inst, has_end, job_obj.id or 0)
+            has_ai = 1 if (job_obj.ai_summary or "").strip() else 0
+            return (src_prio, has_doc, has_pdf, has_ai, has_real_inst, has_end, job_obj.id or 0)
+
+        def _dates_close(d1: Optional[date], d2: Optional[date], max_days: int = 7) -> bool:
+            if d1 is None or d2 is None:
+                return True
+            return abs((d1 - d2).days) <= max_days
 
         deduped_jobs = []
         for j in sorted(valid_jobs, key=_export_richness_key, reverse=True):
             inst, pos, quota, is_canc, is_exact, quota_display = clean_institution_and_position(j)
             clean_title = clean_scraped_text(j.title)
+            city_raw = clean_scraped_text(j.city) or _extract_city_from_raw(j.raw_content) or "Türkiye Geneli / İlanda Belirtilen İller"
+            qual_snip = _extract_qual_snippet(j.ai_summary, j.raw_content)
+
+            # Ön çıkarım (req_v2) ile cross-source tekilleştirme
+            pre_item = {
+                "institution": inst,
+                "title": clean_title,
+                "position": pos,
+                "education_level": clean_scraped_text(j.education_level) or "",
+                "kpss_requirement": clean_scraped_text(j.kpss_requirement) or "",
+                "qual_snippet": qual_snip,
+                "city": city_raw,
+                "source_url": j.source_url or "",
+                "source_name": j.source_name or "",
+                "is_cancellation": is_canc,
+            }
+            extracted_v2 = extract_job_requirements_v2(pre_item)
+            req_v2 = extracted_v2["req_v2"]
+
             fp = make_job_fingerprint(inst, clean_title)
-            iq_key = make_institution_quota_key(inst, quota or j.total_positions, clean_title)
+            iq_key = make_institution_quota_key(inst, quota if is_exact else 0, clean_title)
             if (fp and fp in seen_job_fps) or (iq_key and iq_key in seen_iq_keys):
                 skipped_hygiene += 1
                 continue
+
+            inst_key = _canonical_inst_key(inst)
+            role_bkt = _dedup_role_bucket(clean_title, req_v2)
+            j_end_date = j.application_end_date.date() if j.application_end_date else None
+
+            if inst_key and len(inst_key) >= 6:
+                # 1. Aynı kurum + aynı rol kovası + yakın son başvuru (±7 gün) -> üst öncelikli kaynak zaten eklendi!
+                prev_dates = seen_inst_role_dates.get((inst_key, role_bkt), [])
+                if any(_dates_close(j_end_date, pd, max_days=7) for pd in prev_dates):
+                    skipped_cross_source += 1
+                    continue
+
+                # 2. Düşük güvenli opak Resmi Gazete kaydı, aynı kurumun zengin kaydıyla çakışıyorsa ele!
+                if role_bkt == "opaque_stub":
+                    rich_dates = seen_rich_inst_dates.get(inst_key, [])
+                    if any(_dates_close(j_end_date, rd, max_days=7) for rd in rich_dates):
+                        skipped_cross_source += 1
+                        continue
+
+                seen_inst_role_dates.setdefault((inst_key, role_bkt), []).append(j_end_date)
+                if role_bkt != "opaque_stub":
+                    seen_rich_inst_dates.setdefault(inst_key, []).append(j_end_date)
+
             if fp:
                 seen_job_fps.add(fp)
             if iq_key:
                 seen_iq_keys.add(iq_key)
-            deduped_jobs.append((j, clean_title, inst, pos, quota, is_canc, is_exact, quota_display))
+            deduped_jobs.append((j, clean_title, inst, pos, quota, is_canc, is_exact, quota_display, city_raw, extracted_v2))
+
+        print(f"🧹 Tekilleştirme tamamlandı: {len(valid_jobs)} geçerli -> {len(deduped_jobs)} benzersiz ilan (cross-source elenen: {skipped_cross_source}).")
 
         now_naive_utc = datetime.now(timezone.utc).replace(tzinfo=None)
         today_tsi = (datetime.now(timezone.utc) + timedelta(hours=3)).date()
 
         def _extract_effective_start_date(job_obj: JobAnnouncement, interval_str: str) -> Optional[date]:
-            """İlanın gerçek başvuru başlangıç tarihini (varsa) çözer."""
+            """İlanın gerçek başvuru başlangıç tarihini (varsa) yıl geçişi güvenli şekilde çözer."""
             cand_dt = job_obj.application_start_date.date() if job_obj.application_start_date else None
-            # date_interval içinde '14.12.2026 - ...' veya '14 Aralık 2026 - ...' varsa daha kesin tarih olabilir
             if interval_str and "-" in interval_str:
                 first_part = interval_str.split("-", 1)[0].strip()
                 m_dot = re.search(r"(\d{1,2})\.(\d{1,2})\.(\d{4})", first_part)
@@ -289,9 +585,14 @@ def export_data(output_paths: List[Path]) -> None:
                 else:
                     m_tr = re.search(r"(\d{1,2})\s+([A-Za-zÇĞİÖŞÜçğıöşü]+)(?:\s+(\d{4}))?", first_part)
                     if m_tr:
-                        m_num = TR_MONTHS_REV.get(m_tr.group(2).lower())
+                        m_num = TR_MONTHS_NORM.get(normalize_tr(m_tr.group(2)))
                         if m_num:
-                            yr = int(m_tr.group(3)) if m_tr.group(3) else (job_obj.application_end_date.year if job_obj.application_end_date else today_tsi.year)
+                            if m_tr.group(3):
+                                yr = int(m_tr.group(3))
+                            elif job_obj.application_end_date:
+                                yr = job_obj.application_end_date.year - 1 if m_num > job_obj.application_end_date.month + 1 else job_obj.application_end_date.year
+                            else:
+                                yr = today_tsi.year
                             try:
                                 parsed = date(yr, m_num, int(m_tr.group(1)))
                                 if cand_dt is None or parsed > cand_dt:
@@ -300,8 +601,9 @@ def export_data(output_paths: List[Path]) -> None:
                                 pass
             return cand_dt
 
-        for j, clean_title, inst, pos, quota, is_canc, is_exact, quota_display in deduped_jobs:
-            cat_name, cat_slug, cat_icon = determine_category(inst, clean_title, pos)
+        for j, clean_title, inst, pos, quota, is_canc, is_exact, quota_display, city_name, extracted_v2 in deduped_jobs:
+            req_v2 = extracted_v2["req_v2"]
+            cat_name, cat_slug, cat_icon = determine_category(inst, clean_title, pos, req_v2=req_v2)
 
             # Tarih Çıkarımı
             raw = j.raw_content or ""
@@ -334,12 +636,10 @@ def export_data(output_paths: List[Path]) -> None:
                 status_text = "YAKINDA BAŞLIYOR"
 
             # Resmi Kılavuz (PDF) Doğrudan Yerel Dosya Eşleştirmesi
-            # 404 hatasını önlemek için doğrudan documents/ klasöründeki yerel PDF bağlanır
             pdf_filename = f"sbb_{j.id}.pdf"
             docs_pdf_dest = ROOT_DIR / "docs" / "documents" / pdf_filename
             website_pdf_dest = ROOT_DIR / "website" / "documents" / pdf_filename
 
-            # Eğer documents içinde henüz yoksa ama yerel bir PDF indirilmişse otomatik kopyala
             src_cand = None
             for candidate in [j.pdf_path, ROOT_DIR / "data" / "documents" / pdf_filename, ROOT_DIR / "data" / "documents" / f"{j.id}.pdf"]:
                 if candidate and Path(candidate).exists() and Path(candidate).stat().st_size > 100:
@@ -359,7 +659,6 @@ def export_data(output_paths: List[Path]) -> None:
             local_pdf_exists = docs_pdf_dest.exists() or website_pdf_dest.exists()
             direct_pdf_url = f"documents/{pdf_filename}" if local_pdf_exists else None
 
-            # Gerçek Resmi Kaynak URL'si (\xa0 ve görünmez karakterlerden arındırılmış)
             raw_source = re.sub(r"[\xa0\u200b\ufeff\s]+", "-", (j.source_url or "").strip())
             if j.source_name == "SBB Kamu İlan" and ("ilanDetay" in raw_source or not raw_source):
                 real_source_url = "https://kamuilan.sbb.gov.tr/"
@@ -370,11 +669,10 @@ def export_data(output_paths: List[Path]) -> None:
             else:
                 real_source_url = "https://kamuilan.sbb.gov.tr/"
 
-            # İlan Özeti
             edu_req = clean_scraped_text(j.education_level) or "Resmi Kılavuzda Belirtilmiştir"
             kpss_req = clean_scraped_text(j.kpss_requirement) or "Resmi İlanda Belirtilmiştir"
-            city_name = clean_scraped_text(j.city) or "Türkiye Geneli / İlanda Belirtilen İller"
             sort_ts = (j.created_at or j.application_start_date or j.application_end_date or now_naive_utc).isoformat()
+            inst_norm_feat = normalize_tr(inst)
 
             item = {
                 "id": j.id,
@@ -407,9 +705,9 @@ def export_data(output_paths: List[Path]) -> None:
                 "has_pdf": local_pdf_exists,
                 "pdf_url": direct_pdf_url,
                 "source_url": real_source_url,
-                "is_featured": quota >= 20 or any(b in inst.upper() for b in ["BAKANLIĞI", "GELİR İDARESİ", "SAVUNMA SANAYİİ", "BDDK", "SPK", "YARGITAY"]),
+                "is_featured": quota >= 20 or any(b in inst_norm_feat for b in ["bakanligi", "gelir idaresi", "savunma sanayii", "bddk", "spk", "yargitay"]),
             }
-            item.update(extract_job_requirements(item))
+            item.update(extracted_v2)
             exported_jobs.append(item)
 
         # Varsayılan sıralama: en taze ilanlar en üstte (fresh-first)
@@ -471,6 +769,9 @@ def export_data(output_paths: List[Path]) -> None:
 
         # Not: Temiz statik URL'lerden oluşan sitemap.xml artık scripts/ssg_builder.py tarafından üretilir.
         # (Query string ?ilan= kopyaları Google AdSense politikası gereği devre dışı bırakıldı.)
+
+        # ÖSYM kodları, geçmiş atamalar ve v2.0 kurallarını website/data & docs/data altına ihraç et
+        export_knowledge_json(ROOT_DIR)
 
         # Günlük Fırsat Radarı İstatistik Çıktısı (PII'siz agregat veri)
         export_daily_radar_stats(exported_jobs)
@@ -771,6 +1072,9 @@ def sync_and_push(auto_push: bool = True) -> bool:
         subprocess.run([
             "git", "add",
             "docs/data/jobs.json", "website/data/jobs.json",
+            "docs/data/osym_codes.json", "website/data/osym_codes.json",
+            "docs/data/historical_placements.json", "website/data/historical_placements.json",
+            "docs/data/career_rules_v2.json", "website/data/career_rules_v2.json",
             "docs/data/news.json", "website/data/news.json",
             "docs/sitemap.xml", "website/sitemap.xml",
             "docs/robots.txt", "website/robots.txt",

@@ -1,0 +1,611 @@
+"""
+Kamu Personel Rehberi — Atama Robotu v2.0 Python <-> Node.js %100 Parite & Domain Testi
+========================================================================================
+25 farklı Türk KPSS aday personası × 50 gerçek jobs.json kaydı (+92 geçmiş atama kaydı):
+1. Python (modules/career_engine.py) ve Node.js (website/assets/js/career_engine.js)
+   çıktılarının bucket, score, band, primary_blocker, blocker_category, roadmap.tier_code,
+   urgency_summary, cert_impact_summary ve simulate_what_if açısından %100 özdeş olduğunu doğrular.
+2. req_v2 silinmiş ham ilanlarda extract_job_requirements_v2 <-> extractJobRequirementsV2
+   paritesini ayrıca doğrular.
+3. Düz Lisans P3 ve Önlisans P93 adaylarında SIFIR Akademik / TUS / EKPSS / Opak yanlış pozitif
+   olduğunu garanti eder.
+"""
+
+import json
+import subprocess
+import sys
+from pathlib import Path
+from typing import Any, Dict, List
+
+ROOT_DIR = Path(__file__).resolve().parent.parent
+if str(ROOT_DIR) not in sys.path:
+    sys.path.insert(0, str(ROOT_DIR))
+
+try:
+    sys.stdout.reconfigure(encoding="utf-8")
+    sys.stderr.reconfigure(encoding="utf-8")
+except Exception:
+    pass
+
+from modules.career_engine import (
+    evaluate_profile_matches,
+    extract_job_requirements_v2,
+    map_text_to_osym_codes,
+    simulate_what_if,
+)
+from modules.career_knowledge_base import HISTORICAL_PLACEMENTS, OSYM_CODES
+
+REF_DATE = "2026-12-10"
+
+
+def select_50_real_jobs() -> List[Dict[str, Any]]:
+    """website/data/jobs.json içinden tüm kulvarları kapsayan deterministik 50 gerçek ilan seçer."""
+    jobs_path = ROOT_DIR / "website" / "data" / "jobs.json"
+    data = json.loads(jobs_path.read_text(encoding="utf-8"))
+    all_jobs: List[Dict[str, Any]] = data["jobs"]
+
+    selected: List[Dict[str, Any]] = []
+    seen_ids = set()
+
+    def pick(predicate, limit: int) -> None:
+        cnt = 0
+        for j in all_jobs:
+            if j["id"] in seen_ids:
+                continue
+            if predicate(j):
+                selected.append(j)
+                seen_ids.add(j["id"])
+                cnt += 1
+                if cnt >= limit:
+                    break
+
+    # Kritik tüm kovaları garanti et
+    pick(lambda j: j["req_v2"].get("is_tus_dus"), 2)
+    pick(lambda j: j["req_v2"]["track"] == "EKPSS", 2)
+    pick(lambda j: j["req_v2"]["track"] == "AKADEMIK_YOK" and not j["req_v2"].get("is_tus_dus"), 6)
+    pick(lambda j: j["req_v2"]["track"] == "ASKERI_EMNIYET", 4)
+    pick(lambda j: j["req_v2"]["track"] == "BILISIM_375", 4)
+    pick(lambda j: j["req_v2"]["track"] == "ISKUR_4D_KURA", 5)
+    pick(lambda j: j["req_v2"]["track"] == "KPSS_B_4B", 8)
+    pick(lambda j: j["req_v2"]["track"] == "KPSS_A_KARIYER", 4)
+    pick(lambda j: j["req_v2"]["track"] == "NON_RECRUITMENT" or j.get("is_cancellation"), 3)
+    pick(lambda j: j["req_v2"]["confidence"] == "low", 6)
+    pick(lambda j: j.get("is_upcoming"), 3)
+    pick(lambda j: j.get("application_end_date") and j["application_end_date"] < REF_DATE, 4)
+    pick(lambda j: j["req_v2"]["track"] == "KPSS_B_MERKEZI" and j["req_v2"]["confidence"] == "high", 6)
+    pick(lambda j: True, max(0, 50 - len(selected)))
+
+    return selected[:50]
+
+
+def build_25_personas() -> List[Dict[str, Any]]:
+    """25 farklı gerçekçi Türk KPSS aday personası."""
+    return [
+        # 1. Düz Lisans P3=86, Bilgisayar Müh, stale 4001 + department_text birleşimi + 6225 muafiyeti
+        {
+            "name": "P01_Lisans_BilgisayarMuh_86",
+            "education_level": "lisans", "graduation_status": "mezun",
+            "department_text": "Bilgisayar Mühendisliği", "dept_osym_codes": ["4001"],
+            "kpss_scores": {"P3": 86.4}, "kpss_exam_date": "2026-09-06",
+            "yds_score": 72, "cert_osym_codes": [], "birth_year": 1999, "gender": "erkek",
+            "preferred_cities": ["Ankara", "İstanbul"], "open_to_4b": True, "open_to_iskur": True,
+        },
+        # 2. Düz Lisans P3=85, sınav tarihi YOK (ASSUMED_VALID_NO_DATE — yol haritasıyla sıfır çelişki!)
+        {
+            "name": "P02_Lisans_Tarihsiz_85",
+            "education_level": "lisans", "graduation_status": "mezun",
+            "department_text": "İşletme", "dept_osym_codes": ["4001"],
+            "kpss_scores": {"P3": 85.2}, "kpss_exam_date": "",
+            "yds_score": None, "cert_osym_codes": ["6225"], "birth_year": 1998, "gender": "kadin",
+            "preferred_cities": ["İzmir"], "open_to_4b": True, "open_to_iskur": True,
+        },
+        # 3. Süresi dolmuş KPSS (EXPIRED)
+        {
+            "name": "P03_Lisans_Expired_KPSS",
+            "education_level": "lisans", "graduation_status": "mezun",
+            "department_text": "İktisat", "dept_osym_codes": [],
+            "kpss_scores": {"P3": 84.0}, "kpss_exam_date": "2022-07-31",
+            "yds_score": 65, "cert_osym_codes": ["6225"], "birth_year": 1997, "gender": "erkek",
+            "preferred_cities": ["Türkiye Geneli"], "open_to_4b": True, "open_to_iskur": True,
+        },
+        # 4. Yakında dolacak KPSS (EXPIRING_SOON, 2025-01-15 + 730g = 2027-01-15 -> 36 gün kaldı)
+        {
+            "name": "P04_Lisans_ExpiringSoon",
+            "education_level": "lisans", "graduation_status": "mezun",
+            "department_text": "Kamu Yönetimi", "dept_osym_codes": [],
+            "kpss_scores": {"P3": 78.5}, "kpss_exam_date": "2025-01-15",
+            "yds_score": None, "cert_osym_codes": [], "birth_year": 2000, "gender": "kadin",
+            "preferred_cities": ["Bursa"], "open_to_4b": True, "open_to_iskur": True,
+        },
+        # 5. Yasal baraj altı Lisans P3=58 (aktif 60/70 barajlı ilanlarda ELIMINATED olmalı!)
+        {
+            "name": "P05_Lisans_UnderBaraj_58",
+            "education_level": "lisans", "graduation_status": "mezun",
+            "department_text": "Hukuk", "dept_osym_codes": [],
+            "kpss_scores": {"P3": 58.0}, "kpss_exam_date": "2026-09-06",
+            "yds_score": None, "cert_osym_codes": [], "birth_year": 2001, "gender": "erkek",
+            "preferred_cities": ["Konya"], "open_to_4b": True, "open_to_iskur": True,
+        },
+        # 6. Hemşirelik (4605) — Ebelik ile karışmamalı
+        {
+            "name": "P06_Lisans_Hemsire_4605",
+            "education_level": "lisans", "graduation_status": "mezun",
+            "department_text": "Hemşirelik", "dept_osym_codes": [],
+            "kpss_scores": {"P3": 73.5}, "kpss_exam_date": "2026-09-06",
+            "yds_score": None, "cert_osym_codes": [], "birth_year": 2001, "gender": "kadin",
+            "preferred_cities": ["İstanbul"], "open_to_4b": True, "open_to_iskur": True,
+        },
+        # 7. Ebelik (4607) — Hemşirelik hp-021'e uymamalı
+        {
+            "name": "P07_Lisans_Ebelik_4607",
+            "education_level": "lisans", "graduation_status": "mezun",
+            "department_text": "Ebelik", "dept_osym_codes": [],
+            "kpss_scores": {"P3": 73.5}, "kpss_exam_date": "2026-09-06",
+            "yds_score": None, "cert_osym_codes": [], "birth_year": 2000, "gender": "kadin",
+            "preferred_cities": ["İstanbul"], "open_to_4b": True, "open_to_iskur": True,
+        },
+        # 8. Beslenme ve Diyetetik (4747) vs Gıda Müh (4581)
+        {
+            "name": "P08_Lisans_Diyetisyen_4747",
+            "education_level": "lisans", "graduation_status": "mezun",
+            "department_text": "Beslenme ve Diyetetik", "dept_osym_codes": [],
+            "kpss_scores": {"P3": 84.5}, "kpss_exam_date": "2026-09-06",
+            "yds_score": None, "cert_osym_codes": [], "birth_year": 1999, "gender": "kadin",
+            "preferred_cities": ["İzmir"], "open_to_4b": True, "open_to_iskur": True,
+        },
+        # 9. Gıda Mühendisi (4581) — hp-022 Diyetisyen'e uymamalı, hp-011'e uymalı
+        {
+            "name": "P09_Lisans_GidaMuhendisi_4581",
+            "education_level": "lisans", "graduation_status": "mezun",
+            "department_text": "Gıda Mühendisi", "dept_osym_codes": [],
+            "kpss_scores": {"P3": 85.0}, "kpss_exam_date": "2026-09-06",
+            "yds_score": None, "cert_osym_codes": [], "birth_year": 1998, "gender": "erkek",
+            "preferred_cities": ["Adana"], "open_to_4b": True, "open_to_iskur": True,
+        },
+        # 10. Kimya Mühendisi (4571) — 4559 Kimya ile karışmamalı
+        {
+            "name": "P10_Lisans_KimyaMuhendisi_4571",
+            "education_level": "lisans", "graduation_status": "mezun",
+            "department_text": "Kimya Mühendisi", "dept_osym_codes": [],
+            "kpss_scores": {"P3": 82.0}, "kpss_exam_date": "2026-09-06",
+            "yds_score": 60, "cert_osym_codes": [], "birth_year": 1997, "gender": "kadin",
+            "preferred_cities": ["Ankara"], "open_to_4b": True, "open_to_iskur": True,
+        },
+        # 11. Tıp Fakültesi (4729) — TUS ilanı için uygun!
+        {
+            "name": "P11_Lisans_Tip_4729",
+            "education_level": "lisans", "graduation_status": "mezun",
+            "department_text": "Tıp Fakültesi", "dept_osym_codes": [],
+            "kpss_scores": {"P3": 80.0}, "kpss_exam_date": "2026-09-06",
+            "yds_score": 75, "cert_osym_codes": [], "birth_year": 1996, "gender": "erkek",
+            "preferred_cities": ["İstanbul"], "open_to_4b": True, "open_to_iskur": True,
+        },
+        # 12. Uluslararası İlişkiler (4463) + YDS C (70)
+        {
+            "name": "P12_Lisans_UlusIliskiler_4463",
+            "education_level": "lisans", "graduation_status": "mezun",
+            "department_text": "Uluslararası İlişkiler", "dept_osym_codes": [],
+            "kpss_scores": {"P3": 83.2}, "kpss_exam_date": "2026-09-06",
+            "yds_score": 74, "cert_osym_codes": [], "birth_year": 1999, "gender": "kadin",
+            "preferred_cities": ["Mersin"], "open_to_4b": True, "open_to_iskur": True,
+        },
+        # 13. YBS (4502) — 6225 muafiyetli!
+        {
+            "name": "P13_Lisans_YBS_4502",
+            "education_level": "lisans", "graduation_status": "mezun",
+            "department_text": "Yönetim Bilişim Sistemleri", "dept_osym_codes": [],
+            "kpss_scores": {"P3": 85.5}, "kpss_exam_date": "2026-09-06",
+            "yds_score": 62, "cert_osym_codes": [], "birth_year": 2000, "gender": "erkek",
+            "preferred_cities": ["İstanbul"], "open_to_4b": True, "open_to_iskur": True,
+        },
+        # 14. Lisans Öğrenci (prior önlisans YOK) -> ortaogretim (P94)
+        {
+            "name": "P14_Lisans_Ogrenci_NoPrior",
+            "education_level": "lisans", "graduation_status": "ogrenci",
+            "has_prior_onlisans": False,
+            "department_text": "Elektrik", "dept_osym_codes": ["4001"],
+            "kpss_scores": {"P94": 77.5, "P3": 88.0}, "kpss_exam_date": "2026-10-25",
+            "yds_score": None, "cert_osym_codes": [], "birth_year": 2004, "gender": "erkek",
+            "preferred_cities": ["Sivas"], "open_to_4b": True, "open_to_iskur": True,
+        },
+        # 15. Lisans Öğrenci (prior önlisans VAR) -> onlisans (P93)
+        {
+            "name": "P15_Lisans_Ogrenci_PriorOnlisans",
+            "education_level": "lisans", "graduation_status": "ogrenci",
+            "has_prior_onlisans": True,
+            "department_text": "Muhasebe", "dept_osym_codes": ["4001"],
+            "kpss_scores": {"P93": 83.2}, "kpss_exam_date": "2026-10-04",
+            "yds_score": None, "cert_osym_codes": ["6225"], "birth_year": 2002, "gender": "kadin",
+            "preferred_cities": ["Ankara"], "open_to_4b": True, "open_to_iskur": True,
+        },
+        # 16. Önlisans Öğrenci -> ortaogretim (P94)
+        {
+            "name": "P16_Onlisans_Ogrenci",
+            "education_level": "onlisans", "graduation_status": "ogrenci",
+            "department_text": "Makine", "dept_osym_codes": [],
+            "kpss_scores": {"P94": 76.8}, "kpss_exam_date": "2026-10-25",
+            "yds_score": None, "cert_osym_codes": [], "birth_year": 2005, "gender": "erkek",
+            "preferred_cities": ["Türkiye Geneli"], "open_to_4b": True, "open_to_iskur": True,
+        },
+        # 17. Ortaöğretim Öğrenci -> ilkogretim (KPSS_SIZ)
+        {
+            "name": "P17_Lise_Ogrenci",
+            "education_level": "ortaogretim", "graduation_status": "ogrenci",
+            "department_text": "", "dept_osym_codes": [],
+            "kpss_scores": {}, "kpss_exam_date": "",
+            "yds_score": None, "cert_osym_codes": [], "birth_year": 2008, "gender": "erkek",
+            "preferred_cities": ["Türkiye Geneli"], "open_to_4b": True, "open_to_iskur": True,
+        },
+        # 18. Düz Önlisans P93=82, Muhasebe (soneksiz!) + Silahlı ÖGG (6218 -> 6217 DAG!)
+        {
+            "name": "P18_Onlisans_Muhasebe_SilahliOGG",
+            "education_level": "onlisans", "graduation_status": "mezun",
+            "department_text": "Muhasebe", "dept_osym_codes": ["3001"],
+            "kpss_scores": {"P93": 82.1}, "kpss_exam_date": "2026-10-04",
+            "yds_score": None, "certificates_text": "silahli guvenlik kimlik",
+            "cert_osym_codes": [], "birth_year": 1998, "gender": "erkek",
+            "preferred_cities": ["Antalya"], "open_to_4b": True, "open_to_iskur": True,
+        },
+        # 19. Önlisans Fizyoterapi (3027) — bölünmüş sağlık teknikeri kodu
+        {
+            "name": "P19_Onlisans_Fizyoterapi_3027",
+            "education_level": "onlisans", "graduation_status": "mezun",
+            "department_text": "Fizyoterapi", "dept_osym_codes": [],
+            "kpss_scores": {"P93": 83.0}, "kpss_exam_date": "2026-10-04",
+            "yds_score": None, "cert_osym_codes": [], "birth_year": 2001, "gender": "kadin",
+            "preferred_cities": ["Adana"], "open_to_4b": True, "open_to_iskur": True,
+        },
+        # 20. Ortaöğretim Elektrik (soneksiz!) + a2 ehliyet (6519 OLMAMALI!) + C sınıfı (6551 -> 6519)
+        {
+            "name": "P20_Lise_Elektrik_A2_vs_C",
+            "education_level": "ortaogretim", "graduation_status": "mezun",
+            "department_text": "Elektrik", "dept_osym_codes": [],
+            "kpss_scores": {"P94": 75.2}, "kpss_exam_date": "2026-10-25",
+            "yds_score": None, "certificates_text": "a2 ehliyet ve c sinifi ehliyet",
+            "cert_osym_codes": [], "birth_year": 1999, "gender": "erkek",
+            "preferred_cities": ["Kocaeli"], "open_to_4b": True, "open_to_iskur": True,
+        },
+        # 21. 4/B 1 Yıl İstifa Yasağı (G7 ban_4b)
+        {
+            "name": "P21_Lisans_4B_ResignedBan",
+            "education_level": "lisans", "graduation_status": "mezun",
+            "department_text": "Çocuk Gelişimi", "dept_osym_codes": [],
+            "kpss_scores": {"P3": 81.0}, "kpss_exam_date": "2026-09-06",
+            "employment_4b_status": "resigned_lt_1y",
+            "yds_score": None, "cert_osym_codes": ["6225"], "birth_year": 1998, "gender": "kadin",
+            "preferred_cities": ["İstanbul"], "open_to_4b": True, "open_to_iskur": True,
+        },
+        # 22. 34 Yaşında Erkek (30 yaş ve 27 yaş sınırını aşar — G6 age!)
+        {
+            "name": "P22_Lisans_Age34_Male",
+            "education_level": "lisans", "graduation_status": "mezun",
+            "department_text": "Ziraat Mühendisi", "dept_osym_codes": [],
+            "kpss_scores": {"P3": 80.5}, "kpss_exam_date": "2026-09-06",
+            "yds_score": None, "cert_osym_codes": ["6519"], "birth_year": 1992, "gender": "erkek",
+            "preferred_cities": ["Şanlıurfa"], "open_to_4b": True, "open_to_iskur": True,
+        },
+        # 23. Akademik Profil (Doktora, YDS=85) — AKADEMIK_YOK için uygun!
+        {
+            "name": "P23_Akademik_Doktora",
+            "education_level": "lisans", "graduation_status": "mezun",
+            "academic_level": "doktora",
+            "department_text": "Elektrik Elektronik Mühendisi", "dept_osym_codes": [],
+            "kpss_scores": {"P3": 84.0}, "kpss_exam_date": "2026-09-06",
+            "yds_score": 85, "cert_osym_codes": [], "birth_year": 1994, "gender": "erkek",
+            "preferred_cities": ["Ankara"], "open_to_4b": True, "open_to_iskur": True,
+        },
+        # 24. EKPSS Adayı (disability_status="var") — EKPSS için uygun!
+        {
+            "name": "P24_EKPSS_Candidate",
+            "education_level": "lisans", "graduation_status": "mezun",
+            "disability_status": "var",
+            "department_text": "Sosyoloji", "dept_osym_codes": [],
+            "kpss_scores": {"P3": 78.0}, "kpss_exam_date": "2026-09-06",
+            "yds_score": None, "cert_osym_codes": ["6225"], "birth_year": 1997, "gender": "kadin",
+            "preferred_cities": ["Türkiye Geneli"], "open_to_4b": True, "open_to_iskur": True,
+        },
+        # 25. KPSS'siz + D Sınıfı Otobüs (6552->6519) + SRC (6555) + Psikoteknik (6556) + YDS E (55)
+        {
+            "name": "P25_NoKPSS_BusDriver_YDSE",
+            "education_level": "ortaogretim", "graduation_status": "mezun",
+            "department_text": "", "dept_osym_codes": [],
+            "kpss_scores": {}, "kpss_exam_date": "",
+            "yds_score": 55, "cert_osym_codes": ["6552", "6555", "6556"],
+            "birth_year": 1995, "gender": "erkek",
+            "preferred_cities": ["İstanbul"], "open_to_4b": True, "open_to_iskur": True,
+        },
+    ]
+
+
+def _compact_eval(res: Dict[str, Any]) -> Dict[str, Any]:
+    """Parite karşılaştırması için deterministik alan özeti."""
+    def _rec_map(lst: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+        return [
+            {
+                "id": r.get("id"),
+                "bucket": r.get("bucket"),
+                "score": r.get("score"),
+                "potential_score": r.get("potential_score"),
+                "band": r.get("band"),
+                "primary_blocker": r.get("primary_blocker"),
+                "blocker_category": r.get("blocker_category"),
+                "missing_certs": r.get("missing_certs"),
+                "missing_dil": r.get("missing_dil"),
+                "urgency_bucket": r.get("urgency_bucket"),
+                "score_breakdown": r.get("score_breakdown"),
+            }
+            for r in lst
+        ]
+
+    return {
+        "effective_education": res["effective_education"],
+        "score_type": res["score_type"],
+        "user_score": res["user_score"],
+        "kpss_status_code": res["kpss_status"]["code"],
+        "dept_osym_codes": res["dept_osym_codes"],
+        "cert_osym_codes": res["cert_osym_codes"],
+        "active_matches": _rec_map(res["active_matches"]),
+        "verify_guide_jobs": _rec_map(res["verify_guide_jobs"]),
+        "near_miss_jobs": _rec_map(res["near_miss_jobs"]),
+        "eliminated_jobs": _rec_map(res["eliminated_jobs"]),
+        "historical_matches": _rec_map(res["historical_matches"]),
+        "cert_impact_summary": res["cert_impact_summary"],
+        "urgency_summary": res["urgency_summary"],
+        "roadmap_tier_code": res["roadmap"]["tier_code"],
+    }
+
+
+def run_node_batch(
+    personas: List[Dict[str, Any]],
+    jobs_with_req: List[Dict[str, Any]],
+    jobs_raw: List[Dict[str, Any]],
+) -> Dict[str, Any]:
+    """Node.js üzerinden career_engine.js'yi tek batch'te çalıştırıp sonuçları JSON döner."""
+    js_driver = r"""
+const fs = require("fs");
+const engine = require("./website/assets/js/career_engine.js");
+const input = JSON.parse(fs.readFileSync(0, "utf8"));
+
+function compactRecs(lst) {
+  return lst.map(r => ({
+    id: r.id,
+    bucket: r.bucket,
+    score: r.score,
+    potential_score: r.potential_score,
+    band: r.band,
+    primary_blocker: r.primary_blocker,
+    blocker_category: r.blocker_category,
+    missing_certs: r.missing_certs,
+    missing_dil: r.missing_dil || null,
+    urgency_bucket: r.urgency_bucket || null,
+    score_breakdown: r.score_breakdown
+  }));
+}
+
+function compactEval(res) {
+  return {
+    effective_education: res.effective_education,
+    score_type: res.score_type,
+    user_score: res.user_score,
+    kpss_status_code: res.kpss_status.code,
+    dept_osym_codes: res.dept_osym_codes,
+    cert_osym_codes: res.cert_osym_codes,
+    active_matches: compactRecs(res.active_matches),
+    verify_guide_jobs: compactRecs(res.verify_guide_jobs),
+    near_miss_jobs: compactRecs(res.near_miss_jobs),
+    eliminated_jobs: compactRecs(res.eliminated_jobs),
+    historical_matches: compactRecs(res.historical_matches),
+    cert_impact_summary: res.cert_impact_summary,
+    urgency_summary: res.urgency_summary,
+    roadmap_tier_code: res.roadmap.tier_code
+  };
+}
+
+const out = { with_req: {}, raw_fallback: {}, what_if: null };
+for (const p of input.personas) {
+  out.with_req[p.name] = compactEval(
+    engine.evaluateAll(p, input.jobs_with_req, input.placements, input.osym_codes, { refDate: input.ref_date })
+  );
+  out.raw_fallback[p.name] = compactEval(
+    engine.evaluateAll(p, input.jobs_raw, input.placements, input.osym_codes, { refDate: input.ref_date })
+  );
+}
+
+const wi = engine.simulateWhatIf(
+  input.personas[1], 3.0, ["6519", "7103"], input.jobs_with_req, input.placements, input.osym_codes, { refDate: input.ref_date }
+);
+out.what_if = {
+  baseline: wi.baseline,
+  simulated: wi.simulated,
+  delta: wi.delta,
+  unlocked_active_ids: wi.newly_unlocked_active.map(x => x.id),
+  unlocked_hist_ids: wi.newly_unlocked_historical.map(x => x.id)
+};
+process.stdout.write(JSON.stringify(out));
+"""
+    payload = {
+        "personas": personas,
+        "jobs_with_req": jobs_with_req,
+        "jobs_raw": jobs_raw,
+        "placements": HISTORICAL_PLACEMENTS,
+        "osym_codes": OSYM_CODES,
+        "ref_date": REF_DATE,
+    }
+    proc = subprocess.run(
+        ["node", "-e", js_driver],
+        input=json.dumps(payload, ensure_ascii=False),
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        cwd=str(ROOT_DIR),
+        check=True,
+    )
+    return json.loads(proc.stdout)
+
+
+def test_unit_domain_rules() -> None:
+    """Bilgi tabanı ayrıştırma, A2 ehliyet, soneksiz anahtar kelime ve hp düzeltme doğrulamaları."""
+    assert "6519" not in map_text_to_osym_codes("a2 ehliyet", category="sertifika"), "a2 ehliyet 6519 olmamalı!"
+    assert "6519" in map_text_to_osym_codes("b sinifi ehliyet", category="sertifika")
+    assert "6217" in map_text_to_osym_codes("5188 guvenlik sertifikasi", category="sertifika")
+    assert set(["6217", "6218"]).issubset(set(map_text_to_osym_codes("silahli guvenlik", category="sertifika")))
+    assert set(["6551", "6519"]).issubset(set(map_text_to_osym_codes("c sinifi ehliyet", category="sertifika")))
+    assert set(["6552", "6519"]).issubset(set(map_text_to_osym_codes("d sinifi ehliyet", category="sertifika")))
+    assert "6556" in map_text_to_osym_codes("psikoteknik", category="sertifika")
+    assert "7100" in map_text_to_osym_codes("yds 50", category="dil")
+
+    # Soneksiz ortaöğretim/önlisans anahtar kelimeleri
+    assert "2023" in map_text_to_osym_codes("Elektrik", "ortaogretim", "mezuniyet")
+    assert "2055" in map_text_to_osym_codes("Makine", "ortaogretim", "mezuniyet")
+    assert "2077" in map_text_to_osym_codes("Muhasebe", "ortaogretim", "mezuniyet")
+    assert "3173" in map_text_to_osym_codes("Muhasebe", "onlisans", "mezuniyet")
+    assert "3293" in map_text_to_osym_codes("Elektrik", "onlisans", "mezuniyet")
+    assert "3319" in map_text_to_osym_codes("Makine", "onlisans", "mezuniyet")
+
+    # Ayrıştırılmış Lisans kodları + -muhendisi/-muhendisligi formları
+    assert "4605" in map_text_to_osym_codes("Hemşirelik", "lisans", "mezuniyet")
+    assert "4607" not in map_text_to_osym_codes("Hemşirelik", "lisans", "mezuniyet")
+    assert "4607" in map_text_to_osym_codes("Ebelik", "lisans", "mezuniyet")
+    assert "4581" in map_text_to_osym_codes("Gıda Mühendisi", "lisans", "mezuniyet")
+    assert "4747" in map_text_to_osym_codes("Beslenme ve Diyetetik", "lisans", "mezuniyet")
+    assert "4571" in map_text_to_osym_codes("Kimya Mühendisi", "lisans", "mezuniyet")
+    assert "4559" not in map_text_to_osym_codes("Kimya Mühendisi", "lisans", "mezuniyet")
+    assert "4533" in map_text_to_osym_codes("Biyoloji", "lisans", "mezuniyet")
+    assert "4463" in map_text_to_osym_codes("Uluslararası İlişkiler", "lisans", "mezuniyet")
+    assert "4459" not in map_text_to_osym_codes("Uluslararası İlişkiler", "lisans", "mezuniyet")
+    assert "4669" in map_text_to_osym_codes("Orman Mühendisi", "lisans", "mezuniyet")
+    assert "4677" in map_text_to_osym_codes("Ziraat Mühendisi", "lisans", "mezuniyet")
+    assert "4685" in map_text_to_osym_codes("Su Ürünleri Mühendisi", "lisans", "mezuniyet")
+    assert "4148" in map_text_to_osym_codes("Çocuk Gelişimi", "lisans", "mezuniyet")
+    assert "4502" in map_text_to_osym_codes("YBS", "lisans", "mezuniyet")
+    assert "4529" in map_text_to_osym_codes("BÖTE", "lisans", "mezuniyet")
+    assert "4602" in map_text_to_osym_codes("Acil Yardım ve Afet Yönetimi", "lisans", "mezuniyet")
+
+    # Kurum adı kirliliği izolasyonu
+    for bad_job in [
+        {"institution": "Enerji ve Tabii Kaynaklar Bakanlığı Türkiye Kömür İşletmeleri Kurumu Genel Müdürlüğü",
+         "title": "Enerji ve Tabii Kaynaklar Bakanlığı Türkiye Kömür İşletmeleri Kurumu Genel Müdürlüğünden"},
+        {"institution": "Adalet Bakanlığı", "title": "Adalet Bakanlığından"},
+        {"institution": "SAĞLIK BİLİMLERİ ÜNİVERSİTESİ REKTÖRLÜĞÜ",
+         "title": "Sağlık Bilimleri Üniversitesi Rektörlüğünden Öğretim Üyesi Alım İlanı"},
+        {"institution": "TOBB EKONOMİ VE TEKNOLOJİ ÜNİVERSİTESİ",
+         "title": "TOBB Ekonomi ve Teknoloji Üniversitesi Rektörlüğü Öğretim Üyesi Alım İlanı"},
+    ]:
+        rv = extract_job_requirements_v2(bad_job)["req_v2"]
+        for lvl, depts in rv["dept_by_edu"].items():
+            assert depts == [], f"Kurum adı bölüm kodu sızdırdı: {bad_job['title']} -> {lvl}:{depts}"
+
+
+def test_full_parity_and_invariants() -> None:
+    jobs_with_req = select_50_real_jobs()
+    assert len(jobs_with_req) == 50, f"50 gerçek ilan bekleniyordu, {len(jobs_with_req)} geldi"
+
+    # req_v2 çıkarılmış ham kopya (JS extractJobRequirementsV2 paritesini de test eder!)
+    jobs_raw = [{k: v for k, v in j.items() if k != "req_v2"} for j in jobs_with_req]
+    personas = build_25_personas()
+    assert len(personas) == 25
+
+    node_out = run_node_batch(personas, jobs_with_req, jobs_raw)
+
+    total_active_checks = 0
+    total_raw_checks = 0
+    for p in personas:
+        pname = p["name"]
+        py_res = evaluate_profile_matches(p, jobs_with_req, HISTORICAL_PLACEMENTS, OSYM_CODES, ref_date=REF_DATE)
+        py_cmp = _compact_eval(py_res)
+        js_cmp = node_out["with_req"][pname]
+
+        if py_cmp != js_cmp:
+            for k in py_cmp:
+                if py_cmp[k] != js_cmp.get(k):
+                    raise AssertionError(
+                        f"PARITY DRIFT [with_req] persona={pname} key={k}\n"
+                        f"PY={json.dumps(py_cmp[k], ensure_ascii=False)[:600]}\n"
+                        f"JS={json.dumps(js_cmp.get(k), ensure_ascii=False)[:600]}"
+                    )
+        total_active_checks += len(jobs_with_req)
+
+        # Raw fallback (extract_job_requirements_v2 vs extractJobRequirementsV2) paritesi
+        py_raw = _compact_eval(evaluate_profile_matches(p, jobs_raw, HISTORICAL_PLACEMENTS, OSYM_CODES, ref_date=REF_DATE))
+        js_raw = node_out["raw_fallback"][pname]
+        if py_raw != js_raw:
+            for k in py_raw:
+                if py_raw[k] != js_raw.get(k):
+                    raise AssertionError(
+                        f"PARITY DRIFT [raw_fallback] persona={pname} key={k}\n"
+                        f"PY={json.dumps(py_raw[k], ensure_ascii=False)[:600]}\n"
+                        f"JS={json.dumps(js_raw.get(k), ensure_ascii=False)[:600]}"
+                    )
+        total_raw_checks += len(jobs_raw)
+
+        # --- Evrensel Domain Değişmezleri ---
+        # 1. Düz Lisans P3 / Önlisans P93 adaylarında SIFIR Akademik / TUS / EKPSS / Opak / İptal yanlış pozitif!
+        if pname in ("P01_Lisans_BilgisayarMuh_86", "P02_Lisans_Tarihsiz_85", "P18_Onlisans_Muhasebe_SilahliOGG", "P19_Onlisans_Fizyoterapi_3027"):
+            for m in py_res["active_matches"]:
+                assert m["track"] not in ("AKADEMIK_YOK", "EKPSS", "NON_RECRUITMENT"), (
+                    f"YANLIŞ POZİTİF ({pname}): track={m['track']} title={m['title']}"
+                )
+                assert m["confidence"] != "low", (
+                    f"OPAK İLAN active_matches İÇİNE SIZDI ({pname}): {m['title']}"
+                )
+
+        # 2. KPSS'siz / Kura ilanları ASLA 'Yüksek Uyum' bandı almamalı!
+        for m in py_res["active_matches"] + py_res["historical_matches"]:
+            if m.get("is_kpss_free") or m.get("track") == "ISKUR_4D_KURA" or m.get("score_type") == "KPSS_SIZ":
+                assert m["band"] == "Kura / Şans Bazlı", f"KPSS'siz ilan yanlış bant aldı: {m['band']} ({m['title']})"
+
+        # 3. Kıl Payı (NEAR_MISS) skoru ASLA potential_score'u geçemez (skor terslenmesi yok!)
+        for nm in py_res["near_miss_jobs"]:
+            assert nm["score"] < nm["potential_score"], f"Near-miss skor terslenmesi: {nm['score']} >= {nm['potential_score']}"
+            g1_g7_fails = [c for c in nm["checks"] if c["gate"] != "G8" and c["state"] == "FAIL"]
+            assert not g1_g7_fails, f"G1-G7 FAIL olan ilan NEAR_MISS olamaz: {g1_g7_fails}"
+
+        # 4. VERIFY_GUIDE skoru ASLA 55'i geçemez!
+        for vg in py_res["verify_guide_jobs"]:
+            assert vg["score"] <= 55 and vg["band"] == "Kılavuz İncelenmeli"
+
+    # Özel persona doğrulamaları
+    p02 = evaluate_profile_matches(personas[1], jobs_with_req, HISTORICAL_PLACEMENTS, OSYM_CODES, ref_date=REF_DATE)
+    assert p02["kpss_status"]["code"] == "ASSUMED_VALID_NO_DATE"
+    assert p02["roadmap"]["tier_code"] == "HIGH_SCORE", "Tarihsiz 85.2 puanlı aday HIGH_SCORE olmalı (çelişki yok!)"
+
+    p05 = evaluate_profile_matches(personas[4], jobs_with_req, HISTORICAL_PLACEMENTS, OSYM_CODES, ref_date=REF_DATE)
+    # 58 puanlı aday 60+ barajlı Zabıta ilanında ELIMINATED (kpss_score) olmalı!
+    for m in p05["active_matches"]:
+        if m.get("score_delta") is not None:
+            assert m["score_delta"] >= 0, f"Yasal baraj altı aktif ilan geçti: {m['title']} delta={m['score_delta']}"
+
+    p14 = evaluate_profile_matches(personas[13], jobs_with_req, HISTORICAL_PLACEMENTS, OSYM_CODES, ref_date=REF_DATE)
+    assert p14["effective_education"] == "ortaogretim" and p14["score_type"] == "P94"
+
+    p15 = evaluate_profile_matches(personas[14], jobs_with_req, HISTORICAL_PLACEMENTS, OSYM_CODES, ref_date=REF_DATE)
+    assert p15["effective_education"] == "onlisans" and p15["score_type"] == "P93"
+
+    p17 = evaluate_profile_matches(personas[16], jobs_with_req, HISTORICAL_PLACEMENTS, OSYM_CODES, ref_date=REF_DATE)
+    assert p17["effective_education"] == "ilkogretim" and p17["score_type"] == "KPSS_SIZ"
+
+    p21 = evaluate_profile_matches(personas[20], jobs_with_req, HISTORICAL_PLACEMENTS, OSYM_CODES, ref_date=REF_DATE)
+    assert all(not m["is_4b"] for m in p21["active_matches"]), "4/B istifa yasağı olan aday 4/B aktif ilana eşleşmemeli!"
+    assert any(e["blocker_category"] == "ban_4b" for e in p21["eliminated_jobs"]), "ban_4b engeli raporlanmalı!"
+
+    # What-If Simulator Paritesi
+    py_wi = simulate_what_if(personas[1], 3.0, ["6519", "7103"], jobs_with_req, HISTORICAL_PLACEMENTS, OSYM_CODES, ref_date=REF_DATE)
+    py_wi_cmp = {
+        "baseline": py_wi["baseline"],
+        "simulated": py_wi["simulated"],
+        "delta": py_wi["delta"],
+        "unlocked_active_ids": [x["id"] for x in py_wi["newly_unlocked_active"]],
+        "unlocked_hist_ids": [x["id"] for x in py_wi["newly_unlocked_historical"]],
+    }
+    assert py_wi_cmp == node_out["what_if"], f"What-If parity drift!\nPY={py_wi_cmp}\nJS={node_out['what_if']}"
+
+    print(
+        f"✅ %100 PARİTE BAŞARILI! 25 persona × 50 gerçek ilan "
+        f"({total_active_checks} with_req + {total_raw_checks} raw_fallback + {25 * len(HISTORICAL_PLACEMENTS)} geçmiş atama + What-If) "
+        f"Python <-> Node.js SIFIR SAPMA!"
+    )
+
+
+if __name__ == "__main__":
+    test_unit_domain_rules()
+    test_full_parity_and_invariants()

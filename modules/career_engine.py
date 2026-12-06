@@ -1,71 +1,177 @@
 """
-Kamu Personel Rehberi — ÖSYM Kurallı Akıllı Eşleştirme, Kıl Payı & Strateji Motoru
-=================================================================================
-1. Serbest metin (bölüm, sertifika, ehliyet) -> ÖSYM Nitelik Kodları dönüşümü
-2. 2 yıllık KPSS puan geçerliliği hesabı
-3. ÖSYM üst öğrenim kısıtı uyumlu aktif ilan ve geçmiş atama eşleştirmesi
-4. "Kıl Payı Kaçan Fırsatlar" tek-belge / dil eksiği dedektörü & ROI hesabı
-5. Kişiselleştirilmiş 30 / 90 / 180 günlük atama stratejisi & yol haritası
-6. Canlı ilan ihracı için gereksinim çıkarıcı (extract_job_requirements)
+Kamu Personel Rehberi — ÖSYM Kurallı Akıllı Eşleştirme, Kıl Payı & Strateji Motoru (v2.0)
+=========================================================================================
+Zero-drift Python motoru (website/assets/js/career_engine.js ile %100 birebir parite):
+1. Kurum vs Rol metni ayrıştırmalı yapısal gereksinim çıkarıcı (extract_job_requirements_v2)
+2. Birleşik KPSS geçerlilik durumu (VALID / EXPIRING_SOON / ASSUMED_VALID_NO_DATE / EXPIRED / MISSING)
+3. ÖSYM öğrenci & üst öğrenim kısıtı (has_prior_onlisans destekli)
+4. 8 Sert Kapı (G1–G8) + 3 durumlu checks[] (PASS / WARN / FAIL) + primary_blocker & blocker_category
+5. Ayrı VERIFY_GUIDE havuzu (düşük güvenli Resmi Gazete başlıkları), NEAR_MISS (G1–G7 pass, 1–2 belge/dil eksiği)
+6. Monotonik toplamsal 0–100 skorlama + score_breakdown + simulate_what_if()
 """
 
+import math
 import re
-from collections import Counter
-from datetime import date, datetime, timedelta
-from typing import Any, Dict, List, Optional, Tuple
+from datetime import date, datetime, timedelta, timezone
+from typing import Any, Dict, List, Optional, Set, Tuple
 
-from modules.career_knowledge_base import HISTORICAL_PLACEMENTS, OSYM_CODES
+from modules.career_knowledge_base import (
+    CERT_6225_EXEMPT_DEPT_CODES,
+    CERT_IMPLICATION_DAG,
+    HISTORICAL_PLACEMENTS,
+    OSYM_CODES,
+    SCORING_WEIGHTS_V2,
+    TURKISH_CITIES_81,
+    VAKIF_UNIVERSITY_KEYWORDS,
+)
 
 _CODE_BY_ID: Dict[str, Dict[str, Any]] = {c["code"]: c for c in OSYM_CODES}
+_CERT_6225_EXEMPT_SET: Set[str] = set(CERT_6225_EXEMPT_DEPT_CODES)
 
-GENERIC_EDU_CODE = {
+GENERIC_EDU_CODE: Dict[str, str] = {
     "ortaogretim": "2001",
     "onlisans": "3001",
     "lisans": "4001",
 }
 
-EDU_TO_SCORE_TYPE = {
+EDU_TO_SCORE_TYPE: Dict[str, str] = {
+    "ilkogretim": "KPSS_SIZ",
     "ortaogretim": "P94",
     "onlisans": "P93",
     "lisans": "P3",
 }
 
-YDS_LEVEL_ORDER = {"": 0, "D": 1, "C": 2, "B": 3, "A": 4}
+YDS_LEVEL_ORDER: Dict[str, int] = {"": 0, "E": 1, "D": 2, "C": 3, "B": 4, "A": 5}
+YDS_LEVEL_TO_CODE: Dict[str, str] = {"E": "7100", "D": "7101", "C": "7103", "B": "7107", "A": "7109"}
+YDS_CODE_TO_SCORE: Dict[str, int] = {"7100": 50, "7101": 60, "7103": 70, "7107": 80, "7109": 90}
 
-# Çoklu Sınav Genişleme Kayıt Defteri (KPSS B aktif; EKPSS/YDS/DUS genişletilebilir kancalar)
-EXAM_TRACK_REGISTRY = {
+CITY_NORM_SET: Set[str] = {c["norm"] for c in TURKISH_CITIES_81}
+
+CITY_ALIASES: Dict[str, str] = {
+    "afyon": "afyonkarahisar",
+    "maras": "kahramanmaras",
+    "urfa": "sanliurfa",
+    "antep": "gaziantep",
+    "icel": "mersin",
+    "izmit": "kocaeli",
+    "adapazari": "sakarya",
+    "antakya": "hatay",
+    "selcuk universitesi": "konya",
+    "necmettin erbakan": "konya",
+    "ataturk universitesi": "erzurum",
+    "akdeniz universitesi": "antalya",
+    "ege universitesi": "izmir",
+    "dokuz eylul": "izmir",
+    "katip celebi": "izmir",
+    "cukurova universitesi": "adana",
+    "uludag universitesi": "bursa",
+    "erciyes universitesi": "kayseri",
+    "firat universitesi": "elazig",
+    "inonu universitesi": "malatya",
+    "harran universitesi": "sanliurfa",
+    "dicle universitesi": "diyarbakir",
+    "ondokuz mayis": "samsun",
+    "karadeniz teknik": "trabzon",
+    "pamukkale universitesi": "denizli",
+    "trakya universitesi": "edirne",
+    "anadolu universitesi": "eskisehir",
+    "osmangazi universitesi": "eskisehir",
+    "hacettepe": "ankara",
+    "orta dogu teknik": "ankara",
+    "odtu": "ankara",
+    "gazi universitesi": "ankara",
+    "yildirim beyazit": "ankara",
+    "tobb ekonomi": "ankara",
+    "baskent universitesi": "ankara",
+    "bilkent": "ankara",
+    "bogazici": "istanbul",
+    "marmara universitesi": "istanbul",
+    "yildiz teknik": "istanbul",
+    "mimar sinan": "istanbul",
+    "cerrahpasa": "istanbul",
+    "halic universitesi": "istanbul",
+    "bandirma onyedi eylul": "balikesir",
+    "suleyman demirel": "isparta",
+    "dumlupinar": "kutahya",
+    "namik kemal": "tekirdag",
+    "yuzuncu yil": "van",
+    "mustafa kemal": "hatay",
+    "celal bayar": "manisa",
+    "adnan menderes": "aydin",
+    "gaziosmanpasa universitesi": "tokat",
+    "bozok universitesi": "yozgat",
+    "hitit universitesi": "corum",
+    "ahi evran": "kirsehir",
+    "mehmet akif ersoy": "burdur",
+    "abant izzet baysal": "bolu",
+    "bulent ecevit": "zonguldak",
+    "recep tayyip erdogan universitesi": "rize",
+    "kafkas universitesi": "kars",
+    "menderes": "aydin",
+}
+
+# Çoklu Sınav Genişleme Kayıt Defteri
+EXAM_TRACK_REGISTRY: Dict[str, Dict[str, Any]] = {
     "KPSS_B": {
         "label": "KPSS B Grubu (P3 / P93 / P94)",
         "active": True,
         "validity_days": 730,
         "score_types": ["P3", "P93", "P94"],
     },
+    "KPSS_A": {
+        "label": "KPSS A Grubu Kariyer Meslekler",
+        "active": True,
+        "validity_days": 730,
+        "score_types": ["P3", "KPSS_A"],
+    },
     "EKPSS": {
         "label": "Engelli Kamu Personeli Seçme Sınavı (EKPSS)",
-        "active": False,
+        "active": True,
         "validity_days": 1460,
-        "score_types": ["EKPSS_L", "EKPSS_OL", "EKPSS_O"],
+        "score_types": ["EKPSS"],
     },
     "YDS_SPECIAL": {
-        "label": "YDS / YÖKDİL Özel Uzmanlık & Bilişim",
+        "label": "YDS / YÖKDİL Özel Uzmanlık & Bilişim (375 KHK)",
         "active": True,
         "validity_days": 1825,
         "score_types": ["YDS", "YOKDIL"],
     },
-    "DUS_TUS": {
-        "label": "TUS / DUS Sağlık Uzmanlık Atamaları",
-        "active": False,
-        "validity_days": 730,
-        "score_types": ["TUS", "DUS"],
+    "AKADEMIK_YOK": {
+        "label": "YÖK Akademik (ALES / YDS) & TUS / DUS",
+        "active": True,
+        "validity_days": 1825,
+        "score_types": ["ALES_YOK", "TUS_DUS"],
     },
 }
 
+_OPAQUE_FILLER_TOKENS: Set[str] = {
+    "nden", "ndan", "den", "dan", "ten", "tan",
+    "rektorlugunden", "rektorlugu", "baskanligindan", "baskanligi",
+    "genel", "mudurlugunden", "mudurlugu", "bakanligindan", "bakanligi",
+    "komutanligindan", "komutanligi", "belediye", "belediyesi", "belediyesinden",
+    "ilani", "ilan", "duyurusu", "duyuru", "ajansindan", "ajansi",
+    "kurumundan", "kurumu", "valiliginden", "valiligi", "kaymakamligindan",
+    "daire", "sube", "bolge", "il", "ili", "ilce", "t", "c", "tc",
+    "ve", "ile", "icin", "de", "da",
+}
+
+
+def _js_round(val: float) -> int:
+    """JS Math.round() ile birebir aynı yuvarlama (half towards +infinity)."""
+    return int(math.floor(val + 0.5))
+
+
+def _round2(val: float) -> float:
+    """JS Math.round(x * 100) / 100 ile birebir aynı 2 ondalık yuvarlama."""
+    return math.floor(val * 100.0 + 0.5) / 100.0
+
 
 def normalize_tr(text: Any) -> str:
-    """Türkçe karakterleri ASCII-dostu küçük harfe çevirir."""
+    """Türkçe karakterleri ASCII-dostu küçük harfe çevirir (NFC/NFD güvenli)."""
     s = str(text or "")
     s = (
-        s.replace("İ", "i")
+        s.replace("\u0307", "")
+        .replace("İ", "i")
         .replace("I", "i")
         .replace("ı", "i")
         .replace("Ğ", "g")
@@ -82,6 +188,38 @@ def normalize_tr(text: Any) -> str:
     return re.sub(r"\s+", " ", s.lower()).strip()
 
 
+def _today_tsi(ref_date: Optional[Any] = None) -> date:
+    """TSİ (UTC+3) bugünün tarihini döner; ref_date verilmişse onu parse eder."""
+    if isinstance(ref_date, datetime):
+        return ref_date.date()
+    if isinstance(ref_date, date):
+        return ref_date
+    if isinstance(ref_date, str) and ref_date.strip():
+        m = re.match(r"^(\d{4})-(\d{2})-(\d{2})", ref_date.strip())
+        if m:
+            try:
+                return date(int(m.group(1)), int(m.group(2)), int(m.group(3)))
+            except ValueError:
+                pass
+    return (datetime.now(timezone.utc) + timedelta(hours=3)).date()
+
+
+def _parse_iso_date(val: Any) -> Optional[date]:
+    if not val:
+        return None
+    if isinstance(val, datetime):
+        return val.date()
+    if isinstance(val, date):
+        return val
+    m = re.match(r"^(\d{4})-(\d{2})-(\d{2})", str(val).strip())
+    if not m:
+        return None
+    try:
+        return date(int(m.group(1)), int(m.group(2)), int(m.group(3)))
+    except ValueError:
+        return None
+
+
 def yds_score_to_level(score: Any) -> str:
     try:
         val = float(score or 0)
@@ -95,31 +233,81 @@ def yds_score_to_level(score: Any) -> str:
         return "C"
     if val >= 60:
         return "D"
+    if val >= 50:
+        return "E"
     return ""
+
+
+def expand_cert_implications(cert_codes: Set[str]) -> Set[str]:
+    """Sertifika içerme DAG'ını genişletir (6218->6217, 6551->6519, 6552->6519)."""
+    out = set(cert_codes)
+    changed = True
+    while changed:
+        changed = False
+        for c in list(out):
+            for implied in CERT_IMPLICATION_DAG.get(c, []):
+                if implied not in out:
+                    out.add(implied)
+                    changed = True
+    return out
 
 
 def _effective_education(profile: Dict[str, Any]) -> Tuple[str, Optional[str]]:
     """
-    ÖSYM kuralı:
-    - Mezun aday yalnız mezun olduğu düzeyden başvurabilir (üst öğrenim alt öğrenime başvuramaz).
-    - Öğrenci (henüz mezun olmamış) aday, bir alt tamamlanmış mezuniyet düzeyinden başvurabilir.
+    ÖSYM öğrenci & üst öğrenim kuralı (v2.0):
+    - Mezun aday yalnız mezun olduğu düzeyden başvurabilir.
+    - Lisans öğrencisi: önceden önlisans mezuniyeti varsa (has_prior_onlisans=True) -> önlisans (P93),
+      yoksa -> ortaöğretim (P94).
+    - Önlisans öğrencisi -> ortaöğretim (P94).
+    - Ortaöğretim öğrencisi -> ilköğretim (KPSS'siz).
     """
     edu = (profile.get("education_level") or "lisans").lower()
     grad_status = (profile.get("graduation_status") or "mezun").lower()
+    has_prior_onlisans = bool(profile.get("has_prior_onlisans"))
+
     if grad_status == "ogrenci":
         if edu == "lisans":
-            return "onlisans", "Lisans öğrencisi olduğunuz için henüz lisans kadrolarına başvuramazsınız; eşleştirme bir alt tamamlanan öğrenim düzeyi (Ortaöğretim / Ön Lisans) üzerinden yapıldı."
+            if has_prior_onlisans:
+                return (
+                    "onlisans",
+                    "Lisans öğrencisi olduğunuz ve önceden tamamlanmış ön lisans diplomanız bulunduğu için eşleştirme Ön Lisans (P93) düzeyi üzerinden yapıldı.",
+                )
+            return (
+                "ortaogretim",
+                "Lisans öğrencisi olduğunuz için henüz lisans kadrolarına başvuramazsınız; tamamlanan lise diplomanız gereği eşleştirme Ortaöğretim (P94) düzeyi üzerinden yapıldı.",
+            )
         if edu == "onlisans":
-            return "ortaogretim", "Ön lisans öğrencisi olduğunuz için henüz ön lisans kadrolarına başvuramazsınız; eşleştirme tamamlanan lise düzeyi (Ortaöğretim / P94) üzerinden yapıldı."
+            return (
+                "ortaogretim",
+                "Ön lisans öğrencisi olduğunuz için henüz ön lisans kadrolarına başvuramazsınız; eşleştirme tamamlanan lise düzeyi (Ortaöğretim / P94) üzerinden yapıldı.",
+            )
+        if edu == "ortaogretim":
+            return (
+                "ilkogretim",
+                "Ortaöğretim (lise) öğrencisi olduğunuz için henüz KPSS B kadrolarına başvuramazsınız; eşleştirme İlköğretim / KPSS'siz kura düzeyi üzerinden yapıldı.",
+            )
     return edu, None
+
+
+def _keyword_hit(q: str, nkw: str) -> bool:
+    """Kısa/uzun anahtar kelime eşleştirmesi (kelime sınırı kontrollü)."""
+    if len(nkw) < 2:
+        return False
+    if len(nkw) <= 4 or " " not in nkw:
+        return bool(re.search(r"(?:^|[^a-z0-9])" + re.escape(nkw) + r"(?:$|[^a-z0-9])", q))
+    return nkw in q
 
 
 def map_text_to_osym_codes(
     raw_text: str,
     education_level: Optional[str] = None,
     category: str = "mezuniyet",
+    osym_codes: Optional[List[Dict[str, Any]]] = None,
 ) -> List[str]:
     """Serbest metni ilgili kategorideki ÖSYM nitelik kodlarıyla otomatik eşleştirir."""
+    codes_list = osym_codes if osym_codes is not None else OSYM_CODES
+    code_by_id = {c["code"]: c for c in codes_list}
+
     q = normalize_tr(raw_text)
     matched: List[str] = []
 
@@ -130,39 +318,46 @@ def map_text_to_osym_codes(
         return matched
 
     for raw_code in re.findall(r"\b(\d{4})\b", q):
-        if raw_code in _CODE_BY_ID:
-            cobj = _CODE_BY_ID[raw_code]
+        if raw_code in code_by_id:
+            cobj = code_by_id[raw_code]
             if category == "all" or cobj["category"] == category:
+                if category == "mezuniyet" and education_level and cobj["education_level"] not in ("tum", education_level):
+                    continue
                 if raw_code not in matched:
                     matched.append(raw_code)
 
-    for item in OSYM_CODES:
+    for item in codes_list:
         if category != "all" and item["category"] != category:
             continue
         if category == "mezuniyet" and education_level and item["education_level"] not in ("tum", education_level):
             continue
+
+        # Hariç tutma kalıpları (örn. 'a2 ehliyet' -> 6519 olmaz, 'kimya muhendisligi' -> 4559 olmaz)
+        excludes = item.get("exclude_keywords") or []
+        q_clean = q
+        for ex in excludes:
+            nex = normalize_tr(ex)
+            if nex and nex in q_clean:
+                q_clean = q_clean.replace(nex, " ")
+
         for kw in item.get("keywords", []):
             nkw = normalize_tr(kw)
-            if len(nkw) < 2:
-                continue
-            if len(nkw) <= 3:
-                if re.search(rf"(?:^|\b|\s){re.escape(nkw)}(?:$|\b|\s)", q):
-                    if item["code"] not in matched:
-                        matched.append(item["code"])
-                    break
-            elif nkw in q:
+            if _keyword_hit(q_clean, nkw):
                 if item["code"] not in matched:
                     matched.append(item["code"])
                 break
 
-    if "6551" in matched and "6519" not in matched:
-        matched.append("6519")
+    if category in ("sertifika", "all"):
+        expanded = expand_cert_implications(set(matched))
+        for c in sorted(expanded):
+            if c not in matched:
+                matched.append(c)
 
     return matched
 
 
-def evaluate_kpss_validity(exam_date_str: Optional[str], ref_date: Optional[date] = None) -> Dict[str, Any]:
-    """KPSS puanının 2 yıllık geçerlilik durumunu hesaplar."""
+def evaluate_kpss_validity(exam_date_str: Optional[str], ref_date: Optional[Any] = None) -> Dict[str, Any]:
+    """KPSS puanının 2 yıllık geçerlilik durumunu hesaplar (ref_date = TSİ bugün)."""
     if not exam_date_str:
         return {
             "status": "none",
@@ -171,9 +366,8 @@ def evaluate_kpss_validity(exam_date_str: Optional[str], ref_date: Optional[date
             "expires_on": None,
             "label": "KPSS Sınav Tarihi Girilmedi",
         }
-    try:
-        parsed = datetime.strptime(str(exam_date_str).strip()[:10], "%Y-%m-%d").date()
-    except Exception:
+    parsed = _parse_iso_date(exam_date_str)
+    if not parsed:
         return {
             "status": "none",
             "is_valid": False,
@@ -182,15 +376,18 @@ def evaluate_kpss_validity(exam_date_str: Optional[str], ref_date: Optional[date
             "label": "Geçersiz Tarih Formatı",
         }
 
-    today = ref_date or date.today()
+    today = _today_tsi(ref_date)
     expires = parsed + timedelta(days=730)
     days_left = (expires - today).days
+    exp_iso = expires.isoformat()
+    exp_tr = f"{expires.day:02d}.{expires.month:02d}.{expires.year}"
+
     if days_left < 0:
         return {
             "status": "expired",
             "is_valid": False,
             "days_left": days_left,
-            "expires_on": expires.isoformat(),
+            "expires_on": exp_iso,
             "label": f"Süresi Dolmuş ({abs(days_left)} gün önce bitti)",
         }
     if days_left <= 90:
@@ -198,104 +395,679 @@ def evaluate_kpss_validity(exam_date_str: Optional[str], ref_date: Optional[date
             "status": "expiring_soon",
             "is_valid": True,
             "days_left": days_left,
-            "expires_on": expires.isoformat(),
-            "label": f"Yakında Doluyor ({days_left} gün kaldı — {expires.strftime('%d.%m.%Y')})",
+            "expires_on": exp_iso,
+            "label": f"Yakında Doluyor ({days_left} gün kaldı — {exp_tr})",
         }
     return {
         "status": "valid",
         "is_valid": True,
         "days_left": days_left,
-        "expires_on": expires.isoformat(),
-        "label": f"Geçerli ({days_left} gün kaldı — {expires.strftime('%d.%m.%Y')} son)",
+        "expires_on": exp_iso,
+        "label": f"Geçerli ({days_left} gün kaldı — {exp_tr} son)",
+    }
+
+
+def compute_kpss_status(
+    profile: Dict[str, Any],
+    eff_edu: str,
+    ref_date: Optional[Any] = None,
+) -> Dict[str, Any]:
+    """
+    Hem Gate G5 hem de Yol Haritası tarafından okunan TEK birleşik KPSS durum nesnesi:
+    code in {VALID, EXPIRING_SOON, ASSUMED_VALID_NO_DATE, EXPIRED, MISSING}
+    """
+    expected_score_type = EDU_TO_SCORE_TYPE.get(eff_edu, "P3")
+    kpss_scores = profile.get("kpss_scores") or {}
+    raw_score = kpss_scores.get(expected_score_type)
+    user_score: Optional[float] = None
+    if raw_score not in (None, "", 0, "0"):
+        try:
+            v = float(raw_score)
+            if v > 0:
+                user_score = _round2(v)
+        except Exception:
+            user_score = None
+
+    exam_date = (profile.get("kpss_exam_date") or "").strip() or None
+    val = evaluate_kpss_validity(exam_date, ref_date=ref_date)
+
+    if user_score is None:
+        return {
+            "code": "MISSING",
+            "is_usable": False,
+            "is_valid": False,
+            "status": "none",
+            "score_type": expected_score_type,
+            "user_score": None,
+            "exam_date": exam_date,
+            "days_left": val["days_left"],
+            "expires_on": val["expires_on"],
+            "label": "KPSS Puanı Girilmedi",
+            "warning": None,
+        }
+
+    if not exam_date or val["status"] == "none":
+        return {
+            "code": "ASSUMED_VALID_NO_DATE",
+            "is_usable": True,
+            "is_valid": True,
+            "status": "assumed_valid",
+            "score_type": expected_score_type,
+            "user_score": user_score,
+            "exam_date": None,
+            "days_left": None,
+            "expires_on": None,
+            "label": f"{expected_score_type}: {user_score:.2f} (Sınav tarihi girilmedi — geçerli varsayıldı)",
+            "warning": "KPSS sınav tarihi girilmediği için puanınız geçerli varsayıldı; kesin 2 yıl kontrolü için sınav tarihini girin.",
+        }
+
+    if val["status"] == "expired":
+        return {
+            "code": "EXPIRED",
+            "is_usable": False,
+            "is_valid": False,
+            "status": "expired",
+            "score_type": expected_score_type,
+            "user_score": user_score,
+            "exam_date": exam_date,
+            "days_left": val["days_left"],
+            "expires_on": val["expires_on"],
+            "label": val["label"],
+            "warning": "KPSS puanınızın 2 yıllık yasal geçerlilik süresi dolmuştur.",
+        }
+
+    if val["status"] == "expiring_soon":
+        return {
+            "code": "EXPIRING_SOON",
+            "is_usable": True,
+            "is_valid": True,
+            "status": "expiring_soon",
+            "score_type": expected_score_type,
+            "user_score": user_score,
+            "exam_date": exam_date,
+            "days_left": val["days_left"],
+            "expires_on": val["expires_on"],
+            "label": val["label"],
+            "warning": f"KPSS puanınızın geçerliliği {val['days_left']} gün içinde doluyor.",
+        }
+
+    return {
+        "code": "VALID",
+        "is_usable": True,
+        "is_valid": True,
+        "status": "valid",
+        "score_type": expected_score_type,
+        "user_score": user_score,
+        "exam_date": exam_date,
+        "days_left": val["days_left"],
+        "expires_on": val["expires_on"],
+        "label": val["label"],
+        "warning": None,
+    }
+
+
+_ORG_NAME_NOISE_PATTERNS: List[str] = [
+    r"\badalet bakanlig[ia](?:ndan)?\b",
+    r"\bsaglik bakanlig[ia](?:ndan)?\b",
+    r"\bhazine ve maliye bakanlig[ia](?:ndan)?\b",
+    r"\btarim ve orman bakanlig[ia](?:ndan)?\b",
+    r"\bicisleri bakanlig[ia](?:ndan)?\b",
+    r"\benerji ve tabii kaynaklar bakanlig[ia](?:ndan)?\b",
+    r"\bcevre[,\s]+sehircilik ve iklim degisikligi bakanlig[ia](?:ndan)?\b",
+    r"\bulastirma ve altyapi bakanlig[ia](?:ndan)?\b",
+    r"\bkultur ve turizm bakanlig[ia](?:ndan)?\b",
+    r"\bmilli egitim bakanlig[ia](?:ndan)?\b",
+    r"\bmilli savunma bakanlig[ia](?:ndan)?\b",
+    r"\baile ve sosyal hizmetler bakanlig[ia](?:ndan)?\b",
+    r"\bgenclik ve spor bakanlig[ia](?:ndan)?\b",
+    r"\bticaret bakanlig[ia](?:ndan)?\b",
+    r"\bsanayi ve teknoloji bakanlig[ia](?:ndan)?\b",
+    r"\bcalisma ve sosyal guvenlik bakanlig[ia](?:ndan)?\b",
+    r"\bdisisleri bakanlig[ia](?:ndan)?\b",
+    r"\bsaglik bilimleri universites[ia](?:nden)?\b",
+    r"\btobb ekonomi ve teknoloji universites[ia](?:nden)?\b",
+    r"\bturkiye komur isletmeleri(?: kurumu)?(?: genel mudurlug[u]?nden?)?\b",
+    r"\badli tip kurumu(?: baskanlig[ia](?:ndan)?)?\b",
+    r"\bsahil guvenlik komutanlig[ia](?:ndan)?\b",
+    r"\bjandarma(?: ve sahil guvenlik akademisi| genel komutanlig[ia](?:ndan)?)?\b",
+    r"\bdevlet hava meydanlari isletmes[ia](?:nden)?\b",
+    r"\beti maden isletmeleri(?: genel mudurlug[u]?nden?)?\b",
+    r"\btarim isletmeleri(?: genel mudurlug[u]?nden?)?\b",
+    r"\bmakine ve kimya endustris[ia]\b",
+    r"\bor?man genel mudurlug[u]?(?:nden)?\b",
+    r"\bkarayollari genel mudurlug[u]?(?:nden)?\b",
+    r"\bvakiflar genel mudurlug[u]?(?:nden)?\b",
+    r"\bceza infaz kurumlari(?:\s+ile\s+tutukevleri)?(?:\s+isyurtlari)?(?:\s+kurumu)?(?:\s+baskanlig[ia](?:ndan)?)?\b",
+    r"\bkamu hastaneleri genel mudurlug[u]?(?:nden)?\b",
+    r"\bstrateji gelistirme baskanlig[ia](?:ndan)?\b",
+    r"\btabiat varliklarini koruma genel mudurlug[u]?(?:nden)?\b",
+    r"\bortaogretim genel mudurlug[u]?(?:nden)?\b",
+    r"\byuksekogretim genel mudurlug[u]?(?:nden)?\b",
+    r"\bmesleki ve teknik egitim genel mudurlug[u]?(?:nden)?\b",
+]
+
+
+def _scrub_org_noise_for_dept(text_norm: str) -> str:
+    """Bölüm/sertifika çıkarımı öncesinde metin içine sızan bakanlık/kurum adlarını temizler."""
+    out = text_norm
+    for pat in _ORG_NAME_NOISE_PATTERNS:
+        out = re.sub(pat, " ", out)
+    return re.sub(r"\s+", " ", out).strip()
+
+
+def _strip_institution_prefix(text_norm: str, inst_norm: str) -> str:
+    """Başlık/pozisyon metninden kurum adı önekini temizler; böylece kurum adı bölüm kodu sızdırmaz."""
+    if not text_norm:
+        return ""
+    t = text_norm
+    if inst_norm and len(inst_norm) >= 4:
+        # Kurum adının 't.c.' öneksiz ve son eki düşürülmüş versiyonları
+        inst_clean = re.sub(r"^t\.?\s*c\.?\s+", "", inst_norm).strip()
+        inst_base = re.sub(
+            r"\s*(?:rektorlugu|baskanligi|genel mudurlugu|bakanligi|komutanligi|belediyesi|belediye baskanligi|mudurlugu|kurumu)$",
+            "",
+            inst_clean,
+        ).strip()
+        for cand in [inst_norm, inst_clean, inst_base]:
+            if cand and len(cand) >= 4 and t.startswith(cand):
+                rem = t[len(cand):].strip()
+                # Kurumdan gelen ekleri (-ndan, -nden, rektorlugunden vb.) kırp
+                rem = re.sub(
+                    r"^(?:rektorlugunden|rektorlugu|baskanligindan|baskanligi|genel mudurlugunden|genel mudurlugu|"
+                    r"bakanligindan|bakanligi|komutanligindan|komutanligi|belediyesinden|belediye baskanligindan|"
+                    r"mudurlugunden|ajansindan|kurumundan|nden|ndan|ten|tan|den|dan)?[\s\-:,/]*",
+                    "",
+                    rem,
+                ).strip()
+                t = rem
+                break
+        # Başlıkta 'KURUM - ROL' veya 'KURUM — ROL' ayracı varsa
+        if inst_clean and t.startswith(inst_clean):
+            t = t[len(inst_clean):].strip(" -:,/")
+    return t
+
+
+def extract_cities_from_texts(city_field: str, inst_text: str, title_text: str) -> Tuple[List[str], bool]:
+    """81 il kanonik tokenlarını (city + institution + title) çıkarır ve is_nationwide belirler."""
+    combined = normalize_tr(f"{city_field or ''} {inst_text or ''} {title_text or ''}")
+    is_nationwide = any(
+        k in combined
+        for k in ["turkiye geneli", "81 il", "tasra teskilati", "ilanda belirtilen iller", "tum iller", "anadolu illeri"]
+    )
+    found: List[str] = []
+
+    # 1. Alias ve üniversite eşleşmeleri
+    for alias, canonical in CITY_ALIASES.items():
+        if _keyword_hit(combined, alias) and canonical not in found:
+            found.append(canonical)
+
+    # 2. 81 il doğrudan eşleşmesi (kelime sınırı + Türkçe ek duyarlı)
+    for city_obj in TURKISH_CITIES_81:
+        cn = city_obj["norm"]
+        if cn in found:
+            continue
+        # 'ordu' askeri bağlamda yanlış eşleşmesin; yalnızca 'ordu ili', 'ordu belediye', 'ordu universite' veya city_field içinde kabul et
+        if cn == "ordu":
+            c_norm = normalize_tr(city_field or "")
+            if _keyword_hit(c_norm, "ordu") or any(
+                k in combined for k in ["ordu ili", "ordu buyuksehir", "ordu belediye", "ordu universitesi", "ordu valiligi"]
+            ):
+                found.append("ordu")
+            continue
+        if re.search(r"(?:^|[^a-z0-9])" + re.escape(cn) + r"(?:$|[^a-z0-9]|ili\b|il\b|buyuksehir\b|belediye|universite|valilig)", combined):
+            found.append(cn)
+
+    if not found:
+        is_nationwide = True
+    return sorted(found), is_nationwide
+
+
+def _detect_institution_sector(inst_norm: str) -> str:
+    """Devlet kurumu mu yoksa Vakıf Üniversitesi mi olduğunu ayırır."""
+    if not inst_norm:
+        return "devlet"
+    if "vakiflar genel mudurlugu" in inst_norm or "vakifbank" in inst_norm:
+        return "devlet"
+    for kw in VAKIF_UNIVERSITY_KEYWORDS:
+        if kw in inst_norm:
+            return "vakif_universitesi"
+    if "vakif" in inst_norm and "universite" in inst_norm:
+        return "vakif_universitesi"
+    return "devlet"
+
+
+def _is_opaque_role_text(role_core: str, qual_snippet: str) -> bool:
+    """Resmi Gazete 'X Başkanlığından' gibi rol bilgisi içermeyen başlıkları tespit eder."""
+    combined = normalize_tr(f"{role_core} {qual_snippet}")
+    tokens = [tok for tok in re.findall(r"[a-z0-9]+", combined) if tok not in _OPAQUE_FILLER_TOKENS and not tok.isdigit()]
+    if not tokens:
+        return True
+    # Sadece tek bir anlamsız ek/parça kaldıysa (örn. 'yikob', 'strateji', 'gelistirme' gibi alt birim adı)
+    meaningful_role_markers = [
+        "personel", "memur", "isci", "sozlesmeli", "4/b", "4b", "uzman", "mufettis", "denetci",
+        "muhendis", "mimar", "avukat", "hemsire", "ebe", "tabip", "doktor", "diyetisyen", "psikolog",
+        "fizyoterapist", "tekniker", "teknisyen", "zabita", "itfaiye", "sofor", "guvenlik", "destek",
+        "buro", "katib", "katip", "infaz", "ikm", "hizmetli", "temizlik", "asci",
+        "ogretim uye", "ogretim eleman", "ogretim gorev", "arastirma gorev",
+        "docent", "profesor", "bilisim", "programci", "yazilim", "subay", "astsubay", "erbas", "polis",
+        "bekci", "pilot", "kutuphaneci", "veteriner", "istatistikci", "kaymakam", "hakim", "savci",
+        "kpss", "ekpss", "tus", "dus", "kura", "temin", "sinav", "tercih", "yerlestirme",
+        "kadro", "pozisyon", "stajyer", "asistan", "hukuk", "maliye", "icra", "mubasir", "yurt",
+    ]
+    if not any(m in combined for m in meaningful_role_markers):
+        return True
+    return False
+
+
+def extract_job_requirements_v2(
+    job: Dict[str, Any],
+    osym_codes: Optional[List[Dict[str, Any]]] = None,
+) -> Dict[str, Any]:
+    """
+    İlan kaydından kurum adını ve rol metnini KESİN olarak ayırarak v2.0 yapısal
+    gereksinimlerini (req_v2) + geriye uyumlu inferred_* alanlarını çıkarır.
+    """
+    codes_list = osym_codes if osym_codes is not None else OSYM_CODES
+
+    inst_norm = normalize_tr(job.get("institution") or "")
+    title_norm = normalize_tr(job.get("title") or "")
+    pos_norm = normalize_tr(job.get("position") or "")
+    edu_field = normalize_tr(job.get("education_level") or "")
+    kpss_field = normalize_tr(job.get("kpss_requirement") or "")
+    qual_snippet = normalize_tr(job.get("qual_snippet") or job.get("ai_summary") or "")
+    source_url_norm = normalize_tr(job.get("source_url") or "")
+    source_name_norm = normalize_tr(job.get("source_name") or "")
+
+    # 'Resmi Kılavuzda Belirtilmiştir' gibi yer tutucuları temizle
+    if "kilavuzda" in edu_field or "belirtilmistir" in edu_field:
+        edu_field = ""
+    if "ilanda belirtilmistir" in kpss_field or "kilavuzda" in kpss_field:
+        kpss_field = ""
+
+    title_role = _strip_institution_prefix(title_norm, inst_norm)
+    pos_role = _strip_institution_prefix(pos_norm, inst_norm)
+    if pos_role in ("kamu personeli", "personel", "none"):
+        pos_role = ""
+
+    # Kurum adı ASLA dept_codes çıkarımına girmez — yalnızca role_text kullanılır!
+    role_core = normalize_tr(f"{pos_role} {title_role}")
+    role_text = normalize_tr(f"{role_core} {edu_field} {kpss_field} {qual_snippet}")
+    role_dept_text = _scrub_org_noise_for_dept(role_text)
+    title_and_role = normalize_tr(f"{title_role} {pos_role} {qual_snippet}")
+
+    inst_sector = _detect_institution_sector(inst_norm)
+    cities, is_nationwide = extract_cities_from_texts(
+        job.get("city") or "", job.get("institution") or "", job.get("title") or ""
+    )
+
+    is_cancellation = bool(job.get("is_cancellation")) or any(
+        k in title_norm for k in ["iptal", "duzeltme ilani", "duzeltme)", "(duzeltme"]
+    )
+
+    # 1. NON_RECRUITMENT tespiti
+    non_rec_markers = [
+        "sinav sonuc", "nihai sonuc", "yerlestirme sonuc", "mulakat sonuc",
+        "sozlu sinav duyurusu", "yazili sinav duyurusu", "sinavina iliskin duyuru",
+        "kazananlar listesi", "aday listesi", "evrak teslim", "ihale ilani",
+        "satis ilani", "kiraya verme", "gorevde yukselme", "unvan degisikligi",
+        "kurumlar arasi naklen", "naklen atama", "yurt disina gonderilecek",
+        "yetistirilmek amaciyla",
+    ]
+    is_non_recruitment = is_cancellation or any(m in title_norm or m in role_core for m in non_rec_markers)
+
+    # 2. TUS / DUS & AKADEMIK_YOK & EKPSS & ASKERI & BILISIM & KPSS_A & ISKUR & 4B & MERKEZI
+    is_tus_dus = bool(
+        re.search(r"(?:^|[^a-z])(tus|dus|ydus|eus)(?:$|[^a-z])", title_norm)
+        or "tipta uzmanlik" in title_norm
+        or "dis hekimliginde uzmanlik" in title_norm
+    )
+
+    is_ekpss = any(
+        k in role_text or k in title_norm
+        for k in ["ekpss", "engelli kamu personeli", "engelli personel", "engelli isci", "engelli memur"]
+    )
+
+    explicit_academic = any(
+        k in role_text or k in title_norm
+        for k in [
+            "ogretim uyesi", "ogretim elemani", "ogretim gorevlisi", "arastirma gorevlisi",
+            "ogr. gor.", "ars. gor.", "dr. ogr. uyesi", "doktor ogretim uyesi",
+            "docent", "profesor", "akademik personel", "ogretim uye",
+        ]
+    ) or is_tus_dus or ("kamu-akademik-personel" in source_url_norm and not any(k in role_text for k in ["4/b", "sozlesmeli personel", "isci", "bilisim"]))
+
+    explicit_askeri = any(
+        k in role_text or k in title_norm
+        for k in [
+            "uzman erbas", "sozlesmeli er", "subay", "astsubay", "pomem", "pmyo", "paem",
+            "bekci", "carsi ve mahalle bekci", "askeri ogrenci", "sozlesmeli pilot", "pilot (ucak)",
+            "pilot (helikopter)", "uzman jandarma", "jandarma temin",
+        ]
+    ) or (
+        any(k in inst_norm for k in ["jandarma", "sahil guvenlik", "emniyet genel", "milli savunma"])
+        and any(k in role_core for k in ["temin", "erbas", "subay", "astsubay", "pilot", "polis"])
+    )
+
+    explicit_bilisim_375 = any(
+        k in role_text or k in title_norm
+        for k in ["sozlesmeli bilisim", "375 sayili", "bilisim personeli", "buyuk olcekli bilgi islem"]
+    )
+
+    explicit_kpss_a = any(
+        k in role_text or k in title_norm
+        for k in [
+            "uzman yardimci", "mufettis yardimci", "mufettis", "denetci yardimci", "denetmen yardimci",
+            "kontrolor", "kaymakam aday", "hakim ve savci", "idari yargi", "adli yargi",
+            "gelir uzman yardimci", "vergi mufettis", "sayistay", "tuba uzmani", "alan uzmani",
+            "kariyer meslek", "a grubu", "kpss p48", "kpss p4 ", "kpss p35",
+        ]
+    )
+
+    explicit_iskur_4d = any(
+        k in role_text or k in title_norm
+        for k in [
+            "surekli isci", "daimi isci", "gecici isci", "4/d", "noter kurasi", "kura ile",
+            "kpss sartsiz", "kpss'siz", "kpss aranmaz", "beden iscisi", "eski hukumlu",
+            "tmy", "temizlik iscisi", "orman iscisi", "isgucu uyum", "isci alim", "isci alacak",
+        ]
+    )
+
+    explicit_4b = any(
+        k in role_text or k in title_norm
+        for k in [
+            "4/b", "4-b", "sozlesmeli personel", "sozlesmeli saglik", "sozlesmeli buro",
+            "sozlesmeli destek", "sozlesmeli koruma", "sozlesmeli muhendis", "sozlesmeli avukat",
+            "sozlesmeli tekniker", "sozlesmeli teknisyen", "sozlesmeli programci",
+            "zabit katib", "infaz ve koruma", "yurt yonetim", "destek personeli", "buro personeli",
+        ]
+    )
+
+    opaque = (
+        (not is_non_recruitment)
+        and (not explicit_academic)
+        and (not explicit_askeri)
+        and (not explicit_bilisim_375)
+        and (not explicit_kpss_a)
+        and (not explicit_iskur_4d)
+        and (not explicit_4b)
+        and (not is_ekpss)
+        and _is_opaque_role_text(_scrub_org_noise_for_dept(role_core), qual_snippet)
+    )
+
+    # Track ataması (kesin öncelik sırası)
+    if is_non_recruitment:
+        track = "NON_RECRUITMENT"
+    elif is_ekpss:
+        track = "EKPSS"
+    elif explicit_academic:
+        track = "AKADEMIK_YOK"
+    elif explicit_askeri:
+        track = "ASKERI_EMNIYET"
+    elif explicit_bilisim_375:
+        track = "BILISIM_375"
+    elif explicit_kpss_a:
+        track = "KPSS_A_KARIYER"
+    elif explicit_iskur_4d:
+        track = "ISKUR_4D_KURA"
+    elif explicit_4b:
+        track = "KPSS_B_4B"
+    else:
+        track = "KPSS_B_MERKEZI"
+
+    # 3. KPSS muafiyet & baraj puanı çıkarımı
+    is_kpss_free = track in ("ISKUR_4D_KURA", "AKADEMIK_YOK") or any(
+        k in role_text for k in ["kpss sartsiz", "kpss'siz", "kpss aranmaz", "kura ile", "noter kurasi"]
+    )
+    if track == "ASKERI_EMNIYET" and any(k in role_text or k in title_norm for k in ["uzman erbas", "sozlesmeli er"]):
+        is_kpss_free = True
+
+    min_baraj: Optional[float] = None
+    m_kpss = re.search(r"(?:en az\s*(\d{2,3})\s*(?:puan|kpss)?|kpss[^\d]{0,16}(\d{2})\s*(?:puan|ve uzeri|taban)?)", role_text)
+    if m_kpss and not is_kpss_free:
+        val_i = int(m_kpss.group(1) or m_kpss.group(2))
+        if 50 <= val_i <= 95:
+            min_baraj = float(val_i)
+    elif not is_kpss_free and not opaque:
+        if any(k in role_text for k in ["zabita", "itfaiye"]):
+            min_baraj = 60.0
+        elif any(k in role_text for k in ["zabit katib", "infaz ve koruma", "ikm", "mubasir"]):
+            min_baraj = 70.0
+        elif track == "BILISIM_375":
+            min_baraj = 70.0
+        elif track == "KPSS_A_KARIYER":
+            min_baraj = 70.0
+
+    # 4. Öğrenim düzeyi (education_allowed)
+    edus: List[str] = []
+    if track in ("AKADEMIK_YOK", "KPSS_A_KARIYER", "BILISIM_375"):
+        edus = ["lisans"]
+    elif track == "ASKERI_EMNIYET":
+        if any(k in title_and_role for k in ["uzman erbas", "sozlesmeli er"]):
+            edus = ["ortaogretim", "onlisans", "lisans"]
+        elif "astsubay" in title_and_role:
+            edus = ["onlisans", "lisans"]
+        else:
+            edus = ["lisans"]
+    elif track == "ISKUR_4D_KURA":
+        if "lisans" in role_text and "ortaogretim" not in role_text and "ilkogretim" not in role_text:
+            edus = ["lisans"]
+        elif ("onlisans" in role_text or "on lisans" in role_text) and "ortaogretim" not in role_text:
+            edus = ["onlisans"]
+        else:
+            edus = ["ilkogretim", "ortaogretim", "onlisans", "lisans"]
+    else:
+        if any(k in role_text for k in ["lisans", "muhendis", "mimar", "avukat", "tabip", "hekim", "eczaci", "diyetisyen", "psikolog", "fizyoterapist", "veteriner", "istatistikci", "kutuphaneci", "sosyal calismaci"]):
+            edus.append("lisans")
+        if any(k in role_text for k in ["onlisans", "on lisans", "tekniker", "paramedik", "tibbi sekreter", "radyoloji", "anestezi", "diyaliz", "odyometri", "optisyen"]):
+            edus.append("onlisans")
+        if any(k in role_text for k in ["ortaogretim", "lise", "teknisyen", "hizmetli", "sofor", "temizlik", "ascilik", "asci", "destek personeli", "koruma ve guvenlik", "guvenlik gorevlisi", "itfaiye", "zabita", "infaz ve koruma", "zabit katib", "mubasir", "kaloriferci"]):
+            edus.append("ortaogretim")
+        if not edus:
+            if track == "KPSS_B_4B" or opaque:
+                edus = ["lisans", "onlisans", "ortaogretim"]
+            else:
+                edus = ["lisans", "onlisans"]
+
+    # 5. score_by_edu
+    score_by_edu: Dict[str, Dict[str, Any]] = {}
+    for lvl in edus:
+        if is_kpss_free:
+            st = "TUS_DUS" if is_tus_dus else ("ALES_YOK" if track == "AKADEMIK_YOK" else "KPSS_SIZ")
+            score_by_edu[lvl] = {"score_type": st, "min_baraj": None}
+        elif track == "EKPSS":
+            score_by_edu[lvl] = {"score_type": "EKPSS", "min_baraj": min_baraj}
+        else:
+            score_by_edu[lvl] = {"score_type": EDU_TO_SCORE_TYPE.get(lvl, "P3"), "min_baraj": min_baraj}
+
+    # 6. dept_by_edu (YALNIZCA role_text üzerinden — kurum adı ASLA sızmaz!)
+    dept_by_edu: Dict[str, List[str]] = {}
+    all_specific_depts: List[str] = []
+    for lvl in edus:
+        if lvl == "ilkogretim":
+            dept_by_edu[lvl] = []
+            continue
+        if is_tus_dus and lvl == "lisans":
+            tus_codes: List[str] = []
+            if "dus" in title_norm or "dis hekim" in title_norm:
+                tus_codes.append("4717")
+            if "tus" in title_norm or "tip" in title_norm or not tus_codes:
+                if "4729" not in tus_codes:
+                    tus_codes.append("4729")
+            dept_by_edu[lvl] = tus_codes
+            for c in tus_codes:
+                if c not in all_specific_depts:
+                    all_specific_depts.append(c)
+            continue
+
+        if opaque:
+            dept_by_edu[lvl] = []
+            continue
+
+        raw_depts = map_text_to_osym_codes(role_dept_text, education_level=lvl, category="mezuniyet", osym_codes=codes_list)
+        specific = [c for c in raw_depts if c not in ("2001", "3001", "4001")]
+        dept_by_edu[lvl] = specific
+        for c in specific:
+            if c not in all_specific_depts:
+                all_specific_depts.append(c)
+
+    # 7. Sertifikalar (certs_required) — yalnızca role_text üzerinden
+    raw_cert_codes: List[str] = []
+    if not opaque and track != "AKADEMIK_YOK":
+        raw_cert_codes = map_text_to_osym_codes(role_dept_text, category="sertifika", osym_codes=codes_list)
+        if any(k in role_text for k in ["vhki", "veri hazirlama", "bilgisayar isletmeni"]) and "6225" not in raw_cert_codes:
+            raw_cert_codes.append("6225")
+        if "otobus sofor" in role_text and "6552" not in raw_cert_codes:
+            raw_cert_codes.append("6552")
+        elif "sofor" in role_text and "6519" not in raw_cert_codes and "6551" not in raw_cert_codes and "6552" not in raw_cert_codes:
+            raw_cert_codes.append("6519")
+        if any(k in role_text for k in ["koruma ve guvenlik", "ozel guvenlik", "guvenlik gorevlisi"]):
+            if "silahli" in role_text and "silahsiz" not in role_text:
+                if "6218" not in raw_cert_codes:
+                    raw_cert_codes.append("6218")
+            elif "6217" not in raw_cert_codes and "6218" not in raw_cert_codes:
+                raw_cert_codes.append("6217")
+        if "zabit katib" in role_text and "6506" not in raw_cert_codes:
+            raw_cert_codes.append("6506")
+        if "itfaiye" in role_text and "6551" not in raw_cert_codes:
+            raw_cert_codes.append("6551")
+
+        # Gereksiz üst-kapsanan sertifikaları temizle (örn. hem 6551 hem 6519 aynı anda istenmesin, 6551 zaten 6519'u içerir)
+        if "6218" in raw_cert_codes and "6217" in raw_cert_codes:
+            raw_cert_codes = [c for c in raw_cert_codes if c != "6217"]
+        if ("6551" in raw_cert_codes or "6552" in raw_cert_codes) and "6519" in raw_cert_codes:
+            raw_cert_codes = [c for c in raw_cert_codes if c != "6519"]
+
+    certs_required: List[Dict[str, Any]] = []
+    for cc in raw_cert_codes:
+        if cc == "6225":
+            certs_required.append({
+                "code": "6225",
+                "optional_by_transcript": True,
+                "exempt_dept_codes": list(CERT_6225_EXEMPT_DEPT_CODES),
+            })
+        else:
+            certs_required.append({
+                "code": cc,
+                "optional_by_transcript": False,
+                "exempt_dept_codes": [],
+            })
+
+    # 8. YDS çıkarımı
+    yds_min_level: Optional[str] = None
+    yds_min_score: Optional[int] = None
+    if not opaque:
+        m_yds_num = re.search(r"(?:yds|yokdil|e-yds)[^\d]{0,12}(\d{2})", role_text)
+        if m_yds_num:
+            yv = int(m_yds_num.group(1))
+            lvl_y = yds_score_to_level(yv)
+            if lvl_y:
+                yds_min_level = lvl_y
+                yds_min_score = yv
+        else:
+            dil_codes = map_text_to_osym_codes(role_text, category="dil", osym_codes=codes_list)
+            for dc, lvl_y, sc_y in [("7109", "A", 90), ("7107", "B", 80), ("7103", "C", 70), ("7101", "D", 60), ("7100", "E", 50)]:
+                if dc in dil_codes:
+                    yds_min_level = lvl_y
+                    yds_min_score = sc_y
+                    break
+    yds_obj = {
+        "required": yds_min_level is not None,
+        "min_level": yds_min_level,
+        "min_score": yds_min_score,
+    }
+
+    # 9. Yaş kuralı
+    max_age: Optional[int] = None
+    min_age: Optional[int] = None
+    if not opaque:
+        m_age = re.search(r"\b(25|27|28|30|32|35|40|45)\s*yas", role_text)
+        if m_age:
+            max_age = int(m_age.group(1))
+        elif any(k in role_text for k in ["zabita", "itfaiye", "infaz ve koruma", "ikm"]):
+            max_age = 30
+        elif any(k in title_and_role for k in ["uzman erbas", "sozlesmeli er"]):
+            max_age = 27
+        elif track == "KPSS_A_KARIYER":
+            max_age = 35
+    age_rule = {"max_age": max_age, "min_age": min_age, "basis": "jan1"}
+
+    # 10. Cinsiyet
+    gender: Optional[str] = None
+    if any(k in title_and_role for k in ["uzman erbas", "sozlesmeli er"]):
+        gender = "erkek"
+    elif not opaque:
+        has_m = any(k in role_text for k in ["sadece erkek", "erkek aday", "1101"])
+        has_f = any(k in role_text for k in ["sadece kadin", "kadin aday", "1103"])
+        if has_m and not has_f:
+            gender = "erkek"
+        elif has_f and not has_m:
+            gender = "kadin"
+
+    # 11. 4/B ve mülakat bayrakları
+    is_4b = track == "KPSS_B_4B" or ("4/b" in role_text) or ("4-b" in role_text)
+    has_interview = (
+        track in ("KPSS_A_KARIYER", "ASKERI_EMNIYET", "BILISIM_375")
+        or any(k in role_text for k in ["sozlu sinav", "mulakat", "uygulamali sinav", "zabita", "itfaiye", "infaz ve koruma", "ikm", "zabit katib"])
+    )
+
+    # 12. Güven düzeyi (high / medium / low)
+    if opaque:
+        confidence = "low"
+    elif (
+        all_specific_depts
+        or certs_required
+        or min_baraj is not None
+        or yds_obj["required"]
+        or track in ("AKADEMIK_YOK", "ASKERI_EMNIYET", "EKPSS", "KPSS_A_KARIYER", "BILISIM_375", "NON_RECRUITMENT")
+        or any(k in role_core for k in ["zabita", "itfaiye", "zabit katib", "infaz ve koruma", "muhendis", "avukat", "hemsire", "tekniker", "teknisyen", "sofor", "temizlik", "guvenlik", "buro", "destek", "vhki"])
+    ):
+        confidence = "high"
+    else:
+        confidence = "medium"
+
+    req_v2 = {
+        "track": track,
+        "institution_sector": inst_sector,
+        "confidence": confidence,
+        "is_non_recruitment": is_non_recruitment,
+        "is_tus_dus": is_tus_dus,
+        "education_allowed": edus,
+        "score_by_edu": score_by_edu,
+        "dept_by_edu": dept_by_edu,
+        "certs_required": certs_required,
+        "yds": yds_obj,
+        "age_rule": age_rule,
+        "gender": gender,
+        "is_4b": is_4b,
+        "has_interview": has_interview,
+        "cities": cities,
+        "is_nationwide": is_nationwide,
+    }
+
+    primary_score_type = score_by_edu[edus[0]]["score_type"] if edus else "P3"
+
+    return {
+        "req_v2": req_v2,
+        # Geriye uyumlu inferred_* alanları
+        "inferred_education": edus,
+        "inferred_score_type": primary_score_type,
+        "inferred_min_kpss": min_baraj,
+        "inferred_dept_codes": all_specific_depts,
+        "inferred_cert_codes": [c["code"] for c in certs_required],
+        "inferred_max_age": max_age,
+        "inferred_is_kpss_free": is_kpss_free,
+        "inferred_is_4b": is_4b,
     }
 
 
 def extract_job_requirements(job: Dict[str, Any]) -> Dict[str, Any]:
-    """
-    Mevcut jobs.json kayıtlarından ÖSYM kurallı eşleştirme için yapısal
-    gereksinimleri çıkarır (mevcut alanlara dokunmaz).
-    """
-    text = normalize_tr(
-        f"{job.get('title', '')} {job.get('position', '')} {job.get('institution', '')} "
-        f"{job.get('education_level', '')} {job.get('kpss_requirement', '')} {job.get('category', '')}"
-    )
-
-    is_kpss_free = any(
-        k in text for k in ["kpss sartsiz", "kpss'siz", "kpss aranmaz", "kura", "iskur", "surekli isci", "daimi isci"]
-    )
-    min_kpss = None
-    m_kpss = re.search(r"en az\s*(\d{2,3})|kpss[^\d]{0,14}(\d{2})", text)
-    if m_kpss:
-        val = int(m_kpss.group(1) or m_kpss.group(2))
-        if 50 <= val <= 95:
-            min_kpss = float(val)
-    elif not is_kpss_free:
-        if any(k in text for k in ["zabita", "itfaiye", "destek personeli", "guvenlik"]):
-            min_kpss = 60.0
-        elif any(k in text for k in ["4/b", "sozlesmeli", "zabit katibi", "infaz ve koruma"]):
-            min_kpss = 70.0
-        elif any(k in text for k in ["uzman yardimci", "mufettis"]):
-            min_kpss = 75.0
-
-    edus: List[str] = []
-    if any(k in text for k in ["lisans", "muhendis", "mimar", "avukat", "hekim", "uzman", "ogretim", "mufettis"]):
-        edus.append("lisans")
-    if any(k in text for k in ["onlisans", "on lisans", "tekniker", "paramedik"]):
-        edus.append("onlisans")
-    if any(k in text for k in ["ortaogretim", "lise", "teknisyen", "ilkokul", "ortaokul", "isci", "sofor", "temizlik", "ascilik", "asci"]):
-        edus.append("ortaogretim")
-    if not edus:
-        edus = ["lisans", "onlisans", "ortaogretim"] if is_kpss_free else ["lisans", "onlisans"]
-
-    if is_kpss_free:
-        score_type = "KPSS_SIZ"
-    elif "p94" in text:
-        score_type = "P94"
-    elif "p93" in text:
-        score_type = "P93"
-    elif "p3" in text:
-        score_type = "P3"
-    else:
-        score_type = EDU_TO_SCORE_TYPE.get(edus[0], "P3")
-
-    cert_codes = map_text_to_osym_codes(text, category="sertifika")
-    if any(k in text for k in ["vhki", "veri hazirlama", "bilgisayar isletmeni"]) and "6225" not in cert_codes:
-        cert_codes.append("6225")
-    if "sofor" in text and "6519" not in cert_codes:
-        cert_codes.append("6519")
-    if any(k in text for k in ["koruma ve guvenlik", "ozel guvenlik", "guvenlik gorevlisi"]) and "6217" not in cert_codes:
-        cert_codes.append("6217")
-    if "zabit katib" in text and "6506" not in cert_codes:
-        cert_codes.append("6506")
-    if "itfaiye" in text and "6551" not in cert_codes:
-        cert_codes.append("6551")
-
-    dept_codes: List[str] = []
-    for lvl in edus:
-        for dc in map_text_to_osym_codes(text, education_level=lvl, category="mezuniyet"):
-            if dc not in dept_codes and dc not in ("2001", "3001", "4001"):
-                dept_codes.append(dc)
-
-    max_age = None
-    if any(k in text for k in ["zabita", "itfaiye", "infaz ve koruma", "ikm"]):
-        max_age = 30
-    elif any(k in text for k in ["uzman yardimci", "mufettis"]):
-        max_age = 35
-
-    return {
-        "inferred_education": edus,
-        "inferred_score_type": score_type,
-        "inferred_min_kpss": min_kpss,
-        "inferred_dept_codes": dept_codes,
-        "inferred_cert_codes": cert_codes,
-        "inferred_max_age": max_age,
-        "inferred_is_kpss_free": is_kpss_free,
-        "inferred_is_4b": ("4/b" in text or "sozlesmeli" in text),
-    }
+    """Geriye uyumlu sarmalayıcı -> extract_job_requirements_v2."""
+    return extract_job_requirements_v2(job)
 
 
-def _compute_age(birth_year: Any, explicit_age: Any = None) -> Optional[int]:
-    if explicit_age not in (None, "", 0):
+def _compute_age(birth_year: Any, explicit_age: Any = None, ref_date: Optional[Any] = None) -> Optional[int]:
+    today = _today_tsi(ref_date)
+    if explicit_age not in (None, "", 0, "0"):
         try:
             a = int(explicit_age)
             if 17 <= a <= 65:
@@ -305,322 +1077,842 @@ def _compute_age(birth_year: Any, explicit_age: Any = None) -> Optional[int]:
     if birth_year:
         try:
             by = int(birth_year)
-            if 1950 <= by <= date.today().year - 16:
-                return date.today().year - by
+            if 1950 <= by <= today.year - 16:
+                return today.year - by
         except Exception:
             pass
     return None
 
 
-def _evaluate_record(
+def _compute_date_urgency(job: Dict[str, Any], today_tsi: date) -> Dict[str, Any]:
+    start_d = _parse_iso_date(job.get("application_start_date"))
+    end_d = _parse_iso_date(job.get("application_end_date"))
+    is_upcoming = bool(start_d and start_d > today_tsi)
+    days_to_end = (end_d - today_tsi).days if end_d else None
+    days_to_start = (start_d - today_tsi).days if (start_d and is_upcoming) else (0 if start_d else None)
+    is_expired = bool((end_d and end_d < today_tsi) or job.get("status") == "SÜRESİ DOLDU")
+
+    if is_upcoming:
+        urgency_bucket = "upcoming"
+    elif days_to_end is not None and 0 <= days_to_end <= 3:
+        urgency_bucket = "critical_3d"
+    elif days_to_end is not None and 4 <= days_to_end <= 7:
+        urgency_bucket = "week_7d"
+    else:
+        urgency_bucket = "normal"
+
+    return {
+        "application_start_date": start_d.isoformat() if start_d else "",
+        "application_end_date": end_d.isoformat() if end_d else "",
+        "is_upcoming": is_upcoming,
+        "is_expired": is_expired,
+        "days_to_end": days_to_end,
+        "days_to_start": days_to_start,
+        "urgency_bucket": urgency_bucket,
+    }
+
+
+def _evaluate_record_v2(
     *,
-    rec_edu_list: List[str],
-    rec_score_type: str,
-    rec_min_score: Optional[float],
-    rec_dept_codes: List[str],
-    rec_cert_codes: List[str],
-    rec_min_yds: Optional[str],
-    rec_max_age: Optional[int],
-    rec_city: str,
-    is_kpss_free: bool,
-    profile_edu: str,
-    user_score: Optional[float],
-    kpss_valid: bool,
-    user_dept_codes: set,
-    user_cert_codes: set,
+    is_active_job: bool,
+    req_v2: Dict[str, Any],
+    is_cancellation: bool,
+    is_expired: bool,
+    is_upcoming: bool,
+    rec_city_display: str,
+    profile: Dict[str, Any],
+    eff_edu: str,
+    kpss_status: Dict[str, Any],
+    user_dept_codes: Set[str],
+    user_cert_codes: Set[str],
     user_yds_level: str,
     user_age: Optional[int],
+    user_gender: str,
     pref_cities_norm: List[str],
+    wants_all_cities: bool,
 ) -> Dict[str, Any]:
-    """Tek bir ilan veya geçmiş kadroyu aday profiline karşı ÖSYM kurallarıyla değerlendirir."""
+    """Tek bir aktif ilan veya geçmiş yerleştirmeyi G1–G8 kapılarıyla değerlendirir."""
+    checks: List[Dict[str, str]] = []
     reasons: List[str] = []
     blockers: List[str] = []
-    missing_certs: List[str] = []
-    missing_dil: Optional[str] = None
+    first_blocker_category: Optional[str] = None
 
-    if profile_edu not in rec_edu_list:
-        if not (is_kpss_free and profile_edu in ("onlisans", "lisans") and "ortaogretim" in rec_edu_list):
-            return {"eligible": False, "near_miss": False, "score": 0, "probability": "Uygun Değil", "reasons": [], "missing_certs": [], "blockers": ["Öğrenim düzeyi uyumsuz"]}
+    def add_fail(gate: str, label: str, detail: str, category: str) -> None:
+        nonlocal first_blocker_category
+        checks.append({"gate": gate, "label": label, "state": "FAIL", "detail": detail})
+        blockers.append(detail)
+        if first_blocker_category is None:
+            first_blocker_category = category
 
-    generic_code = GENERIC_EDU_CODE.get(profile_edu)
-    specific_req_depts = [c for c in rec_dept_codes if c not in ("2001", "3001", "4001")]
-    has_generic = any(c in ("2001", "3001", "4001") for c in rec_dept_codes) or not rec_dept_codes
+    def add_pass(gate: str, label: str, detail: str) -> None:
+        checks.append({"gate": gate, "label": label, "state": "PASS", "detail": detail})
 
-    dept_match = False
-    if specific_req_depts:
-        common = [c for c in specific_req_depts if c in user_dept_codes]
-        if common:
-            dept_match = True
-            reasons.append(f"Bölümünüz {','.join(common)} nitelik koduyla birebir uyuşuyor")
-        elif has_generic and generic_code in user_dept_codes:
-            dept_match = True
-            reasons.append(f"Genel mezuniyet ({generic_code}) ile başvuru hakkı mevcut")
+    def add_warn(gate: str, label: str, detail: str) -> None:
+        checks.append({"gate": gate, "label": label, "state": "WARN", "detail": detail})
+
+    track = req_v2.get("track") or "KPSS_B_MERKEZI"
+    confidence = req_v2.get("confidence") or "high"
+    is_non_rec = bool(req_v2.get("is_non_recruitment")) or track == "NON_RECRUITMENT"
+    is_tus_dus = bool(req_v2.get("is_tus_dus"))
+    edu_allowed = req_v2.get("education_allowed") or ["lisans"]
+    score_by_edu = req_v2.get("score_by_edu") or {}
+    dept_by_edu = req_v2.get("dept_by_edu") or {}
+    certs_required = req_v2.get("certs_required") or []
+    yds_req = req_v2.get("yds") or {"required": False, "min_level": None, "min_score": None}
+    age_rule = req_v2.get("age_rule") or {"max_age": None, "min_age": None}
+    req_gender = req_v2.get("gender")
+    is_4b = bool(req_v2.get("is_4b"))
+    rec_cities = req_v2.get("cities") or []
+    is_nationwide = bool(req_v2.get("is_nationwide"))
+
+    # --- G1: İlan Durumu / Süre / İptal ---
+    if is_active_job:
+        if is_cancellation:
+            add_fail("G1", "İlan Durumu", "İlan iptal veya düzeltme duyurusudur", "status")
+        elif is_non_rec:
+            add_fail("G1", "İlan Durumu", "Yeni personel alım ilanı değil (sınav/sonuç/duyuru)", "status")
+        elif is_expired:
+            add_fail("G1", "Başvuru Süresi", "Başvuru süresi dolmuştur", "status")
+        elif is_upcoming:
+            add_warn("G1", "Başvuru Süresi", "Başvurular yakında başlayacaktır")
         else:
-            return {"eligible": False, "near_miss": False, "score": 0, "probability": "Uygun Değil", "reasons": [], "missing_certs": [], "blockers": ["Bölüm nitelik kodu uyuşmuyor"]}
+            add_pass("G1", "Başvuru Süresi", "İlan güncel ve başvuruya açıktır")
     else:
-        dept_match = True
+        add_pass("G1", "Referans Kayıt", "Geçmiş dönem ÖSYM/kurum atama referansı")
+
+    # --- G2: Kulvar / Sınav Rejimi ---
+    acad_level = normalize_tr(profile.get("academic_level") or "")
+    has_acad_profile = acad_level in ("yl", "yuksek lisans", "yuksek_lisans", "doktora", "docent", "profesor")
+    dis_raw = profile.get("disability_status")
+    has_disability = bool(dis_raw) and normalize_tr(dis_raw) not in ("", "yok", "none", "false", "0", "hayir")
+
+    if track == "AKADEMIK_YOK":
+        if is_tus_dus:
+            if "4729" in user_dept_codes or "4717" in user_dept_codes:
+                add_pass("G2", "Sınav Kulvarı", "TUS/DUS uzmanlık kulvarı tıp/diş mezuniyetinizle uyumlu")
+            else:
+                add_fail("G2", "Sınav Kulvarı", "TUS/DUS ilanı yalnızca Tıp veya Diş Hekimliği mezunlarına açıktır", "track")
+        else:
+            if has_acad_profile:
+                add_pass("G2", "Sınav Kulvarı", "YÖK akademik kadro profilinizle uyumlu")
+            else:
+                add_fail("G2", "Sınav Kulvarı", "Akademik kadro (YÖK/ALES) — lisansüstü/akademik profil gerektirir", "track")
+    elif track == "EKPSS":
+        if has_disability:
+            add_pass("G2", "Sınav Kulvarı", "EKPSS engelli personel kulvarı profilinizle uyumlu")
+        else:
+            add_fail("G2", "Sınav Kulvarı", "EKPSS kadrosu — yalnızca engelli personel adaylarına açıktır", "track")
+    elif track == "ASKERI_EMNIYET":
+        if profile.get("open_to_askeri") is False:
+            add_fail("G2", "Sınav Kulvarı", "Profil ayarlarınızda askeri/emniyet temin ilanları kapalı", "track")
+        else:
+            add_pass("G2", "Sınav Kulvarı", "Askeri / Emniyet personel temin kulvarı")
+    elif track == "ISKUR_4D_KURA":
+        if profile.get("open_to_iskur") is False:
+            add_fail("G2", "Sınav Kulvarı", "Profil ayarlarınızda İŞKUR / KPSS'siz kura alımları kapalı", "track")
+        else:
+            add_pass("G2", "Sınav Kulvarı", "İŞKUR 4/D Sürekli İşçi / Kura kulvarı")
+    elif track == "KPSS_B_4B":
+        if profile.get("open_to_4b") is False:
+            add_fail("G2", "Sınav Kulvarı", "Profil ayarlarınızda 4/B sözleşmeli personel ilanları kapalı", "track")
+        else:
+            add_pass("G2", "Sınav Kulvarı", "657/4-B Sözleşmeli Personel kulvarı")
+    elif track == "NON_RECRUITMENT":
+        add_fail("G2", "Sınav Kulvarı", "Alım kulvarı dışında duyuru", "track")
+    else:
+        add_pass("G2", "Sınav Kulvarı", f"{track} kulvarı profilinizle uyumlu")
+
+    # --- G3: Öğrenim Düzeyi ---
+    is_kpss_free = track == "ISKUR_4D_KURA" or all(
+        (score_by_edu.get(e) or {}).get("score_type") in ("KPSS_SIZ", "ALES_YOK", "TUS_DUS")
+        for e in edu_allowed
+    )
+    edu_ok = eff_edu in edu_allowed
+    if not edu_ok and is_kpss_free and track == "ISKUR_4D_KURA":
+        if "ilkogretim" in edu_allowed or ("ortaogretim" in edu_allowed and eff_edu in ("onlisans", "lisans")):
+            edu_ok = True
+
+    if edu_ok:
+        add_pass("G3", "Öğrenim Düzeyi", f"Tamamlanan öğrenim düzeyiniz ({eff_edu}) ilan şartıyla uyumlu")
+    else:
+        add_fail("G3", "Öğrenim Düzeyi", f"Öğrenim düzeyi uyumsuz (gerekli: {', '.join(edu_allowed)}, sizin: {eff_edu})", "education")
+
+    # --- G4: Bölüm / Nitelik Kodu (eğitim düzeyine göre) ---
+    generic_code = GENERIC_EDU_CODE.get(eff_edu)
+    rec_depts = dept_by_edu.get(eff_edu)
+    if rec_depts is None:
+        # İŞKUR kura kaydında üst öğrenimle başvuruluyorsa ortaöğretim/genel kabul
+        rec_depts = [] if is_kpss_free else (dept_by_edu.get(edu_allowed[0], []) if edu_allowed else [])
+
+    specific_depts = [c for c in rec_depts if c not in ("2001", "3001", "4001")]
+    has_generic = (not rec_depts) or any(c in ("2001", "3001", "4001") for c in rec_depts)
+
+    specific_dept_matched = False
+    if specific_depts:
+        common = [c for c in specific_depts if c in user_dept_codes]
+        if common:
+            specific_dept_matched = True
+            add_pass("G4", "Bölüm Kodu", f"Bölümünüz {','.join(common)} nitelik koduyla birebir uyuşuyor")
+            reasons.append(f"Bölümünüz {','.join(common)} nitelik koduyla birebir uyuşuyor")
+        elif has_generic and (not generic_code or generic_code in user_dept_codes):
+            add_pass("G4", "Bölüm Kodu", f"Genel mezuniyet ({generic_code or eff_edu}) kapsamında başvuru hakkı mevcut")
+            reasons.append(f"Genel mezuniyet ({generic_code or eff_edu}) ile başvuru hakkı mevcut")
+        else:
+            add_fail("G4", "Bölüm Kodu", f"Bölüm nitelik kodu uyuşmuyor (aranan: {','.join(specific_depts[:4])})", "department")
+    else:
+        add_pass("G4", "Bölüm Kodu", f"Genel mezuniyet ({generic_code or eff_edu}) kapsamında açık")
         if generic_code:
-            reasons.append(f"Tüm {profile_edu} mezunları ({generic_code}) kapsamında uygun")
+            reasons.append(f"Tüm {eff_edu} mezunları ({generic_code}) kapsamında uygun")
 
-    if rec_max_age and user_age and user_age > rec_max_age:
-        return {"eligible": False, "near_miss": False, "score": 0, "probability": "Uygun Değil", "reasons": [], "missing_certs": [], "blockers": [f"{rec_max_age} yaş sınırı aşılmış"]}
-
+    # --- G5: KPSS Durumu, Puan Türü & Yasal Baraj / Geçmiş Taban ---
+    edu_score_cfg = score_by_edu.get(eff_edu) or (score_by_edu.get(edu_allowed[0]) if edu_allowed else {}) or {}
+    rec_score_type = edu_score_cfg.get("score_type") or ("KPSS_SIZ" if is_kpss_free else EDU_TO_SCORE_TYPE.get(eff_edu, "P3"))
+    rec_min_score = edu_score_cfg.get("min_baraj")
     score_delta: Optional[float] = None
-    if is_kpss_free or rec_score_type == "KPSS_SIZ":
+
+    if is_kpss_free or rec_score_type in ("KPSS_SIZ", "ALES_YOK", "TUS_DUS"):
+        add_pass("G5", "KPSS Şartı", "KPSS B puanı gerektirmez (Kura / Doğrudan / Özel Sınav)")
         reasons.append("KPSS puanı gerektirmez (KPSS'siz / Kura / Doğrudan)")
     else:
-        if user_score is not None and not kpss_valid:
-            blockers.append("KPSS puanınızın 2 yıllık geçerlilik süresi dolmuş")
-        if rec_min_score is not None and rec_min_score > 0:
-            if user_score is None or not kpss_valid:
-                return {"eligible": False, "near_miss": False, "score": 0, "probability": "Uygun Değil", "reasons": [], "missing_certs": [], "blockers": ["Geçerli KPSS puanı gerekiyor"]}
-            score_delta = round(user_score - rec_min_score, 2)
-            if score_delta < -3.5:
-                return {"eligible": False, "near_miss": False, "score": 0, "probability": "Uygun Değil", "reasons": [], "missing_certs": [], "blockers": [f"Puan tabanın {abs(score_delta):.2f} puan altında"]}
-            if score_delta >= 2.0:
-                reasons.append(f"KPSS puanınız barajın/tabanın +{score_delta:.2f} puan üzerinde")
-            elif score_delta >= 0:
-                reasons.append(f"KPSS puanınız sınırın üzerinde (+{score_delta:.2f})")
+        u_score = kpss_status.get("user_score")
+        k_code = kpss_status.get("code")
+        if k_code == "EXPIRED":
+            add_fail("G5", "KPSS Geçerliliği", "KPSS puanınızın 2 yıllık geçerlilik süresi dolmuştur", "kpss_expired")
+        elif k_code == "MISSING" or u_score is None:
+            add_fail("G5", "KPSS Puanı", f"Geçerli {rec_score_type} KPSS puanı girilmemiş", "kpss_score")
+        elif rec_score_type in ("P3", "P93", "P94") and rec_score_type != kpss_status.get("score_type"):
+            add_fail("G5", "KPSS Puan Türü", f"İlan {rec_score_type} puanı istiyor; profiliniz {kpss_status.get('score_type')}", "kpss_score")
+        else:
+            if rec_min_score is not None and rec_min_score > 0:
+                score_delta = _round2(u_score - float(rec_min_score))
+                if is_active_job:
+                    # Aktif ilanlarda yasal baraj KESİNDİR — baraj altı ASLA geçemez!
+                    if u_score < float(rec_min_score):
+                        add_fail(
+                            "G5",
+                            "KPSS Barajı",
+                            f"KPSS puanınız ({u_score:.2f}) yasal barajın ({float(rec_min_score):.0f}) altında",
+                            "kpss_score",
+                        )
+                    elif k_code in ("EXPIRING_SOON", "ASSUMED_VALID_NO_DATE"):
+                        add_warn("G5", "KPSS Barajı", f"Barajı geçiyorsunuz (+{score_delta:.2f}); {kpss_status['label']}")
+                        reasons.append(f"KPSS puanınız yasal barajın +{score_delta:.2f} puan üzerinde")
+                    else:
+                        add_pass("G5", "KPSS Barajı", f"KPSS puanınız yasal barajın +{score_delta:.2f} puan üzerinde")
+                        reasons.append(f"KPSS puanınız yasal barajın +{score_delta:.2f} puan üzerinde")
+                else:
+                    # Geçmiş ÖSYM yerleştirmelerinde -3.5 puanlık istatistiksel WARN bandı
+                    if score_delta < SCORING_WEIGHTS_V2["historical_warn_floor"]:
+                        add_fail(
+                            "G5",
+                            "Geçmiş Taban Puan",
+                            f"Puanınız geçmiş tabanın ({float(rec_min_score):.2f}) {abs(score_delta):.2f} puan altında",
+                            "kpss_score",
+                        )
+                    elif score_delta < 0:
+                        add_warn("G5", "Geçmiş Taban Puan", f"Puanınız geçmiş tabana çok yakın ({score_delta:.2f} puan fark)")
+                        reasons.append(f"KPSS puanınız geçmiş tabana çok yakın ({score_delta:.2f} puan fark)")
+                    else:
+                        add_pass("G5", "Geçmiş Taban Puan", f"KPSS puanınız geçmiş tabanın +{score_delta:.2f} puan üzerinde")
+                        reasons.append(f"KPSS puanınız geçmiş tabanın +{score_delta:.2f} puan üzerinde")
             else:
-                reasons.append(f"KPSS puanınız tabana çok yakın ({score_delta:.2f} puan fark)")
-        elif user_score is not None and kpss_valid:
-            reasons.append(f"Geçerli {rec_score_type}: {user_score:.2f} puan mevcut")
+                if k_code == "ASSUMED_VALID_NO_DATE":
+                    add_warn("G5", "KPSS Puanı", f"Geçerli varsayılan {rec_score_type}: {u_score:.2f} (sınav tarihi eksik)")
+                elif k_code == "EXPIRING_SOON":
+                    add_warn("G5", "KPSS Puanı", f"Süresi yakında dolacak {rec_score_type}: {u_score:.2f}")
+                else:
+                    add_pass("G5", "KPSS Puanı", f"Geçerli {rec_score_type}: {u_score:.2f} puan mevcut")
+                reasons.append(f"Geçerli {rec_score_type}: {u_score:.2f} puan mevcut")
 
-    for cc in rec_cert_codes:
-        if cc not in user_cert_codes:
+    # --- G6: Yaş & Cinsiyet ---
+    max_age = age_rule.get("max_age")
+    min_age = age_rule.get("min_age")
+    g6_failed = False
+    if max_age and user_age is not None and user_age > max_age:
+        add_fail("G6", "Yaş Şartı", f"{max_age} yaş sınırı aşılmış (yaşınız: {user_age})", "age")
+        g6_failed = True
+    elif min_age and user_age is not None and user_age < min_age:
+        add_fail("G6", "Yaş Şartı", f"En az {min_age} yaş şartı sağlanmıyor (yaşınız: {user_age})", "age")
+        g6_failed = True
+
+    if req_gender in ("erkek", "kadin"):
+        if user_gender in ("erkek", "kadin") and user_gender != req_gender:
+            req_g_lbl = "Erkek" if req_gender == "erkek" else "Kadın"
+            add_fail("G6", "Cinsiyet Şartı", f"İlan yalnızca {req_g_lbl} adaylara açıktır", "gender")
+            g6_failed = True
+        elif user_gender not in ("erkek", "kadin"):
+            req_g_lbl = "Erkek" if req_gender == "erkek" else "Kadın"
+            add_warn("G6", "Cinsiyet Şartı", f"İlanda {req_g_lbl} şartı bulunuyor; profilinizde cinsiyet belirtilmedi")
+
+    if not g6_failed and not any(c["gate"] == "G6" for c in checks):
+        add_pass("G6", "Yaş & Cinsiyet", "Yaş ve cinsiyet şartlarıyla uyumlu")
+
+    # --- G7: 4/B 1 Yıllık İstifa Yasağı ---
+    emp_4b = normalize_tr(profile.get("employment_4b_status") or "")
+    if is_4b and emp_4b == "resigned_lt_1y":
+        add_fail(
+            "G7",
+            "4/B Bekleme Süresi",
+            "657/4-B sözleşmesini 1 yıldan kısa süre önce fesheden adaylar yeni 4/B kadrolarına başvuramaz",
+            "ban_4b",
+        )
+    else:
+        add_pass("G7", "4/B Durumu", "4/B sözleşmeli fesih engeli bulunmuyor")
+
+    # G1–G7 arasında herhangi bir FAIL varsa doğrudan ELIMINATED (ASLA NEAR_MISS olamaz!)
+    hard_g1_g7_failed = any(c["state"] == "FAIL" for c in checks)
+
+    # --- G8: Kazanılabilir Sertifikalar (6xxx) & YDS (71xx) ---
+    missing_certs: List[str] = []
+    missing_dil: Optional[str] = None
+    has_6225_exemption = bool(profile.get("has_6225_transcript_exemption")) or bool(
+        user_dept_codes.intersection(_CERT_6225_EXEMPT_SET)
+    )
+
+    for cert_item in certs_required:
+        cc = cert_item["code"] if isinstance(cert_item, dict) else str(cert_item)
+        if cc in user_cert_codes:
+            continue
+        if cc == "6225" and has_6225_exemption:
+            reasons.append("6225 Bilgisayar şartı bilişim bölümü / transkript muafiyeti ile karşılandı")
+            continue
+        if cc not in missing_certs:
             missing_certs.append(cc)
 
-    if rec_min_yds:
-        if YDS_LEVEL_ORDER.get(user_yds_level, 0) < YDS_LEVEL_ORDER.get(rec_min_yds, 0):
-            missing_dil = rec_min_yds
+    req_yds_level = yds_req.get("min_level") if yds_req.get("required") else None
+    if req_yds_level:
+        if YDS_LEVEL_ORDER.get(user_yds_level, 0) < YDS_LEVEL_ORDER.get(req_yds_level, 0):
+            missing_dil = req_yds_level
 
-    score = 58
-    if specific_req_depts and any(c in user_dept_codes for c in specific_req_depts):
-        score += 14
-    if is_kpss_free or rec_score_type == "KPSS_SIZ":
-        score = 72
-    elif score_delta is not None:
-        if score_delta >= 4.0:
-            score += 24
-        elif score_delta >= 1.5:
-            score += 16
-        elif score_delta >= 0:
-            score += 8
-        elif score_delta >= -1.5:
-            score -= 10
-        else:
-            score -= 22
-    elif user_score is not None and kpss_valid:
-        if user_score >= 82:
-            score += 22
-        elif user_score >= 72:
-            score += 12
-        elif user_score < 62:
-            score -= 12
+    gap_count = len(missing_certs) + (1 if missing_dil else 0)
+    if gap_count == 0:
+        add_pass("G8", "Belge & Yabancı Dil", "İstenen sertifika ve yabancı dil şartları eksiksiz")
+    else:
+        gap_parts: List[str] = []
+        if missing_certs:
+            gap_parts.append(f"Eksik belge: {', '.join(missing_certs)}")
+        if missing_dil:
+            gap_parts.append(f"Eksik dil: YDS {missing_dil} düzeyi")
+        add_fail(
+            "G8",
+            "Belge & Yabancı Dil",
+            " / ".join(gap_parts),
+            "certs" if missing_certs else "yds",
+        )
 
-    city_norm = normalize_tr(rec_city)
-    city_matched = bool(pref_cities_norm) and any(pc in city_norm for pc in pref_cities_norm)
+    # Şehir eşleşmesi
+    city_matched = False
+    if pref_cities_norm and not wants_all_cities:
+        city_matched = any(pc in rec_cities for pc in pref_cities_norm)
+        if not city_matched:
+            rec_city_norm = normalize_tr(rec_city_display)
+            city_matched = any(pc in rec_city_norm for pc in pref_cities_norm)
+
     if city_matched:
-        score += 8
-        reasons.append(f"Tercih ettiğiniz şehir/bölge ({rec_city}) ile uyumlu")
-    elif "turkiye geneli" in city_norm and pref_cities_norm:
-        score += 3
+        reasons.append(f"Tercih ettiğiniz şehir ({rec_city_display}) ile uyumlu")
 
-    score = max(15, min(98, score))
-
-    total_missing = len(missing_certs) + (1 if missing_dil else 0)
-    if total_missing == 0 and not blockers:
-        prob = "Yüksek" if score >= 75 else ("Orta" if score >= 52 else "Düşük")
+    # 1. G1–G7'den herhangi biri başarısızsa -> ELIMINATED
+    if hard_g1_g7_failed:
         return {
-            "eligible": True,
-            "near_miss": False,
-            "score": score,
-            "score_delta": score_delta,
-            "probability": prob,
-            "reasons": reasons,
-            "missing_certs": [],
-            "missing_dil": None,
-            "city_matched": city_matched,
-            "blockers": [],
-        }
-
-    if total_missing <= 2 and (score_delta is None or score_delta >= -0.5) and dept_match:
-        return {
+            "bucket": "ELIMINATED",
             "eligible": False,
-            "near_miss": True,
-            "score": max(60, score),
+            "near_miss": False,
+            "score": 0,
+            "potential_score": 0,
             "score_delta": score_delta,
-            "probability": "Kıl Payı",
-            "reasons": reasons,
+            "score_breakdown": {},
+            "band": "Uygun Değil",
+            "probability": "Uygun Değil",
+            "checks": checks,
+            "reasons": [],
+            "blockers": blockers,
+            "primary_blocker": blockers[0] if blockers else None,
+            "blocker_category": first_blocker_category,
             "missing_certs": missing_certs,
             "missing_dil": missing_dil,
             "city_matched": city_matched,
-            "blockers": blockers,
         }
 
+    # 2. Düşük güvenli (opak Resmi Gazete) aktif ilanlar -> VERIFY_GUIDE (max 55 skor)
+    if is_active_job and confidence == "low":
+        vg_score = SCORING_WEIGHTS_V2["verify_guide_base"]
+        c_bonus = 8 if city_matched else (4 if is_nationwide else 0)
+        vg_score = min(SCORING_WEIGHTS_V2["verify_guide_cap"], vg_score + c_bonus)
+        add_warn("G4", "Kılavuz Doğrulaması", "İlan başlığında kadro/bölüm ayrıntısı yer almıyor; resmi PDF kılavuz incelenmelidir")
+        return {
+            "bucket": "VERIFY_GUIDE",
+            "eligible": False,
+            "near_miss": False,
+            "score": vg_score,
+            "potential_score": vg_score,
+            "score_delta": score_delta,
+            "score_breakdown": {
+                "base": SCORING_WEIGHTS_V2["verify_guide_base"],
+                "city_bonus": c_bonus,
+                "cap": SCORING_WEIGHTS_V2["verify_guide_cap"],
+            },
+            "band": "Kılavuz İncelenmeli",
+            "probability": "Kılavuz İncelenmeli",
+            "checks": checks,
+            "reasons": ["Resmi kurum duyurusu — kadro ve nitelik kodları için resmi kılavuz PDF incelenmelidir"],
+            "blockers": [],
+            "primary_blocker": None,
+            "blocker_category": None,
+            "missing_certs": missing_certs,
+            "missing_dil": missing_dil,
+            "city_matched": city_matched,
+        }
+
+    # 3. Monotonik Toplamsal Potansiyel Skor (0–100)
+    w = SCORING_WEIGHTS_V2
+    is_kura_mode = is_kpss_free or track == "ISKUR_4D_KURA" or rec_score_type == "KPSS_SIZ"
+    base_pts = w["base_kura"] if is_kura_mode else w["base_kpss"]
+    dept_pts = w["dept_specific_bonus"] if specific_dept_matched else w["dept_generic_bonus"]
+
+    kpss_pts = 0
+    if is_kura_mode:
+        kpss_pts = w["kura_bonus"]
+    elif score_delta is not None:
+        if is_active_job:
+            kpss_pts = min(28, _js_round(10.0 + score_delta * 1.2))
+        else:
+            if score_delta >= 0:
+                kpss_pts = min(28, _js_round(10.0 + score_delta * 1.5))
+            elif score_delta >= -1.5:
+                kpss_pts = 2
+            else:
+                kpss_pts = -6
+    else:
+        u_sc = kpss_status.get("user_score")
+        if u_sc is not None:
+            kpss_pts = max(-8, min(26, _js_round((u_sc - 60.0) * 0.9)))
+
+    city_pts = w["city_exact_bonus"] if city_matched else (w["city_nationwide_bonus"] if is_nationwide else 0)
+    cert_pts = w["cert_ready_bonus"] if (certs_required and gap_count == 0) else (w["cert_none_bonus"] if not certs_required else 0)
+    conf_adj = w["medium_confidence_penalty"] if (is_active_job and confidence == "medium") else 0
+
+    potential_score = max(
+        w["min_eligible_score"],
+        min(w["max_eligible_score"], base_pts + dept_pts + kpss_pts + city_pts + cert_pts + conf_adj),
+    )
+
+    score_breakdown = {
+        "base": base_pts,
+        "dept_bonus": dept_pts,
+        "kpss_bonus": kpss_pts,
+        "city_bonus": city_pts,
+        "cert_bonus": cert_pts,
+        "confidence_adj": conf_adj,
+    }
+
+    # 4. G8 tamamsa -> ELIGIBLE
+    if gap_count == 0:
+        if is_kura_mode:
+            band = "Kura / Şans Bazlı"
+            prob = "Kura / Şans"
+        elif potential_score >= w["high_band_threshold"]:
+            band = "Yüksek Uyum"
+            prob = "Yüksek"
+        elif potential_score >= w["medium_band_threshold"]:
+            band = "Orta Uyum"
+            prob = "Orta"
+        else:
+            band = "Düşük Uyum"
+            prob = "Düşük"
+
+        return {
+            "bucket": "ELIGIBLE",
+            "eligible": True,
+            "near_miss": False,
+            "score": potential_score,
+            "potential_score": potential_score,
+            "score_delta": score_delta,
+            "score_breakdown": score_breakdown,
+            "band": band,
+            "probability": prob,
+            "checks": checks,
+            "reasons": reasons,
+            "blockers": [],
+            "primary_blocker": None,
+            "blocker_category": None,
+            "missing_certs": [],
+            "missing_dil": None,
+            "city_matched": city_matched,
+        }
+
+    # 5. G1–G7 PASS + 1 <= gap_count <= 2 -> NEAR_MISS (Kıl Payı)
+    if 1 <= gap_count <= 2 and (score_delta is None or score_delta >= -1.0):
+        nm_score = max(10, potential_score - w["near_miss_gap_penalty"] * gap_count)
+        return {
+            "bucket": "NEAR_MISS",
+            "eligible": False,
+            "near_miss": True,
+            "score": nm_score,
+            "potential_score": potential_score,
+            "score_delta": score_delta,
+            "score_breakdown": score_breakdown,
+            "band": "Kıl Payı",
+            "probability": "Kıl Payı",
+            "checks": checks,
+            "reasons": reasons,
+            "blockers": blockers,
+            "primary_blocker": blockers[0] if blockers else None,
+            "blocker_category": first_blocker_category,
+            "missing_certs": missing_certs,
+            "missing_dil": missing_dil,
+            "city_matched": city_matched,
+        }
+
+    # 6. 3+ belge/dil eksiği -> ELIMINATED
     return {
+        "bucket": "ELIMINATED",
         "eligible": False,
         "near_miss": False,
         "score": 0,
+        "potential_score": potential_score,
         "score_delta": score_delta,
+        "score_breakdown": score_breakdown,
+        "band": "Uygun Değil",
         "probability": "Uygun Değil",
+        "checks": checks,
         "reasons": [],
+        "blockers": blockers,
+        "primary_blocker": blockers[0] if blockers else None,
+        "blocker_category": first_blocker_category,
         "missing_certs": missing_certs,
         "missing_dil": missing_dil,
         "city_matched": city_matched,
-        "blockers": blockers,
     }
+
+
+def _build_historical_req_v2(hp: Dict[str, Any]) -> Dict[str, Any]:
+    edus = hp.get("education_levels") or [hp.get("education_level") or "lisans"]
+    st = hp.get("score_type") or "P3"
+    is_kura = st == "KPSS_SIZ" or hp.get("placement_type") == "iskur_kura"
+    track = "ISKUR_4D_KURA" if is_kura else ("KPSS_B_4B" if hp.get("placement_type") == "aciktan_4b" else "KPSS_B_MERKEZI")
+    score_by_edu: Dict[str, Dict[str, Any]] = {}
+    dept_by_edu: Dict[str, List[str]] = {}
+    all_depts = hp.get("required_dept_codes") or []
+
+    for e in edus:
+        score_by_edu[e] = {
+            "score_type": "KPSS_SIZ" if is_kura else EDU_TO_SCORE_TYPE.get(e, st),
+            "min_baraj": None if is_kura else hp.get("min_score"),
+        }
+        prefix = "2" if e == "ortaogretim" else ("3" if e == "onlisans" else ("4" if e == "lisans" else ""))
+        lvl_depts = [c for c in all_depts if prefix and str(c).startswith(prefix)]
+        dept_by_edu[e] = lvl_depts if lvl_depts else ([] if is_kura else list(all_depts))
+
+    certs_required = []
+    for cc in (hp.get("required_cert_codes") or []):
+        if cc == "6225":
+            certs_required.append({"code": "6225", "optional_by_transcript": True, "exempt_dept_codes": list(CERT_6225_EXEMPT_DEPT_CODES)})
+        else:
+            certs_required.append({"code": cc, "optional_by_transcript": False, "exempt_dept_codes": []})
+
+    min_yds = hp.get("min_yds_level")
+    cities, is_nw = extract_cities_from_texts(hp.get("city") or "", hp.get("institution") or "", hp.get("title") or "")
+
+    return {
+        "track": track,
+        "institution_sector": "devlet",
+        "confidence": "high",
+        "is_non_recruitment": False,
+        "is_tus_dus": False,
+        "education_allowed": edus,
+        "score_by_edu": score_by_edu,
+        "dept_by_edu": dept_by_edu,
+        "certs_required": certs_required,
+        "yds": {"required": bool(min_yds), "min_level": min_yds, "min_score": YDS_CODE_TO_SCORE.get(YDS_LEVEL_TO_CODE.get(min_yds or "", ""), None)},
+        "age_rule": {"max_age": hp.get("max_age"), "min_age": None, "basis": "jan1"},
+        "gender": None,
+        "is_4b": track == "KPSS_B_4B",
+        "has_interview": track == "KPSS_B_4B",
+        "cities": cities,
+        "is_nationwide": is_nw,
+    }
+
+
+def _resolve_user_dept_codes(profile: Dict[str, Any], eff_edu: str, osym_codes: List[Dict[str, Any]]) -> Set[str]:
+    """
+    Explicit dept_osym_codes + map_text_to_osym_codes(department_text) her zaman BİRLEŞTİRİLİR
+    (stale '4001' asla yazılan department_text'i gizleyemez!).
+    Ayrıca tamamlanan öğrenim düzeyiyle uyumsuz kodlar temizlenir.
+    """
+    code_by_id = {c["code"]: c for c in osym_codes}
+    depts: Set[str] = set()
+
+    for raw_c in (profile.get("dept_osym_codes") or []):
+        c = str(raw_c).strip()
+        if not c:
+            continue
+        info = code_by_id.get(c)
+        if info and info.get("category") == "mezuniyet":
+            if info.get("education_level") in ("tum", eff_edu):
+                depts.add(c)
+        elif eff_edu == "ortaogretim" and c.startswith("2"):
+            depts.add(c)
+        elif eff_edu == "onlisans" and c.startswith("3"):
+            depts.add(c)
+        elif eff_edu == "lisans" and c.startswith("4"):
+            depts.add(c)
+
+    if profile.get("department_text"):
+        for c in map_text_to_osym_codes(profile["department_text"], eff_edu, "mezuniyet", osym_codes):
+            depts.add(c)
+
+    if eff_edu in GENERIC_EDU_CODE:
+        depts.add(GENERIC_EDU_CODE[eff_edu])
+
+    return depts
+
+
+def _resolve_user_cert_codes(profile: Dict[str, Any], osym_codes: List[Dict[str, Any]]) -> Set[str]:
+    certs: Set[str] = {str(c).strip() for c in (profile.get("cert_osym_codes") or []) if str(c).strip()}
+    if profile.get("certificates_text"):
+        for c in map_text_to_osym_codes(profile["certificates_text"], None, "sertifika", osym_codes):
+            certs.add(c)
+    return expand_cert_implications(certs)
+
+
+_ELIM_PRIORITY: Dict[str, int] = {
+    "certs": 1,
+    "yds": 2,
+    "kpss_score": 3,
+    "kpss_expired": 4,
+    "age": 5,
+    "gender": 6,
+    "ban_4b": 7,
+    "department": 8,
+    "education": 9,
+    "track": 10,
+    "status": 11,
+}
 
 
 def evaluate_profile_matches(
     profile: Dict[str, Any],
     active_jobs: List[Dict[str, Any]],
     historical_placements: Optional[List[Dict[str, Any]]] = None,
+    osym_codes: Optional[List[Dict[str, Any]]] = None,
+    ref_date: Optional[Any] = None,
 ) -> Dict[str, Any]:
     """
-    Aday profilini aktif ilanlar + geçmiş atamalarla karşılaştırıp
-    olasılık skorlu eşleşmeleri, kıl payı fırsatları ve stratejik yol haritasını döner.
+    Aday profilini aktif ilanlar + geçmiş atamalarla v2.0 ÖSYM kurallarıyla karşılaştırır.
     """
+    codes_list = osym_codes if osym_codes is not None else OSYM_CODES
+    code_by_id = {c["code"]: c for c in codes_list}
     hist_list = historical_placements if historical_placements is not None else HISTORICAL_PLACEMENTS
+    today_tsi = _today_tsi(ref_date)
+
     eff_edu, edu_note = _effective_education(profile)
-    expected_score_type = EDU_TO_SCORE_TYPE.get(eff_edu, "P3")
+    kpss_status = compute_kpss_status(profile, eff_edu, ref_date=today_tsi)
+    expected_score_type = kpss_status["score_type"]
+    user_score = kpss_status["user_score"]
 
-    kpss_scores = profile.get("kpss_scores") or {}
-    raw_score = kpss_scores.get(expected_score_type)
-    try:
-        user_score = float(raw_score) if raw_score not in (None, "", 0) else None
-    except Exception:
-        user_score = None
-
-    validity = evaluate_kpss_validity(profile.get("kpss_exam_date"))
-    kpss_valid = bool(validity["is_valid"]) or (user_score is not None and not profile.get("kpss_exam_date"))
-
-    dept_codes = set(profile.get("dept_osym_codes") or [])
-    if not dept_codes and profile.get("department_text"):
-        dept_codes = set(map_text_to_osym_codes(profile["department_text"], eff_edu, "mezuniyet"))
-    if GENERIC_EDU_CODE.get(eff_edu):
-        dept_codes.add(GENERIC_EDU_CODE[eff_edu])
-
-    cert_codes = set(profile.get("cert_osym_codes") or [])
-    if profile.get("certificates_text"):
-        cert_codes.update(map_text_to_osym_codes(profile["certificates_text"], category="sertifika"))
-    if "6551" in cert_codes:
-        cert_codes.add("6519")
-
+    dept_codes = _resolve_user_dept_codes(profile, eff_edu, codes_list)
+    cert_codes = _resolve_user_cert_codes(profile, codes_list)
     user_yds_level = yds_score_to_level(profile.get("yds_score"))
-    user_age = _compute_age(profile.get("birth_year"), profile.get("age"))
-    pref_cities_norm = [normalize_tr(c) for c in (profile.get("preferred_cities") or []) if c]
+    user_age = _compute_age(profile.get("birth_year"), profile.get("age"), ref_date=today_tsi)
+    user_gender = normalize_tr(profile.get("gender") or "belirtilmedi")
 
-    active_matches: List[Dict[str, Any]] = []
-    near_misses: List[Dict[str, Any]] = []
-    hist_matches: List[Dict[str, Any]] = []
+    raw_pref_cities = [normalize_tr(c) for c in (profile.get("preferred_cities") or []) if c]
+    wants_all_cities = (not raw_pref_cities) or any("turkiye geneli" in c for c in raw_pref_cities)
+    pref_cities_norm: List[str] = []
+    for pc in raw_pref_cities:
+        if "turkiye geneli" in pc:
+            continue
+        mapped = CITY_ALIASES.get(pc, pc)
+        if mapped not in pref_cities_norm:
+            pref_cities_norm.append(mapped)
 
     seen_ids = set(profile.get("last_seen_job_ids") or [])
 
-    for job in active_jobs:
-        if job.get("is_cancellation") or job.get("status") == "SÜRESİ DOLDU":
-            continue
-        req = {
-            "inferred_education": job.get("inferred_education"),
-            "inferred_score_type": job.get("inferred_score_type"),
-            "inferred_min_kpss": job.get("inferred_min_kpss"),
-            "inferred_dept_codes": job.get("inferred_dept_codes"),
-            "inferred_cert_codes": job.get("inferred_cert_codes"),
-            "inferred_max_age": job.get("inferred_max_age"),
-            "inferred_is_kpss_free": job.get("inferred_is_kpss_free"),
-        }
-        if not req["inferred_education"]:
-            req = extract_job_requirements(job)
+    active_matches: List[Dict[str, Any]] = []
+    verify_guide_jobs: List[Dict[str, Any]] = []
+    near_miss_jobs: List[Dict[str, Any]] = []
+    eliminated_jobs: List[Dict[str, Any]] = []
+    hist_matches: List[Dict[str, Any]] = []
 
-        res = _evaluate_record(
-            rec_edu_list=req["inferred_education"],
-            rec_score_type=req["inferred_score_type"],
-            rec_min_score=req["inferred_min_kpss"],
-            rec_dept_codes=req["inferred_dept_codes"],
-            rec_cert_codes=req["inferred_cert_codes"],
-            rec_min_yds=None,
-            rec_max_age=req["inferred_max_age"],
-            rec_city=job.get("city") or "Türkiye Geneli",
-            is_kpss_free=bool(req["inferred_is_kpss_free"]),
-            profile_edu=eff_edu,
-            user_score=user_score,
-            kpss_valid=kpss_valid,
+    for job in (active_jobs or []):
+        req_v2 = job.get("req_v2")
+        if not isinstance(req_v2, dict) or not req_v2.get("track"):
+            extracted = extract_job_requirements_v2(job, osym_codes=codes_list)
+            req_v2 = extracted["req_v2"]
+
+        urg = _compute_date_urgency(job, today_tsi)
+        res = _evaluate_record_v2(
+            is_active_job=True,
+            req_v2=req_v2,
+            is_cancellation=bool(job.get("is_cancellation")),
+            is_expired=urg["is_expired"],
+            is_upcoming=urg["is_upcoming"],
+            rec_city_display=job.get("city") or "Türkiye Geneli",
+            profile=profile,
+            eff_edu=eff_edu,
+            kpss_status=kpss_status,
             user_dept_codes=dept_codes,
             user_cert_codes=cert_codes,
             user_yds_level=user_yds_level,
             user_age=user_age,
+            user_gender=user_gender,
             pref_cities_norm=pref_cities_norm,
+            wants_all_cities=wants_all_cities,
         )
-        if res["eligible"]:
-            active_matches.append({
-                "source_kind": "active_job",
-                "id": job.get("id"),
-                "institution": job.get("institution"),
-                "title": job.get("title"),
-                "city": job.get("city"),
-                "quota_display": job.get("quota_display"),
-                "end_date_str": job.get("end_date_str"),
-                "source_url": job.get("source_url"),
-                "is_kpss_free": bool(req["inferred_is_kpss_free"]),
-                "is_new": bool(seen_ids) and job.get("id") not in seen_ids and res["probability"] == "Yüksek",
-                **res,
-            })
-        elif res["near_miss"]:
-            near_misses.append({
-                "source_kind": "active_job",
-                "id": f"job-{job.get('id')}",
-                "institution": job.get("institution"),
-                "title": job.get("title"),
-                "city": job.get("city"),
-                "quota_display": job.get("quota_display"),
-                "period": "Güncel Aktif İlan",
-                "source_url": job.get("source_url"),
-                **res,
-            })
+
+        record_base = {
+            "source_kind": "active_job",
+            "id": job.get("id"),
+            "job_id": job.get("id"),
+            "institution": job.get("institution"),
+            "title": job.get("title"),
+            "position": job.get("position"),
+            "city": job.get("city") or "Türkiye Geneli",
+            "quota_display": job.get("quota_display"),
+            "total_positions": job.get("total_positions"),
+            "application_start_date": urg["application_start_date"],
+            "application_end_date": urg["application_end_date"],
+            "start_date_str": job.get("start_date_str") or "",
+            "end_date_str": job.get("end_date_str") or "",
+            "is_upcoming": urg["is_upcoming"],
+            "days_to_end": urg["days_to_end"],
+            "days_to_start": urg["days_to_start"],
+            "urgency_bucket": urg["urgency_bucket"],
+            "is_4b": bool(req_v2.get("is_4b")),
+            "is_kpss_free": req_v2.get("track") == "ISKUR_4D_KURA" or bool(job.get("inferred_is_kpss_free")),
+            "category": job.get("category") or "",
+            "category_slug": job.get("category_slug") or "",
+            "source_name": job.get("source_name") or "",
+            "has_pdf": bool(job.get("has_pdf")),
+            "pdf_url": job.get("pdf_url"),
+            "source_url": job.get("source_url"),
+            "track": req_v2.get("track"),
+            "institution_sector": req_v2.get("institution_sector"),
+            "confidence": req_v2.get("confidence"),
+            "is_new": bool(seen_ids) and job.get("id") not in seen_ids and res["band"] == "Yüksek Uyum",
+            **res,
+        }
+
+        bkt = res["bucket"]
+        if bkt == "ELIGIBLE":
+            active_matches.append(record_base)
+        elif bkt == "VERIFY_GUIDE":
+            verify_guide_jobs.append(record_base)
+        elif bkt == "NEAR_MISS":
+            nm_rec = dict(record_base)
+            nm_rec["id"] = f"job-{job.get('id')}"
+            nm_rec["period"] = "Güncel Aktif İlan"
+            near_miss_jobs.append(nm_rec)
+        else:
+            eliminated_jobs.append(record_base)
 
     for hp in hist_list:
-        res = _evaluate_record(
-            rec_edu_list=[hp["education_level"]],
-            rec_score_type=hp["score_type"],
-            rec_min_score=hp["min_score"],
-            rec_dept_codes=hp.get("required_dept_codes") or [],
-            rec_cert_codes=hp.get("required_cert_codes") or [],
-            rec_min_yds=hp.get("min_yds_level"),
-            rec_max_age=hp.get("max_age"),
-            rec_city=hp.get("city") or "Türkiye Geneli",
-            is_kpss_free=(hp.get("score_type") == "KPSS_SIZ"),
-            profile_edu=eff_edu,
-            user_score=user_score,
-            kpss_valid=kpss_valid,
+        hp_req_v2 = _build_historical_req_v2(hp)
+        res = _evaluate_record_v2(
+            is_active_job=False,
+            req_v2=hp_req_v2,
+            is_cancellation=False,
+            is_expired=False,
+            is_upcoming=False,
+            rec_city_display=hp.get("city") or "Türkiye Geneli",
+            profile=profile,
+            eff_edu=eff_edu,
+            kpss_status=kpss_status,
             user_dept_codes=dept_codes,
             user_cert_codes=cert_codes,
             user_yds_level=user_yds_level,
             user_age=user_age,
+            user_gender=user_gender,
             pref_cities_norm=pref_cities_norm,
+            wants_all_cities=wants_all_cities,
         )
-        if res["eligible"]:
-            hist_matches.append({"source_kind": "historical", **hp, **res})
-        elif res["near_miss"]:
-            near_misses.append({"source_kind": "historical", **hp, **res})
-
-    active_matches.sort(key=lambda x: (-x["score"], str(x.get("title", ""))))
-    hist_matches.sort(key=lambda x: (-x["score"], -(x.get("score_delta") or 0)))
-    near_misses.sort(key=lambda x: (len(x["missing_certs"]) + (1 if x.get("missing_dil") else 0), -x["score"]))
-
-    cert_counter = Counter()
-    for nm in near_misses:
-        for cc in nm.get("missing_certs", []):
-            cert_counter[cc] += 1
-    cert_impact = [
-        {
-            "code": cc,
-            "title": _CODE_BY_ID.get(cc, {}).get("title", cc),
-            "unlocked_count": cnt,
-            "weeks": _CODE_BY_ID.get(cc, {}).get("acquire_time_weeks", 4),
-            "source": _CODE_BY_ID.get(cc, {}).get("acquire_source", "Yetkili Kurum"),
+        hp_rec = {
+            "source_kind": "historical",
+            **hp,
+            "track": hp_req_v2["track"],
+            "institution_sector": "devlet",
+            "confidence": "high",
+            "is_4b": hp_req_v2["is_4b"],
+            **res,
         }
-        for cc, cnt in cert_counter.most_common(5)
-    ]
+        if res["bucket"] == "ELIGIBLE":
+            hist_matches.append(hp_rec)
+        elif res["bucket"] == "NEAR_MISS":
+            near_miss_jobs.append(hp_rec)
+
+    # Deterministik sıralamalar (Python & JS %100 aynı)
+    active_matches.sort(key=lambda x: (-x["score"], str(x.get("id") or "")))
+    verify_guide_jobs.sort(key=lambda x: (-x["score"], str(x.get("id") or "")))
+    hist_matches.sort(key=lambda x: (-x["score"], -(x.get("score_delta") or 0), str(x.get("id") or "")))
+    near_miss_jobs.sort(
+        key=lambda x: (
+            len(x.get("missing_certs") or []) + (1 if x.get("missing_dil") else 0),
+            -x["score"],
+            str(x.get("id") or ""),
+        )
+    )
+    eliminated_jobs.sort(
+        key=lambda x: (
+            _ELIM_PRIORITY.get(x.get("blocker_category") or "status", 99),
+            str(x.get("id") or ""),
+        )
+    )
+    eliminated_top = eliminated_jobs[:80]
+
+    # Birleşik Sertifika + YDS ROI özeti
+    impact_map: Dict[str, Dict[str, Any]] = {}
+    for nm in near_miss_jobs:
+        is_act = nm.get("source_kind") == "active_job"
+        for cc in (nm.get("missing_certs") or []):
+            if cc not in impact_map:
+                info = code_by_id.get(cc, {})
+                impact_map[cc] = {
+                    "code": cc,
+                    "kind": "sertifika",
+                    "title": info.get("title") or cc,
+                    "unlocked_count": 0,
+                    "active_unlocked": 0,
+                    "historical_unlocked": 0,
+                    "weeks": info.get("acquire_time_weeks") or 4,
+                    "source": info.get("acquire_source") or "Yetkili Kurum",
+                }
+            impact_map[cc]["unlocked_count"] += 1
+            if is_act:
+                impact_map[cc]["active_unlocked"] += 1
+            else:
+                impact_map[cc]["historical_unlocked"] += 1
+
+        md = nm.get("missing_dil")
+        if md:
+            dcode = YDS_LEVEL_TO_CODE.get(md, "7101")
+            if dcode not in impact_map:
+                info = code_by_id.get(dcode, {})
+                impact_map[dcode] = {
+                    "code": dcode,
+                    "kind": "dil",
+                    "title": info.get("title") or f"YDS / YÖKDİL {md} Düzeyi",
+                    "unlocked_count": 0,
+                    "active_unlocked": 0,
+                    "historical_unlocked": 0,
+                    "weeks": info.get("acquire_time_weeks") or 12,
+                    "source": info.get("acquire_source") or "ÖSYM YDS / e-YDS / YÖKDİL",
+                }
+            impact_map[dcode]["unlocked_count"] += 1
+            if is_act:
+                impact_map[dcode]["active_unlocked"] += 1
+            else:
+                impact_map[dcode]["historical_unlocked"] += 1
+
+    cert_impact = sorted(
+        impact_map.values(),
+        key=lambda x: (-x["unlocked_count"], x["weeks"], x["code"]),
+    )[:8]
+
+    urgency_summary = {"critical_3d": 0, "week_7d": 0, "upcoming": 0, "normal": 0}
+    for m in active_matches:
+        ub = m.get("urgency_bucket") or "normal"
+        if ub in urgency_summary:
+            urgency_summary[ub] += 1
 
     roadmap = build_career_roadmap(
         profile=profile,
@@ -628,10 +1920,11 @@ def evaluate_profile_matches(
         edu_note=edu_note,
         score_type=expected_score_type,
         user_score=user_score,
-        validity=validity,
+        kpss_status=kpss_status,
         active_matches=active_matches,
+        verify_guide_jobs=verify_guide_jobs,
         hist_matches=hist_matches,
-        near_misses=near_misses,
+        near_miss_jobs=near_miss_jobs,
         cert_impact=cert_impact,
     )
 
@@ -640,14 +1933,19 @@ def evaluate_profile_matches(
         "education_note": edu_note,
         "score_type": expected_score_type,
         "user_score": user_score,
-        "validity": validity,
+        "kpss_status": kpss_status,
+        "validity": kpss_status,  # Geriye uyumlu alan
         "dept_osym_codes": sorted(dept_codes),
         "cert_osym_codes": sorted(cert_codes),
         "active_matches": active_matches,
+        "verify_guide_jobs": verify_guide_jobs,
+        "near_miss_jobs": near_miss_jobs,
+        "near_misses": near_miss_jobs,  # Geriye uyumlu alan
+        "eliminated_jobs": eliminated_top,
         "new_high_matches": [m for m in active_matches if m.get("is_new")],
         "historical_matches": hist_matches,
-        "near_misses": near_misses,
         "cert_impact_summary": cert_impact,
+        "urgency_summary": urgency_summary,
         "roadmap": roadmap,
     }
 
@@ -659,13 +1957,14 @@ def build_career_roadmap(
     edu_note: Optional[str],
     score_type: str,
     user_score: Optional[float],
-    validity: Dict[str, Any],
+    kpss_status: Dict[str, Any],
     active_matches: List[Dict[str, Any]],
+    verify_guide_jobs: List[Dict[str, Any]],
     hist_matches: List[Dict[str, Any]],
-    near_misses: List[Dict[str, Any]],
+    near_miss_jobs: List[Dict[str, Any]],
     cert_impact: List[Dict[str, Any]],
 ) -> Dict[str, Any]:
-    """Adayın puan segmenti ve eksik belgelerine göre somut 30/90/180 gün yol haritası üretir."""
+    """Birleşik kpss_status okuyarak çelişkisiz 30/90/180 günlük atama yol haritası üretir."""
     immediate: List[str] = []
     medium: List[str] = []
     long_term: List[str] = []
@@ -673,7 +1972,11 @@ def build_career_roadmap(
     if edu_note:
         immediate.append(edu_note)
 
-    if user_score is None or not validity.get("is_valid"):
+    k_code = kpss_status.get("code")
+    is_usable = bool(kpss_status.get("is_usable"))
+
+    if not is_usable or user_score is None:
+        tier_code = "NO_KPSS_OR_EXPIRED"
         tier = "KPSS Puanı Yok / Süresi Dolmuş (KPSS'siz & Hazırlık Modu)"
         immediate.append(
             "Öncelikle İŞKUR Sürekli İşçi / Noter Kurası (Sağlık Bakanlığı, OGM, MEB) ve belediye şirketlerinin KPSS'siz ilanlarına başvurun."
@@ -682,43 +1985,50 @@ def build_career_roadmap(
             "Bir sonraki KPSS dönemi için (özellikle çift yıllarda Genel Bütçe alımları yoğunlaşır) haftalık deneme takvimine başlayın."
         )
     elif user_score >= 83:
+        tier_code = "HIGH_SCORE"
         tier = f"Yüksek Puan Segmenti ({score_type}: {user_score:.2f} — Doğrudan Merkezi & Uzmanlık)"
         immediate.append(
-            "ÖSYM 2026/2 ve 2027/1 merkezi atamalarında branş ve genel kadroları (4001/3001/2001) ilk sıraya yazın; aktif 4/B ilanı başvurularını paralel yürütün."
+            f"ÖSYM merkezi atamalarında branş ve genel kadroları ({GENERIC_EDU_CODE.get(eff_edu, '')}) ilk sıraya yazın; aktif 4/B ilanı başvurularını paralel yürütün."
         )
         if any(x.get("code") == "6225" for x in cert_impact):
             immediate.append("Merkezi VHKİ ve Bilgisayar İşletmeni kadrolarını açmak için 6225 Bilgisayar Sertifikası edinin (mevcut puanınızla doğrudan yerleşebilirsiniz).")
         medium.append("YDS puanınızı 70+ (C düzeyi) bandına taşıyarak KİT, uzman yardımcılığı ve sözleşmeli bilişim kadrolarındaki maaş/kadro havuzunu genişletin.")
     elif user_score >= 70:
+        tier_code = "COMPETITIVE_SCORE"
         tier = f"Sınırda / Rekabetçi Segment ({score_type}: {user_score:.2f} — Açıktan 4/B & Belgeli Avantaj)"
         immediate.append(
             "Merkezi atama tabanları 82+ seyrettiği için puanınızı asıl değerlendireceğiniz Adalet Bakanlığı (İKM/Zabıt Katibi), KYK, Sağlık/Üniversite 4/B alımlarına odaklanın."
         )
         medium.append("Mülakatsız üniversite 4/B ilanlarında ek belge şartlı (6225, 6217, 6519) kadrolarda taban puanlar 68–76 bandına düştüğü için belge portföyünüzü güçlendirin.")
     else:
+        tier_code = "SUPPORT_AND_KURA"
         tier = f"Destek & Açıktan / Kura Segmenti ({score_type}: {user_score:.2f})"
         immediate.append(
             "Merkezi atama yerine taban puanı düşük seyreden 4/B Destek Personeli, Güvenlik (6217 ÖGG), Şoför/İtfaiye (6519/6551+SRC) ve KPSS'siz İŞKUR kura ilanlarına yoğunlaşın."
         )
         medium.append("Bir yandan mevcut ek belgelerle alımlara katılırken diğer yandan sıradaki KPSS sınavıyla puanı 78+ bandına taşımayı hedefleyin.")
 
+    if k_code == "ASSUMED_VALID_NO_DATE":
+        immediate.append(
+            "Hatırlatma: KPSS sınav tarihinizi profilinize girerek 2 yıllık yasal geçerlilik geri sayımını kesinleştirin."
+        )
+    elif k_code == "EXPIRING_SOON":
+        immediate.append(
+            f"Acil Zamanlama Uyarısı: KPSS puanınızın geçerliliği {kpss_status['days_left']} gün içinde doluyor ({kpss_status['expires_on']}). Açılan tüm 4/B ve merkezi tercihlere gecikmeden başvurun."
+        )
+
     for ci in cert_impact[:2]:
         immediate.append(
             f"Kıl Payı Fırsat Önceliği: {ci['code']} ({ci['title']}) belgesini (~{ci['weeks']} hafta, {ci['source']}) alarak doğrudan +{ci['unlocked_count']} yeni kadro/fırsatı erişilebilir kılın."
         )
 
-    if validity.get("status") == "expiring_soon":
-        immediate.append(
-            f"Acil Zamanlama Uyarısı: KPSS puanınızın geçerliliği {validity['days_left']} gün içinde doluyor ({validity['expires_on']}). Açılan tüm mülakatsız 4/B ve merkezi tercihlere gecikmeden başvurun."
-        )
-
-    high_active = sum(1 for m in active_matches if m["probability"] == "Yüksek")
+    high_active = sum(1 for m in active_matches if m.get("band") == "Yüksek Uyum")
     long_term.append(
-        f"Şu an {len(active_matches)} güncel ilana ({high_active} Yüksek olasılık) ve {len(hist_matches)} geçmiş kadro referansına uygunsunuz; Kariyer Kapısı ve SGK/Belediye portallarını haftalık tarayın."
+        f"Şu an {len(active_matches)} net uygun ilana ({high_active} Yüksek Uyum), {len(verify_guide_jobs)} kılavuz inceleme duyurusuna ve {len(hist_matches)} geçmiş kadro referansına eşleştiniz."
     )
 
     fallback_recommendations: List[Dict[str, str]] = []
-    if len(active_matches) < 5 or user_score is None or user_score < 70:
+    if len(active_matches) < 5 or not is_usable or (user_score is not None and user_score < 70):
         fallback_recommendations.extend([
             {
                 "channel": "İŞKUR Sürekli İşçi & Noter Kurası",
@@ -738,6 +2048,7 @@ def build_career_roadmap(
         ])
 
     return {
+        "tier_code": tier_code,
         "tier_title": tier,
         "steps_30d": immediate,
         "steps_90d": medium or ["Sektörel ÖSYM nitelik kodlarınıza uygun 4/B kurum ilanlarını düzenli takip edin."],
@@ -745,4 +2056,81 @@ def build_career_roadmap(
         "target_channels": ["ÖSYM Merkezi Tercih", "Kariyer Kapısı (4/B)", "Üniversite 4/B İlanları", "İŞKUR Kamu / Noter Kurası"],
         "fallback_recommendations": fallback_recommendations,
         "exam_tracks": EXAM_TRACK_REGISTRY,
+    }
+
+
+def simulate_what_if(
+    profile: Dict[str, Any],
+    delta_score: float,
+    extra_cert_codes: List[str],
+    jobs: List[Dict[str, Any]],
+    placements: Optional[List[Dict[str, Any]]] = None,
+    osym_codes: Optional[List[Dict[str, Any]]] = None,
+    ref_date: Optional[Any] = None,
+) -> Dict[str, Any]:
+    """
+    'Puanım +X artsaydı veya Y belgesini alsaydım kaç yeni kadro açılırdı?' simülatörü.
+    """
+    base_res = evaluate_profile_matches(
+        profile, jobs, historical_placements=placements, osym_codes=osym_codes, ref_date=ref_date
+    )
+
+    sim_profile = dict(profile)
+    sim_scores = dict(profile.get("kpss_scores") or {})
+    st = base_res["score_type"]
+    if st in ("P3", "P93", "P94") and delta_score:
+        cur = float(sim_scores.get(st) or 0)
+        sim_scores[st] = _round2(max(0.0, min(100.0, cur + float(delta_score))))
+    sim_profile["kpss_scores"] = sim_scores
+
+    sim_certs = list(profile.get("cert_osym_codes") or [])
+    sim_yds = float(profile.get("yds_score") or 0)
+    for ec in (extra_cert_codes or []):
+        c = str(ec).strip()
+        if c in YDS_CODE_TO_SCORE:
+            if YDS_CODE_TO_SCORE[c] > sim_yds:
+                sim_yds = float(YDS_CODE_TO_SCORE[c])
+        elif c and c not in sim_certs:
+            sim_certs.append(c)
+    sim_profile["cert_osym_codes"] = sim_certs
+    if sim_yds > 0:
+        sim_profile["yds_score"] = sim_yds
+
+    sim_res = evaluate_profile_matches(
+        sim_profile, jobs, historical_placements=placements, osym_codes=osym_codes, ref_date=ref_date
+    )
+
+    base_act_ids = {m["id"] for m in base_res["active_matches"]}
+    base_hist_ids = {m["id"] for m in base_res["historical_matches"]}
+    unlocked_act = [m for m in sim_res["active_matches"] if m["id"] not in base_act_ids]
+    unlocked_hist = [m for m in sim_res["historical_matches"] if m["id"] not in base_hist_ids]
+
+    base_high = sum(1 for m in base_res["active_matches"] if m.get("band") == "Yüksek Uyum")
+    sim_high = sum(1 for m in sim_res["active_matches"] if m.get("band") == "Yüksek Uyum")
+
+    return {
+        "applied_delta_score": float(delta_score or 0),
+        "applied_extra_certs": list(extra_cert_codes or []),
+        "baseline": {
+            "active_count": len(base_res["active_matches"]),
+            "high_count": base_high,
+            "historical_count": len(base_res["historical_matches"]),
+            "near_miss_count": len(base_res["near_miss_jobs"]),
+            "verify_guide_count": len(base_res["verify_guide_jobs"]),
+        },
+        "simulated": {
+            "active_count": len(sim_res["active_matches"]),
+            "high_count": sim_high,
+            "historical_count": len(sim_res["historical_matches"]),
+            "near_miss_count": len(sim_res["near_miss_jobs"]),
+            "verify_guide_count": len(sim_res["verify_guide_jobs"]),
+        },
+        "delta": {
+            "active_diff": len(sim_res["active_matches"]) - len(base_res["active_matches"]),
+            "high_diff": sim_high - base_high,
+            "historical_diff": len(sim_res["historical_matches"]) - len(base_res["historical_matches"]),
+            "near_miss_diff": len(sim_res["near_miss_jobs"]) - len(base_res["near_miss_jobs"]),
+        },
+        "newly_unlocked_active": unlocked_act,
+        "newly_unlocked_historical": unlocked_hist,
     }
