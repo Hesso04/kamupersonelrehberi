@@ -236,16 +236,99 @@ class MetaHelper:
             return False, f"Bağlantı Hatası: {str(e)}", None
 
     @classmethod
+    def verify_public_media_url(cls, url: str, expect_prefix: str = "image/") -> bool:
+        """URL'nin gerçekten HTTP 200 ve beklenen medya Content-Type döndüğünü doğrular (404 HTML koruma)."""
+        u = str(url or "").strip()
+        if not u.startswith("http"):
+            return False
+        try:
+            r = requests.head(u, allow_redirects=True, timeout=10)
+            if r.status_code == 405:
+                r = requests.get(u, stream=True, allow_redirects=True, timeout=10)
+                r.close()
+            if r.status_code != 200:
+                return False
+            ct = (r.headers.get("content-type") or "").lower()
+            if expect_prefix and expect_prefix not in ct and "octet-stream" not in ct:
+                return False
+            return True
+        except Exception:
+            return False
+
+    @classmethod
+    def upload_via_facebook_cdn(
+        cls,
+        image_path: Path,
+        fb_token: str = "",
+        fb_page_id: str = "",
+    ) -> Tuple[Optional[str], str]:
+        """
+        Görseli Facebook Graph API'ye geçici/yayınlanmamış fotoğraf (published=false, temporary=true)
+        olarak yükleyip Meta'nın kendi scontent-*.fbcdn.net CDN bağlantısını döndürür.
+        3. parti host (Catbox/Uguu) kesintilerinden ve IP engellerinden %100 bağımsızdır.
+        """
+        if not image_path or not image_path.exists():
+            return None, "Dosya bulunamadı"
+        if image_path.suffix.lower() not in (".jpg", ".jpeg", ".png", ".webp"):
+            return None, "Sadece görseller için geçerli"
+        tok = (fb_token or os.getenv("FACEBOOK_ACCESS_TOKEN") or settings.get_dynamic("FACEBOOK_ACCESS_TOKEN") or "").strip()
+        pid = (fb_page_id or os.getenv("FACEBOOK_PAGE_ID") or settings.get_dynamic("FACEBOOK_PAGE_ID") or "").strip()
+        if not tok or not pid:
+            return None, "FB token/page_id eksik"
+        try:
+            ok_pt, page_tok, _ = cls.resolve_page_access_token(tok, pid)
+            eff_tok = page_tok if (ok_pt and page_tok) else tok
+            with open(image_path, "rb") as f:
+                r_up = requests.post(
+                    f"{cls.BASE_URL}/{pid}/photos",
+                    data={"published": "false", "temporary": "true", "access_token": eff_tok},
+                    files={"source": f},
+                    timeout=25,
+                )
+            if r_up.status_code not in (200, 201):
+                return None, f"FB temp upload HTTP {r_up.status_code}"
+            photo_id = r_up.json().get("id")
+            if not photo_id:
+                return None, "FB photo_id dönmedi"
+            r_meta = requests.get(
+                f"{cls.BASE_URL}/{photo_id}",
+                params={"fields": "images", "access_token": eff_tok},
+                timeout=15,
+            )
+            if r_meta.status_code == 200:
+                imgs = r_meta.json().get("images") or []
+                if imgs:
+                    best = max(imgs, key=lambda x: int(x.get("width") or 0) * int(x.get("height") or 0))
+                    src = str(best.get("source") or "").strip()
+                    if src.startswith("http"):
+                        logger.info(f"[Medya Köprüsü 0: Meta fbcdn] Başarılı: {src[:80]}...")
+                        return src, "Meta fbcdn (Native)"
+            return None, "FB photo CDN URL okunamadı"
+        except Exception as e:
+            logger.warning(f"[Medya Köprüsü 0: Meta fbcdn] Başarısız: {e}")
+            return None, str(e)[:120]
+
+    @classmethod
     def upload_media_multi_host(cls, media_path: Path) -> Tuple[Optional[str], str]:
         """
-        Instagram ve Facebook için yerel görsel veya MP4 videoyu çoklu sağlayıcı
-        (Catbox -> Uguu -> ImgBB -> tmpfiles) zincirinden geçirerek Meta'nın anında
-        indirebileceği direkt HTTPS URL'sine dönüştürür.
+        Instagram, Threads ve Reels için yerel görsel veya MP4 videoyu doğrulanmış çoklu
+        sağlayıcı (Meta fbcdn -> Catbox -> Litterbox -> tmpfiles -> Uguu -> ImgBB) zincirinden
+        geçirerek Meta'nın anında indirebileceği direkt HTTPS URL'sine dönüştürür.
+        Her dönen URL HTTP 200 + doğru Content-Type ile doğrulanır (HTML 404/502 engellenir).
         """
         if not media_path or not media_path.exists():
             return None, "Medya dosyası yerel diskte bulunamadı."
 
-        # Sağlayıcı 1: Catbox (Hızlı, Kalıcı, Meta Uyumlu - Hem Görsel Hem Video)
+        is_image = media_path.suffix.lower() in [".png", ".jpg", ".jpeg", ".webp"]
+        expect_ct = "image/" if is_image else "video/"
+
+        # Sağlayıcı 0 (Görseller için en güvenilir): Meta'nın kendi fbcdn.net CDN'i
+        if is_image:
+            fb_url, fb_host = cls.upload_via_facebook_cdn(media_path)
+            if fb_url and cls.verify_public_media_url(fb_url, expect_prefix="image/"):
+                return fb_url, fb_host
+
+        # Sağlayıcı 1: Catbox (Kalıcı - Hem Görsel Hem Video)
         try:
             with open(media_path, "rb") as f:
                 r = requests.post(
@@ -256,26 +339,57 @@ class MetaHelper:
                 )
                 if r.status_code == 200:
                     link = r.text.strip()
-                    if link.startswith("http"):
+                    if link.startswith("http") and cls.verify_public_media_url(link, expect_prefix=expect_ct):
                         logger.info(f"[Medya Köprüsü 1: Catbox] Başarılı: {link}")
                         return link, "Catbox CDN"
         except Exception as e:
             logger.warning(f"[Medya Köprüsü 1: Catbox] Başarısız: {e}")
 
-        # Sağlayıcı 2: Uguu.se (Yedek Hızlı Host - Hem Görsel Hem Video)
+        # Sağlayıcı 2: Litterbox (Catbox geçici 1 saatlik hızlı CDN - Hem Görsel Hem Video)
+        try:
+            with open(media_path, "rb") as f:
+                r_lb = requests.post(
+                    "https://litterbox.catbox.moe/resources/internals/api.php",
+                    data={"reqtype": "fileupload", "time": "1h"},
+                    files={"fileToUpload": f},
+                    timeout=25
+                )
+                if r_lb.status_code == 200:
+                    link_lb = r_lb.text.strip()
+                    if link_lb.startswith("http") and cls.verify_public_media_url(link_lb, expect_prefix=expect_ct):
+                        logger.info(f"[Medya Köprüsü 2: Litterbox] Başarılı: {link_lb}")
+                        return link_lb, "Litterbox CDN"
+        except Exception as lbe:
+            logger.warning(f"[Medya Köprüsü 2: Litterbox] Başarısız: {lbe}")
+
+        # Sağlayıcı 3: tmpfiles.org (Doğrudan /dl/ indirme bağlantısı - Hem Görsel Hem Video)
+        try:
+            with open(media_path, "rb") as f:
+                r_tf = requests.post("https://tmpfiles.org/api/v1/upload", files={"file": f}, timeout=25)
+                if r_tf.status_code == 200:
+                    raw_u = str((r_tf.json().get("data") or {}).get("url") or "").strip()
+                    if raw_u.startswith("http"):
+                        dl_u = raw_u.replace("http://", "https://").replace("tmpfiles.org/", "tmpfiles.org/dl/", 1)
+                        if cls.verify_public_media_url(dl_u, expect_prefix=expect_ct):
+                            logger.info(f"[Medya Köprüsü 3: tmpfiles] Başarılı: {dl_u}")
+                            return dl_u, "tmpfiles.org"
+        except Exception as tfe:
+            logger.warning(f"[Medya Köprüsü 3: tmpfiles] Başarısız: {tfe}")
+
+        # Sağlayıcı 4: Uguu.se (Yedek Hızlı Host - Hem Görsel Hem Video)
         try:
             with open(media_path, "rb") as f:
                 r_u = requests.post("https://uguu.se/upload?output=text", files={"files[]": f}, timeout=25)
                 if r_u.status_code == 200:
                     link_u = r_u.text.strip()
-                    if link_u.startswith("http"):
-                        logger.info(f"[Medya Köprüsü 2: Uguu] Başarılı: {link_u}")
+                    if link_u.startswith("http") and cls.verify_public_media_url(link_u, expect_prefix=expect_ct):
+                        logger.info(f"[Medya Köprüsü 4: Uguu] Başarılı: {link_u}")
                         return link_u, "Uguu.se"
         except Exception as ue:
-            logger.warning(f"[Medya Köprüsü 2: Uguu] Başarısız: {ue}")
+            logger.warning(f"[Medya Köprüsü 4: Uguu] Başarısız: {ue}")
 
-        # Sağlayıcı 3: ImgBB (Sadece Görseller İçin ve API Anahtarı Tanımlıysa)
-        if media_path.suffix.lower() in [".png", ".jpg", ".jpeg", ".webp"]:
+        # Sağlayıcı 5: ImgBB (Sadece Görseller İçin ve API Anahtarı Tanımlıysa)
+        if is_image:
             imgbb_key = settings.get_dynamic("IMGBB_API_KEY")
             if imgbb_key:
                 try:
@@ -288,19 +402,20 @@ class MetaHelper:
                         )
                         if r_i.status_code == 200:
                             link_i = r_i.json().get("data", {}).get("url")
-                            if link_i:
-                                logger.info(f"[Medya Köprüsü 3: ImgBB] Başarılı: {link_i}")
+                            if link_i and cls.verify_public_media_url(link_i, expect_prefix="image/"):
+                                logger.info(f"[Medya Köprüsü 5: ImgBB] Başarılı: {link_i}")
                                 return link_i, "ImgBB Cloud"
                 except Exception as ie:
-                    logger.warning(f"[Medya Köprüsü 3: ImgBB] Başarısız: {ie}")
+                    logger.warning(f"[Medya Köprüsü 5: ImgBB] Başarısız: {ie}")
 
-        # Sağlayıcı 4: Canlı Sunucu Genel URL'si (Varsa)
+        # Sağlayıcı 6: Canlı Sunucu Genel URL'si (Varsa)
         server_url = settings.get_dynamic("SERVER_PUBLIC_URL")
         if server_url:
             public_link = f"{server_url.rstrip('/')}/static/{media_path.name}"
-            return public_link, "Local Server"
+            if cls.verify_public_media_url(public_link, expect_prefix=expect_ct):
+                return public_link, "Local Server"
 
-        return None, "Hiçbir medya sağlayıcıya ulaşılamadı."
+        return None, "Hiçbir doğrulanmış medya sağlayıcıya ulaşılamadı."
 
     @classmethod
     def upload_image_multi_host(cls, image_path: Path) -> Tuple[Optional[str], str]:

@@ -833,18 +833,25 @@ def publish_due_posts(queue_id: Optional[int] = None, force: bool = False) -> bo
     # Meta CDN URL'sini IG veya Threads aktifse hazırla (FB ve TG doğrudan lokal dosyayı yükler)
     public_img_url = ""
     if want_ig or want_threads:
+        from publishers.meta_helper import MetaHelper
         try:
-            from publishers.meta_helper import MetaHelper
             up_url, up_host = MetaHelper.upload_media_multi_host(local_img)
             if up_url:
                 public_img_url = up_url
-                print(f"☁️ #{qid} Meta CDN görseli yüklendi ({up_host}): {public_img_url}")
+                print(f"☁️ #{qid} Meta CDN görseli yüklendi ({up_host}): {public_img_url[:100]}")
             else:
                 print(f"⚠️ #{qid} CDN yükleme uyarısı: {up_host}")
         except Exception as up_err:
             print(f"⚠️ #{qid} MetaHelper CDN yükleme istisnası: {up_err}")
         if not public_img_url and rel_img:
-            public_img_url = f"https://kamupersonelrehberiniz.me/{rel_img.lstrip('/')}"
+            cand_raw = f"https://raw.githubusercontent.com/Hesso04/kamupersonelrehberi/main/website/{rel_img.lstrip('/')}"
+            cand_live = f"https://kamupersonelrehberiniz.me/{rel_img.lstrip('/')}"
+            if MetaHelper.verify_public_media_url(cand_raw, expect_prefix="image/"):
+                public_img_url = cand_raw
+            elif MetaHelper.verify_public_media_url(cand_live, expect_prefix="image/"):
+                public_img_url = cand_live
+            else:
+                public_img_url = cand_live
 
     channel_results: Dict[str, Any] = {}
     errors: List[str] = []
