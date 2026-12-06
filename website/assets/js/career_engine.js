@@ -6,7 +6,7 @@
 (function (root) {
   "use strict";
 
-  var VERSION = "2.0";
+  var VERSION = "2.5";
 
   var GENERIC_EDU_CODE = { ortaogretim: "2001", onlisans: "3001", lisans: "4001" };
   var EDU_TO_SCORE_TYPE = { ilkogretim: "KPSS_SIZ", ortaogretim: "P94", onlisans: "P93", lisans: "P3" };
@@ -22,25 +22,35 @@
 
   var CERT_6225_EXEMPT_DEPT_CODES = ["2005", "3249", "4502", "4529", "4531"];
   var CERT_6225_EXEMPT_SET = new Set(CERT_6225_EXEMPT_DEPT_CODES);
+  var BILISIM_375_DEPT_CODES = ["4531", "4502", "4529", "4409", "4611", "4689"];
+  var KAYMAKAM_DEPT_CODES = ["4419", "4421", "4429", "4431", "4453", "4459", "4463"];
+  var IDARI_YARGI_DEPT_CODES = ["4419", "4421", "4431", "4453", "4459", "4463"];
+  var ADLI_YARGI_DEPT_CODES = ["4419"];
 
   var SCORING_WEIGHTS_V2 = {
-    base_kpss: 40,
-    base_kura: 42,
-    dept_specific_bonus: 18,
-    dept_generic_bonus: 6,
+    base_kpss: 42,
+    base_kura: 44,
+    dept_specific_bonus: 16,
+    dept_generic_bonus: 4,
     kura_bonus: 8,
-    city_exact_bonus: 8,
-    city_nationwide_bonus: 4,
+    city_exact_bonus: 10,
+    city_nationwide_bonus: 3,
     cert_ready_bonus: 6,
     cert_none_bonus: 2,
+    quota_high_bonus: 3,
+    quota_mid_bonus: 1,
+    interview_friction: -4,
+    kpss_a_score_cap: 64,
+    special_exam_score_cap: 62,
+    bilisim_375_score_cap: 82,
     medium_confidence_penalty: -4,
     verify_guide_cap: 55,
-    verify_guide_base: 45,
+    verify_guide_base: 44,
     near_miss_gap_penalty: 15,
     min_eligible_score: 15,
     max_eligible_score: 98,
-    high_band_threshold: 76,
-    medium_band_threshold: 55,
+    high_band_threshold: 72,
+    medium_band_threshold: 54,
     historical_warn_floor: -3.5
   };
 
@@ -275,11 +285,12 @@
     kpss_expired: 4,
     age: 5,
     gender: 6,
-    ban_4b: 7,
-    department: 8,
-    education: 9,
-    track: 10,
-    status: 11
+    city: 7,
+    ban_4b: 8,
+    department: 9,
+    education: 10,
+    track: 11,
+    status: 12
   };
 
   function round2(val) {
@@ -768,13 +779,18 @@
     var bilisimKws = ["sozlesmeli bilisim", "375 sayili", "bilisim personeli", "buyuk olcekli bilgi islem"];
     var explicitBilisim375 = hasAny(roleText, bilisimKws) || hasAny(titleNorm, bilisimKws);
 
+    var ozelSinavKws = [
+      "kaymakam aday", "kaymakamlik", "hakim ve savci", "hakim aday", "savci aday",
+      "idari yargi", "adli yargi"
+    ];
+    var explicitOzelSinav = hasAny(roleText, ozelSinavKws) || hasAny(titleNorm, ozelSinavKws);
+
     var kpssAKws = [
       "uzman yardimci", "mufettis yardimci", "mufettis", "denetci yardimci", "denetmen yardimci",
-      "kontrolor", "kaymakam aday", "hakim ve savci", "idari yargi", "adli yargi",
-      "gelir uzman yardimci", "vergi mufettis", "sayistay", "tuba uzmani", "alan uzmani",
+      "kontrolor", "gelir uzman yardimci", "vergi mufettis", "sayistay", "tuba uzmani", "alan uzmani",
       "kariyer meslek", "a grubu", "kpss p48", "kpss p4 ", "kpss p35"
     ];
-    var explicitKpssA = hasAny(roleText, kpssAKws) || hasAny(titleNorm, kpssAKws);
+    var explicitKpssA = !explicitOzelSinav && (hasAny(roleText, kpssAKws) || hasAny(titleNorm, kpssAKws));
 
     var iskurKws = [
       "surekli isci", "daimi isci", "gecici isci", "4/d", "noter kurasi", "kura ile",
@@ -792,7 +808,7 @@
     var explicit4b = hasAny(roleText, b4Kws) || hasAny(titleNorm, b4Kws);
 
     var opaque = !isNonRecruitment && !explicitAcademic && !explicitAskeri && !explicitBilisim375 &&
-      !explicitKpssA && !explicitIskur4d && !explicit4b && !isEkpss &&
+      !explicitOzelSinav && !explicitKpssA && !explicitIskur4d && !explicit4b && !isEkpss &&
       isOpaqueRoleText(scrubOrgNoiseForDept(roleCore), qualSnippet);
 
     var track = "KPSS_B_MERKEZI";
@@ -801,19 +817,22 @@
     else if (explicitAcademic) track = "AKADEMIK_YOK";
     else if (explicitAskeri) track = "ASKERI_EMNIYET";
     else if (explicitBilisim375) track = "BILISIM_375";
+    else if (explicitOzelSinav) track = "OZEL_SINAV";
     else if (explicitKpssA) track = "KPSS_A_KARIYER";
     else if (explicitIskur4d) track = "ISKUR_4D_KURA";
     else if (explicit4b) track = "KPSS_B_4B";
 
     var isKpssFree = (track === "ISKUR_4D_KURA" || track === "AKADEMIK_YOK") ||
-      hasAny(roleText, ["kpss sartsiz", "kpss'siz", "kpss aranmaz", "kura ile", "noter kurasi"]);
+      (track !== "OZEL_SINAV" && hasAny(roleText, ["kpss sartsiz", "kpss'siz", "kpss aranmaz", "kura ile", "noter kurasi"]));
     if (track === "ASKERI_EMNIYET" && (hasAny(roleText, ["uzman erbas", "sozlesmeli er"]) || hasAny(titleNorm, ["uzman erbas", "sozlesmeli er"]))) {
       isKpssFree = true;
     }
 
     var minBaraj = null;
     var mKpss = roleText.match(/(?:en az\s*(\d{2,3})\s*(?:puan|kpss)?|kpss[^\d]{0,16}(\d{2})\s*(?:puan|ve uzeri|taban)?)/);
-    if (mKpss && !isKpssFree) {
+    if (track === "OZEL_SINAV") {
+      minBaraj = null;
+    } else if (mKpss && !isKpssFree) {
       var valI = parseInt(mKpss[1] || mKpss[2], 10);
       if (valI >= 50 && valI <= 95) minBaraj = valI;
     } else if (!isKpssFree && !opaque) {
@@ -824,7 +843,7 @@
     }
 
     var edus = [];
-    if (track === "AKADEMIK_YOK" || track === "KPSS_A_KARIYER" || track === "BILISIM_375") {
+    if (track === "AKADEMIK_YOK" || track === "KPSS_A_KARIYER" || track === "OZEL_SINAV" || track === "BILISIM_375") {
       edus = ["lisans"];
     } else if (track === "ASKERI_EMNIYET") {
       if (hasAny(titleAndRole, ["uzman erbas", "sozlesmeli er"])) edus = ["ortaogretim", "onlisans", "lisans"];
@@ -855,7 +874,11 @@
 
     var scoreByEdu = {};
     edus.forEach(function (lvl) {
-      if (isKpssFree) {
+      if (track === "OZEL_SINAV") {
+        scoreByEdu[lvl] = { score_type: "OZEL_SINAV", min_baraj: null };
+      } else if (track === "KPSS_A_KARIYER") {
+        scoreByEdu[lvl] = { score_type: "KPSS_A", min_baraj: minBaraj || 70.0 };
+      } else if (isKpssFree) {
         var st = isTusDus ? "TUS_DUS" : (track === "AKADEMIK_YOK" ? "ALES_YOK" : "KPSS_SIZ");
         scoreByEdu[lvl] = { score_type: st, min_baraj: null };
       } else if (track === "EKPSS") {
@@ -888,6 +911,19 @@
       }
       var rawDepts = mapTextToOsymCodes(roleDeptText, lvl, "mezuniyet", codesList);
       var specific = rawDepts.filter(function (c) { return c !== "2001" && c !== "3001" && c !== "4001"; });
+      if (lvl === "lisans" && !specific.length) {
+        if (track === "BILISIM_375") {
+          specific = BILISIM_375_DEPT_CODES.slice();
+        } else if (track === "OZEL_SINAV") {
+          if (roleText.indexOf("kaymakam") !== -1 || titleNorm.indexOf("kaymakam") !== -1) {
+            specific = KAYMAKAM_DEPT_CODES.slice();
+          } else if (roleText.indexOf("idari yargi") !== -1 || titleNorm.indexOf("idari yargi") !== -1) {
+            specific = IDARI_YARGI_DEPT_CODES.slice();
+          } else {
+            specific = ADLI_YARGI_DEPT_CODES.slice();
+          }
+        }
+      }
       deptByEdu[lvl] = specific;
       specific.forEach(function (c) { if (allSpecificDepts.indexOf(c) === -1) allSpecificDepts.push(c); });
     });
@@ -960,7 +996,7 @@
       if (mAge) maxAge = parseInt(mAge[1], 10);
       else if (hasAny(roleText, ["zabita", "itfaiye", "infaz ve koruma", "ikm"])) maxAge = 30;
       else if (hasAny(titleAndRole, ["uzman erbas", "sozlesmeli er"])) maxAge = 27;
-      else if (track === "KPSS_A_KARIYER") maxAge = 35;
+      else if (track === "KPSS_A_KARIYER" || track === "OZEL_SINAV") maxAge = 35;
     }
     var ageRule = { max_age: maxAge, min_age: minAge, basis: "jan1" };
 
@@ -975,7 +1011,7 @@
     }
 
     var is4b = track === "KPSS_B_4B" || roleText.indexOf("4/b") !== -1 || roleText.indexOf("4-b") !== -1;
-    var hasInterview = (track === "KPSS_A_KARIYER" || track === "ASKERI_EMNIYET" || track === "BILISIM_375") ||
+    var hasInterview = (track === "KPSS_A_KARIYER" || track === "OZEL_SINAV" || track === "ASKERI_EMNIYET" || track === "BILISIM_375") ||
       hasAny(roleText, ["sozlu sinav", "mulakat", "uygulamali sinav", "zabita", "itfaiye", "infaz ve koruma", "ikm", "zabit katib"]);
 
     var confidence = "medium";
@@ -986,18 +1022,20 @@
       certsRequired.length > 0 ||
       minBaraj !== null ||
       ydsObj.required ||
-      ["AKADEMIK_YOK", "ASKERI_EMNIYET", "EKPSS", "KPSS_A_KARIYER", "BILISIM_375", "NON_RECRUITMENT"].indexOf(track) !== -1 ||
+      ["AKADEMIK_YOK", "ASKERI_EMNIYET", "EKPSS", "KPSS_A_KARIYER", "OZEL_SINAV", "BILISIM_375", "NON_RECRUITMENT"].indexOf(track) !== -1 ||
       hasAny(roleCore, ["zabita", "itfaiye", "zabit katib", "infaz ve koruma", "muhendis", "avukat", "hemsire", "tekniker", "teknisyen", "sofor", "temizlik", "guvenlik", "buro", "destek", "vhki"])
     ) {
       confidence = "high";
     }
 
+    var isPilot = hasAny(titleAndRole, ["sozlesmeli pilot", "pilot (ucak)", "pilot (helikopter)"]);
     var reqV2 = {
       track: track,
       institution_sector: instSector,
       confidence: confidence,
       is_non_recruitment: isNonRecruitment,
       is_tus_dus: isTusDus,
+      is_pilot: isPilot,
       education_allowed: edus,
       score_by_edu: scoreByEdu,
       dept_by_edu: deptByEdu,
@@ -1147,6 +1185,8 @@
     } else if (track === "ASKERI_EMNIYET") {
       if (profile.open_to_askeri === false) {
         addFail("G2", "Sınav Kulvarı", "Profil ayarlarınızda askeri/emniyet temin ilanları kapalı", "track");
+      } else if (reqV2.is_pilot) {
+        addWarn("G2", "Sınav Kulvarı", "Sözleşmeli Pilot temini — SHGM uçuş/pilot lisansı ve özel sağlık şartı aranır");
       } else {
         addPass("G2", "Sınav Kulvarı", "Askeri / Emniyet personel temin kulvarı");
       }
@@ -1162,10 +1202,39 @@
       } else {
         addPass("G2", "Sınav Kulvarı", "657/4-B Sözleşmeli Personel kulvarı");
       }
+    } else if (track === "KPSS_A_KARIYER") {
+      if (profile.open_to_kpss_a === false) {
+        addFail("G2", "Sınav Kulvarı", "Ayarlarınızda KPSS A & Özel Yarışma Sınavı ilanları kapalı", "track");
+      } else {
+        addWarn("G2", "Sınav Kulvarı", "KPSS A Grubu kariyer meslek (P4/P14/P48 vb. + Kurum Yazılı/Sözlü Sınavı)");
+      }
+    } else if (track === "OZEL_SINAV") {
+      if (profile.open_to_kpss_a === false) {
+        addFail("G2", "Sınav Kulvarı", "Ayarlarınızda KPSS A & Özel Yarışma Sınavı ilanları kapalı", "track");
+      } else {
+        addWarn("G2", "Sınav Kulvarı", "ÖSYM Özel Yarışma Sınavı (Kaymakamlık / Yargı — KPSS B ile atama yapılmaz)");
+      }
+    } else if (track === "BILISIM_375") {
+      addWarn("G2", "Sınav Kulvarı", "375 KHK Sözleşmeli Bilişim (%70 KPSS P3 + %30 YDS ve 3–5 yıl mesleki tecrübe aranır)");
     } else if (track === "NON_RECRUITMENT") {
       addFail("G2", "Sınav Kulvarı", "Alım kulvarı dışında duyuru", "track");
     } else {
       addPass("G2", "Sınav Kulvarı", track + " kulvarı profilinizle uyumlu");
+    }
+
+    // Şehir eşleşmesi (G2 esnek şehir katılığı + skor bonusu için erken hesap)
+    var cityMatched = false;
+    if (opts.prefCitiesNorm.length && !opts.wantsAllCities) {
+      cityMatched = opts.prefCitiesNorm.some(function (pc) { return recCities.indexOf(pc) !== -1; });
+      if (!cityMatched) {
+        var recCityNorm = normalizeTr(opts.recCityDisplay);
+        cityMatched = opts.prefCitiesNorm.some(function (pc) { return recCityNorm.indexOf(pc) !== -1; });
+      }
+    }
+    if (opts.isActiveJob && profile.strict_city_only === true && opts.prefCitiesNorm.length && !opts.wantsAllCities) {
+      if (!isNationwide && !cityMatched) {
+        addFail("G2", "Şehir Tercihi", "Yalnızca seçili iller filtresi aktif (ilan ili: " + opts.recCityDisplay + ")", "city");
+      }
     }
 
     // --- G3: Öğrenim Düzeyi ---
@@ -1220,12 +1289,16 @@
     var recMinScore = eduScoreCfg.min_baraj;
     var scoreDelta = null;
 
-    if (isKpssFree || recScoreType === "KPSS_SIZ" || recScoreType === "ALES_YOK" || recScoreType === "TUS_DUS") {
+    if (track === "OZEL_SINAV" || recScoreType === "OZEL_SINAV") {
+      addWarn("G5", "Özel Yarışma Sınavı", "KPSS B puanı yerine ÖSYM / kurum özel yarışma sınavı puanı ile alım yapılır");
+      reasons.push("Özel yarışma sınavı (KPSS B puanı yerine kendi sınavı geçerlidir)");
+    } else if (isKpssFree || recScoreType === "KPSS_SIZ" || recScoreType === "ALES_YOK" || recScoreType === "TUS_DUS") {
       addPass("G5", "KPSS Şartı", "KPSS B puanı gerektirmez (Kura / Doğrudan / Özel Sınav)");
       reasons.push("KPSS puanı gerektirmez (KPSS'siz / Kura / Doğrudan)");
     } else {
       var uScore = kpssStatus.user_score;
       var kCode = kpssStatus.code;
+      var isKpssATrack = track === "KPSS_A_KARIYER" || recScoreType === "KPSS_A";
       if (kCode === "EXPIRED") {
         addFail("G5", "KPSS Geçerliliği", "KPSS puanınızın 2 yıllık geçerlilik süresi dolmuştur", "kpss_expired");
       } else if (kCode === "MISSING" || uScore === null) {
@@ -1239,6 +1312,9 @@
           if (opts.isActiveJob) {
             if (uScore < minF) {
               addFail("G5", "KPSS Barajı", "KPSS puanınız (" + uScore.toFixed(2) + ") yasal barajın (" + minF.toFixed(0) + ") altında", "kpss_score");
+            } else if (isKpssATrack) {
+              addWarn("G5", "KPSS A Puan Türü", "İlan KPSS A (P4/P14/P48 vb.) + kurum sınavı ister; P3 puanınız (" + uScore.toFixed(2) + ") ön referans alınmıştır");
+              reasons.push("KPSS A kariyer sınavı (P3 ön referans: +" + scoreDelta.toFixed(2) + ")");
             } else if (kCode === "EXPIRING_SOON" || kCode === "ASSUMED_VALID_NO_DATE") {
               addWarn("G5", "KPSS Barajı", "Barajı geçiyorsunuz (+" + scoreDelta.toFixed(2) + "); " + kpssStatus.label);
               reasons.push("KPSS puanınız yasal barajın +" + scoreDelta.toFixed(2) + " puan üzerinde");
@@ -1258,7 +1334,9 @@
             }
           }
         } else {
-          if (kCode === "ASSUMED_VALID_NO_DATE") {
+          if (isKpssATrack) {
+            addWarn("G5", "KPSS A Puan Türü", "İlan KPSS A puan türü + kurum sınavı ister; P3 puanınız (" + uScore.toFixed(2) + ") ön referans alınmıştır");
+          } else if (kCode === "ASSUMED_VALID_NO_DATE") {
             addWarn("G5", "KPSS Puanı", "Geçerli varsayılan " + recScoreType + ": " + uScore.toFixed(2) + " (sınav tarihi eksik)");
           } else if (kCode === "EXPIRING_SOON") {
             addWarn("G5", "KPSS Puanı", "Süresi yakında dolacak " + recScoreType + ": " + uScore.toFixed(2));
@@ -1338,15 +1416,6 @@
       addFail("G8", "Belge & Yabancı Dil", gapParts.join(" / "), missingCerts.length ? "certs" : "yds");
     }
 
-    // Şehir eşleşmesi
-    var cityMatched = false;
-    if (opts.prefCitiesNorm.length && !opts.wantsAllCities) {
-      cityMatched = opts.prefCitiesNorm.some(function (pc) { return recCities.indexOf(pc) !== -1; });
-      if (!cityMatched) {
-        var recCityNorm = normalizeTr(opts.recCityDisplay);
-        cityMatched = opts.prefCitiesNorm.some(function (pc) { return recCityNorm.indexOf(pc) !== -1; });
-      }
-    }
     if (cityMatched) reasons.push("Tercih ettiğiniz şehir (" + opts.recCityDisplay + ") ile uyumlu");
 
     // 1. G1-G7 FAIL -> ELIMINATED
@@ -1399,14 +1468,16 @@
       };
     }
 
-    // 3. Monotonik toplamsal skor
+    // 3. Monotonik toplamsal skor + kulvar tavanları
     var w = SCORING_WEIGHTS_V2;
-    var isKuraMode = isKpssFree || track === "ISKUR_4D_KURA" || recScoreType === "KPSS_SIZ";
+    var isKuraMode = (track === "ISKUR_4D_KURA") || (track !== "OZEL_SINAV" && (isKpssFree || recScoreType === "KPSS_SIZ"));
     var basePts = isKuraMode ? w.base_kura : w.base_kpss;
     var deptPts = specificDeptMatched ? w.dept_specific_bonus : w.dept_generic_bonus;
 
     var kpssPts = 0;
-    if (isKuraMode) {
+    if (track === "OZEL_SINAV") {
+      kpssPts = 8;
+    } else if (isKuraMode) {
       kpssPts = w.kura_bonus;
     } else if (scoreDelta !== null) {
       if (opts.isActiveJob) {
@@ -1422,11 +1493,21 @@
 
     var cityPts = cityMatched ? w.city_exact_bonus : (isNationwide ? w.city_nationwide_bonus : 0);
     var certPts = (certsRequired.length && gapCount === 0) ? w.cert_ready_bonus : (!certsRequired.length ? w.cert_none_bonus : 0);
+    var quotaVal = Number(opts.quotaVal || 0);
+    var quotaPts = quotaVal >= 50 ? w.quota_high_bonus : (quotaVal >= 10 ? w.quota_mid_bonus : 0);
+    var interviewAdj = (opts.isActiveJob && reqV2.has_interview && (track === "KPSS_B_4B" || track === "KPSS_B_MERKEZI")) ? w.interview_friction : 0;
     var confAdj = (opts.isActiveJob && confidence === "medium") ? w.medium_confidence_penalty : 0;
+
+    var rawScore = basePts + deptPts + kpssPts + cityPts + certPts + quotaPts + interviewAdj + confAdj;
+    var trackCap = w.max_eligible_score;
+    if (track === "OZEL_SINAV") trackCap = w.special_exam_score_cap;
+    else if (track === "KPSS_A_KARIYER") trackCap = w.kpss_a_score_cap;
+    else if (track === "BILISIM_375") trackCap = w.bilisim_375_score_cap;
+    else if (reqV2.is_pilot) trackCap = 60;
 
     var potentialScore = Math.max(
       w.min_eligible_score,
-      Math.min(w.max_eligible_score, basePts + deptPts + kpssPts + cityPts + certPts + confAdj)
+      Math.min(trackCap, rawScore)
     );
 
     var scoreBreakdown = {
@@ -1435,7 +1516,10 @@
       kpss_bonus: kpssPts,
       city_bonus: cityPts,
       cert_bonus: certPts,
-      confidence_adj: confAdj
+      quota_bonus: quotaPts,
+      interview_adj: interviewAdj,
+      confidence_adj: confAdj,
+      track_cap: trackCap < w.max_eligible_score ? trackCap : null
     };
 
     // 4. ELIGIBLE
@@ -1444,6 +1528,12 @@
       if (isKuraMode) {
         band = "Kura / Şans Bazlı";
         prob = "Kura / Şans";
+      } else if (track === "OZEL_SINAV") {
+        band = "Özel Yarışma Sınavı";
+        prob = "Özel Sınav";
+      } else if (track === "KPSS_A_KARIYER") {
+        band = "KPSS A / Özel Sınav";
+        prob = "KPSS A";
       } else if (potentialScore >= w.high_band_threshold) {
         band = "Yüksek Uyum";
         prob = "Yüksek";
@@ -1738,6 +1828,7 @@
         : extractJobRequirementsV2(job || {}, codesList).req_v2;
 
       var urg = computeDateUrgency(job || {}, todayUtc);
+      var quotaExactVal = job.is_exact_quota ? parseInt(job.total_positions || 0, 10) : 0;
       var res = evaluateRecordV2({
         isActiveJob: true,
         reqV2: reqV2,
@@ -1754,7 +1845,8 @@
         userAge: userAge,
         userGender: userGender,
         prefCitiesNorm: prefCitiesNorm,
-        wantsAllCities: wantsAllCities
+        wantsAllCities: wantsAllCities,
+        quotaVal: quotaExactVal
       });
 
       var recBase = Object.assign({
@@ -1776,7 +1868,8 @@
         days_to_start: urg.days_to_start,
         urgency_bucket: urg.urgency_bucket,
         is_4b: Boolean(reqV2.is_4b),
-        is_kpss_free: reqV2.track === "ISKUR_4D_KURA" || Boolean(job.inferred_is_kpss_free),
+        is_kpss_free: reqV2.track === "ISKUR_4D_KURA" || (reqV2.track !== "OZEL_SINAV" && Boolean(job.inferred_is_kpss_free)),
+        has_interview: Boolean(reqV2.has_interview),
         category: job.category || "",
         category_slug: job.category_slug || "",
         source_name: job.source_name || "",
@@ -1901,9 +1994,15 @@
     }).slice(0, 8);
 
     var urgencySummary = { critical_3d: 0, week_7d: 0, upcoming: 0, normal: 0 };
+    var trackSummary = { kpss_b: 0, special_exam: 0, kura: 0, other: 0 };
     activeMatches.forEach(function (m) {
       var ub = m.urgency_bucket || "normal";
       if (urgencySummary[ub] !== undefined) urgencySummary[ub] += 1;
+      var tr = m.track || "";
+      if (tr === "KPSS_A_KARIYER" || tr === "OZEL_SINAV") trackSummary.special_exam += 1;
+      else if (tr === "ISKUR_4D_KURA" || m.is_kpss_free) trackSummary.kura += 1;
+      else if (tr === "KPSS_B_MERKEZI" || tr === "KPSS_B_4B" || tr === "BILISIM_375") trackSummary.kpss_b += 1;
+      else trackSummary.other += 1;
     });
 
     var roadmap = buildRoadmap({
@@ -1937,6 +2036,7 @@
       historical_matches: histMatches,
       cert_impact_summary: certImpact,
       urgency_summary: urgencySummary,
+      track_summary: trackSummary,
       roadmap: roadmap
     };
   }

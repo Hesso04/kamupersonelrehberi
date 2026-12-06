@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/portal.css?v=8.5.0">
-  <link rel="stylesheet" href="/assets/css/career-robot.css?v=4.0.0">
+  <link rel="stylesheet" href="/assets/css/career-robot.css?v=4.5.0">
 
   <script>
     (function(){
@@ -56,7 +56,10 @@
           </div>
         </a>
         <div class="header-right-tools">
-          <a href="https://t.me/kamupersonelrehberi" target="_blank" rel="noopener noreferrer" class="header-tg-btn" title="Telegram İlan Kanalı"><span>Telegram</span></a>
+          <a href="https://t.me/kamupersonelrehberi" target="_blank" rel="noopener noreferrer" class="header-tg-btn" title="Telegram İlan Kanalı" aria-label="Telegram İlan Kanalı">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .37z"/></svg>
+            <span>Telegram</span>
+          </a>
           <button type="button" class="icon-tool-btn" id="theme-toggle-btn" aria-label="Temayı Değiştir" title="Tema Değiştir"></button>
         </div>
       </div>
@@ -87,28 +90,39 @@
           <div class="cmd-profile-summary" id="cmd-profile-summary">ÖSYM 2026 Nitelik Kodu &amp; KPSS Karar Destek Sistemi</div>
         </div>
         <div class="cmd-actions">
+          <select id="cmd-persona-sel" class="robot-select cmd-persona-sel" style="display:none;" aria-label="Hızlı Senaryo Değiştir" onchange="onCmdPersonaChange(this.value)">
+            <option value="">Senaryo Dene</option>
+            <option value="lisans_iibf">Lisans İİBF • P3 82.4</option>
+            <option value="onlisans_buro">Ön Lisans Büro • P93 78.5</option>
+            <option value="saglik_hemsire">Hemşirelik • P3 76.2</option>
+            <option value="lise_kura">Lise / KPSS'siz Kura</option>
+            <option value="__wizard__">↻ Sihirbazı Baştan Aç</option>
+          </select>
           <button type="button" class="btn-robot-secondary btn-cmd" id="cmd-edit-profile-btn" style="display:none;" onclick="openProfileModal()">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
-            <span>Profili Düzenle</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+            <span>Tüm Profil</span>
           </button>
           <button type="button" class="btn-robot-secondary btn-cmd" id="cmd-shortlist-btn" style="display:none;" onclick="openShortlistModal('list')">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-            <span>Tercih Sepeti</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <span>Sepet</span>
             <span class="cmd-count-pill" id="cmd-shortlist-count">0</span>
           </button>
-          <button type="button" class="btn-robot-secondary btn-cmd" id="cmd-print-btn" style="display:none;" onclick="robotPrintReport()">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-            <span>PDF Rapor</span>
+          <button type="button" class="btn-robot-secondary btn-cmd" id="cmd-print-btn" style="display:none;" onclick="robotPrintReport()" title="PDF Kariyer Raporu Yazdır">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            <span>PDF</span>
           </button>
-          <button type="button" class="btn-robot-primary btn-cmd" id="robot-login-cta" style="display:none;" onclick="openAuthModal('login')">Buluta Kaydet / Giriş Yap</button>
-          <button type="button" class="btn-robot-secondary btn-cmd" id="robot-logout-btn" style="display:none;" onclick="robotLogout()">Çıkış Yap</button>
+          <button type="button" class="btn-robot-primary btn-cmd" id="robot-login-cta" style="display:none;" onclick="openAuthModal('login')">Buluta Kaydet</button>
+          <button type="button" class="btn-robot-secondary btn-cmd" id="robot-logout-btn" style="display:none;" onclick="robotLogout()">Çıkış</button>
         </div>
       </section>
 
-      <!-- SİSTEM BİLDİRİM ŞERİTLERİ -->
-      <div id="patron-preview-banner" class="sys-banner sys-banner-warn" style="display:none;" role="status">
-        <span><strong>Yönetici Önizleme Modu:</strong> Atama Robotu şu an ziyaretçilere <strong>PASİF</strong> durumdadır; yalnızca siz yönetici oturumuyla görüntülüyorsunuz.</span>
-        <a href="/patron/" class="btn-robot-secondary btn-sm">Patron Paneline Dön</a>
+      <!-- SİSTEM BİLDİRİM ŞERİTLERİ (İNCE & KAPATILABİLİR) -->
+      <div id="patron-preview-banner" class="sys-banner sys-banner-warn sys-banner-slim" style="display:none;" role="status">
+        <span><strong>Önizleme Modu:</strong> Robot ziyaretçilere PASİF; yalnızca yönetici oturumuyla görünür.</span>
+        <div class="sys-banner-actions">
+          <a href="/patron/" class="btn-robot-secondary btn-xs">Patron Paneli</a>
+          <button type="button" class="banner-dismiss-btn" aria-label="Şeridi gizle" onclick="dismissBanner('patron-preview-banner')">&times;</button>
+        </div>
       </div>
 
       <div id="cloud-sync-error-banner" class="sys-banner sys-banner-err" style="display:none;" role="alert">
@@ -243,39 +257,56 @@
 
       <!-- 2. PROFESYONEL 5 SEKMELİ KARİYER DANIŞMANI PANELİ -->
       <section id="robot-dashboard-view" style="display:none;">
-        <div class="guest-convert-banner" id="guest-convert-banner" style="display:none;">
-          <div><strong>Yerel Modda Çalışıyorsun:</strong> Profilini, 30 slotlu Tercih Sepetini ve evrak listeni farklı cihazlardan erişmek için ücretsiz buluta bağla.</div>
-          <button type="button" class="btn-robot-primary btn-sm" onclick="openAuthModal('signup')">1 Tıkla Buluta Kaydet →</button>
+        <div class="guest-convert-banner sys-banner-slim" id="guest-convert-banner" style="display:none;">
+          <span><strong>Yerel Mod:</strong> Profilini ve Tercih Sepetini tüm cihazlarda saklamak için ücretsiz buluta bağla.</span>
+          <div class="sys-banner-actions">
+            <button type="button" class="btn-robot-primary btn-xs" onclick="openAuthModal('signup')">Buluta Kaydet</button>
+            <button type="button" class="banner-dismiss-btn" aria-label="Şeridi gizle" onclick="dismissBanner('guest-convert-banner')">&times;</button>
+          </div>
         </div>
 
-        <div class="new-match-alert" id="new-match-alert" style="display:none;" role="status">
-          <div>Profilinizle yüksek oranda eşleşen <strong id="new-match-count">0</strong> yeni güncel kamu ilanı sisteme eklendi.</div>
-          <button type="button" class="btn-robot-secondary btn-sm" onclick="acknowledgeNewMatches()">İnceledim</button>
+        <div class="new-match-alert sys-banner-slim" id="new-match-alert" style="display:none;" role="status">
+          <span>Profilinizle yüksek uyumlu <strong id="new-match-count">0</strong> yeni kamu ilanı eklendi.</span>
+          <button type="button" class="btn-robot-secondary btn-xs" onclick="acknowledgeNewMatches()">İnceledim</button>
         </div>
 
-        <!-- 4 TIKLANABİLİR KPI KARTI -->
+        <!-- İNCE 4'LÜ METRİK ŞERİDİ -->
         <div class="kpi-grid-4">
           <button type="button" class="kpi-box kpi-clickable" onclick="kpiJumpToMatches('all')">
-            <div class="kpi-lbl">Uygun Aktif İlan</div>
-            <div class="kpi-val" id="kpi-active-cnt">0</div>
+            <div class="kpi-top-row"><span class="kpi-lbl">Uygun Aktif</span><span class="kpi-val" id="kpi-active-cnt">0</span></div>
             <div class="kpi-sub" id="kpi-active-sub">-</div>
           </button>
           <button type="button" class="kpi-box kpi-clickable" onclick="kpiJumpToMatches('urgent')">
-            <div class="kpi-lbl">Acil &amp; Yakında</div>
-            <div class="kpi-val" id="kpi-urgent-cnt">0</div>
+            <div class="kpi-top-row"><span class="kpi-lbl">Acil &amp; Yakında</span><span class="kpi-val" id="kpi-urgent-cnt">0</span></div>
             <div class="kpi-sub" id="kpi-urgent-sub">-</div>
           </button>
           <button type="button" class="kpi-box kpi-clickable" onclick="robotSwitchTab('tab-nearmiss')">
-            <div class="kpi-lbl">Kıl Payı (+Belge)</div>
-            <div class="kpi-val" id="kpi-near-cnt">0</div>
-            <div class="kpi-sub" id="kpi-near-sub">1–2 belge/dil ile açılabilir</div>
+            <div class="kpi-top-row"><span class="kpi-lbl">Kıl Payı</span><span class="kpi-val" id="kpi-near-cnt">0</span></div>
+            <div class="kpi-sub" id="kpi-near-sub">1–2 belge ile açılabilir</div>
           </button>
           <button type="button" class="kpi-box kpi-clickable" onclick="openShortlistModal('list')">
-            <div class="kpi-lbl">Tercih Sepetim</div>
-            <div class="kpi-val" id="kpi-shortlist-cnt">0</div>
-            <div class="kpi-sub" id="kpi-shortlist-sub">30 slot • Karşılaştır &amp; Evrak</div>
+            <div class="kpi-top-row"><span class="kpi-lbl">Tercih Sepeti</span><span class="kpi-val" id="kpi-shortlist-cnt">0</span></div>
+            <div class="kpi-sub" id="kpi-shortlist-sub">0/30 slot • Karşılaştır</div>
           </button>
         </div>
+
+        <!-- CANLI ESNEK KARİYER TEZGAHI (SATIR-İÇİ HIZLI AYARLAR) -->
+        <section class="workbench-shell" id="live-workbench" aria-label="Hızlı Esneklik ve Filtre Tezgahı">
+          <div class="wb-bar" id="wb-toggle-bar">
+            <div class="wb-bar-summary">
+              <span class="wb-bar-pill">⚡ Hızlı Ayarlar</span>
+              <span class="wb-bar-text" id="wb-summary-text">Öğrenim, puan, bölüm, il ve kulvarları anında değiştir</span>
+            </div>
+            <div class="wb-bar-right">
+              <div class="wb-mode-pills" role="group" aria-label="Eşleşme Hassasiyeti">
+                <button type="button" class="wb-mode-btn" id="wb-mode-net" onclick="wbSetMode('net')" title="Yalnızca doğrudan KPSS B / 4-B / Kura ilanları">🎯 Net Uygunlar</button>
+                <button type="button" class="wb-mode-btn" id="wb-mode-flex" onclick="wbSetMode('flex')" title="KPSS A & Özel Yarışma Sınavı dahil tüm fırsatlar">🧭 Esnek Keşif</button>
+              </div>
+              <button type="button" class="btn-robot-secondary btn-xs" id="wb-expand-btn" aria-expanded="false" aria-controls="wb-body" onclick="toggleWorkbench()">Ayarla ▾</button>
+            </div>
+          </div>
+          <div class="wb-body" id="wb-body" style="display:none;"></div>
+        </section>
 
         <!-- 5 SEKMELİ WAI-ARIA TAB BAR -->
         <div class="robot-tabs-wrap">
@@ -304,15 +335,6 @@
 
         <!-- SEKME 1: UYGUN İLANLAR -->
         <div class="tab-panel active" id="tab-matches" role="tabpanel" aria-labelledby="tab-btn-matches">
-          <!-- SON BAŞVURU ACİLİYET TAKVİMİ -->
-          <details class="urgency-calendar-box" id="urgency-calendar-details" open>
-            <summary class="urgency-calendar-head">
-              <span class="urgency-cal-title">Son Başvuru Aciliyet Takvimi</span>
-              <span class="urgency-cal-hint">Tıklayarak hızlı süz</span>
-            </summary>
-            <div class="urgency-strip-grid" id="urgency-calendar-strip"></div>
-          </details>
-
           <div class="match-toolbar">
             <div class="toolbar-search-wrap">
               <label for="match-search-inp" class="sr-only">İlanlarda ara</label>
@@ -495,19 +517,7 @@
     </div>
   </main>
 
-  <!-- SABİT ALT TERCİH SEPETİ TEPSİSİ -->
-  <aside class="shortlist-tray" id="shortlist-tray" style="display:none;" aria-label="Tercih Sepeti Hızlı Çubuğu">
-    <div class="shortlist-tray-inner">
-      <div class="shortlist-tray-info">
-        <span class="tray-star" aria-hidden="true">★</span>
-        <span>Tercih Sepeti: <strong id="tray-shortlist-count">0 / 30</strong></span>
-      </div>
-      <div class="shortlist-tray-actions">
-        <button type="button" class="btn-robot-secondary btn-sm" onclick="openShortlistModal('list')">Listeyi Aç</button>
-        <button type="button" class="btn-robot-primary btn-sm" onclick="openShortlistModal('compare')">Karşılaştır</button>
-      </div>
-    </div>
-  </aside>
+  <!-- (v2.5: Sabit alt tepsi kaldırıldı — Tercih Sepeti Komut Çubuğu ve Metrik Şeridinden sıfır çakışma ile erişilir) -->
 
   <!-- MODAL 1: İSTEĞE BAĞLI GİRİŞ / KAYIT / GOOGLE AUTH -->
   <div class="portal-modal-backdrop" id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title" onclick="onBackdropClose(event, 'auth-modal')">
@@ -715,6 +725,8 @@
               <input type="text" id="prof-cities" class="robot-input" placeholder="Örn: Türkiye Geneli veya Ankara, İstanbul">
             </div>
             <div class="checkbox-stack">
+              <label class="checkbox-row"><input type="checkbox" id="prof-strict-city"> <span>Yalnızca seçili iller + Türkiye Geneli ilanlarını göster (katı şehir filtresi)</span></label>
+              <label class="checkbox-row"><input type="checkbox" id="prof-open-kpss-a"> <span>KPSS A Grubu &amp; Özel Yarışma Sınavı (Uzman Yrd., Müfettiş, Kaymakamlık) dahil</span></label>
               <label class="checkbox-row"><input type="checkbox" id="prof-open-4b"> <span>4/B Sözleşmeli personel alımları dahil</span></label>
               <label class="checkbox-row"><input type="checkbox" id="prof-open-iskur"> <span>İŞKUR Sürekli İşçi / KPSS'siz Kura alımları dahil</span></label>
               <label class="checkbox-row"><input type="checkbox" id="prof-open-askeri"> <span>Askeri / Emniyet / Jandarma (TSK-MSB-EGM) alımları dahil</span></label>
@@ -917,9 +929,9 @@
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-  <script src="/assets/js/firebase_client.js?v=4.0.0"></script>
-  <script src="/assets/js/career_entitlements.js?v=4.0.0"></script>
-  <script src="/assets/js/career_engine.js?v=4.0.0"></script>
-  <script src="/assets/js/career_robot_app.js?v=4.0.0"></script>
+  <script src="/assets/js/firebase_client.js?v=4.5.0"></script>
+  <script src="/assets/js/career_entitlements.js?v=4.5.0"></script>
+  <script src="/assets/js/career_engine.js?v=4.5.0"></script>
+  <script src="/assets/js/career_robot_app.js?v=4.5.0"></script>
 </body>
 </html>

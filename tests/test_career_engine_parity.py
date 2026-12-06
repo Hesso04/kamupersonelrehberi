@@ -564,6 +564,31 @@ def test_full_parity_and_invariants() -> None:
         for vg in py_res["verify_guide_jobs"]:
             assert vg["score"] <= 55 and vg["band"] == "Kılavuz İncelenmeli"
 
+        # 5. v2.5 Kulvar Tutarlılığı: KPSS_A_KARIYER <= 64, OZEL_SINAV <= 62 ve yeşil KPSS Barajı almaz!
+        for m in py_res["active_matches"]:
+            if m["track"] == "KPSS_A_KARIYER":
+                assert m["score"] <= 64 and m["band"] == "KPSS A / Özel Sınav", f"KPSS A tavan ihlali: {m}"
+                assert not any(c["gate"] == "G5" and c["state"] == "PASS" for c in m["checks"]), f"KPSS A yeşil G5 almamalı: {m['title']}"
+            if m["track"] == "OZEL_SINAV":
+                assert m["score"] <= 62 and m["band"] == "Özel Yarışma Sınavı", f"Özel Sınav tavan ihlali: {m}"
+                assert not any(c["gate"] == "G5" and c["state"] == "PASS" for c in m["checks"]), f"Özel Sınav yeşil G5 almamalı: {m['title']}"
+
+    # 6. v2.5 BILISIM_375: İşletme (4431) ASLA 375 KHK Bilişim'e eşleşmemeli; Bilgisayar Müh (4531) eşleşebilmeli!
+    p_isletme = {
+        "education_level": "lisans", "graduation_status": "mezun",
+        "department_text": "İşletme", "dept_osym_codes": ["4431"],
+        "kpss_scores": {"P3": 82.4}, "kpss_exam_date": "2026-09-06",
+        "cert_osym_codes": ["6225"], "preferred_cities": ["Ankara"],
+    }
+    res_isl = evaluate_profile_matches(p_isletme, jobs_with_req, HISTORICAL_PLACEMENTS, OSYM_CODES, ref_date=REF_DATE)
+    assert all(m["track"] != "BILISIM_375" for m in res_isl["active_matches"]), "İşletme mezunu BILISIM_375'e eşleşti!"
+    res_isl_net = evaluate_profile_matches({**p_isletme, "open_to_kpss_a": False, "strict_city_only": True}, jobs_with_req, HISTORICAL_PLACEMENTS, OSYM_CODES, ref_date=REF_DATE)
+    assert all(m["track"] not in ("KPSS_A_KARIYER", "OZEL_SINAV") for m in res_isl_net["active_matches"]), "open_to_kpss_a=False sızıntı!"
+    for m in res_isl_net["active_matches"]:
+        assert m["city_matched"] or "türkiye" in (m.get("city") or "").lower() or "belirtilen" in (m.get("city") or "").lower(), (
+            f"strict_city_only=True dışı il geçti: {m['city']} ({m['title']})"
+        )
+
     # Özel persona doğrulamaları
     p02 = evaluate_profile_matches(personas[1], jobs_with_req, HISTORICAL_PLACEMENTS, OSYM_CODES, ref_date=REF_DATE)
     assert p02["kpss_status"]["code"] == "ASSUMED_VALID_NO_DATE"

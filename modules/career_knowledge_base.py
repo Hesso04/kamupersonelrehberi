@@ -793,24 +793,35 @@ TURKISH_CITIES_81: List[Dict[str, Any]] = [
     {"plate": 81, "norm": "duzce", "name": "Düzce"},
 ]
 
+BILISIM_375_DEPT_CODES: List[str] = ["4531", "4502", "4529", "4409", "4611", "4689"]
+KAYMAKAM_DEPT_CODES: List[str] = ["4419", "4421", "4429", "4431", "4453", "4459", "4463"]
+IDARI_YARGI_DEPT_CODES: List[str] = ["4419", "4421", "4431", "4453", "4459", "4463"]
+ADLI_YARGI_DEPT_CODES: List[str] = ["4419"]
+
 SCORING_WEIGHTS_V2: Dict[str, Any] = {
-    "base_kpss": 40,
-    "base_kura": 42,
-    "dept_specific_bonus": 18,
-    "dept_generic_bonus": 6,
+    "base_kpss": 42,
+    "base_kura": 44,
+    "dept_specific_bonus": 16,
+    "dept_generic_bonus": 4,
     "kura_bonus": 8,
-    "city_exact_bonus": 8,
-    "city_nationwide_bonus": 4,
+    "city_exact_bonus": 10,
+    "city_nationwide_bonus": 3,
     "cert_ready_bonus": 6,
     "cert_none_bonus": 2,
+    "quota_high_bonus": 3,
+    "quota_mid_bonus": 1,
+    "interview_friction": -4,
+    "kpss_a_score_cap": 64,
+    "special_exam_score_cap": 62,
+    "bilisim_375_score_cap": 82,
     "medium_confidence_penalty": -4,
     "verify_guide_cap": 55,
-    "verify_guide_base": 45,
+    "verify_guide_base": 44,
     "near_miss_gap_penalty": 15,
     "min_eligible_score": 15,
     "max_eligible_score": 98,
-    "high_band_threshold": 76,
-    "medium_band_threshold": 55,
+    "high_band_threshold": 72,
+    "medium_band_threshold": 54,
     "historical_warn_floor": -3.5,
 }
 
@@ -836,10 +847,14 @@ VAKIF_UNIVERSITY_KEYWORDS: List[str] = [
 def get_career_rules_v2() -> Dict[str, Any]:
     """Python ve JS motorlarının paylaştığı v2.0 kural sözlüğünü döner."""
     return {
-        "version": "2.0",
+        "version": "2.5",
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "cert_implications": CERT_IMPLICATION_DAG,
         "cert_6225_exempt_dept_codes": CERT_6225_EXEMPT_DEPT_CODES,
+        "bilisim_375_dept_codes": BILISIM_375_DEPT_CODES,
+        "kaymakam_dept_codes": KAYMAKAM_DEPT_CODES,
+        "idari_yargi_dept_codes": IDARI_YARGI_DEPT_CODES,
+        "adli_yargi_dept_codes": ADLI_YARGI_DEPT_CODES,
         "kpss_validity_calendar": KPSS_VALIDITY_CALENDAR,
         "role_market_cutoff_offsets": ROLE_MARKET_CUTOFF_OFFSETS,
         "turkish_cities_81": TURKISH_CITIES_81,

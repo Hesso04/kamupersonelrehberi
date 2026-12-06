@@ -16,9 +16,13 @@ from datetime import date, datetime, timedelta, timezone
 from typing import Any, Dict, List, Optional, Set, Tuple
 
 from modules.career_knowledge_base import (
+    ADLI_YARGI_DEPT_CODES,
+    BILISIM_375_DEPT_CODES,
     CERT_6225_EXEMPT_DEPT_CODES,
     CERT_IMPLICATION_DAG,
     HISTORICAL_PLACEMENTS,
+    IDARI_YARGI_DEPT_CODES,
+    KAYMAKAM_DEPT_CODES,
     OSYM_CODES,
     SCORING_WEIGHTS_V2,
     TURKISH_CITIES_81,
@@ -753,12 +757,19 @@ def extract_job_requirements_v2(
         for k in ["sozlesmeli bilisim", "375 sayili", "bilisim personeli", "buyuk olcekli bilgi islem"]
     )
 
-    explicit_kpss_a = any(
+    explicit_ozel_sinav = any(
+        k in role_text or k in title_norm
+        for k in [
+            "kaymakam aday", "kaymakamlik", "hakim ve savci", "hakim aday", "savci aday",
+            "idari yargi", "adli yargi",
+        ]
+    )
+
+    explicit_kpss_a = (not explicit_ozel_sinav) and any(
         k in role_text or k in title_norm
         for k in [
             "uzman yardimci", "mufettis yardimci", "mufettis", "denetci yardimci", "denetmen yardimci",
-            "kontrolor", "kaymakam aday", "hakim ve savci", "idari yargi", "adli yargi",
-            "gelir uzman yardimci", "vergi mufettis", "sayistay", "tuba uzmani", "alan uzmani",
+            "kontrolor", "gelir uzman yardimci", "vergi mufettis", "sayistay", "tuba uzmani", "alan uzmani",
             "kariyer meslek", "a grubu", "kpss p48", "kpss p4 ", "kpss p35",
         ]
     )
@@ -787,6 +798,7 @@ def extract_job_requirements_v2(
         and (not explicit_academic)
         and (not explicit_askeri)
         and (not explicit_bilisim_375)
+        and (not explicit_ozel_sinav)
         and (not explicit_kpss_a)
         and (not explicit_iskur_4d)
         and (not explicit_4b)
@@ -805,6 +817,8 @@ def extract_job_requirements_v2(
         track = "ASKERI_EMNIYET"
     elif explicit_bilisim_375:
         track = "BILISIM_375"
+    elif explicit_ozel_sinav:
+        track = "OZEL_SINAV"
     elif explicit_kpss_a:
         track = "KPSS_A_KARIYER"
     elif explicit_iskur_4d:
@@ -815,15 +829,18 @@ def extract_job_requirements_v2(
         track = "KPSS_B_MERKEZI"
 
     # 3. KPSS muafiyet & baraj puanı çıkarımı
-    is_kpss_free = track in ("ISKUR_4D_KURA", "AKADEMIK_YOK") or any(
-        k in role_text for k in ["kpss sartsiz", "kpss'siz", "kpss aranmaz", "kura ile", "noter kurasi"]
+    is_kpss_free = track in ("ISKUR_4D_KURA", "AKADEMIK_YOK") or (
+        track != "OZEL_SINAV"
+        and any(k in role_text for k in ["kpss sartsiz", "kpss'siz", "kpss aranmaz", "kura ile", "noter kurasi"])
     )
     if track == "ASKERI_EMNIYET" and any(k in role_text or k in title_norm for k in ["uzman erbas", "sozlesmeli er"]):
         is_kpss_free = True
 
     min_baraj: Optional[float] = None
     m_kpss = re.search(r"(?:en az\s*(\d{2,3})\s*(?:puan|kpss)?|kpss[^\d]{0,16}(\d{2})\s*(?:puan|ve uzeri|taban)?)", role_text)
-    if m_kpss and not is_kpss_free:
+    if track == "OZEL_SINAV":
+        min_baraj = None
+    elif m_kpss and not is_kpss_free:
         val_i = int(m_kpss.group(1) or m_kpss.group(2))
         if 50 <= val_i <= 95:
             min_baraj = float(val_i)
@@ -839,7 +856,7 @@ def extract_job_requirements_v2(
 
     # 4. Öğrenim düzeyi (education_allowed)
     edus: List[str] = []
-    if track in ("AKADEMIK_YOK", "KPSS_A_KARIYER", "BILISIM_375"):
+    if track in ("AKADEMIK_YOK", "KPSS_A_KARIYER", "OZEL_SINAV", "BILISIM_375"):
         edus = ["lisans"]
     elif track == "ASKERI_EMNIYET":
         if any(k in title_and_role for k in ["uzman erbas", "sozlesmeli er"]):
@@ -871,7 +888,11 @@ def extract_job_requirements_v2(
     # 5. score_by_edu
     score_by_edu: Dict[str, Dict[str, Any]] = {}
     for lvl in edus:
-        if is_kpss_free:
+        if track == "OZEL_SINAV":
+            score_by_edu[lvl] = {"score_type": "OZEL_SINAV", "min_baraj": None}
+        elif track == "KPSS_A_KARIYER":
+            score_by_edu[lvl] = {"score_type": "KPSS_A", "min_baraj": min_baraj or 70.0}
+        elif is_kpss_free:
             st = "TUS_DUS" if is_tus_dus else ("ALES_YOK" if track == "AKADEMIK_YOK" else "KPSS_SIZ")
             score_by_edu[lvl] = {"score_type": st, "min_baraj": None}
         elif track == "EKPSS":
@@ -905,6 +926,19 @@ def extract_job_requirements_v2(
 
         raw_depts = map_text_to_osym_codes(role_dept_text, education_level=lvl, category="mezuniyet", osym_codes=codes_list)
         specific = [c for c in raw_depts if c not in ("2001", "3001", "4001")]
+
+        # Kanuni zorunlu bölüm havuzları (375 KHK Bilişim, Kaymakamlık, Hakim/Savcı)
+        if lvl == "lisans" and not specific:
+            if track == "BILISIM_375":
+                specific = list(BILISIM_375_DEPT_CODES)
+            elif track == "OZEL_SINAV":
+                if "kaymakam" in role_text or "kaymakam" in title_norm:
+                    specific = list(KAYMAKAM_DEPT_CODES)
+                elif "idari yargi" in role_text or "idari yargi" in title_norm:
+                    specific = list(IDARI_YARGI_DEPT_CODES)
+                else:
+                    specific = list(ADLI_YARGI_DEPT_CODES)
+
         dept_by_edu[lvl] = specific
         for c in specific:
             if c not in all_specific_depts:
@@ -987,7 +1021,7 @@ def extract_job_requirements_v2(
             max_age = 30
         elif any(k in title_and_role for k in ["uzman erbas", "sozlesmeli er"]):
             max_age = 27
-        elif track == "KPSS_A_KARIYER":
+        elif track in ("KPSS_A_KARIYER", "OZEL_SINAV"):
             max_age = 35
     age_rule = {"max_age": max_age, "min_age": min_age, "basis": "jan1"}
 
@@ -1006,7 +1040,7 @@ def extract_job_requirements_v2(
     # 11. 4/B ve mülakat bayrakları
     is_4b = track == "KPSS_B_4B" or ("4/b" in role_text) or ("4-b" in role_text)
     has_interview = (
-        track in ("KPSS_A_KARIYER", "ASKERI_EMNIYET", "BILISIM_375")
+        track in ("KPSS_A_KARIYER", "OZEL_SINAV", "ASKERI_EMNIYET", "BILISIM_375")
         or any(k in role_text for k in ["sozlu sinav", "mulakat", "uygulamali sinav", "zabita", "itfaiye", "infaz ve koruma", "ikm", "zabit katib"])
     )
 
@@ -1018,19 +1052,21 @@ def extract_job_requirements_v2(
         or certs_required
         or min_baraj is not None
         or yds_obj["required"]
-        or track in ("AKADEMIK_YOK", "ASKERI_EMNIYET", "EKPSS", "KPSS_A_KARIYER", "BILISIM_375", "NON_RECRUITMENT")
+        or track in ("AKADEMIK_YOK", "ASKERI_EMNIYET", "EKPSS", "KPSS_A_KARIYER", "OZEL_SINAV", "BILISIM_375", "NON_RECRUITMENT")
         or any(k in role_core for k in ["zabita", "itfaiye", "zabit katib", "infaz ve koruma", "muhendis", "avukat", "hemsire", "tekniker", "teknisyen", "sofor", "temizlik", "guvenlik", "buro", "destek", "vhki"])
     ):
         confidence = "high"
     else:
         confidence = "medium"
 
+    is_pilot = any(k in title_and_role for k in ["sozlesmeli pilot", "pilot (ucak)", "pilot (helikopter)"])
     req_v2 = {
         "track": track,
         "institution_sector": inst_sector,
         "confidence": confidence,
         "is_non_recruitment": is_non_recruitment,
         "is_tus_dus": is_tus_dus,
+        "is_pilot": is_pilot,
         "education_allowed": edus,
         "score_by_edu": score_by_edu,
         "dept_by_edu": dept_by_edu,
@@ -1130,6 +1166,7 @@ def _evaluate_record_v2(
     user_gender: str,
     pref_cities_norm: List[str],
     wants_all_cities: bool,
+    quota_val: int = 0,
 ) -> Dict[str, Any]:
     """Tek bir aktif ilan veya geçmiş yerleştirmeyi G1–G8 kapılarıyla değerlendirir."""
     checks: List[Dict[str, str]] = []
@@ -1205,6 +1242,8 @@ def _evaluate_record_v2(
     elif track == "ASKERI_EMNIYET":
         if profile.get("open_to_askeri") is False:
             add_fail("G2", "Sınav Kulvarı", "Profil ayarlarınızda askeri/emniyet temin ilanları kapalı", "track")
+        elif "pilot" in normalize_tr(req_v2.get("role_hint") or "") or req_v2.get("is_pilot"):
+            add_warn("G2", "Sınav Kulvarı", "Sözleşmeli Pilot temini — SHGM uçuş/pilot lisansı ve özel sağlık şartı aranır")
         else:
             add_pass("G2", "Sınav Kulvarı", "Askeri / Emniyet personel temin kulvarı")
     elif track == "ISKUR_4D_KURA":
@@ -1217,10 +1256,34 @@ def _evaluate_record_v2(
             add_fail("G2", "Sınav Kulvarı", "Profil ayarlarınızda 4/B sözleşmeli personel ilanları kapalı", "track")
         else:
             add_pass("G2", "Sınav Kulvarı", "657/4-B Sözleşmeli Personel kulvarı")
+    elif track == "KPSS_A_KARIYER":
+        if profile.get("open_to_kpss_a") is False:
+            add_fail("G2", "Sınav Kulvarı", "Ayarlarınızda KPSS A & Özel Yarışma Sınavı ilanları kapalı", "track")
+        else:
+            add_warn("G2", "Sınav Kulvarı", "KPSS A Grubu kariyer meslek (P4/P14/P48 vb. + Kurum Yazılı/Sözlü Sınavı)")
+    elif track == "OZEL_SINAV":
+        if profile.get("open_to_kpss_a") is False:
+            add_fail("G2", "Sınav Kulvarı", "Ayarlarınızda KPSS A & Özel Yarışma Sınavı ilanları kapalı", "track")
+        else:
+            add_warn("G2", "Sınav Kulvarı", "ÖSYM Özel Yarışma Sınavı (Kaymakamlık / Yargı — KPSS B ile atama yapılmaz)")
+    elif track == "BILISIM_375":
+        add_warn("G2", "Sınav Kulvarı", "375 KHK Sözleşmeli Bilişim (%70 KPSS P3 + %30 YDS ve 3–5 yıl mesleki tecrübe aranır)")
     elif track == "NON_RECRUITMENT":
         add_fail("G2", "Sınav Kulvarı", "Alım kulvarı dışında duyuru", "track")
     else:
         add_pass("G2", "Sınav Kulvarı", f"{track} kulvarı profilinizle uyumlu")
+
+    # Şehir eşleşmesi (G2 esnek şehir katılığı + skor bonusu için erken hesap)
+    city_matched = False
+    if pref_cities_norm and not wants_all_cities:
+        city_matched = any(pc in rec_cities for pc in pref_cities_norm)
+        if not city_matched:
+            rec_city_norm = normalize_tr(rec_city_display)
+            city_matched = any(pc in rec_city_norm for pc in pref_cities_norm)
+
+    if is_active_job and profile.get("strict_city_only") is True and pref_cities_norm and not wants_all_cities:
+        if not is_nationwide and not city_matched:
+            add_fail("G2", "Şehir Tercihi", f"Yalnızca seçili iller filtresi aktif (ilan ili: {rec_city_display})", "city")
 
     # --- G3: Öğrenim Düzeyi ---
     is_kpss_free = track == "ISKUR_4D_KURA" or all(
@@ -1270,12 +1333,16 @@ def _evaluate_record_v2(
     rec_min_score = edu_score_cfg.get("min_baraj")
     score_delta: Optional[float] = None
 
-    if is_kpss_free or rec_score_type in ("KPSS_SIZ", "ALES_YOK", "TUS_DUS"):
+    if track == "OZEL_SINAV" or rec_score_type == "OZEL_SINAV":
+        add_warn("G5", "Özel Yarışma Sınavı", "KPSS B puanı yerine ÖSYM / kurum özel yarışma sınavı puanı ile alım yapılır")
+        reasons.append("Özel yarışma sınavı (KPSS B puanı yerine kendi sınavı geçerlidir)")
+    elif is_kpss_free or rec_score_type in ("KPSS_SIZ", "ALES_YOK", "TUS_DUS"):
         add_pass("G5", "KPSS Şartı", "KPSS B puanı gerektirmez (Kura / Doğrudan / Özel Sınav)")
         reasons.append("KPSS puanı gerektirmez (KPSS'siz / Kura / Doğrudan)")
     else:
         u_score = kpss_status.get("user_score")
         k_code = kpss_status.get("code")
+        is_kpss_a_track = track == "KPSS_A_KARIYER" or rec_score_type == "KPSS_A"
         if k_code == "EXPIRED":
             add_fail("G5", "KPSS Geçerliliği", "KPSS puanınızın 2 yıllık geçerlilik süresi dolmuştur", "kpss_expired")
         elif k_code == "MISSING" or u_score is None:
@@ -1294,6 +1361,13 @@ def _evaluate_record_v2(
                             f"KPSS puanınız ({u_score:.2f}) yasal barajın ({float(rec_min_score):.0f}) altında",
                             "kpss_score",
                         )
+                    elif is_kpss_a_track:
+                        add_warn(
+                            "G5",
+                            "KPSS A Puan Türü",
+                            f"İlan KPSS A (P4/P14/P48 vb.) + kurum sınavı ister; P3 puanınız ({u_score:.2f}) ön referans alınmıştır",
+                        )
+                        reasons.append(f"KPSS A kariyer sınavı (P3 ön referans: +{score_delta:.2f})")
                     elif k_code in ("EXPIRING_SOON", "ASSUMED_VALID_NO_DATE"):
                         add_warn("G5", "KPSS Barajı", f"Barajı geçiyorsunuz (+{score_delta:.2f}); {kpss_status['label']}")
                         reasons.append(f"KPSS puanınız yasal barajın +{score_delta:.2f} puan üzerinde")
@@ -1316,7 +1390,9 @@ def _evaluate_record_v2(
                         add_pass("G5", "Geçmiş Taban Puan", f"KPSS puanınız geçmiş tabanın +{score_delta:.2f} puan üzerinde")
                         reasons.append(f"KPSS puanınız geçmiş tabanın +{score_delta:.2f} puan üzerinde")
             else:
-                if k_code == "ASSUMED_VALID_NO_DATE":
+                if is_kpss_a_track:
+                    add_warn("G5", "KPSS A Puan Türü", f"İlan KPSS A puan türü + kurum sınavı ister; P3 puanınız ({u_score:.2f}) ön referans alınmıştır")
+                elif k_code == "ASSUMED_VALID_NO_DATE":
                     add_warn("G5", "KPSS Puanı", f"Geçerli varsayılan {rec_score_type}: {u_score:.2f} (sınav tarihi eksik)")
                 elif k_code == "EXPIRING_SOON":
                     add_warn("G5", "KPSS Puanı", f"Süresi yakında dolacak {rec_score_type}: {u_score:.2f}")
@@ -1400,14 +1476,6 @@ def _evaluate_record_v2(
             "certs" if missing_certs else "yds",
         )
 
-    # Şehir eşleşmesi
-    city_matched = False
-    if pref_cities_norm and not wants_all_cities:
-        city_matched = any(pc in rec_cities for pc in pref_cities_norm)
-        if not city_matched:
-            rec_city_norm = normalize_tr(rec_city_display)
-            city_matched = any(pc in rec_city_norm for pc in pref_cities_norm)
-
     if city_matched:
         reasons.append(f"Tercih ettiğiniz şehir ({rec_city_display}) ile uyumlu")
 
@@ -1463,14 +1531,16 @@ def _evaluate_record_v2(
             "city_matched": city_matched,
         }
 
-    # 3. Monotonik Toplamsal Potansiyel Skor (0–100)
+    # 3. Monotonik Toplamsal Potansiyel Skor (0–100) + Kulvar Tavanları
     w = SCORING_WEIGHTS_V2
-    is_kura_mode = is_kpss_free or track == "ISKUR_4D_KURA" or rec_score_type == "KPSS_SIZ"
+    is_kura_mode = (track == "ISKUR_4D_KURA") or (track != "OZEL_SINAV" and (is_kpss_free or rec_score_type == "KPSS_SIZ"))
     base_pts = w["base_kura"] if is_kura_mode else w["base_kpss"]
     dept_pts = w["dept_specific_bonus"] if specific_dept_matched else w["dept_generic_bonus"]
 
     kpss_pts = 0
-    if is_kura_mode:
+    if track == "OZEL_SINAV":
+        kpss_pts = 8
+    elif is_kura_mode:
         kpss_pts = w["kura_bonus"]
     elif score_delta is not None:
         if is_active_job:
@@ -1489,11 +1559,24 @@ def _evaluate_record_v2(
 
     city_pts = w["city_exact_bonus"] if city_matched else (w["city_nationwide_bonus"] if is_nationwide else 0)
     cert_pts = w["cert_ready_bonus"] if (certs_required and gap_count == 0) else (w["cert_none_bonus"] if not certs_required else 0)
+    quota_pts = w["quota_high_bonus"] if quota_val >= 50 else (w["quota_mid_bonus"] if quota_val >= 10 else 0)
+    interview_adj = w["interview_friction"] if (is_active_job and req_v2.get("has_interview") and track in ("KPSS_B_4B", "KPSS_B_MERKEZI")) else 0
     conf_adj = w["medium_confidence_penalty"] if (is_active_job and confidence == "medium") else 0
+
+    raw_score = base_pts + dept_pts + kpss_pts + city_pts + cert_pts + quota_pts + interview_adj + conf_adj
+    track_cap = w["max_eligible_score"]
+    if track == "OZEL_SINAV":
+        track_cap = w["special_exam_score_cap"]
+    elif track == "KPSS_A_KARIYER":
+        track_cap = w["kpss_a_score_cap"]
+    elif track == "BILISIM_375":
+        track_cap = w["bilisim_375_score_cap"]
+    elif req_v2.get("is_pilot"):
+        track_cap = 60
 
     potential_score = max(
         w["min_eligible_score"],
-        min(w["max_eligible_score"], base_pts + dept_pts + kpss_pts + city_pts + cert_pts + conf_adj),
+        min(track_cap, raw_score),
     )
 
     score_breakdown = {
@@ -1502,7 +1585,10 @@ def _evaluate_record_v2(
         "kpss_bonus": kpss_pts,
         "city_bonus": city_pts,
         "cert_bonus": cert_pts,
+        "quota_bonus": quota_pts,
+        "interview_adj": interview_adj,
         "confidence_adj": conf_adj,
+        "track_cap": track_cap if track_cap < w["max_eligible_score"] else None,
     }
 
     # 4. G8 tamamsa -> ELIGIBLE
@@ -1510,6 +1596,12 @@ def _evaluate_record_v2(
         if is_kura_mode:
             band = "Kura / Şans Bazlı"
             prob = "Kura / Şans"
+        elif track == "OZEL_SINAV":
+            band = "Özel Yarışma Sınavı"
+            prob = "Özel Sınav"
+        elif track == "KPSS_A_KARIYER":
+            band = "KPSS A / Özel Sınav"
+            prob = "KPSS A"
         elif potential_score >= w["high_band_threshold"]:
             band = "Yüksek Uyum"
             prob = "Yüksek"
@@ -1682,11 +1774,12 @@ _ELIM_PRIORITY: Dict[str, int] = {
     "kpss_expired": 4,
     "age": 5,
     "gender": 6,
-    "ban_4b": 7,
-    "department": 8,
-    "education": 9,
-    "track": 10,
-    "status": 11,
+    "city": 7,
+    "ban_4b": 8,
+    "department": 9,
+    "education": 10,
+    "track": 11,
+    "status": 12,
 }
 
 
@@ -1741,6 +1834,7 @@ def evaluate_profile_matches(
             req_v2 = extracted["req_v2"]
 
         urg = _compute_date_urgency(job, today_tsi)
+        quota_exact_val = int(job.get("total_positions") or 0) if job.get("is_exact_quota") else 0
         res = _evaluate_record_v2(
             is_active_job=True,
             req_v2=req_v2,
@@ -1758,6 +1852,7 @@ def evaluate_profile_matches(
             user_gender=user_gender,
             pref_cities_norm=pref_cities_norm,
             wants_all_cities=wants_all_cities,
+            quota_val=quota_exact_val,
         )
 
         record_base = {
@@ -1779,7 +1874,8 @@ def evaluate_profile_matches(
             "days_to_start": urg["days_to_start"],
             "urgency_bucket": urg["urgency_bucket"],
             "is_4b": bool(req_v2.get("is_4b")),
-            "is_kpss_free": req_v2.get("track") == "ISKUR_4D_KURA" or bool(job.get("inferred_is_kpss_free")),
+            "is_kpss_free": req_v2.get("track") == "ISKUR_4D_KURA" or (req_v2.get("track") != "OZEL_SINAV" and bool(job.get("inferred_is_kpss_free"))),
+            "has_interview": bool(req_v2.get("has_interview")),
             "category": job.get("category") or "",
             "category_slug": job.get("category_slug") or "",
             "source_name": job.get("source_name") or "",
@@ -1909,10 +2005,20 @@ def evaluate_profile_matches(
     )[:8]
 
     urgency_summary = {"critical_3d": 0, "week_7d": 0, "upcoming": 0, "normal": 0}
+    track_summary = {"kpss_b": 0, "special_exam": 0, "kura": 0, "other": 0}
     for m in active_matches:
         ub = m.get("urgency_bucket") or "normal"
         if ub in urgency_summary:
             urgency_summary[ub] += 1
+        tr = m.get("track") or ""
+        if tr in ("KPSS_A_KARIYER", "OZEL_SINAV"):
+            track_summary["special_exam"] += 1
+        elif tr == "ISKUR_4D_KURA" or m.get("is_kpss_free"):
+            track_summary["kura"] += 1
+        elif tr in ("KPSS_B_MERKEZI", "KPSS_B_4B", "BILISIM_375"):
+            track_summary["kpss_b"] += 1
+        else:
+            track_summary["other"] += 1
 
     roadmap = build_career_roadmap(
         profile=profile,
@@ -1946,6 +2052,7 @@ def evaluate_profile_matches(
         "historical_matches": hist_matches,
         "cert_impact_summary": cert_impact,
         "urgency_summary": urgency_summary,
+        "track_summary": track_summary,
         "roadmap": roadmap,
     }
 

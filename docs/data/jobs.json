@@ -3,9 +3,9 @@
     "portal_name": "Kamu Personel Rehberi",
     "tagline": "Türkiye Cumhuriyeti Resmi Kamu Personel Alım İlanları Portalı",
     "domain": "kamupersonelrehberiniz.me",
-    "generated_at": "2026-12-06T01:27:21.859548+00:00",
-    "total_active_jobs": 267,
-    "total_quotas": 11707,
+    "generated_at": "2026-12-06T05:39:03.543562+00:00",
+    "total_active_jobs": 266,
+    "total_quotas": 11706,
     "active_visitors": 2140,
     "telegram_channel": "https://t.me/kamupersonelrehberi",
     "instagram_account": "https://instagram.com/kamupersonelrehberi",
@@ -28,7 +28,7 @@
       },
       {
         "name": "Memur & Genel İdari Kadrolar",
-        "count": 21
+        "count": 20
       },
       {
         "name": "Sürekli İşçi Alımları",
@@ -81,7 +81,7 @@
       },
       {
         "name": "18 Aralık",
-        "count": 16,
+        "count": 15,
         "sort_key": 20261218
       },
       {
@@ -289,6 +289,7 @@
           "confidence": "low",
           "is_non_recruitment": false,
           "is_tus_dus": false,
+          "is_pilot": false,
           "education_allowed": [
             "lisans",
             "onlisans",
@@ -381,6 +382,7 @@
           "confidence": "low",
           "is_non_recruitment": false,
           "is_tus_dus": false,
+          "is_pilot": false,
           "education_allowed": [
             "lisans",
             "onlisans",
@@ -473,6 +475,7 @@
           "confidence": "low",
           "is_non_recruitment": false,
           "is_tus_dus": false,
+          "is_pilot": false,
           "education_allowed": [
             "lisans",
             "onlisans",
@@ -565,6 +568,7 @@
           "confidence": "low",
           "is_non_recruitment": false,
           "is_tus_dus": false,
+          "is_pilot": false,
           "education_allowed": [
             "lisans",
             "onlisans",
@@ -657,6 +661,7 @@
           "confidence": "medium",
           "is_non_recruitment": false,
           "is_tus_dus": false,
+          "is_pilot": false,
           "education_allowed": [
             "lisans",
             "onlisans",
@@ -749,6 +754,7 @@
           "confidence": "low",
           "is_non_recruitment": false,
           "is_tus_dus": false,
+          "is_pilot": false,
           "education_allowed": [
             "lisans",
             "onlisans",
@@ -844,6 +850,7 @@
         "confidence": "low",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans",
@@ -936,6 +943,7 @@
         "confidence": "medium",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans",
@@ -1030,6 +1038,7 @@
         "confidence": "low",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans",
@@ -1124,6 +1133,7 @@
         "confidence": "low",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans",
@@ -1218,6 +1228,7 @@
         "confidence": "low",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans",
@@ -1310,6 +1321,7 @@
         "confidence": "low",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans",
@@ -1402,6 +1414,7 @@
         "confidence": "low",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans",
@@ -1494,6 +1507,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": true,
         "education_allowed": [
           "lisans"
         ],
@@ -1572,6 +1586,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -1652,6 +1667,7 @@
         "confidence": "high",
         "is_non_recruitment": true,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans"
@@ -1739,6 +1755,7 @@
         "confidence": "high",
         "is_non_recruitment": true,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans"
@@ -1826,6 +1843,7 @@
         "confidence": "medium",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans",
@@ -1920,6 +1938,7 @@
         "confidence": "medium",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans",
@@ -2014,12 +2033,13 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
         "score_by_edu": {
           "lisans": {
-            "score_type": "P3",
+            "score_type": "KPSS_A",
             "min_baraj": 70.0
           }
         },
@@ -2046,7 +2066,7 @@
       "inferred_education": [
         "lisans"
       ],
-      "inferred_score_type": "P3",
+      "inferred_score_type": "KPSS_A",
       "inferred_min_kpss": 70.0,
       "inferred_dept_codes": [],
       "inferred_cert_codes": [],
@@ -2092,6 +2112,7 @@
         "confidence": "medium",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans",
@@ -2184,6 +2205,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -2264,6 +2286,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -2344,6 +2367,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -2424,6 +2448,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -2504,6 +2529,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -2584,6 +2610,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -2664,6 +2691,7 @@
         "confidence": "low",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans",
@@ -2756,6 +2784,7 @@
         "confidence": "low",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans",
@@ -2850,6 +2879,7 @@
         "confidence": "low",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans",
@@ -2944,6 +2974,7 @@
         "confidence": "low",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans",
@@ -3036,6 +3067,7 @@
         "confidence": "low",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans",
@@ -3128,12 +3160,13 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
         "score_by_edu": {
           "lisans": {
-            "score_type": "P3",
+            "score_type": "KPSS_A",
             "min_baraj": 70.0
           }
         },
@@ -3162,7 +3195,7 @@
       "inferred_education": [
         "lisans"
       ],
-      "inferred_score_type": "P3",
+      "inferred_score_type": "KPSS_A",
       "inferred_min_kpss": 70.0,
       "inferred_dept_codes": [],
       "inferred_cert_codes": [],
@@ -3208,12 +3241,13 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
         "score_by_edu": {
           "lisans": {
-            "score_type": "P3",
+            "score_type": "KPSS_A",
             "min_baraj": 70.0
           }
         },
@@ -3240,7 +3274,7 @@
       "inferred_education": [
         "lisans"
       ],
-      "inferred_score_type": "P3",
+      "inferred_score_type": "KPSS_A",
       "inferred_min_kpss": 70.0,
       "inferred_dept_codes": [],
       "inferred_cert_codes": [],
@@ -3286,6 +3320,7 @@
         "confidence": "medium",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans",
@@ -3378,6 +3413,7 @@
         "confidence": "medium",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans",
@@ -3470,6 +3506,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans"
@@ -3557,6 +3594,7 @@
         "confidence": "medium",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "ilkogretim",
           "ortaogretim",
@@ -3658,6 +3696,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -3738,6 +3777,7 @@
         "confidence": "high",
         "is_non_recruitment": true,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans"
@@ -3825,6 +3865,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -3905,6 +3946,7 @@
         "confidence": "high",
         "is_non_recruitment": true,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans"
@@ -3992,6 +4034,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -4072,6 +4115,7 @@
         "confidence": "high",
         "is_non_recruitment": true,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans"
@@ -4159,6 +4203,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -4239,6 +4284,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -4319,6 +4365,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -4399,6 +4446,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -4479,6 +4527,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -4559,6 +4608,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -4639,6 +4689,7 @@
         "confidence": "high",
         "is_non_recruitment": true,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans"
@@ -4726,6 +4777,7 @@
         "confidence": "low",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans",
@@ -4820,6 +4872,7 @@
         "confidence": "low",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans",
@@ -4914,6 +4967,7 @@
         "confidence": "low",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "ortaogretim"
         ],
@@ -4992,12 +5046,13 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
         "score_by_edu": {
           "lisans": {
-            "score_type": "P3",
+            "score_type": "KPSS_A",
             "min_baraj": 70.0
           }
         },
@@ -5026,7 +5081,7 @@
       "inferred_education": [
         "lisans"
       ],
-      "inferred_score_type": "P3",
+      "inferred_score_type": "KPSS_A",
       "inferred_min_kpss": 70.0,
       "inferred_dept_codes": [],
       "inferred_cert_codes": [],
@@ -5072,12 +5127,13 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
         "score_by_edu": {
           "lisans": {
-            "score_type": "P3",
+            "score_type": "KPSS_A",
             "min_baraj": 70.0
           }
         },
@@ -5106,7 +5162,7 @@
       "inferred_education": [
         "lisans"
       ],
-      "inferred_score_type": "P3",
+      "inferred_score_type": "KPSS_A",
       "inferred_min_kpss": 70.0,
       "inferred_dept_codes": [],
       "inferred_cert_codes": [],
@@ -5152,6 +5208,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -5236,6 +5293,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -5316,6 +5374,7 @@
         "confidence": "high",
         "is_non_recruitment": true,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans"
@@ -5403,6 +5462,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -5483,6 +5543,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -5563,6 +5624,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -5643,6 +5705,7 @@
         "confidence": "low",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans",
@@ -5737,6 +5800,7 @@
         "confidence": "low",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans",
@@ -5831,6 +5895,7 @@
         "confidence": "low",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans",
@@ -5925,6 +5990,7 @@
         "confidence": "low",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans",
@@ -6017,6 +6083,7 @@
         "confidence": "low",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans",
@@ -6109,6 +6176,7 @@
         "confidence": "low",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans",
@@ -6201,6 +6269,7 @@
         "confidence": "low",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans",
@@ -6293,6 +6362,7 @@
         "confidence": "low",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans",
@@ -6385,6 +6455,7 @@
         "confidence": "low",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans",
@@ -6477,6 +6548,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "ortaogretim"
         ],
@@ -6557,6 +6629,7 @@
         "confidence": "medium",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans"
@@ -6644,6 +6717,7 @@
         "confidence": "high",
         "is_non_recruitment": true,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans"
@@ -6729,12 +6803,13 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
         "score_by_edu": {
           "lisans": {
-            "score_type": "P3",
+            "score_type": "KPSS_A",
             "min_baraj": 70.0
           }
         },
@@ -6761,7 +6836,7 @@
       "inferred_education": [
         "lisans"
       ],
-      "inferred_score_type": "P3",
+      "inferred_score_type": "KPSS_A",
       "inferred_min_kpss": 70.0,
       "inferred_dept_codes": [],
       "inferred_cert_codes": [],
@@ -6807,6 +6882,7 @@
         "confidence": "medium",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans",
@@ -6901,6 +6977,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -6981,6 +7058,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -7061,6 +7139,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -7141,6 +7220,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -7221,6 +7301,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -7301,6 +7382,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -7381,6 +7463,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -7461,6 +7544,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -7541,6 +7625,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -7621,6 +7706,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -7701,6 +7787,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -7781,6 +7868,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -7861,6 +7949,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -7941,6 +8030,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -8021,6 +8111,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -8101,6 +8192,7 @@
         "confidence": "medium",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "ilkogretim",
           "ortaogretim",
@@ -8202,6 +8294,7 @@
         "confidence": "low",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans",
@@ -8296,6 +8389,7 @@
         "confidence": "medium",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans"
@@ -8381,6 +8475,7 @@
         "confidence": "low",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans",
@@ -8475,6 +8570,7 @@
         "confidence": "low",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans",
@@ -8569,6 +8665,7 @@
         "confidence": "low",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans",
@@ -8661,6 +8758,7 @@
         "confidence": "low",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans",
@@ -8753,6 +8851,7 @@
         "confidence": "high",
         "is_non_recruitment": true,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans"
@@ -8840,6 +8939,7 @@
         "confidence": "low",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans",
@@ -8932,6 +9032,7 @@
         "confidence": "low",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans",
@@ -9024,6 +9125,7 @@
         "confidence": "low",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans",
@@ -9116,6 +9218,7 @@
         "confidence": "low",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans",
@@ -9208,6 +9311,7 @@
         "confidence": "low",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans",
@@ -9302,6 +9406,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": true,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -9384,6 +9489,7 @@
         "confidence": "medium",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans",
@@ -9476,12 +9582,13 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
         "score_by_edu": {
           "lisans": {
-            "score_type": "P3",
+            "score_type": "KPSS_A",
             "min_baraj": 70.0
           }
         },
@@ -9508,7 +9615,7 @@
       "inferred_education": [
         "lisans"
       ],
-      "inferred_score_type": "P3",
+      "inferred_score_type": "KPSS_A",
       "inferred_min_kpss": 70.0,
       "inferred_dept_codes": [],
       "inferred_cert_codes": [],
@@ -9554,12 +9661,13 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
         "score_by_edu": {
           "lisans": {
-            "score_type": "P3",
+            "score_type": "KPSS_A",
             "min_baraj": 70.0
           }
         },
@@ -9586,7 +9694,7 @@
       "inferred_education": [
         "lisans"
       ],
-      "inferred_score_type": "P3",
+      "inferred_score_type": "KPSS_A",
       "inferred_min_kpss": 70.0,
       "inferred_dept_codes": [],
       "inferred_cert_codes": [],
@@ -9632,6 +9740,7 @@
         "confidence": "medium",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans",
@@ -9726,6 +9835,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "ortaogretim"
         ],
@@ -9814,6 +9924,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -9898,6 +10009,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -9908,7 +10020,14 @@
           }
         },
         "dept_by_edu": {
-          "lisans": []
+          "lisans": [
+            "4531",
+            "4502",
+            "4529",
+            "4409",
+            "4611",
+            "4689"
+          ]
         },
         "certs_required": [],
         "yds": {
@@ -9934,7 +10053,14 @@
       ],
       "inferred_score_type": "P3",
       "inferred_min_kpss": 70.0,
-      "inferred_dept_codes": [],
+      "inferred_dept_codes": [
+        "4531",
+        "4502",
+        "4529",
+        "4409",
+        "4611",
+        "4689"
+      ],
       "inferred_cert_codes": [],
       "inferred_max_age": null,
       "inferred_is_kpss_free": false,
@@ -9978,6 +10104,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "onlisans"
         ],
@@ -10056,6 +10183,7 @@
         "confidence": "high",
         "is_non_recruitment": true,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans"
@@ -10143,6 +10271,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -10223,6 +10352,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -10303,6 +10433,7 @@
         "confidence": "medium",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "ilkogretim",
           "ortaogretim",
@@ -10404,6 +10535,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -10484,6 +10616,7 @@
         "confidence": "high",
         "is_non_recruitment": true,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans"
@@ -10571,6 +10704,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -10651,6 +10785,7 @@
         "confidence": "low",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans",
@@ -10743,6 +10878,7 @@
         "confidence": "low",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans",
@@ -10837,6 +10973,7 @@
         "confidence": "low",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans",
@@ -10929,6 +11066,7 @@
         "confidence": "low",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans",
@@ -11021,6 +11159,7 @@
         "confidence": "low",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans",
@@ -11113,6 +11252,7 @@
         "confidence": "low",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans",
@@ -11207,6 +11347,7 @@
         "confidence": "low",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans",
@@ -11299,6 +11440,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -11379,6 +11521,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -11459,6 +11602,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -11539,6 +11683,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -11619,6 +11764,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -11697,6 +11843,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -11777,6 +11924,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -11857,6 +12005,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -11937,6 +12086,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -12017,6 +12167,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -12097,6 +12248,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -12177,6 +12329,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -12257,6 +12410,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -12337,6 +12491,7 @@
         "confidence": "medium",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "ilkogretim",
           "ortaogretim",
@@ -12436,6 +12591,7 @@
         "confidence": "high",
         "is_non_recruitment": true,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans"
@@ -12523,6 +12679,7 @@
         "confidence": "high",
         "is_non_recruitment": true,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans"
@@ -12610,6 +12767,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -12690,6 +12848,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -12770,6 +12929,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -12850,6 +13010,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -12930,6 +13091,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -13010,6 +13172,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -13090,6 +13253,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -13170,6 +13334,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -13248,6 +13413,7 @@
         "confidence": "high",
         "is_non_recruitment": true,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans"
@@ -13333,6 +13499,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "ortaogretim"
         ],
@@ -13419,6 +13586,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "ortaogretim",
           "onlisans",
@@ -13511,6 +13679,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -13521,7 +13690,14 @@
           }
         },
         "dept_by_edu": {
-          "lisans": []
+          "lisans": [
+            "4531",
+            "4502",
+            "4529",
+            "4409",
+            "4611",
+            "4689"
+          ]
         },
         "certs_required": [],
         "yds": {
@@ -13547,7 +13723,14 @@
       ],
       "inferred_score_type": "P3",
       "inferred_min_kpss": 70.0,
-      "inferred_dept_codes": [],
+      "inferred_dept_codes": [
+        "4531",
+        "4502",
+        "4529",
+        "4409",
+        "4611",
+        "4689"
+      ],
       "inferred_cert_codes": [],
       "inferred_max_age": null,
       "inferred_is_kpss_free": false,
@@ -13591,6 +13774,7 @@
         "confidence": "medium",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans",
@@ -13683,12 +13867,13 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
         "score_by_edu": {
           "lisans": {
-            "score_type": "P3",
+            "score_type": "KPSS_A",
             "min_baraj": 70.0
           }
         },
@@ -13715,7 +13900,7 @@
       "inferred_education": [
         "lisans"
       ],
-      "inferred_score_type": "P3",
+      "inferred_score_type": "KPSS_A",
       "inferred_min_kpss": 70.0,
       "inferred_dept_codes": [],
       "inferred_cert_codes": [],
@@ -13761,6 +13946,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -13771,7 +13957,14 @@
           }
         },
         "dept_by_edu": {
-          "lisans": []
+          "lisans": [
+            "4531",
+            "4502",
+            "4529",
+            "4409",
+            "4611",
+            "4689"
+          ]
         },
         "certs_required": [],
         "yds": {
@@ -13795,7 +13988,14 @@
       ],
       "inferred_score_type": "P3",
       "inferred_min_kpss": 70.0,
-      "inferred_dept_codes": [],
+      "inferred_dept_codes": [
+        "4531",
+        "4502",
+        "4529",
+        "4409",
+        "4611",
+        "4689"
+      ],
       "inferred_cert_codes": [],
       "inferred_max_age": null,
       "inferred_is_kpss_free": false,
@@ -13839,12 +14039,13 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
         "score_by_edu": {
           "lisans": {
-            "score_type": "P3",
+            "score_type": "KPSS_A",
             "min_baraj": 70.0
           }
         },
@@ -13871,7 +14072,7 @@
       "inferred_education": [
         "lisans"
       ],
-      "inferred_score_type": "P3",
+      "inferred_score_type": "KPSS_A",
       "inferred_min_kpss": 70.0,
       "inferred_dept_codes": [],
       "inferred_cert_codes": [],
@@ -13917,6 +14118,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -13927,7 +14129,14 @@
           }
         },
         "dept_by_edu": {
-          "lisans": []
+          "lisans": [
+            "4531",
+            "4502",
+            "4529",
+            "4409",
+            "4611",
+            "4689"
+          ]
         },
         "certs_required": [],
         "yds": {
@@ -13953,7 +14162,14 @@
       ],
       "inferred_score_type": "P3",
       "inferred_min_kpss": 70.0,
-      "inferred_dept_codes": [],
+      "inferred_dept_codes": [
+        "4531",
+        "4502",
+        "4529",
+        "4409",
+        "4611",
+        "4689"
+      ],
       "inferred_cert_codes": [],
       "inferred_max_age": null,
       "inferred_is_kpss_free": false,
@@ -13997,6 +14213,7 @@
         "confidence": "medium",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans"
@@ -14082,6 +14299,7 @@
         "confidence": "medium",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans"
@@ -14169,6 +14387,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "onlisans"
         ],
@@ -14247,6 +14466,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "ortaogretim"
         ],
@@ -14333,6 +14553,7 @@
         "confidence": "high",
         "is_non_recruitment": true,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans"
@@ -14418,6 +14639,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -14498,6 +14720,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -14578,6 +14801,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -14658,6 +14882,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -14738,6 +14963,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -14818,6 +15044,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -14898,6 +15125,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "ortaogretim",
           "onlisans",
@@ -14990,6 +15218,7 @@
         "confidence": "medium",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "ilkogretim",
           "ortaogretim",
@@ -15091,6 +15320,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -15171,6 +15401,7 @@
         "confidence": "low",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans",
@@ -15263,6 +15494,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -15341,6 +15573,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -15419,6 +15652,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -15499,6 +15733,7 @@
         "confidence": "medium",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans",
@@ -15591,6 +15826,7 @@
         "confidence": "medium",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans",
@@ -15683,6 +15919,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -15763,6 +16000,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -15843,6 +16081,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -15921,6 +16160,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -16001,6 +16241,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -16081,6 +16322,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -16161,6 +16403,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -16241,6 +16484,7 @@
         "confidence": "medium",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans",
@@ -16335,6 +16579,7 @@
         "confidence": "medium",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans",
@@ -16427,12 +16672,13 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
         "score_by_edu": {
           "lisans": {
-            "score_type": "P3",
+            "score_type": "KPSS_A",
             "min_baraj": 70.0
           }
         },
@@ -16459,7 +16705,7 @@
       "inferred_education": [
         "lisans"
       ],
-      "inferred_score_type": "P3",
+      "inferred_score_type": "KPSS_A",
       "inferred_min_kpss": 70.0,
       "inferred_dept_codes": [],
       "inferred_cert_codes": [],
@@ -16505,6 +16751,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -16546,84 +16793,6 @@
       "inferred_is_4b": false
     },
     {
-      "id": 1578,
-      "institution": "Sosyal Güvenlik Kurumu",
-      "title": "Sosyal Güvenlik Kurumu Müfettiş Yardımcılığı Sınav İlanı 18.12.2026",
-      "position": "Sosyal Güvenlik Kurumu Müfettiş Yardımcılığı Sınav İlanı 18.12.2026",
-      "total_positions": 1,
-      "is_exact_quota": false,
-      "quota_display": "Resmi Kılavuzda",
-      "category": "Memur & Genel İdari Kadrolar",
-      "category_slug": "memur",
-      "category_icon": "👔",
-      "date_interval": "Son Başvuru: 18 Aralık 2026",
-      "pub_date_group": "18 Aralık",
-      "sort_key": 20261218,
-      "created_at": "2026-11-19T07:18:56.174870",
-      "created_date_str": "19 Kasım 2026",
-      "application_start_date": "",
-      "start_date_str": "",
-      "is_upcoming": false,
-      "application_end_date": "2026-12-18",
-      "sort_timestamp": "2026-11-19T07:18:56.174870",
-      "end_date_str": "18 Aralık 2026",
-      "is_cancellation": false,
-      "status": "BAŞVURUYA AÇIK",
-      "education_level": "İlgili bölüm mezuniyeti",
-      "kpss_requirement": "Resmi ilanda belirtilen şartlar",
-      "city": "İlanda belirtilmiştir",
-      "source_name": "İŞKUR Kamu",
-      "has_pdf": false,
-      "pdf_url": null,
-      "source_url": "https://www.iskur.gov.tr/medya/wrelylsb/sosyal-guevenlik-kurumu-muefettiş-yardımcılığı-sınav-ilanı-18122026.pdf",
-      "is_featured": false,
-      "req_v2": {
-        "track": "KPSS_A_KARIYER",
-        "institution_sector": "devlet",
-        "confidence": "high",
-        "is_non_recruitment": false,
-        "is_tus_dus": false,
-        "education_allowed": [
-          "lisans"
-        ],
-        "score_by_edu": {
-          "lisans": {
-            "score_type": "P3",
-            "min_baraj": 70.0
-          }
-        },
-        "dept_by_edu": {
-          "lisans": []
-        },
-        "certs_required": [],
-        "yds": {
-          "required": false,
-          "min_level": null,
-          "min_score": null
-        },
-        "age_rule": {
-          "max_age": 35,
-          "min_age": null,
-          "basis": "jan1"
-        },
-        "gender": null,
-        "is_4b": false,
-        "has_interview": true,
-        "cities": [],
-        "is_nationwide": true
-      },
-      "inferred_education": [
-        "lisans"
-      ],
-      "inferred_score_type": "P3",
-      "inferred_min_kpss": 70.0,
-      "inferred_dept_codes": [],
-      "inferred_cert_codes": [],
-      "inferred_max_age": 35,
-      "inferred_is_kpss_free": false,
-      "inferred_is_4b": false
-    },
-    {
       "id": 1576,
       "institution": "Bolu İli Mudurnu Belediye Başkanlığı",
       "title": "Bolu İli Mudurnu Belediye Başkanlığı Sözleşmeli Personel Alım İlanı",
@@ -16661,6 +16830,7 @@
         "confidence": "medium",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans",
@@ -16755,6 +16925,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -16833,6 +17004,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -16911,6 +17083,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -16989,6 +17162,7 @@
         "confidence": "medium",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans"
@@ -17074,6 +17248,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "ortaogretim"
         ],
@@ -17152,6 +17327,7 @@
         "confidence": "medium",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans"
@@ -17237,6 +17413,7 @@
         "confidence": "medium",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans"
@@ -17322,6 +17499,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "ortaogretim"
         ],
@@ -17408,6 +17586,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -17488,6 +17667,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -17568,6 +17748,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -17648,6 +17829,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -17726,6 +17908,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -17806,6 +17989,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -17886,6 +18070,7 @@
         "confidence": "medium",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans",
@@ -17978,6 +18163,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -18058,6 +18244,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -18138,6 +18325,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -18218,6 +18406,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -18298,6 +18487,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -18378,6 +18568,7 @@
         "confidence": "medium",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans"
@@ -18463,6 +18654,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -18473,7 +18665,14 @@
           }
         },
         "dept_by_edu": {
-          "lisans": []
+          "lisans": [
+            "4531",
+            "4502",
+            "4529",
+            "4409",
+            "4611",
+            "4689"
+          ]
         },
         "certs_required": [],
         "yds": {
@@ -18499,7 +18698,14 @@
       ],
       "inferred_score_type": "P3",
       "inferred_min_kpss": 70.0,
-      "inferred_dept_codes": [],
+      "inferred_dept_codes": [
+        "4531",
+        "4502",
+        "4529",
+        "4409",
+        "4611",
+        "4689"
+      ],
       "inferred_cert_codes": [],
       "inferred_max_age": null,
       "inferred_is_kpss_free": false,
@@ -18543,6 +18749,7 @@
         "confidence": "medium",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans",
@@ -18635,12 +18842,13 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
         "score_by_edu": {
           "lisans": {
-            "score_type": "P3",
+            "score_type": "KPSS_A",
             "min_baraj": 70.0
           }
         },
@@ -18667,7 +18875,7 @@
       "inferred_education": [
         "lisans"
       ],
-      "inferred_score_type": "P3",
+      "inferred_score_type": "KPSS_A",
       "inferred_min_kpss": 70.0,
       "inferred_dept_codes": [],
       "inferred_cert_codes": [],
@@ -18713,12 +18921,13 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
         "score_by_edu": {
           "lisans": {
-            "score_type": "P3",
+            "score_type": "KPSS_A",
             "min_baraj": 70.0
           }
         },
@@ -18745,7 +18954,7 @@
       "inferred_education": [
         "lisans"
       ],
-      "inferred_score_type": "P3",
+      "inferred_score_type": "KPSS_A",
       "inferred_min_kpss": 70.0,
       "inferred_dept_codes": [],
       "inferred_cert_codes": [],
@@ -18791,6 +19000,7 @@
         "confidence": "medium",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans"
@@ -18876,6 +19086,7 @@
         "confidence": "medium",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans",
@@ -18970,12 +19181,13 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
         "score_by_edu": {
           "lisans": {
-            "score_type": "P3",
+            "score_type": "KPSS_A",
             "min_baraj": 70.0
           }
         },
@@ -19002,7 +19214,7 @@
       "inferred_education": [
         "lisans"
       ],
-      "inferred_score_type": "P3",
+      "inferred_score_type": "KPSS_A",
       "inferred_min_kpss": 70.0,
       "inferred_dept_codes": [],
       "inferred_cert_codes": [],
@@ -19048,12 +19260,13 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
         "score_by_edu": {
           "lisans": {
-            "score_type": "P3",
+            "score_type": "KPSS_A",
             "min_baraj": 70.0
           }
         },
@@ -19080,7 +19293,7 @@
       "inferred_education": [
         "lisans"
       ],
-      "inferred_score_type": "P3",
+      "inferred_score_type": "KPSS_A",
       "inferred_min_kpss": 70.0,
       "inferred_dept_codes": [],
       "inferred_cert_codes": [],
@@ -19121,22 +19334,31 @@
       "source_url": "https://kamuilan.sbb.gov.tr/",
       "is_featured": true,
       "req_v2": {
-        "track": "KPSS_A_KARIYER",
+        "track": "OZEL_SINAV",
         "institution_sector": "devlet",
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
         "score_by_edu": {
           "lisans": {
-            "score_type": "P3",
-            "min_baraj": 70.0
+            "score_type": "OZEL_SINAV",
+            "min_baraj": null
           }
         },
         "dept_by_edu": {
-          "lisans": []
+          "lisans": [
+            "4419",
+            "4421",
+            "4429",
+            "4431",
+            "4453",
+            "4459",
+            "4463"
+          ]
         },
         "certs_required": [],
         "yds": {
@@ -19158,9 +19380,17 @@
       "inferred_education": [
         "lisans"
       ],
-      "inferred_score_type": "P3",
-      "inferred_min_kpss": 70.0,
-      "inferred_dept_codes": [],
+      "inferred_score_type": "OZEL_SINAV",
+      "inferred_min_kpss": null,
+      "inferred_dept_codes": [
+        "4419",
+        "4421",
+        "4429",
+        "4431",
+        "4453",
+        "4459",
+        "4463"
+      ],
       "inferred_cert_codes": [],
       "inferred_max_age": 35,
       "inferred_is_kpss_free": false,
@@ -19204,6 +19434,7 @@
         "confidence": "low",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans",
@@ -19298,6 +19529,7 @@
         "confidence": "low",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans",
@@ -19390,6 +19622,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -19470,6 +19703,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -19548,6 +19782,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -19628,6 +19863,7 @@
         "confidence": "low",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans",
@@ -19722,6 +19958,7 @@
         "confidence": "low",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans",
@@ -19816,6 +20053,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -19894,6 +20132,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -19972,6 +20211,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -20050,6 +20290,7 @@
         "confidence": "low",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans",
@@ -20144,6 +20385,7 @@
         "confidence": "low",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans",
@@ -20238,6 +20480,7 @@
         "confidence": "low",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans",
@@ -20332,6 +20575,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -20410,6 +20654,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -20488,6 +20733,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -20566,12 +20812,13 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
         "score_by_edu": {
           "lisans": {
-            "score_type": "P3",
+            "score_type": "KPSS_A",
             "min_baraj": 70.0
           }
         },
@@ -20598,7 +20845,7 @@
       "inferred_education": [
         "lisans"
       ],
-      "inferred_score_type": "P3",
+      "inferred_score_type": "KPSS_A",
       "inferred_min_kpss": 70.0,
       "inferred_dept_codes": [],
       "inferred_cert_codes": [],
@@ -20644,12 +20891,13 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
         "score_by_edu": {
           "lisans": {
-            "score_type": "P3",
+            "score_type": "KPSS_A",
             "min_baraj": 70.0
           }
         },
@@ -20676,7 +20924,7 @@
       "inferred_education": [
         "lisans"
       ],
-      "inferred_score_type": "P3",
+      "inferred_score_type": "KPSS_A",
       "inferred_min_kpss": 70.0,
       "inferred_dept_codes": [],
       "inferred_cert_codes": [],
@@ -20722,6 +20970,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -20800,12 +21049,13 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
         "score_by_edu": {
           "lisans": {
-            "score_type": "P3",
+            "score_type": "KPSS_A",
             "min_baraj": 70.0
           }
         },
@@ -20832,7 +21082,7 @@
       "inferred_education": [
         "lisans"
       ],
-      "inferred_score_type": "P3",
+      "inferred_score_type": "KPSS_A",
       "inferred_min_kpss": 70.0,
       "inferred_dept_codes": [],
       "inferred_cert_codes": [],
@@ -20878,6 +21128,7 @@
         "confidence": "low",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans",
@@ -20972,6 +21223,7 @@
         "confidence": "low",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans",
@@ -21064,6 +21316,7 @@
         "confidence": "low",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans",
@@ -21158,6 +21411,7 @@
         "confidence": "low",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans",
@@ -21250,6 +21504,7 @@
         "confidence": "low",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans",
@@ -21342,6 +21597,7 @@
         "confidence": "medium",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans",
@@ -21434,6 +21690,7 @@
         "confidence": "medium",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans",
@@ -21526,6 +21783,7 @@
         "confidence": "medium",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans"
@@ -21613,6 +21871,7 @@
         "confidence": "medium",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans"
@@ -21700,6 +21959,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -21782,6 +22042,7 @@
         "confidence": "medium",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans"
@@ -21867,6 +22128,7 @@
         "confidence": "medium",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans"
@@ -21954,6 +22216,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "ortaogretim"
         ],
@@ -22034,6 +22297,7 @@
         "confidence": "medium",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans",
@@ -22126,6 +22390,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "ortaogretim"
         ],
@@ -22206,6 +22471,7 @@
         "confidence": "medium",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans"
@@ -22291,6 +22557,7 @@
         "confidence": "medium",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans"
@@ -22376,6 +22643,7 @@
         "confidence": "medium",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans"
@@ -22461,6 +22729,7 @@
         "confidence": "medium",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans"
@@ -22548,6 +22817,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "ortaogretim"
         ],
@@ -22626,6 +22896,7 @@
         "confidence": "medium",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans",
@@ -22720,6 +22991,7 @@
         "confidence": "medium",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans"
@@ -22805,6 +23077,7 @@
         "confidence": "medium",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans",
@@ -22897,6 +23170,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
@@ -22979,6 +23253,7 @@
         "confidence": "medium",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans"
@@ -23064,6 +23339,7 @@
         "confidence": "medium",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans",
@@ -23156,6 +23432,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "ortaogretim"
         ],
@@ -23234,6 +23511,7 @@
         "confidence": "medium",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans",
           "onlisans"
@@ -23319,12 +23597,13 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],
         "score_by_edu": {
           "lisans": {
-            "score_type": "P3",
+            "score_type": "KPSS_A",
             "min_baraj": 70.0
           }
         },
@@ -23353,7 +23632,7 @@
       "inferred_education": [
         "lisans"
       ],
-      "inferred_score_type": "P3",
+      "inferred_score_type": "KPSS_A",
       "inferred_min_kpss": 70.0,
       "inferred_dept_codes": [],
       "inferred_cert_codes": [],
@@ -23399,6 +23678,7 @@
         "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
+        "is_pilot": false,
         "education_allowed": [
           "lisans"
         ],

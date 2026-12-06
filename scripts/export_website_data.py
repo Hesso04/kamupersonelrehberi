@@ -391,16 +391,19 @@ def determine_category(inst: str, title: str, position: str, req_v2: Optional[Di
 
 
 def _canonical_inst_key(inst: str) -> str:
-    """Kaynaklar arası tekilleştirme için kanonik kurum anahtarı."""
+    """Kaynaklar arası tekilleştirme için kanonik kurum anahtarı (iç içe son-ekleri temizler)."""
     s = normalize_tr(inst)
     s = re.sub(r"^t\.?\s*c\.?\s+", "", s).strip()
-    s = re.sub(
+    suffix_rx = (
         r"\s*(?:rektorlugunden|rektorlugu|baskanligindan|baskanligi|genel mudurlugunden|genel mudurlugu|"
         r"bakanligindan|bakanligi|komutanligindan|komutanligi|belediye baskanligindan|belediye baskanligi|"
-        r"belediyesinden|belediyesi|mudurlugunden|mudurlugu|kurumundan|kurumu)$",
-        "",
-        s,
-    ).strip()
+        r"belediyesinden|belediyesi|mudurlugunden|mudurlugu|kurumundan|kurumu|valiliginden|valiligi)$"
+    )
+    for _ in range(3):
+        nxt = re.sub(suffix_rx, "", s).strip()
+        if not nxt or nxt == s:
+            break
+        s = nxt
     return re.sub(r"[^a-z0-9]", "", s)
 
 
@@ -432,11 +435,19 @@ def _dedup_role_bucket(title: str, req_v2: Dict[str, Any]) -> str:
         return "sozlesmeli_4b"
     if track == "ISKUR_4D_KURA":
         return "iskur_4d"
+    if track == "OZEL_SINAV":
+        if "kaymakam" in t:
+            return "ozel_kaymakam"
+        if "hakim" in t or "savci" in t:
+            return "ozel_hakim_savci"
+        return "ozel_sinav"
     if track == "KPSS_A_KARIYER":
         if "uzman" in t:
             return "kpss_a_uzman"
         if "mufettis" in t:
             return "kpss_a_mufettis"
+        if "denetci" in t or "denetmen" in t:
+            return "kpss_a_denetci"
         return "kpss_a_other"
     if "zabita" in t:
         return "zabita"

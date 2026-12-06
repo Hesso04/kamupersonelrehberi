@@ -10,6 +10,7 @@
   const PROFILE_LS_KEY = "kpr_career_profile_v1";
   const SHORTLIST_LS_KEY = "kpr_career_shortlist_v1";
   const CHECKLIST_LS_KEY = "kpr_career_checklists_v1";
+  const HIDDEN_LS_KEY = "kpr_career_hidden_v1";
   const GUEST_AI_LS_KEY = "kpr_career_guest_ai_v1";
   const MAX_SHORTLIST = 30;
   const PAGE_SIZE = 24;
@@ -23,8 +24,8 @@
     { code: "6552", label: "6552 D/DE Ehliyet" },
     { code: "6555", label: "6555 SRC" },
     { code: "6556", label: "6556 Psikoteknik" },
-    { code: "6215", label: "6215 F Klavye" },
-    { code: "6506", label: "6506 Hijyen" }
+    { code: "6506", label: "6506 F Klavye" },
+    { code: "6229", label: "6229 Hijyen" }
   ];
 
   const CHECKLIST_ITEMS = [
@@ -160,6 +161,8 @@
       academic_level: "",
       disability_status: "",
       preferred_cities: ["Türkiye Geneli"],
+      strict_city_only: false,
+      open_to_kpss_a: true,
       open_to_4b: true,
       open_to_iskur: true,
       open_to_askeri: true,
@@ -203,6 +206,9 @@
     compareIds: [],
     shortlistTab: "list",
     checklists: {},
+    hiddenJobIds: [],
+    workbenchOpen: false,
+    dismissedBanners: {},
     advisorMessages: [],
     lastFocusedEl: null,
     toastTimer: null
@@ -231,13 +237,27 @@
     return root.KPRCareerEntitlements || root.KPREntitlements || null;
   }
 
-  function showToast(msg) {
+  function showToast(msg, undoLabel, undoFn) {
     const el = document.getElementById("robot-toast");
     if (!el) return;
-    el.textContent = String(msg || "");
+    el.innerHTML = "";
+    const span = document.createElement("span");
+    span.textContent = String(msg || "");
+    el.appendChild(span);
+    if (undoLabel && typeof undoFn === "function") {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "toast-undo-btn";
+      btn.textContent = undoLabel;
+      btn.onclick = () => {
+        el.classList.remove("show");
+        undoFn();
+      };
+      el.appendChild(btn);
+    }
     el.classList.add("show");
     clearTimeout(STATE.toastTimer);
-    STATE.toastTimer = setTimeout(() => el.classList.remove("show"), 3400);
+    STATE.toastTimer = setTimeout(() => el.classList.remove("show"), undoFn ? 5200 : 3200);
   }
 
   function getGuestAiUsed() {
@@ -301,17 +321,33 @@
     }
   }
 
+  function saveLocalHiddenJobs() {
+    try { localStorage.setItem(HIDDEN_LS_KEY, JSON.stringify(STATE.hiddenJobIds)); } catch (_) {}
+  }
+
+  function loadLocalHiddenJobs() {
+    try {
+      const raw = localStorage.getItem(HIDDEN_LS_KEY);
+      const arr = raw ? JSON.parse(raw) : [];
+      STATE.hiddenJobIds = Array.isArray(arr) ? arr.map(String) : [];
+    } catch (_) {
+      STATE.hiddenJobIds = [];
+    }
+  }
+
   function clearAllLocalUserData() {
     try {
       localStorage.removeItem(PROFILE_LS_KEY);
       localStorage.removeItem(SHORTLIST_LS_KEY);
       localStorage.removeItem(CHECKLIST_LS_KEY);
+      localStorage.removeItem(HIDDEN_LS_KEY);
       localStorage.removeItem(GUEST_AI_LS_KEY);
     } catch (_) {}
     STATE.profile = createDefaultProfile();
     STATE.shortlist = [];
     STATE.compareIds = [];
     STATE.checklists = {};
+    STATE.hiddenJobIds = [];
     STATE.evalResult = null;
     STATE.memberRecord = null;
     STATE.advisorMessages = [];
@@ -706,7 +742,7 @@
       if (g("wiz-dept-inp")) {
         p.department_text = g("wiz-dept-inp").value.trim();
         if (root.KPRCareerEngine) {
-          const mapped = root.KPRCareerEngine.mapTextToOsymCodes(p.department_text, p.education_level, "bolum", STATE.osymCodes);
+          const mapped = root.KPRCareerEngine.mapTextToOsymCodes(p.department_text, p.education_level, "mezuniyet", STATE.osymCodes);
           const gen = p.education_level === "lisans" ? "4001" : (p.education_level === "onlisans" ? "3001" : "2001");
           p.dept_osym_codes = Array.from(new Set([gen].concat(mapped)));
         }
@@ -755,7 +791,7 @@
     STATE.profile.education_level = edu;
     const gen = edu === "lisans" ? "4001" : (edu === "onlisans" ? "3001" : "2001");
     const mapped = root.KPRCareerEngine
-      ? root.KPRCareerEngine.mapTextToOsymCodes(STATE.profile.department_text, edu, "bolum", STATE.osymCodes)
+      ? root.KPRCareerEngine.mapTextToOsymCodes(STATE.profile.department_text, edu, "mezuniyet", STATE.osymCodes)
       : [];
     STATE.profile.dept_osym_codes = Array.from(new Set([gen].concat(mapped)));
     saveLocalProfile();
@@ -969,6 +1005,7 @@
   function updateCommandBar() {
     const cloudPill = document.getElementById("robot-cloud-pill");
     const summaryEl = document.getElementById("cmd-profile-summary");
+    const personaSel = document.getElementById("cmd-persona-sel");
     const editBtn = document.getElementById("cmd-edit-profile-btn");
     const slBtn = document.getElementById("cmd-shortlist-btn");
     const printBtn = document.getElementById("cmd-print-btn");
@@ -976,6 +1013,7 @@
     const logoutBtn = document.getElementById("robot-logout-btn");
 
     const isDash = STATE.profile.onboarding_completed && Boolean(STATE.evalResult);
+    if (personaSel) personaSel.style.display = isDash ? "inline-flex" : "none";
     if (editBtn) editBtn.style.display = isDash ? "inline-flex" : "none";
     if (slBtn) slBtn.style.display = isDash ? "inline-flex" : "none";
     if (printBtn) printBtn.style.display = isDash ? "inline-flex" : "none";
@@ -990,7 +1028,7 @@
     } else {
       if (cloudPill) {
         cloudPill.className = "status-pill";
-        cloudPill.textContent = "Yerel Misafir Modu";
+        cloudPill.textContent = "Yerel Mod";
       }
       if (loginBtn) loginBtn.style.display = "inline-flex";
       if (logoutBtn) logoutBtn.style.display = "none";
@@ -998,18 +1036,40 @@
 
     if (summaryEl && STATE.evalResult) {
       const ev = STATE.evalResult;
-      const scStr = ev.user_score !== null ? `${ev.score_type} ${ev.user_score.toFixed(2)}` : "KPSS'siz / Hazırlık";
-      const daysStr = ev.kpss_status.days_left !== null ? ` • ${ev.kpss_status.days_left} gün geçerli` : "";
-      summaryEl.textContent = `${getEduLabel(ev.effective_education)} • ${scStr}${daysStr} • ${ev.active_matches.length} uygun ilan`;
+      const scStr = ev.user_score !== null ? `${ev.score_type} ${ev.user_score.toFixed(2)}` : "KPSS'siz / Kura";
+      const deptStr = STATE.profile.department_text ? ` • ${STATE.profile.department_text.slice(0, 26)}` : "";
+      const cityArr = STATE.profile.preferred_cities || [];
+      const cityStr = cityArr.length && cityArr[0] !== "Türkiye Geneli" ? ` • ${cityArr.slice(0, 2).join(", ")}` : "";
+      summaryEl.textContent = `${getEduLabel(ev.effective_education)} • ${scStr}${deptStr}${cityStr}`;
     }
     updateShortlistBadges();
+  }
+
+  function dismissBanner(id) {
+    STATE.dismissedBanners[id] = true;
+    const el = document.getElementById(id);
+    if (el) el.style.display = "none";
+  }
+
+  function onCmdPersonaChange(val) {
+    const sel = document.getElementById("cmd-persona-sel");
+    if (sel) sel.value = "";
+    if (!val) return;
+    if (val === "__wizard__") {
+      restartOnboarding();
+      return;
+    }
+    applyQuickPersona(val);
   }
 
   function renderWorkspace() {
     hideAllViews();
     const previewBanner = document.getElementById("patron-preview-banner");
     const verifyBanner = document.getElementById("email-verify-banner");
-    if (previewBanner) previewBanner.style.display = (STATE.isPatronPreview && !STATE.flag.enabled) ? "flex" : "none";
+    if (previewBanner) {
+      const showPrev = (STATE.isPatronPreview && !STATE.flag.enabled) && !STATE.dismissedBanners["patron-preview-banner"];
+      previewBanner.style.display = showPrev ? "flex" : "none";
+    }
     if (verifyBanner) verifyBanner.style.display = "none";
 
     // 1. Pasif / Bakım modu (Yönetici önizlemesi hariç)
@@ -1064,7 +1124,10 @@
     const dv = document.getElementById("robot-dashboard-view");
     if (dv) dv.style.display = "block";
     const guestBanner = document.getElementById("guest-convert-banner");
-    if (guestBanner) guestBanner.style.display = !STATE.fbUser ? "flex" : "none";
+    if (guestBanner) {
+      // Komut çubuğunda zaten 'Yerel Mod' rozeti ve 'Buluta Kaydet' butonu olduğu için yedek şeridi gizli tutuyoruz
+      guestBanner.style.display = "none";
+    }
     renderDashboard();
     updateCommandBar();
   }
@@ -1073,6 +1136,208 @@
     if (!root.KPRCareerEngine) return;
     STATE.evalResult = root.KPRCareerEngine.evaluateAll(STATE.profile, STATE.jobs, STATE.placements, STATE.osymCodes);
     renderWorkspace();
+  }
+
+  /* =====================================================================
+     CANLI ESNEK KARİYER TEZGAHI (SATIR-İÇİ ANLIK HIZLI AYARLAR)
+     ===================================================================== */
+  function commitLiveTweak() {
+    saveLocalProfile();
+    reEvaluateAndRender();
+    if (STATE.fbUser) syncProfileToCloud(false);
+  }
+
+  function toggleWorkbench() {
+    STATE.workbenchOpen = !STATE.workbenchOpen;
+    renderWorkbench();
+  }
+
+  function wbSetMode(mode) {
+    STATE.profile.open_to_kpss_a = (mode === "flex");
+    if (mode === "net" && STATE.matchFilter === "special_exam") {
+      STATE.matchFilter = "all";
+    }
+    commitLiveTweak();
+    showToast(mode === "net" ? "Net Uygunlar modu: yalnızca KPSS B / 4-B / Kura" : "Esnek Keşif modu: KPSS A & Özel Sınav dahil");
+  }
+
+  function wbSetEdu(edu) {
+    if (!["ortaogretim", "onlisans", "lisans"].includes(edu)) return;
+    const prevKey = activeScoreKeyForEdu(STATE.profile.education_level);
+    const nextKey = activeScoreKeyForEdu(edu);
+    const prevVal = STATE.profile.kpss_scores?.[prevKey];
+    STATE.profile.education_level = edu;
+    if (STATE.profile.kpss_scores && STATE.profile.kpss_scores[nextKey] == null && prevVal != null) {
+      STATE.profile.kpss_scores[nextKey] = prevVal;
+    }
+    const gen = edu === "lisans" ? "4001" : (edu === "onlisans" ? "3001" : "2001");
+    if (root.KPRCareerEngine) {
+      const mapped = root.KPRCareerEngine.mapTextToOsymCodes(STATE.profile.department_text, edu, "mezuniyet", STATE.osymCodes);
+      STATE.profile.dept_osym_codes = Array.from(new Set([gen].concat(mapped)));
+    } else {
+      STATE.profile.dept_osym_codes = [gen];
+    }
+    commitLiveTweak();
+  }
+
+  function wbStepScore(delta) {
+    const sk = activeScoreKeyForEdu(STATE.profile.education_level);
+    if (!STATE.profile.kpss_scores) STATE.profile.kpss_scores = { P3: null, P93: null, P94: null };
+    const cur = parseFloat(STATE.profile.kpss_scores[sk] ?? 75);
+    const next = Math.max(0, Math.min(100, Math.round(((Number.isFinite(cur) ? cur : 75) + delta) * 10) / 10));
+    STATE.profile.kpss_scores[sk] = next;
+    commitLiveTweak();
+  }
+
+  function wbSetScore(rawVal) {
+    const sk = activeScoreKeyForEdu(STATE.profile.education_level);
+    if (!STATE.profile.kpss_scores) STATE.profile.kpss_scores = { P3: null, P93: null, P94: null };
+    const s = String(rawVal || "").replace(",", ".").trim();
+    if (!s) {
+      STATE.profile.kpss_scores[sk] = null;
+    } else {
+      const n = parseFloat(s);
+      if (Number.isFinite(n)) STATE.profile.kpss_scores[sk] = Math.max(0, Math.min(100, n));
+    }
+    commitLiveTweak();
+  }
+
+  function wbSetDept(rawText) {
+    const txt = String(rawText || "").trim();
+    STATE.profile.department_text = txt;
+    const edu = STATE.profile.education_level || "lisans";
+    const gen = edu === "lisans" ? "4001" : (edu === "onlisans" ? "3001" : "2001");
+    if (root.KPRCareerEngine) {
+      const mapped = root.KPRCareerEngine.mapTextToOsymCodes(txt, edu, "mezuniyet", STATE.osymCodes);
+      STATE.profile.dept_osym_codes = Array.from(new Set([gen].concat(mapped)));
+    }
+    commitLiveTweak();
+  }
+
+  function wbAddCity() {
+    const inp = document.getElementById("wb-city-inp");
+    const val = (inp ? inp.value : "").trim();
+    if (!val) return;
+    const cur = (STATE.profile.preferred_cities || []).filter((c) => c && c !== "Türkiye Geneli");
+    if (!cur.some((c) => c.toLocaleLowerCase("tr-TR") === val.toLocaleLowerCase("tr-TR"))) {
+      cur.push(val);
+    }
+    STATE.profile.preferred_cities = cur.length ? cur : ["Türkiye Geneli"];
+    if (inp) inp.value = "";
+    commitLiveTweak();
+  }
+
+  function wbRemoveCity(cityName) {
+    const cur = (STATE.profile.preferred_cities || []).filter((c) => c !== cityName);
+    STATE.profile.preferred_cities = cur.length ? cur : ["Türkiye Geneli"];
+    if (STATE.profile.preferred_cities[0] === "Türkiye Geneli") {
+      STATE.profile.strict_city_only = false;
+    }
+    commitLiveTweak();
+  }
+
+  function wbToggleStrictCity() {
+    const hasCity = (STATE.profile.preferred_cities || []).some((c) => c && c !== "Türkiye Geneli");
+    if (!hasCity) {
+      showToast("Önce en az bir şehir seçin (örn. Ankara, İstanbul).");
+      return;
+    }
+    STATE.profile.strict_city_only = !STATE.profile.strict_city_only;
+    commitLiveTweak();
+  }
+
+  function wbToggleChannel(key) {
+    STATE.profile[key] = !(STATE.profile[key] !== false);
+    commitLiveTweak();
+  }
+
+  function renderWorkbench() {
+    const p = STATE.profile;
+    const ev = STATE.evalResult;
+    const body = document.getElementById("wb-body");
+    const expBtn = document.getElementById("wb-expand-btn");
+    const sumTxt = document.getElementById("wb-summary-text");
+    const netBtn = document.getElementById("wb-mode-net");
+    const flexBtn = document.getElementById("wb-mode-flex");
+
+    const isFlex = p.open_to_kpss_a !== false;
+    if (netBtn) netBtn.classList.toggle("active", !isFlex);
+    if (flexBtn) flexBtn.classList.toggle("active", isFlex);
+
+    if (sumTxt && ev) {
+      const sk = activeScoreKeyForEdu(p.education_level);
+      const scVal = p.kpss_scores?.[sk];
+      const scPart = scVal != null ? `${sk} ${Number(scVal).toFixed(1)}` : "KPSS'siz";
+      const cities = (p.preferred_cities || []).filter((c) => c && c !== "Türkiye Geneli");
+      const cityPart = cities.length ? (p.strict_city_only ? `Sadece ${cities.slice(0, 2).join(", ")}` : cities.slice(0, 2).join(", ")) : "Türkiye Geneli";
+      const deptPart = p.department_text ? p.department_text.slice(0, 22) : "Genel Bölüm";
+      sumTxt.textContent = `${getEduLabel(p.education_level)} • ${scPart} • ${deptPart} • ${cityPart}`;
+    }
+
+    if (expBtn) {
+      expBtn.setAttribute("aria-expanded", STATE.workbenchOpen ? "true" : "false");
+      expBtn.textContent = STATE.workbenchOpen ? "Gizle ▴" : "Ayarla ▾";
+    }
+    if (!body) return;
+    body.style.display = STATE.workbenchOpen ? "block" : "none";
+    if (!STATE.workbenchOpen) return;
+
+    const sk = activeScoreKeyForEdu(p.education_level);
+    const scVal = p.kpss_scores?.[sk] ?? "";
+    const eduCodes = (STATE.osymCodes || []).filter((c) => c.category === "mezuniyet" && (c.education_level === p.education_level || c.education_level === "tum"));
+    const deptOpts = eduCodes.slice(0, 80).map((c) => `<option value="${escHtml(c.title)}">${escHtml(c.code + " — " + c.title)}</option>`).join("");
+    const cities81 = (root.KPRCareerEngine && root.KPRCareerEngine.TURKISH_CITIES_81) ? root.KPRCareerEngine.TURKISH_CITIES_81 : [];
+    const cityOpts = cities81.map((c) => `<option value="${escHtml(c.name)}"></option>`).join("");
+    const pickedCities = (p.preferred_cities || []).filter((c) => c && c !== "Türkiye Geneli");
+
+    body.innerHTML =
+      `<div class="wb-grid">` +
+        `<div class="wb-cell">` +
+          `<span class="wb-lbl">Öğrenim Düzeyi</span>` +
+          `<div class="wb-seg-group">` +
+            `<button type="button" class="wb-seg-btn ${p.education_level === "ortaogretim" ? "active" : ""}" onclick="wbSetEdu('ortaogretim')">Lise</button>` +
+            `<button type="button" class="wb-seg-btn ${p.education_level === "onlisans" ? "active" : ""}" onclick="wbSetEdu('onlisans')">Ön Lisans</button>` +
+            `<button type="button" class="wb-seg-btn ${p.education_level === "lisans" ? "active" : ""}" onclick="wbSetEdu('lisans')">Lisans</button>` +
+          `</div>` +
+        `</div>` +
+        `<div class="wb-cell">` +
+          `<label class="wb-lbl" for="wb-score-inp">KPSS Puanı (${escHtml(sk)})</label>` +
+          `<div class="wb-stepper">` +
+            `<button type="button" class="wb-step-btn" onclick="wbStepScore(-1)" aria-label="Puanı 1 azalt">−1</button>` +
+            `<input type="number" step="0.1" min="0" max="100" id="wb-score-inp" class="robot-input wb-score-inp" value="${escHtml(scVal)}" placeholder="Yok" onchange="wbSetScore(this.value)">` +
+            `<button type="button" class="wb-step-btn" onclick="wbStepScore(1)" aria-label="Puanı 1 artır">+1</button>` +
+            `<button type="button" class="wb-step-btn" onclick="wbStepScore(5)" title="Puanım +5 olsa">+5</button>` +
+          `</div>` +
+        `</div>` +
+        `<div class="wb-cell">` +
+          `<label class="wb-lbl" for="wb-dept-inp">Bölüm / ÖSYM Kodu</label>` +
+          `<input type="text" id="wb-dept-inp" list="wb-dept-datalist" class="robot-input wb-inline-inp" value="${escHtml(p.department_text || "")}" placeholder="Örn: İşletme, Hemşirelik, 4531..." onchange="wbSetDept(this.value)">` +
+          `<datalist id="wb-dept-datalist">${deptOpts}</datalist>` +
+        `</div>` +
+        `<div class="wb-cell">` +
+          `<label class="wb-lbl" for="wb-city-inp">Şehir Tercihi (81 İl)</label>` +
+          `<div class="wb-city-row">` +
+            `<input type="text" id="wb-city-inp" list="wb-city-datalist" class="robot-input wb-inline-inp" placeholder="İl seç / yaz..." onkeydown="if(event.key==='Enter'){event.preventDefault();wbAddCity();}">` +
+            `<button type="button" class="btn-robot-secondary btn-xs" onclick="wbAddCity()">Ekle</button>` +
+          `</div>` +
+          `<datalist id="wb-city-datalist">${cityOpts}</datalist>` +
+          `<div class="wb-city-chips">` +
+            (pickedCities.length
+              ? pickedCities.map((c) => `<span class="wb-city-chip">${escHtml(c)}<button type="button" aria-label="${escHtml(c)} kaldır" onclick="wbRemoveCity('${escHtml(c)}')">&times;</button></span>`).join("")
+              : `<span class="wb-city-chip">Tüm Türkiye</span>`) +
+          `</div>` +
+        `</div>` +
+      `</div>` +
+      `<div class="wb-channels-bar">` +
+        `<div class="wb-channel-chips">` +
+          `<button type="button" class="wb-channel-pill ${p.strict_city_only ? "active" : ""}" onclick="wbToggleStrictCity()">${p.strict_city_only ? "✓ " : ""}Sadece Seçili İller</button>` +
+          `<button type="button" class="wb-channel-pill ${p.open_to_4b !== false ? "active" : ""}" onclick="wbToggleChannel('open_to_4b')">${p.open_to_4b !== false ? "✓ " : ""}657/4-B</button>` +
+          `<button type="button" class="wb-channel-pill ${p.open_to_iskur !== false ? "active" : ""}" onclick="wbToggleChannel('open_to_iskur')">${p.open_to_iskur !== false ? "✓ " : ""}KPSS'siz / Kura</button>` +
+          `<button type="button" class="wb-channel-pill ${p.open_to_kpss_a !== false ? "active" : ""}" onclick="wbToggleChannel('open_to_kpss_a')">${p.open_to_kpss_a !== false ? "✓ " : ""}KPSS A / Özel Sınav</button>` +
+          `<button type="button" class="wb-channel-pill ${p.open_to_askeri !== false ? "active" : ""}" onclick="wbToggleChannel('open_to_askeri')">${p.open_to_askeri !== false ? "✓ " : ""}Askeri / Emniyet</button>` +
+        `</div>` +
+        `<button type="button" class="text-link-btn" style="min-height:auto;padding:2px 4px;font-size:12px;" onclick="openProfileModal()">Tüm Belge &amp; YDS Ayarları →</button>` +
+      `</div>`;
   }
 
   /* =====================================================================
@@ -1091,28 +1356,36 @@
       alertCnt.textContent = String(nNew);
     }
 
-    // 4 KPI Kartı
+    // 4 KPI Kartı (Matematiksel olarak %100 tutarlı)
     const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = String(v); };
-    const highCnt = ev.active_matches.filter((m) => m.band === "Yüksek Uyum").length;
-    setTxt("kpi-active-cnt", ev.active_matches.length);
-    setTxt("kpi-active-sub", `${highCnt} yüksek uyum • ${ev.verify_guide_jobs.length} kılavuz`);
+    const hiddenSet = new Set(STATE.hiddenJobIds);
+    const visibleActive = (ev.active_matches || []).filter((m) => !hiddenSet.has(String(m.job_id || m.id)));
+    const ts = ev.track_summary || { kpss_b: 0, special_exam: 0, kura: 0 };
+    const directCnt = visibleActive.filter((m) => m.track !== "KPSS_A_KARIYER" && m.track !== "OZEL_SINAV").length;
+    const specCnt = visibleActive.filter((m) => m.track === "KPSS_A_KARIYER" || m.track === "OZEL_SINAV").length;
+
+    setTxt("kpi-active-cnt", visibleActive.length);
+    setTxt("kpi-active-sub", specCnt > 0
+      ? `${directCnt} KPSS B/4-B/Kura • ${specCnt} Özel Sınav`
+      : `${directCnt} doğrudan • ${ev.verify_guide_jobs.length} kılavuz`);
 
     const urg = ev.urgency_summary || { critical_3d: 0, week_7d: 0, upcoming: 0, normal: 0 };
     setTxt("kpi-urgent-cnt", (urg.critical_3d || 0) + (urg.upcoming || 0));
     setTxt("kpi-urgent-sub", `${urg.critical_3d || 0} son 3 gün • ${urg.upcoming || 0} yakında`);
 
     setTxt("kpi-near-cnt", ev.near_miss_jobs.length);
-    setTxt("kpi-near-sub", `${ev.cert_impact_summary.length} yüksek getirili belge/dil`);
+    setTxt("kpi-near-sub", `${ev.cert_impact_summary.length} getirili belge/dil`);
 
     setTxt("kpi-shortlist-cnt", STATE.shortlist.length);
-    setTxt("kpi-shortlist-sub", `${STATE.shortlist.length}/${MAX_SHORTLIST} slot • Karşılaştır & Evrak`);
+    setTxt("kpi-shortlist-sub", `${STATE.shortlist.length}/${MAX_SHORTLIST} slot • Karşılaştır`);
 
     // Sekme sayaç rozetleri
-    setTxt("badge-matches", ev.active_matches.length);
+    setTxt("badge-matches", visibleActive.length);
     setTxt("badge-nearmiss", ev.near_miss_jobs.length);
     setTxt("badge-eliminated", ev.eliminated_jobs.length);
     setTxt("badge-history", ev.historical_matches.length);
 
+    renderWorkbench();
     renderActiveMatchesTab();
     renderNearMissTab();
     renderEliminatedTab();
@@ -1232,8 +1505,43 @@
 
   function scoreBandClass(band) {
     if (band === "Yüksek Uyum") return "ms-pass";
-    if (band === "Orta Uyum" || band === "Kura / Şans Bazlı" || band === "Kılavuz İncelenmeli" || band === "Kıl Payı") return "ms-warn";
+    if (band === "Orta Uyum" || band === "Kura / Şans Bazlı") return "ms-info";
+    if (band === "KPSS A / Özel Sınav" || band === "Özel Yarışma Sınavı" || band === "Kılavuz İncelenmeli" || band === "Kıl Payı") return "ms-warn";
     return "ms-fail";
+  }
+
+  function formatTrackBadge(m) {
+    if (m.track === "OZEL_SINAV") return `<span class="ms-pill ms-warn">Özel Yarışma Sınavı</span>`;
+    if (m.track === "KPSS_A_KARIYER") return `<span class="ms-pill ms-warn">KPSS A Grubu</span>`;
+    if (m.track === "BILISIM_375") return `<span class="ms-pill ms-info">375 KHK Bilişim</span>`;
+    if (m.is_kpss_free || m.track === "ISKUR_4D_KURA") return `<span class="ms-pill ms-info">KPSS'siz / Kura</span>`;
+    if (m.is_4b) return `<span class="ms-pill ms-info">657/4-B</span>`;
+    return `<span class="status-pill">KPSS B</span>`;
+  }
+
+  function hideMatchJob(jobId) {
+    const jid = String(jobId);
+    if (!STATE.hiddenJobIds.includes(jid)) {
+      STATE.hiddenJobIds.push(jid);
+      saveLocalHiddenJobs();
+    }
+    renderDashboard();
+    showToast("İlan listeden gizlendi.", "Geri Al", () => unhideMatchJob(jid));
+  }
+
+  function unhideMatchJob(jobId) {
+    const jid = String(jobId);
+    STATE.hiddenJobIds = STATE.hiddenJobIds.filter((x) => x !== jid);
+    saveLocalHiddenJobs();
+    renderDashboard();
+    showToast("İlan tekrar gösteriliyor ✓");
+  }
+
+  function restoreAllHiddenJobs() {
+    STATE.hiddenJobIds = [];
+    saveLocalHiddenJobs();
+    renderDashboard();
+    showToast("Gizlenen tüm ilanlar geri yüklendi ✓");
   }
 
   function renderMatchCardV2(m, mode = "active") {
@@ -1245,17 +1553,32 @@
     const scoreCls = scoreBandClass(m.band);
     const scoreLabel = mode === "nearmiss"
       ? `Kıl Payı • Potansiyel %${m.potential_score ?? m.score}`
-      : `${m.band} (%${m.score})`;
+      : `${m.band} • %${m.score}`;
 
-    // 4 sütunlu şeffaf 3-durumlu özet şeridi
+    // v2.5 Yüksek Sinyalli Rozet Seçici (En fazla 3 anlamlı rozet — tekrarlayan 5 yeşil rozet yok!)
     const checks = Array.isArray(m.checks) ? m.checks : [];
-    const stripChecks = checks.slice(0, 5).map((ch) => {
-      const cls = ch.state === "PASS" ? "ms-pass" : (ch.state === "WARN" ? "ms-warn" : "ms-fail");
-      const ico = ch.state === "PASS" ? "✓" : (ch.state === "WARN" ? "!" : "✕");
-      return `<span class="ms-pill ${cls}" title="${escHtml(ch.detail)}">${ico} ${escHtml(ch.label)}</span>`;
-    }).join("");
+    const signalPills = [];
+    // 1. Önce varsa uyarılar (KPSS A, Özel Sınav, 375 Bilişim, Süre uyarısı vb.)
+    checks.filter((ch) => ch.state === "WARN").slice(0, 2).forEach((ch) => {
+      signalPills.push(`<span class="ms-pill ms-warn" title="${escHtml(ch.detail)}">! ${escHtml(ch.label)}</span>`);
+    });
+    // 2. Ayırıcı eşleşme kanıtları (birebir bölüm, baraj farkı, şehir uyumu, mülakatsız avantaj)
+    if (signalPills.length < 3 && m.city_matched) {
+      signalPills.push(`<span class="ms-pill ms-pass">✓ Şehrinizde</span>`);
+    }
+    if (signalPills.length < 3 && m.score_delta != null && m.score_delta >= 0 && m.track !== "KPSS_A_KARIYER" && m.track !== "OZEL_SINAV") {
+      signalPills.push(`<span class="ms-pill ms-pass">✓ Baraj +${Number(m.score_delta).toFixed(1)}</span>`);
+    }
+    if (signalPills.length < 3) {
+      const g4 = checks.find((ch) => ch.gate === "G4" && ch.state === "PASS" && (ch.detail || "").includes("birebir"));
+      if (g4) signalPills.push(`<span class="ms-pill ms-pass" title="${escHtml(g4.detail)}">✓ Birebir Bölüm</span>`);
+    }
+    if (signalPills.length < 2 && !m.has_interview && (m.track === "KPSS_B_4B" || m.track === "KPSS_B_MERKEZI") && m.confidence !== "low") {
+      signalPills.push(`<span class="ms-pill ms-pass">✓ Mülakatsız / Doğrudan</span>`);
+    }
+    const stripChecks = signalPills.slice(0, 3).join("");
 
-    // Tam detay akordiyonu
+    // Tam detay akordiyonu (8 kapı + skor dökümü)
     const detailRows = checks.map((ch) => {
       const cls = ch.state === "PASS" ? "ms-pass" : (ch.state === "WARN" ? "ms-warn" : "ms-fail");
       const tag = ch.state === "PASS" ? "UYGUN" : (ch.state === "WARN" ? "DOĞRULA" : "ENGEL");
@@ -1280,8 +1603,7 @@
           `<div class="match-card-head-left">` +
             `<div class="match-eyebrow-row">` +
               `<span class="match-inst">${escHtml(m.institution)}</span>` +
-              (m.is_4b ? `<span class="ms-pill ms-info">657/4-B</span>` : "") +
-              (m.is_kpss_free ? `<span class="ms-pill ms-warn">KPSS'siz / Kura</span>` : "") +
+              formatTrackBadge(m) +
               urgHtml +
             `</div>` +
             `<h3 class="match-title">${escHtml(m.title || m.position)}</h3>` +
@@ -1294,23 +1616,23 @@
           `<span>📍 ${escHtml(m.city || "Türkiye Geneli")}</span>` +
           `<span>👥 ${escHtml(m.quota_display || (m.total_positions ? m.total_positions + " Kişi" : "Resmi Kılavuzda"))}</span>` +
           `<span>🗓 ${escHtml(dateTxt)}</span>` +
-          (m.source_name ? `<span>🏛 ${escHtml(m.source_name)}</span>` : "") +
         `</div>` +
         (stripChecks ? `<div class="breakdown-strip">${stripChecks}</div>` : "") +
         (missingHtml ? `<div class="breakdown-strip">${missingHtml}</div>` : "") +
         `<details class="match-accordion">` +
-          `<summary>Detaylı Uygunluk Analizi &amp; Kural Kırılımı (${checks.length} kriter)</summary>` +
+          `<summary>Uygunluk Analizi &amp; Kural Kırılımı (${checks.length} kriter)</summary>` +
           `<div class="checks-detail-list">${detailRows}</div>` +
           (m.is_4b ? `<div class="card-4b-note"><strong>657/4-B Bilgilendirme:</strong> Sözleşmeli pozisyona atanıp istifa edilmesi halinde 1 yıl başka 4/B pozisyona atanamama kuralı geçerlidir (unvan değişikliği hariç).</div>` : "") +
         `</details>` +
         `<div class="match-actions-bar">` +
           `<div class="match-actions-left">` +
-            `<button type="button" class="btn-robot-secondary btn-sm ${inShortlist ? "btn-shortlist-active" : ""}" onclick="toggleShortlistJob('${escHtml(jid)}')">${inShortlist ? "★ Sepette" : "☆ Sepete Ekle"}</button>` +
+            `<button type="button" class="btn-robot-secondary btn-sm ${inShortlist ? "btn-shortlist-active" : ""}" onclick="toggleShortlistJob('${escHtml(jid)}')">${inShortlist ? "★ Sepette" : "☆ Sepet"}</button>` +
             `<button type="button" class="btn-robot-secondary btn-sm" onclick="openChecklistModal('${escHtml(jid)}')">📋 Evrak (${chkDone}/6)</button>` +
+            (mode === "active" ? `<button type="button" class="btn-robot-secondary btn-sm" onclick="hideMatchJob('${escHtml(jid)}')" title="Bu ilanı listeden gizle">Gizle</button>` : "") +
           `</div>` +
           `<div class="match-actions-right">` +
             (portalDetailUrl ? `<a href="${escHtml(portalDetailUrl)}" target="_blank" rel="noopener noreferrer" class="btn-robot-primary btn-sm">İlan &amp; Kılavuz ↗</a>` : "") +
-            `<button type="button" class="btn-robot-secondary btn-sm" onclick="openFeedbackModal('${escHtml(jid)}')">Hata Bildir</button>` +
+            `<button type="button" class="btn-robot-secondary btn-sm" onclick="openFeedbackModal('${escHtml(jid)}')" title="Eşleşme hatası bildir">Bildir</button>` +
           `</div>` +
         `</div>` +
       `</article>`
@@ -1321,45 +1643,45 @@
     const ev = STATE.evalResult;
     if (!ev) return;
 
-    // 1. Aciliyet Takvimi
-    const urg = ev.urgency_summary || { critical_3d: 0, week_7d: 0, upcoming: 0, normal: 0 };
-    const calEl = document.getElementById("urgency-calendar-strip");
-    if (calEl) {
-      const buckets = [
-        { key: "critical_3d", label: "🔴 Son 3 Gün", cnt: urg.critical_3d || 0 },
-        { key: "week_7d", label: "🟠 4–7 Gün", cnt: urg.week_7d || 0 },
-        { key: "upcoming", label: "🟢 Yakında Başlayacak", cnt: urg.upcoming || 0 },
-        { key: "all", label: "📋 Tüm Uygun İlanlar", cnt: ev.active_matches.length }
-      ];
-      calEl.innerHTML = buckets.map((b) =>
-        `<button type="button" class="urgency-bucket-btn ${STATE.matchFilter === b.key ? "active" : ""}" onclick="setMatchFilter('${b.key}')"><span>${b.label}</span><strong>${b.cnt}</strong></button>`
-      ).join("");
-    }
+    const hiddenSet = new Set(STATE.hiddenJobIds);
+    const activeVisiblePool = (ev.active_matches || []).filter((m) => !hiddenSet.has(String(m.job_id || m.id)));
+    const hiddenActiveCnt = (ev.active_matches || []).length - activeVisiblePool.length;
 
-    // 2. Hızlı Filtre Rayı
+    // 1. Birleşik Tek Satır Hızlı Filtre Rayı (Yedekli 4 kutu takvim yerine tek şerit!)
+    const critCnt = activeVisiblePool.filter((m) => m.urgency_bucket === "critical_3d").length;
+    const weekCnt = activeVisiblePool.filter((m) => ["critical_3d", "week_7d"].includes(m.urgency_bucket)).length;
+    const upCnt = activeVisiblePool.filter((m) => m.is_upcoming).length;
+    const kpssBCnt = activeVisiblePool.filter((m) => m.track === "KPSS_B_MERKEZI" || m.track === "KPSS_B_4B" || m.track === "BILISIM_375").length;
+    const specCnt = activeVisiblePool.filter((m) => m.track === "KPSS_A_KARIYER" || m.track === "OZEL_SINAV").length;
+    const kuraCnt = activeVisiblePool.filter((m) => m.is_kpss_free || m.track === "ISKUR_4D_KURA").length;
+    const cityCnt = activeVisiblePool.filter((m) => m.city_matched).length;
+
     const railEl = document.getElementById("match-filter-rail");
     if (railEl) {
       const chips = [
-        { k: "all", l: `Tümü (${ev.active_matches.length})` },
-        { k: "critical_3d", l: `🔴 Son 3 Gün (${urg.critical_3d || 0})` },
-        { k: "week_7d", l: `🟠 Bu Hafta (${(urg.critical_3d || 0) + (urg.week_7d || 0)})` },
-        { k: "upcoming", l: `🟢 Yakında Başlayacak (${urg.upcoming || 0})` },
-        { k: "kpss_free", l: "KPSS'siz / Kura" },
-        { k: "is_4b", l: "657/4-B Sözleşmeli" },
-        { k: "city", l: "Şehrimde" },
-        { k: "verify_guide", l: `⚠️ Kılavuz İncelenmeli (${ev.verify_guide_jobs.length})` }
+        { k: "all", l: `Tümü (${activeVisiblePool.length})` },
+        { k: "kpss_b", l: `KPSS B / 4-B (${kpssBCnt})` },
+        ...(specCnt > 0 ? [{ k: "special_exam", l: `KPSS A / Özel Sınav (${specCnt})` }] : []),
+        { k: "critical_3d", l: `🔴 Son 3 Gün (${critCnt})` },
+        { k: "week_7d", l: `🟠 Bu Hafta (${weekCnt})` },
+        ...(upCnt > 0 ? [{ k: "upcoming", l: `🟢 Yakında (${upCnt})` }] : []),
+        ...(kuraCnt > 0 ? [{ k: "kpss_free", l: `KPSS'siz / Kura (${kuraCnt})` }] : []),
+        ...(cityCnt > 0 ? [{ k: "city", l: `Şehrimde (${cityCnt})` }] : []),
+        { k: "verify_guide", l: `⚠️ Kılavuz (${ev.verify_guide_jobs.length})` }
       ];
       railEl.innerHTML = chips.map((c) =>
         `<button type="button" class="quick-chip ${STATE.matchFilter === c.k ? "selected" : ""}" onclick="setMatchFilter('${c.k}')">${escHtml(c.l)}</button>`
       ).join("");
     }
 
-    // 3. Filtreleme ve Sıralama
+    // 2. Filtreleme ve Sıralama
     const q = (document.getElementById("match-search-inp")?.value || "").toLocaleLowerCase("tr-TR").trim();
     const sortBy = document.getElementById("match-sort-sel")?.value || "score_desc";
 
-    let sourceList = STATE.matchFilter === "verify_guide" ? (ev.verify_guide_jobs || []) : (ev.active_matches || []);
+    let sourceList = STATE.matchFilter === "verify_guide" ? (ev.verify_guide_jobs || []) : activeVisiblePool;
     let filtered = sourceList.filter((m) => {
+      if (STATE.matchFilter === "kpss_b" && !["KPSS_B_MERKEZI", "KPSS_B_4B", "BILISIM_375"].includes(m.track)) return false;
+      if (STATE.matchFilter === "special_exam" && !["KPSS_A_KARIYER", "OZEL_SINAV"].includes(m.track)) return false;
       if (STATE.matchFilter === "critical_3d" && m.urgency_bucket !== "critical_3d") return false;
       if (STATE.matchFilter === "week_7d" && !["critical_3d", "week_7d"].includes(m.urgency_bucket)) return false;
       if (STATE.matchFilter === "upcoming" && !m.is_upcoming) return false;
@@ -1391,8 +1713,12 @@
     const visible = filtered.slice(0, STATE.matchVisibleCount);
     const metaBar = document.getElementById("matches-meta-bar");
     if (metaBar) {
-      metaBar.innerHTML = `<span><strong>${filtered.length}</strong> ilandan <strong>${visible.length}</strong> tanesi gösteriliyor</span>` +
-        (STATE.matchFilter !== "all" || q ? `<button type="button" class="text-link-btn" style="min-height:auto;padding:2px 4px;" onclick="document.getElementById('match-search-inp').value='';setMatchFilter('all')">Filtreyi Temizle</button>` : "");
+      metaBar.innerHTML =
+        `<span><strong>${filtered.length}</strong> ilandan <strong>${visible.length}</strong> tanesi gösteriliyor</span>` +
+        `<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">` +
+          (hiddenActiveCnt > 0 ? `<button type="button" class="text-link-btn" style="min-height:auto;padding:2px 4px;font-size:12px;" onclick="restoreAllHiddenJobs()">Gizlenen (${hiddenActiveCnt}) • Geri Göster</button>` : "") +
+          (STATE.matchFilter !== "all" || q ? `<button type="button" class="text-link-btn" style="min-height:auto;padding:2px 4px;font-size:12px;" onclick="document.getElementById('match-search-inp').value='';setMatchFilter('all')">Filtreyi Temizle</button>` : "") +
+        `</div>`;
     }
 
     const listEl = document.getElementById("active-matches-list");
@@ -1947,6 +2273,20 @@
     showToast("Başvuru durumu güncellendi ✓");
   }
 
+  function updateShortlistNotes(jobId, noteText) {
+    const jid = String(jobId);
+    const item = STATE.shortlist.find((x) => String(x.job_id) === jid);
+    if (!item) return;
+    item.notes = String(noteText || "").slice(0, 240);
+    saveLocalShortlist();
+    if (STATE.fbUser && root.KPRFirebase?.upsertShortlistItem) {
+      root.KPRFirebase.upsertShortlistItem(
+        Object.assign({}, item, { checklist_json: STATE.checklists[jid] || {} }),
+        STATE.fbUser
+      ).catch(() => {});
+    }
+  }
+
   function toggleCompareSelect(jobId) {
     const jid = String(jobId);
     const idx = STATE.compareIds.indexOf(jid);
@@ -1999,6 +2339,7 @@
                 `<div class="match-inst">${escHtml(item.institution || (m && m.institution) || "")}</div>` +
                 `<div style="font-weight:800;font-size:13.5px;margin:2px 0 4px;">${escHtml(item.job_title)}</div>` +
                 `<div style="font-size:12px;color:var(--text-secondary);">Son: ${escHtml((m && m.end_date_str) || item.deadline_date || "Kılavuzda")} ${m ? `• Uyum: %${m.score}` : ""}</div>` +
+                `<input type="text" class="robot-input shortlist-note-inp" value="${escHtml(item.notes || "")}" placeholder="Kişisel not ekle (örn: Mülakat tarihi, eksik belge)..." onchange="updateShortlistNotes('${escHtml(jid)}', this.value)">` +
               `</div>` +
               `<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">` +
                 `<select class="robot-select" style="width:auto;min-height:36px;padding:4px 8px;font-size:12px;" onchange="updateShortlistStatus('${escHtml(jid)}', this.value)">` +
@@ -2113,6 +2454,8 @@
     setV("prof-military", p.military_status || "muaf");
     setV("prof-4b-status", p.employment_4b_status || "");
     setV("prof-cities", (p.preferred_cities || ["Türkiye Geneli"]).join(", "));
+    setC("prof-strict-city", Boolean(p.strict_city_only));
+    setC("prof-open-kpss-a", p.open_to_kpss_a !== false);
     setC("prof-open-4b", p.open_to_4b !== false);
     setC("prof-open-iskur", p.open_to_iskur !== false);
     setC("prof-open-askeri", p.open_to_askeri !== false);
@@ -2210,6 +2553,8 @@
     p.employment_4b_status = g("prof-4b-status")?.value || "";
     const cities = (g("prof-cities")?.value || "").split(",").map((s) => s.trim()).filter(Boolean);
     p.preferred_cities = cities.length ? cities : ["Türkiye Geneli"];
+    p.strict_city_only = Boolean(g("prof-strict-city")?.checked) && p.preferred_cities[0] !== "Türkiye Geneli";
+    p.open_to_kpss_a = Boolean(g("prof-open-kpss-a")?.checked);
     p.open_to_4b = Boolean(g("prof-open-4b")?.checked);
     p.open_to_iskur = Boolean(g("prof-open-iskur")?.checked);
     p.open_to_askeri = Boolean(g("prof-open-askeri")?.checked);
@@ -2219,10 +2564,10 @@
     p.notif_expiry = Boolean(g("prof-notif-expiry")?.checked);
     p.onboarding_completed = true;
 
-    // Bölüm kodlarını yeni metinden tazele
+    // Bölüm kodlarını yeni metinden tazele (kategori: "mezuniyet")
     if (root.KPRCareerEngine) {
       const gen = p.education_level === "lisans" ? "4001" : (p.education_level === "onlisans" ? "3001" : "2001");
-      const mapped = root.KPRCareerEngine.mapTextToOsymCodes(p.department_text, p.education_level, "bolum", STATE.osymCodes);
+      const mapped = root.KPRCareerEngine.mapTextToOsymCodes(p.department_text, p.education_level, "mezuniyet", STATE.osymCodes);
       p.dept_osym_codes = Array.from(new Set([gen].concat(mapped)));
     }
 
@@ -2358,6 +2703,7 @@
     loadLocalProfile();
     loadLocalShortlist();
     loadLocalChecklists();
+    loadLocalHiddenJobs();
 
     // Yönetici önizleme kontrolü
     try {
@@ -2472,7 +2818,23 @@
     handleAdvisorSubmit,
     toggleShortlistJob,
     updateShortlistStatus,
+    updateShortlistNotes,
     toggleCompareSelect,
+    hideMatchJob,
+    unhideMatchJob,
+    restoreAllHiddenJobs,
+    dismissBanner,
+    onCmdPersonaChange,
+    toggleWorkbench,
+    wbSetMode,
+    wbSetEdu,
+    wbStepScore,
+    wbSetScore,
+    wbSetDept,
+    wbAddCity,
+    wbRemoveCity,
+    wbToggleStrictCity,
+    wbToggleChannel,
     onProfileEduChange,
     profToggleCert,
     saveProfileFromForm,
