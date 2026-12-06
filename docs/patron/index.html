@@ -1114,11 +1114,14 @@
               <div class="card-title">GitHub Yönetici Token Kasası</div>
               <div class="card-sub">Yalnızca bu tarayıcının localStorage alanında saklanır; repoya kaydedilmez.</div>
             </div>
-            <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer" class="btn-outline btn-sm">Token Oluştur ↗</a>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <a href="https://github.com/settings/tokens/new?scopes=repo,workflow&amp;description=KamuPersonelRehberi-PatronPanel" target="_blank" rel="noopener noreferrer" class="btn-white btn-sm">Hızlı Token (Önerilen) ↗</a>
+              <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer" class="btn-outline btn-sm">Fine-Grained ↗</a>
+            </div>
           </div>
           <div class="field">
-            <label for="gh-token-inp">GitHub Fine-Grained Personal Access Token (Actions: Read/Write &amp; Contents: Read/Write)</label>
-            <input type="password" id="gh-token-inp" class="input" placeholder="github_pat_... veya ghp_...">
+            <label for="gh-token-inp">GitHub Personal Access Token (Classic: repo + workflow VEYA Fine-Grained: Actions + Contents Write)</label>
+            <input type="password" id="gh-token-inp" class="input" placeholder="ghp_... veya github_pat_...">
           </div>
           <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
             <button class="btn-white" onclick="saveGitHubToken()">Token'ı Doğrula &amp; Kaydet</button>
@@ -1126,10 +1129,10 @@
             <span id="gh-token-status" style="font-size:12px;color:var(--text-3);"></span>
           </div>
           <div style="margin-top:12px;padding:10px 12px;border-radius:8px;background:rgba(255,255,255,0.03);border:1px solid var(--border);font-size:11.5px;color:var(--text-2);line-height:1.55;">
-            <strong style="color:var(--text-1);">Nasıl alınır? (Deploy Key değil, Personal Access Token!):</strong><br>
-            1) Yukarıdaki <strong>Token Oluştur ↗</strong> linkine tıklayın.<br>
-            2) <em>Repository access</em>: <strong>Only select repositories → kamupersonelrehberi</strong> seçin.<br>
-            3) <em>Repository permissions</em>: <strong>Actions → Read and write</strong> ve <strong>Contents → Read and write</strong> yapıp <em>Generate token</em> deyin ve buraya yapıştırın.
+            <strong style="color:var(--text-1);">En Hızlı Kurulum (HTTP 401 Süre Dolumu Çözümü):</strong><br>
+            1) <strong>Hızlı Token (Önerilen) ↗</strong> butonuna tıklayın (<code>repo</code> ve <code>workflow</code> izinleri hazır seçili açılır).<br>
+            2) <em>Expiration</em> alanını <strong>90 days</strong> veya <strong>No expiration</strong> seçip <em>Generate token</em> deyin.<br>
+            3) Çıkan <code>ghp_...</code> token'ını kopyalayıp yukarıya yapıştırın ve <strong>Token'ı Doğrula &amp; Kaydet</strong>'e basın.
           </div>
         </div>
 
@@ -2537,33 +2540,84 @@
     /* =====================================================================
        GITHUB ACTIONS CANLI GEÇMİŞ & UZAKTAN KOMUTA (patron_config.json)
        ===================================================================== */
-    function loadGitHubTokenToUI() {
-      const tok = localStorage.getItem('kpr_gh_token') || '';
-      document.getElementById('gh-token-inp').value = tok;
-      document.getElementById('gh-token-status').textContent = tok ? 'Token kayıtlı (tarayıcıda güvenli).' : 'Bağlı değil (komuta butonları için gerekli).';
+    async function loadGitHubTokenToUI() {
+      const tok = (localStorage.getItem('kpr_gh_token') || '').trim();
+      const inp = document.getElementById('gh-token-inp');
+      const st = document.getElementById('gh-token-status');
+      if (inp) inp.value = tok;
+      if (!st) return;
+      if (!tok) {
+        st.style.color = 'var(--text-3)';
+        st.textContent = 'Bağlı değil (Şimdi Yayınla ve bulut ajanları için gerekli).';
+        return;
+      }
+      st.style.color = 'var(--text-3)';
+      st.textContent = 'Kayıtlı token doğrulanıyor...';
+      try {
+        const r = await fetch('https://api.github.com/user', {
+          headers: { Authorization: `Bearer ${tok}`, Accept: 'application/vnd.github+json' }
+        });
+        if (r.status === 401) {
+          st.style.color = 'var(--err)';
+          st.textContent = '⚠️ Kayıtlı GitHub Token süresi dolmuş veya iptal edilmiş (HTTP 401) — lütfen yenileyin!';
+          return;
+        }
+        if (r.ok) {
+          const exp = r.headers.get('github-authentication-token-expiration') || '';
+          const expTxt = exp ? ` • Bitiş: ${exp.slice(0, 10)}` : '';
+          st.style.color = 'var(--ok)';
+          st.textContent = `✓ Token aktif ve geçerli${expTxt}`;
+        } else {
+          st.style.color = 'var(--warn)';
+          st.textContent = `Token kayıtlı (kontrol HTTP ${r.status}).`;
+        }
+      } catch (_) {
+        st.style.color = 'var(--text-3)';
+        st.textContent = 'Token kayıtlı (tarayıcıda güvenli).';
+      }
     }
 
     async function saveGitHubToken() {
-      const tok = document.getElementById('gh-token-inp').value.trim();
+      const tok = document.getElementById('gh-token-inp').value.replace(/\s+/g, '').trim();
       if (!tok) { toast('Token alanı boş.'); return; }
       const st = document.getElementById('gh-token-status');
+      st.style.color = 'var(--text-2)';
       st.textContent = 'Doğrulanıyor...';
       try {
-        const r = await fetch(`https://api.github.com/repos/${GH_REPO}`, { headers: { Authorization: `Bearer ${tok}`, Accept: 'application/vnd.github+json' } });
-        if (!r.ok) throw new Error('HTTP ' + r.status);
+        const uRes = await fetch('https://api.github.com/user', {
+          headers: { Authorization: `Bearer ${tok}`, Accept: 'application/vnd.github+json' }
+        });
+        if (uRes.status === 401) {
+          throw new Error('HTTP 401 — Token geçersiz veya süresi dolmuş. Yeni bir PAT oluşturun.');
+        }
+        const scopes = (uRes.headers.get('x-oauth-scopes') || '').toLowerCase();
+        const exp = uRes.headers.get('github-authentication-token-expiration') || '';
+        const expTxt = exp ? ` • Bitiş: ${exp.slice(0, 10)}` : '';
+
+        const r = await fetch(`https://api.github.com/repos/${GH_REPO}`, {
+          headers: { Authorization: `Bearer ${tok}`, Accept: 'application/vnd.github+json' }
+        });
+        if (!r.ok) throw new Error('HTTP ' + r.status + ' (Repo erişimi yok)');
         const repoInfo = await r.json();
         const canPush = Boolean(repoInfo.permissions && (repoInfo.permissions.push || repoInfo.permissions.admin));
         localStorage.setItem('kpr_gh_token', tok);
-        if (canPush) {
-          st.textContent = `Doğrulandı & Yazma Yetkili (${repoInfo.full_name}) ✓`;
-          toast('GitHub token yazma yetkisiyle doğrulandı!');
+        const isClassic = tok.startsWith('ghp_');
+        const hasWorkflowScope = !isClassic || scopes.includes('workflow') || scopes.includes('repo');
+        if (canPush && hasWorkflowScope) {
+          st.style.color = 'var(--ok)';
+          st.textContent = `✓ Doğrulandı & Yazma Yetkili (${repoInfo.full_name}${expTxt})`;
+          toast('GitHub token yazma yetkisiyle doğrulandı ✓');
         } else {
-          st.textContent = 'Bağlandı ancak yazma (Actions/Contents: Read & Write) yetkisi görünmüyor!';
-          toast('Uyarı: Token yalnızca salt-okunur olabilir.');
+          st.style.color = 'var(--warn)';
+          st.textContent = '⚠️ Bağlandı ancak Actions/workflow yazma izni eksik olabilir! Classic token için repo+workflow, Fine-Grained için Actions: Read & Write seçin.';
+          toast('Uyarı: Token Actions yazma izni eksik olabilir.');
         }
         fetchGitHubRuns();
+        if (window.KPRSocialStudio) window.KPRSocialStudio.fetchStudioRuns();
       } catch (e) {
-        st.textContent = 'Geçersiz token veya yetki hatası (' + e.message + ')';
+        st.style.color = 'var(--err)';
+        st.textContent = 'Doğrulama başarısız: ' + e.message;
+        toast('GitHub Token hatası: ' + e.message);
       }
     }
 
@@ -2576,10 +2630,14 @@
     async function fetchGitHubRuns() {
       const tbody = document.getElementById('gh-runs-tbody');
       try {
-        const tok = localStorage.getItem('kpr_gh_token');
+        const tok = (localStorage.getItem('kpr_gh_token') || '').replace(/\s+/g, '').trim();
         const headers = { Accept: 'application/vnd.github+json' };
         if (tok) headers.Authorization = `Bearer ${tok}`;
-        const r = await fetch(`https://api.github.com/repos/${GH_REPO}/actions/runs?per_page=8`, { headers });
+        let r = await fetch(`https://api.github.com/repos/${GH_REPO}/actions/runs?per_page=8`, { headers });
+        if (r.status === 401 && tok) {
+          delete headers.Authorization;
+          r = await fetch(`https://api.github.com/repos/${GH_REPO}/actions/runs?per_page=8`, { headers });
+        }
         if (!r.ok) throw new Error('HTTP ' + r.status);
         const data = await r.json();
         const runs = data.workflow_runs || [];
@@ -2623,6 +2681,15 @@
           st.textContent = `Komut başarıyla kuyruğa alındı (${mode}). GitHub Actions birkaç saniye içinde başlayacak.`;
           toast('Ajanlara komut gönderildi!');
           setTimeout(fetchGitHubRuns, 4000);
+        } else if (r.status === 401) {
+          const msg401 = 'GitHub Token süresi dolmuş veya iptal edilmiş (HTTP 401). Sistem & Ayarlar sekmesinden yeni token bağlayın.';
+          st.textContent = '🔑 ' + msg401;
+          toast(msg401);
+          switchTabById('tab-system');
+          setTimeout(() => document.getElementById('gh-token-inp')?.focus(), 150);
+          return;
+        } else if (r.status === 403) {
+          throw new Error('HTTP 403 — Token\'da Actions: Read and write (veya workflow) izni eksik!');
         } else {
           const errTxt = await r.text();
           throw new Error(`HTTP ${r.status} ${errTxt.slice(0, 80)}`);
@@ -3357,6 +3424,6 @@
       } catch (_) {}
     }
   </script>
-  <script src="/assets/js/social_studio_ui.js?v=4.3.0"></script>
+  <script src="/assets/js/social_studio_ui.js?v=4.3.1"></script>
 </body>
 </html>

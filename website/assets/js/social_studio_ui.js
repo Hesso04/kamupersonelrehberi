@@ -3940,11 +3940,39 @@
     el.textContent = msg;
   }
 
+  function _handleGitHubDispatchError(status, rawTxt, contextLabel) {
+    if (status === 401) {
+      const msg = "🔑 GitHub Token süresi dolmuş veya geçersiz (HTTP 401)! Sistem & Ayarlar → GitHub Token Kasası'ndan yeni token bağlayın.";
+      _setOpsStatus(msg, true);
+      toast(msg);
+      const stEl = document.getElementById("gh-token-status");
+      if (stEl) {
+        stEl.style.color = "var(--err)";
+        stEl.textContent = "⚠️ Token süresi dolmuş (HTTP 401) — lütfen yeni token yapıştırıp kaydedin.";
+      }
+      if (typeof root.switchTabById === "function") {
+        root.switchTabById("tab-system");
+        setTimeout(() => document.getElementById("gh-token-inp")?.focus(), 150);
+      }
+      return;
+    }
+    if (status === 403) {
+      const msg = "🔒 Yetki hatası (HTTP 403): GitHub Token'da 'Actions: Read and write' (Classic için 'workflow') izni eksik!";
+      _setOpsStatus(msg, true);
+      toast(msg);
+      if (typeof root.switchTabById === "function") root.switchTabById("tab-system");
+      return;
+    }
+    const errMsg = `HTTP ${status} ${String(rawTxt || "").slice(0, 90)}`;
+    _setOpsStatus(`❌ ${contextLabel} hatası: ${errMsg}`, true);
+    toast(`GitHub dispatch hatası: ${errMsg}`);
+  }
+
   async function dispatchAutoSync(mode, label) {
-    const tok = localStorage.getItem("kpr_gh_token");
+    const tok = (localStorage.getItem("kpr_gh_token") || "").replace(/\s+/g, "").trim();
     if (!tok) {
       _setOpsStatus("⚠️ Bulut tetikleme için önce Sistem & Ayarlar sekmesinden GitHub PAT bağlayın.", true);
-      toast("Önce GitHub Token bağlayın.");
+      toast("Önce Sistem & Ayarlar sekmesinden GitHub Token bağlayın.");
       if (typeof root.switchTabById === "function") root.switchTabById("tab-system");
       return;
     }
@@ -3961,26 +3989,30 @@
         setTimeout(fetchStudioRuns, 3500);
       } else {
         const txt = await r.text();
-        throw new Error(`HTTP ${r.status} ${txt.slice(0, 90)}`);
+        _handleGitHubDispatchError(r.status, txt, label || mode);
       }
     } catch (e) {
       _setOpsStatus("❌ Tetikleme hatası: " + e.message, true);
-      toast("GitHub dispatch hatası.");
+      toast("GitHub dispatch hatası: " + e.message);
     }
   }
 
   async function triggerCloudStudio(action, force = true, queueId = "") {
-    const tok = localStorage.getItem("kpr_gh_token");
+    const tok = (localStorage.getItem("kpr_gh_token") || "").replace(/\s+/g, "").trim();
     if (!tok) {
       _setOpsStatus("⚠️ Bulut tetikleme için önce Sistem & Ayarlar sekmesinden GitHub PAT bağlayın.", true);
       toast("Önce Sistem & Ayarlar sekmesinden GitHub Token bağlayın.");
+      if (typeof root.switchTabById === "function") root.switchTabById("tab-system");
       return;
     }
     try {
       const inputs = { action, force: force ? "true" : "false" };
       if (action === "prepare" && SS.form.source_id) {
-        inputs.source_type = _normalizeEnqueueSourceType(SS.form.source_type);
-        inputs.source_id = SS.form.source_id;
+        const stNorm = _normalizeEnqueueSourceType(SS.form.source_type);
+        if (["auto", "job", "news", "raw_news"].includes(stNorm)) {
+          inputs.source_type = stNorm;
+          inputs.source_id = SS.form.source_id;
+        }
       }
       if (action === "publish" && queueId) {
         inputs.queue_id = String(queueId);
@@ -3996,7 +4028,7 @@
         setTimeout(fetchStudioRuns, 3500);
       } else {
         const txt = await r.text();
-        throw new Error(`HTTP ${r.status} ${txt.slice(0, 90)}`);
+        _handleGitHubDispatchError(r.status, txt, `Sosyal Stüdyo (${action})`);
       }
     } catch (e) {
       _setOpsStatus("❌ Sosyal Stüdyo dispatch hatası: " + e.message, true);
@@ -4007,13 +4039,20 @@
   async function fetchStudioRuns() {
     const tbody = document.getElementById("ss-gh-runs-tbody");
     if (!tbody) return;
-    const tok = localStorage.getItem("kpr_gh_token");
+    const tok = (localStorage.getItem("kpr_gh_token") || "").replace(/\s+/g, "").trim();
     const hdr = { Accept: "application/vnd.github+json" };
     if (tok) hdr.Authorization = "Bearer " + tok;
     try {
-      const r = await fetch(`https://api.github.com/repos/${GH_REPO}/actions/runs?per_page=6`, {
+      let r = await fetch(`https://api.github.com/repos/${GH_REPO}/actions/runs?per_page=6`, {
         headers: hdr
       });
+      if (r.status === 401 && tok) {
+        _setOpsStatus("🔑 Kayıtlı GitHub Token süresi dolmuş (HTTP 401)! Sistem & Ayarlar sekmesinden yenileyin.", true);
+        delete hdr.Authorization;
+        r = await fetch(`https://api.github.com/repos/${GH_REPO}/actions/runs?per_page=6`, {
+          headers: hdr
+        });
+      }
       if (!r.ok) {
         if (!tok && (r.status === 404 || r.status === 403)) {
           tbody.innerHTML = '<tr><td colspan="4" style="color:var(--text-3);">Canlı çalışma geçmişi ve tetikleme için <button class="btn-outline btn-sm" style="margin-left:6px;" onclick="switchTabById(\'tab-system\')">GitHub PAT Bağla</button></td></tr>';
