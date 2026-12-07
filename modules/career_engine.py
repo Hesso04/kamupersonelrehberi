@@ -23,7 +23,9 @@ from modules.career_knowledge_base import (
     HISTORICAL_PLACEMENTS,
     IDARI_YARGI_DEPT_CODES,
     KAYMAKAM_DEPT_CODES,
+    KIT_INSTITUTION_KEYWORDS,
     OSYM_CODES,
+    ROLE_MARKET_CUTOFF_OFFSETS,
     SCORING_WEIGHTS_V2,
     TURKISH_CITIES_81,
     VAKIF_UNIVERSITY_KEYWORDS,
@@ -112,6 +114,32 @@ CITY_ALIASES: Dict[str, str] = {
     "recep tayyip erdogan universitesi": "rize",
     "kafkas universitesi": "kars",
     "menderes": "aydin",
+    "akhisar": "manisa",
+    "karabaglar": "izmir",
+    "gaziosmanpasa": "istanbul",
+    "bergama": "izmir",
+    "karatay": "konya",
+    "eyyubiye": "sanliurfa",
+    "akseki": "antalya",
+    "ula": "mugla",
+    "mudurnu": "bolu",
+    "munzur": "tunceli",
+    "tarsus": "mersin",
+    "gebze teknik": "kocaeli",
+    "abdullah gul": "kayseri",
+    "turk alman": "istanbul",
+    "turk-alman": "istanbul",
+    "biruni": "istanbul",
+    "beykoz": "istanbul",
+    "atlas universitesi": "istanbul",
+    "galata universitesi": "istanbul",
+    "hasan kalyoncu": "gaziantep",
+    "seyh edebali": "bilecik",
+    "gerede": "bolu",
+    "mucur": "kirsehir",
+    "asarcik": "samsun",
+    "ozburun": "afyonkarahisar",
+    "bozkoy": "nigde",
 }
 
 # Çoklu Sınav Genişleme Kayıt Defteri
@@ -171,13 +199,19 @@ def _round2(val: float) -> float:
 
 
 def normalize_tr(text: Any) -> str:
-    """Türkçe karakterleri ASCII-dostu küçük harfe çevirir (NFC/NFD güvenli)."""
+    """Türkçe karakterleri ve şapkalı ünlüleri ASCII-dostu küçük harfe çevirir (NFC/NFD güvenli)."""
     s = str(text or "")
     s = (
         s.replace("\u0307", "")
         .replace("İ", "i")
         .replace("I", "i")
         .replace("ı", "i")
+        .replace("Â", "a")
+        .replace("â", "a")
+        .replace("Î", "i")
+        .replace("î", "i")
+        .replace("Û", "u")
+        .replace("û", "u")
         .replace("Ğ", "g")
         .replace("ğ", "g")
         .replace("Ü", "u")
@@ -297,7 +331,7 @@ def _keyword_hit(q: str, nkw: str) -> bool:
     """Kısa/uzun anahtar kelime eşleştirmesi (kelime sınırı kontrollü)."""
     if len(nkw) < 2:
         return False
-    if len(nkw) <= 4 or " " not in nkw:
+    if len(nkw) <= 4 or " " not in nkw or len(nkw.rsplit(" ", 1)[-1]) == 1:
         return bool(re.search(r"(?:^|[^a-z0-9])" + re.escape(nkw) + r"(?:$|[^a-z0-9])", q))
     return nkw in q
 
@@ -602,6 +636,8 @@ def extract_cities_from_texts(city_field: str, inst_text: str, title_text: str) 
 
     # 1. Alias ve üniversite eşleşmeleri
     for alias, canonical in CITY_ALIASES.items():
+        if alias == "gaziosmanpasa" and "gaziosmanpasa universitesi" in combined:
+            continue
         if _keyword_hit(combined, alias) and canonical not in found:
             found.append(canonical)
 
@@ -638,6 +674,155 @@ def _detect_institution_sector(inst_norm: str) -> str:
     if "vakif" in inst_norm and "universite" in inst_norm:
         return "vakif_universitesi"
     return "devlet"
+
+
+def _is_kit_institution(inst_norm: str) -> bool:
+    """Kurumun 399 sayılı KHK kapsamındaki KİT olup olmadığını tespit eder."""
+    if not inst_norm:
+        return False
+    return any(_keyword_hit(inst_norm, kw) for kw in KIT_INSTITUTION_KEYWORDS)
+
+
+def _resolve_employment_regime(track: str, is_4b: bool, inst_norm: str) -> str:
+    """İstihdam rejimini (4A_MEMUR / 4B_SOZLESMELI / KIT_399 / 4D_ISCI / 375_BILISIM vb.) belirler."""
+    if track == "ISKUR_4D_KURA":
+        return "4D_ISCI"
+    if track == "BILISIM_375":
+        return "375_BILISIM"
+    if track == "KPSS_A_KARIYER":
+        return "KPSS_A"
+    if track == "OZEL_SINAV":
+        return "OZEL_SINAV"
+    if track == "ASKERI_EMNIYET":
+        return "ASKERI"
+    if track == "AKADEMIK_YOK":
+        return "AKADEMIK"
+    if track in ("KPSS_B_MERKEZI", "KPSS_B_4B") and _is_kit_institution(inst_norm):
+        return "KIT_399"
+    if is_4b or track == "KPSS_B_4B":
+        return "4B_SOZLESMELI"
+    return "4A_MEMUR"
+
+
+def _resolve_application_channel(
+    track: str,
+    is_tus_dus: bool,
+    source_name_norm: str,
+    source_url_norm: str,
+    inst_norm: str,
+    role_text: str,
+) -> str:
+    """Resmi başvuru kanalını (kariyer_kapisi / osym_ais / iskur / kurum_web) çıkarır."""
+    if "osym" in source_name_norm or "osym" in source_url_norm or track == "OZEL_SINAV" or is_tus_dus:
+        return "osym_ais"
+    if "iskur" in source_name_norm or "iskur" in source_url_norm or track == "ISKUR_4D_KURA":
+        return "iskur"
+    src_combo = f"{source_name_norm} {source_url_norm} {role_text}"
+    if any(k in src_combo for k in ["kariyer kapisi", "cbiko", "isealimkariyerkapisi"]):
+        return "kariyer_kapisi"
+    if (
+        track == "KPSS_B_4B"
+        and any(k in inst_norm for k in ["bakanlig", "baskanlig", "genel mudurlug", "kurumu"])
+        and "universite" not in inst_norm
+        and "belediye" not in inst_norm
+    ):
+        return "kariyer_kapisi"
+    return "kurum_web"
+
+
+def _extract_special_conditions(track: str, role_text: str, has_interview: bool) -> List[str]:
+    """İlan metninden ikamet, boy/kilo, tecrübe ve mülakat gibi özel şart etiketlerini çıkarır."""
+    conds: List[str] = []
+    if any(k in role_text for k in ["ikamet", "il sinirlari", "adnks"]):
+        conds.append("ikamet")
+    if (
+        ("boy" in role_text and "kilo" in role_text)
+        or "vki" in role_text
+        or "vucut kitle" in role_text
+        or any(k in role_text for k in ["zabita", "itfaiye", "infaz ve koruma", "ikm"])
+    ):
+        conds.append("boy_kilo")
+    if track == "BILISIM_375" or any(
+        k in role_text for k in ["yil tecrube", "yil mesleki", "yil deneyim", "is tecrubesi", "mesleki tecrube"]
+    ):
+        conds.append("tecrube")
+    if has_interview:
+        conds.append("mulakat")
+    return conds
+
+
+def _resolve_market_role_key(track: str, role_text: str, has_specific_depts: bool) -> Optional[str]:
+    """ROLE_MARKET_CUTOFF_OFFSETS anahtarını (piyasa taban puan modeli) belirler."""
+    if track == "BILISIM_375":
+        return "BILISIM_375"
+    if track == "KPSS_A_KARIYER":
+        return "KPSS_A_KARIYER"
+    if track not in ("KPSS_B_MERKEZI", "KPSS_B_4B"):
+        return None
+    if "zabita" in role_text:
+        return "BELEDIYE_ZABITA"
+    if "itfaiye" in role_text:
+        return "BELEDIYE_ITFAIYE"
+    if any(k in role_text for k in ["zabit katib", "infaz ve koruma", "ikm", "mubasir"]):
+        return "KPSS_B_4B_ADALET"
+    if any(k in role_text for k in ["hemsire", "ebe", "paramedik", "saglik", "diyetisyen", "fizyoterapist", "radyoloji", "anestezi", "tibbi sekreter"]):
+        return "KPSS_B_4B_SAGLIK"
+    if any(k in role_text for k in ["koruma ve guvenlik", "ozel guvenlik", "guvenlik gorevlisi"]):
+        return "KPSS_B_4B_GUVENLIK"
+    if any(k in role_text for k in ["destek personeli", "temizlik", "sofor", "hizmetli", "asci", "kaloriferci"]):
+        return "KPSS_B_4B_DESTEK"
+    if any(k in role_text for k in ["buro personeli", "buro", "vhki", "memur", "bilgisayar isletmeni", "yurt yonetim"]):
+        if track == "KPSS_B_4B":
+            return "KPSS_B_4B_BURO"
+        return "KPSS_B_MERKEZI_BRANS" if has_specific_depts else "KPSS_B_MERKEZI_GENEL"
+    if has_specific_depts or any(
+        k in role_text for k in ["muhendis", "mimar", "avukat", "tekniker", "teknisyen", "veteriner", "psikolog", "sosyal calismaci", "kutuphaneci", "istatistikci"]
+    ):
+        return "KPSS_B_MERKEZI_BRANS"
+    return "KPSS_B_4B_BURO" if track == "KPSS_B_4B" else "KPSS_B_MERKEZI_GENEL"
+
+
+def _compute_market_position(
+    is_active_job: bool,
+    confidence: str,
+    track: str,
+    is_kura_mode: bool,
+    rec_min_score: Optional[float],
+    market_role_key: Optional[str],
+    user_score: Optional[float],
+) -> Tuple[Optional[float], str]:
+    """Tahmini piyasa taban puanını (estimated_cutoff) ve rekabet bandını (market_band) hesaplar."""
+    if is_active_job and confidence == "low":
+        return None, "Kılavuzda"
+    if is_kura_mode:
+        return None, "Kura / Şans"
+    if track in ("KPSS_A_KARIYER", "OZEL_SINAV"):
+        return None, "Özel Sınav"
+    if track in ("KPSS_B_MERKEZI", "KPSS_B_4B", "BILISIM_375"):
+        est: Optional[float] = None
+        if not is_active_job:
+            if rec_min_score is not None and float(rec_min_score) > 0:
+                est = _round2(float(rec_min_score))
+        else:
+            role_cfg = ROLE_MARKET_CUTOFF_OFFSETS.get(market_role_key or "")
+            if rec_min_score is not None and float(rec_min_score) > 0:
+                offset = float(role_cfg["offset_above_baraj"]) if role_cfg else 8.0
+                est = _round2(min(92.0, float(rec_min_score) + offset))
+            elif role_cfg:
+                est = _round2(float(role_cfg["typical_min"]))
+        if est is not None and user_score is not None:
+            diff = _round2(float(user_score) - est)
+            if diff >= 2.5:
+                return est, "Güvenli"
+            if diff >= -1.0:
+                return est, "Hedef"
+            if diff >= -3.5:
+                return est, "Sürpriz"
+            return est, "Riskli"
+        return est, "Kılavuzda"
+    if track in ("AKADEMIK_YOK", "ASKERI_EMNIYET", "EKPSS"):
+        return None, "Özel Sınav"
+    return None, "Kılavuzda"
 
 
 def _is_opaque_role_text(role_core: str, qual_snippet: str) -> bool:
@@ -731,14 +916,24 @@ def extract_job_requirements_v2(
         for k in ["ekpss", "engelli kamu personeli", "engelli personel", "engelli isci", "engelli memur"]
     )
 
-    explicit_academic = any(
-        k in role_text or k in title_norm
-        for k in [
-            "ogretim uyesi", "ogretim elemani", "ogretim gorevlisi", "arastirma gorevlisi",
-            "ogr. gor.", "ars. gor.", "dr. ogr. uyesi", "doktor ogretim uyesi",
-            "docent", "profesor", "akademik personel", "ogretim uye",
-        ]
-    ) or is_tus_dus or ("kamu-akademik-personel" in source_url_norm and not any(k in role_text for k in ["4/b", "sozlesmeli personel", "isci", "bilisim"]))
+    explicit_academic = (
+        any(
+            k in role_text or k in title_norm
+            for k in [
+                "ogretim uyesi", "ogretim elemani", "ogretim gorevlisi", "arastirma gorevlisi",
+                "ogr. gor.", "ars. gor.", "dr. ogr. uyesi", "doktor ogretim uyesi",
+                "docent", "profesor", "akademik personel", "ogretim uye",
+            ]
+        )
+        or is_tus_dus
+        or (
+            any(
+                u in source_url_norm
+                for u in ["akademik-personel-alimlari", "ogretim-uyesi-alimi", "ogretim-elemani-alimi"]
+            )
+            and not any(k in role_text for k in ["4/b", "sozlesmeli personel", "sozlesmeli egitim", "isci", "bilisim"])
+        )
+    )
 
     explicit_askeri = any(
         k in role_text or k in title_norm
@@ -754,15 +949,18 @@ def extract_job_requirements_v2(
 
     explicit_bilisim_375 = any(
         k in role_text or k in title_norm
-        for k in ["sozlesmeli bilisim", "375 sayili", "bilisim personeli", "buyuk olcekli bilgi islem"]
-    )
+        for k in ["sozlesmeli bilisim", "bilisim personeli", "buyuk olcekli bilgi islem"]
+    ) or ("375 sayili" in role_text and "bilisim" in role_text)
 
     explicit_ozel_sinav = any(
         k in role_text or k in title_norm
         for k in [
             "kaymakam aday", "kaymakamlik", "hakim ve savci", "hakim aday", "savci aday",
-            "idari yargi", "adli yargi",
+            "idari yargi hakim", "adli yargi hakim", "idari yargi savci", "adli yargi savci",
         ]
+    ) or any(
+        k in title_norm or k in role_core
+        for k in ["idari yargi", "adli yargi"]
     )
 
     explicit_kpss_a = (not explicit_ozel_sinav) and any(
@@ -837,13 +1035,23 @@ def extract_job_requirements_v2(
         is_kpss_free = True
 
     min_baraj: Optional[float] = None
-    m_kpss = re.search(r"(?:en az\s*(\d{2,3})\s*(?:puan|kpss)?|kpss[^\d]{0,16}(\d{2})\s*(?:puan|ve uzeri|taban)?)", role_text)
+    kpss_baraj_text = re.sub(r"p\d{1,3}\b", " ", role_text)
+    kpss_baraj_text = re.sub(r"\b\d{1,2}\.\d{1,2}\.\d{2,4}\b", " ", kpss_baraj_text)
+    kpss_baraj_text = re.sub(r"\b(?:19|20)\d{2}\b", " ", kpss_baraj_text)
+    parsed_baraj: Optional[float] = None
+    if track != "OZEL_SINAV" and not is_kpss_free:
+        for m_kpss in re.finditer(
+            r"(?:en az\s*(\d{2,3})\s*(?:puan|kpss)?|kpss[^\d]{0,16}(\d{2})\s*(?:puan|ve uzeri|taban))",
+            kpss_baraj_text,
+        ):
+            val_i = int(m_kpss.group(1) or m_kpss.group(2))
+            if 50 <= val_i <= 95:
+                parsed_baraj = float(val_i)
+                break
     if track == "OZEL_SINAV":
         min_baraj = None
-    elif m_kpss and not is_kpss_free:
-        val_i = int(m_kpss.group(1) or m_kpss.group(2))
-        if 50 <= val_i <= 95:
-            min_baraj = float(val_i)
+    elif parsed_baraj is not None:
+        min_baraj = parsed_baraj
     elif not is_kpss_free and not opaque:
         if any(k in role_text for k in ["zabita", "itfaiye"]):
             min_baraj = 60.0
@@ -854,7 +1062,8 @@ def extract_job_requirements_v2(
         elif track == "KPSS_A_KARIYER":
             min_baraj = 70.0
 
-    # 4. Öğrenim düzeyi (education_allowed)
+    # 4. Öğrenim düzeyi (education_allowed) — kurum adı kirliliği temizlenmiş role_dept_text üzerinden!
+    role_dept_no_onlisans = role_dept_text.replace("onlisans", " ").replace("on lisans", " ")
     edus: List[str] = []
     if track in ("AKADEMIK_YOK", "KPSS_A_KARIYER", "OZEL_SINAV", "BILISIM_375"):
         edus = ["lisans"]
@@ -866,24 +1075,59 @@ def extract_job_requirements_v2(
         else:
             edus = ["lisans"]
     elif track == "ISKUR_4D_KURA":
-        if "lisans" in role_text and "ortaogretim" not in role_text and "ilkogretim" not in role_text:
+        if "lisans" in role_dept_no_onlisans and "ortaogretim" not in role_dept_text and "ilkogretim" not in role_dept_text:
             edus = ["lisans"]
-        elif ("onlisans" in role_text or "on lisans" in role_text) and "ortaogretim" not in role_text:
+        elif ("onlisans" in role_dept_text or "on lisans" in role_dept_text) and "ortaogretim" not in role_dept_text:
             edus = ["onlisans"]
         else:
             edus = ["ilkogretim", "ortaogretim", "onlisans", "lisans"]
     else:
-        if any(k in role_text for k in ["lisans", "muhendis", "mimar", "avukat", "tabip", "hekim", "eczaci", "diyetisyen", "psikolog", "fizyoterapist", "veteriner", "istatistikci", "kutuphaneci", "sosyal calismaci"]):
-            edus.append("lisans")
-        if any(k in role_text for k in ["onlisans", "on lisans", "tekniker", "paramedik", "tibbi sekreter", "radyoloji", "anestezi", "diyaliz", "odyometri", "optisyen"]):
-            edus.append("onlisans")
-        if any(k in role_text for k in ["ortaogretim", "lise", "teknisyen", "hizmetli", "sofor", "temizlik", "ascilik", "asci", "destek personeli", "koruma ve guvenlik", "guvenlik gorevlisi", "itfaiye", "zabita", "infaz ve koruma", "zabit katib", "mubasir", "kaloriferci"]):
-            edus.append("ortaogretim")
-        if not edus:
-            if track == "KPSS_B_4B" or opaque:
-                edus = ["lisans", "onlisans", "ortaogretim"]
-            else:
-                edus = ["lisans", "onlisans"]
+        has_flex_role = any(
+            k in role_dept_text
+            for k in ["zabita", "itfaiye", "koruma ve guvenlik", "guvenlik gorevlisi", "sofor"]
+        )
+        has_only_lise = any(
+            k in role_dept_text
+            for k in ["sadece lise", "sadece ortaogretim", "yalnizca lise", "yalnizca ortaogretim"]
+        )
+        has_explicit_edu_word = any(
+            k in role_dept_text
+            for k in ["lisans", "onlisans", "on lisans", "ortaogretim", "lise", "2001", "3001", "4001"]
+        )
+        if has_flex_role and not has_only_lise and not has_explicit_edu_word:
+            edus = ["ortaogretim", "onlisans", "lisans"]
+        else:
+            if "lisans" in role_dept_no_onlisans or any(
+                k in role_dept_text
+                for k in [
+                    "muhendis", "mimar", "avukat", "tabip", "hekim", "eczaci", "diyetisyen",
+                    "psikolog", "fizyoterapist", "veteriner", "istatistikci", "kutuphaneci",
+                    "sosyal calismaci", "uzman", "mufettis", "denetci", "denetmen",
+                ]
+            ):
+                edus.append("lisans")
+            if any(
+                k in role_dept_text
+                for k in [
+                    "onlisans", "on lisans", "tekniker", "paramedik", "tibbi sekreter",
+                    "radyoloji", "anestezi", "diyaliz", "odyometri", "optisyen",
+                ]
+            ):
+                edus.append("onlisans")
+            if any(
+                k in role_dept_text
+                for k in [
+                    "ortaogretim", "lise", "teknisyen", "hizmetli", "temizlik", "ascilik",
+                    "asci", "destek personeli", "infaz ve koruma", "zabit katib",
+                    "mubasir", "kaloriferci",
+                ]
+            ):
+                edus.append("ortaogretim")
+            if not edus:
+                if track == "KPSS_B_4B" or opaque:
+                    edus = ["lisans", "onlisans", "ortaogretim"]
+                else:
+                    edus = ["lisans", "onlisans"]
 
     # 5. score_by_edu
     score_by_edu: Dict[str, Dict[str, Any]] = {}
@@ -990,14 +1234,23 @@ def extract_job_requirements_v2(
     yds_min_level: Optional[str] = None
     yds_min_score: Optional[int] = None
     if not opaque:
-        m_yds_num = re.search(r"(?:yds|yokdil|e-yds)[^\d]{0,12}(\d{2})", role_text)
+        m_yds_num = re.search(
+            r"(?:(?:yds|yokdil|e-yds)[^\d]{0,12}(\d{2})|(?:yds|yokdil|e-yds)[^.]{0,160}(?:en az|asgari)\s*(\d{2})\s*(?:puan|ve uzeri)?)",
+            role_text,
+        )
         if m_yds_num:
-            yv = int(m_yds_num.group(1))
+            yv = int(m_yds_num.group(1) or m_yds_num.group(2))
             lvl_y = yds_score_to_level(yv)
             if lvl_y:
                 yds_min_level = lvl_y
                 yds_min_score = yv
-        else:
+        if yds_min_level is None and any(k in role_text for k in ["yds", "yokdil", "e-yds", "yabanci dil"]):
+            m_yds_lvl = re.search(r"(?:en az|asgari)\s*\(?([abcde])\)?\s*duzey", role_text)
+            if m_yds_lvl:
+                lvl_y = m_yds_lvl.group(1).upper()
+                yds_min_level = lvl_y
+                yds_min_score = YDS_CODE_TO_SCORE.get(YDS_LEVEL_TO_CODE.get(lvl_y, ""), None)
+        if yds_min_level is None:
             dil_codes = map_text_to_osym_codes(role_text, category="dil", osym_codes=codes_list)
             for dc, lvl_y, sc_y in [("7109", "A", 90), ("7107", "B", 80), ("7103", "C", 70), ("7101", "D", 60), ("7100", "E", 50)]:
                 if dc in dil_codes:
@@ -1060,6 +1313,13 @@ def extract_job_requirements_v2(
         confidence = "medium"
 
     is_pilot = any(k in title_and_role for k in ["sozlesmeli pilot", "pilot (ucak)", "pilot (helikopter)"])
+    employment_regime = _resolve_employment_regime(track, is_4b, inst_norm)
+    application_channel = _resolve_application_channel(
+        track, is_tus_dus, source_name_norm, source_url_norm, inst_norm, role_text
+    )
+    special_conditions = _extract_special_conditions(track, role_text, has_interview)
+    market_role_key = _resolve_market_role_key(track, role_text, bool(all_specific_depts))
+
     req_v2 = {
         "track": track,
         "institution_sector": inst_sector,
@@ -1067,6 +1327,10 @@ def extract_job_requirements_v2(
         "is_non_recruitment": is_non_recruitment,
         "is_tus_dus": is_tus_dus,
         "is_pilot": is_pilot,
+        "employment_regime": employment_regime,
+        "application_channel": application_channel,
+        "special_conditions": special_conditions,
+        "market_role_key": market_role_key,
         "education_allowed": edus,
         "score_by_edu": score_by_edu,
         "dept_by_edu": dept_by_edu,
@@ -1479,6 +1743,25 @@ def _evaluate_record_v2(
     if city_matched:
         reasons.append(f"Tercih ettiğiniz şehir ({rec_city_display}) ile uyumlu")
 
+    # v3.0 Rejim, Kanal, Özel Şartlar & Piyasa Taban Puan Konumu
+    is_kura_mode = (track == "ISKUR_4D_KURA") or (track != "OZEL_SINAV" and (is_kpss_free or rec_score_type == "KPSS_SIZ"))
+    employment_regime = req_v2.get("employment_regime") or _resolve_employment_regime(track, is_4b, "")
+    application_channel = req_v2.get("application_channel") or ("iskur" if track == "ISKUR_4D_KURA" else ("osym_ais" if track == "OZEL_SINAV" else "kurum_web"))
+    special_conditions = list(req_v2.get("special_conditions") or [])
+    market_role_key = req_v2.get("market_role_key")
+    if market_role_key is None and track in ("KPSS_B_MERKEZI", "KPSS_B_4B", "BILISIM_375", "KPSS_A_KARIYER"):
+        market_role_key = _resolve_market_role_key(track, "", bool(specific_depts))
+
+    estimated_cutoff, market_band = _compute_market_position(
+        is_active_job=is_active_job,
+        confidence=confidence,
+        track=track,
+        is_kura_mode=is_kura_mode,
+        rec_min_score=rec_min_score,
+        market_role_key=market_role_key,
+        user_score=kpss_status.get("user_score"),
+    )
+
     # 1. G1–G7'den herhangi biri başarısızsa -> ELIMINATED
     if hard_g1_g7_failed:
         return {
@@ -1491,6 +1774,11 @@ def _evaluate_record_v2(
             "score_breakdown": {},
             "band": "Uygun Değil",
             "probability": "Uygun Değil",
+            "estimated_cutoff": estimated_cutoff,
+            "market_band": market_band,
+            "employment_regime": employment_regime,
+            "application_channel": application_channel,
+            "special_conditions": special_conditions,
             "checks": checks,
             "reasons": [],
             "blockers": blockers,
@@ -1521,6 +1809,11 @@ def _evaluate_record_v2(
             },
             "band": "Kılavuz İncelenmeli",
             "probability": "Kılavuz İncelenmeli",
+            "estimated_cutoff": None,
+            "market_band": "Kılavuzda",
+            "employment_regime": employment_regime,
+            "application_channel": application_channel,
+            "special_conditions": special_conditions,
             "checks": checks,
             "reasons": ["Resmi kurum duyurusu — kadro ve nitelik kodları için resmi kılavuz PDF incelenmelidir"],
             "blockers": [],
@@ -1533,7 +1826,6 @@ def _evaluate_record_v2(
 
     # 3. Monotonik Toplamsal Potansiyel Skor (0–100) + Kulvar Tavanları
     w = SCORING_WEIGHTS_V2
-    is_kura_mode = (track == "ISKUR_4D_KURA") or (track != "OZEL_SINAV" and (is_kpss_free or rec_score_type == "KPSS_SIZ"))
     base_pts = w["base_kura"] if is_kura_mode else w["base_kpss"]
     dept_pts = w["dept_specific_bonus"] if specific_dept_matched else w["dept_generic_bonus"]
 
@@ -1622,6 +1914,11 @@ def _evaluate_record_v2(
             "score_breakdown": score_breakdown,
             "band": band,
             "probability": prob,
+            "estimated_cutoff": estimated_cutoff,
+            "market_band": market_band,
+            "employment_regime": employment_regime,
+            "application_channel": application_channel,
+            "special_conditions": special_conditions,
             "checks": checks,
             "reasons": reasons,
             "blockers": [],
@@ -1645,6 +1942,11 @@ def _evaluate_record_v2(
             "score_breakdown": score_breakdown,
             "band": "Kıl Payı",
             "probability": "Kıl Payı",
+            "estimated_cutoff": estimated_cutoff,
+            "market_band": market_band,
+            "employment_regime": employment_regime,
+            "application_channel": application_channel,
+            "special_conditions": special_conditions,
             "checks": checks,
             "reasons": reasons,
             "blockers": blockers,
@@ -1666,6 +1968,11 @@ def _evaluate_record_v2(
         "score_breakdown": score_breakdown,
         "band": "Uygun Değil",
         "probability": "Uygun Değil",
+        "estimated_cutoff": estimated_cutoff,
+        "market_band": market_band,
+        "employment_regime": employment_regime,
+        "application_channel": application_channel,
+        "special_conditions": special_conditions,
         "checks": checks,
         "reasons": [],
         "blockers": blockers,
@@ -1704,6 +2011,20 @@ def _build_historical_req_v2(hp: Dict[str, Any]) -> Dict[str, Any]:
 
     min_yds = hp.get("min_yds_level")
     cities, is_nw = extract_cities_from_texts(hp.get("city") or "", hp.get("institution") or "", hp.get("title") or "")
+    inst_norm = normalize_tr(hp.get("institution") or "")
+    role_text = normalize_tr(f"{hp.get('title') or ''} {hp.get('notes') or ''}")
+    has_interview = track == "KPSS_B_4B"
+    employment_regime = _resolve_employment_regime(track, track == "KPSS_B_4B", inst_norm)
+    ptype = hp.get("placement_type") or ""
+    if ptype == "merkezi":
+        application_channel = "osym_ais"
+    elif is_kura or ptype == "iskur_kura":
+        application_channel = "iskur"
+    else:
+        application_channel = _resolve_application_channel(track, False, "", "", inst_norm, role_text)
+    special_conditions = _extract_special_conditions(track, role_text, has_interview)
+    has_spec = any(c not in ("2001", "3001", "4001") for c in all_depts)
+    market_role_key = _resolve_market_role_key(track, role_text, has_spec)
 
     return {
         "track": track,
@@ -1711,6 +2032,11 @@ def _build_historical_req_v2(hp: Dict[str, Any]) -> Dict[str, Any]:
         "confidence": "high",
         "is_non_recruitment": False,
         "is_tus_dus": False,
+        "is_pilot": False,
+        "employment_regime": employment_regime,
+        "application_channel": application_channel,
+        "special_conditions": special_conditions,
+        "market_role_key": market_role_key,
         "education_allowed": edus,
         "score_by_edu": score_by_edu,
         "dept_by_edu": dept_by_edu,
@@ -1719,7 +2045,7 @@ def _build_historical_req_v2(hp: Dict[str, Any]) -> Dict[str, Any]:
         "age_rule": {"max_age": hp.get("max_age"), "min_age": None, "basis": "jan1"},
         "gender": None,
         "is_4b": track == "KPSS_B_4B",
-        "has_interview": track == "KPSS_B_4B",
+        "has_interview": has_interview,
         "cities": cities,
         "is_nationwide": is_nw,
     }
@@ -2174,11 +2500,12 @@ def simulate_what_if(
     placements: Optional[List[Dict[str, Any]]] = None,
     osym_codes: Optional[List[Dict[str, Any]]] = None,
     ref_date: Optional[Any] = None,
+    base_result: Optional[Dict[str, Any]] = None,
 ) -> Dict[str, Any]:
     """
     'Puanım +X artsaydı veya Y belgesini alsaydım kaç yeni kadro açılırdı?' simülatörü.
     """
-    base_res = evaluate_profile_matches(
+    base_res = base_result if base_result is not None else evaluate_profile_matches(
         profile, jobs, historical_placements=placements, osym_codes=osym_codes, ref_date=ref_date
     )
 

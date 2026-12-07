@@ -379,7 +379,13 @@ def main() -> None:
     print("✅ Sosyal Medya Stüdyosu (44 kurum logosu, 4x 1080x1350 örnek ve workflow YAML) doğrulandı")
 
     sm = (ROOT_DIR / "docs/sitemap.xml").read_text(encoding="utf-8")
-    assert "https://kamupersonelrehberiniz.me/kariyer-robotu/" in sm, "Sitemap içinde /kariyer-robotu/ eksik!"
+    assert "https://kamupersonelrehberiniz.me/araclar/kpss-puan-hesaplama/" in sm, "Sitemap içinde /araclar/kpss-puan-hesaplama/ eksik!"
+    from scripts.ssg_builder import is_career_robot_enabled, load_patron_config
+    robot_enabled_live = bool(is_career_robot_enabled(load_patron_config()))
+    if robot_enabled_live:
+        assert "https://kamupersonelrehberiniz.me/kariyer-robotu/" in sm, "Robot aktifken sitemap içinde /kariyer-robotu/ eksik!"
+    else:
+        assert "https://kamupersonelrehberiniz.me/kariyer-robotu/" not in sm, "Robot pasifken /kariyer-robotu/ sitemap'te olmamalı!"
 
     secret_pat = re.compile(
         r"(postgresql://postgres\.[^:\s]+:[^@\s]+@|nvapi-[A-Za-z0-9_-]{10,}|sb_secret_[A-Za-z0-9_-]{10,}|gsk_[A-Za-z0-9]{20,}|ghp_[A-Za-z0-9]{20,}|"
@@ -397,6 +403,7 @@ def main() -> None:
         for js_rel in [
             "docs/assets/js/firebase_client.js",
             "docs/assets/js/career_entitlements.js",
+            "docs/assets/js/calendar_export.js",
             "docs/assets/js/career_engine.js",
             "docs/assets/js/career_robot_app.js",
             "docs/assets/js/social_studio_ui.js",

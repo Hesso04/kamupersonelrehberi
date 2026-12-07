@@ -6,8 +6,67 @@
   <title>Kamu Atama &amp; Kariyer Rehber Robotu — KPSS Eşleştirme, 4/B &amp; ÖSYM Strateji | Kamu Personel Rehberi</title>
   <link rel="canonical" href="https://kamupersonelrehberiniz.me/kariyer-robotu/">
   <meta name="description" content="ÖSYM 2026 nitelik kodları, 3-durumlu uygunluk analizi, geçmiş taban puanlar, What-If simülatörü, 4/B kural denetimi ve tercih sepetiyle kişiselleştirilmiş kamu atama rehberi.">
-  <meta name="robots" content="index, follow">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="theme-color" content="#133B5C">
+
+  <!-- Open Graph & Twitter -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kamupersonelrehberiniz.me/kariyer-robotu/">
+  <meta property="og:site_name" content="Kamu Personel Rehberi">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:title" content="Kamu Atama &amp; Kariyer Rehber Robotu — KPSS Eşleştirme &amp; ÖSYM Strateji Stüdyosu">
+  <meta property="og:description" content="ÖSYM 2026 nitelik kodları, 30-slot tercih stratejisi, taban-tavan görsel analizi, What-If simülatörü, 4/B kural denetimi ve takvim (.ics) dışa aktarımıyla ücretsiz kamu kariyer danışmanı.">
+  <meta property="og:image" content="https://kamupersonelrehberiniz.me/assets/img/og-banner.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Kamu Atama &amp; Kariyer Rehber Robotu — KPSS &amp; ÖSYM Strateji">
+  <meta name="twitter:description" content="30-slot ÖSYM tercih stratejisi, 3-durumlu uygunluk denetimi, taban-tavan barları ve What-If simülatörü.">
+  <meta name="twitter:image" content="https://kamupersonelrehberiniz.me/assets/img/og-banner.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": "https://kamupersonelrehberiniz.me/kariyer-robotu/#webapp",
+        "name": "Kamu Atama ve Kariyer Rehber Robotu",
+        "url": "https://kamupersonelrehberiniz.me/kariyer-robotu/",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "inLanguage": "tr",
+        "description": "ÖSYM 2026 nitelik kodları, 3-durumlu uygunluk analizi, 30-slot tercih stratejisi denetimi, What-If simülatörü ve takvim dışa aktarımı sunan ücretsiz kamu atama karar destek uygulaması.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "TRY"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Kamu Personel Rehberi",
+          "url": "https://kamupersonelrehberiniz.me/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://kamupersonelrehberiniz.me/kariyer-robotu/#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Ana Sayfa",
+            "item": "https://kamupersonelrehberiniz.me/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Atama & Kariyer Robotu",
+            "item": "https://kamupersonelrehberiniz.me/kariyer-robotu/"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 
   <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
   <link rel="icon" type="image/x-icon" href="/favicon.ico">
@@ -16,7 +75,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/portal.css?v=8.5.0">
-  <link rel="stylesheet" href="/assets/css/career-robot.css?v=4.5.0">
+  <link rel="stylesheet" href="/assets/css/career-robot.css?v=5.0.0">
 
   <script>
     (function(){
@@ -90,13 +149,19 @@
           <div class="cmd-profile-summary" id="cmd-profile-summary">ÖSYM 2026 Nitelik Kodu &amp; KPSS Karar Destek Sistemi</div>
         </div>
         <div class="cmd-actions">
-          <select id="cmd-persona-sel" class="robot-select cmd-persona-sel" style="display:none;" aria-label="Hızlı Senaryo Değiştir" onchange="onCmdPersonaChange(this.value)">
-            <option value="">Senaryo Dene</option>
-            <option value="lisans_iibf">Lisans İİBF • P3 82.4</option>
-            <option value="onlisans_buro">Ön Lisans Büro • P93 78.5</option>
-            <option value="saglik_hemsire">Hemşirelik • P3 76.2</option>
-            <option value="lise_kura">Lise / KPSS'siz Kura</option>
-            <option value="__wizard__">↻ Sihirbazı Baştan Aç</option>
+          <select id="cmd-persona-sel" class="robot-select cmd-persona-sel" style="display:none;" aria-label="Senaryolarım ve İşlemler" onchange="onCmdPersonaChange(this.value)">
+            <option value="">Senaryolarım</option>
+            <optgroup label="İşlemler">
+              <option value="__save_scenario__">💾 Mevcut Profili Senaryo Kaydet</option>
+              <option value="__share_link__">🔗 Paylaşılabilir Link Kopyala</option>
+              <option value="__wizard__">↻ Sihirbazı Aç</option>
+            </optgroup>
+            <optgroup label="Hazır Örnekler">
+              <option value="lisans_iibf">Lisans İİBF • P3 82.4</option>
+              <option value="onlisans_buro">Ön Lisans Büro • P93 78.5</option>
+              <option value="saglik_hemsire">Hemşirelik • P3 76.2</option>
+              <option value="lise_kura">Lise / KPSS'siz Kura</option>
+            </optgroup>
           </select>
           <button type="button" class="btn-robot-secondary btn-cmd" id="cmd-edit-profile-btn" style="display:none;" onclick="openProfileModal()">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
@@ -268,6 +333,14 @@
         <div class="new-match-alert sys-banner-slim" id="new-match-alert" style="display:none;" role="status">
           <span>Profilinizle yüksek uyumlu <strong id="new-match-count">0</strong> yeni kamu ilanı eklendi.</span>
           <button type="button" class="btn-robot-secondary btn-xs" onclick="acknowledgeNewMatches()">İnceledim</button>
+        </div>
+
+        <div class="sys-banner sys-banner-info sys-banner-slim" id="shared-scenario-banner" style="display:none;" role="status">
+          <span id="shared-scenario-text"><strong>Paylaşılan Senaryo Önizlemesi</strong> — Mevcut profiliniz korundu.</span>
+          <div class="sys-banner-actions">
+            <button type="button" class="btn-robot-primary btn-xs" onclick="applySharedScenarioToProfile()">Kendi Profilime Kaydet</button>
+            <button type="button" class="btn-robot-secondary btn-xs" onclick="exitSharedScenarioPreview()">Önizlemeden Çık</button>
+          </div>
         </div>
 
         <!-- İNCE 4'LÜ METRİK ŞERİDİ -->
@@ -449,6 +522,9 @@
 
         <!-- SEKME 5: YOL HARİTASI & AI DANIŞMAN -->
         <div class="tab-panel" id="tab-roadmap" role="tabpanel" aria-labelledby="tab-btn-roadmap">
+          <!-- KPSS-2026/2 MERKEZİ ATAMA CANLI GERİ SAYIM ŞERİDİ -->
+          <div class="osym-countdown-strip" id="osym-countdown-strip" role="status" aria-live="polite"></div>
+
           <div class="roadmap-top-grid">
             <!-- KPSS 2 YILLIK GEÇERLİLİK ÇUBUĞU -->
             <div class="profile-section-card kpss-validity-card" id="kpss-validity-card">
@@ -458,6 +534,9 @@
                 <div class="kpss-progress-fill" id="rm-kpss-bar" style="width:0%;"></div>
               </div>
               <div class="kpss-val-sub" id="rm-kpss-sub">-</div>
+              <div class="kpss-val-actions" id="rm-kpss-actions" style="margin-top:8px;display:none;">
+                <button type="button" class="btn-robot-secondary btn-xs" onclick="downloadKpssExpiryIcs()">📅 Geçerlilik Hatırlatıcısı (.ics)</button>
+              </div>
             </div>
 
             <!-- KİŞİSEL SEGMENT KARTI -->
@@ -468,20 +547,116 @@
             </div>
           </div>
 
-          <!-- 657/4-B 1 YIL BEKLEME CEZASI REHBER KARTI -->
-          <section class="law-4b-guide-card" aria-label="657/4-B 1 Yıl Bekleme Kuralı Rehberi">
+          <!-- 2 SEKMELİ STATÜ KARŞILAŞTIRMA & BAŞVURU KANALI SORUN GİDERME REHBERİ -->
+          <section class="law-4b-guide-card statu-rehber-card" id="statu-rehber-card" aria-label="Kamu İstihdam Statüleri ve Başvuru Kanalı Sorun Giderme">
             <div class="law-4b-head">
               <div>
-                <span class="ms-pill ms-warn">MEVZUAT REHBERİ • 657/4-B</span>
-                <h3 class="law-4b-title">Sözleşmeli Personel (4/B) 1 Yıl Bekleme Cezası &amp; İstisnaları</h3>
+                <span class="ms-pill ms-info">MEVZUAT &amp; BAŞVURU REHBERİ</span>
+                <h3 class="law-4b-title">Statü Karşılaştırma &amp; Başvuru Kanalı Sorun Giderme</h3>
               </div>
               <span class="status-pill" id="rm-4b-user-status">Durum: Engel Yok</span>
             </div>
-            <p class="law-4b-desc">657 sayılı Kanunun 4/B maddesi gereğince, sözleşmesini kendi isteğiyle fesheden personel <strong>fesih tarihinden itibaren 1 yıl geçmedikçe</strong> başka bir kurumun 4/B sözleşmeli pozisyonuna atanamaz. Bu kısıt <strong>657/4-A (ÖSYM Merkezi Kadrolu)</strong> ve <strong>4/D (İŞKUR İşçi)</strong> alımlarını etkilemez.</p>
-            <div class="law-4b-exceptions">
-              <div class="law-ex-item"><strong>1. Unvan Değişikliği İstisnası:</strong> Öğrenim durumu itibarıyla ihraz edilen daha üst veya farklı bir mesleki unvana (örn. Büro → Mühendis/Hemşire) geçişte 1 yıl şartı aranmaz.</div>
-              <div class="law-ex-item"><strong>2. Eş / Sağlık Mazereti &amp; Kısmi Zamanlı:</strong> Eş durumu veya sağlık nedeniyle yer değişikliği yapılamayan durumlar ile kısmi zamanlı/proje süreli görevler kapsam dışıdır.</div>
-              <div class="law-ex-item"><strong>3. Kurum İçi Kadroya Geçiş:</strong> 3+1 yıl sözleşmeli çalışma sonrası 4/A memur kadrosuna geçişte kurum değişikliği kısıtları ayrı değerlendirilir.</div>
+
+            <div class="auth-tabs" role="tablist" aria-label="Rehber Sekmeleri">
+              <button type="button" class="auth-tab-btn active" id="guide-tab-matrix" role="tab" aria-selected="true" onclick="switchGuideTab('matrix')">Statü Karşılaştır: 4/A · 4/B · 399 KİT · 4/D</button>
+              <button type="button" class="auth-tab-btn" id="guide-tab-troubleshoot" role="tab" aria-selected="false" onclick="switchGuideTab('troubleshoot')">Başvuru Kanalı Sorun Giderme</button>
+            </div>
+
+            <div id="guide-panel-matrix">
+              <div class="compare-table-wrap">
+                <table class="compare-table">
+                  <thead>
+                    <tr>
+                      <th>Kriter</th>
+                      <th>657 / 4-A Memur</th>
+                      <th>657 / 4-B Sözleşmeli</th>
+                      <th>399 KHK KİT</th>
+                      <th>4857 / 4-D İşçi</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Atama Kanalı</strong></td>
+                      <td>ÖSYM Merkezi / Belediye Açıktan</td>
+                      <td>Kariyer Kapısı / Kurum İlanı</td>
+                      <td>ÖSYM Merkezi Atama</td>
+                      <td>İŞKUR e-Şube / Noter Kurası</td>
+                    </tr>
+                    <tr>
+                      <td><strong>İş Güvencesi / 3+1 Kadro</strong></td>
+                      <td>Doğrudan asli kadrolu memur</td>
+                      <td>3 yıl sonunda 4/A kadroya geçiş (+1 yıl kurum)</td>
+                      <td>Çok yüksek (KİT II sayılı cetvel)</td>
+                      <td>Sürekli işçi + Toplu İş Sözleşmesi (TİS)</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Maaş &amp; Ek Ödeme</strong></td>
+                      <td>Standart memur skalası (derece/kademe)</td>
+                      <td>4/A ile yakın (unvana göre sözleşme ücreti)</td>
+                      <td>Yüksek (DHMİ/TEİAŞ/TCDD ek tazminat &amp; prim)</td>
+                      <td>TİS zammı + yılda 52 gün ilave tediye + ikramiye</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Tayin Hakkı</strong></td>
+                      <td>Mevcut (Eş, sağlık, kurum içi)</td>
+                      <td>İlk 3 yıl kısıtlı; 3+1 sonrası serbest</td>
+                      <td>Bölge müdürlükleri arası mümkün</td>
+                      <td>Kısıtlı (Genellikle atandığı il/birim)</td>
+                    </tr>
+                    <tr>
+                      <td><strong>1 Yıl Fesih Cezası</strong></td>
+                      <td>Usulüne uygun istifada 6 ay (m.97)</td>
+                      <td>⚠️ Tek taraflı fesihte 1 yıl yeni 4/B yasağı</td>
+                      <td>✓ 4/B 1 yıl yasağına tabi değil</td>
+                      <td>✓ 4/B 1 yıl yasağına tabi değil</td>
+                    </tr>
+                    <tr>
+                      <td><strong>KPSS Puanı Yanar mı?</strong></td>
+                      <td>⚠️ ÖSYM merkezi yerleşmede puan yanar</td>
+                      <td>✓ 4/B yerleşmede ÖSYM puanı yanmaz</td>
+                      <td>⚠️ ÖSYM merkezi yerleşmede puan yanar</td>
+                      <td>✓ KPSS kullanılmaz / puan yanmaz</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <details class="match-accordion" style="margin-top:10px;margin-bottom:0;">
+                <summary>657/4-B 1 Yıl Fesih Cezası İstisnaları Nelerdir?</summary>
+                <div class="law-4b-exceptions" style="margin-top:8px;">
+                  <div class="law-ex-item"><strong>1. Unvan Değişikliği İstisnası:</strong> Öğrenim durumu itibarıyla ihraz edilen farklı/üst mesleki unvana (örn. Büro → Mühendis/Hemşire) geçişte 1 yıl şartı aranmaz.</div>
+                  <div class="law-ex-item"><strong>2. Eş / Sağlık Mazereti &amp; Kısmi Zamanlı:</strong> Eş durumu veya sağlık nedeniyle yer değişikliği yapılamayan durumlar ile kısmi zamanlı/proje süreli görevler kapsam dışıdır.</div>
+                  <div class="law-ex-item"><strong>3. 4/A ve 4/D Muafiyeti:</strong> 4/B 1 yıl bekleme kısıtı, 657/4-A merkezi kadrolu memurluk, 399 KİT ve 4/D İŞKUR işçi alımlarını etkilemez.</div>
+                </div>
+              </details>
+            </div>
+
+            <div id="guide-panel-troubleshoot" style="display:none;">
+              <div class="troubleshoot-stack">
+                <details class="troubleshoot-acc" open>
+                  <summary><strong>Kariyer Kapısı (cbiko.gov.tr)</strong> — YÖKSİS, 2 MB PDF &amp; 504 Yoğunluk</summary>
+                  <ul>
+                    <li><strong>YÖKSİS Mezuniyet Görünmüyor:</strong> Önce e-Devlet "Yükseköğretim Mezun Belgesi Sorgulama" ekranından kaydınızı kontrol edin; görünmüyorsa üniversite öğrenci işlerinden YÖKSİS aktarım talebi açın, geçici olarak barkodlu PDF yükleyin.</li>
+                    <li><strong>2 MB PDF Limiti:</strong> Belgeleri 150 DPI siyah-beyaz PDF olarak tarayıp birleştirin; dosya adında Türkçe karakter/boşluk bırakmayın.</li>
+                    <li><strong>504 / Yoğunluk Hatası:</strong> Başvuruları son 6 saate bırakmayın; 504 uyarısında gizli sekmeden e-Devlet oturumunu yenileyip "Başvurularım" sekmesinden "Tamamlandı" durumunu mutlaka teyit edin.</li>
+                  </ul>
+                </details>
+                <details class="troubleshoot-acc">
+                  <summary><strong>ÖSYM AİS (ais.osym.gov.tr)</strong> — Eğitim Güncelleme, 23:59 Tuzağı &amp; Kod Kontrolü</summary>
+                  <ul>
+                    <li><strong>e-Devlet Eğitim Güncelleme:</strong> Tercih öncesinde AİS → "Eğitim Bilgilerim" ekranından "YÖKSİS / MEB'den Güncelle" butonuna tıklayarak son mezuniyetinizi senkronize edin.</li>
+                    <li><strong>23:59 Son Saat Tuzağı:</strong> ÖSYM tercih süreleri kesin saatte kapanır; son 2 saatte SMS doğrulama gecikmeleri yaşanabildiğinden tercih listenizi en geç 1 gün önce onaylayın.</li>
+                    <li><strong>Nitelik Kodu &amp; Puan Yanması:</strong> 6225, 7225, bölüm kodu ve cinsiyet/yaş şartlarını tek tek kontrol edin; ÖSYM merkezi yerleştirmede atandığınızda gitmeseniz dahi aynı KPSS puanı sonraki merkezi tercihlerde kullanılamaz.</li>
+                  </ul>
+                </details>
+                <details class="troubleshoot-acc">
+                  <summary><strong>İŞKUR e-Şube (esube.iskur.gov.tr)</strong> — ADNKS İkametgah, Tek İlan Sınırı &amp; Kura</summary>
+                  <ul>
+                    <li><strong>ADNKS İkametgah Kuralı:</strong> İlanın yayımlandığı tarihteki Adrese Dayalı Nüfus Kayıt Sistemi (ADNKS) il/ilçe kaydınız esas alınır; sonradan adres taşımak başvuruyu geçerli kılmaz.</li>
+                    <li><strong>Tek İlan / Tek Meslek Sınırı:</strong> Çoğu bakanlık (Sağlık, OGM, MEB) aynı alım döneminde aday başına yalnızca tek bir il ve tek bir meslek koluna başvuru hakkı tanır.</li>
+                    <li><strong>Noter Kurası &amp; Belge Teslimi:</strong> Asıl veya yedek listede çıkan adayların kurum sitesindeki evrak teslim tarihini kaçırmaması gerekir; SMS gelmese dahi kurum duyurularını takip edin.</li>
+                  </ul>
+                </details>
+              </div>
             </div>
           </section>
 
@@ -495,20 +670,22 @@
             <div class="wizard-head">
               <div>
                 <div class="advisor-head-title">AI Kariyer &amp; Atama Danışmanı</div>
-                <div class="advisor-head-sub">Sertifika getirisi, 4/B kuralları, puan simülasyonu veya profil güncelleme komutları yazın.</div>
+                <div class="advisor-head-sub">Tercih denetimi, statü farkları, kanal sorunları, puan simülasyonu veya profil komutları yazın.</div>
               </div>
               <span class="status-pill" id="advisor-quota-badge">Kota: -</span>
             </div>
             <div class="advisor-prompt-chips" role="group" aria-label="Hızlı Danışman Soruları">
-              <button type="button" class="quick-chip" onclick="askAdvisorPrompt('En yüksek getirili sertifika hangisi?')">En yüksek getirili sertifika?</button>
-              <button type="button" class="quick-chip" onclick="askAdvisorPrompt('4/B 1 yıl cezası istisnaları neler?')">4/B 1 yıl cezası istisnaları?</button>
-              <button type="button" class="quick-chip" onclick="askAdvisorPrompt('Puanım +3 artsa ne değişir?')">Puanım +3 artsa ne değişir?</button>
-              <button type="button" class="quick-chip" onclick="askAdvisorPrompt('KPSS geçerliliğim ve öncelikli adımım nedir?')">KPSS geçerliliğim ne durumda?</button>
+              <button type="button" class="quick-chip" onclick="askAdvisorPrompt('Tercih listemi denetle')">Listemi denetle</button>
+              <button type="button" class="quick-chip" onclick="askAdvisorPrompt('4/A, 4/B ve 399 KİT farkları neler?')">4/A vs 4/B vs KİT</button>
+              <button type="button" class="quick-chip" onclick="askAdvisorPrompt('En yüksek getirili sertifika hangisi?')">En getirili belge?</button>
+              <button type="button" class="quick-chip" onclick="askAdvisorPrompt('Puanım +3 artsa ne değişir?')">Puanım +3 artsa?</button>
+              <button type="button" class="quick-chip" onclick="askAdvisorPrompt('Hangi şehirde şansım daha yüksek?')">Hangi şehirde şansım yüksek?</button>
+              <button type="button" class="quick-chip" onclick="askAdvisorPrompt('Kariyer Kapısı başvuru sorunları neler?')">Kariyer Kapısı sorunları</button>
             </div>
             <div class="advisor-log" id="advisor-log" aria-live="polite"></div>
             <form class="advisor-form" onsubmit="handleAdvisorSubmit(event)">
               <label for="advisor-input" class="sr-only">AI Danışmana sorunuz</label>
-              <input type="text" id="advisor-input" class="robot-input" placeholder="Örn: 'Puanım +3 artsa ne değişir?' veya 'Bilgisayar sertifikası aldım'">
+              <input type="text" id="advisor-input" class="robot-input" placeholder="Örn: 'Listemi denetle', 'Puanım 84.5 oldu', 'Ankara ekle' veya '6225 aldım'">
               <button type="submit" class="btn-robot-primary">Gönder</button>
             </form>
           </div>
@@ -751,6 +928,8 @@
               <div class="utility-btn-group">
                 <button type="button" class="btn-robot-secondary btn-sm" onclick="copyReferralLink()">Davet Linki</button>
                 <button type="button" class="btn-robot-secondary btn-sm" onclick="exportProfileJson()">JSON İndir</button>
+                <button type="button" class="btn-robot-secondary btn-sm" onclick="document.getElementById('prof-json-import-inp').click()">JSON İçe Aktar</button>
+                <input type="file" id="prof-json-import-inp" accept=".json,application/json" style="display:none;" onchange="importProfileJson(event)">
                 <button type="button" class="btn-robot-secondary btn-sm" onclick="restartOnboarding()">Sihirbazı Aç</button>
                 <button type="button" class="btn-robot-danger btn-sm" id="prof-delete-btn" onclick="robotDeleteAccount()" style="display:none;">Hesabımı Sil (KVKK)</button>
               </div>
@@ -765,26 +944,30 @@
     </div>
   </div>
 
-  <!-- MODAL 3: TERCİH SEPETİ (30 SLOT) & YAN YANA KARŞILAŞTIRMA -->
+  <!-- MODAL 3: 30-SLOT ÖSYM TERCİH STRATEJİSİ STÜDYOSU -->
   <div class="portal-modal-backdrop" id="shortlist-modal" role="dialog" aria-modal="true" aria-labelledby="shortlist-modal-title" onclick="onBackdropClose(event, 'shortlist-modal')">
     <div class="portal-modal-dialog shortlist-modal-dialog">
       <div class="portal-modal-head">
         <div>
-          <div class="robot-kicker">TERCİH SEPETİ &amp; KARAR MATRİSİ (30 SLOT)</div>
-          <h2 id="shortlist-modal-title" class="modal-h2">Tercih Listem &amp; Karşılaştırma</h2>
+          <div class="robot-kicker">30-SLOT ÖSYM TERCİH STRATEJİSİ STÜDYOSU</div>
+          <h2 id="shortlist-modal-title" class="modal-h2">Tercih Stratejim, Risk Denetimi &amp; Karşılaştırma</h2>
         </div>
         <button type="button" onclick="closeModal('shortlist-modal')" class="modal-close-btn" aria-label="Pencereyi Kapat">&times;</button>
       </div>
       <div class="portal-modal-body">
-        <div class="auth-tabs" role="tablist">
-          <button type="button" class="auth-tab-btn active" id="sl-tab-list" onclick="switchShortlistTab('list')">Tercih Listem (<span id="sl-tab-list-cnt">0</span>)</button>
-          <button type="button" class="auth-tab-btn" id="sl-tab-compare" onclick="switchShortlistTab('compare')">Yan Yana Karşılaştır (<span id="sl-tab-cmp-cnt">0</span>/3)</button>
+        <div class="strategy-band-bar" id="strategy-band-summary" aria-live="polite"></div>
+        <div class="auth-tabs auth-tabs-3" role="tablist">
+          <button type="button" class="auth-tab-btn active" id="sl-tab-list" role="tab" aria-selected="true" onclick="switchShortlistTab('list')">Sıralı Liste (<span id="sl-tab-list-cnt">0</span>/30)</button>
+          <button type="button" class="auth-tab-btn" id="sl-tab-audit" role="tab" aria-selected="false" onclick="switchShortlistTab('audit')">Strateji &amp; Denetim (<span id="sl-tab-audit-cnt">0</span>)</button>
+          <button type="button" class="auth-tab-btn" id="sl-tab-compare" role="tab" aria-selected="false" onclick="switchShortlistTab('compare')">Karşılaştır (<span id="sl-tab-cmp-cnt">0</span>/3)</button>
         </div>
         <div id="shortlist-panel-list"></div>
+        <div id="shortlist-panel-audit" style="display:none;"></div>
         <div id="shortlist-panel-compare" style="display:none;"></div>
       </div>
       <div class="portal-modal-foot">
-        <button type="button" class="btn-robot-secondary" onclick="robotPrintReport()">Tercih Dosyasını Yazdır / PDF</button>
+        <button type="button" class="btn-robot-secondary" onclick="downloadShortlistIcs()">📅 Toplu .ics İndir</button>
+        <button type="button" class="btn-robot-secondary" onclick="robotPrintReport()">PDF Dosyası</button>
         <button type="button" class="btn-robot-primary" onclick="closeModal('shortlist-modal')">Tamam</button>
       </div>
     </div>
@@ -928,10 +1111,10 @@
   </script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-  <script src="/assets/js/firebase_client.js?v=4.5.0"></script>
-  <script src="/assets/js/career_entitlements.js?v=4.5.0"></script>
-  <script src="/assets/js/career_engine.js?v=4.5.0"></script>
-  <script src="/assets/js/career_robot_app.js?v=4.5.0"></script>
+  <script src="/assets/js/firebase_client.js?v=5.0.0"></script>
+  <script src="/assets/js/career_entitlements.js?v=5.0.0"></script>
+  <script src="/assets/js/career_engine.js?v=5.0.0"></script>
+  <script src="/assets/js/calendar_export.js?v=5.0.0"></script>
+  <script src="/assets/js/career_robot_app.js?v=5.0.0"></script>
 </body>
 </html>

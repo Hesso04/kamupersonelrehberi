@@ -26,7 +26,7 @@ except Exception:
 from core.database import get_db
 from core.models import JobAnnouncement, JobStatus, OfficialNews
 from modules.career_engine import extract_job_requirements_v2, normalize_tr
-from modules.career_knowledge_base import export_knowledge_json
+from modules.career_knowledge_base import TURKISH_CITIES_81, export_knowledge_json
 from modules.content_hygiene import (
     make_institution_quota_key,
     make_job_fingerprint,
@@ -44,6 +44,139 @@ TR_MONTHS = {
 }
 TR_MONTHS_REV = {v.lower(): k for k, v in TR_MONTHS.items()}
 TR_MONTHS_NORM = {normalize_tr(v): k for k, v in TR_MONTHS.items()}
+CITY_NAME_BY_NORM = {c["norm"]: c["name"] for c in TURKISH_CITIES_81}
+
+PDF_EXTRACT_CACHE_PATH = ROOT_DIR / "data" / "pdf_extract_cache.json"
+_PDF_OSYM_CODE_RX = re.compile(r"\b(?:20(?:0[1-9]|1\d)|2[1-9]\d{2}|3\d{3}|4\d{3}|6\d{3}|7\d{3}|110[13])\b")
+_PDF_QUAL_KEYWORDS = (
+    "kpss", "ekpss", "baraj", "puan", "p3", "p93", "p94", "p4", "p48", "p35", "p14",
+    "yds", "yokdil", "e-yds", "yabanci dil", "ingilizce",
+    "yas", "dogumlu", "sertifika", "ehliyet", "surucu belgesi", "src", "psikoteknik",
+    "klavye", "hijyen", "myk", "guvenlik kimlik", "silahli", "silahsiz", "5188",
+    "4/b", "4-b", "4/d", "4-d", "sozlesmeli", "surekli isci", "375 sayili", "399",
+    "ikamet", "il sinirlari", "adnks", "boy", "kilo", "vki", "vucut kitle",
+    "mulakat", "sozlu sinav", "uygulamali sinav", "yazili sinav",
+    "tecrube", "mesleki deneyim", "yil deneyim", "kariyer kapisi", "cbiko", "iskur", "osym",
+    "lisans", "onlisans", "on lisans", "ortaogretim", "lise", "mezun", "bolum", "nitelik",
+    "unvan", "kadro", "muhendis", "tekniker", "teknisyen", "hemsire", "avukat", "zabita",
+    "itfaiye", "sofor", "destek personeli", "buro personeli", "koruma ve guvenlik", "erkek", "kadin",
+)
+
+
+def _tr_title(text: str) -> str:
+    """Türkçe-güvenli Title Case (İ/I/ı/i bozulması olmadan 'MERSİN' -> 'Mersin', 'İZMİR' -> 'İzmir')."""
+    if not text:
+        return ""
+
+    def _cap_word(m: re.Match) -> str:
+        w = m.group(0)
+        first = w[0]
+        rest = w[1:]
+        tr_first = "İ" if first in ("i", "İ") else ("I" if first in ("ı", "I") else first.upper())
+        tr_rest = rest.replace("I", "ı").replace("İ", "i").lower()
+        return tr_first + tr_rest
+
+    return re.sub(r"[A-Za-zÇĞİÖŞÜçğıöşüÂÎÛâîû]+", _cap_word, text)
+
+
+def _load_pdf_extract_cache() -> Dict[str, Any]:
+    if not PDF_EXTRACT_CACHE_PATH.exists():
+        return {}
+    try:
+        data = json.loads(PDF_EXTRACT_CACHE_PATH.read_text(encoding="utf-8"))
+        return data if isinstance(data, dict) else {}
+    except Exception:
+        return {}
+
+
+def _save_pdf_extract_cache(cache: Dict[str, Any]) -> None:
+    try:
+        PDF_EXTRACT_CACHE_PATH.parent.mkdir(parents=True, exist_ok=True)
+        PDF_EXTRACT_CACHE_PATH.write_text(json.dumps(cache, ensure_ascii=False, indent=2), encoding="utf-8")
+    except Exception:
+        pass
+
+
+def _find_local_pdf_path(job: JobAnnouncement) -> Optional[Path]:
+    pdf_filename = f"sbb_{job.id}.pdf"
+    candidates = [
+        job.pdf_path,
+        ROOT_DIR / "website" / "documents" / pdf_filename,
+        ROOT_DIR / "docs" / "documents" / pdf_filename,
+        ROOT_DIR / "data" / "documents" / pdf_filename,
+        ROOT_DIR / "data" / "documents" / f"{job.id}.pdf",
+    ]
+    for cand in candidates:
+        if not cand:
+            continue
+        p = Path(cand)
+        if not p.is_absolute():
+            p = ROOT_DIR / p
+        try:
+            if p.exists() and p.stat().st_size > 100:
+                return p
+        except OSError:
+            continue
+    return None
+
+
+def _extract_pdf_qual_text(pdf_path: Optional[Path], cache: Dict[str, Any]) -> tuple:
+    """Yerel SBB PDF kılavuzundan (cache destekli) nitelik satırlarını (~3500 karakter) çıkarır."""
+    if not pdf_path:
+        return "", False
+    try:
+        st = pdf_path.stat()
+    except OSError:
+        return "", False
+
+    cache_key = pdf_path.name
+    cached = cache.get(cache_key)
+    if (
+        isinstance(cached, dict)
+        and cached.get("mtime") == st.st_mtime
+        and cached.get("size") == st.st_size
+        and isinstance(cached.get("qual_text"), str)
+    ):
+        return cached["qual_text"], False
+
+    try:
+        import pypdf  # type: ignore
+    except ImportError:
+        return "", False
+
+    raw_text_parts: List[str] = []
+    try:
+        reader = pypdf.PdfReader(str(pdf_path))
+        for page in reader.pages[:6]:
+            pg_txt = page.extract_text() or ""
+            if pg_txt.strip():
+                raw_text_parts.append(pg_txt)
+    except Exception:
+        cache[cache_key] = {"mtime": st.st_mtime, "size": st.st_size, "qual_text": ""}
+        return "", True
+
+    full_text = "\n".join(raw_text_parts)
+    keep_lines: List[str] = []
+    seen_lines = set()
+    total_len = 0
+
+    for line in full_text.splitlines():
+        ln = clean_scraped_text(line)
+        if not ln or len(ln) < 4:
+            continue
+        low = normalize_tr(ln)
+        if not low or low in seen_lines:
+            continue
+        if any(kw in low for kw in _PDF_QUAL_KEYWORDS) or _PDF_OSYM_CODE_RX.search(low):
+            seen_lines.add(low)
+            keep_lines.append(ln)
+            total_len += len(ln) + 1
+            if total_len >= 3500:
+                break
+
+    qual_text = " ".join(keep_lines)[:3500].strip()
+    cache[cache_key] = {"mtime": st.st_mtime, "size": st.st_size, "qual_text": qual_text}
+    return qual_text, True
 
 SOURCE_PRIORITY = {
     "SBB Kamu İlan": 5,
@@ -210,14 +343,14 @@ def _extract_qual_snippet(ai_summary: Optional[str], raw_content: Optional[str])
 
 
 def _extract_city_from_raw(raw_content: Optional[str]) -> str:
-    """j.city boşsa raw_content içindeki 'Şehir: ...' satırından ili çıkarır."""
+    """j.city boşsa raw_content içindeki 'Şehir: ...' satırından ili Türkçe-güvenli çıkarır."""
     if not raw_content:
         return ""
     m = re.search(r"Şehir\s*:\s*([^\n\r|]+)", raw_content, re.IGNORECASE)
     if m:
         val = clean_scraped_text(m.group(1)).strip(" -:,")
         if val and len(val) <= 45 and normalize_tr(val) not in ("none", "belirtilmemis", "yok"):
-            return val.title() if val.isupper() else val
+            return _tr_title(val) if val.isupper() else val
     return ""
 
 
@@ -391,13 +524,24 @@ def determine_category(inst: str, title: str, position: str, req_v2: Optional[Di
 
 
 def _canonical_inst_key(inst: str) -> str:
-    """Kaynaklar arası tekilleştirme için kanonik kurum anahtarı (iç içe son-ekleri temizler)."""
+    """Kaynaklar arası tekilleştirme için kanonik kurum anahtarı (önek ve iç içe son-ekleri temizler)."""
     s = normalize_tr(inst)
-    s = re.sub(r"^t\.?\s*c\.?\s+", "", s).strip()
+    s = re.sub(r"^(?:t\.?\s*c\.?\s+)+", "", s).strip()
+    m_sub = re.match(
+        r"^(?:icisleri|disisleri|adalet|saglik|hazine ve maliye|tarim ve orman|enerji ve tabii kaynaklar|"
+        r"cevre[,\s]+sehircilik ve iklim degisikligi|ulastirma ve altyapi|kultur ve turizm|"
+        r"milli egitim|milli savunma|aile ve sosyal hizmetler|genclik ve spor|ticaret|"
+        r"sanayi ve teknoloji|calisma ve sosyal guvenlik)\s+bakanlig[ia]\s+(.+)$",
+        s,
+    )
+    if m_sub and len(m_sub.group(1).strip()) >= 8:
+        s = m_sub.group(1).strip()
+    s = re.sub(r"^\([a-z0-9\s\-]{2,15}\)\s*", "", s).strip()
+    s = re.sub(r"\s*\([a-z0-9\s\-]{2,15}\)$", "", s).strip()
     suffix_rx = (
         r"\s*(?:rektorlugunden|rektorlugu|baskanligindan|baskanligi|genel mudurlugunden|genel mudurlugu|"
         r"bakanligindan|bakanligi|komutanligindan|komutanligi|belediye baskanligindan|belediye baskanligi|"
-        r"belediyesinden|belediyesi|mudurlugunden|mudurlugu|kurumundan|kurumu|valiliginden|valiligi)$"
+        r"belediyesinden|belediyesi|mudurlugunden|mudurlugu|kurumundan|kurumu|valiliginden|valiligi|bsk\.?)$"
     )
     for _ in range(3):
         nxt = re.sub(suffix_rx, "", s).strip()
@@ -513,19 +657,42 @@ def export_data(output_paths: List[Path]) -> None:
             has_ai = 1 if (job_obj.ai_summary or "").strip() else 0
             return (src_prio, has_doc, has_pdf, has_ai, has_real_inst, has_end, job_obj.id or 0)
 
-        def _dates_close(d1: Optional[date], d2: Optional[date], max_days: int = 7) -> bool:
+        def _dates_close(d1: Optional[date], d2: Optional[date], max_days: int = 10) -> bool:
             if d1 is None or d2 is None:
                 return True
             return abs((d1 - d2).days) <= max_days
+
+        pdf_cache = _load_pdf_extract_cache()
+        pdf_cache_dirty = False
+        pdf_extracted_count = 0
 
         deduped_jobs = []
         for j in sorted(valid_jobs, key=_export_richness_key, reverse=True):
             inst, pos, quota, is_canc, is_exact, quota_display = clean_institution_and_position(j)
             clean_title = clean_scraped_text(j.title)
-            city_raw = clean_scraped_text(j.city) or _extract_city_from_raw(j.raw_content) or "Türkiye Geneli / İlanda Belirtilen İller"
+            city_detected = clean_scraped_text(j.city)
+            if normalize_tr(city_detected) in (
+                "", "none", "belirtilmemis", "yok", "ilanda belirtilmistir",
+                "resmi ilanda belirtilmistir", "resmi kilavuzda", "kilavuzda belirtilmistir",
+            ):
+                city_detected = ""
+            if city_detected and city_detected.isupper():
+                city_detected = _tr_title(city_detected)
+            if not city_detected:
+                city_detected = _extract_city_from_raw(j.raw_content)
+
             qual_snip = _extract_qual_snippet(j.ai_summary, j.raw_content)
+            local_pdf_src = _find_local_pdf_path(j)
+            if local_pdf_src:
+                pdf_qual, cache_updated = _extract_pdf_qual_text(local_pdf_src, pdf_cache)
+                if cache_updated:
+                    pdf_cache_dirty = True
+                if pdf_qual:
+                    pdf_extracted_count += 1
+                    qual_snip = f"{qual_snip} {pdf_qual}".strip() if qual_snip else pdf_qual
 
             # Ön çıkarım (req_v2) ile cross-source tekilleştirme
+            # NOT: city_detected boşsa "" geçilir ki tek il (örn. Gerede -> Bolu) is_nationwide=False olsun!
             pre_item = {
                 "institution": inst,
                 "title": clean_title,
@@ -533,13 +700,20 @@ def export_data(output_paths: List[Path]) -> None:
                 "education_level": clean_scraped_text(j.education_level) or "",
                 "kpss_requirement": clean_scraped_text(j.kpss_requirement) or "",
                 "qual_snippet": qual_snip,
-                "city": city_raw,
+                "city": city_detected,
                 "source_url": j.source_url or "",
                 "source_name": j.source_name or "",
                 "is_cancellation": is_canc,
             }
             extracted_v2 = extract_job_requirements_v2(pre_item)
             req_v2 = extracted_v2["req_v2"]
+
+            if city_detected:
+                city_display = city_detected
+            elif not req_v2.get("is_nationwide") and len(req_v2.get("cities") or []) == 1:
+                city_display = CITY_NAME_BY_NORM.get(req_v2["cities"][0], "Türkiye Geneli / İlanda Belirtilen İller")
+            else:
+                city_display = "Türkiye Geneli / İlanda Belirtilen İller"
 
             fp = make_job_fingerprint(inst, clean_title)
             iq_key = make_institution_quota_key(inst, quota if is_exact else 0, clean_title)
@@ -552,16 +726,16 @@ def export_data(output_paths: List[Path]) -> None:
             j_end_date = j.application_end_date.date() if j.application_end_date else None
 
             if inst_key and len(inst_key) >= 6:
-                # 1. Aynı kurum + aynı rol kovası + yakın son başvuru (±7 gün) -> üst öncelikli kaynak zaten eklendi!
+                # 1. Aynı kurum + aynı rol kovası + yakın son başvuru (±10 gün) -> üst öncelikli kaynak zaten eklendi!
                 prev_dates = seen_inst_role_dates.get((inst_key, role_bkt), [])
-                if any(_dates_close(j_end_date, pd, max_days=7) for pd in prev_dates):
+                if any(_dates_close(j_end_date, pd, max_days=10) for pd in prev_dates):
                     skipped_cross_source += 1
                     continue
 
                 # 2. Düşük güvenli opak Resmi Gazete kaydı, aynı kurumun zengin kaydıyla çakışıyorsa ele!
                 if role_bkt == "opaque_stub":
                     rich_dates = seen_rich_inst_dates.get(inst_key, [])
-                    if any(_dates_close(j_end_date, rd, max_days=7) for rd in rich_dates):
+                    if any(_dates_close(j_end_date, rd, max_days=10) for rd in rich_dates):
                         skipped_cross_source += 1
                         continue
 
@@ -573,8 +747,11 @@ def export_data(output_paths: List[Path]) -> None:
                 seen_job_fps.add(fp)
             if iq_key:
                 seen_iq_keys.add(iq_key)
-            deduped_jobs.append((j, clean_title, inst, pos, quota, is_canc, is_exact, quota_display, city_raw, extracted_v2))
+            deduped_jobs.append((j, clean_title, inst, pos, quota, is_canc, is_exact, quota_display, city_display, extracted_v2))
 
+        if pdf_cache_dirty:
+            _save_pdf_extract_cache(pdf_cache)
+        print(f"📄 Yerel PDF kılavuz çıkarımı: {pdf_extracted_count} ilan PDF metni ile zenginleştirildi.")
         print(f"🧹 Tekilleştirme tamamlandı: {len(valid_jobs)} geçerli -> {len(deduped_jobs)} benzersiz ilan (cross-source elenen: {skipped_cross_source}).")
 
         now_naive_utc = datetime.now(timezone.utc).replace(tzinfo=None)
@@ -716,7 +893,12 @@ def export_data(output_paths: List[Path]) -> None:
                 "has_pdf": local_pdf_exists,
                 "pdf_url": direct_pdf_url,
                 "source_url": real_source_url,
-                "is_featured": quota >= 20 or any(b in inst_norm_feat for b in ["bakanligi", "gelir idaresi", "savunma sanayii", "bddk", "spk", "yargitay"]),
+                "is_featured": (
+                    req_v2.get("confidence") != "low"
+                    and not req_v2.get("is_non_recruitment")
+                    and not is_canc
+                    and (quota >= 20 or any(b in inst_norm_feat for b in ["bakanligi", "gelir idaresi", "savunma sanayii", "bddk", "spk", "yargitay"]))
+                ),
             }
             item.update(extracted_v2)
             exported_jobs.append(item)
@@ -724,7 +906,14 @@ def export_data(output_paths: List[Path]) -> None:
         # Varsayılan sıralama: en taze ilanlar en üstte (fresh-first)
         exported_jobs.sort(key=lambda x: (x.get("sort_timestamp") or "", x.get("id") or 0), reverse=True)
         for item in exported_jobs:
-            if item["is_featured"] and not item["is_cancellation"] and len(featured_candidates) < 6:
+            rv = item.get("req_v2") or {}
+            if (
+                item["is_featured"]
+                and not item["is_cancellation"]
+                and rv.get("confidence") != "low"
+                and not rv.get("is_non_recruitment")
+                and len(featured_candidates) < 6
+            ):
                 featured_candidates.append(item)
 
         # Tarih gruplarını sıralı liste haline getir

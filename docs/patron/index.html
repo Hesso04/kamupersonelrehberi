@@ -3406,7 +3406,7 @@
       const total = jobs.length;
       let hi = 0, med = 0, low = 0, noReq = 0;
       let kpssB = 0, kpssBMerkezi = 0, kpssB4B = 0;
-      let kpssA = 0, akademik = 0, iskur = 0, upcoming = 0;
+      let kpssA = 0, ozelSinav = 0, akademik = 0, iskur = 0, upcoming = 0;
       let askeri = 0, bilisim = 0, ekpss = 0, nonRec = 0;
 
       jobs.forEach(j => {
@@ -3422,6 +3422,7 @@
           if (tr === 'KPSS_B_MERKEZI') { kpssB++; kpssBMerkezi++; }
           else if (tr === 'KPSS_B_4B') { kpssB++; kpssB4B++; }
           else if (tr === 'KPSS_A_KARIYER') kpssA++;
+          else if (tr === 'OZEL_SINAV') ozelSinav++;
           else if (tr === 'AKADEMIK_YOK') akademik++;
           else if (tr === 'ISKUR_4D_KURA') iskur++;
           else if (tr === 'ASKERI_EMNIYET') askeri++;
@@ -3447,6 +3448,7 @@
       const lanes = [
         { label: 'KPSS B / 4-B', count: kpssB, detail: `Merkezi: ${kpssBMerkezi} • 4-B: ${kpssB4B}` },
         { label: 'KPSS A', count: kpssA, detail: 'Kariyer / Uzmanlık' },
+        { label: 'Özel Sınav (OZEL_SINAV)', count: ozelSinav, detail: 'HMGS / TUS / DUS / Kurum Sınavı' },
         { label: 'Akademik (Ayrıştırılmış)', count: akademik, detail: 'YÖK / Üniversite' },
         { label: 'İŞKUR / Kura', count: iskur, detail: '4-D Sürekli İşçi' },
         { label: 'Yakında Başlayacak', count: upcoming, detail: 'Başvuru tarihi gelecekte' }
@@ -3507,6 +3509,17 @@
       if (errEl) { errEl.textContent = ''; errEl.style.display = 'none'; }
     }
 
+    function isActivePaidMember(m, nowMs) {
+      if (!m || !m.plan_tier) return false;
+      const tier = String(m.plan_tier).toLowerCase();
+      if (tier !== 'pro' && tier !== 'vip') return false;
+      if (m.plan_expires_at) {
+        const exp = new Date(m.plan_expires_at).getTime();
+        if (!isNaN(exp) && exp < (nowMs || Date.now())) return false;
+      }
+      return true;
+    }
+
     function renderRobotAdminUI() {
       const f = ROBOT_ADMIN.flag || DEFAULT_ROBOT_FLAG;
       const flagReady = Boolean(ROBOT_ADMIN.flagLoaded && ROBOT_ADMIN.flag);
@@ -3545,7 +3558,7 @@
       const last7dCnt = members.filter(m => m.created_at && (nowMs - new Date(m.created_at).getTime()) <= 7 * 86400000).length;
       const onboardedCnt = members.filter(m => m.onboarding_completed).length;
       const blockedCnt = members.filter(m => m.is_blocked).length;
-      const paidCnt = members.filter(m => m.plan_tier && m.plan_tier !== 'free').length;
+      const paidCnt = members.filter(m => isActivePaidMember(m, nowMs)).length;
 
       const kpssVals = [];
       const eduMap = {}, deptMap = {}, missingCertMap = {};
@@ -3686,10 +3699,11 @@
       const q = (document.getElementById('rb-member-search')?.value || '').toLocaleLowerCase('tr-TR').trim();
       const flt = document.getElementById('rb-member-filter')?.value || 'all';
 
+      const nowMs = Date.now();
       const list = (ROBOT_ADMIN.members || []).filter(m => {
         if (flt === 'active' && m.is_blocked) return false;
         if (flt === 'blocked' && !m.is_blocked) return false;
-        if (flt === 'paid' && (!m.plan_tier || m.plan_tier === 'free')) return false;
+        if (flt === 'paid' && !isActivePaidMember(m, nowMs)) return false;
         if (q) {
           const hay = `${m.full_name || ''} ${m.email || ''} ${m.department_text || ''}`.toLocaleLowerCase('tr-TR');
           if (!hay.includes(q)) return false;
@@ -3918,6 +3932,54 @@
       }
     }
 
+    function getRobotJobsLookup() {
+      const rawJobs = ROBOT_ADMIN.jobsData;
+      const jobsArr = Array.isArray(rawJobs) ? rawJobs : (rawJobs && Array.isArray(rawJobs.jobs) ? rawJobs.jobs : []);
+      const map = new Map();
+      jobsArr.forEach(j => {
+        if (j && j.id !== undefined && j.id !== null) map.set(String(j.id), j);
+      });
+      return map;
+    }
+
+    async function copyFeedbackRegressionJson(idx) {
+      const fb = (ROBOT_ADMIN.feedbacks || [])[idx];
+      if (!fb) return;
+      const jobMap = getRobotJobsLookup();
+      const matchedJob = jobMap.get(String(fb.job_id || '')) || null;
+      const payload = {
+        feedback_id: fb.id ?? null,
+        reported_at: fb.created_at || null,
+        status: fb.status || 'open',
+        reason: fb.reason || '',
+        note: fb.note || '',
+        job_id: fb.job_id || null,
+        job_title: (matchedJob && matchedJob.title) || fb.job_title || '',
+        institution: (matchedJob && matchedJob.institution) || null,
+        position: (matchedJob && matchedJob.position) || null,
+        source_url: (matchedJob && matchedJob.source_url) || null,
+        current_req_v2: (matchedJob && matchedJob.req_v2) || null
+      };
+      const jsonText = JSON.stringify(payload, null, 2);
+      try {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          await navigator.clipboard.writeText(jsonText);
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = jsonText;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+        }
+        toast('Regresyon JSON panoya kopyalandı ✓');
+      } catch (e) {
+        toast('Panoya kopyalanamadı: ' + (e && e.message ? e.message : 'İzin reddedildi'));
+      }
+    }
+
     function renderFeedbackTable() {
       const tbody = document.getElementById('rb-feedback-tbody');
       const badge = document.getElementById('rb-feedback-count');
@@ -3929,15 +3991,22 @@
         tbody.innerHTML = '<tr><td colspan="5" style="color:var(--text-3);">Henüz eşleşme hata bildirimi bulunmuyor.</td></tr>';
         return;
       }
-      tbody.innerHTML = list.map(fb => {
+      const jobMap = getRobotJobsLookup();
+      tbody.innerHTML = list.map((fb, idx) => {
         const dt = fb.created_at ? new Date(fb.created_at).toLocaleDateString('tr-TR') : '-';
         const cls = fb.status === 'open' ? 'badge-warn' : (fb.status === 'resolved' ? 'badge-ok' : '');
+        const matchedJob = jobMap.get(String(fb.job_id || '')) || null;
+        const rv = matchedJob && matchedJob.req_v2 ? matchedJob.req_v2 : null;
+        const reqPill = rv
+          ? `<span class="badge ${rv.confidence === 'high' ? 'badge-ok' : (rv.confidence === 'low' ? 'badge-warn' : '')}" style="margin-top:4px;font-size:10.5px;">${esc(rv.track || 'UNKNOWN')} • ${esc(rv.confidence || 'low')}</span>`
+          : `<span class="badge" style="margin-top:4px;font-size:10.5px;opacity:0.7;">req_v2 yok / arşiv</span>`;
+        const copyBtn = `<button type="button" class="btn-outline btn-sm" onclick="copyFeedbackRegressionJson(${idx})">Regresyon JSON Kopyala</button>`;
         const act = fb.status === 'open'
-          ? `<button class="btn-outline btn-sm" onclick="resolveFeedback(${fb.id}, 'resolved')">Çözüldü</button> <button class="btn-outline btn-sm" onclick="resolveFeedback(${fb.id}, 'dismissed')">Reddet</button>`
-          : `<span style="color:var(--text-3);font-size:11px;">${esc(fb.status)}</span>`;
+          ? `${copyBtn} <button class="btn-outline btn-sm" onclick="resolveFeedback(${Number(fb.id)}, 'resolved')">Çözüldü</button> <button class="btn-outline btn-sm" onclick="resolveFeedback(${Number(fb.id)}, 'dismissed')">Reddet</button>`
+          : `${copyBtn} <span style="color:var(--text-3);font-size:11px;margin-left:6px;">${esc(fb.status)}</span>`;
         return `<tr>
           <td class="mono">${dt}</td>
-          <td><div style="font-weight:600;">${esc(fb.job_title || '-')}</div><div class="mono" style="font-size:11px;color:var(--text-3);">ID: ${esc(fb.job_id)}</div></td>
+          <td><div style="font-weight:600;">${esc(fb.job_title || '-')}</div><div class="mono" style="font-size:11px;color:var(--text-3);">ID: ${esc(fb.job_id)}</div><div>${reqPill}</div></td>
           <td><div><strong>${esc(fb.reason)}</strong></div><div style="font-size:11px;color:var(--text-3);">${esc(fb.note || '')}</div></td>
           <td><span class="badge ${cls}">${esc(fb.status)}</span></td>
           <td style="text-align:right;white-space:nowrap;">${act}</td>

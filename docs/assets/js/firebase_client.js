@@ -61,22 +61,73 @@
     }, extra || {});
   }
 
-  async function callRpc(rpcName, params) {
-    var r = await fetch(SUPA_URL + "/rest/v1/rpc/" + rpcName, {
-      method: "POST",
-      headers: supaHeaders(),
-      body: JSON.stringify(params || {}),
-      cache: "no-store"
-    });
+  var RPC_TIMEOUT_MS = 8000;
+  var RECENT_LOGIN_MAX_AGE_MS = 5 * 60 * 1000;
+
+  function isTokenExpiredError(status, msg) {
+    if (status === 401) return true;
+    var s = String(msg || "");
+    return s.indexOf("UNAUTHORIZED_TOKEN") !== -1 || /jwt\s*expired/i.test(s);
+  }
+
+  async function callRpc(rpcName, params, _retryCount) {
+    var attempt = Number(_retryCount || 0);
+    var payload = params || {};
+    var hasAuthToken = Boolean(payload && typeof payload === "object" && typeof payload.p_id_token === "string" && payload.p_id_token.length > 0);
+    var controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+    var timerId = null;
+
+    if (controller) {
+      timerId = setTimeout(function () {
+        try { controller.abort(); } catch (e) {}
+      }, RPC_TIMEOUT_MS);
+    }
+
+    var r;
+    try {
+      var fetchOpts = {
+        method: "POST",
+        headers: supaHeaders(),
+        body: JSON.stringify(payload),
+        cache: "no-store"
+      };
+      if (controller) fetchOpts.signal = controller.signal;
+      r = await fetch(SUPA_URL + "/rest/v1/rpc/" + rpcName, fetchOpts);
+    } catch (fetchErr) {
+      if (fetchErr && fetchErr.name === "AbortError") {
+        var timeoutErr = new Error("Sunucu yanıt vermedi (8 saniye zaman aşımı). Lütfen tekrar deneyin.");
+        timeoutErr.code = "RPC_TIMEOUT";
+        timeoutErr.status = 408;
+        throw timeoutErr;
+      }
+      throw fetchErr;
+    } finally {
+      if (timerId !== null) {
+        clearTimeout(timerId);
+        timerId = null;
+      }
+    }
+
     var txt = await r.text();
     var data = null;
     try { data = txt ? JSON.parse(txt) : null; } catch (e) { data = txt; }
     if (!r.ok) {
       var msg = (data && (data.message || data.hint || data.details)) || ("HTTP " + r.status);
+      if (attempt === 0 && hasAuthToken && isTokenExpiredError(r.status, msg)) {
+        try {
+          var freshToken = await getIdToken(true);
+          if (freshToken) {
+            var retryParams = Object.assign({}, payload, { p_id_token: freshToken });
+            return await callRpc(rpcName, retryParams, 1);
+          }
+        } catch (refreshErr) {
+          // Refresh failed; fall through and throw the original RPC error
+        }
+      }
       var err = new Error(msg);
       err.status = r.status;
       if (String(msg).indexOf("ACCOUNT_BLOCKED") !== -1) err.code = "ACCOUNT_BLOCKED";
-      else if (String(msg).indexOf("UNAUTHORIZED_TOKEN") !== -1) err.code = "UNAUTHORIZED_TOKEN";
+      else if (String(msg).indexOf("UNAUTHORIZED_TOKEN") !== -1 || /jwt\s*expired/i.test(String(msg))) err.code = "UNAUTHORIZED_TOKEN";
       else if (String(msg).indexOf("FORBIDDEN_ADMIN") !== -1) err.code = "FORBIDDEN_ADMIN";
       throw err;
     }
@@ -214,6 +265,25 @@
   async function deleteMemberSelf(user) {
     var targetUser = resolveUser(user);
     if (!targetUser || !targetUser.uid) return false;
+
+    // Split-brain koruması: Supabase kaydını silmeden önce oturum tazeliğini (< 5 dk) doğrula
+    if (typeof targetUser.getIdTokenResult === "function") {
+      var tokenResult = await targetUser.getIdTokenResult();
+      var authTimeMs = NaN;
+      if (tokenResult) {
+        if (tokenResult.authTime) authTimeMs = Date.parse(tokenResult.authTime);
+        if (isNaN(authTimeMs) && tokenResult.claims && tokenResult.claims.auth_time) {
+          authTimeMs = Number(tokenResult.claims.auth_time) * 1000;
+        }
+      }
+      if (!isNaN(authTimeMs) && (Date.now() - authTimeMs) >= RECENT_LOGIN_MAX_AGE_MS) {
+        var staleErr = new Error("Güvenlik gereği hesap silme için son 5 dakika içinde giriş yapmış olmalısınız. Çıkış yapıp tekrar giriş yaparak deneyin.");
+        staleErr.code = "requires_recent_login";
+        staleErr.requires_recent_login = true;
+        throw staleErr;
+      }
+    }
+
     var token = await getIdToken(true, targetUser);
 
     await callRpc("rpc_member_delete_self", {
@@ -242,10 +312,12 @@
 
   async function consumeAiQuota(user, opts) {
     var targetUser = isFirebaseUserObj(user) ? user : resolveUser(null);
-    var options = isFirebaseUserObj(user) ? (opts || {}) : (user && typeof user === "object" ? user : {});
-    var paywallEnabled = options.paywallEnabled !== undefined
-      ? Boolean(options.paywallEnabled)
-      : Boolean(_lastRobotFlag && _lastRobotFlag.paywall_enabled);
+    var options = (opts && typeof opts === "object")
+      ? opts
+      : (!isFirebaseUserObj(user) && user && typeof user === "object" ? user : {});
+    var paywallEnabled = Boolean(
+      options.paywallEnabled ?? options.paywall_enabled ?? (_lastRobotFlag && _lastRobotFlag.paywall_enabled)
+    );
 
     if (!targetUser || !targetUser.uid) {
       return {
@@ -488,7 +560,8 @@
       "auth/too-many-requests": "Çok fazla deneme yapıldı. Lütfen birkaç dakika sonra tekrar deneyin.",
       "ACCOUNT_BLOCKED": "Hesabınız askıya alınmıştır. Destek için iletişim sayfasından ulaşabilirsiniz.",
       "AUTH_REQUIRED": "Bu işlem için üye girişi yapmanız gerekmektedir.",
-      "UNAUTHORIZED_TOKEN": "Oturum doğrulaması geçersiz veya süresi dolmuş. Lütfen yeniden giriş yapın."
+      "UNAUTHORIZED_TOKEN": "Oturum doğrulaması geçersiz veya süresi dolmuş. Lütfen yeniden giriş yapın.",
+      "RPC_TIMEOUT": "Sunucu yanıt vermedi (zaman aşımı). Lütfen bağlantınızı kontrol edip tekrar deneyin."
     };
     return map[code] || (err && err.message) || "Kimlik doğrulama hatası oluştu.";
   }

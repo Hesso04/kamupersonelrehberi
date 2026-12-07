@@ -31,6 +31,7 @@ from modules.career_engine import (
     evaluate_profile_matches,
     extract_job_requirements_v2,
     map_text_to_osym_codes,
+    normalize_tr,
     simulate_what_if,
 )
 from modules.career_knowledge_base import HISTORICAL_PLACEMENTS, OSYM_CODES
@@ -333,6 +334,11 @@ def _compact_eval(res: Dict[str, Any]) -> Dict[str, Any]:
                 "missing_dil": r.get("missing_dil"),
                 "urgency_bucket": r.get("urgency_bucket"),
                 "score_breakdown": r.get("score_breakdown"),
+                "market_band": r.get("market_band"),
+                "estimated_cutoff": r.get("estimated_cutoff"),
+                "employment_regime": r.get("employment_regime"),
+                "application_channel": r.get("application_channel"),
+                "special_conditions": r.get("special_conditions"),
             }
             for r in lst
         ]
@@ -378,7 +384,12 @@ function compactRecs(lst) {
     missing_certs: r.missing_certs,
     missing_dil: r.missing_dil || null,
     urgency_bucket: r.urgency_bucket || null,
-    score_breakdown: r.score_breakdown
+    score_breakdown: r.score_breakdown,
+    market_band: r.market_band,
+    estimated_cutoff: r.estimated_cutoff === undefined ? null : r.estimated_cutoff,
+    employment_regime: r.employment_regime,
+    application_channel: r.application_channel,
+    special_conditions: r.special_conditions || []
   }));
 }
 
@@ -411,8 +422,14 @@ for (const p of input.personas) {
   );
 }
 
+const baseForWi = engine.evaluateAll(
+  input.personas[1], input.jobs_with_req, input.placements, input.osym_codes, { refDate: input.ref_date }
+);
 const wi = engine.simulateWhatIf(
   input.personas[1], 3.0, ["6519", "7103"], input.jobs_with_req, input.placements, input.osym_codes, { refDate: input.ref_date }
+);
+const wiCached = engine.simulateWhatIf(
+  input.personas[1], 3.0, ["6519", "7103"], input.jobs_with_req, input.placements, input.osym_codes, { refDate: input.ref_date, baseResult: baseForWi }
 );
 out.what_if = {
   baseline: wi.baseline,
@@ -420,6 +437,35 @@ out.what_if = {
   delta: wi.delta,
   unlocked_active_ids: wi.newly_unlocked_active.map(x => x.id),
   unlocked_hist_ids: wi.newly_unlocked_historical.map(x => x.id)
+};
+out.what_if_cached = {
+  baseline: wiCached.baseline,
+  simulated: wiCached.simulated,
+  delta: wiCached.delta,
+  unlocked_active_ids: wiCached.newly_unlocked_active.map(x => x.id),
+  unlocked_hist_ids: wiCached.newly_unlocked_historical.map(x => x.id)
+};
+out.v3_unit_checks = {
+  norm_milli: engine.normalizeTr("Millî"),
+  norm_circumflex: engine.normalizeTr("Kâğıt Âlim Sükûnet Û"),
+  ilan_gov_non_acad: engine.extractJobRequirementsV2({
+    institution: "MUCUR BELEDİYE BAŞKANLIĞI",
+    title: "Kırşehir İli Mucur Belediye Başkanlığından Memur Alım İlanı",
+    source_url: "https://www.ilan.gov.tr/ilan/2312483/kamu-akademik-personel-kamu-personel-alim-ve-sinavlari-kirsehir-ili-mucur-belediye-baskanligindan-memur-alim-ilani",
+    source_name: "ilan.gov.tr (BİK)"
+  }, input.osym_codes).req_v2,
+  dhmi_kit: engine.extractJobRequirementsV2({
+    institution: "Devlet Hava Meydanları İşletmesi Genel Müdürlüğü (DHMİ)",
+    title: "DHMİ Memur Alım İlanı (KPSS P3 en az 70 puan)",
+    source_url: "https://ais.osym.gov.tr/kpss-2026-2",
+    source_name: "ÖSYM Merkezi Atama"
+  }, input.osym_codes).req_v2,
+  kariyer_4b: engine.extractJobRequirementsV2({
+    institution: "T.C. İçişleri Bakanlığı",
+    title: "1170 Sözleşmeli Büro Personeli (4/B) Alım İlanı (en az 60 puan, ikamet şartı, sözlü sınav)",
+    source_url: "https://isealimkariyerkapisi.cbiko.gov.tr/",
+    source_name: "Kariyer Kapısı (CBİKO)"
+  }, input.osym_codes).req_v2
 };
 process.stdout.write(JSON.stringify(out));
 """
@@ -494,6 +540,62 @@ def test_unit_domain_rules() -> None:
         rv = extract_job_requirements_v2(bad_job)["req_v2"]
         for lvl, depts in rv["dept_by_edu"].items():
             assert depts == [], f"Kurum adı bölüm kodu sızdırdı: {bad_job['title']} -> {lvl}:{depts}"
+
+    # v3.0: Şapkalı harf normalizasyonu (â/î/û)
+    assert normalize_tr("Millî") == "milli", f"normalize_tr('Millî') != 'milli': {normalize_tr('Millî')}"
+    assert normalize_tr("Kâğıt Âlim Sükûnet Û") == "kagit alim sukunet u"
+
+    # v3.0: ilan.gov.tr non-academic URL bug fix
+    rv_ilan = extract_job_requirements_v2({
+        "institution": "MUCUR BELEDİYE BAŞKANLIĞI",
+        "title": "Kırşehir İli Mucur Belediye Başkanlığından Memur Alım İlanı",
+        "source_url": "https://www.ilan.gov.tr/ilan/2312483/kamu-akademik-personel-kamu-personel-alim-ve-sinavlari-kirsehir-ili-mucur-belediye-baskanligindan-memur-alim-ilani",
+        "source_name": "ilan.gov.tr (BİK)",
+    })["req_v2"]
+    assert rv_ilan["track"] != "AKADEMIK_YOK", f"ilan.gov.tr memur ilanı AKADEMIK_YOK olmamalı! {rv_ilan['track']}"
+    assert "kirsehir" in rv_ilan["cities"] and not rv_ilan["is_nationwide"]
+
+    # v3.0: DHMİ -> KIT_399 & osym_ais
+    rv_dhmi = extract_job_requirements_v2({
+        "institution": "Devlet Hava Meydanları İşletmesi Genel Müdürlüğü (DHMİ)",
+        "title": "DHMİ Memur Alım İlanı (KPSS P3 en az 70 puan)",
+        "source_url": "https://ais.osym.gov.tr/kpss-2026-2",
+        "source_name": "ÖSYM Merkezi Atama",
+    })["req_v2"]
+    assert rv_dhmi["employment_regime"] == "KIT_399", f"DHMİ KIT_399 olmalı: {rv_dhmi['employment_regime']}"
+    assert rv_dhmi["application_channel"] == "osym_ais"
+
+    # v3.0: Eğitim kilidi düzeltmeleri (MEB Ortaöğretim Gen. Müd., Uzman+Destek, Zabıta, Gaziosmanpaşa)
+    rv_meb = extract_job_requirements_v2({
+        "institution": "Milli Eğitim Bakanlığı",
+        "title": "Milli Eğitim Bakanlığı Ortaöğretim Genel Müdürlüğünden",
+    })["req_v2"]
+    assert "lisans" in rv_meb["education_allowed"], f"MEB Ortaöğretim Gen. Müd. lisansı kilitlememeli: {rv_meb['education_allowed']}"
+
+    rv_uzm = extract_job_requirements_v2({
+        "institution": "ORTA ANADOLU KALKINMA AJANSI",
+        "title": "ORTA ANADOLU KALKINMA AJANSI - 6 UZMAN, 1 DESTEK PERSONELİ ALACAK",
+    })["req_v2"]
+    assert "lisans" in rv_uzm["education_allowed"], f"Uzman + Destek lisansa açık olmalı: {rv_uzm['education_allowed']}"
+
+    rv_zab = extract_job_requirements_v2({
+        "institution": "Bursa Büyükşehir Belediyesi",
+        "title": "Bursa Büyükşehir Belediyesi Zabıta Memuru Alım İlanı",
+    })["req_v2"]
+    assert set(["ortaogretim", "onlisans", "lisans"]).issubset(set(rv_zab["education_allowed"]))
+    assert "boy_kilo" in rv_zab["special_conditions"] and "mulakat" in rv_zab["special_conditions"]
+
+    rv_gop_uni = extract_job_requirements_v2({
+        "institution": "TOKAT GAZİOSMANPAŞA ÜNİVERSİTESİ",
+        "title": "Tokat Gaziosmanpaşa Üniversitesi 4/B Sözleşmeli Personel Alımı",
+    })["req_v2"]
+    assert rv_gop_uni["cities"] == ["tokat"], f"Tokat Gaziosmanpaşa Üni sadece tokat olmalı: {rv_gop_uni['cities']}"
+
+    rv_gop_bld = extract_job_requirements_v2({
+        "institution": "GAZİOSMANPAŞA BELEDİYE BAŞKANLIĞI",
+        "title": "GAZİOSMANPAŞA BELEDİYE BAŞKANLIĞI - 36 ZABITA MEMURU ALACAK",
+    })["req_v2"]
+    assert rv_gop_bld["cities"] == ["istanbul"], f"Gaziosmanpaşa Bld istanbul olmalı: {rv_gop_bld['cities']}"
 
 
 def test_full_parity_and_invariants() -> None:
@@ -623,10 +725,49 @@ def test_full_parity_and_invariants() -> None:
         "unlocked_hist_ids": [x["id"] for x in py_wi["newly_unlocked_historical"]],
     }
     assert py_wi_cmp == node_out["what_if"], f"What-If parity drift!\nPY={py_wi_cmp}\nJS={node_out['what_if']}"
+    assert node_out["what_if"] == node_out["what_if_cached"], "JS simulateWhatIf(baseResult) drift!"
+
+    # v3.0 Python <-> JS birim doğrulamaları (normalize_tr, ilan.gov.tr, KIT_399, Kariyer Kapısı, market_band)
+    v3_js = node_out["v3_unit_checks"]
+    assert v3_js["norm_milli"] == normalize_tr("Millî") == "milli"
+    assert v3_js["norm_circumflex"] == normalize_tr("Kâğıt Âlim Sükûnet Û") == "kagit alim sukunet u"
+    py_ilan = extract_job_requirements_v2({
+        "institution": "MUCUR BELEDİYE BAŞKANLIĞI",
+        "title": "Kırşehir İli Mucur Belediye Başkanlığından Memur Alım İlanı",
+        "source_url": "https://www.ilan.gov.tr/ilan/2312483/kamu-akademik-personel-kamu-personel-alim-ve-sinavlari-kirsehir-ili-mucur-belediye-baskanligindan-memur-alim-ilani",
+        "source_name": "ilan.gov.tr (BİK)",
+    }, OSYM_CODES)["req_v2"]
+    assert py_ilan == v3_js["ilan_gov_non_acad"] and py_ilan["track"] != "AKADEMIK_YOK"
+
+    py_dhmi = extract_job_requirements_v2({
+        "institution": "Devlet Hava Meydanları İşletmesi Genel Müdürlüğü (DHMİ)",
+        "title": "DHMİ Memur Alım İlanı (KPSS P3 en az 70 puan)",
+        "source_url": "https://ais.osym.gov.tr/kpss-2026-2",
+        "source_name": "ÖSYM Merkezi Atama",
+    }, OSYM_CODES)["req_v2"]
+    assert py_dhmi == v3_js["dhmi_kit"] and py_dhmi["employment_regime"] == "KIT_399" and py_dhmi["application_channel"] == "osym_ais"
+
+    py_kb = extract_job_requirements_v2({
+        "institution": "T.C. İçişleri Bakanlığı",
+        "title": "1170 Sözleşmeli Büro Personeli (4/B) Alım İlanı (en az 60 puan, ikamet şartı, sözlü sınav)",
+        "source_url": "https://isealimkariyerkapisi.cbiko.gov.tr/",
+        "source_name": "Kariyer Kapısı (CBİKO)",
+    }, OSYM_CODES)["req_v2"]
+    assert py_kb == v3_js["kariyer_4b"]
+    assert py_kb["application_channel"] == "kariyer_kapisi"
+    assert "ikamet" in py_kb["special_conditions"] and "mulakat" in py_kb["special_conditions"]
+
+    # market_band doğrulaması (aktif & geçmiş)
+    p01_eval = evaluate_profile_matches(personas[0], jobs_with_req, HISTORICAL_PLACEMENTS, OSYM_CODES, ref_date=REF_DATE)
+    valid_market_bands = {"Güvenli", "Hedef", "Sürpriz", "Riskli", "Kura / Şans", "Özel Sınav", "Kılavuzda"}
+    for rec in p01_eval["active_matches"] + p01_eval["historical_matches"]:
+        assert rec.get("market_band") in valid_market_bands, f"Geçersiz market_band: {rec.get('market_band')}"
+        assert rec.get("employment_regime"), f"Eksik employment_regime: {rec.get('id')}"
+        assert rec.get("application_channel"), f"Eksik application_channel: {rec.get('id')}"
 
     print(
         f"✅ %100 PARİTE BAŞARILI! 25 persona × 50 gerçek ilan "
-        f"({total_active_checks} with_req + {total_raw_checks} raw_fallback + {25 * len(HISTORICAL_PLACEMENTS)} geçmiş atama + What-If) "
+        f"({total_active_checks} with_req + {total_raw_checks} raw_fallback + {25 * len(HISTORICAL_PLACEMENTS)} geçmiş atama + What-If + v3.0) "
         f"Python <-> Node.js SIFIR SAPMA!"
     )
 

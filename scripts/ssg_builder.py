@@ -50,6 +50,35 @@ def esc(text: Any) -> str:
     return html.escape(str(text or ""), quote=True)
 
 
+def safe_json_ld(obj: Any) -> str:
+    """JSON-LD serileştirirken script kırılımına yol açabilecek '</' dizisini '<\\/' olarak kaçırır."""
+    return json.dumps(obj, ensure_ascii=False, indent=2).replace("</", "<\\/")
+
+
+def _iso_date(val: Any) -> Optional[str]:
+    if not val:
+        return None
+    s = str(val).strip()
+    m = re.match(r"^(\d{4}-\d{2}-\d{2})", s)
+    return m.group(1) if m else None
+
+
+def build_breadcrumb_ld(items: List[Tuple[str, str]]) -> Dict[str, Any]:
+    return {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {
+                "@type": "ListItem",
+                "position": idx,
+                "name": name,
+                "item": path if path.startswith("http") else f"{BASE_URL}{path}",
+            }
+            for idx, (name, path) in enumerate(items, start=1)
+        ],
+    }
+
+
 def render_page_shell(
     *,
     title: str,
@@ -58,7 +87,7 @@ def render_page_shell(
     body_html: str,
     og_type: str = "website",
     og_image: str = "/assets/img/og-banner.png",
-    json_ld: Optional[Dict[str, Any]] = None,
+    json_ld: Optional[Any] = None,
     active_nav: str = "",
     extra_script: str = "",
 ) -> str:
@@ -66,8 +95,13 @@ def render_page_shell(
     full_og_image = og_image if og_image.startswith("http") else f"{BASE_URL}{og_image}"
     ld_script = ""
     if json_ld:
-        ld_json = json.dumps(json_ld, ensure_ascii=False, indent=2)
-        ld_script = f'<script type="application/ld+json">\n{ld_json}\n</script>'
+        ld_items = json_ld if isinstance(json_ld, list) else [json_ld]
+        ld_blocks = [
+            f'<script type="application/ld+json">\n{safe_json_ld(item)}\n</script>'
+            for item in ld_items
+            if item
+        ]
+        ld_script = "\n  ".join(ld_blocks)
 
     def nav_cls(key: str) -> str:
         return ' class="header-nav-link active"' if active_nav == key else ' class="header-nav-link"'
@@ -545,6 +579,13 @@ def build_static_core_pages(website_dir: Path) -> List[Tuple[str, str, str]]:
     urls.append(("/sss/", today, "0.8"))
 
     # 6. İNTERAKTİF ARAÇ: KPSS PUAN & NET HESAPLAMA ARACI
+    urls.append(build_kpss_calculator_page(website_dir, today))
+
+    return urls
+
+
+def build_kpss_calculator_page(website_dir: Path, today: Optional[str] = None) -> Tuple[str, str, str]:
+    today = today or datetime.now().strftime("%Y-%m-%d")
     kpss_body = """
     <nav class="breadcrumb-nav" aria-label="Konum"><a href="/">Ana Sayfa</a><span class="breadcrumb-sep">/</span><a href="/rehber/">Rehber</a><span class="breadcrumb-sep">/</span><span>KPSS Puan Hesaplama</span></nav>
     <section class="page-hero-card apple-glass">
@@ -585,6 +626,9 @@ def build_static_core_pages(website_dir: Path) -> List[Tuple[str, str, str]]:
             Toplam Net: <strong id="tot-net-out">75.50 / 120</strong>
           </div>
           <div style="font-size:0.78rem;color:var(--text-tertiary);">Son 3 sınav döneminin ÖSYM standart sapma ortalamalarına göre hesaplanan tahmini puandır.</div>
+          <div style="margin-top:16px;">
+            <a id="kpss-robot-cta" href="/kariyer-robotu/?edu=lisans&amp;score=81.45" class="btn-editorial-primary" style="display:inline-flex;align-items:center;justify-content:center;width:100%;text-align:center;">🎯 Bu Puanla Uygun İlanları Atama Robotunda Gör →</a>
+          </div>
         </div>
       </div>
     </section>
@@ -606,9 +650,9 @@ def build_static_core_pages(website_dir: Path) -> List[Tuple[str, str, str]]:
     <script>
       (function(){
         var coeffs = {
-          p3:  { label: 'TAHMİNİ KPSS P3 (LİSANS) PUANI',      base: 48.2, gy: 0.455, gk: 0.415 },
-          p93: { label: 'TAHMİNİ KPSS P93 (ÖN LİSANS) PUANI',  base: 50.1, gy: 0.435, gk: 0.405 },
-          p94: { label: 'TAHMİNİ KPSS P94 (ORTAÖĞRETİM) PUANI',base: 51.4, gy: 0.425, gk: 0.395 }
+          p3:  { label: 'TAHMİNİ KPSS P3 (LİSANS) PUANI',      edu: 'lisans',      base: 48.2, gy: 0.455, gk: 0.415 },
+          p93: { label: 'TAHMİNİ KPSS P93 (ÖN LİSANS) PUANI',  edu: 'onlisans',    base: 50.1, gy: 0.435, gk: 0.405 },
+          p94: { label: 'TAHMİNİ KPSS P94 (ORTAÖĞRETİM) PUANI',edu: 'ortaogretim', base: 51.4, gy: 0.425, gk: 0.395 }
         };
         function calc(){
           var lvl = document.getElementById('kpss-level').value;
@@ -624,20 +668,33 @@ def build_static_core_pages(website_dir: Path) -> List[Tuple[str, str, str]]:
           var gkNet = gkd - (gky * 0.25);
           var c = coeffs[lvl] || coeffs.p3;
           var score = Math.max(40, Math.min(100, c.base + (gyNet * c.gy) + (gkNet * c.gk)));
+          var scoreStr = score.toFixed(2);
           document.getElementById('kpss-type-label').textContent = c.label;
-          document.getElementById('kpss-score-out').textContent = score.toFixed(2);
+          document.getElementById('kpss-score-out').textContent = scoreStr;
           document.getElementById('gy-net-out').textContent = gyNet.toFixed(2);
           document.getElementById('gk-net-out').textContent = gkNet.toFixed(2);
           document.getElementById('tot-net-out').textContent = (gyNet + gkNet).toFixed(2) + ' / 120';
+          var cta = document.getElementById('kpss-robot-cta');
+          if (cta) {
+            cta.href = '/kariyer-robotu/?edu=' + encodeURIComponent(c.edu) + '&score=' + encodeURIComponent(scoreStr);
+          }
         }
         ['kpss-level','gy-d','gy-y','gk-d','gk-y'].forEach(function(id){
           var el = document.getElementById(id);
-          if (el) el.addEventListener('input', calc);
+          if (el) {
+            el.addEventListener('input', calc);
+            el.addEventListener('change', calc);
+          }
         });
         calc();
       })();
     </script>
     """
+    tool_breadcrumb_ld = build_breadcrumb_ld([
+        ("Ana Sayfa", "/"),
+        ("Rehber", "/rehber/"),
+        ("KPSS Puan Hesaplama", "/araclar/kpss-puan-hesaplama/"),
+    ])
     write_html(
         website_dir,
         "araclar/kpss-puan-hesaplama/index.html",
@@ -646,13 +703,12 @@ def build_static_core_pages(website_dir: Path) -> List[Tuple[str, str, str]]:
             description="Genel Yetenek ve Genel Kültür doğru-yanlış sayılarınızı girerek 2026 KPSS Lisans P3, Ön Lisans P93 ve Ortaöğretim P94 puanınızı ücretsiz hesaplayın.",
             canonical_path="/araclar/kpss-puan-hesaplama/",
             body_html=kpss_body,
+            json_ld=tool_breadcrumb_ld,
             active_nav="kpss",
             extra_script=kpss_script,
         ),
     )
-    urls.append(("/araclar/kpss-puan-hesaplama/", today, "0.9"))
-
-    return urls
+    return ("/araclar/kpss-puan-hesaplama/", today, "0.9")
 
 
 # =============================================================================
@@ -1113,12 +1169,25 @@ def build_top_job_pages(website_dir: Path, limit: int = 60) -> List[Tuple[str, s
         </div>
         """
 
-        job_ld = {
+        date_posted = (
+            _iso_date(job.get("application_start_date"))
+            or _iso_date(job.get("created_at"))
+            or today
+        )
+        valid_through_iso = _iso_date(job.get("application_end_date"))
+
+        job_ld: Dict[str, Any] = {
             "@context": "https://schema.org",
             "@type": "JobPosting",
             "title": title,
             "description": f"{inst} tarafından yayımlanan {pos} alım ilanı. Kontenjan: {quota_disp}. KPSS: {kpss}. Başvuru tarihleri: {dates}.",
-            "datePosted": today,
+            "identifier": {
+                "@type": "PropertyValue",
+                "name": "Kamu Personel Rehberi",
+                "value": str(j_id),
+            },
+            "datePosted": date_posted,
+            "directApply": True,
             "hiringOrganization": {"@type": "Organization", "name": inst},
             "jobLocation": {
                 "@type": "Place",
@@ -1126,6 +1195,40 @@ def build_top_job_pages(website_dir: Path, limit: int = 60) -> List[Tuple[str, s
             },
             "employmentType": "FULL_TIME",
         }
+        if valid_through_iso:
+            job_ld["validThrough"] = f"{valid_through_iso}T23:59:59+03:00"
+
+        edu_allowed = (job.get("req_v2") or {}).get("education_allowed") or []
+        if isinstance(edu_allowed, list) and edu_allowed:
+            edu_cred_map = {
+                "lisans": "bachelor degree",
+                "onlisans": "associate degree",
+                "ortaogretim": "high school",
+                "ilkogretim": "high school",
+                "yuksek_lisans": "postgraduate degree",
+                "doktora": "postgraduate degree",
+            }
+            creds: List[Dict[str, str]] = []
+            seen_creds = set()
+            for edu_key in edu_allowed:
+                cat_val = edu_cred_map.get(str(edu_key).lower().strip(), str(edu_key).strip())
+                if cat_val and cat_val not in seen_creds:
+                    seen_creds.add(cat_val)
+                    creds.append({
+                        "@type": "EducationalOccupationalCredential",
+                        "credentialCategory": cat_val,
+                    })
+            if len(creds) == 1:
+                job_ld["educationRequirements"] = creds[0]
+            elif len(creds) > 1:
+                job_ld["educationRequirements"] = creds
+
+        job_breadcrumb_ld = build_breadcrumb_ld([
+            ("Ana Sayfa", "/"),
+            ("Güncel İlanlar", "/"),
+            (inst, f"/ilan/{base_slug}/"),
+        ])
+
         write_html(
             website_dir,
             f"ilan/{base_slug}/index.html",
@@ -1134,11 +1237,18 @@ def build_top_job_pages(website_dir: Path, limit: int = 60) -> List[Tuple[str, s
                 description=f"{inst} {pos} alımı ({quota_disp}). Başvuru tarihleri: {dates}. KPSS: {kpss}. Resmi PDF kılavuzu ve başvuru şartları.",
                 canonical_path=f"/ilan/{base_slug}/",
                 body_html=job_body,
-                json_ld=job_ld,
+                json_ld=[job_ld, job_breadcrumb_ld],
                 active_nav="home",
             ),
         )
-        urls.append((f"/ilan/{base_slug}/", today, "0.75"))
+        urls.append((f"/ilan/{base_slug}/", date_posted, "0.75"))
+
+    # Süresi dolmuş veya listeden düşmüş yetim /ilan/<slug>/ klasörlerini temizle
+    for ilan_base in [website_dir / "ilan", ROOT_DIR / "docs" / "ilan"]:
+        if ilan_base.exists():
+            for child in list(ilan_base.iterdir()):
+                if child.is_dir() and child.name not in seen_slugs:
+                    shutil.rmtree(child, ignore_errors=True)
 
     return urls
 
@@ -1163,11 +1273,12 @@ def write_clean_sitemap(website_dir: Path, all_urls: List[Tuple[str, str, str]])
         if path in seen:
             continue
         seen.add(path)
+        changefreq = "daily" if (path in ("/", "/haberler/") or path.startswith("/ilan/")) else "weekly"
         lines.extend([
             "  <url>",
             f"    <loc>{BASE_URL}{path}</loc>",
             f"    <lastmod>{lastmod}</lastmod>",
-            "    <changefreq>weekly</changefreq>",
+            f"    <changefreq>{changefreq}</changefreq>",
             f"    <priority>{prio}</priority>",
             "  </url>",
         ])
@@ -1184,14 +1295,15 @@ def sync_website_to_docs(website_dir: Path, docs_dir: Path) -> None:
         "sss", "araclar", "rehber", "haberler", "haber", "ilan", "patron", "kariyer-robotu",
         "assets/css", "assets/js", "assets/img", "assets/audio", "data",
     ]
-    # docs/haber içinde website/haber'de artık olmayan yetim haber klasörlerini temizle
-    w_haber = website_dir / "haber"
-    d_haber = docs_dir / "haber"
-    if w_haber.exists() and d_haber.exists():
-        w_names = {p.name for p in w_haber.iterdir() if p.is_dir()}
-        for dh in d_haber.iterdir():
-            if dh.is_dir() and dh.name not in w_names:
-                shutil.rmtree(dh, ignore_errors=True)
+    # docs/haber ve docs/ilan içinde website tarafında artık olmayan yetim klasörleri temizle
+    for orphan_dir in ("haber", "ilan"):
+        w_sub = website_dir / orphan_dir
+        d_sub = docs_dir / orphan_dir
+        if w_sub.exists() and d_sub.exists():
+            w_names = {p.name for p in w_sub.iterdir() if p.is_dir()}
+            for dh in d_sub.iterdir():
+                if dh.is_dir() and dh.name not in w_names:
+                    shutil.rmtree(dh, ignore_errors=True)
     for rel in dirs_to_sync:
         src = website_dir / rel
         dst = docs_dir / rel
@@ -1207,7 +1319,7 @@ def sync_website_to_docs(website_dir: Path, docs_dir: Path) -> None:
                 target.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(item, target)
 
-    for fname in ["sitemap.xml", "index.html", "robots.txt", "ads.txt"]:
+    for fname in ["sitemap.xml", "index.html", "robots.txt", "ads.txt", "sw.js", "site.webmanifest"]:
         src_f = website_dir / fname
         if src_f.exists():
             shutil.copy2(src_f, docs_dir / fname)

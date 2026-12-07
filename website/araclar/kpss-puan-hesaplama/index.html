@@ -34,7 +34,32 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/portal.css?v=8.3.0">
   <link rel="stylesheet" href="/assets/css/editorial.css?v=8.4.0">
-  
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Ana Sayfa",
+      "item": "https://kamupersonelrehberiniz.me/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Rehber",
+      "item": "https://kamupersonelrehberiniz.me/rehber/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "KPSS Puan Hesaplama",
+      "item": "https://kamupersonelrehberiniz.me/araclar/kpss-puan-hesaplama/"
+    }
+  ]
+}
+</script>
   <script>
     (function(){
       try {
@@ -52,7 +77,7 @@
       <div class="ticker-viewport">
         <span class="ticker-item">T.C. Resmi Gazete, SBB Kamu İlan Portalı ve Kariyer Kapısı teyitli güncel alım duyuruları</span>
       </div>
-      <span class="ticker-date">06.12.2026</span>
+      <span class="ticker-date">08.12.2026</span>
     </div>
   </div>
 
@@ -136,6 +161,9 @@
             Toplam Net: <strong id="tot-net-out">75.50 / 120</strong>
           </div>
           <div style="font-size:0.78rem;color:var(--text-tertiary);">Son 3 sınav döneminin ÖSYM standart sapma ortalamalarına göre hesaplanan tahmini puandır.</div>
+          <div style="margin-top:16px;">
+            <a id="kpss-robot-cta" href="/kariyer-robotu/?edu=lisans&amp;score=81.45" class="btn-editorial-primary" style="display:inline-flex;align-items:center;justify-content:center;width:100%;text-align:center;">🎯 Bu Puanla Uygun İlanları Atama Robotunda Gör →</a>
+          </div>
         </div>
       </div>
     </section>
@@ -307,9 +335,9 @@
     <script>
       (function(){
         var coeffs = {
-          p3:  { label: 'TAHMİNİ KPSS P3 (LİSANS) PUANI',      base: 48.2, gy: 0.455, gk: 0.415 },
-          p93: { label: 'TAHMİNİ KPSS P93 (ÖN LİSANS) PUANI',  base: 50.1, gy: 0.435, gk: 0.405 },
-          p94: { label: 'TAHMİNİ KPSS P94 (ORTAÖĞRETİM) PUANI',base: 51.4, gy: 0.425, gk: 0.395 }
+          p3:  { label: 'TAHMİNİ KPSS P3 (LİSANS) PUANI',      edu: 'lisans',      base: 48.2, gy: 0.455, gk: 0.415 },
+          p93: { label: 'TAHMİNİ KPSS P93 (ÖN LİSANS) PUANI',  edu: 'onlisans',    base: 50.1, gy: 0.435, gk: 0.405 },
+          p94: { label: 'TAHMİNİ KPSS P94 (ORTAÖĞRETİM) PUANI',edu: 'ortaogretim', base: 51.4, gy: 0.425, gk: 0.395 }
         };
         function calc(){
           var lvl = document.getElementById('kpss-level').value;
@@ -325,15 +353,23 @@
           var gkNet = gkd - (gky * 0.25);
           var c = coeffs[lvl] || coeffs.p3;
           var score = Math.max(40, Math.min(100, c.base + (gyNet * c.gy) + (gkNet * c.gk)));
+          var scoreStr = score.toFixed(2);
           document.getElementById('kpss-type-label').textContent = c.label;
-          document.getElementById('kpss-score-out').textContent = score.toFixed(2);
+          document.getElementById('kpss-score-out').textContent = scoreStr;
           document.getElementById('gy-net-out').textContent = gyNet.toFixed(2);
           document.getElementById('gk-net-out').textContent = gkNet.toFixed(2);
           document.getElementById('tot-net-out').textContent = (gyNet + gkNet).toFixed(2) + ' / 120';
+          var cta = document.getElementById('kpss-robot-cta');
+          if (cta) {
+            cta.href = '/kariyer-robotu/?edu=' + encodeURIComponent(c.edu) + '&score=' + encodeURIComponent(scoreStr);
+          }
         }
         ['kpss-level','gy-d','gy-y','gk-d','gk-y'].forEach(function(id){
           var el = document.getElementById(id);
-          if (el) el.addEventListener('input', calc);
+          if (el) {
+            el.addEventListener('input', calc);
+            el.addEventListener('change', calc);
+          }
         });
         calc();
       })();

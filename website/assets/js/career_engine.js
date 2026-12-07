@@ -6,7 +6,7 @@
 (function (root) {
   "use strict";
 
-  var VERSION = "2.5";
+  var VERSION = "3.0";
 
   var GENERIC_EDU_CODE = { ortaogretim: "2001", onlisans: "3001", lisans: "4001" };
   var EDU_TO_SCORE_TYPE = { ilkogretim: "KPSS_SIZ", ortaogretim: "P94", onlisans: "P93", lisans: "P3" };
@@ -206,7 +206,33 @@
     "bulent ecevit": "zonguldak",
     "recep tayyip erdogan universitesi": "rize",
     "kafkas universitesi": "kars",
-    menderes: "aydin"
+    menderes: "aydin",
+    akhisar: "manisa",
+    karabaglar: "izmir",
+    gaziosmanpasa: "istanbul",
+    bergama: "izmir",
+    karatay: "konya",
+    eyyubiye: "sanliurfa",
+    akseki: "antalya",
+    ula: "mugla",
+    mudurnu: "bolu",
+    munzur: "tunceli",
+    tarsus: "mersin",
+    "gebze teknik": "kocaeli",
+    "abdullah gul": "kayseri",
+    "turk alman": "istanbul",
+    "turk-alman": "istanbul",
+    biruni: "istanbul",
+    beykoz: "istanbul",
+    "atlas universitesi": "istanbul",
+    "galata universitesi": "istanbul",
+    "hasan kalyoncu": "gaziantep",
+    "seyh edebali": "bilecik",
+    gerede: "bolu",
+    mucur: "kirsehir",
+    asarcik: "samsun",
+    ozburun: "afyonkarahisar",
+    bozkoy: "nigde"
   };
 
   var VAKIF_UNIVERSITY_KEYWORDS = [
@@ -224,8 +250,52 @@
     "bezmialem", "beykoz universitesi", "galata universitesi", "altinbas universitesi",
     "atlas universitesi", "rumeli universitesi", "sanko universitesi", "avrupa meslek",
     "ticaret universitesi", "esenyurt universitesi", "saglik ve teknoloji universitesi",
-    "kibris", "yakin dogu", "girne amerikan", "uluslararasi final"
+    "kibris", "yakin dogu", "girne amerikan", "uluslararasi final",
+    "ankara bilim", "istanbul bilgi", "nuh naci yazgan", "antalya belek"
   ];
+
+  var KIT_INSTITUTION_KEYWORDS = [
+    "dhmi",
+    "devlet hava meydanlari",
+    "teias",
+    "turkiye elektrik iletim",
+    "tcdd",
+    "botas",
+    "euas",
+    "elektrik uretim",
+    "eti maden",
+    "tmo",
+    "toprak mahsulleri ofisi",
+    "tki",
+    "turkiye komur isletmeleri",
+    "esk",
+    "et ve sut kurumu",
+    "mke",
+    "makine ve kimya",
+    "turasas",
+    "caykur",
+    "tpao",
+    "turkiye petrolleri",
+    "devlet malzeme ofisi",
+    "dmo",
+    "turksat",
+    "ptt",
+    "kiyi emniyeti"
+  ];
+
+  var ROLE_MARKET_CUTOFF_OFFSETS = {
+    KPSS_B_MERKEZI_GENEL: { typical_min: 83.0, offset_above_baraj: 13.0, label: "Merkezi Genel (4001/3001/2001)" },
+    KPSS_B_MERKEZI_BRANS: { typical_min: 78.0, offset_above_baraj: 8.0, label: "Merkezi Branş Kadroları" },
+    KPSS_B_4B_BURO: { typical_min: 75.0, offset_above_baraj: 10.0, label: "4/B Büro Personeli" },
+    KPSS_B_4B_DESTEK: { typical_min: 66.0, offset_above_baraj: 6.0, label: "4/B Destek & Temizlik" },
+    KPSS_B_4B_GUVENLIK: { typical_min: 67.0, offset_above_baraj: 7.0, label: "4/B Koruma ve Güvenlik (6217)" },
+    KPSS_B_4B_SAGLIK: { typical_min: 70.0, offset_above_baraj: 5.0, label: "4/B Sağlık Personeli" },
+    KPSS_B_4B_ADALET: { typical_min: 71.5, offset_above_baraj: 1.5, label: "Adalet 4/B (İKM / Zabıt Katibi)" },
+    BELEDIYE_ZABITA: { typical_min: 72.0, offset_above_baraj: 12.0, label: "Belediye Zabıta Memuru" },
+    BELEDIYE_ITFAIYE: { typical_min: 66.0, offset_above_baraj: 6.0, label: "Belediye İtfaiye Eri" },
+    BILISIM_375: { typical_min: 74.0, offset_above_baraj: 4.0, label: "375 KHK Sözleşmeli Bilişim" },
+    KPSS_A_KARIYER: { typical_min: 80.0, offset_above_baraj: 10.0, label: "KPSS A Grubu Uzman / Müfettiş Yrd." }
+  };
 
   var OPAQUE_FILLER_TOKENS = new Set([
     "nden", "ndan", "den", "dan", "ten", "tan",
@@ -315,6 +385,9 @@
     return String(text || "")
       .replace(/\u0307/g, "")
       .replace(/İ/g, "i").replace(/I/g, "i").replace(/ı/g, "i")
+      .replace(/Â/g, "a").replace(/â/g, "a")
+      .replace(/Î/g, "i").replace(/î/g, "i")
+      .replace(/Û/g, "u").replace(/û/g, "u")
       .replace(/Ğ/g, "g").replace(/ğ/g, "g")
       .replace(/Ü/g, "u").replace(/ü/g, "u")
       .replace(/Ş/g, "s").replace(/ş/g, "s")
@@ -427,10 +500,25 @@
     return { edu: edu, note: null };
   }
 
+  var _KW_REGEX_CACHE = new Map();
+  var _CITY_REGEX_MAP = {};
+  TURKISH_CITIES_81.forEach(function (c) {
+    if (c.norm !== "ordu") {
+      _CITY_REGEX_MAP[c.norm] = new RegExp("(?:^|[^a-z0-9])" + escapeRegex(c.norm) + "(?:$|[^a-z0-9]|ili\\b|il\\b|buyuksehir\\b|belediye|universite|valilig)");
+    }
+  });
+  var _HIST_REQ_CACHE = typeof WeakMap !== "undefined" ? new WeakMap() : null;
+
   function keywordHit(q, nkw) {
     if (nkw.length < 2) return false;
-    if (nkw.length <= 4 || nkw.indexOf(" ") === -1) {
-      var re = new RegExp("(?:^|[^a-z0-9])" + escapeRegex(nkw) + "(?:$|[^a-z0-9])");
+    var lastSp = nkw.lastIndexOf(" ");
+    var endsSingleChar = lastSp !== -1 && (nkw.length - lastSp - 1) === 1;
+    if (nkw.length <= 4 || lastSp === -1 || endsSingleChar) {
+      var re = _KW_REGEX_CACHE.get(nkw);
+      if (!re) {
+        re = new RegExp("(?:^|[^a-z0-9])" + escapeRegex(nkw) + "(?:$|[^a-z0-9])");
+        _KW_REGEX_CACHE.set(nkw, re);
+      }
       return re.test(q);
     }
     return q.indexOf(nkw) !== -1;
@@ -649,6 +737,7 @@
     var found = [];
 
     Object.keys(CITY_ALIASES).forEach(function (alias) {
+      if (alias === "gaziosmanpasa" && combined.indexOf("gaziosmanpasa universitesi") !== -1) return;
       var canonical = CITY_ALIASES[alias];
       if (keywordHit(combined, alias) && found.indexOf(canonical) === -1) {
         found.push(canonical);
@@ -665,8 +754,8 @@
         }
         continue;
       }
-      var re = new RegExp("(?:^|[^a-z0-9])" + escapeRegex(cn) + "(?:$|[^a-z0-9]|ili\\b|il\\b|buyuksehir\\b|belediye|universite|valilig)");
-      if (re.test(combined)) {
+      var re = _CITY_REGEX_MAP[cn];
+      if (re && re.test(combined)) {
         found.push(cn);
       }
     }
@@ -684,6 +773,125 @@
     }
     if (instNorm.indexOf("vakif") !== -1 && instNorm.indexOf("universite") !== -1) return "vakif_universitesi";
     return "devlet";
+  }
+
+  function isKitInstitution(instNorm) {
+    if (!instNorm) return false;
+    for (var i = 0; i < KIT_INSTITUTION_KEYWORDS.length; i++) {
+      if (keywordHit(instNorm, KIT_INSTITUTION_KEYWORDS[i])) return true;
+    }
+    return false;
+  }
+
+  function resolveEmploymentRegime(track, is4b, instNorm) {
+    if (track === "ISKUR_4D_KURA") return "4D_ISCI";
+    if (track === "BILISIM_375") return "375_BILISIM";
+    if (track === "KPSS_A_KARIYER") return "KPSS_A";
+    if (track === "OZEL_SINAV") return "OZEL_SINAV";
+    if (track === "ASKERI_EMNIYET") return "ASKERI";
+    if (track === "AKADEMIK_YOK") return "AKADEMIK";
+    if ((track === "KPSS_B_MERKEZI" || track === "KPSS_B_4B") && isKitInstitution(instNorm)) return "KIT_399";
+    if (is4b || track === "KPSS_B_4B") return "4B_SOZLESMELI";
+    return "4A_MEMUR";
+  }
+
+  function resolveApplicationChannel(track, isTusDus, sourceNameNorm, sourceUrlNorm, instNorm, roleText) {
+    if (sourceNameNorm.indexOf("osym") !== -1 || sourceUrlNorm.indexOf("osym") !== -1 || track === "OZEL_SINAV" || isTusDus) {
+      return "osym_ais";
+    }
+    if (sourceNameNorm.indexOf("iskur") !== -1 || sourceUrlNorm.indexOf("iskur") !== -1 || track === "ISKUR_4D_KURA") {
+      return "iskur";
+    }
+    var srcCombo = sourceNameNorm + " " + sourceUrlNorm + " " + roleText;
+    if (hasAny(srcCombo, ["kariyer kapisi", "cbiko", "isealimkariyerkapisi"])) {
+      return "kariyer_kapisi";
+    }
+    if (
+      track === "KPSS_B_4B" &&
+      hasAny(instNorm, ["bakanlig", "baskanlig", "genel mudurlug", "kurumu"]) &&
+      instNorm.indexOf("universite") === -1 &&
+      instNorm.indexOf("belediye") === -1
+    ) {
+      return "kariyer_kapisi";
+    }
+    return "kurum_web";
+  }
+
+  function extractSpecialConditions(track, roleText, hasInterview) {
+    var conds = [];
+    if (hasAny(roleText, ["ikamet", "il sinirlari", "adnks"])) conds.push("ikamet");
+    if (
+      (roleText.indexOf("boy") !== -1 && roleText.indexOf("kilo") !== -1) ||
+      roleText.indexOf("vki") !== -1 ||
+      roleText.indexOf("vucut kitle") !== -1 ||
+      hasAny(roleText, ["zabita", "itfaiye", "infaz ve koruma", "ikm"])
+    ) {
+      conds.push("boy_kilo");
+    }
+    if (
+      track === "BILISIM_375" ||
+      hasAny(roleText, ["yil tecrube", "yil mesleki", "yil deneyim", "is tecrubesi", "mesleki tecrube"])
+    ) {
+      conds.push("tecrube");
+    }
+    if (hasInterview) conds.push("mulakat");
+    return conds;
+  }
+
+  function resolveMarketRoleKey(track, roleText, hasSpecificDepts) {
+    if (track === "BILISIM_375") return "BILISIM_375";
+    if (track === "KPSS_A_KARIYER") return "KPSS_A_KARIYER";
+    if (track !== "KPSS_B_MERKEZI" && track !== "KPSS_B_4B") return null;
+    if (roleText.indexOf("zabita") !== -1) return "BELEDIYE_ZABITA";
+    if (roleText.indexOf("itfaiye") !== -1) return "BELEDIYE_ITFAIYE";
+    if (hasAny(roleText, ["zabit katib", "infaz ve koruma", "ikm", "mubasir"])) return "KPSS_B_4B_ADALET";
+    if (hasAny(roleText, ["hemsire", "ebe", "paramedik", "saglik", "diyetisyen", "fizyoterapist", "radyoloji", "anestezi", "tibbi sekreter"])) {
+      return "KPSS_B_4B_SAGLIK";
+    }
+    if (hasAny(roleText, ["koruma ve guvenlik", "ozel guvenlik", "guvenlik gorevlisi"])) return "KPSS_B_4B_GUVENLIK";
+    if (hasAny(roleText, ["destek personeli", "temizlik", "sofor", "hizmetli", "asci", "kaloriferci"])) return "KPSS_B_4B_DESTEK";
+    if (hasAny(roleText, ["buro personeli", "buro", "vhki", "memur", "bilgisayar isletmeni", "yurt yonetim"])) {
+      if (track === "KPSS_B_4B") return "KPSS_B_4B_BURO";
+      return hasSpecificDepts ? "KPSS_B_MERKEZI_BRANS" : "KPSS_B_MERKEZI_GENEL";
+    }
+    if (hasSpecificDepts || hasAny(roleText, ["muhendis", "mimar", "avukat", "tekniker", "teknisyen", "veteriner", "psikolog", "sosyal calismaci", "kutuphaneci", "istatistikci"])) {
+      return "KPSS_B_MERKEZI_BRANS";
+    }
+    return track === "KPSS_B_4B" ? "KPSS_B_4B_BURO" : "KPSS_B_MERKEZI_GENEL";
+  }
+
+  function computeMarketPosition(isActiveJob, confidence, track, isKuraMode, recMinScore, marketRoleKey, userScore) {
+    if (isActiveJob && confidence === "low") return { estimated_cutoff: null, market_band: "Kılavuzda" };
+    if (isKuraMode) return { estimated_cutoff: null, market_band: "Kura / Şans" };
+    if (track === "KPSS_A_KARIYER" || track === "OZEL_SINAV") return { estimated_cutoff: null, market_band: "Özel Sınav" };
+    if (track === "KPSS_B_MERKEZI" || track === "KPSS_B_4B" || track === "BILISIM_375") {
+      var est = null;
+      if (!isActiveJob) {
+        if (recMinScore !== undefined && recMinScore !== null && Number(recMinScore) > 0) {
+          est = round2(Number(recMinScore));
+        }
+      } else {
+        var roleCfg = marketRoleKey ? ROLE_MARKET_CUTOFF_OFFSETS[marketRoleKey] : null;
+        if (recMinScore !== undefined && recMinScore !== null && Number(recMinScore) > 0) {
+          var offset = roleCfg ? Number(roleCfg.offset_above_baraj) : 8.0;
+          est = round2(Math.min(92.0, Number(recMinScore) + offset));
+        } else if (roleCfg) {
+          est = round2(Number(roleCfg.typical_min));
+        }
+      }
+      if (est !== null && userScore !== undefined && userScore !== null) {
+        var diff = round2(Number(userScore) - est);
+        if (diff >= 2.5) return { estimated_cutoff: est, market_band: "Güvenli" };
+        if (diff >= -1.0) return { estimated_cutoff: est, market_band: "Hedef" };
+        if (diff >= -3.5) return { estimated_cutoff: est, market_band: "Sürpriz" };
+        return { estimated_cutoff: est, market_band: "Riskli" };
+      }
+      return { estimated_cutoff: est, market_band: "Kılavuzda" };
+    }
+    if (track === "AKADEMIK_YOK" || track === "ASKERI_EMNIYET" || track === "EKPSS") {
+      return { estimated_cutoff: null, market_band: "Özel Sınav" };
+    }
+    return { estimated_cutoff: null, market_band: "Kılavuzda" };
   }
 
   function isOpaqueRoleText(roleCore, qualSnippet) {
@@ -724,6 +932,7 @@
     var kpssField = normalizeTr(job.kpss_requirement || "");
     var qualSnippet = normalizeTr(job.qual_snippet || job.ai_summary || "");
     var sourceUrlNorm = normalizeTr(job.source_url || "");
+    var sourceNameNorm = normalizeTr(job.source_name || "");
 
     if (eduField.indexOf("kilavuzda") !== -1 || eduField.indexOf("belirtilmistir") !== -1) eduField = "";
     if (kpssField.indexOf("ilanda belirtilmistir") !== -1 || kpssField.indexOf("kilavuzda") !== -1) kpssField = "";
@@ -765,7 +974,8 @@
       "docent", "profesor", "akademik personel", "ogretim uye"
     ];
     var explicitAcademic = hasAny(roleText, acadKws) || hasAny(titleNorm, acadKws) || isTusDus ||
-      (sourceUrlNorm.indexOf("kamu-akademik-personel") !== -1 && !hasAny(roleText, ["4/b", "sozlesmeli personel", "isci", "bilisim"]));
+      (hasAny(sourceUrlNorm, ["akademik-personel-alimlari", "ogretim-uyesi-alimi", "ogretim-elemani-alimi"]) &&
+        !hasAny(roleText, ["4/b", "sozlesmeli personel", "sozlesmeli egitim", "isci", "bilisim"]));
 
     var askeriKws = [
       "uzman erbas", "sozlesmeli er", "subay", "astsubay", "pomem", "pmyo", "paem",
@@ -776,14 +986,16 @@
       (hasAny(instNorm, ["jandarma", "sahil guvenlik", "emniyet genel", "milli savunma"]) &&
         hasAny(roleCore, ["temin", "erbas", "subay", "astsubay", "pilot", "polis"]));
 
-    var bilisimKws = ["sozlesmeli bilisim", "375 sayili", "bilisim personeli", "buyuk olcekli bilgi islem"];
-    var explicitBilisim375 = hasAny(roleText, bilisimKws) || hasAny(titleNorm, bilisimKws);
+    var bilisimKws = ["sozlesmeli bilisim", "bilisim personeli", "buyuk olcekli bilgi islem"];
+    var explicitBilisim375 = hasAny(roleText, bilisimKws) || hasAny(titleNorm, bilisimKws) ||
+      (roleText.indexOf("375 sayili") !== -1 && roleText.indexOf("bilisim") !== -1);
 
     var ozelSinavKws = [
       "kaymakam aday", "kaymakamlik", "hakim ve savci", "hakim aday", "savci aday",
-      "idari yargi", "adli yargi"
+      "idari yargi hakim", "adli yargi hakim", "idari yargi savci", "adli yargi savci"
     ];
-    var explicitOzelSinav = hasAny(roleText, ozelSinavKws) || hasAny(titleNorm, ozelSinavKws);
+    var explicitOzelSinav = hasAny(roleText, ozelSinavKws) || hasAny(titleNorm, ozelSinavKws) ||
+      hasAny(titleNorm, ["idari yargi", "adli yargi"]) || hasAny(roleCore, ["idari yargi", "adli yargi"]);
 
     var kpssAKws = [
       "uzman yardimci", "mufettis yardimci", "mufettis", "denetci yardimci", "denetmen yardimci",
@@ -829,12 +1041,26 @@
     }
 
     var minBaraj = null;
-    var mKpss = roleText.match(/(?:en az\s*(\d{2,3})\s*(?:puan|kpss)?|kpss[^\d]{0,16}(\d{2})\s*(?:puan|ve uzeri|taban)?)/);
+    var kpssBarajText = roleText
+      .replace(/p\d{1,3}\b/g, " ")
+      .replace(/\b\d{1,2}\.\d{1,2}\.\d{2,4}\b/g, " ")
+      .replace(/\b(?:19|20)\d{2}\b/g, " ");
+    var parsedBaraj = null;
+    if (track !== "OZEL_SINAV" && !isKpssFree) {
+      var kpssRx = /(?:en az\s*(\d{2,3})\s*(?:puan|kpss)?|kpss[^\d]{0,16}(\d{2})\s*(?:puan|ve uzeri|taban))/g;
+      var mKpss;
+      while ((mKpss = kpssRx.exec(kpssBarajText)) !== null) {
+        var valI = parseInt(mKpss[1] || mKpss[2], 10);
+        if (valI >= 50 && valI <= 95) {
+          parsedBaraj = valI;
+          break;
+        }
+      }
+    }
     if (track === "OZEL_SINAV") {
       minBaraj = null;
-    } else if (mKpss && !isKpssFree) {
-      var valI = parseInt(mKpss[1] || mKpss[2], 10);
-      if (valI >= 50 && valI <= 95) minBaraj = valI;
+    } else if (parsedBaraj !== null) {
+      minBaraj = parsedBaraj;
     } else if (!isKpssFree && !opaque) {
       if (hasAny(roleText, ["zabita", "itfaiye"])) minBaraj = 60.0;
       else if (hasAny(roleText, ["zabit katib", "infaz ve koruma", "ikm", "mubasir"])) minBaraj = 70.0;
@@ -842,6 +1068,7 @@
       else if (track === "KPSS_A_KARIYER") minBaraj = 70.0;
     }
 
+    var roleDeptNoOnlisans = roleDeptText.split("onlisans").join(" ").split("on lisans").join(" ");
     var edus = [];
     if (track === "AKADEMIK_YOK" || track === "KPSS_A_KARIYER" || track === "OZEL_SINAV" || track === "BILISIM_375") {
       edus = ["lisans"];
@@ -850,25 +1077,43 @@
       else if (titleAndRole.indexOf("astsubay") !== -1) edus = ["onlisans", "lisans"];
       else edus = ["lisans"];
     } else if (track === "ISKUR_4D_KURA") {
-      if (roleText.indexOf("lisans") !== -1 && roleText.indexOf("ortaogretim") === -1 && roleText.indexOf("ilkogretim") === -1) {
+      if (roleDeptNoOnlisans.indexOf("lisans") !== -1 && roleDeptText.indexOf("ortaogretim") === -1 && roleDeptText.indexOf("ilkogretim") === -1) {
         edus = ["lisans"];
-      } else if ((roleText.indexOf("onlisans") !== -1 || roleText.indexOf("on lisans") !== -1) && roleText.indexOf("ortaogretim") === -1) {
+      } else if ((roleDeptText.indexOf("onlisans") !== -1 || roleDeptText.indexOf("on lisans") !== -1) && roleDeptText.indexOf("ortaogretim") === -1) {
         edus = ["onlisans"];
       } else {
         edus = ["ilkogretim", "ortaogretim", "onlisans", "lisans"];
       }
     } else {
-      if (hasAny(roleText, ["lisans", "muhendis", "mimar", "avukat", "tabip", "hekim", "eczaci", "diyetisyen", "psikolog", "fizyoterapist", "veteriner", "istatistikci", "kutuphaneci", "sosyal calismaci"])) {
-        edus.push("lisans");
-      }
-      if (hasAny(roleText, ["onlisans", "on lisans", "tekniker", "paramedik", "tibbi sekreter", "radyoloji", "anestezi", "diyaliz", "odyometri", "optisyen"])) {
-        edus.push("onlisans");
-      }
-      if (hasAny(roleText, ["ortaogretim", "lise", "teknisyen", "hizmetli", "sofor", "temizlik", "ascilik", "asci", "destek personeli", "koruma ve guvenlik", "guvenlik gorevlisi", "itfaiye", "zabita", "infaz ve koruma", "zabit katib", "mubasir", "kaloriferci"])) {
-        edus.push("ortaogretim");
-      }
-      if (!edus.length) {
-        edus = (track === "KPSS_B_4B" || opaque) ? ["lisans", "onlisans", "ortaogretim"] : ["lisans", "onlisans"];
+      var hasFlexRole = hasAny(roleDeptText, ["zabita", "itfaiye", "koruma ve guvenlik", "guvenlik gorevlisi", "sofor"]);
+      var hasOnlyLise = hasAny(roleDeptText, ["sadece lise", "sadece ortaogretim", "yalnizca lise", "yalnizca ortaogretim"]);
+      var hasExplicitEduWord = hasAny(roleDeptText, ["lisans", "onlisans", "on lisans", "ortaogretim", "lise", "2001", "3001", "4001"]);
+      if (hasFlexRole && !hasOnlyLise && !hasExplicitEduWord) {
+        edus = ["ortaogretim", "onlisans", "lisans"];
+      } else {
+        if (roleDeptNoOnlisans.indexOf("lisans") !== -1 || hasAny(roleDeptText, [
+          "muhendis", "mimar", "avukat", "tabip", "hekim", "eczaci", "diyetisyen",
+          "psikolog", "fizyoterapist", "veteriner", "istatistikci", "kutuphaneci",
+          "sosyal calismaci", "uzman", "mufettis", "denetci", "denetmen"
+        ])) {
+          edus.push("lisans");
+        }
+        if (hasAny(roleDeptText, [
+          "onlisans", "on lisans", "tekniker", "paramedik", "tibbi sekreter",
+          "radyoloji", "anestezi", "diyaliz", "odyometri", "optisyen"
+        ])) {
+          edus.push("onlisans");
+        }
+        if (hasAny(roleDeptText, [
+          "ortaogretim", "lise", "teknisyen", "hizmetli", "temizlik", "ascilik",
+          "asci", "destek personeli", "infaz ve koruma", "zabit katib",
+          "mubasir", "kaloriferci"
+        ])) {
+          edus.push("ortaogretim");
+        }
+        if (!edus.length) {
+          edus = (track === "KPSS_B_4B" || opaque) ? ["lisans", "onlisans", "ortaogretim"] : ["lisans", "onlisans"];
+        }
       }
     }
 
@@ -967,15 +1212,24 @@
     var ydsMinLevel = null;
     var ydsMinScore = null;
     if (!opaque) {
-      var mYdsNum = roleText.match(/(?:yds|yokdil|e-yds)[^\d]{0,12}(\d{2})/);
+      var mYdsNum = roleText.match(/(?:(?:yds|yokdil|e-yds)[^\d]{0,12}(\d{2})|(?:yds|yokdil|e-yds)[^.]{0,160}(?:en az|asgari)\s*(\d{2})\s*(?:puan|ve uzeri)?)/);
       if (mYdsNum) {
-        var yv = parseInt(mYdsNum[1], 10);
+        var yv = parseInt(mYdsNum[1] || mYdsNum[2], 10);
         var lvlY = ydsScoreToLevel(yv);
         if (lvlY) {
           ydsMinLevel = lvlY;
           ydsMinScore = yv;
         }
-      } else {
+      }
+      if (ydsMinLevel === null && hasAny(roleText, ["yds", "yokdil", "e-yds", "yabanci dil"])) {
+        var mYdsLvl = roleText.match(/(?:en az|asgari)\s*\(?([abcde])\)?\s*duzey/);
+        if (mYdsLvl) {
+          var lvlL = mYdsLvl[1].toUpperCase();
+          ydsMinLevel = lvlL;
+          ydsMinScore = YDS_CODE_TO_SCORE[YDS_LEVEL_TO_CODE[lvlL]] || null;
+        }
+      }
+      if (ydsMinLevel === null) {
         var dilCodes = mapTextToOsymCodes(roleText, null, "dil", codesList);
         var dilPairs = [["7109", "A", 90], ["7107", "B", 80], ["7103", "C", 70], ["7101", "D", 60], ["7100", "E", 50]];
         for (var di = 0; di < dilPairs.length; di++) {
@@ -1029,6 +1283,11 @@
     }
 
     var isPilot = hasAny(titleAndRole, ["sozlesmeli pilot", "pilot (ucak)", "pilot (helikopter)"]);
+    var employmentRegime = resolveEmploymentRegime(track, is4b, instNorm);
+    var applicationChannel = resolveApplicationChannel(track, isTusDus, sourceNameNorm, sourceUrlNorm, instNorm, roleText);
+    var specialConditions = extractSpecialConditions(track, roleText, hasInterview);
+    var marketRoleKey = resolveMarketRoleKey(track, roleText, allSpecificDepts.length > 0);
+
     var reqV2 = {
       track: track,
       institution_sector: instSector,
@@ -1036,6 +1295,10 @@
       is_non_recruitment: isNonRecruitment,
       is_tus_dus: isTusDus,
       is_pilot: isPilot,
+      employment_regime: employmentRegime,
+      application_channel: applicationChannel,
+      special_conditions: specialConditions,
+      market_role_key: marketRoleKey,
       education_allowed: edus,
       score_by_edu: scoreByEdu,
       dept_by_edu: deptByEdu,
@@ -1418,6 +1681,17 @@
 
     if (cityMatched) reasons.push("Tercih ettiğiniz şehir (" + opts.recCityDisplay + ") ile uyumlu");
 
+    // v3.0 Rejim, Kanal, Özel Şartlar & Piyasa Taban Puan Konumu
+    var isKuraMode = (track === "ISKUR_4D_KURA") || (track !== "OZEL_SINAV" && (isKpssFree || recScoreType === "KPSS_SIZ"));
+    var employmentRegime = reqV2.employment_regime || resolveEmploymentRegime(track, is4b, "");
+    var applicationChannel = reqV2.application_channel || (track === "ISKUR_4D_KURA" ? "iskur" : (track === "OZEL_SINAV" ? "osym_ais" : "kurum_web"));
+    var specialConditions = Array.isArray(reqV2.special_conditions) ? reqV2.special_conditions.slice() : [];
+    var marketRoleKey = (reqV2.market_role_key !== undefined) ? reqV2.market_role_key : null;
+    if (marketRoleKey === null && (track === "KPSS_B_MERKEZI" || track === "KPSS_B_4B" || track === "BILISIM_375" || track === "KPSS_A_KARIYER")) {
+      marketRoleKey = resolveMarketRoleKey(track, "", specificDepts.length > 0);
+    }
+    var mkt = computeMarketPosition(opts.isActiveJob, confidence, track, isKuraMode, recMinScore, marketRoleKey, kpssStatus.user_score);
+
     // 1. G1-G7 FAIL -> ELIMINATED
     if (hardG1G7Failed) {
       return {
@@ -1430,6 +1704,11 @@
         score_breakdown: {},
         band: "Uygun Değil",
         probability: "Uygun Değil",
+        estimated_cutoff: mkt.estimated_cutoff,
+        market_band: mkt.market_band,
+        employment_regime: employmentRegime,
+        application_channel: applicationChannel,
+        special_conditions: specialConditions,
         checks: checks,
         reasons: [],
         blockers: blockers,
@@ -1457,6 +1736,11 @@
         score_breakdown: { base: SCORING_WEIGHTS_V2.verify_guide_base, city_bonus: cBonus, cap: SCORING_WEIGHTS_V2.verify_guide_cap },
         band: "Kılavuz İncelenmeli",
         probability: "Kılavuz İncelenmeli",
+        estimated_cutoff: null,
+        market_band: "Kılavuzda",
+        employment_regime: employmentRegime,
+        application_channel: applicationChannel,
+        special_conditions: specialConditions,
         checks: checks,
         reasons: ["Resmi kurum duyurusu — kadro ve nitelik kodları için resmi kılavuz PDF incelenmelidir"],
         blockers: [],
@@ -1470,7 +1754,6 @@
 
     // 3. Monotonik toplamsal skor + kulvar tavanları
     var w = SCORING_WEIGHTS_V2;
-    var isKuraMode = (track === "ISKUR_4D_KURA") || (track !== "OZEL_SINAV" && (isKpssFree || recScoreType === "KPSS_SIZ"));
     var basePts = isKuraMode ? w.base_kura : w.base_kpss;
     var deptPts = specificDeptMatched ? w.dept_specific_bonus : w.dept_generic_bonus;
 
@@ -1554,6 +1837,11 @@
         score_breakdown: scoreBreakdown,
         band: band,
         probability: prob,
+        estimated_cutoff: mkt.estimated_cutoff,
+        market_band: mkt.market_band,
+        employment_regime: employmentRegime,
+        application_channel: applicationChannel,
+        special_conditions: specialConditions,
         checks: checks,
         reasons: reasons,
         blockers: [],
@@ -1578,6 +1866,11 @@
         score_breakdown: scoreBreakdown,
         band: "Kıl Payı",
         probability: "Kıl Payı",
+        estimated_cutoff: mkt.estimated_cutoff,
+        market_band: mkt.market_band,
+        employment_regime: employmentRegime,
+        application_channel: applicationChannel,
+        special_conditions: specialConditions,
         checks: checks,
         reasons: reasons,
         blockers: blockers,
@@ -1600,6 +1893,11 @@
       score_breakdown: scoreBreakdown,
       band: "Uygun Değil",
       probability: "Uygun Değil",
+      estimated_cutoff: mkt.estimated_cutoff,
+      market_band: mkt.market_band,
+      employment_regime: employmentRegime,
+      application_channel: applicationChannel,
+      special_conditions: specialConditions,
       checks: checks,
       reasons: [],
       blockers: blockers,
@@ -1612,6 +1910,9 @@
   }
 
   function buildHistoricalReqV2(hp) {
+    if (_HIST_REQ_CACHE && hp && typeof hp === "object" && _HIST_REQ_CACHE.has(hp)) {
+      return _HIST_REQ_CACHE.get(hp);
+    }
     var edus = (hp.education_levels && hp.education_levels.length) ? hp.education_levels : [hp.education_level || "lisans"];
     var st = hp.score_type || "P3";
     var isKura = st === "KPSS_SIZ" || hp.placement_type === "iskur_kura";
@@ -1639,13 +1940,34 @@
 
     var minYds = hp.min_yds_level || null;
     var cityRes = extractCitiesFromTexts(hp.city || "", hp.institution || "", hp.title || "");
+    var instNorm = normalizeTr(hp.institution || "");
+    var roleText = normalizeTr((hp.title || "") + " " + (hp.notes || ""));
+    var hasInterview = track === "KPSS_B_4B";
+    var employmentRegime = resolveEmploymentRegime(track, track === "KPSS_B_4B", instNorm);
+    var ptype = hp.placement_type || "";
+    var applicationChannel;
+    if (ptype === "merkezi") {
+      applicationChannel = "osym_ais";
+    } else if (isKura || ptype === "iskur_kura") {
+      applicationChannel = "iskur";
+    } else {
+      applicationChannel = resolveApplicationChannel(track, false, "", "", instNorm, roleText);
+    }
+    var specialConditions = extractSpecialConditions(track, roleText, hasInterview);
+    var hasSpec = allDepts.some(function (c) { return c !== "2001" && c !== "3001" && c !== "4001"; });
+    var marketRoleKey = resolveMarketRoleKey(track, roleText, hasSpec);
 
-    return {
+    var reqObj = {
       track: track,
       institution_sector: "devlet",
       confidence: "high",
       is_non_recruitment: false,
       is_tus_dus: false,
+      is_pilot: false,
+      employment_regime: employmentRegime,
+      application_channel: applicationChannel,
+      special_conditions: specialConditions,
+      market_role_key: marketRoleKey,
       education_allowed: edus,
       score_by_edu: scoreByEdu,
       dept_by_edu: deptByEdu,
@@ -1654,10 +1976,14 @@
       age_rule: { max_age: hp.max_age || null, min_age: null, basis: "jan1" },
       gender: null,
       is_4b: track === "KPSS_B_4B",
-      has_interview: track === "KPSS_B_4B",
+      has_interview: hasInterview,
       cities: cityRes.cities,
       is_nationwide: cityRes.is_nationwide
     };
+    if (_HIST_REQ_CACHE && hp && typeof hp === "object") {
+      _HIST_REQ_CACHE.set(hp, reqObj);
+    }
+    return reqObj;
   }
 
   function resolveUserDeptCodes(profile, effEdu, osymCodes) {
@@ -2042,7 +2368,9 @@
   }
 
   function simulateWhatIf(profile, deltaScore, extraCertCodes, jobs, placements, osymCodes, options) {
-    var baseRes = evaluateAll(profile, jobs, placements, osymCodes, options);
+    var baseRes = (options && typeof options === "object" && options.baseResult)
+      ? options.baseResult
+      : evaluateAll(profile, jobs, placements, osymCodes, options);
 
     var simProfile = Object.assign({}, profile || {});
     var simScores = Object.assign({}, (profile || {}).kpss_scores || {});
@@ -2110,6 +2438,8 @@
     EXAM_TRACK_REGISTRY: EXAM_TRACK_REGISTRY,
     CERT_IMPLICATION_DAG: CERT_IMPLICATION_DAG,
     CERT_6225_EXEMPT_DEPT_CODES: CERT_6225_EXEMPT_DEPT_CODES,
+    KIT_INSTITUTION_KEYWORDS: KIT_INSTITUTION_KEYWORDS,
+    ROLE_MARKET_CUTOFF_OFFSETS: ROLE_MARKET_CUTOFF_OFFSETS,
     SCORING_WEIGHTS_V2: SCORING_WEIGHTS_V2,
     TURKISH_CITIES_81: TURKISH_CITIES_81,
     normalizeTr: normalizeTr,

@@ -1,11 +1,17 @@
 /* ==========================================================================
-   KAMU ATAMA VE KARİYER REHBER ROBOTU — SAAS YETKİ & PAYWALL KATMANI (v2.1)
+   KAMU ATAMA VE KARİYER REHBER ROBOTU — SAAS YETKİ & PAYWALL KATMANI (v3.0)
    paywall_enabled: false iken tüm özellikler free katmanda %100 ücretsiz açılır.
    Patron Panelinden paywall_enabled: true yapıldığında Pro/VIP kısıtları,
    süresi dolan abonelik kota sınırı ve misafir 3 mesaj önizleme limiti devreye girer.
+   calendar_ics_export ve shareable_comparison viral güven için her zaman ücretsizdir.
    ========================================================================== */
 (function (root) {
   "use strict";
+
+  var ALWAYS_FREE_FEATURES = {
+    calendar_ics_export: true,
+    shareable_comparison: true
+  };
 
   var GUEST_AI_QUOTA = 3;
   var DEFAULT_CHECKOUT_URL = "/iletisim/";
@@ -120,6 +126,10 @@
       return { allowed: true, tier: tier, isGuest: qs.isGuest, remaining: qs.remaining, reason: "" };
     }
 
+    if (ALWAYS_FREE_FEATURES[feature]) {
+      return { allowed: true, tier: tier, isGuest: qs.isGuest, remaining: qs.remaining, reason: "" };
+    }
+
     if (tier === "pro") {
       if (feature === "unlimited_ai_chat" && qs.used >= qs.quota) {
         return {
@@ -198,6 +208,33 @@
       };
     }
 
+    if (feature === "strategy_optimizer") {
+      return {
+        allowed: false,
+        tier: tier,
+        isGuest: qs.isGuest,
+        reason: "Kişisel atama strateji optimizasyonu ve puan/sertifika senaryo simülatörü Pro üyelik özelliğidir."
+      };
+    }
+
+    if (feature === "saved_scenarios") {
+      return {
+        allowed: false,
+        tier: tier,
+        isGuest: qs.isGuest,
+        reason: "Kayıtlı kariyer senaryoları ve çoklu profil karşılaştırma arşivi Pro üyelik özelliğidir."
+      };
+    }
+
+    if (feature === "pdf_dossier_export") {
+      return {
+        allowed: false,
+        tier: tier,
+        isGuest: qs.isGuest,
+        reason: "Kişisel PDF Kariyer Dosyası dışa aktarma özelliği Pro üyelikte tam açılır."
+      };
+    }
+
     return { allowed: true, tier: tier, isGuest: qs.isGuest, remaining: qs.remaining, reason: "" };
   }
 
@@ -216,6 +253,7 @@
   var api = {
     TIER_LIMITS: TIER_LIMITS,
     GUEST_AI_QUOTA: GUEST_AI_QUOTA,
+    ALWAYS_FREE_FEATURES: ALWAYS_FREE_FEATURES,
     escHtml: escHtml,
     safeCheckoutUrl: safeCheckoutUrl,
     getEffectiveTier: getEffectiveTier,
@@ -224,6 +262,11 @@
     buildUpgradeCalloutHtml: buildUpgradeCalloutHtml
   };
 
-  root.KPREntitlements = api;
-  root.KPRCareerEntitlements = api;
-})(window);
+  if (root) {
+    root.KPREntitlements = api;
+    root.KPRCareerEntitlements = api;
+  }
+  if (typeof module !== "undefined" && module.exports) {
+    module.exports = api;
+  }
+})(typeof window !== "undefined" ? window : (typeof globalThis !== "undefined" ? globalThis : this));
