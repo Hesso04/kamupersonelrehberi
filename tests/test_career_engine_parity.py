@@ -319,7 +319,7 @@ def build_25_personas() -> List[Dict[str, Any]]:
 
 
 def _compact_eval(res: Dict[str, Any]) -> Dict[str, Any]:
-    """Parite karşılaştırması için deterministik alan özeti."""
+    """Parite karşılaştırması için deterministik alan özeti (v4.0 PDF satırları + koçluk dahil)."""
     def _rec_map(lst: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
         return [
             {
@@ -339,6 +339,13 @@ def _compact_eval(res: Dict[str, Any]) -> Dict[str, Any]:
                 "employment_regime": r.get("employment_regime"),
                 "application_channel": r.get("application_channel"),
                 "special_conditions": r.get("special_conditions"),
+                "pdf_verified": bool(r.get("pdf_verified")),
+                "needs_guide_verification": bool(r.get("needs_guide_verification")),
+                "matched_positions": r.get("matched_positions") or [],
+                "near_miss_positions": r.get("near_miss_positions") or [],
+                "rejected_positions": r.get("rejected_positions") or [],
+                "all_positions": r.get("all_positions") or [],
+                "coaching": r.get("coaching"),
             }
             for r in lst
         ]
@@ -358,6 +365,7 @@ def _compact_eval(res: Dict[str, Any]) -> Dict[str, Any]:
         "cert_impact_summary": res["cert_impact_summary"],
         "urgency_summary": res["urgency_summary"],
         "roadmap_tier_code": res["roadmap"]["tier_code"],
+        "profile_coaching": res["profile_coaching"],
     }
 
 
@@ -389,7 +397,14 @@ function compactRecs(lst) {
     estimated_cutoff: r.estimated_cutoff === undefined ? null : r.estimated_cutoff,
     employment_regime: r.employment_regime,
     application_channel: r.application_channel,
-    special_conditions: r.special_conditions || []
+    special_conditions: r.special_conditions || [],
+    pdf_verified: Boolean(r.pdf_verified),
+    needs_guide_verification: Boolean(r.needs_guide_verification),
+    matched_positions: r.matched_positions || [],
+    near_miss_positions: r.near_miss_positions || [],
+    rejected_positions: r.rejected_positions || [],
+    all_positions: r.all_positions || [],
+    coaching: r.coaching === undefined ? null : r.coaching
   }));
 }
 
@@ -408,7 +423,8 @@ function compactEval(res) {
     historical_matches: compactRecs(res.historical_matches),
     cert_impact_summary: res.cert_impact_summary,
     urgency_summary: res.urgency_summary,
-    roadmap_tier_code: res.roadmap.tier_code
+    roadmap_tier_code: res.roadmap.tier_code,
+    profile_coaching: res.profile_coaching
   };
 }
 
@@ -772,6 +788,283 @@ def test_full_parity_and_invariants() -> None:
     )
 
 
+def test_v4_zero_hallucination_and_coaching_parity() -> None:
+    """
+    v4.0 Gerçek CV Regresyon + PDF Kadro Satırı + Altın Dürüstlük Kapısı +
+    Kıl Payı Koçluk + Profil Koçluğu + Tüm Canlı jobs.json Python <-> JS %100 Parite Testi.
+    """
+    jobs_path = ROOT_DIR / "website" / "data" / "jobs.json"
+    all_live_jobs: List[Dict[str, Any]] = json.loads(jobs_path.read_text(encoding="utf-8"))["jobs"]
+    assert len(all_live_jobs) > 100, f"Canlı jobs.json yetersiz: {len(all_live_jobs)}"
+
+    v4_profiles = [
+        {
+            "name": "V4_RealCV_UygIngCevirmenlik_675",
+            "education_level": "onlisans",
+            "graduation_status": "mezun",
+            "department_text": "Uygulamalı İngilizce ve Çevirmenlik",
+            "dept_osym_codes": [],
+            "kpss_scores": {"P93": 67.5},
+            "kpss_exam_date": "2026-10-04",
+            "yds_score": None,
+            "cert_osym_codes": [],
+            "birth_year": 1999,
+            "gender": "belirtilmedi",
+            "preferred_cities": ["Türkiye Geneli"],
+            "open_to_4b": True,
+            "open_to_iskur": True,
+        },
+        {
+            "name": "V4_Adalet3003_WithB6519_675",
+            "education_level": "onlisans",
+            "graduation_status": "mezun",
+            "department_text": "Adalet",
+            "dept_osym_codes": ["3003"],
+            "kpss_scores": {"P93": 67.5},
+            "kpss_exam_date": "2026-10-04",
+            "yds_score": None,
+            "cert_osym_codes": ["6519"],
+            "birth_year": 1999,
+            "gender": "belirtilmedi",
+            "preferred_cities": ["İstanbul"],
+            "open_to_4b": True,
+            "open_to_iskur": True,
+        },
+        {
+            "name": "V4_Adalet3003_NoCert_675",
+            "education_level": "onlisans",
+            "graduation_status": "mezun",
+            "department_text": "Adalet",
+            "dept_osym_codes": ["3003"],
+            "kpss_scores": {"P93": 67.5},
+            "kpss_exam_date": "2026-10-04",
+            "yds_score": None,
+            "cert_osym_codes": [],
+            "birth_year": 1999,
+            "gender": "belirtilmedi",
+            "preferred_cities": ["İstanbul"],
+            "open_to_4b": True,
+            "open_to_iskur": True,
+        },
+        {
+            "name": "V4_Adalet3003_WithC6551_DAG",
+            "education_level": "onlisans",
+            "graduation_status": "mezun",
+            "department_text": "Adalet",
+            "dept_osym_codes": ["3003"],
+            "kpss_scores": {"P93": 67.5},
+            "kpss_exam_date": "2026-10-04",
+            "yds_score": None,
+            "cert_osym_codes": ["6551"],
+            "birth_year": 1999,
+            "gender": "erkek",
+            "preferred_cities": ["Türkiye Geneli"],
+            "open_to_4b": True,
+            "open_to_iskur": True,
+        },
+        {
+            "name": "V4_Lisans_YDSGap_Check",
+            "education_level": "lisans",
+            "graduation_status": "mezun",
+            "department_text": "İstatistik",
+            "dept_osym_codes": ["4409"],
+            "kpss_scores": {"P3": 85.0},
+            "kpss_exam_date": "2026-09-06",
+            "yds_score": 55,
+            "cert_osym_codes": ["6225"],
+            "birth_year": 1998,
+            "gender": "kadin",
+            "preferred_cities": ["Ankara"],
+            "open_to_4b": True,
+            "open_to_iskur": True,
+        },
+    ]
+
+    # Node.js üzerinde TÜM canlı jobs.json ile çalıştır
+    js_v4_driver = r"""
+const fs = require("fs");
+const engine = require("./website/assets/js/career_engine.js");
+const input = JSON.parse(fs.readFileSync(0, "utf8"));
+
+function compactRecs(lst) {
+  return lst.map(r => ({
+    id: r.id,
+    bucket: r.bucket,
+    score: r.score,
+    potential_score: r.potential_score,
+    band: r.band,
+    primary_blocker: r.primary_blocker,
+    blocker_category: r.blocker_category,
+    missing_certs: r.missing_certs,
+    missing_dil: r.missing_dil || null,
+    urgency_bucket: r.urgency_bucket || null,
+    score_breakdown: r.score_breakdown,
+    market_band: r.market_band,
+    estimated_cutoff: r.estimated_cutoff === undefined ? null : r.estimated_cutoff,
+    employment_regime: r.employment_regime,
+    application_channel: r.application_channel,
+    special_conditions: r.special_conditions || [],
+    pdf_verified: Boolean(r.pdf_verified),
+    needs_guide_verification: Boolean(r.needs_guide_verification),
+    matched_positions: r.matched_positions || [],
+    near_miss_positions: r.near_miss_positions || [],
+    rejected_positions: r.rejected_positions || [],
+    all_positions: r.all_positions || [],
+    coaching: r.coaching === undefined ? null : r.coaching
+  }));
+}
+
+function compactEval(res) {
+  return {
+    effective_education: res.effective_education,
+    score_type: res.score_type,
+    user_score: res.user_score,
+    kpss_status_code: res.kpss_status.code,
+    dept_osym_codes: res.dept_osym_codes,
+    cert_osym_codes: res.cert_osym_codes,
+    active_matches: compactRecs(res.active_matches),
+    verify_guide_jobs: compactRecs(res.verify_guide_jobs),
+    near_miss_jobs: compactRecs(res.near_miss_jobs),
+    eliminated_jobs: compactRecs(res.eliminated_jobs),
+    historical_matches: compactRecs(res.historical_matches),
+    cert_impact_summary: res.cert_impact_summary,
+    urgency_summary: res.urgency_summary,
+    roadmap_tier_code: res.roadmap.tier_code,
+    profile_coaching: res.profile_coaching
+  };
+}
+
+const out = {};
+for (const p of input.profiles) {
+  const res = engine.evaluateProfile(p, input.jobs, input.placements, input.osym_codes, { refDate: input.ref_date });
+  out[p.name] = compactEval(res);
+}
+process.stdout.write(JSON.stringify(out));
+"""
+    proc = subprocess.run(
+        ["node", "-e", js_v4_driver],
+        input=json.dumps(
+            {
+                "profiles": v4_profiles,
+                "jobs": all_live_jobs,
+                "placements": HISTORICAL_PLACEMENTS,
+                "osym_codes": OSYM_CODES,
+                "ref_date": REF_DATE,
+            },
+            ensure_ascii=False,
+        ),
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        cwd=str(ROOT_DIR),
+        check=True,
+    )
+    js_v4 = json.loads(proc.stdout)
+
+    py_results: Dict[str, Dict[str, Any]] = {}
+    for p in v4_profiles:
+        pname = p["name"]
+        py_res = evaluate_profile_matches(p, all_live_jobs, HISTORICAL_PLACEMENTS, OSYM_CODES, ref_date=REF_DATE)
+        py_results[pname] = py_res
+        py_cmp = _compact_eval(py_res)
+        js_cmp = js_v4[pname]
+        if py_cmp != js_cmp:
+            for k in py_cmp:
+                if py_cmp[k] != js_cmp.get(k):
+                    raise AssertionError(
+                        f"v4.0 PARITY DRIFT [ALL LIVE JOBS] persona={pname} key={k}\n"
+                        f"PY={json.dumps(py_cmp[k], ensure_ascii=False)[:800]}\n"
+                        f"JS={json.dumps(js_cmp.get(k), ensure_ascii=False)[:800]}"
+                    )
+
+    # --- 1. Real User CV: Ön Lisans, P93 67.5, Uygulamalı İngilizce ve Çevirmenlik ---
+    r1 = py_results["V4_RealCV_UygIngCevirmenlik_675"]
+    assert "3163" in r1["dept_osym_codes"], f"Uygulamalı İngilizce ve Çevirmenlik -> 3163 çözülmeli: {r1['dept_osym_codes']}"
+    assert r1["eligible_jobs"] == r1["active_matches"], "eligible_jobs alias active_matches ile aynı olmalı!"
+
+    e1190 = next((e for e in r1["eliminated_jobs"] if e.get("id") == 1190), None)
+    assert e1190 is not None, "ID 1190 (Gaziosmanpaşa) eliminated_jobs içinde bulunmalı!"
+    assert e1190["blocker_category"] == "department", f"ID 1190 blocker_category department olmalı: {e1190['blocker_category']}"
+    assert e1190["pdf_verified"] is True, "ID 1190 pdf_verified=True olmalı!"
+    assert len(e1190["all_positions"]) == 3, f"ID 1190 len(all_positions)==3 olmalı: {len(e1190['all_positions'])}"
+    blk1190_norm = normalize_tr(e1190["primary_blocker"] or "")
+    assert "mahalli idareler" in blk1190_norm and "adalet" in blk1190_norm and "halkla iliskiler" in blk1190_norm, (
+        f"ID 1190 açıklaması Sıra 3 Ön Lisans bölümlerini referans vermeli: {e1190['primary_blocker']}"
+    )
+
+    e1567 = next((e for e in r1["eliminated_jobs"] if e.get("id") == 1567), None)
+    assert e1567 is not None, "ID 1567 (Ula) eliminated_jobs içinde bulunmalı!"
+    assert e1567["blocker_category"] == "kpss_score", f"ID 1567 67.5<70 -> kpss_score olmalı: {e1567['blocker_category']}"
+
+    # score_by_edu.min_score üzerinden de (positions=[] iken!) 67.5 < 70 ELIMINATED (kpss_score) olmalı!
+    ula_live = next(j for j in all_live_jobs if j["id"] == 1567)
+    ula_no_pos = {**ula_live, "req_v2": {**ula_live["req_v2"], "positions": []}}
+    r_ula_fb = evaluate_profile_matches(v4_profiles[0], [ula_no_pos], [], OSYM_CODES, ref_date=REF_DATE)
+    assert len(r_ula_fb["eligible_jobs"]) == 0 and len(r_ula_fb["eliminated_jobs"]) == 1
+    assert r_ula_fb["eliminated_jobs"][0]["blocker_category"] == "kpss_score", (
+        f"score_by_edu.min_score fallback 67.5<70 -> kpss_score olmalı: {r_ula_fb['eliminated_jobs'][0]}"
+    )
+
+    # Altın Sıfır-Halüsinasyon Kapısı: Doğrulanmamış KPSS_B_MERKEZI / KPSS_B_4B (bölüm belirsiz) ASLA eligible_jobs içinde olmamalı!
+    live_by_id = {j["id"]: j for j in all_live_jobs}
+    for m in r1["eligible_jobs"]:
+        if m["track"] in ("KPSS_B_MERKEZI", "KPSS_B_4B") and not m["pdf_verified"]:
+            orig_rv = live_by_id[m["id"]].get("req_v2") or {}
+            dept_lvl = (orig_rv.get("dept_by_edu") or {}).get("onlisans") or []
+            assert len(dept_lvl) > 0, f"Doğrulanmamış bölüm-belirsiz KPSS_B ilan eligible_jobs içine sızdı: {m['id']} {m['title']}"
+
+    assert len(r1["verify_guide_jobs"]) >= 5, f"Doğrulanmamış KPSS_B ilanları verify_guide_jobs'a gitmeli: {len(r1['verify_guide_jobs'])}"
+    for vg in r1["verify_guide_jobs"]:
+        assert vg["score"] <= 55 and vg["band"] == "Kılavuz İncelenmeli" and vg["needs_guide_verification"] is True
+
+    pc1 = r1["profile_coaching"]
+    assert pc1["language_advantage"] and "3163" in pc1["language_advantage"], f"language_advantage boş/eksik: {pc1}"
+    assert "67.50" in pc1["score_diagnosis"] and "82" in pc1["score_diagnosis"], f"score_diagnosis dürüst band içermeli: {pc1['score_diagnosis']}"
+    assert len(pc1["tactical_pillars"]) == 3, f"tactical_pillars tam 3 öğe olmalı: {len(pc1['tactical_pillars'])}"
+    assert pc1["verified_count"] == len(r1["eligible_jobs"])
+    assert pc1["verify_guide_count"] == len(r1["verify_guide_jobs"])
+    assert pc1["near_miss_count"] == len(r1["near_miss_jobs"])
+
+    # --- 2. Matched Row Test: Ön Lisans Adalet (3003) + B Ehliyet (6519) -> ID 1190 ELIGIBLE Sıra 3 (adet=13) ---
+    r2 = py_results["V4_Adalet3003_WithB6519_675"]
+    m1190 = next((m for m in r2["eligible_jobs"] if m.get("id") == 1190), None)
+    assert m1190 is not None, "Adalet (3003) + 6519 adayı ID 1190'a ELIGIBLE olmalı!"
+    assert m1190["pdf_verified"] is True
+    assert any(p["sira"] == 3 and p["adet"] == 13 for p in m1190["matched_positions"]), (
+        f"ID 1190 matched_positions sira==3 (adet==13) içermeli: {m1190['matched_positions']}"
+    )
+
+    # C sınıfı ehliyet (6551 -> 6519 DAG) da ID 1190'ı açmalı!
+    r_dag = py_results["V4_Adalet3003_WithC6551_DAG"]
+    assert any(m.get("id") == 1190 for m in r_dag["eligible_jobs"]), "6551 (C ehliyet) DAG ile 6519 (B ehliyet) şartını karşılamalı!"
+
+    # --- 3. Near-Miss Coaching Test: Ön Lisans Adalet (3003) + certs=[] -> ID 1190 NEAR_MISS ---
+    r3 = py_results["V4_Adalet3003_NoCert_675"]
+    nm1190 = next((m for m in r3["near_miss_jobs"] if m.get("job_id") == 1190), None)
+    assert nm1190 is not None, "Adalet (3003) + ehliyetsiz aday ID 1190'da NEAR_MISS olmalı!"
+    assert "6519" in nm1190["missing_certs"], f"ID 1190 missing_certs 6519 içermeli: {nm1190['missing_certs']}"
+    c1190 = nm1190.get("coaching")
+    assert isinstance(c1190, dict), "NEAR_MISS kaydında coaching nesnesi olmalı!"
+    assert c1190["acquire_weeks"] == 8, f"6519 acquire_weeks 8 olmalı: {c1190['acquire_weeks']}"
+    assert any(g["code"] == "6519" and len(g["steps"]) >= 3 for g in c1190["guides"]), f"coaching.guides 6519 içermeli: {c1190['guides']}"
+    assert c1190["urgency_badge"], "coaching.urgency_badge boş olmamalı!"
+    assert c1190["unlock_90d_count"] >= 1, f"coaching.unlock_90d_count >= 1 olmalı: {c1190['unlock_90d_count']}"
+    assert c1190["can_make_deadline"] is False, f"1 gün kala 8 haftalık ehliyet yetişmez (False): {c1190}"
+
+    # --- 4. YDS gap > 10 kuralı: P3=85, İstatistik (4409), YDS=55 -> ID 1869 (YDS 70 şartlı) ELIMINATED (yds) ---
+    r_yds = py_results["V4_Lisans_YDSGap_Check"]
+    e1869 = next((e for e in r_yds["eliminated_jobs"] if e.get("id") == 1869), None)
+    assert e1869 is not None and e1869["blocker_category"] == "yds", (
+        f"Girilen YDS 55 vs baraj 70 (fark 15 > 10) -> ELIMINATED (yds) olmalı: {e1869}"
+    )
+
+    print(
+        f"✅ v4.0 SIFIR-HALÜSİNASYON + KOÇLUK + TAM PARİTE BAŞARILI! "
+        f"({len(v4_profiles)} v4.0 profil × {len(all_live_jobs)} tüm canlı ilan Python <-> Node.js %100 BİT-EXACT!)"
+    )
+
+
 if __name__ == "__main__":
     test_unit_domain_rules()
     test_full_parity_and_invariants()
+    test_v4_zero_hallucination_and_coaching_parity()

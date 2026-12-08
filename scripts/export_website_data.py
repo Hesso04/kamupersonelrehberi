@@ -25,8 +25,18 @@ except Exception:
 
 from core.database import get_db
 from core.models import JobAnnouncement, JobStatus, OfficialNews
-from modules.career_engine import extract_job_requirements_v2, normalize_tr
-from modules.career_knowledge_base import TURKISH_CITIES_81, export_knowledge_json
+from modules.career_engine import extract_job_requirements_v2, normalize_tr, yds_score_to_level
+from modules.career_knowledge_base import (
+    BILISIM_375_DEPT_CODES,
+    CERT_6225_EXEMPT_DEPT_CODES,
+    TURKISH_CITIES_81,
+    export_knowledge_json,
+)
+from modules.pdf_position_extractor import (
+    build_verified_qual_text,
+    extract_for_open_non_academic_jobs,
+    load_pdf_positions_cache,
+)
 from modules.content_hygiene import (
     make_institution_quota_key,
     make_job_fingerprint,
@@ -602,8 +612,181 @@ def _dedup_role_bucket(title: str, req_v2: Dict[str, Any]) -> str:
     return f"track_{track.lower()}"
 
 
-def export_data(output_paths: List[Path]) -> None:
-    """Veritabanından tüm ilanları çekip v2.0 jobs.json + bilgi tabanı dosyalarını oluşturur."""
+def _apply_verified_positions_to_extracted(
+    extracted_v2: Dict[str, Any],
+    pos_entry: Optional[Dict[str, Any]],
+) -> None:
+    """
+    data/pdf_positions_cache.json içindeki doğrulanmış positions[] satırlarını
+    req_v2 ve geriye uyumlu inferred_* alanlarına işler.
+    """
+    req_v2 = extracted_v2["req_v2"]
+    is_verified = bool(isinstance(pos_entry, dict) and pos_entry.get("pdf_verified"))
+    positions = list(pos_entry.get("positions") or []) if is_verified else []
+    summary_tr = (pos_entry.get("summary_tr") or "").strip() if is_verified else ""
+
+    req_v2["pdf_verified"] = is_verified
+    req_v2["pdf_summary"] = summary_tr
+    req_v2["positions"] = positions
+
+    if not is_verified:
+        return
+
+    if pos_entry.get("is_non_recruitment_doc"):
+        req_v2["is_non_recruitment"] = True
+        req_v2["track"] = "NON_RECRUITMENT"
+        req_v2["confidence"] = "high"
+        return
+
+    if pos_entry.get("is_academic_doc"):
+        req_v2["track"] = "AKADEMIK_YOK"
+        req_v2["employment_regime"] = "AKADEMIK"
+        req_v2["confidence"] = "high"
+        return
+
+    if not positions:
+        return
+
+    # Opak Resmi Gazete kaydı belgeyle doğrulandı -> high confidence
+    req_v2["confidence"] = "high"
+
+    # Öğrenim düzeyleri, bölüm kodları ve KPSS barajlarını doğrulanmış satırlardan derle
+    edu_order = ["ilkogretim", "ortaogretim", "onlisans", "lisans"]
+    by_edu: Dict[str, List[Dict[str, Any]]] = {}
+    has_karma = False
+    for p in positions:
+        el = str(p.get("education_level") or "")
+        if el in ("yukseklisans", "doktora"):
+            el = "lisans"
+        if el == "karma":
+            has_karma = True
+            continue
+        if el in edu_order:
+            by_edu.setdefault(el, []).append(p)
+
+    if by_edu and not has_karma:
+        verified_edus = [e for e in edu_order if e in by_edu]
+        req_v2["education_allowed"] = verified_edus
+
+        new_dept_by_edu: Dict[str, List[str]] = {}
+        new_score_by_edu: Dict[str, Dict[str, Any]] = {}
+        all_spec_depts: List[str] = []
+        default_st = {"ilkogretim": "KPSS_SIZ", "ortaogretim": "P94", "onlisans": "P93", "lisans": "P3"}
+
+        for lvl in verified_edus:
+            rows = by_edu[lvl]
+            any_generic = any(bool(r.get("accepts_any_department")) for r in rows)
+            if any_generic and req_v2.get("track") != "BILISIM_375":
+                new_dept_by_edu[lvl] = []
+            else:
+                spec: List[str] = []
+                for r in rows:
+                    for code in (r.get("osym_codes") or []):
+                        if code not in ("2001", "3001", "4001") and code not in spec:
+                            spec.append(code)
+                if not spec:
+                    if req_v2.get("track") == "BILISIM_375" and lvl == "lisans":
+                        spec = list(BILISIM_375_DEPT_CODES)
+                    elif (req_v2.get("dept_by_edu") or {}).get(lvl):
+                        spec = list(req_v2["dept_by_edu"][lvl])
+                new_dept_by_edu[lvl] = spec
+                for code in spec:
+                    if code not in all_spec_depts:
+                        all_spec_depts.append(code)
+
+            row_sts = [str(r.get("score_type") or "") for r in rows]
+            all_kpss_free = all(st == "KPSS_SIZ" for st in row_sts if st) and bool(row_sts)
+            kpss_vals = [float(r["min_kpss"]) for r in rows if r.get("min_kpss") is not None]
+            min_baraj = min(kpss_vals) if kpss_vals else None
+            if min_baraj is not None and min_baraj.is_integer():
+                min_baraj = int(min_baraj)
+
+            if all_kpss_free or req_v2.get("track") == "ISKUR_4D_KURA":
+                st_out = "KPSS_SIZ"
+                is_free = True
+                min_baraj = None
+            elif any(st == "EKPSS" for st in row_sts) or req_v2.get("track") == "EKPSS":
+                st_out = "EKPSS"
+                is_free = False
+            elif any(st == "KPSS_A" for st in row_sts) or req_v2.get("track") == "KPSS_A_KARIYER":
+                st_out = "KPSS_A"
+                is_free = False
+            elif req_v2.get("track") == "OZEL_SINAV":
+                st_out = "OZEL_SINAV"
+                is_free = False
+            else:
+                st_out = default_st[lvl]
+                is_free = False
+
+            new_score_by_edu[lvl] = {
+                "score_type": st_out,
+                "min_score": min_baraj,
+                "is_kpss_free": is_free,
+            }
+
+        req_v2["dept_by_edu"] = new_dept_by_edu
+        req_v2["score_by_edu"] = new_score_by_edu
+        extracted_v2["inferred_education"] = verified_edus
+        extracted_v2["inferred_dept_codes"] = all_spec_depts
+        if verified_edus:
+            first_sc = new_score_by_edu[verified_edus[0]]
+            extracted_v2["inferred_score_type"] = first_sc["score_type"]
+            all_mins = [v["min_score"] for v in new_score_by_edu.values() if v.get("min_score") is not None]
+            extracted_v2["inferred_min_kpss"] = min(all_mins) if all_mins else None
+            extracted_v2["inferred_is_kpss_free"] = all(v.get("is_kpss_free") for v in new_score_by_edu.values())
+
+    # Tüm kadro satırlarının ortak zorunlu sertifikaları (kesişim -> tek satırda yanlış elemeyi önler)
+    row_cert_sets = [set(p.get("cert_codes") or []) for p in positions]
+    common_certs = sorted(set.intersection(*row_cert_sets)) if row_cert_sets else []
+    if common_certs:
+        certs_req: List[Dict[str, Any]] = []
+        for cc in common_certs:
+            if cc == "6225":
+                certs_req.append({
+                    "code": "6225",
+                    "optional_by_transcript": True,
+                    "exempt_dept_codes": list(CERT_6225_EXEMPT_DEPT_CODES),
+                })
+            else:
+                certs_req.append({
+                    "code": cc,
+                    "optional_by_transcript": False,
+                    "exempt_dept_codes": [],
+                })
+        req_v2["certs_required"] = certs_req
+        extracted_v2["inferred_cert_codes"] = list(common_certs)
+
+    # Ortak YDS şartı (tüm satırlar YDS istiyorsa en düşük barajı uygula)
+    yds_scores = [p.get("yds_min_score") for p in positions]
+    if yds_scores and all(isinstance(y, (int, float)) and y >= 40 for y in yds_scores):
+        min_yds = int(min(yds_scores))
+        lvl_y = yds_score_to_level(min_yds)
+        if lvl_y:
+            req_v2["yds"] = {"required": True, "min_level": lvl_y, "min_score": min_yds}
+
+    # Ortak yaş şartı (tüm satırlarda yaş sınırı varsa en geniş üst sınırı koru)
+    ages = [p.get("max_age") for p in positions]
+    if ages and all(isinstance(a, (int, float)) and 18 <= a <= 65 for a in ages):
+        eff_age = int(max(ages))
+        req_v2["age_rule"] = {**(req_v2.get("age_rule") or {"min_age": None, "basis": "jan1"}), "max_age": eff_age}
+        extracted_v2["inferred_max_age"] = eff_age
+
+    # Ortak cinsiyet şartı (yalnızca tüm satırlar tek cinsiyet ise)
+    genders = {p.get("gender") for p in positions}
+    if len(genders) == 1:
+        g_only = next(iter(genders))
+        if g_only in ("erkek", "kadin"):
+            req_v2["gender"] = g_only
+        elif g_only is None:
+            req_v2["gender"] = None
+
+
+def export_data(output_paths: List[Path], extract_pdfs: bool = False) -> None:
+    """Veritabanından tüm ilanları çekip v4.0 jobs.json + bilgi tabanı dosyalarını oluşturur."""
+    if extract_pdfs:
+        print("📑 --extract-pdfs etkin: önbelleksiz açık ilanlar için canlı belge çıkarımı çalıştırılıyor...")
+        extract_for_open_non_academic_jobs(max_workers=4, force=False)
+
     print("🔄 Veritabanından ilanlar okunuyor...")
 
     with get_db() as db:
@@ -665,6 +848,9 @@ def export_data(output_paths: List[Path]) -> None:
         pdf_cache = _load_pdf_extract_cache()
         pdf_cache_dirty = False
         pdf_extracted_count = 0
+        pdf_positions_cache = load_pdf_positions_cache()
+        pdf_verified_count = 0
+        pdf_verified_positions_total = 0
 
         deduped_jobs = []
         for j in sorted(valid_jobs, key=_export_richness_key, reverse=True):
@@ -682,6 +868,11 @@ def export_data(output_paths: List[Path]) -> None:
                 city_detected = _extract_city_from_raw(j.raw_content)
 
             qual_snip = _extract_qual_snippet(j.ai_summary, j.raw_content)
+            pos_entry = pdf_positions_cache.get(str(j.id))
+            if isinstance(pos_entry, dict) and pos_entry.get("pdf_verified"):
+                verified_qual = build_verified_qual_text(pos_entry)
+                if verified_qual:
+                    qual_snip = f"{verified_qual} {qual_snip}".strip() if qual_snip else verified_qual
             local_pdf_src = _find_local_pdf_path(j)
             if local_pdf_src:
                 pdf_qual, cache_updated = _extract_pdf_qual_text(local_pdf_src, pdf_cache)
@@ -706,7 +897,11 @@ def export_data(output_paths: List[Path]) -> None:
                 "is_cancellation": is_canc,
             }
             extracted_v2 = extract_job_requirements_v2(pre_item)
+            _apply_verified_positions_to_extracted(extracted_v2, pos_entry)
             req_v2 = extracted_v2["req_v2"]
+            if req_v2.get("pdf_verified"):
+                pdf_verified_count += 1
+                pdf_verified_positions_total += len(req_v2.get("positions") or [])
 
             if city_detected:
                 city_display = city_detected
@@ -752,6 +947,7 @@ def export_data(output_paths: List[Path]) -> None:
         if pdf_cache_dirty:
             _save_pdf_extract_cache(pdf_cache)
         print(f"📄 Yerel PDF kılavuz çıkarımı: {pdf_extracted_count} ilan PDF metni ile zenginleştirildi.")
+        print(f"📋 Yapısal PDF/Belge doğrulaması: {pdf_verified_count} ilan pdf_verified=True ({pdf_verified_positions_total} doğrulanmış kadro satırı).")
         print(f"🧹 Tekilleştirme tamamlandı: {len(valid_jobs)} geçerli -> {len(deduped_jobs)} benzersiz ilan (cross-source elenen: {skipped_cross_source}).")
 
         now_naive_utc = datetime.now(timezone.utc).replace(tzinfo=None)
@@ -892,6 +1088,9 @@ def export_data(output_paths: List[Path]) -> None:
                 "source_name": clean_scraped_text(j.source_name) or "Resmi Kamu İlanı",
                 "has_pdf": local_pdf_exists,
                 "pdf_url": direct_pdf_url,
+                "pdf_verified": bool(req_v2.get("pdf_verified", False)),
+                "pdf_summary": req_v2.get("pdf_summary") or "",
+                "positions_count": len(req_v2.get("positions") or []),
                 "source_url": real_source_url,
                 "is_featured": (
                     req_v2.get("confidence") != "low"
@@ -1244,7 +1443,7 @@ def generate_sitemap(jobs: List[Dict[str, Any]], sitemap_paths: List[Path]):
         print(f"🗺️ Sitemap XML kaydedildi: {p} ({len(jobs)} ilan linki)")
 
 
-def sync_and_push(auto_push: bool = True) -> bool:
+def sync_and_push(auto_push: bool = True, extract_pdfs: bool = False) -> bool:
     """
     Veritabanındaki güncel ilanları JSON'a aktarır ve
     otomatik olarak GitHub Pages deposuna (origin main) push eder.
@@ -1254,7 +1453,7 @@ def sync_and_push(auto_push: bool = True) -> bool:
         ROOT_DIR / "website" / "data" / "jobs.json",
         ROOT_DIR / "docs" / "data" / "jobs.json"
     ]
-    export_data(out_files)
+    export_data(out_files, extract_pdfs=extract_pdfs)
 
     if not auto_push:
         return True
@@ -1303,5 +1502,10 @@ def sync_and_push(auto_push: bool = True) -> bool:
 
 
 if __name__ == "__main__":
-    sync_and_push(auto_push=False)
+    import argparse
+    parser = argparse.ArgumentParser(description="Kamu Personel Rehberi Web Sitesi Veri İhracatçısı")
+    parser.add_argument("--extract-pdfs", action="store_true", help="Önbellekte olmayan açık ilanlar için canlı PDF/belge çıkarımı çalıştır")
+    parser.add_argument("--push", action="store_true", help="GitHub Pages'e otomatik commit ve push yap")
+    args = parser.parse_args()
+    sync_and_push(auto_push=args.push, extract_pdfs=args.extract_pdfs)
 

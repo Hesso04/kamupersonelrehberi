@@ -1,0 +1,886 @@
+"""
+Kamu Personel Rehberi — Otonom Kariyer Robotu Üye Bildirim Motoru (v1.0)
+========================================================================
+Aktif (engellenmemiş) career_members üyelerini ve candidate_shortlist
+kayıtlarını canlı website/data/jobs.json ilanlarıyla değerlendirir ve
+onaylı (opted-in) üyelere 3 gerçek bildirim türünü Telegram HTML olarak iletir:
+
+  1. Yeni PDF-Doğrulanmış Uyumlu İlanlar (last_seen_job_ids içinde olmayan)
+  2. Son 3 Gün / Son Gün Acil Uyarılar (uyumlu ilanlar + tercih sepeti / başvurulanlar)
+  3. Süresi Dolan Başvurular (applied durumundaki ilanın application_end_date < bugün)
+
+Tekrarlanan gönderimleri önlemek için data/career_alerts_sent.json üzerinde
+(uid, job_id, alert_type, date) anahtarıyla deterministik tekilleştirme yapar.
+Gizli anahtar/token/parola KESİNLİKLE loglanmaz veya ekrana yazdırılmaz.
+"""
+
+from __future__ import annotations
+
+import argparse
+import html
+import json
+import os
+import re
+import sys
+from datetime import date, datetime, timedelta, timezone
+from decimal import Decimal
+from pathlib import Path
+from typing import Any, Dict, List, Optional, Set, Tuple
+
+import requests
+from sqlalchemy import text
+
+ROOT_DIR = Path(__file__).resolve().parent.parent
+if str(ROOT_DIR) not in sys.path:
+    sys.path.insert(0, str(ROOT_DIR))
+
+try:
+    sys.stdout.reconfigure(encoding="utf-8")
+    sys.stderr.reconfigure(encoding="utf-8")
+except Exception:
+    pass
+
+from core.database import engine, get_system_setting
+from modules.career_engine import evaluate_profile_matches
+from modules.career_knowledge_base import HISTORICAL_PLACEMENTS, OSYM_CODES
+
+TSI_TZ = timezone(timedelta(hours=3))
+ROBOT_URL = "https://kamupersonelrehberiniz.me/kariyer-robotu/"
+DEFAULT_STATE_FILE = ROOT_DIR / "data" / "career_alerts_sent.json"
+MAX_TELEGRAM_CHARS = 4050
+STATE_RETENTION_DAYS = 60
+EVENT_RETENTION_DAYS = 120
+
+
+def _today_tsi(override_str: Optional[str] = None) -> date:
+    if override_str:
+        parsed = _parse_iso_date(override_str)
+        if parsed is not None:
+            return parsed
+    return datetime.now(TSI_TZ).date()
+
+
+def _parse_iso_date(val: Any) -> Optional[date]:
+    if val is None or val == "":
+        return None
+    if isinstance(val, datetime):
+        return val.date()
+    if isinstance(val, date):
+        return val
+    s = str(val).strip()
+    m = re.match(r"^(\d{4})-(\d{2})-(\d{2})", s)
+    if m:
+        try:
+            return date(int(m.group(1)), int(m.group(2)), int(m.group(3)))
+        except ValueError:
+            return None
+    return None
+
+
+def _safe_err(ex: Exception, secret: str = "") -> str:
+    msg = str(ex)
+    if secret:
+        msg = msg.replace(secret, "***")
+    msg = re.sub(r"bot[0-9]+:[A-Za-z0-9_-]+", "bot***", msg)
+    msg = re.sub(r"postgresql://[^\s]+", "postgresql://***", msg)
+    return msg[:240]
+
+
+def _mask_uid(uid: str) -> str:
+    s = str(uid or "").strip()
+    if len(s) <= 8:
+        return s[:2] + "***" if s else "unknown"
+    return f"{s[:4]}...{s[-4:]}"
+
+
+def _safe_https_url(raw_url: Any) -> str:
+    if not isinstance(raw_url, str):
+        return ""
+    u = raw_url.strip()
+    if not u or any(ch in u for ch in (' ', '"', "'", '<', '>', '`', '\n', '\r')):
+        return ""
+    if u.lower().startswith("https://") or u.lower().startswith("http://"):
+        return u
+    return ""
+
+
+def _parse_json_obj(val: Any, default: Any) -> Any:
+    if val is None:
+        return default
+    if isinstance(val, (dict, list)):
+        return val
+    if isinstance(val, str):
+        try:
+            parsed = json.loads(val)
+            return parsed if isinstance(parsed, type(default)) else default
+        except Exception:
+            return default
+    return default
+
+
+def _to_float_or_none(val: Any) -> Optional[float]:
+    if val is None or val == "":
+        return None
+    if isinstance(val, Decimal):
+        return float(val)
+    try:
+        return float(val)
+    except (TypeError, ValueError):
+        return None
+
+
+def load_static_datasets() -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]], List[Dict[str, Any]]]:
+    """website/data/*.json dosyalarını okur; eksikse docs/data veya yerleşik bilgi tabanına düşer."""
+    def _read_first(candidates: List[Path]) -> Optional[Dict[str, Any]]:
+        for path in candidates:
+            if path.is_file():
+                return json.loads(path.read_text(encoding="utf-8"))
+        return None
+
+    jobs_doc = _read_first([
+        ROOT_DIR / "website" / "data" / "jobs.json",
+        ROOT_DIR / "docs" / "data" / "jobs.json",
+    ])
+    jobs: List[Dict[str, Any]] = list((jobs_doc or {}).get("jobs") or [])
+
+    codes_doc = _read_first([
+        ROOT_DIR / "website" / "data" / "osym_codes.json",
+        ROOT_DIR / "docs" / "data" / "osym_codes.json",
+    ])
+    osym_codes: List[Dict[str, Any]] = list((codes_doc or {}).get("codes") or OSYM_CODES)
+
+    hist_doc = _read_first([
+        ROOT_DIR / "website" / "data" / "historical_placements.json",
+        ROOT_DIR / "docs" / "data" / "historical_placements.json",
+    ])
+    historical: List[Dict[str, Any]] = list((hist_doc or {}).get("placements") or HISTORICAL_PLACEMENTS)
+
+    return jobs, osym_codes, historical
+
+
+def load_alert_state(state_path: Path) -> Dict[str, Any]:
+    default_state: Dict[str, Any] = {
+        "version": 1,
+        "updated_at": None,
+        "sent_keys": {},
+        "notified_ever": {},
+    }
+    if not state_path.is_file():
+        return default_state
+    try:
+        data = json.loads(state_path.read_text(encoding="utf-8"))
+        if not isinstance(data, dict):
+            return default_state
+        sent_keys = data.get("sent_keys")
+        notified_ever = data.get("notified_ever")
+        return {
+            "version": int(data.get("version") or 1),
+            "updated_at": data.get("updated_at"),
+            "sent_keys": dict(sent_keys) if isinstance(sent_keys, dict) else {},
+            "notified_ever": dict(notified_ever) if isinstance(notified_ever, dict) else {},
+        }
+    except Exception:
+        return default_state
+
+
+def prune_alert_state(state: Dict[str, Any], today_tsi: date) -> None:
+    cutoff_daily = (today_tsi - timedelta(days=STATE_RETENTION_DAYS)).isoformat()
+    cutoff_event = (today_tsi - timedelta(days=EVENT_RETENTION_DAYS)).isoformat()
+
+    sent_keys = state.get("sent_keys") or {}
+    state["sent_keys"] = {
+        k: v for k, v in sent_keys.items()
+        if str(k).rsplit("|", 1)[-1] >= cutoff_daily
+    }
+
+    notified_ever = state.get("notified_ever") or {}
+    state["notified_ever"] = {
+        k: v for k, v in notified_ever.items()
+        if str(v or "")[:10] >= cutoff_event
+    }
+
+
+def save_alert_state(state_path: Path, state: Dict[str, Any], today_tsi: date) -> None:
+    prune_alert_state(state, today_tsi)
+    state["updated_at"] = datetime.now(timezone.utc).isoformat()
+    state_path.parent.mkdir(parents=True, exist_ok=True)
+    tmp_path = state_path.with_suffix(state_path.suffix + ".tmp")
+    tmp_path.write_text(json.dumps(state, ensure_ascii=False, indent=2, sort_keys=True), encoding="utf-8")
+    os.replace(tmp_path, state_path)
+
+
+def make_daily_dedupe_key(uid: str, job_id: str, alert_type: str, today_iso: str) -> str:
+    return f"{uid}|{job_id}|{alert_type}|{today_iso}"
+
+
+def make_event_dedupe_key(uid: str, job_id: str, alert_type: str) -> str:
+    return f"{uid}|{job_id}|{alert_type}"
+
+
+def is_already_sent(
+    state: Dict[str, Any],
+    uid: str,
+    job_id: str,
+    alert_type: str,
+    today_iso: str,
+) -> bool:
+    daily_key = make_daily_dedupe_key(uid, job_id, alert_type, today_iso)
+    if daily_key in (state.get("sent_keys") or {}):
+        return True
+    event_key = make_event_dedupe_key(uid, job_id, alert_type)
+    # new_pdf_match, deadline_3d, deadline_last_day ve applied_expired aynı olay için tekrar gönderilmez
+    if event_key in (state.get("notified_ever") or {}):
+        return True
+    return False
+
+
+def mark_alerts_sent(
+    state: Dict[str, Any],
+    uid: str,
+    alerts: List[Dict[str, Any]],
+    today_iso: str,
+) -> None:
+    now_iso = datetime.now(timezone.utc).isoformat()
+    sent_keys = state.setdefault("sent_keys", {})
+    notified_ever = state.setdefault("notified_ever", {})
+    for a in alerts:
+        jid = str(a["job_id"])
+        atype = str(a["alert_type"])
+        sent_keys[make_daily_dedupe_key(uid, jid, atype, today_iso)] = now_iso
+        notified_ever[make_event_dedupe_key(uid, jid, atype)] = today_iso
+
+
+def get_effective_tier(member_row: Dict[str, Any], now_utc: Optional[datetime] = None) -> str:
+    tier = str(member_row.get("plan_tier") or "free").strip().lower()
+    if tier not in ("free", "pro", "vip"):
+        return "free"
+    if tier == "free":
+        return "free"
+    exp = member_row.get("plan_expires_at")
+    if exp is not None:
+        now = now_utc or datetime.now(timezone.utc)
+        if isinstance(exp, str):
+            try:
+                exp = datetime.fromisoformat(exp.replace("Z", "+00:00"))
+            except ValueError:
+                exp = None
+        if isinstance(exp, datetime):
+            if exp.tzinfo is None:
+                exp = exp.replace(tzinfo=timezone.utc)
+            if exp < now:
+                return "free"
+    return tier
+
+
+def build_member_profile(member_row: Dict[str, Any]) -> Dict[str, Any]:
+    raw_pj = _parse_json_obj(member_row.get("profile_json"), {})
+    profile: Dict[str, Any] = {}
+    nested_pj = raw_pj.get("profile_json") if isinstance(raw_pj, dict) else None
+    if isinstance(nested_pj, dict):
+        profile.update(nested_pj)
+    if isinstance(raw_pj, dict):
+        for k, v in raw_pj.items():
+            if k != "profile_json" and v is not None:
+                profile[k] = v
+
+    # Yapısal kolonlarla eksik alanları tamamla
+    if not profile.get("education_level") and member_row.get("education_level"):
+        profile["education_level"] = member_row["education_level"]
+    if not profile.get("graduation_status") and member_row.get("graduation_status"):
+        profile["graduation_status"] = member_row["graduation_status"]
+    if not profile.get("department_text") and member_row.get("department_text"):
+        profile["department_text"] = member_row["department_text"]
+    if not profile.get("dept_osym_codes"):
+        profile["dept_osym_codes"] = _parse_json_obj(member_row.get("dept_osym_codes"), [])
+    if not profile.get("kpss_scores"):
+        profile["kpss_scores"] = _parse_json_obj(member_row.get("kpss_scores"), {})
+    if not profile.get("kpss_exam_date") and member_row.get("kpss_exam_date"):
+        profile["kpss_exam_date"] = member_row["kpss_exam_date"]
+    if profile.get("yds_score") is None and member_row.get("yds_score") is not None:
+        profile["yds_score"] = _to_float_or_none(member_row.get("yds_score"))
+    elif profile.get("yds_score") is not None:
+        profile["yds_score"] = _to_float_or_none(profile.get("yds_score"))
+    if not profile.get("cert_osym_codes"):
+        profile["cert_osym_codes"] = _parse_json_obj(member_row.get("cert_osym_codes"), [])
+    if not profile.get("exam_profiles"):
+        profile["exam_profiles"] = _parse_json_obj(member_row.get("exam_profiles"), {})
+    if not profile.get("full_name") and member_row.get("full_name"):
+        profile["full_name"] = member_row["full_name"]
+    if "onboarding_completed" not in profile:
+        profile["onboarding_completed"] = bool(member_row.get("onboarding_completed"))
+    return profile
+
+
+def resolve_notification_channels(member_row: Dict[str, Any], profile: Dict[str, Any]) -> Dict[str, Any]:
+    nc = profile.get("notification_channels")
+    if not isinstance(nc, dict):
+        nc = {}
+    np = _parse_json_obj(member_row.get("notification_preferences"), {})
+
+    chat_id = str(nc.get("telegram_chat_id") or member_row.get("telegram_chat_id") or "").strip()
+    if "telegram_enabled" in nc:
+        telegram_enabled = bool(nc["telegram_enabled"])
+    elif "telegram_enabled" in np:
+        telegram_enabled = bool(np["telegram_enabled"])
+    else:
+        telegram_enabled = bool(chat_id)
+
+    email_enabled = bool(nc.get("email_enabled", np.get("email_enabled", False)))
+    email_address = str(nc.get("email_address") or np.get("email_address") or member_row.get("email") or "").strip()
+    web_push_enabled = bool(nc.get("web_push_enabled", np.get("web_push_enabled", False)))
+
+    alert_new_match = bool(
+        nc.get("alert_new_match", np.get("alert_new_match", np.get("instant_high_match", True)))
+    )
+    alert_deadline_3d = bool(nc.get("alert_deadline_3d", np.get("alert_deadline_3d", True)))
+    alert_applied_expiry = bool(nc.get("alert_applied_expiry", np.get("alert_applied_expiry", True)))
+
+    return {
+        "email_enabled": email_enabled,
+        "email_address": email_address,
+        "telegram_enabled": telegram_enabled,
+        "telegram_chat_id": chat_id,
+        "web_push_enabled": web_push_enabled,
+        "alert_new_match": alert_new_match,
+        "alert_deadline_3d": alert_deadline_3d,
+        "alert_applied_expiry": alert_applied_expiry,
+    }
+
+
+def is_pdf_verified_match(match: Dict[str, Any], raw_job: Optional[Dict[str, Any]] = None) -> bool:
+    job = raw_job or {}
+    req_v2 = job.get("req_v2") if isinstance(job.get("req_v2"), dict) else {}
+    if match.get("pdf_verified") or job.get("pdf_verified") or req_v2.get("pdf_verified"):
+        return True
+    if job.get("pdf_parsed") or job.get("pdf_positions") or match.get("pdf_positions"):
+        return True
+    if match.get("has_pdf") or job.get("has_pdf") or bool(match.get("pdf_url") or job.get("pdf_url")):
+        return True
+    src = str(match.get("source_url") or job.get("source_url") or "").strip().lower()
+    if src.endswith(".pdf") and (match.get("confidence") == "high" or req_v2.get("confidence") == "high"):
+        return True
+    return False
+
+
+def detect_member_alerts(
+    *,
+    uid: str,
+    profile: Dict[str, Any],
+    channels: Dict[str, Any],
+    shortlist_items: List[Dict[str, Any]],
+    active_jobs: List[Dict[str, Any]],
+    jobs_by_id: Dict[str, Dict[str, Any]],
+    historical_placements: List[Dict[str, Any]],
+    osym_codes: List[Dict[str, Any]],
+    state: Dict[str, Any],
+    today_tsi: date,
+) -> Dict[str, List[Dict[str, Any]]]:
+    """
+    Üye için 3 bildirim kategorisindeki yeni/henüz gönderilmemiş uyarıları tespit eder.
+    """
+    today_iso = today_tsi.isoformat()
+    seen_ids: Set[str] = {str(x) for x in (profile.get("last_seen_job_ids") or []) if x is not None}
+
+    eval_res = evaluate_profile_matches(
+        profile,
+        active_jobs,
+        historical_placements=historical_placements,
+        osym_codes=osym_codes,
+        ref_date=today_tsi,
+    )
+    active_matches: List[Dict[str, Any]] = list(eval_res.get("active_matches") or [])
+
+    new_pdf_alerts: List[Dict[str, Any]] = []
+    urgent_by_job: Dict[str, Dict[str, Any]] = {}
+    applied_expired_alerts: List[Dict[str, Any]] = []
+
+    # 1. Yeni PDF-Doğrulanmış Uyumlu İlanlar
+    if channels.get("alert_new_match", True):
+        for m in active_matches:
+            jid = str(m.get("id") or m.get("job_id") or "").strip()
+            if not jid or jid in seen_ids:
+                continue
+            days_to_end = m.get("days_to_end")
+            if days_to_end is not None and days_to_end < 0:
+                continue
+            raw_job = jobs_by_id.get(jid)
+            if not is_pdf_verified_match(m, raw_job):
+                continue
+            if is_already_sent(state, uid, jid, "new_pdf_match", today_iso):
+                continue
+            new_pdf_alerts.append({
+                "alert_type": "new_pdf_match",
+                "job_id": jid,
+                "institution": str(m.get("institution") or (raw_job or {}).get("institution") or "Kamu Kurumu"),
+                "title": str(m.get("title") or m.get("position") or (raw_job or {}).get("title") or "Personel Alım İlanı"),
+                "city": str(m.get("city") or "Türkiye Geneli"),
+                "score": int(m.get("score") or 0),
+                "band": str(m.get("band") or ""),
+                "end_date_str": str(m.get("end_date_str") or m.get("application_end_date") or ""),
+                "days_left": days_to_end,
+                "source_url": _safe_https_url(m.get("source_url") or (raw_job or {}).get("source_url")),
+            })
+
+    # 2A. Son 3 Gün / Son Gün Acil Uyarılar — Uyumlu İlanlardan
+    if channels.get("alert_deadline_3d", True):
+        for m in active_matches:
+            jid = str(m.get("id") or m.get("job_id") or "").strip()
+            if not jid:
+                continue
+            days_left = m.get("days_to_end")
+            if days_left is None or days_left < 0 or days_left > 3:
+                continue
+            atype = "deadline_last_day" if days_left == 0 else "deadline_3d"
+            if is_already_sent(state, uid, jid, atype, today_iso):
+                continue
+            raw_job = jobs_by_id.get(jid) or {}
+            urgent_by_job[jid] = {
+                "alert_type": atype,
+                "job_id": jid,
+                "institution": str(m.get("institution") or raw_job.get("institution") or "Kamu Kurumu"),
+                "title": str(m.get("title") or m.get("position") or raw_job.get("title") or "İlan"),
+                "city": str(m.get("city") or raw_job.get("city") or "Türkiye Geneli"),
+                "days_left": int(days_left),
+                "end_date_str": str(m.get("end_date_str") or m.get("application_end_date") or ""),
+                "source_url": _safe_https_url(m.get("source_url") or raw_job.get("source_url")),
+                "origin": "match",
+                "shortlist_status": "",
+            }
+
+    # 2B & 3. Shortlist kayıtlarından Son 3 Gün / Son Gün + Süresi Dolan Başvurular
+    for item in shortlist_items:
+        jid = str(item.get("job_id") or "").strip()
+        if not jid:
+            continue
+        status = str(item.get("status") or "saved").strip().lower()
+        if status == "archived":
+            continue
+
+        raw_job = jobs_by_id.get(jid) or {}
+        end_date = (
+            _parse_iso_date(raw_job.get("application_end_date"))
+            or _parse_iso_date(item.get("deadline_date"))
+        )
+        if end_date is None:
+            continue
+
+        days_left = (end_date - today_tsi).days
+        institution = str(item.get("institution") or raw_job.get("institution") or "Kamu Kurumu")
+        title = str(item.get("job_title") or raw_job.get("title") or "Kayıtlı İlan")
+        city = str(raw_job.get("city") or "Türkiye Geneli")
+        end_date_str = str(raw_job.get("end_date_str") or end_date.isoformat())
+        source_url = _safe_https_url(raw_job.get("source_url"))
+
+        # 2B. Son 3 Gün / Son Gün Acil Uyarı (saved / applied / interview)
+        if channels.get("alert_deadline_3d", True) and 0 <= days_left <= 3:
+            atype = "deadline_last_day" if days_left == 0 else "deadline_3d"
+            if jid in urgent_by_job:
+                urgent_by_job[jid]["origin"] = "match+shortlist"
+                urgent_by_job[jid]["shortlist_status"] = status
+            elif not is_already_sent(state, uid, jid, atype, today_iso):
+                urgent_by_job[jid] = {
+                    "alert_type": atype,
+                    "job_id": jid,
+                    "institution": institution,
+                    "title": title,
+                    "city": city,
+                    "days_left": int(days_left),
+                    "end_date_str": end_date_str,
+                    "source_url": source_url,
+                    "origin": "shortlist",
+                    "shortlist_status": status,
+                }
+
+        # 3. Süresi Dolan Başvurular (applied + application_end_date < today)
+        if channels.get("alert_applied_expiry", True) and status == "applied" and end_date < today_tsi:
+            if not is_already_sent(state, uid, jid, "applied_expired", today_iso):
+                applied_expired_alerts.append({
+                    "alert_type": "applied_expired",
+                    "job_id": jid,
+                    "institution": institution,
+                    "title": title,
+                    "city": city,
+                    "end_date": end_date.isoformat(),
+                    "end_date_str": end_date_str,
+                    "source_url": source_url,
+                    "status_message": "Başvuru süresi tamamlandı — mülakat/sonuç duyurusu takip ediliyor",
+                })
+
+    urgent_alerts = sorted(
+        urgent_by_job.values(),
+        key=lambda x: (x["days_left"], 0 if "shortlist" in x["origin"] else 1, x["job_id"]),
+    )
+    new_pdf_alerts.sort(key=lambda x: (-x["score"], x["job_id"]))
+    applied_expired_alerts.sort(key=lambda x: (x["end_date"], x["job_id"]), reverse=True)
+
+    return {
+        "new_pdf_matches": new_pdf_alerts,
+        "deadline_urgent": urgent_alerts,
+        "applied_expired": applied_expired_alerts,
+    }
+
+
+def _shortlist_badge_tr(status: str) -> str:
+    return {
+        "saved": "Tercih Sepetinde",
+        "applied": "Başvuruldu",
+        "interview": "Mülakat Aşamasında",
+    }.get(status, "")
+
+
+def format_telegram_digest_html(
+    *,
+    full_name: str,
+    today_tsi: date,
+    alerts: Dict[str, List[Dict[str, Any]]],
+) -> str:
+    """3 bildirim türünü tek bir okunaklı, güvenli Türkçe Telegram HTML mesajında toplar."""
+    new_matches = alerts.get("new_pdf_matches") or []
+    urgents = alerts.get("deadline_urgent") or []
+    expired = alerts.get("applied_expired") or []
+
+    greeting_name = html.escape(full_name.strip().split()[0]) if full_name and full_name.strip() else "Aday"
+    date_label = today_tsi.strftime("%d.%m.%Y")
+
+    lines: List[str] = [
+        "🔔 <b>Kamu Kariyer Robotu — Kişisel Fırsat Radarı</b>",
+        f"👤 Merhaba <b>{greeting_name}</b> • 📅 <i>{date_label} (TSİ)</i>",
+        "",
+    ]
+
+    if urgents:
+        lines.append(f"⏰ <b>Son 3 Gün / Son Gün Acil Uyarılar ({len(urgents)})</b>")
+        for item in urgents[:6]:
+            days_left = item["days_left"]
+            if days_left == 0:
+                urgency_tag = "🔴 <b>BUGÜN SON GÜN!</b>"
+            elif days_left == 1:
+                urgency_tag = "🟠 <b>YARIN SON GÜN!</b>"
+            else:
+                urgency_tag = f"🟡 <b>Son {days_left} Gün</b>"
+            inst = html.escape(item["institution"][:90])
+            ttl = html.escape(item["title"][:110])
+            sl_badge = _shortlist_badge_tr(item.get("shortlist_status") or "")
+            sl_txt = f" <i>({html.escape(sl_badge)})</i>" if sl_badge else ""
+            link_txt = f' | <a href="{html.escape(item["source_url"])}">İlan</a>' if item.get("source_url") else ""
+            lines.append(f"• {urgency_tag} <b>{inst}</b> — {ttl}{sl_txt}")
+            lines.append(f"  📍 {html.escape(item['city'])} | 📅 Son: {html.escape(item['end_date_str'])}{link_txt}")
+        if len(urgents) > 6:
+            lines.append(f"  <i>... ve {len(urgents) - 6} acil ilan daha.</i>")
+        lines.append("")
+
+    if new_matches:
+        lines.append(f"🆕 <b>Yeni PDF-Doğrulanmış Uyumlu İlanlar ({len(new_matches)})</b>")
+        for item in new_matches[:6]:
+            inst = html.escape(item["institution"][:90])
+            ttl = html.escape(item["title"][:110])
+            end_txt = html.escape(item["end_date_str"]) if item.get("end_date_str") else "Kılavuza bakınız"
+            link_txt = f' | <a href="{html.escape(item["source_url"])}">Resmi PDF/İlan</a>' if item.get("source_url") else ""
+            lines.append(f"• <b>{inst}</b> — {ttl}")
+            lines.append(
+                f"  📍 {html.escape(item['city'])} | 🎯 Uyum: <b>%{item['score']}</b> | ⏳ Son: {end_txt}{link_txt}"
+            )
+        if len(new_matches) > 6:
+            lines.append(f"  <i>... ve {len(new_matches) - 6} yeni PDF-doğrulanmış ilan daha.</i>")
+        lines.append("")
+
+    if expired:
+        lines.append(f"📋 <b>Süresi Dolan Başvurular ({len(expired)})</b>")
+        for item in expired[:5]:
+            inst = html.escape(item["institution"][:90])
+            ttl = html.escape(item["title"][:110])
+            lines.append(f"• ✅ <b>{inst}</b> — {ttl}")
+            lines.append("  <i>Başvuru süresi tamamlandı — mülakat/sonuç duyurusu takip ediliyor.</i>")
+        if len(expired) > 5:
+            lines.append(f"  <i>... ve {len(expired) - 5} tamamlanan başvuru daha.</i>")
+        lines.append("")
+
+    footer = f'👉 <a href="{ROBOT_URL}">Kariyer Robotu Panelini Aç</a>'
+    body = "\n".join(lines).strip()
+    if len(body) + len(footer) + 2 > MAX_TELEGRAM_CHARS:
+        allowed_len = MAX_TELEGRAM_CHARS - len(footer) - 40
+        body = body[:allowed_len].rsplit("\n", 1)[0] + "\n<i>... tüm detaylar panelde.</i>"
+    return f"{body}\n\n{footer}"
+
+
+def _get_telegram_bot_token() -> str:
+    return (os.getenv("TELEGRAM_BOT_TOKEN") or get_system_setting("TELEGRAM_BOT_TOKEN") or "").strip()
+
+
+def send_telegram_html(chat_id: str, text_html: str, bot_token: str) -> bool:
+    if not bot_token or not chat_id:
+        return False
+    payload: Dict[str, Any] = {
+        "chat_id": chat_id,
+        "text": text_html[:4090],
+        "parse_mode": "HTML",
+        "disable_web_page_preview": True,
+        "reply_markup": json.dumps(
+            {"inline_keyboard": [[{"text": "🚀 Kariyer Robotu Panelini Aç", "url": ROBOT_URL}]]},
+            ensure_ascii=False,
+        ),
+    }
+    try:
+        resp = requests.post(
+            f"https://api.telegram.org/bot{bot_token}/sendMessage",
+            data=payload,
+            timeout=20,
+        )
+        if resp.status_code == 200:
+            body = resp.json()
+            return bool(body.get("ok"))
+        print(f"⚠️ Telegram HTTP {resp.status_code} yanıtı alındı.")
+        return False
+    except Exception as ex:
+        print(f"⚠️ Telegram gönderim hatası: {_safe_err(ex, bot_token)}")
+        return False
+
+
+def fetch_db_context(limit: int = 0) -> Tuple[bool, List[Dict[str, Any]], Dict[str, List[Dict[str, Any]]]]:
+    """
+    PostgreSQL'den career_robot.paywall_enabled bayrağını, aktif engellenmemiş
+    career_members üyelerini ve candidate_shortlist kayıtlarını okur.
+    """
+    paywall_enabled = False
+    members: List[Dict[str, Any]] = []
+    shortlist_by_uid: Dict[str, List[Dict[str, Any]]] = {}
+
+    with engine.connect() as conn:
+        try:
+            flag_val = conn.execute(
+                text("SELECT value FROM public.site_feature_flags WHERE key = 'career_robot'")
+            ).scalar()
+            flag_obj = _parse_json_obj(flag_val, {})
+            if isinstance(flag_obj, dict):
+                paywall_enabled = bool(flag_obj.get("paywall_enabled"))
+        except Exception:
+            paywall_enabled = False
+
+        sql = (
+            "SELECT firebase_uid, email, full_name, is_blocked, "
+            "education_level, graduation_status, department_text, "
+            "dept_osym_codes, kpss_scores, kpss_exam_date, yds_score, "
+            "cert_osym_codes, onboarding_completed, profile_json, "
+            "plan_tier, plan_expires_at, telegram_chat_id, "
+            "notification_preferences, exam_profiles "
+            "FROM public.career_members "
+            "WHERE COALESCE(is_blocked, false) = false "
+            "ORDER BY updated_at DESC"
+        )
+        params: Dict[str, Any] = {}
+        if limit and limit > 0:
+            sql += " LIMIT :lim"
+            params["lim"] = int(limit)
+
+        rows = conn.execute(text(sql), params).mappings().all()
+        members = [dict(r) for r in rows]
+
+        uids = [str(m["firebase_uid"]) for m in members if m.get("firebase_uid")]
+        if uids:
+            try:
+                sl_rows = conn.execute(
+                    text(
+                        "SELECT firebase_uid, job_id, job_title, institution, "
+                        "deadline_date, status, notes, checklist_json "
+                        "FROM public.candidate_shortlist "
+                        "WHERE firebase_uid = ANY(:uids) "
+                        "ORDER BY updated_at DESC"
+                    ),
+                    {"uids": uids},
+                ).mappings().all()
+                for sr in sl_rows:
+                    u = str(sr["firebase_uid"])
+                    shortlist_by_uid.setdefault(u, []).append(dict(sr))
+            except Exception as sl_ex:
+                print(f"⚠️ candidate_shortlist okuma uyarısı (boş kabul edildi): {_safe_err(sl_ex)}")
+
+    return paywall_enabled, members, shortlist_by_uid
+
+
+def run_notification_cycle(
+    *,
+    dry_run: bool = False,
+    limit: int = 0,
+    ref_date_str: Optional[str] = None,
+    state_file: Path = DEFAULT_STATE_FILE,
+) -> Dict[str, Any]:
+    today_tsi = _today_tsi(ref_date_str)
+    today_iso = today_tsi.isoformat()
+
+    active_jobs, osym_codes, historical = load_static_datasets()
+    jobs_by_id: Dict[str, Dict[str, Any]] = {
+        str(j.get("id")): j for j in active_jobs if j.get("id") is not None
+    }
+
+    state = load_alert_state(state_file)
+    paywall_enabled, members, shortlist_by_uid = fetch_db_context(limit=limit)
+
+    bot_token = "" if dry_run else _get_telegram_bot_token()
+    bot_token_configured = bool(bot_token)
+
+    stats: Dict[str, Any] = {
+        "date_tsi": today_iso,
+        "dry_run": dry_run,
+        "paywall_enabled": paywall_enabled,
+        "active_jobs_loaded": len(active_jobs),
+        "members_scanned": len(members),
+        "members_opted_in_telegram": 0,
+        "members_with_alerts": 0,
+        "total_new_pdf_matches": 0,
+        "total_deadline_urgent": 0,
+        "total_applied_expired": 0,
+        "telegram_sent": 0,
+        "telegram_skipped_entitlement": 0,
+        "telegram_skipped_not_opted_in": 0,
+        "telegram_failed": 0,
+    }
+
+    print(
+        f"🚀 Kariyer Bildirim Motoru | tarih={today_iso} (TSİ) | dry_run={dry_run} | "
+        f"ilan={len(active_jobs)} | aktif_uye={len(members)} | paywall={paywall_enabled}"
+    )
+
+    state_dirty = False
+    for member in members:
+        uid = str(member.get("firebase_uid") or "").strip()
+        if not uid:
+            continue
+
+        profile = build_member_profile(member)
+        channels = resolve_notification_channels(member, profile)
+        shortlist = shortlist_by_uid.get(uid) or []
+        tier = get_effective_tier(member)
+
+        is_tg_opted = bool(channels["telegram_enabled"] and channels["telegram_chat_id"])
+        if is_tg_opted:
+            stats["members_opted_in_telegram"] += 1
+
+        # Opt-in olmayan kullanıcıları canlı modda boşuna değerlendirme; dry-run'da teşhis için değerlendir
+        if not dry_run and not is_tg_opted:
+            stats["telegram_skipped_not_opted_in"] += 1
+            continue
+
+        if paywall_enabled and tier == "free":
+            stats["telegram_skipped_entitlement"] += 1
+            if not dry_run:
+                continue
+
+        alerts = detect_member_alerts(
+            uid=uid,
+            profile=profile,
+            channels=channels,
+            shortlist_items=shortlist,
+            active_jobs=active_jobs,
+            jobs_by_id=jobs_by_id,
+            historical_placements=historical,
+            osym_codes=osym_codes,
+            state=state,
+            today_tsi=today_tsi,
+        )
+
+        n_new = len(alerts["new_pdf_matches"])
+        n_urg = len(alerts["deadline_urgent"])
+        n_exp = len(alerts["applied_expired"])
+        total_for_user = n_new + n_urg + n_exp
+
+        if total_for_user == 0:
+            continue
+
+        stats["members_with_alerts"] += 1
+        stats["total_new_pdf_matches"] += n_new
+        stats["total_deadline_urgent"] += n_urg
+        stats["total_applied_expired"] += n_exp
+
+        all_user_alerts = (
+            alerts["new_pdf_matches"]
+            + alerts["deadline_urgent"]
+            + alerts["applied_expired"]
+        )
+        msg_html = format_telegram_digest_html(
+            full_name=str(profile.get("full_name") or member.get("full_name") or ""),
+            today_tsi=today_tsi,
+            alerts=alerts,
+        )
+
+        if dry_run:
+            tg_state = "opted_in" if is_tg_opted else "not_opted_in"
+            print(
+                f"  [DRY-RUN] uid={_mask_uid(uid)} tier={tier} tg={tg_state} shortlist={len(shortlist)} -> "
+                f"new_pdf={n_new}, urgent_3d={n_urg}, applied_expired={n_exp} (html_len={len(msg_html)})"
+            )
+            continue
+
+        if not bot_token_configured:
+            print("⚠️ TELEGRAM_BOT_TOKEN yapılandırılmamış; canlı Telegram gönderimi atlandı.")
+            stats["telegram_failed"] += 1
+            break
+
+        ok = send_telegram_html(channels["telegram_chat_id"], msg_html, bot_token)
+        if ok:
+            mark_alerts_sent(state, uid, all_user_alerts, today_iso)
+            state_dirty = True
+            stats["telegram_sent"] += 1
+            print(
+                f"  ✅ Gönderildi uid={_mask_uid(uid)} -> new_pdf={n_new}, urgent_3d={n_urg}, applied_expired={n_exp}"
+            )
+        else:
+            stats["telegram_failed"] += 1
+            print(f"  ⚠️ Gönderilemedi uid={_mask_uid(uid)}")
+
+    if not dry_run and state_dirty:
+        save_alert_state(state_file, state, today_tsi)
+        print(f"💾 Tekilleştirme durumu güncellendi: {state_file}")
+
+    print(
+        f"✅ Özet | taranan_uye={stats['members_scanned']} | uyarili_uye={stats['members_with_alerts']} | "
+        f"yeni_pdf={stats['total_new_pdf_matches']} | acil_3g={stats['total_deadline_urgent']} | "
+        f"suresi_dolan_basvuru={stats['total_applied_expired']} | telegram_gonderilen={stats['telegram_sent']}"
+    )
+    return stats
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(
+        description="Kamu Personel Rehberi — Otonom Kariyer Robotu Üye Bildirim Motoru"
+    )
+    parser.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="Gerçek Telegram bildirimi göndermez ve tekilleştirme durum dosyasını değiştirmez.",
+    )
+    parser.add_argument(
+        "--limit",
+        type=int,
+        default=0,
+        help="İşlenecek maksimum aktif üye sayısı (0 = tümü).",
+    )
+    parser.add_argument(
+        "--date",
+        dest="ref_date",
+        type=str,
+        default=None,
+        help="Opsiyonel referans tarih (YYYY-MM-DD, varsayılan bugün TSİ).",
+    )
+    parser.add_argument(
+        "--state-file",
+        type=str,
+        default=str(DEFAULT_STATE_FILE),
+        help="Tekilleştirme JSON dosyası yolu.",
+    )
+    args = parser.parse_args()
+
+    try:
+        run_notification_cycle(
+            dry_run=bool(args.dry_run),
+            limit=max(0, int(args.limit or 0)),
+            ref_date_str=args.ref_date,
+            state_file=Path(args.state_file),
+        )
+        return 0
+    except Exception as ex:
+        print(f"❌ Kariyer bildirim motoru hatası: {_safe_err(ex)}")
+        return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -75,7 +75,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/portal.css?v=8.5.0">
-  <link rel="stylesheet" href="/assets/css/career-robot.css?v=5.0.0">
+  <link rel="stylesheet" href="/assets/css/career-robot.css?v=6.0.0">
 
   <script>
     (function(){
@@ -176,6 +176,18 @@
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
             <span>PDF</span>
           </button>
+          <div class="notif-anchor" id="cmd-notif-anchor" style="display:none;">
+            <button type="button" class="btn-robot-secondary btn-cmd cmd-notif-btn" id="cmd-notif-btn" aria-label="Bildirim Merkezi" aria-haspopup="dialog" aria-expanded="false" aria-controls="notif-drawer" onclick="toggleNotifDrawer(event)">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+              <span class="cmd-notif-lbl">Uyarılar</span>
+              <span class="notif-badge" id="cmd-notif-badge" style="display:none;">0</span>
+            </button>
+            <div class="notif-drawer" id="notif-drawer" role="dialog" aria-label="Bildirim Merkezi" aria-modal="false"></div>
+          </div>
+          <button type="button" class="btn-pro-cta btn-cmd" id="cmd-pro-btn" style="display:none;" onclick="openProUpgradeModal('general')">
+            <span aria-hidden="true">✦</span>
+            <span>Pro Planlar</span>
+          </button>
           <button type="button" class="btn-robot-primary btn-cmd" id="robot-login-cta" style="display:none;" onclick="openAuthModal('login')">Buluta Kaydet</button>
           <button type="button" class="btn-robot-secondary btn-cmd" id="robot-logout-btn" style="display:none;" onclick="robotLogout()">Çıkış</button>
         </div>
@@ -183,8 +195,9 @@
 
       <!-- SİSTEM BİLDİRİM ŞERİTLERİ (İNCE & KAPATILABİLİR) -->
       <div id="patron-preview-banner" class="sys-banner sys-banner-warn sys-banner-slim" style="display:none;" role="status">
-        <span><strong>Önizleme Modu:</strong> Robot ziyaretçilere PASİF; yalnızca yönetici oturumuyla görünür.</span>
+        <span id="patron-preview-text"><strong>Önizleme Modu:</strong> Robot ziyaretçilere PASİF; yalnızca yönetici oturumuyla görünür.</span>
         <div class="sys-banner-actions">
+          <button type="button" class="btn-robot-secondary btn-xs" id="patron-blur-preview-btn" onclick="togglePatronBlurPreview()">👁️ Pro Blur Önizle</button>
           <a href="/patron/" class="btn-robot-secondary btn-xs">Patron Paneli</a>
           <button type="button" class="banner-dismiss-btn" aria-label="Şeridi gizle" onclick="dismissBanner('patron-preview-banner')">&times;</button>
         </div>
@@ -304,7 +317,7 @@
               </button>
               <button type="button" class="wiz-step-tab" data-step="3" onclick="wizGoToStep(3)">
                 <span class="wiz-step-num">4</span>
-                <span class="wiz-step-lbl">Şehir &amp; Kanal</span>
+                <span class="wiz-step-lbl">Şehir, Kanal &amp; Bildirim</span>
               </button>
             </nav>
 
@@ -362,6 +375,9 @@
             <div class="kpi-sub" id="kpi-shortlist-sub">0/30 slot • Karşılaştır</div>
           </button>
         </div>
+
+        <!-- KİŞİSEL KOÇLUK & ÖNCELİKLER BRİFİNGİ (v4.0 EXECUTIVE COCKPIT) -->
+        <section class="coaching-briefing-card" id="coaching-briefing-card" style="display:none;" aria-label="Kişisel Kariyer Koçluğu ve Öncelikler Brifingi"></section>
 
         <!-- CANLI ESNEK KARİYER TEZGAHI (SATIR-İÇİ HIZLI AYARLAR) -->
         <section class="workbench-shell" id="live-workbench" aria-label="Hızlı Esneklik ve Filtre Tezgahı">
@@ -432,15 +448,18 @@
             <button type="button" class="btn-robot-secondary" id="matches-load-more-btn" onclick="loadMoreMatches()">Daha Fazla Göster</button>
           </div>
 
-          <!-- KILAVUZU İNCELENMELİ (BELİRSİZ BAŞLIKLI RESMİ GAZETE) -->
+          <!-- KILAVUZ DOĞRULAMASI BEKLEYENLER (HONEST v4.0 SEPARATION) -->
           <details class="verify-guide-box" id="verify-guide-section" style="display:none;">
             <summary class="verify-guide-head">
-              <div>
-                <span class="ms-pill ms-warn">KILAVUZ İNCELENMELİ</span>
-                <span class="verify-guide-title">Belirsiz Başlıklı Resmi Gazete Duyuruları (<span id="verify-guide-count">0</span>)</span>
+              <div class="verify-guide-head-left">
+                <span class="ms-pill ms-warn">KILAVUZ DOĞRULAMASI BEKLİYOR</span>
+                <span class="verify-guide-title">PDF Tablosu Henüz Doğrulanmamış İlanlar (<span id="verify-guide-count">0</span>)</span>
               </div>
-              <span class="verify-guide-hint">Kadro ayrıntısı yalnızca resmi PDF kılavuzda yer alan ilanlar</span>
+              <span class="verify-guide-hint">Yanıltıcı eşleşmeyi önlemek için PDF kadro tablosu doğrulanmayan KPSS B / 4-B ilanları Uygun İlanlar dışında tutulur</span>
             </summary>
+            <div class="verify-guide-note">
+              Bu ilanların resmî PDF kılavuzundaki bölüm/baraj satırları henüz otomatik ayrıştırılmamıştır. Sizi hatalı yönlendirmemek için <strong>Uygun İlanlar</strong> listesine eklenmedi — resmî kılavuz bağlantısından şartları doğrudan doğrulayabilirsiniz.
+            </div>
             <div class="match-cards-list verify-guide-list" id="verify-guide-list"></div>
           </details>
         </div>
@@ -746,6 +765,33 @@
             <label for="auth-password">Şifre (En az 6 karakter)</label>
             <input type="password" id="auth-password" class="robot-input" autocomplete="current-password" placeholder="••••••••" minlength="6" required>
           </div>
+          <details class="auth-notif-optin" id="auth-notif-optin" style="display:none;">
+            <summary class="auth-notif-optin-head">
+              <span>🔔 İsteğe Bağlı Bildirim Kanalları (E-posta / Telegram)</span>
+              <span class="status-pill">Opsiyonel</span>
+            </summary>
+            <div class="auth-notif-optin-body">
+              <label class="checkbox-row checkbox-row-compact">
+                <input type="checkbox" id="auth-nc-email-en">
+                <span><strong>E-posta uyarısı:</strong> Yeni PDF-doğrulanmış ilanlar &amp; son 3 gün özeti (kayıt e-postama)</span>
+              </label>
+              <div class="auth-notif-tg-row">
+                <label class="checkbox-row checkbox-row-compact">
+                  <input type="checkbox" id="auth-nc-tg-en" onchange="onNotifChannelToggle('auth')">
+                  <span><strong>Telegram Bot anlık uyarı</strong></span>
+                </label>
+                <div class="auth-notif-tg-input-wrap" id="auth-nc-tg-wrap" style="display:none;">
+                  <label for="auth-nc-tg-id" class="sr-only">Telegram Chat ID</label>
+                  <input type="text" id="auth-nc-tg-id" class="robot-input" placeholder="Telegram Chat ID (örn: 123456789)">
+                  <div class="notif-helper-line"><code>@kamupersonelrehberi_bot</code> başlatıp aldığınız Chat ID'yi yazın.</div>
+                </div>
+              </div>
+              <label class="checkbox-row checkbox-row-compact">
+                <input type="checkbox" id="auth-nc-push-en" onchange="handleWebPushToggle(this, 'auth')">
+                <span><strong>Tarayıcı bildirimi (Web Push):</strong> Son başvuru uyarılarını tarayıcıda al</span>
+              </label>
+            </div>
+          </details>
           <button type="submit" class="btn-robot-primary" id="auth-submit-btn" style="width:100%;">Giriş Yap</button>
         </form>
 
@@ -794,9 +840,13 @@
                   <option value="ogrenci">Öğrenci (Devam Ediyor)</option>
                 </select>
               </div>
-              <div class="robot-field">
-                <label for="prof-dept">Mezun Olunan / Okunan Bölüm</label>
-                <input type="text" id="prof-dept" class="robot-input" placeholder="Örn: İşletme, Adalet, Hemşirelik...">
+              <div class="robot-field dept-ac-field">
+                <label for="prof-dept">Mezun Olunan / Okunan Bölüm (213 ÖSYM Kodu)</label>
+                <div class="dept-ac-wrap">
+                  <input type="text" id="prof-dept" class="robot-input" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="prof-dept-ac" placeholder="Örn: Uygulamalı İngilizce, İşletme, Adalet, Hemşirelik..." oninput="onDeptAcInput('prof')" onfocus="onDeptAcInput('prof')" onkeydown="onDeptAcKeydown(event, 'prof')" onblur="scheduleCloseDeptAc('prof')">
+                  <div class="dept-ac-list" id="prof-dept-ac" role="listbox" aria-label="Bölüm ÖSYM Kodu Önerileri"></div>
+                </div>
+                <div class="dept-resolved-bar" id="prof-dept-resolved"></div>
               </div>
               <div class="robot-field">
                 <label for="prof-academic">Akademik Derece (Opsiyonel)</label>
@@ -908,20 +958,56 @@
               <label class="checkbox-row"><input type="checkbox" id="prof-open-iskur"> <span>İŞKUR Sürekli İşçi / KPSS'siz Kura alımları dahil</span></label>
               <label class="checkbox-row"><input type="checkbox" id="prof-open-askeri"> <span>Askeri / Emniyet / Jandarma (TSK-MSB-EGM) alımları dahil</span></label>
             </div>
-            <div class="profile-edit-grid" style="margin-top:12px;">
-              <div class="robot-field">
-                <label for="prof-telegram-id">Telegram Chat ID / Kullanıcı Adı</label>
-                <input type="text" id="prof-telegram-id" class="robot-input" placeholder="Opsiyonel">
+            <div class="profile-notif-box" id="profile-notif-section">
+              <div class="notif-optin-head-row">
+                <div>
+                  <h4 class="notif-optin-title">🔔 İlan &amp; Son Gün Bildirim Kanalları</h4>
+                  <p class="notif-optin-sub">Opsiyonel — İstediğiniz kanalları dilediğiniz zaman açıp kapatabilirsiniz.</p>
+                </div>
+                <div class="prof-plan-inline">
+                  <span class="status-pill" id="prof-plan-badge">Ücretsiz (Free)</span>
+                  <button type="button" class="btn-pro-cta btn-xs" onclick="closeModal('profile-modal');openProUpgradeModal('instant_alerts')">✦ Planlar</button>
+                </div>
               </div>
-              <div class="robot-field">
-                <label>Üyelik &amp; Kota Durumu</label>
-                <div class="robot-input readonly-box" id="prof-plan-badge">Ücretsiz (Free)</div>
+
+              <div class="notif-channels-stack">
+                <div class="notif-channel-card">
+                  <label class="checkbox-row checkbox-row-plain">
+                    <input type="checkbox" id="prof-nc-email-en" onchange="onNotifChannelToggle('prof')">
+                    <span><strong>E-posta Bildirimi</strong> — Yeni PDF-doğrulanmış ilanlar ve son gün hatırlatmaları</span>
+                  </label>
+                  <div class="notif-channel-extra" id="prof-nc-email-wrap">
+                    <label for="prof-nc-email-addr" class="sr-only">Bildirim E-posta Adresi</label>
+                    <input type="email" id="prof-nc-email-addr" class="robot-input" placeholder="bildirim@eposta.com">
+                  </div>
+                </div>
+
+                <div class="notif-channel-card">
+                  <label class="checkbox-row checkbox-row-plain">
+                    <input type="checkbox" id="prof-nc-tg-en" onchange="onNotifChannelToggle('prof')">
+                    <span><strong>Telegram Bot Anlık Uyarı</strong> — Acil kadrolarda gecikmesiz bildirim</span>
+                  </label>
+                  <div class="notif-channel-extra" id="prof-nc-tg-wrap">
+                    <label for="prof-telegram-id" class="sr-only">Telegram Chat ID</label>
+                    <input type="text" id="prof-telegram-id" class="robot-input" placeholder="Telegram Chat ID (örn: 123456789)">
+                    <div class="notif-helper-line"><code>@kamupersonelrehberi_bot</code> başlatıp aldığınız Chat ID'yi girin.</div>
+                  </div>
+                </div>
+
+                <div class="notif-channel-card">
+                  <label class="checkbox-row checkbox-row-plain">
+                    <input type="checkbox" id="prof-nc-push-en" onchange="handleWebPushToggle(this, 'prof')">
+                    <span><strong>Tarayıcı Bildirimi (Web Push)</strong> — Site açıkken veya son gün yaklaştığında anlık uyarı</span>
+                  </label>
+                </div>
               </div>
-            </div>
-            <div class="checkbox-stack" style="margin-top:8px;">
-              <label class="checkbox-row"><input type="checkbox" id="prof-notif-high"> <span>Yüksek eşleşmeli yeni ilan bildirimi</span></label>
-              <label class="checkbox-row"><input type="checkbox" id="prof-notif-weekly"> <span>Haftalık atama &amp; fırsat özeti</span></label>
-              <label class="checkbox-row"><input type="checkbox" id="prof-notif-expiry"> <span>KPSS 2 yıllık süre bitimi hatırlatıcısı</span></label>
+
+              <div class="field-mini-kicker" style="margin-top:10px;margin-bottom:6px;">BİLDİRİM TETİKLEYİCİLERİ</div>
+              <div class="notif-triggers-grid">
+                <label class="checkbox-row checkbox-row-compact"><input type="checkbox" id="prof-nc-trig-new"> <span>Yeni PDF-doğrulanmış uyumlu ilan</span></label>
+                <label class="checkbox-row checkbox-row-compact"><input type="checkbox" id="prof-nc-trig-3d"> <span>Son 3 gün &amp; son gün uyarısı</span></label>
+                <label class="checkbox-row checkbox-row-compact"><input type="checkbox" id="prof-nc-trig-exp"> <span>Başvurduğum ilanın son günü dolunca</span></label>
+              </div>
             </div>
             <div class="profile-utility-row">
               <span>Davet Kodun: <strong id="prof-ref-code">-</strong></span>
@@ -957,7 +1043,7 @@
       <div class="portal-modal-body">
         <div class="strategy-band-bar" id="strategy-band-summary" aria-live="polite"></div>
         <div class="auth-tabs auth-tabs-3" role="tablist">
-          <button type="button" class="auth-tab-btn active" id="sl-tab-list" role="tab" aria-selected="true" onclick="switchShortlistTab('list')">Sıralı Liste (<span id="sl-tab-list-cnt">0</span>/30)</button>
+          <button type="button" class="auth-tab-btn active" id="sl-tab-list" role="tab" aria-selected="true" onclick="switchShortlistTab('list')">Sıralı Liste (<span id="sl-tab-list-cnt">0</span>/<span id="sl-tab-list-max">30</span>)</button>
           <button type="button" class="auth-tab-btn" id="sl-tab-audit" role="tab" aria-selected="false" onclick="switchShortlistTab('audit')">Strateji &amp; Denetim (<span id="sl-tab-audit-cnt">0</span>)</button>
           <button type="button" class="auth-tab-btn" id="sl-tab-compare" role="tab" aria-selected="false" onclick="switchShortlistTab('compare')">Karşılaştır (<span id="sl-tab-cmp-cnt">0</span>/3)</button>
         </div>
@@ -1048,6 +1134,46 @@
     </div>
   </div>
 
+  <!-- MODAL 7: PRO / VIP ÜYELİK & FİYATLANDIRMA (v4.0) -->
+  <div class="portal-modal-backdrop" id="pro-upgrade-modal" role="dialog" aria-modal="true" aria-labelledby="pro-modal-title" onclick="onBackdropClose(event, 'pro-upgrade-modal')">
+    <div class="portal-modal-dialog pricing-modal-dialog">
+      <div class="portal-modal-head pricing-modal-head">
+        <div>
+          <div class="pricing-kicker-row">
+            <span class="robot-kicker">ATAMA &amp; KARİYER ROBOTU • ÜYELİK PLANLARI</span>
+            <span class="pro-blur-preview-tag" id="pro-modal-preview-pill" style="display:none;">PATRON ÖNİZLEME</span>
+          </div>
+          <h2 id="pro-modal-title" class="modal-h2">Tüm PDF Kadro Analizlerini &amp; Anlık Uyarıları Açın</h2>
+          <p id="pro-modal-context-sub" class="pricing-context-sub">Aktif atama ve 4/B dönemlerinde hiçbir uygun kadroyu ve son başvuru tarihini kaçırmayın.</p>
+        </div>
+        <button type="button" onclick="closeModal('pro-upgrade-modal')" class="modal-close-btn" aria-label="Pencereyi Kapat">&times;</button>
+      </div>
+      <div class="portal-modal-body pricing-modal-body">
+        <div class="pricing-toggle-wrap">
+          <div class="pricing-period-toggle" role="tablist" aria-label="Faturalandırma Dönemi">
+            <button type="button" class="pricing-period-btn" id="pricing-period-monthly" role="tab" aria-selected="false" onclick="setPricingPeriod('monthly')">Aylık</button>
+            <button type="button" class="pricing-period-btn active" id="pricing-period-term" role="tab" aria-selected="true" onclick="setPricingPeriod('term')">
+              <span>Tercih Dönemi</span>
+              <span class="pricing-save-pill">Avantajlı</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="pricing-grid-3" id="pro-pricing-grid"></div>
+
+        <div class="pricing-trust-strip" role="note">
+          <span>✓ ÖSYM 2026 &amp; Resmî PDF Doğrulamalı</span>
+          <span>✓ KVKK Uyumlu</span>
+          <span>✓ Tek Tıkla İptal</span>
+          <span>✓ Tekil .ics &amp; 4/A–4/B–4/D Rehberi Her Zaman Ücretsiz</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MOBİL BİLDİRİM ÇEKMECESİ ARKA PLANI -->
+  <div class="notif-backdrop" id="notif-backdrop" onclick="closeNotifDrawer()" aria-hidden="true"></div>
+
   <!-- YAZDIRMA / PDF ÖZEL YÖNETİCİ KARİYER DOSYASI (SADECE @media print'TE GÖRÜNÜR) -->
   <section id="robot-print-report" class="print-dossier" aria-hidden="true"></section>
 
@@ -1111,10 +1237,10 @@
   </script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
-  <script src="/assets/js/firebase_client.js?v=5.0.0"></script>
-  <script src="/assets/js/career_entitlements.js?v=5.0.0"></script>
-  <script src="/assets/js/career_engine.js?v=5.0.0"></script>
-  <script src="/assets/js/calendar_export.js?v=5.0.0"></script>
-  <script src="/assets/js/career_robot_app.js?v=5.0.0"></script>
+  <script src="/assets/js/firebase_client.js?v=6.0.0"></script>
+  <script src="/assets/js/career_entitlements.js?v=6.0.0"></script>
+  <script src="/assets/js/career_engine.js?v=6.0.0"></script>
+  <script src="/assets/js/calendar_export.js?v=6.0.0"></script>
+  <script src="/assets/js/career_robot_app.js?v=6.0.0"></script>
 </body>
 </html>

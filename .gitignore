@@ -18,6 +18,8 @@ __pycache__/
 # Veritabanı ve Yerel Veriler
 data/*
 !data/.gitkeep
+!data/pdf_positions_cache.json
+!data/career_alerts_sent.json
 data/*.db
 data/*.sqlite
 data/*.sqlite3

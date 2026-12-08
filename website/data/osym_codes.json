@@ -1,8 +1,8 @@
 {
   "meta": {
     "version": "2.0",
-    "generated_at": "2026-12-08T18:33:01.616271+00:00",
-    "total": 122
+    "generated_at": "2026-12-08T22:42:04.026848+00:00",
+    "total": 213
   },
   "codes": [
     {
@@ -22,6 +22,21 @@
       ],
       "exclude_keywords": [],
       "description": "Tüm lise mezunlarının başvurabileceği genel ortaöğretim nitelik kodu.",
+      "acquire_time_weeks": 0,
+      "acquire_source": ""
+    },
+    {
+      "code": "2003",
+      "category": "mezuniyet",
+      "education_level": "ortaogretim",
+      "title": "Adalet alanı mezunu olmak (Lise)",
+      "keywords": [
+        "adalet alani",
+        "adalet meslek lisesi",
+        "zabit katipligi alani"
+      ],
+      "exclude_keywords": [],
+      "description": "Mesleki ve Teknik Anadolu Liseleri Adalet alanı.",
       "acquire_time_weeks": 0,
       "acquire_source": ""
     },
@@ -74,6 +89,37 @@
       "acquire_source": ""
     },
     {
+      "code": "2013",
+      "category": "mezuniyet",
+      "education_level": "ortaogretim",
+      "title": "Denizcilik / Gemi Yapımı alanı mezunu olmak (Lise)",
+      "keywords": [
+        "denizcilik alani",
+        "gemi yapimi",
+        "gemi yonetimi lise"
+      ],
+      "exclude_keywords": [],
+      "description": "Ortaöğretim Denizcilik ve Gemi Yapımı alanları.",
+      "acquire_time_weeks": 0,
+      "acquire_source": ""
+    },
+    {
+      "code": "2017",
+      "category": "mezuniyet",
+      "education_level": "ortaogretim",
+      "title": "Tekstil Teknolojisi / Moda Tasarım / El Sanatları alanı (Lise)",
+      "keywords": [
+        "tekstil teknolojisi",
+        "moda tasarim teknolojileri",
+        "el sanatlari teknolojisi",
+        "giyim uretim teknolojisi"
+      ],
+      "exclude_keywords": [],
+      "description": "Ortaöğretim Tekstil, Moda Tasarım ve El Sanatları alanları.",
+      "acquire_time_weeks": 0,
+      "acquire_source": ""
+    },
+    {
       "code": "2023",
       "category": "mezuniyet",
       "education_level": "ortaogretim",
@@ -121,6 +167,36 @@
       "acquire_source": ""
     },
     {
+      "code": "2031",
+      "category": "mezuniyet",
+      "education_level": "ortaogretim",
+      "title": "Grafik ve Fotoğraf / Gazetecilik / Radyo-Televizyon alanı (Lise)",
+      "keywords": [
+        "grafik ve fotograf",
+        "gazetecilik alani",
+        "radyo televizyon alani"
+      ],
+      "exclude_keywords": [],
+      "description": "Ortaöğretim Grafik-Fotoğraf, Gazetecilik ve Radyo-Televizyon alanları.",
+      "acquire_time_weeks": 0,
+      "acquire_source": ""
+    },
+    {
+      "code": "2033",
+      "category": "mezuniyet",
+      "education_level": "ortaogretim",
+      "title": "Konaklama ve Seyahat Hizmetleri / Turizm alanı (Lise)",
+      "keywords": [
+        "konaklama ve seyahat",
+        "turizm otelcilik lisesi",
+        "guzellik ve sac bakim"
+      ],
+      "exclude_keywords": [],
+      "description": "Ortaöğretim Konaklama ve Seyahat Hizmetleri alanı.",
+      "acquire_time_weeks": 0,
+      "acquire_source": ""
+    },
+    {
       "code": "2035",
       "category": "mezuniyet",
       "education_level": "ortaogretim",
@@ -151,6 +227,34 @@
       ],
       "exclude_keywords": [],
       "description": "Sağlık Meslek Lisesi Hemşirelik veya Sağlık Bakım Teknisyenliği.",
+      "acquire_time_weeks": 0,
+      "acquire_source": ""
+    },
+    {
+      "code": "2043",
+      "category": "mezuniyet",
+      "education_level": "ortaogretim",
+      "title": "Halkla İlişkiler ve Organizasyon / Pazarlama ve Perakende (Lise)",
+      "keywords": [
+        "halkla iliskiler ve organizasyon",
+        "pazarlama ve perakende"
+      ],
+      "exclude_keywords": [],
+      "description": "Ortaöğretim Halkla İlişkiler ve Pazarlama-Perakende alanları.",
+      "acquire_time_weeks": 0,
+      "acquire_source": ""
+    },
+    {
+      "code": "2045",
+      "category": "mezuniyet",
+      "education_level": "ortaogretim",
+      "title": "İtfaiyecilik ve Yangın Güvenliği alanı mezunu olmak (Lise)",
+      "keywords": [
+        "itfaiyecilik ve yangin guvenligi",
+        "yangin guvenligi alani"
+      ],
+      "exclude_keywords": [],
+      "description": "Ortaöğretim İtfaiyecilik ve Yangın Güvenliği alanı.",
       "acquire_time_weeks": 0,
       "acquire_source": ""
     },
@@ -236,6 +340,21 @@
       "acquire_source": ""
     },
     {
+      "code": "2069",
+      "category": "mezuniyet",
+      "education_level": "ortaogretim",
+      "title": "Matbaa Teknolojisi / Plastik Teknolojisi / Seramik ve Cam (Lise)",
+      "keywords": [
+        "matbaa teknolojisi",
+        "plastik teknolojisi",
+        "seramik ve cam teknolojisi"
+      ],
+      "exclude_keywords": [],
+      "description": "Ortaöğretim Matbaa, Plastik ve Seramik-Cam Teknolojisi alanları.",
+      "acquire_time_weeks": 0,
+      "acquire_source": ""
+    },
+    {
       "code": "2071",
       "category": "mezuniyet",
       "education_level": "ortaogretim",
@@ -304,6 +423,21 @@
       "acquire_source": ""
     },
     {
+      "code": "2099",
+      "category": "mezuniyet",
+      "education_level": "ortaogretim",
+      "title": "Uçak Bakım / Havacılık alanı mezunu olmak (Lise)",
+      "keywords": [
+        "ucak bakim alani",
+        "ucak bakim teknolojisi",
+        "havacilik lisesi"
+      ],
+      "exclude_keywords": [],
+      "description": "Ortaöğretim Uçak Bakım ve Havacılık alanları.",
+      "acquire_time_weeks": 0,
+      "acquire_source": ""
+    },
+    {
       "code": "2105",
       "category": "mezuniyet",
       "education_level": "ortaogretim",
@@ -315,6 +449,20 @@
       ],
       "exclude_keywords": [],
       "description": "Ortaöğretim Ulaştırma ve Raylı Sistemler alanları.",
+      "acquire_time_weeks": 0,
+      "acquire_source": ""
+    },
+    {
+      "code": "2111",
+      "category": "mezuniyet",
+      "education_level": "ortaogretim",
+      "title": "Yenilenebilir Enerji Teknolojileri alanı mezunu olmak (Lise)",
+      "keywords": [
+        "yenilenebilir enerji teknolojileri",
+        "yenilenebilir enerji alani"
+      ],
+      "exclude_keywords": [],
+      "description": "Ortaöğretim Yenilenebilir Enerji Teknolojileri alanı.",
       "acquire_time_weeks": 0,
       "acquire_source": ""
     },
@@ -392,7 +540,6 @@
       "title": "Ağız ve Diş Sağlığı önlisans programından mezun olmak",
       "keywords": [
         "agiz ve dis sagligi",
-        "dis protez",
         "agiz dis sagligi"
       ],
       "exclude_keywords": [],
@@ -431,6 +578,34 @@
       "acquire_source": ""
     },
     {
+      "code": "3013",
+      "category": "mezuniyet",
+      "education_level": "onlisans",
+      "title": "Ameliyathane Hizmetleri önlisans programından mezun olmak",
+      "keywords": [
+        "ameliyathane hizmetleri",
+        "ameliyathane teknikeri"
+      ],
+      "exclude_keywords": [],
+      "description": "Ön Lisans Ameliyathane Hizmetleri programı.",
+      "acquire_time_weeks": 0,
+      "acquire_source": ""
+    },
+    {
+      "code": "3015",
+      "category": "mezuniyet",
+      "education_level": "onlisans",
+      "title": "Elektronörofizyoloji / Perfüzyon Teknikleri önlisans mezunu",
+      "keywords": [
+        "elektronorofizyoloji",
+        "perfuzyon teknikleri"
+      ],
+      "exclude_keywords": [],
+      "description": "Ön Lisans Elektronörofizyoloji ve Perfüzyon Teknikleri programları.",
+      "acquire_time_weeks": 0,
+      "acquire_source": ""
+    },
+    {
       "code": "3017",
       "category": "mezuniyet",
       "education_level": "onlisans",
@@ -443,6 +618,20 @@
       ],
       "exclude_keywords": [],
       "description": "Ön Lisans Tıbbi Görüntüleme / Radyoloji programı.",
+      "acquire_time_weeks": 0,
+      "acquire_source": ""
+    },
+    {
+      "code": "3019",
+      "category": "mezuniyet",
+      "education_level": "onlisans",
+      "title": "Radyoterapi önlisans programından mezun olmak",
+      "keywords": [
+        "radyoterapi",
+        "radyoterapi teknikeri"
+      ],
+      "exclude_keywords": [],
+      "description": "Ön Lisans Radyoterapi programı.",
       "acquire_time_weeks": 0,
       "acquire_source": ""
     },
@@ -477,6 +666,20 @@
       "acquire_source": ""
     },
     {
+      "code": "3025",
+      "category": "mezuniyet",
+      "education_level": "onlisans",
+      "title": "Diş Protez Teknolojisi önlisans programından mezun olmak",
+      "keywords": [
+        "dis protez teknolojisi",
+        "dis protez"
+      ],
+      "exclude_keywords": [],
+      "description": "Ön Lisans Diş Protez Teknolojisi programı.",
+      "acquire_time_weeks": 0,
+      "acquire_source": ""
+    },
+    {
       "code": "3027",
       "category": "mezuniyet",
       "education_level": "onlisans",
@@ -487,6 +690,50 @@
       ],
       "exclude_keywords": [],
       "description": "Ön Lisans Fizyoterapi programı.",
+      "acquire_time_weeks": 0,
+      "acquire_source": ""
+    },
+    {
+      "code": "3029",
+      "category": "mezuniyet",
+      "education_level": "onlisans",
+      "title": "Ortopedik Protez ve Ortez önlisans programından mezun olmak",
+      "keywords": [
+        "ortopedik protez",
+        "protez ve ortez"
+      ],
+      "exclude_keywords": [],
+      "description": "Ön Lisans Ortopedik Protez ve Ortez programı.",
+      "acquire_time_weeks": 0,
+      "acquire_source": ""
+    },
+    {
+      "code": "3031",
+      "category": "mezuniyet",
+      "education_level": "onlisans",
+      "title": "Podoloji / Evde Hasta Bakımı önlisans mezunu olmak",
+      "keywords": [
+        "podoloji",
+        "evde hasta bakimi",
+        "hasta bakimi onlisans"
+      ],
+      "exclude_keywords": [],
+      "description": "Ön Lisans Podoloji ve Evde Hasta Bakımı programları.",
+      "acquire_time_weeks": 0,
+      "acquire_source": ""
+    },
+    {
+      "code": "3033",
+      "category": "mezuniyet",
+      "education_level": "onlisans",
+      "title": "Çevre Sağlığı / Çevre Koruma ve Kontrol önlisans mezunu",
+      "keywords": [
+        "cevre sagligi",
+        "cevre koruma ve kontrol",
+        "cevre temizligi ve denetimi"
+      ],
+      "exclude_keywords": [],
+      "description": "Ön Lisans Çevre Sağlığı ve Çevre Koruma-Kontrol programları.",
       "acquire_time_weeks": 0,
       "acquire_source": ""
     },
@@ -519,6 +766,20 @@
       "acquire_source": ""
     },
     {
+      "code": "3041",
+      "category": "mezuniyet",
+      "education_level": "onlisans",
+      "title": "Nükleer Tıp Teknikleri önlisans programından mezun olmak",
+      "keywords": [
+        "nukleer tip teknikleri",
+        "nukleer tip"
+      ],
+      "exclude_keywords": [],
+      "description": "Ön Lisans Nükleer Tıp Teknikleri programı.",
+      "acquire_time_weeks": 0,
+      "acquire_source": ""
+    },
+    {
       "code": "3047",
       "category": "mezuniyet",
       "education_level": "onlisans",
@@ -531,6 +792,21 @@
       ],
       "exclude_keywords": [],
       "description": "Ön Lisans Tıbbi Laboratuvar ve Patoloji Teknikleri.",
+      "acquire_time_weeks": 0,
+      "acquire_source": ""
+    },
+    {
+      "code": "3051",
+      "category": "mezuniyet",
+      "education_level": "onlisans",
+      "title": "Sağlık Kurumları İşletmeciliği / Tıbbi Tanıtım ve Pazarlama",
+      "keywords": [
+        "saglik kurumlari isletmeciligi",
+        "tibbi tanitim ve pazarlama",
+        "saglik yonetimi onlisans"
+      ],
+      "exclude_keywords": [],
+      "description": "Ön Lisans Sağlık Kurumları İşletmeciliği ve Tıbbi Tanıtım programları.",
       "acquire_time_weeks": 0,
       "acquire_source": ""
     },
@@ -549,6 +825,21 @@
       "acquire_source": ""
     },
     {
+      "code": "3059",
+      "category": "mezuniyet",
+      "education_level": "onlisans",
+      "title": "Gıda Teknolojisi / Gıda Kalite Kontrolü ve Analizi önlisans",
+      "keywords": [
+        "gida teknolojisi",
+        "gida kalite kontrolu",
+        "gida kalite kontrol"
+      ],
+      "exclude_keywords": [],
+      "description": "Ön Lisans Gıda Teknolojisi ve Kalite Kontrolü programları.",
+      "acquire_time_weeks": 0,
+      "acquire_source": ""
+    },
+    {
       "code": "3063",
       "category": "mezuniyet",
       "education_level": "onlisans",
@@ -562,18 +853,70 @@
       "acquire_source": ""
     },
     {
+      "code": "3067",
+      "category": "mezuniyet",
+      "education_level": "onlisans",
+      "title": "Kültürel Miras ve Turizm / Turist Rehberliği önlisans",
+      "keywords": [
+        "kulturel miras ve turizm",
+        "turist rehberligi"
+      ],
+      "exclude_keywords": [],
+      "description": "Ön Lisans Kültürel Miras ve Turist Rehberliği programları.",
+      "acquire_time_weeks": 0,
+      "acquire_source": ""
+    },
+    {
       "code": "3163",
       "category": "mezuniyet",
       "education_level": "onlisans",
-      "title": "Halkla İlişkiler ve Tanıtım önlisans mezunu olmak",
+      "title": "Uygulamalı İngilizce ve Çevirmenlik / İngilizce Çevirmenlik önlisans",
+      "keywords": [
+        "uygulamali ingilizce",
+        "uygulamali ingilizce ve cevirmenlik",
+        "ingilizce cevirmenlik",
+        "cevirmenlik",
+        "uygulamali ingilizce turkce cevirmenlik",
+        "uygulamali almanca",
+        "uygulamali fransizca",
+        "uygulamali rusca",
+        "uygulamali ispanyolca"
+      ],
+      "exclude_keywords": [],
+      "description": "Ön Lisans Uygulamalı İngilizce ve Çevirmenlik (ÖSYM 3163) ile diğer yabancı dil çevirmenlik programları.",
+      "acquire_time_weeks": 0,
+      "acquire_source": ""
+    },
+    {
+      "code": "3167",
+      "category": "mezuniyet",
+      "education_level": "onlisans",
+      "title": "Halkla İlişkiler ve Tanıtım / Halkla İlişkiler önlisans mezunu",
       "keywords": [
         "halkla iliskiler",
-        "iletisim",
+        "halkla iliskiler ve tanitim",
+        "halkla iliskiler ve reklamcilik",
         "medya ve iletisim",
         "tanitim"
       ],
       "exclude_keywords": [],
-      "description": "Ön Lisans Halkla İlişkiler ve Tanıtım programı.",
+      "description": "Ön Lisans Halkla İlişkiler ve Tanıtım (ÖSYM 3167) programı.",
+      "acquire_time_weeks": 0,
+      "acquire_source": ""
+    },
+    {
+      "code": "3169",
+      "category": "mezuniyet",
+      "education_level": "onlisans",
+      "title": "Basım ve Yayın Teknolojileri / Matbaacılık önlisans mezunu",
+      "keywords": [
+        "basim ve yayin teknolojileri",
+        "basim ve yayin",
+        "basim ve yayincilik",
+        "matbaacilik"
+      ],
+      "exclude_keywords": [],
+      "description": "Ön Lisans Basım ve Yayın Teknolojileri programı.",
       "acquire_time_weeks": 0,
       "acquire_source": ""
     },
@@ -585,12 +928,27 @@
       "keywords": [
         "muhasebe",
         "muhasebe ve vergi",
-        "maliye",
-        "bankacilik",
-        "sigortacilik"
+        "bilgisayarli muhasebe",
+        "vergi uygulamalari"
       ],
       "exclude_keywords": [],
-      "description": "Ön Lisans Muhasebe, Vergi, Maliye, Bankacılık ve Sigortacılık.",
+      "description": "Ön Lisans Muhasebe ve Vergi Uygulamaları (ÖSYM 3173) programı.",
+      "acquire_time_weeks": 0,
+      "acquire_source": ""
+    },
+    {
+      "code": "3175",
+      "category": "mezuniyet",
+      "education_level": "onlisans",
+      "title": "Dış Ticaret / Uluslararası Ticaret önlisans mezunu olmak",
+      "keywords": [
+        "dis ticaret",
+        "uluslararasi ticaret",
+        "dis ticaret ve avrupa",
+        "gumruk isletme onlisans"
+      ],
+      "exclude_keywords": [],
+      "description": "Ön Lisans Dış Ticaret ve Uluslararası Ticaret (ÖSYM 3175) programları.",
       "acquire_time_weeks": 0,
       "acquire_source": ""
     },
@@ -611,18 +969,136 @@
       "acquire_source": ""
     },
     {
+      "code": "3183",
+      "category": "mezuniyet",
+      "education_level": "onlisans",
+      "title": "Bankacılık ve Sigortacılık önlisans mezunu olmak",
+      "keywords": [
+        "bankacilik ve sigortacilik",
+        "bankacilik",
+        "sigortacilik",
+        "menkul kiymetler ve sermaye piyasasi"
+      ],
+      "exclude_keywords": [],
+      "description": "Ön Lisans Bankacılık ve Sigortacılık (ÖSYM 3183) programı.",
+      "acquire_time_weeks": 0,
+      "acquire_source": ""
+    },
+    {
+      "code": "3185",
+      "category": "mezuniyet",
+      "education_level": "onlisans",
+      "title": "Çağrı Merkezi Hizmetleri önlisans mezunu olmak",
+      "keywords": [
+        "cagri merkezi hizmetleri",
+        "cagri merkezi"
+      ],
+      "exclude_keywords": [],
+      "description": "Ön Lisans Çağrı Merkezi Hizmetleri programı.",
+      "acquire_time_weeks": 0,
+      "acquire_source": ""
+    },
+    {
+      "code": "3189",
+      "category": "mezuniyet",
+      "education_level": "onlisans",
+      "title": "Kooperatifçilik / Tarımsal İşletmecilik önlisans mezunu",
+      "keywords": [
+        "kooperatifcilik",
+        "tarimsal isletmecilik"
+      ],
+      "exclude_keywords": [],
+      "description": "Ön Lisans Kooperatifçilik ve Tarımsal İşletmecilik programları.",
+      "acquire_time_weeks": 0,
+      "acquire_source": ""
+    },
+    {
+      "code": "3191",
+      "category": "mezuniyet",
+      "education_level": "onlisans",
+      "title": "İnsan Kaynakları Yönetimi önlisans mezunu olmak",
+      "keywords": [
+        "insan kaynaklari yonetimi",
+        "insan kaynaklari onlisans"
+      ],
+      "exclude_keywords": [],
+      "description": "Ön Lisans İnsan Kaynakları Yönetimi programı.",
+      "acquire_time_weeks": 0,
+      "acquire_source": ""
+    },
+    {
+      "code": "3207",
+      "category": "mezuniyet",
+      "education_level": "onlisans",
+      "title": "Mahalli İdareler / Yerel Yönetimler önlisans mezunu olmak",
+      "keywords": [
+        "mahalli idareler",
+        "mahalli idareler zabita",
+        "yerel yonetimler",
+        "yerel yonetim"
+      ],
+      "exclude_keywords": [],
+      "description": "Ön Lisans Mahalli İdareler / Mahalli İdareler (Zabıta) ve Yerel Yönetimler (ÖSYM 3207) programları.",
+      "acquire_time_weeks": 0,
+      "acquire_source": ""
+    },
+    {
+      "code": "3209",
+      "category": "mezuniyet",
+      "education_level": "onlisans",
+      "title": "Maliye önlisans programından mezun olmak",
+      "keywords": [
+        "maliye",
+        "kamu maliyesi"
+      ],
+      "exclude_keywords": [
+        "hazine ve maliye bakanligi"
+      ],
+      "description": "Ön Lisans Maliye (ÖSYM 3209) programı.",
+      "acquire_time_weeks": 0,
+      "acquire_source": ""
+    },
+    {
+      "code": "3213",
+      "category": "mezuniyet",
+      "education_level": "onlisans",
+      "title": "Fotoğrafçılık ve Kameramanlık önlisans mezunu olmak",
+      "keywords": [
+        "fotografcilik ve kameramanlik",
+        "fotografcilik",
+        "kameramanlik"
+      ],
+      "exclude_keywords": [],
+      "description": "Ön Lisans Fotoğrafçılık ve Kameramanlık programı.",
+      "acquire_time_weeks": 0,
+      "acquire_source": ""
+    },
+    {
+      "code": "3217",
+      "category": "mezuniyet",
+      "education_level": "onlisans",
+      "title": "Pazarlama / Perakende Satış ve Mağaza Yönetimi önlisans",
+      "keywords": [
+        "pazarlama",
+        "perakende satis",
+        "magaza yonetimi",
+        "marka iletisimi"
+      ],
+      "exclude_keywords": [],
+      "description": "Ön Lisans Pazarlama ve Perakende Satış programları.",
+      "acquire_time_weeks": 0,
+      "acquire_source": ""
+    },
+    {
       "code": "3225",
       "category": "mezuniyet",
       "education_level": "onlisans",
-      "title": "İşletme Yönetimi / Yerel Yönetimler önlisans mezunu",
+      "title": "İşletme Yönetimi önlisans programından mezun olmak",
       "keywords": [
         "isletme yonetimi",
         "isletme",
-        "yerel yonetimler",
-        "kamu yonetimi",
-        "kooperatifcilik",
-        "dis ticaret",
-        "pazarlama"
+        "isletmecilik",
+        "kamu yonetimi onlisans"
       ],
       "exclude_keywords": [
         "komur isletmeleri",
@@ -630,9 +1106,61 @@
         "tarim isletmeleri",
         "hava meydanlari isletmesi",
         "bilgisayar isletmeni",
-        "kontrol isletmeni"
+        "kontrol isletmeni",
+        "otel isletmeciligi",
+        "liman isletmeciligi",
+        "havacilik isletmeciligi",
+        "saglik kurumlari isletmeciligi"
       ],
-      "description": "Ön Lisans İşletme Yönetimi ve Yerel Yönetimler programları.",
+      "description": "Ön Lisans İşletme Yönetimi ve İşletmecilik programları.",
+      "acquire_time_weeks": 0,
+      "acquire_source": ""
+    },
+    {
+      "code": "3229",
+      "category": "mezuniyet",
+      "education_level": "onlisans",
+      "title": "Sivil Havacılık Kabin Hizmetleri / Sivil Hava Ulaştırma İşletmeciliği",
+      "keywords": [
+        "sivil havacilik kabin hizmetleri",
+        "sivil hava ulastirma isletmeciligi",
+        "kabin hizmetleri",
+        "hava trafik",
+        "sivil havacilik"
+      ],
+      "exclude_keywords": [],
+      "description": "Ön Lisans Sivil Havacılık Kabin Hizmetleri ve Sivil Hava Ulaştırma İşletmeciliği programları.",
+      "acquire_time_weeks": 0,
+      "acquire_source": ""
+    },
+    {
+      "code": "3233",
+      "category": "mezuniyet",
+      "education_level": "onlisans",
+      "title": "Turizm ve Otel İşletmeciliği / Turizm ve Seyahat Hizmetleri önlisans",
+      "keywords": [
+        "turizm ve otel isletmeciligi",
+        "turizm ve otel",
+        "turizm ve seyahat hizmetleri",
+        "otel isletmeciligi"
+      ],
+      "exclude_keywords": [],
+      "description": "Ön Lisans Turizm ve Otel İşletmeciliği ile Turizm ve Seyahat Hizmetleri programları.",
+      "acquire_time_weeks": 0,
+      "acquire_source": ""
+    },
+    {
+      "code": "3241",
+      "category": "mezuniyet",
+      "education_level": "onlisans",
+      "title": "Grafik Tasarımı / Görsel İletişim önlisans mezunu olmak",
+      "keywords": [
+        "grafik tasarimi",
+        "grafik tasarim",
+        "gorsel iletisim onlisans"
+      ],
+      "exclude_keywords": [],
+      "description": "Ön Lisans Grafik Tasarımı programı.",
       "acquire_time_weeks": 0,
       "acquire_source": ""
     },
@@ -659,6 +1187,94 @@
       "acquire_source": ""
     },
     {
+      "code": "3251",
+      "category": "mezuniyet",
+      "education_level": "onlisans",
+      "title": "Emlak Yönetimi / Emlak ve Emlak Yönetimi önlisans mezunu",
+      "keywords": [
+        "emlak yonetimi",
+        "emlak ve emlak yonetimi",
+        "gayrimenkul yonetimi"
+      ],
+      "exclude_keywords": [],
+      "description": "Ön Lisans Emlak Yönetimi ve Emlak-Gayrimenkul programları.",
+      "acquire_time_weeks": 0,
+      "acquire_source": ""
+    },
+    {
+      "code": "3255",
+      "category": "mezuniyet",
+      "education_level": "onlisans",
+      "title": "Radyo ve Televizyon Programcılığı önlisans mezunu olmak",
+      "keywords": [
+        "radyo ve televizyon programciligi",
+        "radyo televizyon programciligi"
+      ],
+      "exclude_keywords": [],
+      "description": "Ön Lisans Radyo ve Televizyon Programcılığı programı.",
+      "acquire_time_weeks": 0,
+      "acquire_source": ""
+    },
+    {
+      "code": "3267",
+      "category": "mezuniyet",
+      "education_level": "onlisans",
+      "title": "Spor Yönetimi önlisans programından mezun olmak",
+      "keywords": [
+        "spor yonetimi"
+      ],
+      "exclude_keywords": [],
+      "description": "Ön Lisans Spor Yönetimi programı.",
+      "acquire_time_weeks": 0,
+      "acquire_source": ""
+    },
+    {
+      "code": "3279",
+      "category": "mezuniyet",
+      "education_level": "onlisans",
+      "title": "Kimya Teknolojisi önlisans programından mezun olmak",
+      "keywords": [
+        "kimya teknolojisi",
+        "boya teknolojisi",
+        "kimya onlisans"
+      ],
+      "exclude_keywords": [],
+      "description": "Ön Lisans Kimya Teknolojisi programı.",
+      "acquire_time_weeks": 0,
+      "acquire_source": ""
+    },
+    {
+      "code": "3283",
+      "category": "mezuniyet",
+      "education_level": "onlisans",
+      "title": "Biyomedikal Cihaz Teknolojisi önlisans mezunu olmak",
+      "keywords": [
+        "biyomedikal cihaz teknolojisi",
+        "biyomedikal cihaz",
+        "biyomedikal teknikeri"
+      ],
+      "exclude_keywords": [],
+      "description": "Ön Lisans Biyomedikal Cihaz Teknolojisi programı.",
+      "acquire_time_weeks": 0,
+      "acquire_source": ""
+    },
+    {
+      "code": "3291",
+      "category": "mezuniyet",
+      "education_level": "onlisans",
+      "title": "Deniz ve Liman İşletmeciliği / Deniz Ulaştırma ve İşletme önlisans",
+      "keywords": [
+        "deniz ve liman isletmeciligi",
+        "deniz ulastirma ve isletme",
+        "liman isletmeciligi",
+        "yat kaptanligi"
+      ],
+      "exclude_keywords": [],
+      "description": "Ön Lisans Deniz ve Liman İşletmeciliği ile Deniz Ulaştırma programları.",
+      "acquire_time_weeks": 0,
+      "acquire_source": ""
+    },
+    {
       "code": "3293",
       "category": "mezuniyet",
       "education_level": "onlisans",
@@ -667,12 +1283,72 @@
         "elektrik",
         "elektronik",
         "elektronik teknolojisi",
-        "elektrik enerjisi",
-        "mekatronik",
-        "biyomedikal"
+        "elektrik enerjisi"
       ],
       "exclude_keywords": [],
-      "description": "Ön Lisans Elektrik, Elektronik ve Mekatronik programları.",
+      "description": "Ön Lisans Elektrik ve Elektronik Teknolojisi programları.",
+      "acquire_time_weeks": 0,
+      "acquire_source": ""
+    },
+    {
+      "code": "3297",
+      "category": "mezuniyet",
+      "education_level": "onlisans",
+      "title": "Elektronik Haberleşme Teknolojisi / Telekomünikasyon önlisans",
+      "keywords": [
+        "elektronik haberlesme teknolojisi",
+        "haberlesme teknolojisi",
+        "telekomunikasyon"
+      ],
+      "exclude_keywords": [],
+      "description": "Ön Lisans Elektronik Haberleşme ve Telekomünikasyon programları.",
+      "acquire_time_weeks": 0,
+      "acquire_source": ""
+    },
+    {
+      "code": "3303",
+      "category": "mezuniyet",
+      "education_level": "onlisans",
+      "title": "Kontrol ve Otomasyon Teknolojisi / Mekatronik önlisans",
+      "keywords": [
+        "kontrol ve otomasyon teknolojisi",
+        "kontrol ve otomasyon",
+        "mekatronik",
+        "endustriyel otomasyon"
+      ],
+      "exclude_keywords": [],
+      "description": "Ön Lisans Kontrol-Otomasyon Teknolojisi ve Mekatronik programları.",
+      "acquire_time_weeks": 0,
+      "acquire_source": ""
+    },
+    {
+      "code": "3307",
+      "category": "mezuniyet",
+      "education_level": "onlisans",
+      "title": "Enerji Tesisleri İşletmeciliği / Alternatif Enerji Kaynakları önlisans",
+      "keywords": [
+        "enerji tesisleri isletmeciligi",
+        "alternatif enerji kaynaklari",
+        "dogalgaz ve tesisati teknolojisi",
+        "nukleer teknoloji"
+      ],
+      "exclude_keywords": [],
+      "description": "Ön Lisans Enerji Tesisleri İşletmeciliği ve Alternatif Enerji Kaynakları programları.",
+      "acquire_time_weeks": 0,
+      "acquire_source": ""
+    },
+    {
+      "code": "3311",
+      "category": "mezuniyet",
+      "education_level": "onlisans",
+      "title": "Otomotiv Teknolojisi / İş Makineleri Operatörlüğü önlisans",
+      "keywords": [
+        "otomotiv teknolojisi",
+        "is makineleri operatorlugu",
+        "otobuz kaptanligi"
+      ],
+      "exclude_keywords": [],
+      "description": "Ön Lisans Otomotiv Teknolojisi ve İş Makineleri Operatörlüğü programları.",
       "acquire_time_weeks": 0,
       "acquire_source": ""
     },
@@ -686,11 +1362,41 @@
         "makina",
         "iklimlendirme",
         "sogutma",
-        "otomotiv",
-        "kaynak teknolojisi"
+        "makine resim ve konstruksiyon"
       ],
       "exclude_keywords": [],
-      "description": "Ön Lisans Makine, Otomotiv ve İklimlendirme Teknolojisi.",
+      "description": "Ön Lisans Makine ve İklimlendirme-Soğutma Teknolojisi programları.",
+      "acquire_time_weeks": 0,
+      "acquire_source": ""
+    },
+    {
+      "code": "3323",
+      "category": "mezuniyet",
+      "education_level": "onlisans",
+      "title": "Metalurji / Kaynak Teknolojisi / Döküm önlisans mezunu",
+      "keywords": [
+        "metalurji",
+        "kaynak teknolojisi",
+        "dokum teknolojisi",
+        "tahribatsiz muayene"
+      ],
+      "exclude_keywords": [],
+      "description": "Ön Lisans Metalurji, Kaynak Teknolojisi ve Döküm programları.",
+      "acquire_time_weeks": 0,
+      "acquire_source": ""
+    },
+    {
+      "code": "3327",
+      "category": "mezuniyet",
+      "education_level": "onlisans",
+      "title": "Harita ve Kadastro önlisans programından mezun olmak",
+      "keywords": [
+        "harita ve kadastro",
+        "harita kadastro",
+        "harita teknikeri"
+      ],
+      "exclude_keywords": [],
+      "description": "Ön Lisans Harita ve Kadastro (ÖSYM 3327) programı.",
       "acquire_time_weeks": 0,
       "acquire_source": ""
     },
@@ -703,12 +1409,85 @@
         "insaat",
         "insaat teknolojisi",
         "yapi denetimi",
-        "mimari restorasyon",
-        "harita ve kadastro",
-        "harita"
+        "yapi yalitim teknolojisi"
       ],
       "exclude_keywords": [],
-      "description": "Ön Lisans İnşaat Teknolojisi, Yapı Denetimi ve Harita-Kadastro.",
+      "description": "Ön Lisans İnşaat Teknolojisi ve Yapı Denetimi programları.",
+      "acquire_time_weeks": 0,
+      "acquire_source": ""
+    },
+    {
+      "code": "3335",
+      "category": "mezuniyet",
+      "education_level": "onlisans",
+      "title": "Mimari Restorasyon / İç Mekan Tasarımı önlisans mezunu",
+      "keywords": [
+        "mimari restorasyon",
+        "ic mekan tasarimi",
+        "mimari dekoratif sanatlar"
+      ],
+      "exclude_keywords": [],
+      "description": "Ön Lisans Mimari Restorasyon ve İç Mekan Tasarımı programları.",
+      "acquire_time_weeks": 0,
+      "acquire_source": ""
+    },
+    {
+      "code": "3341",
+      "category": "mezuniyet",
+      "education_level": "onlisans",
+      "title": "Ormancılık ve Orman Ürünleri / Avcılık ve Yaban Hayatı önlisans",
+      "keywords": [
+        "ormancilik",
+        "ormancilik ve orman urunleri",
+        "avcilik ve yaban hayati",
+        "fidan yetistiriciligi"
+      ],
+      "exclude_keywords": [],
+      "description": "Ön Lisans Ormancılık ve Yaban Hayatı programları.",
+      "acquire_time_weeks": 0,
+      "acquire_source": ""
+    },
+    {
+      "code": "3347",
+      "category": "mezuniyet",
+      "education_level": "onlisans",
+      "title": "Su Ürünleri / Balıkçılık Teknolojisi önlisans mezunu",
+      "keywords": [
+        "su urunleri",
+        "balikcilik teknolojisi"
+      ],
+      "exclude_keywords": [],
+      "description": "Ön Lisans Su Ürünleri programı.",
+      "acquire_time_weeks": 0,
+      "acquire_source": ""
+    },
+    {
+      "code": "3355",
+      "category": "mezuniyet",
+      "education_level": "onlisans",
+      "title": "Tekstil Teknolojisi / Moda Tasarımı / Giyim Üretim önlisans",
+      "keywords": [
+        "tekstil teknolojisi",
+        "moda tasarimi",
+        "giyim uretim teknolojisi"
+      ],
+      "exclude_keywords": [],
+      "description": "Ön Lisans Tekstil, Moda Tasarımı ve Giyim Üretim programları.",
+      "acquire_time_weeks": 0,
+      "acquire_source": ""
+    },
+    {
+      "code": "3361",
+      "category": "mezuniyet",
+      "education_level": "onlisans",
+      "title": "Uçak Teknolojisi / Havacılık Elektroniği önlisans mezunu",
+      "keywords": [
+        "ucak teknolojisi",
+        "havacilik elektronigi",
+        "ucak govde motor"
+      ],
+      "exclude_keywords": [],
+      "description": "Ön Lisans Uçak Teknolojisi ve Havacılık Elektroniği programları.",
       "acquire_time_weeks": 0,
       "acquire_source": ""
     },
@@ -723,7 +1502,51 @@
         "is guvenligi"
       ],
       "exclude_keywords": [],
-      "description": "Ön Lisans İş Sağlığı ve Güvenliği programı.",
+      "description": "Ön Lisans İş Sağlığı ve Güvenliği (ÖSYM 3366) programı.",
+      "acquire_time_weeks": 0,
+      "acquire_source": ""
+    },
+    {
+      "code": "3373",
+      "category": "mezuniyet",
+      "education_level": "onlisans",
+      "title": "Raylı Sistemler Makinistlik / Raylı Sistemler İşletmeciliği önlisans",
+      "keywords": [
+        "rayli sistemler",
+        "rayli sistemler makinistlik",
+        "rayli sistemler isletmeciligi",
+        "rayli sistemler elektrik"
+      ],
+      "exclude_keywords": [],
+      "description": "Ön Lisans Raylı Sistemler Makinistlik ve İşletmecilik programları.",
+      "acquire_time_weeks": 0,
+      "acquire_source": ""
+    },
+    {
+      "code": "3383",
+      "category": "mezuniyet",
+      "education_level": "onlisans",
+      "title": "Gemi İnşaatı / Gemi Makineleri İşletmeciliği önlisans mezunu",
+      "keywords": [
+        "gemi insaati",
+        "gemi makineleri isletmeciligi"
+      ],
+      "exclude_keywords": [],
+      "description": "Ön Lisans Gemi İnşaatı ve Gemi Makineleri İşletmeciliği programları.",
+      "acquire_time_weeks": 0,
+      "acquire_source": ""
+    },
+    {
+      "code": "3385",
+      "category": "mezuniyet",
+      "education_level": "onlisans",
+      "title": "Coğrafi Bilgi Sistemleri önlisans mezunu olmak",
+      "keywords": [
+        "cografi bilgi sistemleri",
+        "cbs onlisans"
+      ],
+      "exclude_keywords": [],
+      "description": "Ön Lisans Coğrafi Bilgi Sistemleri (CBS) programı.",
       "acquire_time_weeks": 0,
       "acquire_source": ""
     },
@@ -738,7 +1561,7 @@
         "ozel guvenlik onlisans"
       ],
       "exclude_keywords": [],
-      "description": "Ön Lisans Özel Güvenlik ve Koruma programı.",
+      "description": "Ön Lisans Özel Güvenlik ve Koruma (ÖSYM 3389) programı.",
       "acquire_time_weeks": 0,
       "acquire_source": ""
     },
@@ -754,7 +1577,7 @@
         "engelli bakimi"
       ],
       "exclude_keywords": [],
-      "description": "Ön Lisans Sosyal Hizmetler, Yaşlı/Engelli Bakım programları.",
+      "description": "Ön Lisans Sosyal Hizmetler, Yaşlı ve Engelli Bakım (ÖSYM 3395) programları.",
       "acquire_time_weeks": 0,
       "acquire_source": ""
     },
@@ -762,15 +1585,14 @@
       "code": "3397",
       "category": "mezuniyet",
       "education_level": "onlisans",
-      "title": "Aşçılık önlisans programından mezun olmak",
+      "title": "Aşçılık / İkram Hizmetleri önlisans programından mezun olmak",
       "keywords": [
         "ascilik",
         "asci",
-        "ikram hizmetleri",
-        "turizm ve otel"
+        "ikram hizmetleri"
       ],
       "exclude_keywords": [],
-      "description": "Ön Lisans Aşçılık programı.",
+      "description": "Ön Lisans Aşçılık ve İkram Hizmetleri (ÖSYM 3397) programı.",
       "acquire_time_weeks": 0,
       "acquire_source": ""
     },
@@ -781,13 +1603,14 @@
       "title": "Tarım / Bahçe Tarımı / Laborant ve Veteriner Sağlık",
       "keywords": [
         "veteriner saglik",
+        "laborant ve veteriner saglik",
         "bahce tarimi",
         "bitki koruma",
-        "ormancilik",
-        "tarim"
+        "tarim",
+        "seracilik"
       ],
       "exclude_keywords": [],
-      "description": "Ön Lisans Tarım, Ormancılık ve Veteriner Sağlık programları.",
+      "description": "Ön Lisans Tarım, Bitki Koruma ve Laborant-Veteriner Sağlık programları.",
       "acquire_time_weeks": 0,
       "acquire_source": ""
     },
@@ -798,12 +1621,26 @@
       "title": "Lojistik / Ulaştırma ve Trafik Hizmetleri önlisans",
       "keywords": [
         "lojistik",
+        "ulastirma ve trafik hizmetleri",
         "ulastirma",
-        "sivil havacilik",
-        "rayli sistemler"
+        "posta hizmetleri"
       ],
       "exclude_keywords": [],
-      "description": "Ön Lisans Lojistik, Havacılık ve Ulaştırma programları.",
+      "description": "Ön Lisans Lojistik ve Ulaştırma Hizmetleri programları.",
+      "acquire_time_weeks": 0,
+      "acquire_source": ""
+    },
+    {
+      "code": "3421",
+      "category": "mezuniyet",
+      "education_level": "onlisans",
+      "title": "İlahiyat önlisans programından mezun olmak",
+      "keywords": [
+        "ilahiyat onlisans",
+        "ilahiyat"
+      ],
+      "exclude_keywords": [],
+      "description": "Ön Lisans İlahiyat programı.",
       "acquire_time_weeks": 0,
       "acquire_source": ""
     },
@@ -811,15 +1648,13 @@
       "code": "3433",
       "category": "mezuniyet",
       "education_level": "onlisans",
-      "title": "Tapu ve Kadastro / Emlak Yönetimi önlisans mezunu",
+      "title": "Tapu ve Kadastro önlisans programından mezun olmak",
       "keywords": [
         "tapu kadastro",
-        "tapu ve kadastro",
-        "emlak yonetimi",
-        "emlak ve emlak yonetimi"
+        "tapu ve kadastro"
       ],
       "exclude_keywords": [],
-      "description": "Ön Lisans Tapu ve Kadastro ile Emlak Yönetimi programları.",
+      "description": "Ön Lisans Tapu ve Kadastro programı.",
       "acquire_time_weeks": 0,
       "acquire_source": ""
     },
@@ -841,13 +1676,42 @@
       "acquire_source": ""
     },
     {
+      "code": "4117",
+      "category": "mezuniyet",
+      "education_level": "lisans",
+      "title": "Coğrafya lisans programından mezun olmak",
+      "keywords": [
+        "cografya",
+        "cografyaci"
+      ],
+      "exclude_keywords": [],
+      "description": "Fen-Edebiyat Fakültesi Coğrafya lisans programı.",
+      "acquire_time_weeks": 0,
+      "acquire_source": ""
+    },
+    {
+      "code": "4121",
+      "category": "mezuniyet",
+      "education_level": "lisans",
+      "title": "Antropoloji / Halkbilimi / Etnoloji lisans mezunu",
+      "keywords": [
+        "antropoloji",
+        "halkbilimi",
+        "etnoloji",
+        "turk halkbilimi"
+      ],
+      "exclude_keywords": [],
+      "description": "Lisans Antropoloji ve Halkbilimi programları.",
+      "acquire_time_weeks": 0,
+      "acquire_source": ""
+    },
+    {
       "code": "4125",
       "category": "mezuniyet",
       "education_level": "lisans",
-      "title": "Tarih / Sanat Tarihi lisans programından mezun olmak",
+      "title": "Tarih lisans programından mezun olmak",
       "keywords": [
         "tarih",
-        "sanat tarihi",
         "tarihci"
       ],
       "exclude_keywords": [
@@ -860,9 +1724,10 @@
         "tarihinden",
         "tarihine",
         "tarihleri",
-        "yayim tarih"
+        "yayim tarih",
+        "sanat tarihi"
       ],
-      "description": "Fen-Edebiyat Fakültesi Tarih ve Sanat Tarihi programları.",
+      "description": "Fen-Edebiyat Fakültesi Tarih programı.",
       "acquire_time_weeks": 0,
       "acquire_source": ""
     },
@@ -887,8 +1752,9 @@
       "title": "Türk Dili ve Edebiyatı / Çağdaş Türk Lehçeleri lisans",
       "keywords": [
         "turk dili",
-        "edebiyat",
-        "filoloji"
+        "turk dili ve edebiyati",
+        "cagdas turk lehceleri",
+        "turkoloji"
       ],
       "exclude_keywords": [],
       "description": "Lisans Türk Dili ve Edebiyatı ve ilgili filoloji programları.",
@@ -927,6 +1793,57 @@
       "acquire_source": ""
     },
     {
+      "code": "4135",
+      "category": "mezuniyet",
+      "education_level": "lisans",
+      "title": "İngiliz Dili ve Edebiyatı / Amerikan Kültürü ve Edebiyatı lisans",
+      "keywords": [
+        "ingiliz dili ve edebiyati",
+        "amerikan kulturu ve edebiyati",
+        "ingiliz dilbilimi"
+      ],
+      "exclude_keywords": [],
+      "description": "Lisans İngiliz Dili ve Edebiyatı, Amerikan Kültürü ve İngiliz Dilbilimi programları.",
+      "acquire_time_weeks": 0,
+      "acquire_source": ""
+    },
+    {
+      "code": "4137",
+      "category": "mezuniyet",
+      "education_level": "lisans",
+      "title": "Alman / Fransız / Rus / Arap / İspanyol Dili ve Edebiyatı lisans",
+      "keywords": [
+        "alman dili ve edebiyati",
+        "fransiz dili ve edebiyati",
+        "rus dili ve edebiyati",
+        "arap dili ve edebiyati",
+        "ispanyol dili ve edebiyati",
+        "italyan dili ve edebiyati",
+        "fars dili ve edebiyati",
+        "cin dili ve edebiyati",
+        "japon dili ve edebiyati"
+      ],
+      "exclude_keywords": [],
+      "description": "Lisans Batı ve Doğu Dilleri ve Edebiyatları programları.",
+      "acquire_time_weeks": 0,
+      "acquire_source": ""
+    },
+    {
+      "code": "4141",
+      "category": "mezuniyet",
+      "education_level": "lisans",
+      "title": "Sanat Tarihi / Kültür Varlıklarını Koruma ve Onarım lisans",
+      "keywords": [
+        "sanat tarihi",
+        "sanat tarihci",
+        "kultur varliklarini koruma"
+      ],
+      "exclude_keywords": [],
+      "description": "Lisans Sanat Tarihi ve Kültür Varlıklarını Koruma programları.",
+      "acquire_time_weeks": 0,
+      "acquire_source": ""
+    },
+    {
       "code": "4148",
       "category": "mezuniyet",
       "education_level": "lisans",
@@ -937,6 +1854,42 @@
       ],
       "exclude_keywords": [],
       "description": "Lisans Çocuk Gelişimi programı.",
+      "acquire_time_weeks": 0,
+      "acquire_source": ""
+    },
+    {
+      "code": "4155",
+      "category": "mezuniyet",
+      "education_level": "lisans",
+      "title": "Mütercim-Tercümanlık (İngilizce / Almanca / Fransızca / Arapça / Rusça) lisans",
+      "keywords": [
+        "mutercim tercumanlik",
+        "mutercim-tercumanlik",
+        "mutercim",
+        "tercumanlik",
+        "ceviri bilimi",
+        "ceviribilim",
+        "mutercim ve tercumanlik"
+      ],
+      "exclude_keywords": [],
+      "description": "Lisans Mütercim-Tercümanlık ve Çeviribilim (ÖSYM 4155) programları.",
+      "acquire_time_weeks": 0,
+      "acquire_source": ""
+    },
+    {
+      "code": "4163",
+      "category": "mezuniyet",
+      "education_level": "lisans",
+      "title": "Fizik / Astronomi ve Uzay Bilimleri lisans mezunu olmak",
+      "keywords": [
+        "fizik bolumu",
+        "fizikci",
+        "fizik lisans",
+        "astronomi ve uzay bilimleri",
+        "astronomi"
+      ],
+      "exclude_keywords": [],
+      "description": "Fen Fakültesi Fizik ve Astronomi lisans programları.",
       "acquire_time_weeks": 0,
       "acquire_source": ""
     },
@@ -975,16 +1928,69 @@
       "code": "4269",
       "category": "mezuniyet",
       "education_level": "lisans",
-      "title": "İletişim / Halkla İlişkiler / Gazetecilik lisans",
+      "title": "İletişim / Gazetecilik / Radyo Televizyon ve Sinema lisans",
       "keywords": [
         "iletisim fakultesi",
-        "halkla iliskiler",
         "gazetecilik",
         "radyo televizyon",
-        "yeni medya"
+        "yeni medya",
+        "sinema ve televizyon",
+        "medya ve iletisim"
       ],
       "exclude_keywords": [],
-      "description": "İletişim Fakültesi lisans programları.",
+      "description": "İletişim Fakültesi Gazetecilik, Radyo-Televizyon ve Yeni Medya lisans programları.",
+      "acquire_time_weeks": 0,
+      "acquire_source": ""
+    },
+    {
+      "code": "4273",
+      "category": "mezuniyet",
+      "education_level": "lisans",
+      "title": "Halkla İlişkiler ve Reklamcılık / Halkla İlişkiler ve Tanıtım lisans",
+      "keywords": [
+        "halkla iliskiler ve reklamcilik",
+        "halkla iliskiler ve tanitim",
+        "halkla iliskiler",
+        "reklamcilik"
+      ],
+      "exclude_keywords": [],
+      "description": "Lisans Halkla İlişkiler ve Reklamcılık / Tanıtım (ÖSYM 4273) programları.",
+      "acquire_time_weeks": 0,
+      "acquire_source": ""
+    },
+    {
+      "code": "4301",
+      "category": "mezuniyet",
+      "education_level": "lisans",
+      "title": "Grafik Tasarımı / Görsel İletişim Tasarımı / Endüstriyel Tasarım lisans",
+      "keywords": [
+        "grafik tasarimi",
+        "gorsel iletisim tasarimi",
+        "endustriyel tasarim",
+        "endustri urunleri tasarimi",
+        "cizgi film ve animasyon"
+      ],
+      "exclude_keywords": [],
+      "description": "Lisans Grafik Tasarımı, Görsel İletişim ve Endüstriyel Tasarım programları.",
+      "acquire_time_weeks": 0,
+      "acquire_source": ""
+    },
+    {
+      "code": "4315",
+      "category": "mezuniyet",
+      "education_level": "lisans",
+      "title": "Güzel Sanatlar / Konservatuvar / Sahne Sanatları lisans",
+      "keywords": [
+        "guzel sanatlar",
+        "sahne sanatlari",
+        "konservatuvar",
+        "muzikoloji",
+        "tiyatro bolumu",
+        "resim bolumu",
+        "heykel bolumu"
+      ],
+      "exclude_keywords": [],
+      "description": "Güzel Sanatlar Fakültesi ve Devlet Konservatuvarı lisans programları.",
       "acquire_time_weeks": 0,
       "acquire_source": ""
     },
@@ -1014,6 +2020,7 @@
         "istatistikci",
         "matematik",
         "aktuer",
+        "aktuerya",
         "veri bilimi"
       ],
       "exclude_keywords": [],
@@ -1044,11 +2051,26 @@
       "keywords": [
         "iktisat",
         "ekonomi",
-        "ekonometri",
         "iibf iktisat"
       ],
+      "exclude_keywords": [
+        "calisma ekonomisi"
+      ],
+      "description": "İİBF İktisat ve Ekonomi programları.",
+      "acquire_time_weeks": 0,
+      "acquire_source": ""
+    },
+    {
+      "code": "4425",
+      "category": "mezuniyet",
+      "education_level": "lisans",
+      "title": "Ekonometri lisans programından mezun olmak",
+      "keywords": [
+        "ekonometri",
+        "finansal ekonometri"
+      ],
       "exclude_keywords": [],
-      "description": "İİBF İktisat, Ekonomi ve Ekonometri programları.",
+      "description": "İİBF Ekonometri lisans programı.",
       "acquire_time_weeks": 0,
       "acquire_source": ""
     },
@@ -1071,14 +2093,12 @@
       "code": "4431",
       "category": "mezuniyet",
       "education_level": "lisans",
-      "title": "İşletme lisans programından mezun olmak",
+      "title": "İşletme / Muhasebe ve Finans Yönetimi lisans mezunu",
       "keywords": [
         "isletme",
-        "uluslararasi ticaret",
-        "lojistik yonetimi",
-        "finans",
         "muhasebe",
-        "bankacilik"
+        "finans yonetimi",
+        "muhasebe ve finans"
       ],
       "exclude_keywords": [
         "komur isletmeleri",
@@ -1088,9 +2108,49 @@
         "bilgisayar isletmeni",
         "kontrol isletmeni",
         "isletme muhendisligi",
-        "isletme muhendisi"
+        "isletme muhendisi",
+        "turizm isletmeciligi",
+        "konaklama isletmeciligi",
+        "saglik kurumlari isletmeciligi",
+        "gumruk isletme",
+        "deniz ulastirma isletme"
       ],
-      "description": "İİBF İşletme, Muhasebe, Finansman ve Uluslararası Ticaret.",
+      "description": "İİBF İşletme, Muhasebe ve Finansman lisans programları.",
+      "acquire_time_weeks": 0,
+      "acquire_source": ""
+    },
+    {
+      "code": "4439",
+      "category": "mezuniyet",
+      "education_level": "lisans",
+      "title": "Uluslararası Ticaret ve Lojistik / Uluslararası Ticaret ve Finansman lisans",
+      "keywords": [
+        "uluslararasi ticaret",
+        "uluslararasi ticaret ve lojistik",
+        "uluslararasi ticaret ve finansman",
+        "lojistik yonetimi",
+        "uluslararasi lojistik"
+      ],
+      "exclude_keywords": [],
+      "description": "Lisans Uluslararası Ticaret, Lojistik Yönetimi ve Dış Ticaret programları.",
+      "acquire_time_weeks": 0,
+      "acquire_source": ""
+    },
+    {
+      "code": "4445",
+      "category": "mezuniyet",
+      "education_level": "lisans",
+      "title": "Bankacılık ve Finans / Sigortacılık / Sermaye Piyasaları lisans",
+      "keywords": [
+        "bankacilik ve finans",
+        "bankacilik",
+        "sigortacilik",
+        "sermaye piyasasi",
+        "sermaye piyasalari",
+        "finans ve bankacilik"
+      ],
+      "exclude_keywords": [],
+      "description": "Lisans Bankacılık, Finans, Sigortacılık ve Sermaye Piyasaları programları.",
       "acquire_time_weeks": 0,
       "acquire_source": ""
     },
@@ -1111,6 +2171,20 @@
       "acquire_source": ""
     },
     {
+      "code": "4455",
+      "category": "mezuniyet",
+      "education_level": "lisans",
+      "title": "Gümrük İşletme lisans programından mezun olmak",
+      "keywords": [
+        "gumruk isletme",
+        "gumruk isletmeciligi"
+      ],
+      "exclude_keywords": [],
+      "description": "Lisans Gümrük İşletme programı.",
+      "acquire_time_weeks": 0,
+      "acquire_source": ""
+    },
+    {
       "code": "4459",
       "category": "mezuniyet",
       "education_level": "lisans",
@@ -1118,6 +2192,7 @@
       "keywords": [
         "kamu yonetimi",
         "siyaset bilimi",
+        "siyaset bilimi ve kamu yonetimi",
         "sbf"
       ],
       "exclude_keywords": [],
@@ -1140,6 +2215,85 @@
       "acquire_source": ""
     },
     {
+      "code": "4469",
+      "category": "mezuniyet",
+      "education_level": "lisans",
+      "title": "Yerel Yönetimler lisans programından mezun olmak",
+      "keywords": [
+        "yerel yonetimler",
+        "yerel yonetim"
+      ],
+      "exclude_keywords": [],
+      "description": "Lisans Yerel Yönetimler (ÖSYM 4469) programı.",
+      "acquire_time_weeks": 0,
+      "acquire_source": ""
+    },
+    {
+      "code": "4473",
+      "category": "mezuniyet",
+      "education_level": "lisans",
+      "title": "Turizm İşletmeciliği / Gastronomi ve Mutfak Sanatları lisans",
+      "keywords": [
+        "turizm isletmeciligi",
+        "gastronomi",
+        "gastronomi ve mutfak",
+        "konaklama isletmeciligi",
+        "turizm rehberligi",
+        "seyahat isletmeciligi"
+      ],
+      "exclude_keywords": [],
+      "description": "Turizm Fakültesi ve Gastronomi-Mutfak Sanatları lisans programları.",
+      "acquire_time_weeks": 0,
+      "acquire_source": ""
+    },
+    {
+      "code": "4479",
+      "category": "mezuniyet",
+      "education_level": "lisans",
+      "title": "Havacılık Yönetimi / Sivil Hava Ulaştırma İşletmeciliği lisans",
+      "keywords": [
+        "havacilik yonetimi",
+        "sivil hava ulastirma isletmeciligi",
+        "hava trafik kontrol"
+      ],
+      "exclude_keywords": [],
+      "description": "Lisans Havacılık Yönetimi ve Hava Trafik Kontrol programları.",
+      "acquire_time_weeks": 0,
+      "acquire_source": ""
+    },
+    {
+      "code": "4483",
+      "category": "mezuniyet",
+      "education_level": "lisans",
+      "title": "Gayrimenkul Geliştirme ve Yönetimi / Tapu Kadastro lisans",
+      "keywords": [
+        "gayrimenkul gelistirme",
+        "tapu kadastro lisans",
+        "gayrimenkul ve varlik degerleme"
+      ],
+      "exclude_keywords": [],
+      "description": "Lisans Gayrimenkul Geliştirme ve Tapu Kadastro programları.",
+      "acquire_time_weeks": 0,
+      "acquire_source": ""
+    },
+    {
+      "code": "4489",
+      "category": "mezuniyet",
+      "education_level": "lisans",
+      "title": "Spor Yöneticiliği / Antrenörlük / Beden Eğitimi ve Spor (BESYO)",
+      "keywords": [
+        "spor yoneticiligi",
+        "antrenorluk",
+        "besyo",
+        "beden egitimi ve spor",
+        "rekreasyon"
+      ],
+      "exclude_keywords": [],
+      "description": "Spor Bilimleri Fakültesi lisans programları.",
+      "acquire_time_weeks": 0,
+      "acquire_source": ""
+    },
+    {
       "code": "4502",
       "category": "mezuniyet",
       "education_level": "lisans",
@@ -1158,16 +2312,17 @@
       "code": "4503",
       "category": "mezuniyet",
       "education_level": "lisans",
-      "title": "Mimarlık / Şehir ve Bölge Planlama lisans",
+      "title": "Mimarlık lisans programından mezun olmak",
       "keywords": [
         "mimarlik",
-        "mimar",
-        "ic mimarlik",
-        "sehir ve bolge planlama",
-        "peyzaj mimari"
+        "mimar"
       ],
-      "exclude_keywords": [],
-      "description": "Lisans Mimarlık ve Şehir Planlama programları.",
+      "exclude_keywords": [
+        "ic mimarlik",
+        "peyzaj mimar",
+        "sehir ve bolge planlama"
+      ],
+      "description": "Lisans Mimarlık programı.",
       "acquire_time_weeks": 0,
       "acquire_source": ""
     },
@@ -1190,6 +2345,37 @@
       "acquire_source": ""
     },
     {
+      "code": "4509",
+      "category": "mezuniyet",
+      "education_level": "lisans",
+      "title": "Şehir ve Bölge Planlama lisans programından mezun olmak",
+      "keywords": [
+        "sehir ve bolge planlama",
+        "sehir plancisi",
+        "bolge planlama"
+      ],
+      "exclude_keywords": [],
+      "description": "Lisans Şehir ve Bölge Planlama programı.",
+      "acquire_time_weeks": 0,
+      "acquire_source": ""
+    },
+    {
+      "code": "4511",
+      "category": "mezuniyet",
+      "education_level": "lisans",
+      "title": "Peyzaj Mimarlığı / İç Mimarlık ve Çevre Tasarımı lisans",
+      "keywords": [
+        "peyzaj mimarligi",
+        "peyzaj mimari",
+        "ic mimarlik",
+        "ic mimar"
+      ],
+      "exclude_keywords": [],
+      "description": "Lisans Peyzaj Mimarlığı ve İç Mimarlık programları.",
+      "acquire_time_weeks": 0,
+      "acquire_source": ""
+    },
+    {
       "code": "4529",
       "category": "mezuniyet",
       "education_level": "lisans",
@@ -1207,7 +2393,7 @@
       "code": "4531",
       "category": "mezuniyet",
       "education_level": "lisans",
-      "title": "Bilgisayar / Yazılım / Bilişim Sistemleri Mühendisliği",
+      "title": "Bilgisayar / Yazılım / Yapay Zeka / Bilişim Sistemleri Mühendisliği",
       "keywords": [
         "bilgisayar muhendisligi",
         "bilgisayar muhendisi",
@@ -1219,11 +2405,14 @@
         "bilgisayar bilimleri",
         "yapay zeka muhendisligi",
         "yapay zeka muhendisi",
+        "yapay zeka ve veri muhendisligi",
+        "veri bilimi ve analitigi",
+        "siber guvenlik muhendisligi",
         "adli bilisim muhendisligi",
         "adli bilisim"
       ],
       "exclude_keywords": [],
-      "description": "Lisans Bilgisayar, Yazılım ve Bilişim Sistemleri Mühendisliği.",
+      "description": "Lisans Bilgisayar, Yazılım, Yapay Zeka, Siber Güvenlik ve Bilişim Sistemleri Mühendisliği.",
       "acquire_time_weeks": 0,
       "acquire_source": ""
     },
@@ -1231,15 +2420,31 @@
       "code": "4533",
       "category": "mezuniyet",
       "education_level": "lisans",
-      "title": "Biyoloji / Moleküler Biyoloji ve Genetik lisans",
+      "title": "Biyoloji lisans programından mezun olmak",
       "keywords": [
         "biyoloji",
-        "biyolog",
+        "biyolog"
+      ],
+      "exclude_keywords": [
+        "molekuler biyoloji"
+      ],
+      "description": "Fen Fakültesi Biyoloji lisans programı.",
+      "acquire_time_weeks": 0,
+      "acquire_source": ""
+    },
+    {
+      "code": "4535",
+      "category": "mezuniyet",
+      "education_level": "lisans",
+      "title": "Moleküler Biyoloji ve Genetik / Biyoteknoloji / Biyomühendislik lisans",
+      "keywords": [
         "molekuler biyoloji",
-        "genetik"
+        "genetik ve biyomuhendislik",
+        "biyomuhendislik",
+        "biyoteknoloji"
       ],
       "exclude_keywords": [],
-      "description": "Fen Fakültesi Biyoloji ve Moleküler Biyoloji/Genetik programları.",
+      "description": "Lisans Moleküler Biyoloji-Genetik, Biyoteknoloji ve Biyomühendislik programları.",
       "acquire_time_weeks": 0,
       "acquire_source": ""
     },
@@ -1305,21 +2510,50 @@
       "acquire_source": ""
     },
     {
+      "code": "4583",
+      "category": "mezuniyet",
+      "education_level": "lisans",
+      "title": "Petrol ve Doğalgaz Mühendisliği / Enerji Sistemleri Mühendisliği lisans",
+      "keywords": [
+        "petrol ve dogalgaz muhendisligi",
+        "petrol muhendisligi",
+        "enerji sistemleri muhendisligi",
+        "enerji sistemleri muhendisi"
+      ],
+      "exclude_keywords": [],
+      "description": "Lisans Petrol-Doğalgaz ve Enerji Sistemleri Mühendisliği programları.",
+      "acquire_time_weeks": 0,
+      "acquire_source": ""
+    },
+    {
       "code": "4587",
       "category": "mezuniyet",
       "education_level": "lisans",
-      "title": "Jeoloji / Jeofizik / Maden Mühendisliği lisans",
+      "title": "Jeoloji / Jeofizik Mühendisliği lisans",
       "keywords": [
         "jeoloji muhendisligi",
         "jeoloji muhendisi",
         "jeofizik muhendisligi",
         "jeofizik muhendisi",
-        "jeofizik",
-        "maden muhendisligi",
-        "maden muhendisi"
+        "jeofizik"
       ],
       "exclude_keywords": [],
-      "description": "Lisans Yer Bilimleri Mühendislikleri.",
+      "description": "Lisans Jeoloji ve Jeofizik Mühendisliği programları.",
+      "acquire_time_weeks": 0,
+      "acquire_source": ""
+    },
+    {
+      "code": "4589",
+      "category": "mezuniyet",
+      "education_level": "lisans",
+      "title": "Maden Mühendisliği / Cevher Hazırlama Mühendisliği lisans",
+      "keywords": [
+        "maden muhendisligi",
+        "maden muhendisi",
+        "cevher hazirlama muhendisligi"
+      ],
+      "exclude_keywords": [],
+      "description": "Lisans Maden ve Cevher Hazırlama Mühendisliği programları.",
       "acquire_time_weeks": 0,
       "acquire_source": ""
     },
@@ -1327,17 +2561,13 @@
       "code": "4591",
       "category": "mezuniyet",
       "education_level": "lisans",
-      "title": "Fizyoterapi ve Rehabilitasyon / Odyoloji / Ergoterapi lisans",
+      "title": "Fizyoterapi ve Rehabilitasyon lisans programından mezun olmak",
       "keywords": [
         "fizyoterapist",
-        "fizyoterapi ve rehabilitasyon",
-        "odyolog",
-        "odyoloji",
-        "dil ve konusma terapisti",
-        "ergoterapi"
+        "fizyoterapi ve rehabilitasyon"
       ],
       "exclude_keywords": [],
-      "description": "Sağlık Bilimleri Fakültesi terapi/rehabilitasyon lisansları.",
+      "description": "Sağlık Bilimleri Fakültesi Fizyoterapi ve Rehabilitasyon lisansı.",
       "acquire_time_weeks": 0,
       "acquire_source": ""
     },
@@ -1400,10 +2630,11 @@
         "elektronik muhendisi",
         "haberlesme muhendisligi",
         "haberlesme muhendisi",
-        "eem"
+        "eem",
+        "kontrol ve otomasyon muhendisligi"
       ],
       "exclude_keywords": [],
-      "description": "Lisans Elektrik ve Elektronik Mühendisliği programları.",
+      "description": "Lisans Elektrik, Elektronik ve Haberleşme Mühendisliği programları.",
       "acquire_time_weeks": 0,
       "acquire_source": ""
     },
@@ -1419,6 +2650,38 @@
       ],
       "exclude_keywords": [],
       "description": "Veteriner Fakültesi 5 yıllık lisans mezuniyeti.",
+      "acquire_time_weeks": 0,
+      "acquire_source": ""
+    },
+    {
+      "code": "4621",
+      "category": "mezuniyet",
+      "education_level": "lisans",
+      "title": "Gemi Makineleri İşletme / Deniz Ulaştırma İşletme / Gemi İnşaatı Mühendisliği",
+      "keywords": [
+        "gemi makineleri isletme muhendisligi",
+        "deniz ulastirma isletme muhendisligi",
+        "gemi insaati ve gemi makineleri muhendisligi",
+        "gemi insaati muhendisligi",
+        "gemi makineleri muhendisi"
+      ],
+      "exclude_keywords": [],
+      "description": "Lisans Gemi Makineleri, Deniz Ulaştırma ve Gemi İnşaatı Mühendisliği programları.",
+      "acquire_time_weeks": 0,
+      "acquire_source": ""
+    },
+    {
+      "code": "4625",
+      "category": "mezuniyet",
+      "education_level": "lisans",
+      "title": "Tekstil Mühendisliği / Deri Mühendisliği lisans",
+      "keywords": [
+        "tekstil muhendisligi",
+        "tekstil muhendisi",
+        "deri muhendisligi"
+      ],
+      "exclude_keywords": [],
+      "description": "Lisans Tekstil ve Deri Mühendisliği programları.",
       "acquire_time_weeks": 0,
       "acquire_source": ""
     },
@@ -1440,7 +2703,69 @@
         "imalat muhendisi"
       ],
       "exclude_keywords": [],
-      "description": "Lisans Makine ve Mekatronik Mühendisliği programları.",
+      "description": "Lisans Makine, Mekatronik, Otomotiv ve İmalat Mühendisliği programları.",
+      "acquire_time_weeks": 0,
+      "acquire_source": ""
+    },
+    {
+      "code": "4645",
+      "category": "mezuniyet",
+      "education_level": "lisans",
+      "title": "Havacılık ve Uzay Mühendisliği / Uçak Mühendisliği lisans",
+      "keywords": [
+        "havacilik ve uzay muhendisligi",
+        "ucak muhendisligi",
+        "ucak muhendisi",
+        "uzay muhendisligi",
+        "havacilik muhendisligi"
+      ],
+      "exclude_keywords": [],
+      "description": "Lisans Havacılık-Uzay ve Uçak Mühendisliği programları.",
+      "acquire_time_weeks": 0,
+      "acquire_source": ""
+    },
+    {
+      "code": "4647",
+      "category": "mezuniyet",
+      "education_level": "lisans",
+      "title": "Biyomedikal Mühendisliği lisans programından mezun olmak",
+      "keywords": [
+        "biyomedikal muhendisligi",
+        "biyomedikal muhendisi"
+      ],
+      "exclude_keywords": [],
+      "description": "Lisans Biyomedikal Mühendisliği programı.",
+      "acquire_time_weeks": 0,
+      "acquire_source": ""
+    },
+    {
+      "code": "4651",
+      "category": "mezuniyet",
+      "education_level": "lisans",
+      "title": "Metalurji ve Malzeme Mühendisliği / Malzeme Bilimi Mühendisliği lisans",
+      "keywords": [
+        "metalurji ve malzeme muhendisligi",
+        "metalurji muhendisligi",
+        "malzeme bilimi ve muhendisligi",
+        "metalurji muhendisi"
+      ],
+      "exclude_keywords": [],
+      "description": "Lisans Metalurji ve Malzeme Mühendisliği programları.",
+      "acquire_time_weeks": 0,
+      "acquire_source": ""
+    },
+    {
+      "code": "4655",
+      "category": "mezuniyet",
+      "education_level": "lisans",
+      "title": "Fizik Mühendisliği / Matematik Mühendisliği / Nükleer Enerji Mühendisliği",
+      "keywords": [
+        "fizik muhendisligi",
+        "matematik muhendisligi",
+        "nukleer enerji muhendisligi"
+      ],
+      "exclude_keywords": [],
+      "description": "Lisans Fizik, Matematik ve Nükleer Enerji Mühendisliği programları.",
       "acquire_time_weeks": 0,
       "acquire_source": ""
     },
@@ -1485,7 +2810,9 @@
         "tarla bitkileri",
         "bahce bitkileri",
         "bitki koruma",
-        "tarim ekonomisi"
+        "tarim ekonomisi",
+        "zootekni",
+        "tarim makineleri"
       ],
       "exclude_keywords": [],
       "description": "Lisans Ziraat Mühendisliği programları.",
@@ -1586,6 +2913,78 @@
       ],
       "exclude_keywords": [],
       "description": "Lisans Beslenme ve Diyetetik programı.",
+      "acquire_time_weeks": 0,
+      "acquire_source": ""
+    },
+    {
+      "code": "4761",
+      "category": "mezuniyet",
+      "education_level": "lisans",
+      "title": "Dil ve Konuşma Terapisi / Ergoterapi lisans mezunu",
+      "keywords": [
+        "dil ve konusma terapisi",
+        "dil ve konusma terapisti",
+        "ergoterapi",
+        "ergoterapist"
+      ],
+      "exclude_keywords": [],
+      "description": "Lisans Dil ve Konuşma Terapisi ile Ergoterapi programları.",
+      "acquire_time_weeks": 0,
+      "acquire_source": ""
+    },
+    {
+      "code": "4767",
+      "category": "mezuniyet",
+      "education_level": "lisans",
+      "title": "İş Sağlığı ve Güvenliği lisans programından mezun olmak",
+      "keywords": [
+        "is sagligi ve guvenligi lisans",
+        "is sagligi ve guvenligi"
+      ],
+      "exclude_keywords": [],
+      "description": "Lisans İş Sağlığı ve Güvenliği programı.",
+      "acquire_time_weeks": 0,
+      "acquire_source": ""
+    },
+    {
+      "code": "4775",
+      "category": "mezuniyet",
+      "education_level": "lisans",
+      "title": "Gerontoloji lisans programından mezun olmak",
+      "keywords": [
+        "gerontoloji",
+        "gerontolog"
+      ],
+      "exclude_keywords": [],
+      "description": "Lisans Gerontoloji programı.",
+      "acquire_time_weeks": 0,
+      "acquire_source": ""
+    },
+    {
+      "code": "4785",
+      "category": "mezuniyet",
+      "education_level": "lisans",
+      "title": "Odyoloji lisans programından mezun olmak",
+      "keywords": [
+        "odyoloji",
+        "odyolog"
+      ],
+      "exclude_keywords": [],
+      "description": "Lisans Odyoloji programı.",
+      "acquire_time_weeks": 0,
+      "acquire_source": ""
+    },
+    {
+      "code": "4791",
+      "category": "mezuniyet",
+      "education_level": "lisans",
+      "title": "Perfüzyon / Biyomedikal Bilimler lisans mezunu",
+      "keywords": [
+        "perfuzyon",
+        "perfuzyonist"
+      ],
+      "exclude_keywords": [],
+      "description": "Lisans Perfüzyon programı.",
       "acquire_time_weeks": 0,
       "acquire_source": ""
     },

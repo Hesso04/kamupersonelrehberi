@@ -1,5 +1,5 @@
 /* ==========================================================================
-   KAMU PERSONEL REHBERİ — FIREBASE AUTH + GÜVENLİ RPC & SHORTLIST İSTEMCİSİ (v2.1)
+   KAMU PERSONEL REHBERİ — FIREBASE AUTH + GÜVENLİ RPC & SHORTLIST İSTEMCİSİ (v2.2)
    Proje: kamurehberiniz (Google / E-posta Doğrulama / Patron Admin JWT / Strict RPC)
    ========================================================================== */
 (function (root) {
@@ -45,7 +45,8 @@
   }
 
   function detectInAppBrowser() {
-    var ua = (navigator.userAgent || navigator.vendor || "").toLowerCase();
+    var nav = typeof navigator !== "undefined" ? navigator : null;
+    var ua = ((nav && (nav.userAgent || nav.vendor)) || "").toLowerCase();
     if (ua.indexOf("instagram") !== -1) return { isInApp: true, source: "instagram", label: "Instagram Uygulama İçi Tarayıcı" };
     if (ua.indexOf("telegram") !== -1 || ua.indexOf("tgweb") !== -1) return { isInApp: true, source: "telegram", label: "Telegram Uygulama İçi Tarayıcı" };
     if (ua.indexOf("fban") !== -1 || ua.indexOf("fbav") !== -1) return { isInApp: true, source: "facebook", label: "Facebook Uygulama İçi Tarayıcı" };
@@ -158,6 +159,7 @@
       allow_guest: true,
       require_email_verification: false,
       paywall_enabled: false,
+      preview_paywall: false,
       checkout_url: "",
       maintenance_message: "Kamu Atama ve Kariyer Rehber Robotu şu anda geliştirme ve test aşamasındadır. Tamamlandığında burada aktif edilecektir.",
       updated_at: null
@@ -219,6 +221,54 @@
     return rec || null;
   }
 
+  var DEFAULT_NOTIFICATION_CHANNELS = {
+    email_enabled: false,
+    email_address: "",
+    telegram_enabled: false,
+    telegram_chat_id: "",
+    web_push_enabled: false,
+    alert_new_match: true,
+    alert_deadline_3d: true,
+    alert_applied_expiry: true
+  };
+
+  function isPlainObject(val) {
+    return Boolean(val && typeof val === "object" && !Array.isArray(val));
+  }
+
+  function sanitizeEmailAddress(raw) {
+    if (typeof raw !== "string") return "";
+    var cleaned = raw.trim().replace(/[\s"'<>`\r\n\t]/g, "").slice(0, 160);
+    if (!cleaned) return "";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(cleaned)) return "";
+    return cleaned;
+  }
+
+  function sanitizeTelegramChatId(raw) {
+    if (raw === null || raw === undefined) return "";
+    var cleaned = String(raw).trim().replace(/[\s"'<>`\r\n\t]/g, "").slice(0, 64);
+    if (!cleaned) return "";
+    if (/^-?\d{4,20}$/.test(cleaned)) return cleaned;
+    if (/^@[A-Za-z0-9_]{4,32}$/.test(cleaned)) return cleaned;
+    return cleaned.replace(/[^A-Za-z0-9_@-]/g, "").slice(0, 64);
+  }
+
+  function sanitizeNotificationChannels(raw, fallbackEmail, fallbackChatId) {
+    var src = isPlainObject(raw) ? raw : {};
+    var rawEmail = src.email_address !== undefined ? src.email_address : (fallbackEmail || "");
+    var rawChatId = src.telegram_chat_id !== undefined ? src.telegram_chat_id : (fallbackChatId || "");
+    return {
+      email_enabled: Boolean(src.email_enabled),
+      email_address: sanitizeEmailAddress(rawEmail),
+      telegram_enabled: Boolean(src.telegram_enabled),
+      telegram_chat_id: sanitizeTelegramChatId(rawChatId),
+      web_push_enabled: Boolean(src.web_push_enabled),
+      alert_new_match: src.alert_new_match === undefined ? true : Boolean(src.alert_new_match),
+      alert_deadline_3d: src.alert_deadline_3d === undefined ? true : Boolean(src.alert_deadline_3d),
+      alert_applied_expiry: src.alert_applied_expiry === undefined ? true : Boolean(src.alert_applied_expiry)
+    };
+  }
+
   async function upsertMemberRecord(user, profileObj) {
     var targetUser = isFirebaseUserObj(user) ? user : resolveUser(null);
     var p = isFirebaseUserObj(user) ? (profileObj || {}) : (user || {});
@@ -229,6 +279,39 @@
       providerId = targetUser.providerData[0].providerId || "password";
     }
     var token = await getIdToken(false, targetUser);
+
+    var innerProfile = isPlainObject(p.profile_json) ? p.profile_json : null;
+    var profileJsonOut = innerProfile ? Object.assign({}, innerProfile) : Object.assign({}, p);
+    if (innerProfile) {
+      Object.keys(p).forEach(function (k) {
+        if (k !== "profile_json" && p[k] !== undefined) {
+          profileJsonOut[k] = p[k];
+        }
+      });
+    }
+    delete profileJsonOut.profile_json;
+
+    var rawNotifChannels = isPlainObject(p.notification_channels)
+      ? p.notification_channels
+      : (innerProfile && isPlainObject(innerProfile.notification_channels) ? innerProfile.notification_channels : null);
+
+    var explicitChatId = p.telegram_chat_id !== undefined
+      ? p.telegram_chat_id
+      : (innerProfile && innerProfile.telegram_chat_id !== undefined ? innerProfile.telegram_chat_id : undefined);
+
+    var explicitNotifPrefs = isPlainObject(p.notification_preferences)
+      ? p.notification_preferences
+      : (innerProfile && isPlainObject(innerProfile.notification_preferences) ? innerProfile.notification_preferences : undefined);
+
+    var cleanNotifChannels = null;
+    if (rawNotifChannels) {
+      cleanNotifChannels = sanitizeNotificationChannels(
+        rawNotifChannels,
+        targetUser.email || "",
+        explicitChatId !== undefined ? explicitChatId : ""
+      );
+      profileJsonOut.notification_channels = cleanNotifChannels;
+    }
 
     var payload = {
       email: targetUser.email || "",
@@ -245,14 +328,45 @@
       yds_score: (p.yds_score !== null && p.yds_score !== undefined && p.yds_score !== "") ? Number(p.yds_score) : null,
       cert_osym_codes: p.cert_osym_codes || [],
       onboarding_completed: Boolean(p.onboarding_completed),
-      profile_json: p,
+      profile_json: profileJsonOut,
       consent_accepted: Boolean(p.consent_accepted || p.consent_accepted_at),
       consent_version: p.consent_version || "v1.0",
-      telegram_chat_id: p.telegram_chat_id || "",
-      notification_preferences: p.notification_preferences || { instant_high_match: true, weekly_digest: true, kpss_expiry_reminder: true },
       referred_by: p.referred_by || "",
       exam_profiles: p.exam_profiles || {}
     };
+
+    if (cleanNotifChannels) {
+      payload.notification_channels = cleanNotifChannels;
+      if (rawNotifChannels.telegram_chat_id !== undefined || cleanNotifChannels.telegram_chat_id) {
+        payload.telegram_chat_id = cleanNotifChannels.telegram_chat_id;
+      } else if (explicitChatId !== undefined) {
+        payload.telegram_chat_id = sanitizeTelegramChatId(explicitChatId);
+      }
+      var mergedPrefs = Object.assign(
+        { instant_high_match: true, weekly_digest: true, kpss_expiry_reminder: true },
+        explicitNotifPrefs || {},
+        {
+          instant_high_match: cleanNotifChannels.alert_new_match,
+          alert_new_match: cleanNotifChannels.alert_new_match,
+          alert_deadline_3d: cleanNotifChannels.alert_deadline_3d,
+          alert_applied_expiry: cleanNotifChannels.alert_applied_expiry,
+          email_enabled: cleanNotifChannels.email_enabled,
+          telegram_enabled: cleanNotifChannels.telegram_enabled,
+          web_push_enabled: cleanNotifChannels.web_push_enabled
+        }
+      );
+      if (cleanNotifChannels.email_address) {
+        mergedPrefs.email_address = cleanNotifChannels.email_address;
+      }
+      payload.notification_preferences = mergedPrefs;
+    } else {
+      if (explicitChatId !== undefined) {
+        payload.telegram_chat_id = sanitizeTelegramChatId(explicitChatId);
+      }
+      if (explicitNotifPrefs !== undefined) {
+        payload.notification_preferences = explicitNotifPrefs;
+      }
+    }
 
     var saved = await callRpc("rpc_member_upsert_self", {
       p_firebase_uid: targetUser.uid,
@@ -566,8 +680,10 @@
     return map[code] || (err && err.message) || "Kimlik doğrulama hatası oluştu.";
   }
 
-  root.KPRFirebase = {
+  var api = {
     config: FIREBASE_CONFIG,
+    DEFAULT_NOTIFICATION_CHANNELS: DEFAULT_NOTIFICATION_CHANNELS,
+    sanitizeNotificationChannels: sanitizeNotificationChannels,
     ensureInit: ensureInit,
     detectInAppBrowser: detectInAppBrowser,
     callRpc: callRpc,
@@ -593,4 +709,11 @@
     onAuthStateChanged: onAuthStateChanged,
     translateFirebaseError: translateFirebaseError
   };
-})(window);
+
+  if (root) {
+    root.KPRFirebase = api;
+  }
+  if (typeof module !== "undefined" && module.exports) {
+    module.exports = api;
+  }
+})(typeof window !== "undefined" ? window : (typeof globalThis !== "undefined" ? globalThis : this));

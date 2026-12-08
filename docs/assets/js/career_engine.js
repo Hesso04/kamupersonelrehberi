@@ -6,13 +6,265 @@
 (function (root) {
   "use strict";
 
-  var VERSION = "3.0";
+  var VERSION = "4.0";
 
   var GENERIC_EDU_CODE = { ortaogretim: "2001", onlisans: "3001", lisans: "4001" };
   var EDU_TO_SCORE_TYPE = { ilkogretim: "KPSS_SIZ", ortaogretim: "P94", onlisans: "P93", lisans: "P3" };
+  var SCORE_TYPE_TO_EDU = { P94: "ortaogretim", P93: "onlisans", P3: "lisans" };
+  var EDU_LABELS = {
+    ilkogretim: "İlköğretim",
+    ortaogretim: "Ortaöğretim (Lise)",
+    onlisans: "Ön Lisans",
+    lisans: "Lisans",
+    yukseklisans: "Yüksek Lisans",
+    doktora: "Doktora",
+    karma: "Çoklu Düzey",
+    any: "Tüm Düzeyler"
+  };
+  var CERT_SHORT_LABELS = {
+    "6225": "Bilgisayar Sertifikası (6225)",
+    "6519": "B Sınıfı Ehliyet (6519)",
+    "6551": "C Sınıfı Ehliyet (6551)",
+    "6552": "D Sınıfı Ehliyet (6552)",
+    "6555": "SRC Belgesi (6555)",
+    "6556": "Psikoteknik Belgesi (6556)",
+    "6217": "Silahsız ÖGG Kimliği (6217)",
+    "6218": "Silahlı ÖGG Kimliği (6218)",
+    "6506": "Klavye Yeterliliği (6506)",
+    "6229": "Hijyen Belgesi (6229)",
+    "6341": "MYK Mesleki Yeterlilik (6341)",
+    "6514": "G Sınıfı Operatör Belgesi (6514)",
+    "6325": "İlk Yardım Belgesi (6325)",
+    "7100": "YDS 50+ (E Düzeyi)",
+    "7101": "YDS 60+ (D Düzeyi)",
+    "7103": "YDS 70+ (C Düzeyi)",
+    "7107": "YDS 80+ (B Düzeyi)",
+    "7109": "YDS 90+ (A Düzeyi)"
+  };
+  var GENERIC_DEPT_STOPWORDS = new Set([
+    "yonetimi", "yonetim", "teknolojisi", "teknolojileri", "teknoloji",
+    "bilimleri", "bilimi", "hizmetleri", "hizmeti", "muhendisligi", "muhendisi",
+    "isletmeciligi", "isletmesi", "programi", "bolumu", "fakultesi", "egitimi",
+    "ogretmenligi", "sanatlari", "tasarimi", "uzmanligi", "alani", "mezunu",
+    "onlisans", "lisans", "ortaogretim", "meslek", "yuksekokulu", "myo", "ve", "ile"
+  ]);
+  var LANG_DEPT_CODES = new Set(["3163", "4155", "4135", "4137"]);
+  var ROW_ELIM_PRIORITY = {
+    certs: 1,
+    yds: 2,
+    kpss_score: 3,
+    kpss_expired: 4,
+    age: 5,
+    gender: 6,
+    department: 7,
+    education: 8
+  };
   var YDS_LEVEL_ORDER = { "": 0, E: 1, D: 2, C: 3, B: 4, A: 5 };
   var YDS_LEVEL_TO_CODE = { E: "7100", D: "7101", C: "7103", B: "7107", A: "7109" };
   var YDS_CODE_TO_SCORE = { "7100": 50, "7101": 60, "7103": 70, "7107": 80, "7109": 90 };
+
+  var COACHING_ACTION_GUIDES = {
+    "6225": {
+      weeks: 4,
+      cost_band: "Ücretsiz (Halk Eğitim) / 1.500–3.500 TL (Üniversite SEM)",
+      authority: "MEB Halk Eğitim Merkezleri (e-Yaygın) veya Devlet Üniversiteleri SEM",
+      steps: [
+        "Önce üniversite transkriptinizi kontrol edin: En az 2 dönem (veya 160 saat) örgün bilgisayar dersi aldıysanız 6225'ten muaf sayılırsınız.",
+        "Muaf değilseniz e-Devlet > e-Yaygın üzerinden ilçenizdeki Halk Eğitim Merkezi 'Bilgisayar İşletmenliği (Operatörlüğü) 163 Saat' kursuna ücretsiz başvurun.",
+        "Acil ilan yakalıyorsanız devlet üniversitelerinin e-Devlet'te sorgulanabilir online SEM sertifika programlarını tamamlayın.",
+        "Sertifikanın e-Devlet 'MEB Yaygın Eğitim Sertifika Sorgulama' veya 'Üniversite Sertifika Sorgulama' ekranında barkodlu göründüğünü doğrulayın."
+      ],
+      tip: "VHKİ ve Bilgisayar İşletmeni kadrolarının %80'i 6225 şartı arar; 4 haftada alınabilen en yüksek getirili belgedir."
+    },
+    "6519": {
+      weeks: 8,
+      cost_band: "22.000–32.000 TL (Kurs + Harç + Sınav)",
+      authority: "MEB Özel Motorlu Taşıt Sürücü Kursları (MTSK) & Nüfus Müdürlüğü",
+      steps: [
+        "İlçenizdeki yetkili MTSK'ya nüfus cüzdanı, sağlık raporu ve biyometrik fotoğraf ile B sınıfı kayıt yaptırın.",
+        "Teorik eğitimi tamamlayıp MEB e-Sınav randevusunu alın (70+ puan barajı).",
+        "Direksiyon eğitimini tamamlayarak uygulamalı sınavı geçin ve sertifikanızı alın.",
+        "Vergi/harçları ödeyip Nüfus Müdürlüğü'nden çipli B sınıfı sürücü belgenizi bastırın (başvuru son gününde belge fiziken tescilli olmalıdır)."
+      ],
+      tip: "Belediye Zabıta, Teknisyen, Tekniker ve saha kadrolarının neredeyse tamamında en az B sınıfı ehliyet zorunludur."
+    },
+    "6551": {
+      weeks: 8,
+      cost_band: "20.000–30.000 TL (B üzerine fark kursu + Harç)",
+      authority: "MEB Özel MTSK (İleri Sınıf) & Nüfus Müdürlüğü",
+      steps: [
+        "Ön şartları kontrol edin: En az 21 yaşını doldurmuş ve halihazırda B sınıfı sürücü belgesine sahip olmalısınız.",
+        "Yetkili MTSK'ya C (veya CE) sınıfı fark eğitimi için kayıt olun (teorik sınavdan muafsınız, yalnızca direksiyon sınavına girersiniz).",
+        "Ağır vasıta direksiyon uygulama sınavını geçtikten sonra harç yatırıp Nüfus Müdürlüğü'nden ehliyetinizi yenileyin."
+      ],
+      tip: "Belediye İtfaiye Eri ve OGM Arazöz Şoförü kadrolarında C sınıfı ehliyet KPSS taban puanını 6–10 puan aşağı çeker."
+    },
+    "6552": {
+      weeks: 8,
+      cost_band: "22.000–32.000 TL (B üzerine fark kursu + Harç)",
+      authority: "MEB Özel MTSK (Otobüs Sınıfı) & Nüfus Müdürlüğü",
+      steps: [
+        "Ön şartları kontrol edin: En az 24 yaşını doldurmuş ve B sınıfı ehliyete sahip olmalısınız.",
+        "Yetkili MTSK'ya D (veya DE) sınıfı direksiyon fark eğitimine başvurun.",
+        "Direksiyon sınavını geçip harç ödemesi sonrası Nüfus Müdürlüğü'nden yeni sürücü belgenizi teslim alın."
+      ],
+      tip: "Belediye ulaşım (İETT/EGO/ESHOT) ve kamu otobüs şoförlüğü alımlarında D sınıfı + SRC-2 + Psikoteknik üçlüsü doğrudan fark yaratır."
+    },
+    "6555": {
+      weeks: 3,
+      cost_band: "5.500–8.500 TL (Kurs + Sınav + Kart)",
+      authority: "MEB Onaylı SRC Eğitim Merkezleri & e-Devlet",
+      steps: [
+        "Hedef kadroya göre türü seçin: Yolcu taşımacılığı için SRC-2 (SRC-1 kapsar), yük/kargo ve kamu hizmet aracı için SRC-4 (SRC-3 kapsar).",
+        "MEB yetkili SRC merkezinde ~32-36 saatlik eğitimi tamamlayın.",
+        "MEB teorik + görsel (uygulama) sınavını geçip harç yatırarak belgeyi e-Devlet 'Mesleki Yeterlilik Belgesi Sorgulama' ekranına işlettirin."
+      ],
+      tip: "25.02.2003 öncesi B/C/D/E ehliyeti olanlar sınava girmeden e-Devlet üzerinden muafiyetle SRC alabilir."
+    },
+    "6556": {
+      weeks: 1,
+      cost_band: "2.000–3.500 TL",
+      authority: "İl Sağlık Müdürlüğü Ruhsatlı Psikoteknik Değerlendirme Merkezleri",
+      steps: [
+        "Ruhsatlı bir psikoteknik merkezinden randevu alın (test yaklaşık 1 saat sürer).",
+        "Psikolog eşliğinde bilgisayarlı dikkat, refleks ve algı testini tamamlayın.",
+        "Raporun 45 gün içinde psikiyatri uzmanı tarafından e-Rapor sisteminde onaylanmasını sağlayın ve e-Devlet'te göründüğünü kontrol edin."
+      ],
+      tip: "Aynı hafta içinde tamamlanabilen en hızlı şoförlük belgesidir; 5 yıl geçerlidir."
+    },
+    "6217": {
+      weeks: 5,
+      cost_band: "10.000–16.000 TL (Kurs + Sağlık Kurulu + Harç)",
+      authority: "EGM Özel Güvenlik Daire Başkanlığı / Yetkili ÖGG Eğitim Kurumları",
+      steps: [
+        "En az ortaokul mezunu ve 18 yaş üstü iseniz yetkili Özel Güvenlik Eğitim Kurumuna kayıt olun (100 saatlik silahsız eğitim).",
+        "Tam teşekküllü devlet hastanesinden 'Özel Güvenlik Görevlisi Olur (Silahsız)' ibareli heyet raporu alın.",
+        "EGM tarafından iki ayda bir yapılan yazılı Özel Güvenlik Sınavında en az 60 puan alın.",
+        "Sertifika + harç + güvenlik soruşturması sonrası İl Emniyet Müdürlüğü'nden 5188 sayılı ÖGG Kimlik Kartınızı teslim alın."
+      ],
+      tip: "Üniversite, KYK ve bakanlık 4/B Koruma ve Güvenlik kadrolarında 6217 kimliği KPSS tabanını 65–68 bandına kadar düşürür."
+    },
+    "6218": {
+      weeks: 6,
+      cost_band: "13.000–20.000 TL (Kurs + Sağlık Kurulu + Harç)",
+      authority: "EGM Özel Güvenlik Daire Başkanlığı / Yetkili ÖGG Eğitim Kurumları",
+      steps: [
+        "Ön şartları doğrulayın: En az lise mezunu ve 21 yaşını doldurmuş olmalısınız.",
+        "Yetkili ÖGG kurumunda 120 saatlik silahlı eğitimi (20 saat silah bilgisi ve atış dahil) tamamlayın.",
+        "Devlet hastanesinden 'Silahlı Özel Güvenlik Görevlisi Olur' ibareli sağlık kurulu raporu alın.",
+        "EGM yazılı + silah atış sınavını geçip İl Emniyet Müdürlüğü'nden silahlı kimlik kartınızı alın (silahsız 6217 şartını otomatik karşılar)."
+      ],
+      tip: "Silahlı 6218 kartı hem silahlı hem silahsız tüm kamu güvenlik ilanlarına kapı açar; 5 yılda bir yenileme eğitimi gerekir."
+    },
+    "6506": {
+      weeks: 6,
+      cost_band: "Ücretsiz (Halk Eğitim / Online Pratik)",
+      authority: "Adalet Bakanlığı Sınav Komisyonları & Halk Eğitim Merkezleri",
+      steps: [
+        "Resmi Zabıt Katipliği metin havuzunu kullanarak günde en az 45 dakika F veya Q klavye hız çalışması yapın.",
+        "3 dakikada yanlışsız en az 90 net kelime barajını (ideal hedef: 110+ kelime) düzenli testlerle geçin.",
+        "Örgün/yaygın eğitimden bilgisayar/daktilo dersi almadıysanız Halk Eğitim'den MEB onaylı Bilgisayar/Klavye sertifikası edinin."
+      ],
+      tip: "Adalet Bakanlığı Zabıt Katipliği alımlarında KPSS barajı 70'tir; adayların çoğu uygulama hızında elendiği için 110+ kelime büyük avantaj sağlar."
+    },
+    "6229": {
+      weeks: 1,
+      cost_band: "Ücretsiz (Halk Eğitim e-Yaygın) / 800–1.500 TL",
+      authority: "MEB Halk Eğitim Merkezleri (e-Yaygın) & Mesleki Eğitim Merkezleri",
+      steps: [
+        "e-Devlet > e-Yaygın portalından 8 saatlik 'Hijyen Eğitimi' kursuna başvurun ve e-Devlet barkodlu sertifikanızı 1 haftada alın.",
+        "Aşçılık kadroları için ek olarak Mesleki Eğitim Merkezi (MESEM) üzerinden Kalfalık/Ustalık veya Aşçılık sertifikası durumunuzu doğrulayın."
+      ],
+      tip: "KYK yurtları, devlet hastaneleri ve üniversite 4/B aşçı/destek personeli kadrolarında 6229 belgesi taban puanı 61–65'e kadar indirir."
+    },
+    "6341": {
+      weeks: 3,
+      cost_band: "3.000–6.000 TL (MYK Sınav & Belge Ücreti)",
+      authority: "Mesleki Yeterlilik Kurumu (MYK) Yetkilendirilmiş Belgelendirme Kuruluşları",
+      steps: [
+        "MYK Portal (portal.myk.gov.tr) üzerinden hedef alanınızdaki (kaloriferci, elektrik bakım, kaynakçı, makine bakımcı vb.) ulusal yeterliliği bulun.",
+        "Yetkilendirilmiş Belgelendirme Kuruluşuna (YBK) teorik + performans sınavı için başvurun.",
+        "Başarılı olduktan sonra barkodlu MYK Mesleki Yeterlilik Belgenizin e-Devlet'te görüntülendiğini kontrol edin."
+      ],
+      tip: "İŞKUR 4/D sürekli işçi ve üniversite 4/B teknik destek kadrolarında MYK belgesi ciddi rekabet avantajı yaratır."
+    },
+    "6514": {
+      weeks: 5,
+      cost_band: "12.000–20.000 TL (Kurs + Harç)",
+      authority: "MEB Onaylı İş Makinesi Operatörlük Kursları & Nüfus Müdürlüğü",
+      steps: [
+        "Hedeflenen makine türüne (Forklift, Beko Loder, Ekskavatör, Greyder vb.) göre MEB yetkili operatörlük kursuna kayıt olun.",
+        "Teorik ve saha uygulama sınavını geçerek operatörlük sertifikasını alın.",
+        "Karayolunda kullanılacak araçlar için sertifikayı Nüfus Müdürlüğü'nde sürücü belgenize G sınıfı olarak işletin."
+      ],
+      tip: "DSİ, Karayolları (KGM) ve belediye sürekli işçi/operatör alımlarında KPSS şartsız veya düşük rekabetli alım fırsatı sunar."
+    },
+    "6325": {
+      weeks: 1,
+      cost_band: "2.000–3.500 TL",
+      authority: "İl Sağlık Müdürlüğü Onaylı İlk Yardım Eğitim Merkezleri / TSSF",
+      steps: [
+        "İl Sağlık Müdürlüğü ruhsatlı bir merkezde 16 saatlik (2 gün) Temel İlk Yardım eğitimine katılın.",
+        "İl Sağlık Müdürlüğü sınavında yazılı + uygulama aşamasını geçerek 3 yıl geçerli kimlik kartınızı alın.",
+        "Cankurtaranlık için ek olarak TSSF yetkili merkezlerinden Bronz/Gümüş Cankurtaran belgesi edinin."
+      ],
+      tip: "Gençlik ve Spor Bakanlığı tesisleri ile AFAD/belediye saha kadrolarında doğrudan tercih veya ön koşul sebebidir."
+    },
+    "7100": {
+      weeks: 10,
+      cost_band: "ÖSYM Sınav Ücreti (~600–900 TL)",
+      authority: "ÖSYM (YDS / e-YDS / YÖKDİL)",
+      steps: [
+        "ÖSYM takviminden en yakın e-YDS (her ay Ankara/İstanbul/İzmir/Adana) veya YÖKDİL oturumuna başvurun.",
+        "50+ puan (E düzeyi) için 40/80 doğru yeterlidir: temel gramer, bağlaçlar, kelime kökü ve paragraf stratejisine odaklanın.",
+        "Son 5 yılın çıkmış YDS/YÖKDİL sorularını süreli çözerek en az 55+ net güvence bandına çıkın."
+      ],
+      tip: "e-YDS her ay yapıldığı için sonucu aynı gün açıklanır; acil 50+ dil şartı gereken ilanlarda en hızlı yoldur."
+    },
+    "7101": {
+      weeks: 12,
+      cost_band: "ÖSYM Sınav Ücreti (~600–900 TL)",
+      authority: "ÖSYM (YDS / e-YDS / YÖKDİL)",
+      steps: [
+        "60+ puan (D düzeyi) için 48/80 doğru gerekir; haftada en az 3 tam deneme + akademik kelime tekrarı planlayın.",
+        "Kurum kılavuzunda YÖKDİL geçerli ise (birçok 4/B ve uzmanlık ilanında geçerlidir) Sosyal/Fen alan YÖKDİL ile daha hızlı 60+ alabilirsiniz.",
+        "Sınav sonucu açıklandığında 5 yıllık geçerlilik süresi boyunca tüm merkezi ve açıktan alımlarda kullanabilirsiniz."
+      ],
+      tip: "D düzeyi (60+) TÜİK, TCDD, Ulaştırma Bakanlığı ve KİT mühendis/uzman kadrolarının ana kapısını açar."
+    },
+    "7103": {
+      weeks: 16,
+      cost_band: "ÖSYM Sınav Ücreti (~600–900 TL)",
+      authority: "ÖSYM (YDS / e-YDS / YÖKDİL)",
+      steps: [
+        "70+ puan (C düzeyi) için 56/80 doğru gerekir; okuma parçaları, cümle tamamlama ve çeviri sorularında hız kazanın.",
+        "Aylık e-YDS oturumlarını hedefleyerek ilk denemede 65 bandını, ikinci denemede 70+ bandını garantileyin.",
+        "KPSS B + YDS C kombinasyonu ile DHMİ, Ticaret Bakanlığı, 375 KHK Sözleşmeli Bilişim ve Uzman Yrd. kadrolarını takip edin."
+      ],
+      tip: "7103 (YDS 70+) kamuda en büyük maaş sıçraması (DHMİ/KİT, 375 Bilişim, Uzman Yardımcılığı) yaratan eşiktir."
+    },
+    "7107": {
+      weeks: 20,
+      cost_band: "ÖSYM Sınav Ücreti (~600–900 TL)",
+      authority: "ÖSYM (YDS / e-YDS) veya Eşdeğer TOEFL iBT / PTE",
+      steps: [
+        "80+ puan (B düzeyi) için 64/80 doğru hedeflenir; ileri akademik okuma, paragraf bütünlüğü ve yakın anlamlı cümle pratiği yapın.",
+        "Alternatif olarak ÖSYM eşdeğerlik tablosundaki uluslararası sınavları (TOEFL iBT / PTE Academic) değerlendirin.",
+        "80+ puan ile hem yüksek dil tazminatı (A/B kademesi) hem de kıdemli bilişim/AB uzmanlığı kadrolarına başvurun."
+      ],
+      tip: "B düzeyi (80+) TÜBİTAK, Merkez Bankası, BDDK/SPK ve uluslararası proje uzmanlıklarında güçlü elemeyi geçmenizi sağlar."
+    },
+    "7109": {
+      weeks: 24,
+      cost_band: "ÖSYM Sınav Ücreti (~600–900 TL)",
+      authority: "ÖSYM (YDS / e-YDS) veya Eşdeğer Uluslararası Sınavlar",
+      steps: [
+        "90+ puan (A düzeyi) için 72/80 doğru gerekir; ileri düzey akademik metin analizi ve eşanlamlı kelime hakimiyeti geliştirin.",
+        "Haftalık zamanlı denemelerle yanlış yapılan soru tiplerini (diyalog, anlam bütünlüğünü bozan cümle vb.) sıfırlayın."
+      ],
+      tip: "A düzeyi (90+) Dışişleri Bakanlığı, Mütercim-Tercümanlık ve üst düzey uluslararası kurum kadroları için altın standarttır."
+    }
+  };
 
   var CERT_IMPLICATION_DAG = {
     "6218": ["6217"],
@@ -1362,6 +1614,912 @@
     };
   }
 
+  function parseOptionalFloat(val) {
+    if (val === undefined || val === null || val === "" || val === 0 || val === "0") return null;
+    var fv = Number(val);
+    return (!isNaN(fv) && fv > 0) ? fv : null;
+  }
+
+  function cleanDeptPhrase(raw) {
+    var s = normalizeTr(raw);
+    if (!s) return "";
+    for (var i = 0; i < 2; i++) {
+      var nxt = s.replace(/\s+(?:bolumu|bolumleri|programi|programlari|fakultesi|fakulteleri|mezunu|mezunlari|myo|onlisans|on lisans|lisans|alani)$/, "").trim();
+      if (nxt === s) break;
+      s = nxt;
+    }
+    return s.replace(/\s+/g, " ").trim();
+  }
+
+  function parseUserDeptPhrases(departmentText) {
+    var raw = String(departmentText || "").trim();
+    if (!raw) return [];
+    var out = [];
+    raw.split(/[,;/|]+/).forEach(function (part) {
+      var cleaned = cleanDeptPhrase(part);
+      if (cleaned.length >= 3 && out.indexOf(cleaned) === -1) out.push(cleaned);
+      var noParen = cleanDeptPhrase(part.replace(/\([^)]*\)/g, " "));
+      if (noParen.length >= 3 && out.indexOf(noParen) === -1) out.push(noParen);
+    });
+    return out;
+  }
+
+  function guideWeeks(code, codeById, actionGuides) {
+    var g = actionGuides && actionGuides[code];
+    if (g && typeof g === "object" && g.weeks) return parseInt(g.weeks, 10);
+    var info = (codeById && codeById[code]) || {};
+    if (info.acquire_time_weeks) return parseInt(info.acquire_time_weeks, 10);
+    return String(code).indexOf("71") === 0 ? 12 : 4;
+  }
+
+  function matchRowDepartment(row, effEdu, userDeptCodes, userDeptPhrases, codesList, reqV2DeptForEdu) {
+    var rowAny = Boolean(row.accepts_any_department);
+    var rowCodes = (row.osym_codes || []).map(function (c) { return String(c || "").trim(); }).filter(Boolean);
+    var rowDepts = (row.departments || []).map(function (d) { return String(d || "").trim(); }).filter(Boolean);
+    var genericCode = GENERIC_EDU_CODE[effEdu] || null;
+    var specificRowCodes = rowCodes.filter(function (c) { return c !== "2001" && c !== "3001" && c !== "4001"; });
+    var hasWildcardCode = Boolean(genericCode && rowCodes.indexOf(genericCode) !== -1);
+    var hasWildcardPhrase = rowDepts.some(function (d) {
+      var dn = normalizeTr(d);
+      return hasAny(dn, ["herhangi bir", "tum onlisans", "tum lisans", "tum ortaogretim"]);
+    });
+
+    if (rowAny || hasWildcardPhrase || (hasWildcardCode && !rowDepts.length)) {
+      return {
+        matched: true,
+        specific: false,
+        matched_codes: [],
+        detail: "Genel mezuniyet (" + (genericCode || effEdu) + ") kapsamında açık"
+      };
+    }
+
+    if (!specificRowCodes.length && !rowDepts.length) {
+      var fallbackSpec = (reqV2DeptForEdu || []).filter(function (c) { return c !== "2001" && c !== "3001" && c !== "4001"; });
+      if (fallbackSpec.length) {
+        specificRowCodes = fallbackSpec;
+      } else {
+        var unvanNorm = normalizeTr(row.unvan || "");
+        var genericTitles = [
+          "memur", "buro personeli", "destek personeli", "temizlik",
+          "hizmetli", "sofor", "koruma ve guvenlik", "zabita", "itfaiye"
+        ];
+        if (hasAny(unvanNorm, genericTitles)) {
+          return {
+            matched: true,
+            specific: false,
+            matched_codes: [],
+            detail: "Genel unvan kapsamında açık (kılavuzdan bölüm şartı teyit edilmelidir)"
+          };
+        }
+        return {
+          matched: false,
+          specific: false,
+          matched_codes: [],
+          detail: "Bu kadronun bölüm şartı PDF tablosunda açık listelenmemiş (ilan kılavuzunu kontrol edin)"
+        };
+      }
+    }
+
+    var userSpecificCodes = new Set();
+    userDeptCodes.forEach(function (c) {
+      if (c !== "2001" && c !== "3001" && c !== "4001") userSpecificCodes.add(c);
+    });
+
+    // 1. ÖSYM kodu kesişimi
+    if (specificRowCodes.length) {
+      var common = specificRowCodes.filter(function (c) { return userSpecificCodes.has(c); });
+      if (common.length) {
+        return {
+          matched: true,
+          specific: true,
+          matched_codes: common,
+          detail: "Bölümünüz " + common.join(",") + " nitelik koduyla birebir uyuşuyor"
+        };
+      }
+    }
+
+    // 2. Dikkatli normalize bölüm adı eşleşmesi
+    if (rowDepts.length && (userDeptPhrases.length || userSpecificCodes.size > 0)) {
+      for (var ri = 0; ri < rowDepts.length; ri++) {
+        var rdRaw = rowDepts[ri];
+        var rdFullNorm = normalizeTr(rdRaw);
+        if (!rdFullNorm || rdFullNorm.indexOf("belirtilen") !== -1) continue;
+
+        var rdCodes = new Set(
+          mapTextToOsymCodes(rdRaw, effEdu, "mezuniyet", codesList).filter(function (c) {
+            return c !== "2001" && c !== "3001" && c !== "4001";
+          })
+        );
+
+        if (rdCodes.size > 0 && userSpecificCodes.size > 0) {
+          var inter = Array.from(rdCodes).filter(function (c) { return userSpecificCodes.has(c); }).sort(cmpStr);
+          if (inter.length) {
+            return {
+              matched: true,
+              specific: true,
+              matched_codes: inter,
+              detail: "Bölümünüz " + rdRaw + " (" + inter.join(",") + ") şartıyla uyuşuyor"
+            };
+          }
+          // Ayrık ÖSYM kodları varsa metin alt-dizisi eşleşmesine ASLA izin verme
+          continue;
+        }
+
+        var rdVariants = [];
+        var v1 = cleanDeptPhrase(rdRaw);
+        if (v1.length >= 3) rdVariants.push(v1);
+        var v2 = cleanDeptPhrase(rdRaw.replace(/\([^)]*\)/g, " "));
+        if (v2.length >= 3 && rdVariants.indexOf(v2) === -1) rdVariants.push(v2);
+
+        for (var ui = 0; ui < userDeptPhrases.length; ui++) {
+          var up = userDeptPhrases[ui];
+          for (var vi = 0; vi < rdVariants.length; vi++) {
+            var rdv = rdVariants[vi];
+            if (up === rdv) {
+              return {
+                matched: true,
+                specific: true,
+                matched_codes: [],
+                detail: "Bölümünüz '" + rdRaw + "' şartıyla birebir uyuşuyor"
+              };
+            }
+            var shorter = up.length <= rdv.length ? up : rdv;
+            var longer = up.length <= rdv.length ? rdv : up;
+            if (
+              shorter.length >= 6 &&
+              shorter.indexOf(" ") !== -1 &&
+              !GENERIC_DEPT_STOPWORDS.has(shorter) &&
+              new RegExp("(?:^|[^a-z0-9])" + escapeRegex(shorter) + "(?:$|[^a-z0-9])").test(longer)
+            ) {
+              return {
+                matched: true,
+                specific: true,
+                matched_codes: [],
+                detail: "Bölümünüz '" + rdRaw + "' şartıyla uyuşuyor"
+              };
+            }
+          }
+        }
+      }
+    }
+
+    var reqLbl = rowDepts.length
+      ? (rowDepts.slice(0, 7).join(", ") + (rowDepts.length > 7 ? " vb." : ""))
+      : specificRowCodes.slice(0, 6).join(", ");
+    return {
+      matched: false,
+      specific: false,
+      matched_codes: [],
+      detail: "Bölüm şartı uyuşmuyor (aranan: " + reqLbl + ")"
+    };
+  }
+
+  function computeScoreAndBand(p) {
+    var w = SCORING_WEIGHTS_V2;
+    var basePts = p.isKuraMode ? w.base_kura : w.base_kpss;
+    var deptPts = p.specificDeptMatched ? w.dept_specific_bonus : w.dept_generic_bonus;
+
+    var kpssPts = 0;
+    if (p.track === "OZEL_SINAV") {
+      kpssPts = 8;
+    } else if (p.isKuraMode) {
+      kpssPts = w.kura_bonus;
+    } else if (p.scoreDelta !== null) {
+      if (p.isActiveJob) {
+        kpssPts = Math.min(28, jsRound(10.0 + p.scoreDelta * 1.2));
+      } else {
+        if (p.scoreDelta >= 0) kpssPts = Math.min(28, jsRound(10.0 + p.scoreDelta * 1.5));
+        else if (p.scoreDelta >= -1.5) kpssPts = 2;
+        else kpssPts = -6;
+      }
+    } else if (p.userScore !== null) {
+      kpssPts = Math.max(-8, Math.min(26, jsRound((p.userScore - 60.0) * 0.9)));
+    }
+
+    var cityPts = p.cityMatched ? w.city_exact_bonus : (p.isNationwide ? w.city_nationwide_bonus : 0);
+    var certPts = (p.hasCerts && p.gapCount === 0) ? w.cert_ready_bonus : (!p.hasCerts ? w.cert_none_bonus : 0);
+    var quotaVal = Number(p.quotaVal || 0);
+    var quotaPts = quotaVal >= 50 ? w.quota_high_bonus : (quotaVal >= 10 ? w.quota_mid_bonus : 0);
+    var interviewAdj = (p.isActiveJob && p.hasInterview && (p.track === "KPSS_B_4B" || p.track === "KPSS_B_MERKEZI")) ? w.interview_friction : 0;
+    var confAdj = (p.isActiveJob && p.confidence === "medium") ? w.medium_confidence_penalty : 0;
+
+    var rawScore = basePts + deptPts + kpssPts + cityPts + certPts + quotaPts + interviewAdj + confAdj;
+    var trackCap = w.max_eligible_score;
+    if (p.track === "OZEL_SINAV") trackCap = w.special_exam_score_cap;
+    else if (p.track === "KPSS_A_KARIYER") trackCap = w.kpss_a_score_cap;
+    else if (p.track === "BILISIM_375") trackCap = w.bilisim_375_score_cap;
+    else if (p.isPilot) trackCap = 60;
+
+    var potentialScore = Math.max(w.min_eligible_score, Math.min(trackCap, rawScore));
+
+    var scoreBreakdown = {
+      base: basePts,
+      dept_bonus: deptPts,
+      kpss_bonus: kpssPts,
+      city_bonus: cityPts,
+      cert_bonus: certPts,
+      quota_bonus: quotaPts,
+      interview_adj: interviewAdj,
+      confidence_adj: confAdj,
+      track_cap: trackCap < w.max_eligible_score ? trackCap : null
+    };
+
+    var band, prob;
+    if (p.isKuraMode) {
+      band = "Kura / Şans Bazlı";
+      prob = "Kura / Şans";
+    } else if (p.track === "OZEL_SINAV") {
+      band = "Özel Yarışma Sınavı";
+      prob = "Özel Sınav";
+    } else if (p.track === "KPSS_A_KARIYER") {
+      band = "KPSS A / Özel Sınav";
+      prob = "KPSS A";
+    } else if (potentialScore >= w.high_band_threshold) {
+      band = "Yüksek Uyum";
+      prob = "Yüksek";
+    } else if (potentialScore >= w.medium_band_threshold) {
+      band = "Orta Uyum";
+      prob = "Orta";
+    } else {
+      band = "Düşük Uyum";
+      prob = "Düşük";
+    }
+
+    return {
+      potential_score: potentialScore,
+      score_breakdown: scoreBreakdown,
+      band: band,
+      probability: prob
+    };
+  }
+
+  function evaluatePositionRows(ctx) {
+    var reqV2 = ctx.reqV2;
+    var positions = ctx.positions;
+    var track = reqV2.track || "KPSS_B_MERKEZI";
+    var confidence = reqV2.confidence || "high";
+    var eduAllowed = reqV2.education_allowed || ["ortaogretim", "onlisans", "lisans"];
+    var deptByEdu = reqV2.dept_by_edu || {};
+    var ydsReq = reqV2.yds || { required: false, min_level: null, min_score: null };
+    var ageRule = reqV2.age_rule || { max_age: null, min_age: null };
+    var reqGender = reqV2.gender || null;
+    var is4b = Boolean(reqV2.is_4b);
+    var isNationwide = Boolean(reqV2.is_nationwide);
+    var pdfVerified = (reqV2.pdf_verified === undefined || reqV2.pdf_verified === null) ? true : Boolean(reqV2.pdf_verified);
+    var pdfSummary = String(reqV2.pdf_summary || "");
+
+    var employmentRegime = reqV2.employment_regime || resolveEmploymentRegime(track, is4b, "");
+    var applicationChannel = reqV2.application_channel || (track === "ISKUR_4D_KURA" ? "iskur" : (track === "OZEL_SINAV" ? "osym_ais" : "kurum_web"));
+    var specialConditions = Array.isArray(reqV2.special_conditions) ? reqV2.special_conditions.slice() : [];
+    var marketRoleKey = (reqV2.market_role_key !== undefined) ? reqV2.market_role_key : null;
+
+    var has6225Exemption = Boolean(ctx.profile.has_6225_transcript_exemption) ||
+      Array.from(ctx.userDepts).some(function (c) { return CERT_6225_EXEMPT_SET.has(c); });
+
+    var karmaBSts = new Set();
+    var anyRowHasMaxAge = false;
+    var anyRowHasYds = false;
+    positions.forEach(function (r) {
+      var rel = normalizeTr(r.education_level || "");
+      var rst = String(r.score_type || "").toUpperCase().trim();
+      if ((rel === "karma" || rel === "any" || rel === "") && (rst === "P3" || rst === "P93" || rst === "P94")) {
+        karmaBSts.add(rst);
+      }
+      if (parseOptionalFloat(r.max_age) !== null) anyRowHasMaxAge = true;
+      if (parseOptionalFloat(r.yds_min_score) !== null) anyRowHasYds = true;
+    });
+    var hasMultiKarmaSts = karmaBSts.size >= 2;
+
+    var allPositions = [];
+    var matchedPositions = [];
+    var nearMissPositions = [];
+    var rejectedPositions = [];
+    var evalPairs = [];
+
+    positions.forEach(function (row, idx) {
+      var sira = (row.sira !== undefined && row.sira !== null) ? row.sira : (idx + 1);
+      var unvan = String(row.unvan || "");
+      var adet = parseInt(row.adet || 0, 10) || 0;
+      var rowEduRaw = String(row.education_level || "");
+      var rowEdu = normalizeTr(rowEduRaw);
+      var rowSt = String(row.score_type || "").toUpperCase().trim();
+      var rowMinKpss = parseOptionalFloat(row.min_kpss);
+      var rowCertsRaw = (row.cert_codes || []).map(function (c) { return String(c || "").trim(); }).filter(Boolean);
+      var rowCertsEff = rowCertsRaw.slice();
+      if (rowCertsEff.indexOf("6218") !== -1 && rowCertsEff.indexOf("6217") !== -1) {
+        rowCertsEff = rowCertsEff.filter(function (c) { return c !== "6217"; });
+      }
+      if ((rowCertsEff.indexOf("6551") !== -1 || rowCertsEff.indexOf("6552") !== -1) && rowCertsEff.indexOf("6519") !== -1) {
+        rowCertsEff = rowCertsEff.filter(function (c) { return c !== "6519"; });
+      }
+
+      var rowYdsMin = parseOptionalFloat(row.yds_min_score);
+      if (rowYdsMin === null && positions.length === 1 && ydsReq.required && !anyRowHasYds) {
+        rowYdsMin = parseOptionalFloat(ydsReq.min_score);
+      }
+
+      var rowMaxAgeF = parseOptionalFloat(row.max_age);
+      var rowMaxAge = rowMaxAgeF !== null
+        ? Math.trunc(rowMaxAgeF)
+        : ((positions.length === 1 && ageRule.max_age && !anyRowHasMaxAge) ? parseInt(ageRule.max_age, 10) : null);
+
+      var rowGenderRaw = normalizeTr(row.gender || "");
+      var rowGender = (rowGenderRaw === "erkek" || rowGenderRaw === "kadin")
+        ? rowGenderRaw
+        : ((reqGender === "erkek" || reqGender === "kadin") ? reqGender : null);
+
+      var rowMissingCerts = [];
+      var used6225Exemption = false;
+      rowCertsEff.forEach(function (cc) {
+        if (ctx.userCerts.has(cc)) return;
+        if (cc === "6225" && has6225Exemption) {
+          used6225Exemption = true;
+          return;
+        }
+        if (rowMissingCerts.indexOf(cc) === -1) rowMissingCerts.push(cc);
+      });
+
+      if (ctx.jobHardFailed) {
+        var pubJobFail = {
+          sira: sira,
+          unvan: unvan,
+          adet: adet,
+          education_level: rowEduRaw,
+          accepts_any_department: Boolean(row.accepts_any_department),
+          departments: (row.departments || []).slice(),
+          osym_codes: (row.osym_codes || []).slice(),
+          score_type: row.score_type !== undefined ? row.score_type : null,
+          min_kpss: row.min_kpss !== undefined ? row.min_kpss : null,
+          cert_codes: (row.cert_codes || []).slice(),
+          cert_notes: (row.cert_notes || []).slice(),
+          yds_min_score: row.yds_min_score !== undefined ? row.yds_min_score : null,
+          max_age: row.max_age !== undefined ? row.max_age : null,
+          gender: row.gender !== undefined ? row.gender : null,
+          special_notes: (row.special_notes || []).slice(),
+          row_status: "eliminated",
+          blocker_category: ctx.baseBlockerCat,
+          missing_certs: rowMissingCerts,
+          reason: ctx.baseBlockers.length ? ctx.baseBlockers[0] : "İlan genel şartları sağlanmıyor"
+        };
+        allPositions.push(pubJobFail);
+        rejectedPositions.push(pubJobFail);
+        return;
+      }
+
+      var hardFails = [];
+
+      // 1. Öğrenim düzeyi
+      var eduOk = false;
+      if (rowEdu === "ilkogretim" || rowEdu === "ortaogretim" || rowEdu === "onlisans" || rowEdu === "lisans") {
+        eduOk = ctx.effEdu === rowEdu;
+        if (!eduOk && track === "ISKUR_4D_KURA") {
+          if (rowEdu === "ilkogretim" || (rowEdu === "ortaogretim" && (ctx.effEdu === "onlisans" || ctx.effEdu === "lisans"))) {
+            eduOk = true;
+          }
+        }
+      } else if (rowEdu === "yukseklisans") {
+        eduOk = (ctx.effEdu === "lisans") && (["yl", "yuksek lisans", "yuksek_lisans", "doktora", "docent", "profesor"].indexOf(ctx.acadLevel) !== -1);
+      } else if (rowEdu === "doktora") {
+        eduOk = (ctx.effEdu === "lisans") && (["doktora", "docent", "profesor"].indexOf(ctx.acadLevel) !== -1);
+      } else {
+        if (hasMultiKarmaSts && SCORE_TYPE_TO_EDU[rowSt]) {
+          eduOk = ctx.effEdu === SCORE_TYPE_TO_EDU[rowSt];
+        } else {
+          var genC = GENERIC_EDU_CODE[ctx.effEdu] || null;
+          var rowCodeSet = new Set((row.osym_codes || []).map(function (c) { return String(c || "").trim(); }));
+          if (eduAllowed.indexOf(ctx.effEdu) !== -1) eduOk = true;
+          else if (genC && rowCodeSet.has(genC)) eduOk = true;
+          else if (SCORE_TYPE_TO_EDU[rowSt] && SCORE_TYPE_TO_EDU[rowSt] === ctx.effEdu) eduOk = true;
+          else if (ctx.effEdu === "ilkogretim" && track === "ISKUR_4D_KURA") eduOk = true;
+        }
+      }
+
+      if (!eduOk) {
+        var reqEduLbl = EDU_LABELS[rowEdu] || rowEduRaw || "Belirtilmemiş";
+        var usrEduLbl = EDU_LABELS[ctx.effEdu] || ctx.effEdu;
+        hardFails.push(["education", "Sıra " + sira + " (" + unvan + ") öğrenim düzeyi uyumsuz (gerekli: " + reqEduLbl + ", sizin: " + usrEduLbl + ")"]);
+      }
+
+      // 2. Bölüm eşleşmesi
+      var deptRes = matchRowDepartment(row, ctx.effEdu, ctx.userDepts, ctx.userDeptPhrases, ctx.codesList, deptByEdu[ctx.effEdu] || []);
+      if (eduOk && !deptRes.matched) {
+        var reqEduLbl2 = EDU_LABELS[rowEdu] || rowEduRaw || ctx.effEdu;
+        hardFails.push(["department", "Sıra " + sira + " (" + unvan + " — " + reqEduLbl2 + "): " + deptRes.detail]);
+      }
+
+      // 3. KPSS puanı & puan türü
+      var rowIsKpssFree = (track === "ISKUR_4D_KURA") || (rowSt === "KPSS_SIZ" || rowSt === "ALES" || rowSt === "ALES_YOK" || rowSt === "TUS_DUS");
+      var rowIsOzelNoKpss = (track === "OZEL_SINAV") || (rowSt === "OZEL" && rowMinKpss === null);
+      var rowScoreDelta = null;
+      if (!rowIsKpssFree && !rowIsOzelNoKpss) {
+        var uScore = ctx.kpssStatus.user_score;
+        var kCode = ctx.kpssStatus.code;
+        if (kCode === "EXPIRED") {
+          hardFails.push(["kpss_expired", "KPSS puanınızın 2 yıllık geçerlilik süresi dolmuştur"]);
+        } else if (kCode === "MISSING" || uScore === null) {
+          var stLbl = (["P3", "P93", "P94", "KPSS_A", "EKPSS"].indexOf(rowSt) !== -1) ? rowSt : (EDU_TO_SCORE_TYPE[ctx.effEdu] || "P3");
+          hardFails.push(["kpss_score", "Sıra " + sira + " (" + unvan + ") için geçerli " + stLbl + " KPSS puanı girilmemiş"]);
+        } else if ((rowSt === "P3" || rowSt === "P93" || rowSt === "P94") && rowEdu !== "karma" && rowEdu !== "any" && rowEdu !== "" && rowSt !== ctx.kpssStatus.score_type) {
+          hardFails.push(["kpss_score", "Sıra " + sira + " (" + unvan + ") " + rowSt + " puanı istiyor; profiliniz " + ctx.kpssStatus.score_type]);
+        } else if (rowMinKpss !== null) {
+          rowScoreDelta = round2(uScore - rowMinKpss);
+          if (uScore < rowMinKpss) {
+            hardFails.push(["kpss_score", "Sıra " + sira + " (" + unvan + ") için KPSS puanınız (" + uScore.toFixed(2) + ") yasal barajın (" + rowMinKpss.toFixed(0) + ") altında"]);
+          }
+        }
+      }
+
+      // 4. Yaş & Cinsiyet
+      if (rowMaxAge && ctx.userAge !== null && ctx.userAge > rowMaxAge) {
+        hardFails.push(["age", "Sıra " + sira + " (" + unvan + ") için " + rowMaxAge + " yaş sınırı aşılmış (yaşınız: " + ctx.userAge + ")"]);
+      }
+
+      var rowGenderWarn = null;
+      if (rowGender === "erkek" || rowGender === "kadin") {
+        var gLbl = rowGender === "erkek" ? "Erkek" : "Kadın";
+        if ((ctx.userGender === "erkek" || ctx.userGender === "kadin") && ctx.userGender !== rowGender) {
+          hardFails.push(["gender", "Sıra " + sira + " (" + unvan + ") yalnızca " + gLbl + " adaylara açıktır"]);
+        } else if (ctx.userGender !== "erkek" && ctx.userGender !== "kadin") {
+          rowGenderWarn = "Sıra " + sira + " kadrosunda " + gLbl + " şartı bulunuyor; profilinizde cinsiyet belirtilmedi";
+        }
+      }
+
+      // 5. YDS kontrolü
+      var rowMissingDil = null;
+      if (rowYdsMin !== null && rowYdsMin > 0) {
+        var reqYdsLvl = ydsScoreToLevel(rowYdsMin) || "E";
+        if (ctx.userYdsNum !== null && ctx.userYdsNum >= rowYdsMin) {
+          // ok
+        } else if (ctx.userYdsNum !== null && (rowYdsMin - ctx.userYdsNum) > 10.0) {
+          hardFails.push(["yds", "Sıra " + sira + " (" + unvan + ") için YDS puanınız (" + ctx.userYdsNum.toFixed(0) + ") barajın (" + rowYdsMin.toFixed(0) + ") 10+ puan altında"]);
+        } else {
+          rowMissingDil = reqYdsLvl;
+        }
+      }
+
+      var rowGapCount = rowMissingCerts.length + (rowMissingDil ? 1 : 0);
+      var rowStatus, rowBlockerCat, rowReason;
+      if (hardFails.length) {
+        rowStatus = "eliminated";
+        rowBlockerCat = hardFails[0][0];
+        rowReason = hardFails[0][1];
+      } else if (rowGapCount === 0) {
+        rowStatus = "eligible";
+        rowBlockerCat = null;
+        rowReason = "Sıra " + sira + " (" + unvan + ") — tüm kadro şartları karşılanıyor";
+      } else if (rowGapCount >= 1 && rowGapCount <= 2) {
+        rowStatus = "near_miss";
+        rowBlockerCat = rowMissingCerts.length ? "certs" : "yds";
+        var gp = [];
+        if (rowMissingCerts.length) gp.push("Eksik belge: " + rowMissingCerts.join(", "));
+        if (rowMissingDil) gp.push("Eksik dil: YDS " + rowMissingDil + " düzeyi");
+        rowReason = "Sıra " + sira + " (" + unvan + ") — " + gp.join(" / ");
+      } else {
+        rowStatus = "eliminated";
+        rowBlockerCat = rowMissingCerts.length ? "certs" : "yds";
+        rowReason = "Sıra " + sira + " (" + unvan + ") — 3+ eksik belge/dil şartı (" + rowMissingCerts.join(", ") + ")";
+      }
+
+      var pubRow = {
+        sira: sira,
+        unvan: unvan,
+        adet: adet,
+        education_level: rowEduRaw,
+        accepts_any_department: Boolean(row.accepts_any_department),
+        departments: (row.departments || []).slice(),
+        osym_codes: (row.osym_codes || []).slice(),
+        score_type: row.score_type !== undefined ? row.score_type : null,
+        min_kpss: row.min_kpss !== undefined ? row.min_kpss : null,
+        cert_codes: (row.cert_codes || []).slice(),
+        cert_notes: (row.cert_notes || []).slice(),
+        yds_min_score: row.yds_min_score !== undefined ? row.yds_min_score : null,
+        max_age: row.max_age !== undefined ? row.max_age : null,
+        gender: row.gender !== undefined ? row.gender : null,
+        special_notes: (row.special_notes || []).slice(),
+        row_status: rowStatus,
+        blocker_category: rowBlockerCat,
+        missing_certs: rowMissingCerts,
+        reason: rowReason
+      };
+      var metaRow = {
+        edu_ok: eduOk,
+        dept_matched: deptRes.matched,
+        specific_dept_matched: deptRes.specific,
+        dept_detail: deptRes.detail,
+        score_delta: rowScoreDelta,
+        row_min_kpss: rowMinKpss,
+        row_st: rowSt,
+        row_is_kpss_free: rowIsKpssFree,
+        row_is_ozel_no_kpss: rowIsOzelNoKpss,
+        row_certs_eff: rowCertsEff,
+        missing_dil: rowMissingDil,
+        used_6225_exemption: used6225Exemption,
+        gender_warn: rowGenderWarn,
+        gap_count: rowGapCount
+      };
+
+      allPositions.push(pubRow);
+      evalPairs.push({ pub: pubRow, meta: metaRow });
+      if (rowStatus === "eligible") matchedPositions.push(pubRow);
+      else if (rowStatus === "near_miss") nearMissPositions.push(pubRow);
+      else rejectedPositions.push(pubRow);
+    });
+
+    if (ctx.jobHardFailed) {
+      var isKuraJob = (track === "ISKUR_4D_KURA") || (track !== "OZEL_SINAV" && ctx.jobIsKpssFree);
+      if (marketRoleKey === null && (track === "KPSS_B_MERKEZI" || track === "KPSS_B_4B" || track === "BILISIM_375" || track === "KPSS_A_KARIYER")) {
+        marketRoleKey = resolveMarketRoleKey(track, "", false);
+      }
+      var mktFail = computeMarketPosition(true, confidence, track, isKuraJob, null, marketRoleKey, ctx.kpssStatus.user_score);
+      return {
+        bucket: "ELIMINATED",
+        eligible: false,
+        near_miss: false,
+        needs_guide_verification: false,
+        score: 0,
+        potential_score: 0,
+        score_delta: null,
+        score_breakdown: {},
+        band: "Uygun Değil",
+        probability: "Uygun Değil",
+        estimated_cutoff: mktFail.estimated_cutoff,
+        market_band: mktFail.market_band,
+        employment_regime: employmentRegime,
+        application_channel: applicationChannel,
+        special_conditions: specialConditions,
+        checks: ctx.baseChecks.slice(),
+        reasons: [],
+        blockers: ctx.baseBlockers.slice(),
+        primary_blocker: ctx.baseBlockers.length ? ctx.baseBlockers[0] : null,
+        blocker_category: ctx.baseBlockerCat,
+        missing_certs: [],
+        missing_dil: null,
+        city_matched: ctx.cityMatched,
+        pdf_verified: pdfVerified,
+        pdf_summary: pdfSummary,
+        matched_positions: [],
+        near_miss_positions: [],
+        rejected_positions: rejectedPositions,
+        all_positions: allPositions
+      };
+    }
+
+    var kCode2 = ctx.kpssStatus.code;
+    var uScore2 = ctx.kpssStatus.user_score;
+
+    function buildPassChecksForRow(pub, meta, isNearMissRow) {
+      var cList = ctx.baseChecks.slice();
+      cList.push({
+        gate: "G3",
+        label: "Öğrenim Düzeyi",
+        state: "PASS",
+        detail: "Öğrenim düzeyiniz (" + (EDU_LABELS[ctx.effEdu] || ctx.effEdu) + ") Sıra " + pub.sira + " (" + pub.unvan + ") kadrosuyla uyumlu"
+      });
+      cList.push({ gate: "G4", label: "Bölüm Kodu", state: "PASS", detail: meta.dept_detail });
+      if (track === "OZEL_SINAV" || meta.row_is_ozel_no_kpss) {
+        cList.push({ gate: "G5", label: "Özel Yarışma Sınavı", state: "WARN", detail: "KPSS B puanı yerine ÖSYM / kurum özel yarışma sınavı puanı ile alım yapılır" });
+      } else if (meta.row_is_kpss_free) {
+        cList.push({ gate: "G5", label: "KPSS Şartı", state: "PASS", detail: "KPSS B puanı gerektirmez (Kura / Doğrudan / Özel Sınav)" });
+      } else if (track === "KPSS_A_KARIYER" || meta.row_st === "KPSS_A") {
+        cList.push({
+          gate: "G5",
+          label: "KPSS A Puan Türü",
+          state: "WARN",
+          detail: uScore2 !== null
+            ? ("İlan KPSS A puan türü + kurum sınavı ister; P3 puanınız (" + uScore2.toFixed(2) + ") ön referans alınmıştır")
+            : "İlan KPSS A puan türü + kurum sınavı ister"
+        });
+      } else if (meta.score_delta !== null) {
+        if (kCode2 === "EXPIRING_SOON" || kCode2 === "ASSUMED_VALID_NO_DATE") {
+          cList.push({ gate: "G5", label: "KPSS Barajı", state: "WARN", detail: "Barajı geçiyorsunuz (+" + meta.score_delta.toFixed(2) + "); " + ctx.kpssStatus.label });
+        } else {
+          cList.push({ gate: "G5", label: "KPSS Barajı", state: "PASS", detail: "KPSS puanınız Sıra " + pub.sira + " barajının +" + meta.score_delta.toFixed(2) + " puan üzerinde" });
+        }
+      } else {
+        var stL = ctx.kpssStatus.score_type || EDU_TO_SCORE_TYPE[ctx.effEdu] || "P3";
+        if (kCode2 === "ASSUMED_VALID_NO_DATE" && uScore2 !== null) {
+          cList.push({ gate: "G5", label: "KPSS Puanı", state: "WARN", detail: "Geçerli varsayılan " + stL + ": " + uScore2.toFixed(2) + " (sınav tarihi eksik)" });
+        } else if (kCode2 === "EXPIRING_SOON" && uScore2 !== null) {
+          cList.push({ gate: "G5", label: "KPSS Puanı", state: "WARN", detail: "Süresi yakında dolacak " + stL + ": " + uScore2.toFixed(2) });
+        } else if (uScore2 !== null) {
+          cList.push({ gate: "G5", label: "KPSS Puanı", state: "PASS", detail: "Geçerli " + stL + ": " + uScore2.toFixed(2) + " puan mevcut" });
+        } else {
+          cList.push({ gate: "G5", label: "KPSS Şartı", state: "PASS", detail: "KPSS baraj şartı uyumlu" });
+        }
+      }
+
+      if (meta.gender_warn) {
+        cList.push({ gate: "G6", label: "Cinsiyet Şartı", state: "WARN", detail: meta.gender_warn });
+      } else {
+        cList.push({ gate: "G6", label: "Yaş & Cinsiyet", state: "PASS", detail: "Yaş ve cinsiyet şartlarıyla uyumlu" });
+      }
+      cList.push({ gate: "G7", label: "4/B Durumu", state: "PASS", detail: "4/B sözleşmeli fesih engeli bulunmuyor" });
+
+      if (isNearMissRow) {
+        cList.push({ gate: "G8", label: "Belge & Yabancı Dil", state: "FAIL", detail: pub.reason });
+      } else {
+        cList.push({ gate: "G8", label: "Belge & Yabancı Dil", state: "PASS", detail: "İstenen sertifika ve yabancı dil şartları eksiksiz" });
+      }
+      return cList;
+    }
+
+    // DURUM 1: ELIGIBLE
+    var eligiblePairs = evalPairs.filter(function (pm) { return pm.pub.row_status === "eligible"; });
+    if (eligiblePairs.length) {
+      eligiblePairs.sort(function (a, b) {
+        var sa = a.meta.specific_dept_matched ? 0 : 1;
+        var sb = b.meta.specific_dept_matched ? 0 : 1;
+        if (sa !== sb) return sa - sb;
+        var da = a.meta.score_delta !== null ? a.meta.score_delta : -999.0;
+        var db = b.meta.score_delta !== null ? b.meta.score_delta : -999.0;
+        if (da !== db) return db - da;
+        if (a.pub.adet !== b.pub.adet) return b.pub.adet - a.pub.adet;
+        return Number(a.pub.sira || 9999) - Number(b.pub.sira || 9999);
+      });
+      var bestElig = eligiblePairs[0];
+      var bestPub = bestElig.pub;
+      var bestMeta = bestElig.meta;
+      var matchedHeadcount = eligiblePairs.reduce(function (acc, pm) { return acc + pm.pub.adet; }, 0);
+      var effQuota = matchedHeadcount > 0 ? matchedHeadcount : ctx.quotaVal;
+      var isKuraMode = (track === "ISKUR_4D_KURA") || (track !== "OZEL_SINAV" && (bestMeta.row_is_kpss_free || ctx.jobIsKpssFree));
+
+      if (marketRoleKey === null && (track === "KPSS_B_MERKEZI" || track === "KPSS_B_4B" || track === "BILISIM_375" || track === "KPSS_A_KARIYER")) {
+        marketRoleKey = resolveMarketRoleKey(track, "", bestMeta.specific_dept_matched);
+      }
+      var mktElig = computeMarketPosition(true, confidence, track, isKuraMode, bestMeta.row_min_kpss, marketRoleKey, uScore2);
+      var sbElig = computeScoreAndBand({
+        isActiveJob: true,
+        track: track,
+        confidence: confidence,
+        isKuraMode: isKuraMode,
+        isPilot: Boolean(reqV2.is_pilot),
+        hasInterview: Boolean(reqV2.has_interview),
+        specificDeptMatched: bestMeta.specific_dept_matched,
+        scoreDelta: bestMeta.score_delta,
+        userScore: uScore2,
+        cityMatched: ctx.cityMatched,
+        isNationwide: isNationwide,
+        hasCerts: bestMeta.row_certs_eff.length > 0,
+        gapCount: 0,
+        quotaVal: effQuota
+      });
+
+      var eligReasons = [
+        "Doğrulanmış PDF tablosunda " + eligiblePairs.length + " kadro satırına uygunsunuz (toplam " + matchedHeadcount + " kontenjan — Sıra " + bestPub.sira + ": " + bestPub.unvan + ").",
+        bestMeta.dept_detail
+      ];
+      if (bestMeta.score_delta !== null) {
+        eligReasons.push("KPSS puanınız Sıra " + bestPub.sira + " yasal barajının +" + bestMeta.score_delta.toFixed(2) + " puan üzerinde");
+      }
+      if (bestMeta.used_6225_exemption) {
+        eligReasons.push("6225 Bilgisayar şartı bilişim bölümü / transkript muafiyeti ile karşılandı");
+      }
+      if (ctx.cityMatched) {
+        eligReasons.push("Tercih ettiğiniz şehir (" + ctx.recCityDisplay + ") ile uyumlu");
+      }
+
+      return {
+        bucket: "ELIGIBLE",
+        eligible: true,
+        near_miss: false,
+        needs_guide_verification: false,
+        score: sbElig.potential_score,
+        potential_score: sbElig.potential_score,
+        score_delta: bestMeta.score_delta,
+        score_breakdown: sbElig.score_breakdown,
+        band: sbElig.band,
+        probability: sbElig.probability,
+        estimated_cutoff: mktElig.estimated_cutoff,
+        market_band: mktElig.market_band,
+        employment_regime: employmentRegime,
+        application_channel: applicationChannel,
+        special_conditions: specialConditions,
+        checks: buildPassChecksForRow(bestPub, bestMeta, false),
+        reasons: eligReasons,
+        blockers: [],
+        primary_blocker: null,
+        blocker_category: null,
+        missing_certs: [],
+        missing_dil: null,
+        city_matched: ctx.cityMatched,
+        pdf_verified: pdfVerified,
+        pdf_summary: pdfSummary,
+        matched_positions: matchedPositions,
+        near_miss_positions: nearMissPositions,
+        rejected_positions: rejectedPositions,
+        all_positions: allPositions
+      };
+    }
+
+    // DURUM 2: NEAR_MISS
+    var nmPairs = evalPairs.filter(function (pm) { return pm.pub.row_status === "near_miss"; });
+    if (nmPairs.length) {
+      function nmMaxWeeks(pm) {
+        var reqCs = pm.pub.missing_certs.slice();
+        if (pm.meta.missing_dil) reqCs.push(YDS_LEVEL_TO_CODE[pm.meta.missing_dil] || "7101");
+        if (!reqCs.length) return 4;
+        return reqCs.reduce(function (mx, c) { return Math.max(mx, guideWeeks(c, ctx.codeById, ctx.actionGuides)); }, 0);
+      }
+      nmPairs.sort(function (a, b) {
+        if (a.meta.gap_count !== b.meta.gap_count) return a.meta.gap_count - b.meta.gap_count;
+        var wa = nmMaxWeeks(a);
+        var wb = nmMaxWeeks(b);
+        if (wa !== wb) return wa - wb;
+        var sa = a.meta.specific_dept_matched ? 0 : 1;
+        var sb = b.meta.specific_dept_matched ? 0 : 1;
+        if (sa !== sb) return sa - sb;
+        var da = a.meta.score_delta !== null ? a.meta.score_delta : -999.0;
+        var db = b.meta.score_delta !== null ? b.meta.score_delta : -999.0;
+        if (da !== db) return db - da;
+        if (a.pub.adet !== b.pub.adet) return b.pub.adet - a.pub.adet;
+        return Number(a.pub.sira || 9999) - Number(b.pub.sira || 9999);
+      });
+      var bestNm = nmPairs[0];
+      var nmPub = bestNm.pub;
+      var nmMeta = bestNm.meta;
+      var nmQuota = nmPairs.reduce(function (acc, pm) { return acc + pm.pub.adet; }, 0) || ctx.quotaVal;
+      var nmKuraMode = (track === "ISKUR_4D_KURA") || (track !== "OZEL_SINAV" && (nmMeta.row_is_kpss_free || ctx.jobIsKpssFree));
+
+      if (marketRoleKey === null && (track === "KPSS_B_MERKEZI" || track === "KPSS_B_4B" || track === "BILISIM_375" || track === "KPSS_A_KARIYER")) {
+        marketRoleKey = resolveMarketRoleKey(track, "", nmMeta.specific_dept_matched);
+      }
+      var mktNm = computeMarketPosition(true, confidence, track, nmKuraMode, nmMeta.row_min_kpss, marketRoleKey, uScore2);
+      var sbNm = computeScoreAndBand({
+        isActiveJob: true,
+        track: track,
+        confidence: confidence,
+        isKuraMode: nmKuraMode,
+        isPilot: Boolean(reqV2.is_pilot),
+        hasInterview: Boolean(reqV2.has_interview),
+        specificDeptMatched: nmMeta.specific_dept_matched,
+        scoreDelta: nmMeta.score_delta,
+        userScore: uScore2,
+        cityMatched: ctx.cityMatched,
+        isNationwide: isNationwide,
+        hasCerts: nmMeta.row_certs_eff.length > 0,
+        gapCount: nmMeta.gap_count,
+        quotaVal: nmQuota
+      });
+      var rawNmScore = Math.max(10, sbNm.potential_score - SCORING_WEIGHTS_V2.near_miss_gap_penalty * nmMeta.gap_count);
+      var nmScore = Math.max(5, Math.min(sbNm.potential_score - 1, rawNmScore));
+
+      var nmReasons = [
+        "Doğrulanmış PDF tablosunda Sıra " + nmPub.sira + " (" + nmPub.unvan + ", " + nmPub.adet + " kadro) için ana şartları sağlıyorsunuz; yalnızca eksik belge/dil tamamlanmalı.",
+        nmMeta.dept_detail
+      ];
+      if (ctx.cityMatched) {
+        nmReasons.push("Tercih ettiğiniz şehir (" + ctx.recCityDisplay + ") ile uyumlu");
+      }
+      var nmMissingCerts = nmPub.missing_certs.slice();
+      var nmMissingDil = nmMeta.missing_dil;
+      var nmBcat = nmMissingCerts.length ? "certs" : "yds";
+
+      return {
+        bucket: "NEAR_MISS",
+        eligible: false,
+        near_miss: true,
+        needs_guide_verification: false,
+        score: nmScore,
+        potential_score: sbNm.potential_score,
+        score_delta: nmMeta.score_delta,
+        score_breakdown: sbNm.score_breakdown,
+        band: "Kıl Payı",
+        probability: "Kıl Payı",
+        estimated_cutoff: mktNm.estimated_cutoff,
+        market_band: mktNm.market_band,
+        employment_regime: employmentRegime,
+        application_channel: applicationChannel,
+        special_conditions: specialConditions,
+        checks: buildPassChecksForRow(nmPub, nmMeta, true),
+        reasons: nmReasons,
+        blockers: [nmPub.reason],
+        primary_blocker: nmPub.reason,
+        blocker_category: nmBcat,
+        missing_certs: nmMissingCerts,
+        missing_dil: nmMissingDil,
+        city_matched: ctx.cityMatched,
+        pdf_verified: pdfVerified,
+        pdf_summary: pdfSummary,
+        matched_positions: matchedPositions,
+        near_miss_positions: nearMissPositions,
+        rejected_positions: rejectedPositions,
+        all_positions: allPositions
+      };
+    }
+
+    // DURUM 3: ELIMINATED (önce adayın effEdu düzeyine uyan satırlar!)
+    var sameEduPairs = evalPairs.filter(function (pm) { return pm.meta.edu_ok; });
+    var elimChecks = ctx.baseChecks.slice();
+    var blockerCat, primaryReason, primDelta, primMinKpss, primMissingCerts, primMissingDil;
+    if (sameEduPairs.length) {
+      sameEduPairs.sort(function (a, b) {
+        var pa = ROW_ELIM_PRIORITY[a.pub.blocker_category || "department"] || 99;
+        var pb = ROW_ELIM_PRIORITY[b.pub.blocker_category || "department"] || 99;
+        if (pa !== pb) return pa - pb;
+        if (a.pub.adet !== b.pub.adet) return b.pub.adet - a.pub.adet;
+        return Number(a.pub.sira || 9999) - Number(b.pub.sira || 9999);
+      });
+      var primPair = sameEduPairs[0];
+      var primPub = primPair.pub;
+      var primMeta = primPair.meta;
+      blockerCat = primPub.blocker_category || "department";
+      primaryReason = primPub.reason;
+      primDelta = primMeta.score_delta;
+      primMinKpss = primMeta.row_min_kpss;
+      primMissingCerts = primPub.missing_certs.slice();
+      primMissingDil = primMeta.missing_dil;
+
+      elimChecks.push({
+        gate: "G3",
+        label: "Öğrenim Düzeyi",
+        state: "PASS",
+        detail: "Öğrenim düzeyiniz (" + (EDU_LABELS[ctx.effEdu] || ctx.effEdu) + ") Sıra " + primPub.sira + " (" + primPub.unvan + ") kadrosuyla uyumlu"
+      });
+      var gateMap = {
+        department: ["G4", "Bölüm Kodu"],
+        kpss_score: ["G5", "KPSS Barajı"],
+        kpss_expired: ["G5", "KPSS Geçerliliği"],
+        age: ["G6", "Yaş Şartı"],
+        gender: ["G6", "Cinsiyet Şartı"],
+        certs: ["G8", "Belge & Yabancı Dil"],
+        yds: ["G8", "Yabancı Dil (YDS)"]
+      };
+      var gPair = gateMap[blockerCat] || ["G4", "Kadro Şartı"];
+      elimChecks.push({ gate: gPair[0], label: gPair[1], state: "FAIL", detail: primaryReason });
+    } else {
+      var availEdus = [];
+      evalPairs.forEach(function (pm) {
+        var lbl = EDU_LABELS[normalizeTr(pm.pub.education_level || "")] || String(pm.pub.education_level || "");
+        if (lbl && availEdus.indexOf(lbl) === -1) availEdus.push(lbl);
+      });
+      blockerCat = "education";
+      primaryReason = "Öğrenim düzeyi uyumsuz (PDF kadroları: " + availEdus.join(", ") + ", sizin: " + (EDU_LABELS[ctx.effEdu] || ctx.effEdu) + ")";
+      primDelta = null;
+      primMinKpss = null;
+      primMissingCerts = [];
+      primMissingDil = null;
+      elimChecks.push({ gate: "G3", label: "Öğrenim Düzeyi", state: "FAIL", detail: primaryReason });
+    }
+
+    var isKuraJob3 = (track === "ISKUR_4D_KURA") || (track !== "OZEL_SINAV" && ctx.jobIsKpssFree);
+    if (marketRoleKey === null && (track === "KPSS_B_MERKEZI" || track === "KPSS_B_4B" || track === "BILISIM_375" || track === "KPSS_A_KARIYER")) {
+      marketRoleKey = resolveMarketRoleKey(track, "", false);
+    }
+    var mktElim = computeMarketPosition(true, confidence, track, isKuraJob3, primMinKpss, marketRoleKey, uScore2);
+
+    return {
+      bucket: "ELIMINATED",
+      eligible: false,
+      near_miss: false,
+      needs_guide_verification: false,
+      score: 0,
+      potential_score: 0,
+      score_delta: primDelta,
+      score_breakdown: {},
+      band: "Uygun Değil",
+      probability: "Uygun Değil",
+      estimated_cutoff: mktElim.estimated_cutoff,
+      market_band: mktElim.market_band,
+      employment_regime: employmentRegime,
+      application_channel: applicationChannel,
+      special_conditions: specialConditions,
+      checks: elimChecks,
+      reasons: [],
+      blockers: [primaryReason],
+      primary_blocker: primaryReason,
+      blocker_category: blockerCat,
+      missing_certs: primMissingCerts,
+      missing_dil: primMissingDil,
+      city_matched: ctx.cityMatched,
+      pdf_verified: pdfVerified,
+      pdf_summary: pdfSummary,
+      matched_positions: matchedPositions,
+      near_miss_positions: nearMissPositions,
+      rejected_positions: rejectedPositions,
+      all_positions: allPositions
+    };
+  }
+
   function evaluateRecordV2(opts) {
     var checks = [];
     var reasons = [];
@@ -1395,11 +2553,19 @@
     var is4b = Boolean(reqV2.is_4b);
     var recCities = reqV2.cities || [];
     var isNationwide = Boolean(reqV2.is_nationwide);
+    var pdfVerified = Boolean(reqV2.pdf_verified);
+    var pdfSummary = String(reqV2.pdf_summary || "");
+    var positions = Array.isArray(reqV2.positions) ? reqV2.positions : [];
     var profile = opts.profile;
     var effEdu = opts.effEdu;
     var kpssStatus = opts.kpssStatus;
     var userDepts = opts.userDepts;
     var userCerts = opts.userCerts;
+    var codesList = opts.osymCodes || [];
+    var codeById = opts.codeById || {};
+    var actionGuides = opts.actionGuides || COACHING_ACTION_GUIDES;
+    var userDeptPhrases = opts.userDeptPhrases || parseUserDeptPhrases(profile.department_text);
+    var userYdsNum = (opts.userYdsNum !== undefined) ? opts.userYdsNum : parseOptionalFloat(profile.yds_score);
 
     // --- G1: İlan Durumu / Süre / İptal ---
     if (opts.isActiveJob) {
@@ -1500,10 +2666,45 @@
       }
     }
 
+    // v4.0 PDF Kadro Satırı (req_v2.positions[]) Değerlendiricisi
+    if (opts.isActiveJob && positions.length) {
+      var emp4bPos = normalizeTr(profile.employment_4b_status || "");
+      if (is4b && emp4bPos === "resigned_lt_1y") {
+        addFail("G7", "4/B Bekleme Süresi", "657/4-B sözleşmesini 1 yıldan kısa süre önce fesheden adaylar yeni 4/B kadrolarına başvuramaz", "ban_4b");
+      }
+      var jobHardFailed = checks.some(function (c) { return c.state === "FAIL"; });
+      return evaluatePositionRows({
+        reqV2: reqV2,
+        positions: positions,
+        baseChecks: checks,
+        baseBlockers: blockers,
+        baseBlockerCat: firstBlockerCategory,
+        jobHardFailed: jobHardFailed,
+        recCityDisplay: opts.recCityDisplay,
+        profile: profile,
+        effEdu: effEdu,
+        acadLevel: acadLevel,
+        kpssStatus: kpssStatus,
+        userDepts: userDepts,
+        userDeptPhrases: userDeptPhrases,
+        userCerts: userCerts,
+        userYdsNum: userYdsNum,
+        userAge: opts.userAge,
+        userGender: opts.userGender,
+        cityMatched: cityMatched,
+        quotaVal: Number(opts.quotaVal || 0),
+        jobIsKpssFree: Boolean(opts.jobIsKpssFree),
+        codesList: codesList,
+        codeById: codeById,
+        actionGuides: actionGuides
+      });
+    }
+
     // --- G3: Öğrenim Düzeyi ---
     var isKpssFree = track === "ISKUR_4D_KURA" || eduAllowed.every(function (e) {
-      var st = (scoreByEdu[e] || {}).score_type;
-      return st === "KPSS_SIZ" || st === "ALES_YOK" || st === "TUS_DUS";
+      var cfg = scoreByEdu[e] || {};
+      var st = cfg.score_type;
+      return st === "KPSS_SIZ" || st === "ALES_YOK" || st === "TUS_DUS" || Boolean(cfg.is_kpss_free);
     });
     var eduOk = eduAllowed.indexOf(effEdu) !== -1;
     if (!eduOk && isKpssFree && track === "ISKUR_4D_KURA") {
@@ -1549,7 +2750,9 @@
     // --- G5: KPSS Durumu, Puan Türü & Yasal Baraj / Geçmiş Taban ---
     var eduScoreCfg = scoreByEdu[effEdu] || (eduAllowed.length ? scoreByEdu[eduAllowed[0]] : null) || {};
     var recScoreType = eduScoreCfg.score_type || (isKpssFree ? "KPSS_SIZ" : (EDU_TO_SCORE_TYPE[effEdu] || "P3"));
-    var recMinScore = eduScoreCfg.min_baraj;
+    var recMinScore = (eduScoreCfg.min_baraj !== undefined && eduScoreCfg.min_baraj !== null)
+      ? eduScoreCfg.min_baraj
+      : (eduScoreCfg.min_score !== undefined ? eduScoreCfg.min_score : null);
     var scoreDelta = null;
 
     if (track === "OZEL_SINAV" || recScoreType === "OZEL_SINAV") {
@@ -1692,12 +2895,22 @@
     }
     var mkt = computeMarketPosition(opts.isActiveJob, confidence, track, isKuraMode, recMinScore, marketRoleKey, kpssStatus.user_score);
 
+    var emptyPosMeta = {
+      pdf_verified: pdfVerified,
+      pdf_summary: pdfSummary,
+      matched_positions: [],
+      near_miss_positions: [],
+      rejected_positions: [],
+      all_positions: []
+    };
+
     // 1. G1-G7 FAIL -> ELIMINATED
     if (hardG1G7Failed) {
-      return {
+      return Object.assign({
         bucket: "ELIMINATED",
         eligible: false,
         near_miss: false,
+        needs_guide_verification: false,
         score: 0,
         potential_score: 0,
         score_delta: scoreDelta,
@@ -1717,19 +2930,31 @@
         missing_certs: missingCerts,
         missing_dil: missingDil,
         city_matched: cityMatched
-      };
+      }, emptyPosMeta);
     }
 
-    // 2. Opak / düşük güvenli aktif ilan -> VERIFY_GUIDE
-    if (opts.isActiveJob && confidence === "low") {
+    // 2. Altın Sıfır-Halüsinasyon Dürüstlük Kapısı + Opak Resmi Gazete -> VERIFY_GUIDE
+    var hasExplicitWildcard = (recDepts || []).some(function (c) { return c === "2001" || c === "3001" || c === "4001"; });
+    var needsUnverifiedGuide = opts.isActiveJob &&
+      !pdfVerified &&
+      positions.length === 0 &&
+      (track === "KPSS_B_MERKEZI" || track === "KPSS_B_4B") &&
+      specificDepts.length === 0 &&
+      !hasExplicitWildcard;
+
+    if (opts.isActiveJob && (confidence === "low" || needsUnverifiedGuide)) {
       var vgScore = SCORING_WEIGHTS_V2.verify_guide_base;
       var cBonus = cityMatched ? 8 : (isNationwide ? 4 : 0);
       vgScore = Math.min(SCORING_WEIGHTS_V2.verify_guide_cap, vgScore + cBonus);
-      addWarn("G4", "Kılavuz Doğrulaması", "İlan başlığında kadro/bölüm ayrıntısı yer almıyor; resmi PDF kılavuz incelenmelidir");
-      return {
+      var vgNote = needsUnverifiedGuide
+        ? "Resmî PDF nitelik tablosu henüz ayrıştırılamadı; bölüm ve özel şartlar için ilan kılavuzunu incelemeniz gerekir."
+        : "İlan başlığında kadro/bölüm ayrıntısı yer almıyor; resmi PDF kılavuz incelenmelidir";
+      addWarn("G4", "Kılavuz Doğrulaması", vgNote);
+      return Object.assign({
         bucket: "VERIFY_GUIDE",
         eligible: false,
         near_miss: false,
+        needs_guide_verification: true,
         score: vgScore,
         potential_score: vgScore,
         score_delta: scoreDelta,
@@ -1742,101 +2967,54 @@
         application_channel: applicationChannel,
         special_conditions: specialConditions,
         checks: checks,
-        reasons: ["Resmi kurum duyurusu — kadro ve nitelik kodları için resmi kılavuz PDF incelenmelidir"],
+        reasons: [
+          needsUnverifiedGuide
+            ? vgNote
+            : "Resmi kurum duyurusu — kadro ve nitelik kodları için resmi kılavuz PDF incelenmelidir"
+        ],
         blockers: [],
         primary_blocker: null,
         blocker_category: null,
         missing_certs: missingCerts,
         missing_dil: missingDil,
         city_matched: cityMatched
-      };
+      }, emptyPosMeta);
     }
 
     // 3. Monotonik toplamsal skor + kulvar tavanları
     var w = SCORING_WEIGHTS_V2;
-    var basePts = isKuraMode ? w.base_kura : w.base_kpss;
-    var deptPts = specificDeptMatched ? w.dept_specific_bonus : w.dept_generic_bonus;
-
-    var kpssPts = 0;
-    if (track === "OZEL_SINAV") {
-      kpssPts = 8;
-    } else if (isKuraMode) {
-      kpssPts = w.kura_bonus;
-    } else if (scoreDelta !== null) {
-      if (opts.isActiveJob) {
-        kpssPts = Math.min(28, jsRound(10.0 + scoreDelta * 1.2));
-      } else {
-        if (scoreDelta >= 0) kpssPts = Math.min(28, jsRound(10.0 + scoreDelta * 1.5));
-        else if (scoreDelta >= -1.5) kpssPts = 2;
-        else kpssPts = -6;
-      }
-    } else if (kpssStatus.user_score !== null) {
-      kpssPts = Math.max(-8, Math.min(26, jsRound((kpssStatus.user_score - 60.0) * 0.9)));
-    }
-
-    var cityPts = cityMatched ? w.city_exact_bonus : (isNationwide ? w.city_nationwide_bonus : 0);
-    var certPts = (certsRequired.length && gapCount === 0) ? w.cert_ready_bonus : (!certsRequired.length ? w.cert_none_bonus : 0);
-    var quotaVal = Number(opts.quotaVal || 0);
-    var quotaPts = quotaVal >= 50 ? w.quota_high_bonus : (quotaVal >= 10 ? w.quota_mid_bonus : 0);
-    var interviewAdj = (opts.isActiveJob && reqV2.has_interview && (track === "KPSS_B_4B" || track === "KPSS_B_MERKEZI")) ? w.interview_friction : 0;
-    var confAdj = (opts.isActiveJob && confidence === "medium") ? w.medium_confidence_penalty : 0;
-
-    var rawScore = basePts + deptPts + kpssPts + cityPts + certPts + quotaPts + interviewAdj + confAdj;
-    var trackCap = w.max_eligible_score;
-    if (track === "OZEL_SINAV") trackCap = w.special_exam_score_cap;
-    else if (track === "KPSS_A_KARIYER") trackCap = w.kpss_a_score_cap;
-    else if (track === "BILISIM_375") trackCap = w.bilisim_375_score_cap;
-    else if (reqV2.is_pilot) trackCap = 60;
-
-    var potentialScore = Math.max(
-      w.min_eligible_score,
-      Math.min(trackCap, rawScore)
-    );
-
-    var scoreBreakdown = {
-      base: basePts,
-      dept_bonus: deptPts,
-      kpss_bonus: kpssPts,
-      city_bonus: cityPts,
-      cert_bonus: certPts,
-      quota_bonus: quotaPts,
-      interview_adj: interviewAdj,
-      confidence_adj: confAdj,
-      track_cap: trackCap < w.max_eligible_score ? trackCap : null
-    };
+    var sb = computeScoreAndBand({
+      isActiveJob: opts.isActiveJob,
+      track: track,
+      confidence: confidence,
+      isKuraMode: isKuraMode,
+      isPilot: Boolean(reqV2.is_pilot),
+      hasInterview: Boolean(reqV2.has_interview),
+      specificDeptMatched: specificDeptMatched,
+      scoreDelta: scoreDelta,
+      userScore: kpssStatus.user_score,
+      cityMatched: cityMatched,
+      isNationwide: isNationwide,
+      hasCerts: certsRequired.length > 0,
+      gapCount: gapCount,
+      quotaVal: Number(opts.quotaVal || 0)
+    });
+    var potentialScore = sb.potential_score;
+    var scoreBreakdown = sb.score_breakdown;
 
     // 4. ELIGIBLE
     if (gapCount === 0) {
-      var band, prob;
-      if (isKuraMode) {
-        band = "Kura / Şans Bazlı";
-        prob = "Kura / Şans";
-      } else if (track === "OZEL_SINAV") {
-        band = "Özel Yarışma Sınavı";
-        prob = "Özel Sınav";
-      } else if (track === "KPSS_A_KARIYER") {
-        band = "KPSS A / Özel Sınav";
-        prob = "KPSS A";
-      } else if (potentialScore >= w.high_band_threshold) {
-        band = "Yüksek Uyum";
-        prob = "Yüksek";
-      } else if (potentialScore >= w.medium_band_threshold) {
-        band = "Orta Uyum";
-        prob = "Orta";
-      } else {
-        band = "Düşük Uyum";
-        prob = "Düşük";
-      }
-      return {
+      return Object.assign({
         bucket: "ELIGIBLE",
         eligible: true,
         near_miss: false,
+        needs_guide_verification: false,
         score: potentialScore,
         potential_score: potentialScore,
         score_delta: scoreDelta,
         score_breakdown: scoreBreakdown,
-        band: band,
-        probability: prob,
+        band: sb.band,
+        probability: sb.probability,
         estimated_cutoff: mkt.estimated_cutoff,
         market_band: mkt.market_band,
         employment_regime: employmentRegime,
@@ -1850,16 +3028,18 @@
         missing_certs: [],
         missing_dil: null,
         city_matched: cityMatched
-      };
+      }, emptyPosMeta);
     }
 
     // 5. NEAR_MISS (G1-G7 PASS + 1..2 gaps)
     if (gapCount >= 1 && gapCount <= 2 && (scoreDelta === null || scoreDelta >= -1.0)) {
-      var nmScore = Math.max(10, potentialScore - w.near_miss_gap_penalty * gapCount);
-      return {
+      var rawNm = Math.max(10, potentialScore - w.near_miss_gap_penalty * gapCount);
+      var nmScore = Math.max(5, Math.min(potentialScore - 1, rawNm));
+      return Object.assign({
         bucket: "NEAR_MISS",
         eligible: false,
         near_miss: true,
+        needs_guide_verification: false,
         score: nmScore,
         potential_score: potentialScore,
         score_delta: scoreDelta,
@@ -1879,14 +3059,15 @@
         missing_certs: missingCerts,
         missing_dil: missingDil,
         city_matched: cityMatched
-      };
+      }, emptyPosMeta);
     }
 
     // 6. ELIMINATED (3+ gaps)
-    return {
+    return Object.assign({
       bucket: "ELIMINATED",
       eligible: false,
       near_miss: false,
+      needs_guide_verification: false,
       score: 0,
       potential_score: potentialScore,
       score_delta: scoreDelta,
@@ -1906,7 +3087,7 @@
       missing_certs: missingCerts,
       missing_dil: missingDil,
       city_matched: cityMatched
-    };
+    }, emptyPosMeta);
   }
 
   function buildHistoricalReqV2(hp) {
@@ -2110,10 +3291,289 @@
     };
   }
 
+  function attachNearMissCoaching(nearMissJobs, codeById, actionGuides) {
+    var activeNmReqSets = [];
+    nearMissJobs.forEach(function (nm) {
+      if (nm.source_kind === "active_job") {
+        var rs = new Set(nm.missing_certs || []);
+        if (nm.missing_dil) rs.add(YDS_LEVEL_TO_CODE[nm.missing_dil] || "7101");
+        activeNmReqSets.push(rs);
+      }
+    });
+
+    nearMissJobs.forEach(function (nm) {
+      var reqCodes = (nm.missing_certs || []).slice();
+      var md = nm.missing_dil || null;
+      if (md) {
+        var dcode = YDS_LEVEL_TO_CODE[md] || "7101";
+        if (reqCodes.indexOf(dcode) === -1) reqCodes.push(dcode);
+      }
+
+      var guides = [];
+      var shortNames = [];
+      reqCodes.forEach(function (code) {
+        var info = codeById[code] || {};
+        var g = (actionGuides && typeof actionGuides === "object") ? actionGuides[code] : null;
+        var name = info.title || ((String(code).indexOf("71") === 0 && md) ? ("YDS / YÖKDİL " + md + " Düzeyi") : ("ÖSYM " + code + " Belgesi"));
+        shortNames.push(CERT_SHORT_LABELS[code] || name);
+        if (g && typeof g === "object") {
+          guides.push({
+            code: code,
+            name: name,
+            weeks: parseInt(g.weeks || info.acquire_time_weeks || 4, 10),
+            cost_band: g.cost_band || "Kuruma göre değişir",
+            authority: g.authority || info.acquire_source || "Yetkili Kurum",
+            steps: Array.isArray(g.steps) ? g.steps.slice() : [],
+            tip: g.tip || ""
+          });
+        } else {
+          guides.push({
+            code: code,
+            name: name,
+            weeks: parseInt(info.acquire_time_weeks || (String(code).indexOf("71") === 0 ? 12 : 4), 10),
+            cost_band: "Kuruma göre değişir",
+            authority: info.acquire_source || "Yetkili Kurum / MEB / ÖSYM",
+            steps: [
+              "Resmî ilan kılavuzundaki " + code + " nitelik kodu koşullarını kontrol edin.",
+              (info.acquire_source || "Yetkili kurum") + " üzerinden başvuru/eğitim takvimini inceleyip barkodlu belgenizi e-Devlet'e işletin."
+            ],
+            tip: info.description || "Belge son başvuru tarihinden önce resmen tescillenmiş olmalıdır."
+          });
+        }
+      });
+
+      var acquireWeeks = guides.length ? guides.reduce(function (mx, g) { return Math.max(mx, g.weeks); }, 0) : 4;
+      var daysLeft = (nm.source_kind === "active_job" && nm.days_to_end !== undefined) ? nm.days_to_end : null;
+      var unlock90dCount = 0;
+      activeNmReqSets.forEach(function (rs) {
+        for (var i = 0; i < reqCodes.length; i++) {
+          if (rs.has(reqCodes[i])) {
+            unlock90dCount += 1;
+            break;
+          }
+        }
+      });
+      var reqLabel = shortNames.length ? shortNames.join(" + ") : "eksik belge";
+
+      var canMakeDeadline, urgencyBadge, headline, advice;
+      if (daysLeft === null) {
+        canMakeDeadline = null;
+        urgencyBadge = "📋 Süre belirsiz — hızlı başla";
+        headline = reqLabel + " (~" + acquireWeeks + " hafta) ile bu kadro grubuna hazır olun";
+        advice = "Başvuru kapanış tarihi kesinleşmemiş/dönemsel olan bu kadro için ortalama " + acquireWeeks + " haftalık " +
+          reqLabel + " sürecine şimdiden başlamanız, yeni ilan açıldığında doğrudan başvurmanızı sağlar.";
+      } else if (daysLeft >= acquireWeeks * 7) {
+        canMakeDeadline = true;
+        urgencyBadge = "⏳ Bu ilana yetişebilir";
+        headline = reqLabel + " (~" + acquireWeeks + " hafta) — son başvuruya " + daysLeft + " gün var, yetişebilir!";
+        advice = "Tüm ana şartları sağlıyorsunuz; yalnızca " + reqLabel + " eksik. Süreç ortalama " + acquireWeeks + " hafta " +
+          "sürdüğü için hemen başlarsanız bu ilana yetişme şansınız var ve toplam " + unlock90dCount + " aktif kıl payı ilan sizin için açılır.";
+      } else {
+        canMakeDeadline = false;
+        urgencyBadge = "🎯 Sonraki alıma hazırlık";
+        headline = "Bu ilana (" + daysLeft + " gün) yetişmez — ama " + reqLabel + " sonraki alımların kilidini açar";
+        advice = reqLabel + " edinme süresi ortalama " + acquireWeeks + " hafta (" + (acquireWeeks * 7) + " gün) olduğundan " + daysLeft + " gün kalan bu ilana " +
+          "yetişmesi gerçekçi değildir. Ancak şimdi sürece başlarsanız önümüzdeki 90 günde açılacak benzer ilanlarda ve mevcut " + unlock90dCount + " aktif kıl payı ilanda doğrudan aday olursunuz.";
+      }
+
+      nm.coaching = {
+        can_make_deadline: canMakeDeadline,
+        days_left: daysLeft,
+        acquire_weeks: acquireWeeks,
+        urgency_badge: urgencyBadge,
+        unlock_90d_count: unlock90dCount,
+        headline: headline,
+        advice: advice,
+        guides: guides
+      };
+    });
+  }
+
+  function buildProfileCoaching(ctx) {
+    var eduLbl = EDU_LABELS[ctx.effEdu] || ctx.effEdu;
+    var genericCode = GENERIC_EDU_CODE[ctx.effEdu] || "";
+    var verifiedCount = ctx.activeMatches.length;
+    var nearMissCount = ctx.nearMissJobs.length;
+    var verifyGuideCount = ctx.verifyGuideJobs.length;
+    var urgentDeadlineCount = ctx.activeMatches.filter(function (m) {
+      return m.days_to_end !== undefined && m.days_to_end !== null && m.days_to_end >= 0 && m.days_to_end <= 3;
+    }).length;
+    var isUsable = Boolean(ctx.kpssStatus.is_usable);
+    var userScore = ctx.userScore;
+    var scoreType = ctx.scoreType;
+
+    var headline, scoreDiagnosis;
+    if (!isUsable || userScore === null) {
+      headline = eduLbl + " profilinizde geçerli KPSS puanı görünmüyor; şu an " + verifiedCount + " net uygun " +
+        "(KPSS'siz/kura) ilan ve " + verifyGuideCount + " kılavuz incelenmesi gereken ilan var.";
+      scoreDiagnosis = "Geçerli bir KPSS puanı olmadan merkezi (4/A) ve çoğu 4/B alımlara başvurulamaz. " +
+        "Kısa vadede İŞKUR 4/D sürekli işçi / noter kuraları ile belediye şirket alımlarına odaklanırken, " +
+        "bir sonraki çift yıl KPSS sınavına hazırlanmanız en rasyonel yoldur.";
+    } else if (userScore < 60.0) {
+      headline = eduLbl + " (" + scoreType + ": " + userScore.toFixed(2) + ") puanınız birçok kurumun 60–70 yasal barajının altında; " +
+        verifiedCount + " net uygun ve " + nearMissCount + " kıl payı fırsat tespit edildi.";
+      scoreDiagnosis = userScore.toFixed(2) + " puanla merkezi atama (" + (genericCode || eduLbl) + ") veya 60+ barajlı belediye/4-B ilanlarının " +
+        "çoğunda baraj engeline takılırsınız. Gerçekçi odak: KPSS şartsız İŞKUR 4/D noter kuraları, " +
+        "özel belge (ÖGG 6217 / Ehliyet+SRC) destekli alımlar ve bir sonraki KPSS'de puanı en az 72+ bandına çıkarmaktır.";
+    } else if (userScore < 72.0) {
+      headline = eduLbl + " (" + scoreType + ": " + userScore.toFixed(2) + ") sınırda puan bandındasınız: " + verifiedCount + " doğrulanmış uygun ilan, " +
+        nearMissCount + " kıl payı fırsat ve " + verifyGuideCount + " kılavuz inceleme ilanı bulundu.";
+      scoreDiagnosis = "Açık konuşalım: " + scoreType + " " + userScore.toFixed(2) + " ile ÖSYM merkezi atamalardaki genel " + (genericCode || "3001/4001") +
+        " kadrolarında (tabanlar genelde 82–86+ bandında) yerleşme şansı düşüktür. Asıl gerçekçi kulvarınız " +
+        "60–65 barajlı belediye/kurum 4/B sözleşmeli alımları, zabıta/itfaiye/destek kadroları, " +
+        "özel sertifika (6225 Bilgisayar, 6217 ÖGG, 6519/6551 Ehliyet) ile rekabetin düştüğü ilanlar ve KPSS şartsız İŞKUR 4/D kuralarıdır.";
+    } else if (userScore < 82.0) {
+      headline = eduLbl + " (" + scoreType + ": " + userScore.toFixed(2) + ") rekabetçi 4/B bandındasınız: " + verifiedCount + " doğrulanmış uygun ilan " +
+        "ve " + nearMissCount + " kıl payı fırsat listelendi.";
+      scoreDiagnosis = scoreType + " " + userScore.toFixed(2) + " puanı merkezi genel " + (genericCode || "3001/4001") + " kadroları için hâlâ sınırda kalsa da " +
+        "(merkezi genel ~82–85), bakanlık/üniversite 4/B sözleşmeli, Adalet Bakanlığı (70+ baraj), belediye ve sertifikalı " +
+        "(6225/6217/6519) alımlarda doğrudan şans üretir. Branş kodunuzun açtığı alımlarda ise taban puan avantajı yakalayabilirsiniz.";
+    } else {
+      headline = eduLbl + " (" + scoreType + ": " + userScore.toFixed(2) + ") güçlü yerleştirme bandındasınız: " + verifiedCount + " doğrulanmış uygun ilan " +
+        "ve " + nearMissCount + " kıl payı fırsat var.";
+      scoreDiagnosis = scoreType + " " + userScore.toFixed(2) + " puanıyla hem ÖSYM merkezi atamalarında (mülakatsız 4/A ve 399 KİT) " +
+        "hem de 4/B sözleşmeli alımlarda güçlü bir konumdasınız. 6225/YDS gibi kaldıraç belgeleri tamamlayarak " +
+        "daha yüksek maaşlı ve düşük rekabetli kadroları hedefleyebilirsiniz.";
+    }
+
+    var deptNorm = normalizeTr((ctx.profile && ctx.profile.department_text) || "");
+    var deptTokens = new Set(deptNorm.match(/[a-z0-9]+/g) || []);
+    var langKws = ["ingilizce", "cevirmen", "tercuman", "almanca", "fransizca", "rusca", "ispanyolca", "arapca", "dilbilim", "mutercim", "yabanci dil"];
+    var hasLangCode = Array.from(ctx.userDepts).some(function (c) { return LANG_DEPT_CODES.has(c); });
+    var isLangDept = hasLangCode || hasAny(deptNorm, langKws) || ((deptTokens.has("dil") || deptTokens.has("dili")) && !deptTokens.has("turk"));
+    var userYdsNum = ctx.userYdsNum;
+    var hasStrongYds = userYdsNum !== null && userYdsNum >= 60.0;
+
+    var languageAdvantage = null;
+    if (isLangDept && ctx.effEdu === "onlisans") {
+      if (userYdsNum === null || userYdsNum < 70.0) {
+        languageAdvantage = "Yabancı dil / çevirmenlik altyapınız çok değerli bir kaldıraçtır. Ön Lisans 3163 kodu doğrudan az ilan açsa da " +
+          "YDS/e-YDS'den 70+ (C düzeyi) alarak dil şartlı 4/B ve KİT kadrolarında öne geçebilir; DGS ile Mütercim-Tercümanlık (4155) " +
+          "veya İngiliz Dili (4135) lisansına tamamlayarak bakanlık, Dışişleri ve uluslararası kuruluş kadrolarının kapısını açabilirsiniz.";
+      } else {
+        languageAdvantage = "Yabancı dil / çevirmenlik eğitiminiz ve " + Math.trunc(userYdsNum) + "+ YDS puanınız nadir bir avantaj sağlıyor. " +
+          "Dil şartlı sözleşmeli 4/B, turizm/dış ilişkiler ve KİT kadrolarında rakiplerinizin büyük bölümü elenirken; " +
+          "DGS ile lisans tamamlama (4155/4135) planıyla kariyer tavanınızı çok daha yukarı taşıyabilirsiniz.";
+      }
+    } else if (isLangDept) {
+      if (userYdsNum === null || userYdsNum < 70.0) {
+        languageAdvantage = "Yabancı dil ve çeviri eğitiminiz kamu atamalarında güçlü bir farklılaşma aracıdır. " +
+          "YDS/e-YDS 70–80+ (C/B düzeyi) belgesiyle Ticaret Bakanlığı, Dışişleri, Kültür ve Turizm, DHMİ/KİT ve " +
+          "Mütercim-Tercümanlık kadrolarında genel 4001 rekabetinden sıyrılabilirsiniz.";
+      } else {
+        languageAdvantage = "Dil bölümünüz ve " + Math.trunc(userYdsNum) + " YDS puanınız (" + ctx.userYdsLevel + " düzeyi) kamuda doğrudan yüksek maaşlı ve " +
+          "düşük rekabetli kadrolara (Mütercim-Tercüman, KİT, AB/Dış İlişkiler Uzman Yrd. ve yabancı dil tazminatı) erişim sağlar.";
+      }
+    } else if (hasStrongYds && userYdsNum !== null) {
+      if (userYdsNum >= 70.0) {
+        languageAdvantage = "YDS " + Math.trunc(userYdsNum) + " (" + ctx.userYdsLevel + " düzeyi) puanınız büyük bir rekabet avantajı yaratır. " +
+          "DHMİ/TCDD gibi yüksek maaşlı KİT kadroları, 375 KHK Sözleşmeli Bilişim ve bakanlık uzman yardımcılıklarında " +
+          "adayların çoğunu eleyen dil barajını şimdiden aşmış durumdasınız.";
+      } else {
+        languageAdvantage = "YDS " + Math.trunc(userYdsNum) + " (D düzeyi) puanınız TÜİK, TCDD ve birçok 4/B teknik/uzman kadrosunun dil barajını karşılıyor. " +
+          "10 puanlık bir artışla 70+ (C düzeyi) bandına çıkmanız halinde KİT ve uzman yardımcılığı havuzunuz ciddi biçimde genişler.";
+      }
+    }
+
+    var pillars = [];
+    if (urgentDeadlineCount > 0) {
+      pillars.push({
+        title: "Acil Başvuru Takvimi (Son 3 Gün)",
+        tag: "ACİL",
+        summary: "Şu an şartlarını eksiksiz sağladığınız " + urgentDeadlineCount + " aktif ilanın son başvuru tarihine 3 gün veya daha az kaldı. " +
+          "Evraklarınızı (e-Devlet mezuniyet, KPSS sonuç belgesi) hazırlayıp son saat yoğunluğuna bırakmadan başvurun.",
+        impact: urgentDeadlineCount + " acil ilan"
+      });
+    }
+
+    if (ctx.certImpact && ctx.certImpact.length) {
+      var rankedCi = ctx.certImpact.slice().sort(function (a, b) {
+        var aa = (a.active_unlocked || 0) > 0 ? 0 : 1;
+        var ba = (b.active_unlocked || 0) > 0 ? 0 : 1;
+        if (aa !== ba) return aa - ba;
+        if ((a.active_unlocked || 0) !== (b.active_unlocked || 0)) return (b.active_unlocked || 0) - (a.active_unlocked || 0);
+        if ((a.unlocked_count || 0) !== (b.unlocked_count || 0)) return (b.unlocked_count || 0) - (a.unlocked_count || 0);
+        if ((a.weeks || 99) !== (b.weeks || 99)) return (a.weeks || 99) - (b.weeks || 99);
+        return cmpStr(a.code, b.code);
+      });
+      var topCi = rankedCi[0];
+      var roiScope = (topCi.active_unlocked || 0) > 0
+        ? topCi.active_unlocked + " aktif ve toplam " + topCi.unlocked_count + " kıl payı ilanın kilidini açar."
+        : "toplam " + topCi.unlocked_count + " kıl payı ilanın ve yeni dönem alımlarının kilidini açar.";
+      pillars.push({
+        title: "En Yüksek Getirili Belge: " + topCi.code,
+        tag: "BELGE ROI",
+        summary: topCi.title + " (~" + topCi.weeks + " hafta, " + topCi.source + ") eksikliğini kapatmanız " + roiScope,
+        impact: "+" + topCi.unlocked_count + " kadro kilidi"
+      });
+    }
+
+    if (languageAdvantage !== null) {
+      pillars.push({
+        title: ctx.effEdu === "onlisans" ? "Yabancı Dil & YDS / DGS Kaldıracı" : "Yabancı Dil & YDS Kaldıracı",
+        tag: "DİL AVANTAJI",
+        summary: ctx.effEdu === "onlisans"
+          ? "Yabancı dil birikiminizi resmî e-YDS (70+ C düzeyi) puanıyla belgelemek ve ön lisans için DGS ile lisans tamamlama (4155/4135) opsiyonunu değerlendirmek, genel puan rekabetinden çıkmanızı sağlar."
+          : "YDS/e-YDS puanınızı 70–80+ (C/B düzeyi) bandında tutarak KİT (DHMİ/TCDD), uzman yardımcılığı ve dil tazminatlı kadrolarda rakiplerinizin büyük çoğunluğunu geride bırakabilirsiniz.",
+        impact: "Düşük rekabetli dil kadroları"
+      });
+    }
+
+    if (verifyGuideCount > 0) {
+      pillars.push({
+        title: "Kılavuz İncelenecek İlanları Kontrol Et",
+        tag: "DOĞRULAMA",
+        summary: "PDF nitelik tablosu henüz ayrıştırılamamış " + verifyGuideCount + " açık kamu ilanı var; bu ilanları " +
+          "'Kılavuz İncelenmeli' sekmesinden açıp bölüm ve puan şartlarını resmî PDF üzerinden hızlıca doğrulayın.",
+        impact: verifyGuideCount + " ek ilan havuzu"
+      });
+    }
+
+    if (userScore !== null && userScore < 75.0) {
+      pillars.push({
+        title: "KPSS Puan Sıçraması + Paralel 4/B & İŞKUR",
+        tag: "PUAN & KANAL",
+        summary: "Mevcut " + scoreType + " (" + userScore.toFixed(2) + ") puanıyla 60–65 barajlı 4/B ve İŞKUR 4/D kura başvurularını kaçırmadan yürütürken, " +
+          "sıradaki KPSS'de 78+ bandını hedeflemek erişilebilir kadro sayınızı katlar.",
+        impact: "+10 puan = 3x–5x kadro"
+      });
+    } else {
+      pillars.push({
+        title: "4/A Merkezi + 4/B Sözleşmeli Paralel Takip",
+        tag: "ÇİFT KANAL",
+        summary: "ÖSYM merkezi tercih dönemlerini (mülakatsız 4/A ve 399 KİT) ana hedef yaparken, " +
+          "Kariyer Kapısı ve üniversite 4/B ilanlarını paralel izleyerek boş dönem bırakmayın.",
+        impact: "Yıl boyu kesintisiz fırsat"
+      });
+    }
+
+    pillars.push({
+      title: "6225 Bilgisayar & Belge Portföyü",
+      tag: "HAZIRLIK",
+      summary: "Halk Eğitim (e-Yaygın) üzerinden ücretsiz 6225 Bilgisayar İşletmenliği veya hedef kadronuza uygun " +
+        "6217 ÖGG / 6519 Ehliyet belgelerini tamamlamak, puan barajı sınırındaki alımlarda en hızlı farkı yaratır.",
+      impact: "4–8 haftada kalıcı avantaj"
+    });
+
+    return {
+      headline: headline,
+      score_diagnosis: scoreDiagnosis,
+      language_advantage: languageAdvantage,
+      tactical_pillars: pillars.slice(0, 3),
+      verified_count: verifiedCount,
+      near_miss_count: nearMissCount,
+      verify_guide_count: verifyGuideCount,
+      urgent_deadline_count: urgentDeadlineCount
+    };
+  }
+
   function evaluateAll(profile, activeJobs, historicalPlacements, osymCodes, options) {
     var opts = options || {};
     var refDate = (typeof opts === "string") ? opts : (opts.refDate || opts.ref_date || null);
     var todayUtc = todayTsiUtc(refDate);
+    var actionGuides = (typeof opts === "object" && opts !== null)
+      ? (opts.coachingActionGuides || (opts.rules && opts.rules.coaching_action_guides) || COACHING_ACTION_GUIDES)
+      : COACHING_ACTION_GUIDES;
 
     var codesList = osymCodes || [];
     var codeById = {};
@@ -2126,7 +3586,9 @@
     var userScore = kpssStatus.user_score;
 
     var userDepts = resolveUserDeptCodes(profile || {}, effEdu, codesList);
+    var userDeptPhrases = parseUserDeptPhrases((profile || {}).department_text);
     var userCerts = resolveUserCertCodes(profile || {}, codesList);
+    var userYdsNum = parseOptionalFloat((profile || {}).yds_score);
     var userYdsLevel = ydsScoreToLevel((profile || {}).yds_score);
     var userAge = computeAge(profile || {}, todayUtc);
     var userGender = normalizeTr((profile || {}).gender || "belirtilmedi");
@@ -2155,6 +3617,7 @@
 
       var urg = computeDateUrgency(job || {}, todayUtc);
       var quotaExactVal = job.is_exact_quota ? parseInt(job.total_positions || 0, 10) : 0;
+      var jobKpssFree = reqV2.track === "ISKUR_4D_KURA" || (reqV2.track !== "OZEL_SINAV" && Boolean(job.inferred_is_kpss_free));
       var res = evaluateRecordV2({
         isActiveJob: true,
         reqV2: reqV2,
@@ -2172,7 +3635,13 @@
         userGender: userGender,
         prefCitiesNorm: prefCitiesNorm,
         wantsAllCities: wantsAllCities,
-        quotaVal: quotaExactVal
+        quotaVal: quotaExactVal,
+        osymCodes: codesList,
+        codeById: codeById,
+        actionGuides: actionGuides,
+        userDeptPhrases: userDeptPhrases,
+        userYdsNum: userYdsNum,
+        jobIsKpssFree: jobKpssFree
       });
 
       var recBase = Object.assign({
@@ -2194,7 +3663,7 @@
         days_to_start: urg.days_to_start,
         urgency_bucket: urg.urgency_bucket,
         is_4b: Boolean(reqV2.is_4b),
-        is_kpss_free: reqV2.track === "ISKUR_4D_KURA" || (reqV2.track !== "OZEL_SINAV" && Boolean(job.inferred_is_kpss_free)),
+        is_kpss_free: jobKpssFree,
         has_interview: Boolean(reqV2.has_interview),
         category: job.category || "",
         category_slug: job.category_slug || "",
@@ -2241,7 +3710,12 @@
         userAge: userAge,
         userGender: userGender,
         prefCitiesNorm: prefCitiesNorm,
-        wantsAllCities: wantsAllCities
+        wantsAllCities: wantsAllCities,
+        osymCodes: codesList,
+        codeById: codeById,
+        actionGuides: actionGuides,
+        userDeptPhrases: userDeptPhrases,
+        userYdsNum: userYdsNum
       });
       var hpRec = Object.assign({ source_kind: "historical" }, hp, {
         track: hpReqV2.track,
@@ -2272,6 +3746,9 @@
     });
     var eliminatedTop = eliminatedJobs.slice(0, 80);
 
+    // v4.0 Kıl Payı "Yetişir mi?" Koçluğu
+    attachNearMissCoaching(nearMissJobs, codeById, actionGuides);
+
     // Birleşik Sertifika + YDS ROI özeti
     var impactMap = {};
     nearMissJobs.forEach(function (nm) {
@@ -2286,7 +3763,7 @@
             unlocked_count: 0,
             active_unlocked: 0,
             historical_unlocked: 0,
-            weeks: info.acquire_time_weeks || 4,
+            weeks: guideWeeks(cc, codeById, actionGuides),
             source: info.acquire_source || "Yetkili Kurum"
           };
         }
@@ -2305,7 +3782,7 @@
             unlocked_count: 0,
             active_unlocked: 0,
             historical_unlocked: 0,
-            weeks: dinfo.acquire_time_weeks || 12,
+            weeks: guideWeeks(dcode, codeById, actionGuides),
             source: dinfo.acquire_source || "ÖSYM YDS / e-YDS / YÖKDİL"
           };
         }
@@ -2344,6 +3821,21 @@
       certImpact: certImpact
     });
 
+    var profileCoaching = buildProfileCoaching({
+      profile: profile || {},
+      effEdu: effEdu,
+      scoreType: expectedScoreType,
+      userScore: userScore,
+      kpssStatus: kpssStatus,
+      userDepts: userDepts,
+      userYdsNum: userYdsNum,
+      userYdsLevel: userYdsLevel,
+      activeMatches: activeMatches,
+      nearMissJobs: nearMissJobs,
+      verifyGuideJobs: verifyGuideJobs,
+      certImpact: certImpact
+    });
+
     return {
       effective_education: effEdu,
       education_note: effObj.note,
@@ -2354,6 +3846,7 @@
       dept_osym_codes: Array.from(userDepts).sort(cmpStr),
       cert_osym_codes: Array.from(userCerts).sort(cmpStr),
       active_matches: activeMatches,
+      eligible_jobs: activeMatches,
       verify_guide_jobs: verifyGuideJobs,
       near_miss_jobs: nearMissJobs,
       near_misses: nearMissJobs,
@@ -2363,7 +3856,8 @@
       cert_impact_summary: certImpact,
       urgency_summary: urgencySummary,
       track_summary: trackSummary,
-      roadmap: roadmap
+      roadmap: roadmap,
+      profile_coaching: profileCoaching
     };
   }
 
@@ -2438,6 +3932,7 @@
     EXAM_TRACK_REGISTRY: EXAM_TRACK_REGISTRY,
     CERT_IMPLICATION_DAG: CERT_IMPLICATION_DAG,
     CERT_6225_EXEMPT_DEPT_CODES: CERT_6225_EXEMPT_DEPT_CODES,
+    COACHING_ACTION_GUIDES: COACHING_ACTION_GUIDES,
     KIT_INSTITUTION_KEYWORDS: KIT_INSTITUTION_KEYWORDS,
     ROLE_MARKET_CUTOFF_OFFSETS: ROLE_MARKET_CUTOFF_OFFSETS,
     SCORING_WEIGHTS_V2: SCORING_WEIGHTS_V2,
@@ -2451,6 +3946,7 @@
     extractCitiesFromTexts: extractCitiesFromTexts,
     extractJobRequirementsV2: extractJobRequirementsV2,
     evaluateAll: evaluateAll,
+    evaluateProfile: evaluateAll,
     simulateWhatIf: simulateWhatIf
   };
 

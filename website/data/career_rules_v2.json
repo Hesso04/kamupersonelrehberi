@@ -1,6 +1,6 @@
 {
-  "version": "3.0",
-  "generated_at": "2026-12-08T18:33:01.622328+00:00",
+  "version": "4.0",
+  "generated_at": "2026-12-08T22:42:04.033992+00:00",
   "cert_implications": {
     "6218": [
       "6217"
@@ -329,6 +329,208 @@
       "resignation_ban": "4/B 1 yıl bekleme yasağına tabi değildir",
       "kpss_type": "%70 KPSS P3 + %30 YDS (KPSS yoksa 70 kabul edilir) + 3–5 yıl mesleki tecrübe",
       "summary": "Mühendislik/Bilişim mezunları için kamudaki en yüksek maaşlı teknik sözleşmeli kadrolar; uygulamalı/sözlü sınav yapılır."
+    }
+  },
+  "coaching_action_guides": {
+    "6225": {
+      "weeks": 4,
+      "cost_band": "Ücretsiz (Halk Eğitim) / 1.500–3.500 TL (Üniversite SEM)",
+      "authority": "MEB Halk Eğitim Merkezleri (e-Yaygın) veya Devlet Üniversiteleri SEM",
+      "steps": [
+        "Önce üniversite transkriptinizi kontrol edin: En az 2 dönem (veya 160 saat) örgün bilgisayar dersi aldıysanız 6225'ten muaf sayılırsınız.",
+        "Muaf değilseniz e-Devlet > e-Yaygın üzerinden ilçenizdeki Halk Eğitim Merkezi 'Bilgisayar İşletmenliği (Operatörlüğü) 163 Saat' kursuna ücretsiz başvurun.",
+        "Acil ilan yakalıyorsanız devlet üniversitelerinin e-Devlet'te sorgulanabilir online SEM sertifika programlarını tamamlayın.",
+        "Sertifikanın e-Devlet 'MEB Yaygın Eğitim Sertifika Sorgulama' veya 'Üniversite Sertifika Sorgulama' ekranında barkodlu göründüğünü doğrulayın."
+      ],
+      "tip": "VHKİ ve Bilgisayar İşletmeni kadrolarının %80'i 6225 şartı arar; 4 haftada alınabilen en yüksek getirili belgedir."
+    },
+    "6519": {
+      "weeks": 8,
+      "cost_band": "22.000–32.000 TL (Kurs + Harç + Sınav)",
+      "authority": "MEB Özel Motorlu Taşıt Sürücü Kursları (MTSK) & Nüfus Müdürlüğü",
+      "steps": [
+        "İlçenizdeki yetkili MTSK'ya nüfus cüzdanı, sağlık raporu ve biyometrik fotoğraf ile B sınıfı kayıt yaptırın.",
+        "Teorik eğitimi tamamlayıp MEB e-Sınav randevusunu alın (70+ puan barajı).",
+        "Direksiyon eğitimini tamamlayarak uygulamalı sınavı geçin ve sertifikanızı alın.",
+        "Vergi/harçları ödeyip Nüfus Müdürlüğü'nden çipli B sınıfı sürücü belgenizi bastırın (başvuru son gününde belge fiziken tescilli olmalıdır)."
+      ],
+      "tip": "Belediye Zabıta, Teknisyen, Tekniker ve saha kadrolarının neredeyse tamamında en az B sınıfı ehliyet zorunludur."
+    },
+    "6551": {
+      "weeks": 8,
+      "cost_band": "20.000–30.000 TL (B üzerine fark kursu + Harç)",
+      "authority": "MEB Özel MTSK (İleri Sınıf) & Nüfus Müdürlüğü",
+      "steps": [
+        "Ön şartları kontrol edin: En az 21 yaşını doldurmuş ve halihazırda B sınıfı sürücü belgesine sahip olmalısınız.",
+        "Yetkili MTSK'ya C (veya CE) sınıfı fark eğitimi için kayıt olun (teorik sınavdan muafsınız, yalnızca direksiyon sınavına girersiniz).",
+        "Ağır vasıta direksiyon uygulama sınavını geçtikten sonra harç yatırıp Nüfus Müdürlüğü'nden ehliyetinizi yenileyin."
+      ],
+      "tip": "Belediye İtfaiye Eri ve OGM Arazöz Şoförü kadrolarında C sınıfı ehliyet KPSS taban puanını 6–10 puan aşağı çeker."
+    },
+    "6552": {
+      "weeks": 8,
+      "cost_band": "22.000–32.000 TL (B üzerine fark kursu + Harç)",
+      "authority": "MEB Özel MTSK (Otobüs Sınıfı) & Nüfus Müdürlüğü",
+      "steps": [
+        "Ön şartları kontrol edin: En az 24 yaşını doldurmuş ve B sınıfı ehliyete sahip olmalısınız.",
+        "Yetkili MTSK'ya D (veya DE) sınıfı direksiyon fark eğitimine başvurun.",
+        "Direksiyon sınavını geçip harç ödemesi sonrası Nüfus Müdürlüğü'nden yeni sürücü belgenizi teslim alın."
+      ],
+      "tip": "Belediye ulaşım (İETT/EGO/ESHOT) ve kamu otobüs şoförlüğü alımlarında D sınıfı + SRC-2 + Psikoteknik üçlüsü doğrudan fark yaratır."
+    },
+    "6555": {
+      "weeks": 3,
+      "cost_band": "5.500–8.500 TL (Kurs + Sınav + Kart)",
+      "authority": "MEB Onaylı SRC Eğitim Merkezleri & e-Devlet",
+      "steps": [
+        "Hedef kadroya göre türü seçin: Yolcu taşımacılığı için SRC-2 (SRC-1 kapsar), yük/kargo ve kamu hizmet aracı için SRC-4 (SRC-3 kapsar).",
+        "MEB yetkili SRC merkezinde ~32-36 saatlik eğitimi tamamlayın.",
+        "MEB teorik + görsel (uygulama) sınavını geçip harç yatırarak belgeyi e-Devlet 'Mesleki Yeterlilik Belgesi Sorgulama' ekranına işlettirin."
+      ],
+      "tip": "25.02.2003 öncesi B/C/D/E ehliyeti olanlar sınava girmeden e-Devlet üzerinden muafiyetle SRC alabilir."
+    },
+    "6556": {
+      "weeks": 1,
+      "cost_band": "2.000–3.500 TL",
+      "authority": "İl Sağlık Müdürlüğü Ruhsatlı Psikoteknik Değerlendirme Merkezleri",
+      "steps": [
+        "Ruhsatlı bir psikoteknik merkezinden randevu alın (test yaklaşık 1 saat sürer).",
+        "Psikolog eşliğinde bilgisayarlı dikkat, refleks ve algı testini tamamlayın.",
+        "Raporun 45 gün içinde psikiyatri uzmanı tarafından e-Rapor sisteminde onaylanmasını sağlayın ve e-Devlet'te göründüğünü kontrol edin."
+      ],
+      "tip": "Aynı hafta içinde tamamlanabilen en hızlı şoförlük belgesidir; 5 yıl geçerlidir."
+    },
+    "6217": {
+      "weeks": 5,
+      "cost_band": "10.000–16.000 TL (Kurs + Sağlık Kurulu + Harç)",
+      "authority": "EGM Özel Güvenlik Daire Başkanlığı / Yetkili ÖGG Eğitim Kurumları",
+      "steps": [
+        "En az ortaokul mezunu ve 18 yaş üstü iseniz yetkili Özel Güvenlik Eğitim Kurumuna kayıt olun (100 saatlik silahsız eğitim).",
+        "Tam teşekküllü devlet hastanesinden 'Özel Güvenlik Görevlisi Olur (Silahsız)' ibareli heyet raporu alın.",
+        "EGM tarafından iki ayda bir yapılan yazılı Özel Güvenlik Sınavında en az 60 puan alın.",
+        "Sertifika + harç + güvenlik soruşturması sonrası İl Emniyet Müdürlüğü'nden 5188 sayılı ÖGG Kimlik Kartınızı teslim alın."
+      ],
+      "tip": "Üniversite, KYK ve bakanlık 4/B Koruma ve Güvenlik kadrolarında 6217 kimliği KPSS tabanını 65–68 bandına kadar düşürür."
+    },
+    "6218": {
+      "weeks": 6,
+      "cost_band": "13.000–20.000 TL (Kurs + Sağlık Kurulu + Harç)",
+      "authority": "EGM Özel Güvenlik Daire Başkanlığı / Yetkili ÖGG Eğitim Kurumları",
+      "steps": [
+        "Ön şartları doğrulayın: En az lise mezunu ve 21 yaşını doldurmuş olmalısınız.",
+        "Yetkili ÖGG kurumunda 120 saatlik silahlı eğitimi (20 saat silah bilgisi ve atış dahil) tamamlayın.",
+        "Devlet hastanesinden 'Silahlı Özel Güvenlik Görevlisi Olur' ibareli sağlık kurulu raporu alın.",
+        "EGM yazılı + silah atış sınavını geçip İl Emniyet Müdürlüğü'nden silahlı kimlik kartınızı alın (silahsız 6217 şartını otomatik karşılar)."
+      ],
+      "tip": "Silahlı 6218 kartı hem silahlı hem silahsız tüm kamu güvenlik ilanlarına kapı açar; 5 yılda bir yenileme eğitimi gerekir."
+    },
+    "6506": {
+      "weeks": 6,
+      "cost_band": "Ücretsiz (Halk Eğitim / Online Pratik)",
+      "authority": "Adalet Bakanlığı Sınav Komisyonları & Halk Eğitim Merkezleri",
+      "steps": [
+        "Resmi Zabıt Katipliği metin havuzunu kullanarak günde en az 45 dakika F veya Q klavye hız çalışması yapın.",
+        "3 dakikada yanlışsız en az 90 net kelime barajını (ideal hedef: 110+ kelime) düzenli testlerle geçin.",
+        "Örgün/yaygın eğitimden bilgisayar/daktilo dersi almadıysanız Halk Eğitim'den MEB onaylı Bilgisayar/Klavye sertifikası edinin."
+      ],
+      "tip": "Adalet Bakanlığı Zabıt Katipliği alımlarında KPSS barajı 70'tir; adayların çoğu uygulama hızında elendiği için 110+ kelime büyük avantaj sağlar."
+    },
+    "6229": {
+      "weeks": 1,
+      "cost_band": "Ücretsiz (Halk Eğitim e-Yaygın) / 800–1.500 TL",
+      "authority": "MEB Halk Eğitim Merkezleri (e-Yaygın) & Mesleki Eğitim Merkezleri",
+      "steps": [
+        "e-Devlet > e-Yaygın portalından 8 saatlik 'Hijyen Eğitimi' kursuna başvurun ve e-Devlet barkodlu sertifikanızı 1 haftada alın.",
+        "Aşçılık kadroları için ek olarak Mesleki Eğitim Merkezi (MESEM) üzerinden Kalfalık/Ustalık veya Aşçılık sertifikası durumunuzu doğrulayın."
+      ],
+      "tip": "KYK yurtları, devlet hastaneleri ve üniversite 4/B aşçı/destek personeli kadrolarında 6229 belgesi taban puanı 61–65'e kadar indirir."
+    },
+    "6341": {
+      "weeks": 3,
+      "cost_band": "3.000–6.000 TL (MYK Sınav & Belge Ücreti)",
+      "authority": "Mesleki Yeterlilik Kurumu (MYK) Yetkilendirilmiş Belgelendirme Kuruluşları",
+      "steps": [
+        "MYK Portal (portal.myk.gov.tr) üzerinden hedef alanınızdaki (kaloriferci, elektrik bakım, kaynakçı, makine bakımcı vb.) ulusal yeterliliği bulun.",
+        "Yetkilendirilmiş Belgelendirme Kuruluşuna (YBK) teorik + performans sınavı için başvurun.",
+        "Başarılı olduktan sonra barkodlu MYK Mesleki Yeterlilik Belgenizin e-Devlet'te görüntülendiğini kontrol edin."
+      ],
+      "tip": "İŞKUR 4/D sürekli işçi ve üniversite 4/B teknik destek kadrolarında MYK belgesi ciddi rekabet avantajı yaratır."
+    },
+    "6514": {
+      "weeks": 5,
+      "cost_band": "12.000–20.000 TL (Kurs + Harç)",
+      "authority": "MEB Onaylı İş Makinesi Operatörlük Kursları & Nüfus Müdürlüğü",
+      "steps": [
+        "Hedeflenen makine türüne (Forklift, Beko Loder, Ekskavatör, Greyder vb.) göre MEB yetkili operatörlük kursuna kayıt olun.",
+        "Teorik ve saha uygulama sınavını geçerek operatörlük sertifikasını alın.",
+        "Karayolunda kullanılacak araçlar için sertifikayı Nüfus Müdürlüğü'nde sürücü belgenize G sınıfı olarak işletin."
+      ],
+      "tip": "DSİ, Karayolları (KGM) ve belediye sürekli işçi/operatör alımlarında KPSS şartsız veya düşük rekabetli alım fırsatı sunar."
+    },
+    "6325": {
+      "weeks": 1,
+      "cost_band": "2.000–3.500 TL",
+      "authority": "İl Sağlık Müdürlüğü Onaylı İlk Yardım Eğitim Merkezleri / TSSF",
+      "steps": [
+        "İl Sağlık Müdürlüğü ruhsatlı bir merkezde 16 saatlik (2 gün) Temel İlk Yardım eğitimine katılın.",
+        "İl Sağlık Müdürlüğü sınavında yazılı + uygulama aşamasını geçerek 3 yıl geçerli kimlik kartınızı alın.",
+        "Cankurtaranlık için ek olarak TSSF yetkili merkezlerinden Bronz/Gümüş Cankurtaran belgesi edinin."
+      ],
+      "tip": "Gençlik ve Spor Bakanlığı tesisleri ile AFAD/belediye saha kadrolarında doğrudan tercih veya ön koşul sebebidir."
+    },
+    "7100": {
+      "weeks": 10,
+      "cost_band": "ÖSYM Sınav Ücreti (~600–900 TL)",
+      "authority": "ÖSYM (YDS / e-YDS / YÖKDİL)",
+      "steps": [
+        "ÖSYM takviminden en yakın e-YDS (her ay Ankara/İstanbul/İzmir/Adana) veya YÖKDİL oturumuna başvurun.",
+        "50+ puan (E düzeyi) için 40/80 doğru yeterlidir: temel gramer, bağlaçlar, kelime kökü ve paragraf stratejisine odaklanın.",
+        "Son 5 yılın çıkmış YDS/YÖKDİL sorularını süreli çözerek en az 55+ net güvence bandına çıkın."
+      ],
+      "tip": "e-YDS her ay yapıldığı için sonucu aynı gün açıklanır; acil 50+ dil şartı gereken ilanlarda en hızlı yoldur."
+    },
+    "7101": {
+      "weeks": 12,
+      "cost_band": "ÖSYM Sınav Ücreti (~600–900 TL)",
+      "authority": "ÖSYM (YDS / e-YDS / YÖKDİL)",
+      "steps": [
+        "60+ puan (D düzeyi) için 48/80 doğru gerekir; haftada en az 3 tam deneme + akademik kelime tekrarı planlayın.",
+        "Kurum kılavuzunda YÖKDİL geçerli ise (birçok 4/B ve uzmanlık ilanında geçerlidir) Sosyal/Fen alan YÖKDİL ile daha hızlı 60+ alabilirsiniz.",
+        "Sınav sonucu açıklandığında 5 yıllık geçerlilik süresi boyunca tüm merkezi ve açıktan alımlarda kullanabilirsiniz."
+      ],
+      "tip": "D düzeyi (60+) TÜİK, TCDD, Ulaştırma Bakanlığı ve KİT mühendis/uzman kadrolarının ana kapısını açar."
+    },
+    "7103": {
+      "weeks": 16,
+      "cost_band": "ÖSYM Sınav Ücreti (~600–900 TL)",
+      "authority": "ÖSYM (YDS / e-YDS / YÖKDİL)",
+      "steps": [
+        "70+ puan (C düzeyi) için 56/80 doğru gerekir; okuma parçaları, cümle tamamlama ve çeviri sorularında hız kazanın.",
+        "Aylık e-YDS oturumlarını hedefleyerek ilk denemede 65 bandını, ikinci denemede 70+ bandını garantileyin.",
+        "KPSS B + YDS C kombinasyonu ile DHMİ, Ticaret Bakanlığı, 375 KHK Sözleşmeli Bilişim ve Uzman Yrd. kadrolarını takip edin."
+      ],
+      "tip": "7103 (YDS 70+) kamuda en büyük maaş sıçraması (DHMİ/KİT, 375 Bilişim, Uzman Yardımcılığı) yaratan eşiktir."
+    },
+    "7107": {
+      "weeks": 20,
+      "cost_band": "ÖSYM Sınav Ücreti (~600–900 TL)",
+      "authority": "ÖSYM (YDS / e-YDS) veya Eşdeğer TOEFL iBT / PTE",
+      "steps": [
+        "80+ puan (B düzeyi) için 64/80 doğru hedeflenir; ileri akademik okuma, paragraf bütünlüğü ve yakın anlamlı cümle pratiği yapın.",
+        "Alternatif olarak ÖSYM eşdeğerlik tablosundaki uluslararası sınavları (TOEFL iBT / PTE Academic) değerlendirin.",
+        "80+ puan ile hem yüksek dil tazminatı (A/B kademesi) hem de kıdemli bilişim/AB uzmanlığı kadrolarına başvurun."
+      ],
+      "tip": "B düzeyi (80+) TÜBİTAK, Merkez Bankası, BDDK/SPK ve uluslararası proje uzmanlıklarında güçlü elemeyi geçmenizi sağlar."
+    },
+    "7109": {
+      "weeks": 24,
+      "cost_band": "ÖSYM Sınav Ücreti (~600–900 TL)",
+      "authority": "ÖSYM (YDS / e-YDS) veya Eşdeğer Uluslararası Sınavlar",
+      "steps": [
+        "90+ puan (A düzeyi) için 72/80 doğru gerekir; ileri düzey akademik metin analizi ve eşanlamlı kelime hakimiyeti geliştirin.",
+        "Haftalık zamanlı denemelerle yanlış yapılan soru tiplerini (diyalog, anlam bütünlüğünü bozan cümle vb.) sıfırlayın."
+      ],
+      "tip": "A düzeyi (90+) Dışişleri Bakanlığı, Mütercim-Tercümanlık ve üst düzey uluslararası kurum kadroları için altın standarttır."
     }
   },
   "role_market_cutoff_offsets": {

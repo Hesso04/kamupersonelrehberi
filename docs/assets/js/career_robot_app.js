@@ -13,6 +13,7 @@
   const HIDDEN_LS_KEY = "kpr_career_hidden_v1";
   const GUEST_AI_LS_KEY = "kpr_career_guest_ai_v1";
   const SCENARIOS_LS_KEY = "kpr_career_scenarios_v1";
+  const NOTIF_READ_LS_KEY = "kpr_career_notif_read_v1";
   const MAX_SHORTLIST = 30;
   const MAX_SCENARIOS = 3;
   const PAGE_SIZE = 24;
@@ -251,6 +252,49 @@
     }
   };
 
+  function getDefaultNotificationChannels() {
+    const def = (root.KPRFirebase && root.KPRFirebase.DEFAULT_NOTIFICATION_CHANNELS)
+      ? root.KPRFirebase.DEFAULT_NOTIFICATION_CHANNELS
+      : {
+        email_enabled: false,
+        email_address: "",
+        telegram_enabled: false,
+        telegram_chat_id: "",
+        web_push_enabled: false,
+        alert_new_match: true,
+        alert_deadline_3d: true,
+        alert_applied_expiry: true
+      };
+    return Object.assign({}, def);
+  }
+
+  function ensureProfileNotificationChannels(p, fallbackEmail) {
+    const prof = p || STATE.profile || {};
+    const raw = (prof.notification_channels && typeof prof.notification_channels === "object")
+      ? prof.notification_channels
+      : {};
+    const fbEmail = fallbackEmail !== undefined ? fallbackEmail : ((STATE.fbUser && STATE.fbUser.email) || "");
+    const fbTg = prof.telegram_chat_id || "";
+    let clean;
+    if (root.KPRFirebase && typeof root.KPRFirebase.sanitizeNotificationChannels === "function") {
+      clean = root.KPRFirebase.sanitizeNotificationChannels(raw, fbEmail, fbTg);
+    } else {
+      clean = Object.assign(getDefaultNotificationChannels(), raw);
+      clean.email_enabled = Boolean(clean.email_enabled);
+      clean.email_address = String(clean.email_address || fbEmail || "").trim().slice(0, 160);
+      clean.telegram_enabled = Boolean(clean.telegram_enabled);
+      clean.telegram_chat_id = String(clean.telegram_chat_id || fbTg || "").trim().slice(0, 64);
+      clean.web_push_enabled = Boolean(clean.web_push_enabled);
+      clean.alert_new_match = clean.alert_new_match !== false;
+      clean.alert_deadline_3d = clean.alert_deadline_3d !== false;
+      clean.alert_applied_expiry = clean.alert_applied_expiry !== false;
+    }
+    prof.notification_channels = clean;
+    prof.telegram_chat_id = clean.telegram_chat_id || "";
+    prof.notif_high = clean.alert_new_match !== false;
+    return clean;
+  }
+
   function createDefaultProfile() {
     return {
       full_name: "",
@@ -281,6 +325,7 @@
       notif_high: true,
       notif_weekly: true,
       notif_expiry: true,
+      notification_channels: getDefaultNotificationChannels(),
       last_seen_job_ids: [],
       onboarding_completed: false
     };
@@ -292,10 +337,21 @@
       allow_guest: true,
       require_email_verification: false,
       paywall_enabled: false,
+      preview_paywall: false,
       checkout_url: "",
       maintenance_message: "Kamu Atama ve Kariyer Rehber Robotu şu anda geliştirme ve test aşamasındadır."
     },
     isPatronPreview: false,
+    previewPaywall: false,
+    pricingPeriod: "term",
+    pricingFeature: "general",
+    notifDrawerOpen: false,
+    readNotifIds: [],
+    lastNotifications: [],
+    pendingSignupNotifSync: false,
+    deptAcIndex: { wiz: -1, prof: -1 },
+    deptAcTimers: { wiz: null, prof: null },
+    deptAcResults: { wiz: [], prof: [] },
     fbUser: null,
     memberRecord: null,
     cloudFetchFailed: false,
@@ -350,8 +406,103 @@
     return "";
   }
 
+  function safePdfUrl(u) {
+    const s = String(u || "").trim();
+    if (!s || /[\s"'<>`]/.test(s) || s.includes("..")) return "";
+    if (/^https?:\/\//i.test(s) || /^\/[^/]/.test(s)) return s;
+    if (/^documents\/[A-Za-z0-9._/-]+$/i.test(s)) return "/" + s;
+    return "";
+  }
+
+  function foldTr(text) {
+    if (root.KPRCareerEngine && typeof root.KPRCareerEngine.normalizeTr === "function") {
+      return root.KPRCareerEngine.normalizeTr(text);
+    }
+    return String(text || "")
+      .replace(/\u0307/g, "")
+      .replace(/İ/g, "i").replace(/I/g, "i").replace(/ı/g, "i")
+      .replace(/Â/g, "a").replace(/â/g, "a")
+      .replace(/Î/g, "i").replace(/î/g, "i")
+      .replace(/Û/g, "u").replace(/û/g, "u")
+      .replace(/Ğ/g, "g").replace(/ğ/g, "g")
+      .replace(/Ü/g, "u").replace(/ü/g, "u")
+      .replace(/Ş/g, "s").replace(/ş/g, "s")
+      .replace(/Ö/g, "o").replace(/ö/g, "o")
+      .replace(/Ç/g, "c").replace(/ç/g, "c")
+      .toLowerCase()
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
   function getEnt() {
     return root.KPRCareerEntitlements || root.KPREntitlements || null;
+  }
+
+  function getUiPaywallContext() {
+    const previewOn = Boolean(
+      STATE.previewPaywall
+      || (STATE.flag && STATE.flag.preview_paywall === true && STATE.flag.paywall_enabled !== true)
+    );
+    const effectiveFlag = previewOn
+      ? Object.assign({}, STATE.flag, { preview_paywall: true })
+      : STATE.flag;
+    const effectiveMember = previewOn
+      ? (STATE.memberRecord ? Object.assign({}, STATE.memberRecord, { plan_tier: "free", plan_expires_at: null }) : null)
+      : STATE.memberRecord;
+    const ent = getEnt();
+    const paywallActive = ent && typeof ent.isPaywallActive === "function"
+      ? ent.isPaywallActive(effectiveFlag, effectiveMember)
+      : false;
+    const limits = ent && typeof ent.getFeatureLimits === "function"
+      ? ent.getFeatureLimits(effectiveMember, effectiveFlag)
+      : {
+        tier: "pro",
+        paywallActive: false,
+        previewMode: previewOn,
+        visibleMatches: 9999,
+        visibleNearMisses: 999,
+        strategySlots: MAX_SHORTLIST,
+        savedScenarios: 5,
+        aiChatQuota: 500
+      };
+    return {
+      flag: effectiveFlag,
+      member: effectiveMember,
+      paywallActive,
+      previewOn,
+      limits,
+      ent
+    };
+  }
+
+  function getEffectiveShortlistLimit() {
+    const ctx = getUiPaywallContext();
+    return Math.min(MAX_SHORTLIST, Number(ctx.limits && ctx.limits.strategySlots) || MAX_SHORTLIST);
+  }
+
+  function evaluateProfileWithEngine(profileOverride) {
+    if (!root.KPRCareerEngine) return null;
+    return root.KPRCareerEngine.evaluateAll(
+      profileOverride || STATE.profile,
+      STATE.jobs,
+      STATE.placements,
+      STATE.osymCodes,
+      { rules: STATE.rules }
+    );
+  }
+
+  function loadLocalReadNotifs() {
+    try {
+      const raw = localStorage.getItem(NOTIF_READ_LS_KEY);
+      const arr = raw ? JSON.parse(raw) : [];
+      STATE.readNotifIds = Array.isArray(arr) ? arr.map(String).slice(-200) : [];
+    } catch (_) {
+      STATE.readNotifIds = [];
+    }
+  }
+
+  function saveLocalReadNotifs() {
+    try { localStorage.setItem(NOTIF_READ_LS_KEY, JSON.stringify(STATE.readNotifIds.slice(-200))); } catch (_) {}
   }
 
   function showToast(msg, undoLabel, undoFn) {
@@ -405,6 +556,7 @@
           if (!STATE.profile.kpss_scores || typeof STATE.profile.kpss_scores !== "object") {
             STATE.profile.kpss_scores = { P3: null, P93: null, P94: null };
           }
+          ensureProfileNotificationChannels(STATE.profile, "");
         }
       }
     } catch (_) {}
@@ -617,6 +769,10 @@
 
   document.addEventListener("keydown", function (ev) {
     if (ev.key === "Escape") {
+      if (STATE.notifDrawerOpen) {
+        closeNotifDrawer();
+        return;
+      }
       const openModals = document.querySelectorAll(".portal-modal-backdrop.open");
       if (openModals.length) {
         closeModal(openModals[openModals.length - 1].id);
@@ -637,6 +793,7 @@
         await root.KPRFirebase.getIdToken(true);
       }
       const p = STATE.profile;
+      const nc = ensureProfileNotificationChannels(p, STATE.fbUser.email || "");
       let referredBy = "";
       try { referredBy = sessionStorage.getItem("kpr_referred_by") || ""; } catch (_) {}
       const payload = {
@@ -655,6 +812,8 @@
         onboarding_completed: Boolean(p.onboarding_completed),
         consent_accepted: true,
         referred_by: referredBy,
+        telegram_chat_id: nc.telegram_chat_id || "",
+        notification_channels: nc,
         profile_json: p
       };
       const res = await root.KPRFirebase.upsertMemberRecord(STATE.fbUser, payload);
@@ -685,13 +844,22 @@
         const cloudProf = (rec.profile_json && typeof rec.profile_json === "object") ? rec.profile_json : null;
         if (cloudProf && (cloudProf.onboarding_completed || rec.onboarding_completed)) {
           STATE.profile = Object.assign(createDefaultProfile(), cloudProf);
+          if (rec.notification_channels && typeof rec.notification_channels === "object" && !cloudProf.notification_channels) {
+            STATE.profile.notification_channels = rec.notification_channels;
+          }
+          if (rec.telegram_chat_id && !STATE.profile.telegram_chat_id) {
+            STATE.profile.telegram_chat_id = rec.telegram_chat_id;
+          }
+          ensureProfileNotificationChannels(STATE.profile, STATE.fbUser.email || "");
           saveLocalProfile();
-        } else if (STATE.profile.onboarding_completed) {
+        } else if (STATE.profile.onboarding_completed || STATE.pendingSignupNotifSync) {
+          STATE.pendingSignupNotifSync = false;
           await syncProfileToCloud(false);
         }
       } else {
         // Gerçekten yeni kayıt (fetchMemberRecord hata atmadan null döndü)
-        if (STATE.profile.onboarding_completed) {
+        if (STATE.profile.onboarding_completed || STATE.pendingSignupNotifSync) {
+          STATE.pendingSignupNotifSync = false;
           await syncProfileToCloud(false);
         }
       }
@@ -783,10 +951,26 @@
     const lBtn = document.getElementById("auth-tab-login");
     const sBtn = document.getElementById("auth-tab-signup");
     const nameWrap = document.getElementById("auth-name-wrap");
+    const notifOptin = document.getElementById("auth-notif-optin");
     const subBtn = document.getElementById("auth-submit-btn");
     if (lBtn) lBtn.classList.toggle("active", STATE.authMode === "login");
     if (sBtn) sBtn.classList.toggle("active", STATE.authMode === "signup");
     if (nameWrap) nameWrap.style.display = STATE.authMode === "signup" ? "block" : "none";
+    if (notifOptin) {
+      notifOptin.style.display = STATE.authMode === "signup" ? "block" : "none";
+      if (STATE.authMode === "signup") {
+        const nc = ensureProfileNotificationChannels(STATE.profile, "");
+        const emChk = document.getElementById("auth-nc-email-en");
+        const tgChk = document.getElementById("auth-nc-tg-en");
+        const tgInp = document.getElementById("auth-nc-tg-id");
+        const pushChk = document.getElementById("auth-nc-push-en");
+        if (emChk) emChk.checked = Boolean(nc.email_enabled);
+        if (tgChk) tgChk.checked = Boolean(nc.telegram_enabled);
+        if (tgInp) tgInp.value = nc.telegram_chat_id || "";
+        if (pushChk) pushChk.checked = Boolean(nc.web_push_enabled);
+        onNotifChannelToggle("auth");
+      }
+    }
     if (subBtn) subBtn.textContent = STATE.authMode === "signup" ? "Ücretsiz Hesap Oluştur" : "Giriş Yap";
   }
 
@@ -830,6 +1014,18 @@
     if (btn) btn.disabled = true;
     try {
       if (STATE.authMode === "signup") {
+        const emEn = Boolean(document.getElementById("auth-nc-email-en")?.checked);
+        const tgEn = Boolean(document.getElementById("auth-nc-tg-en")?.checked);
+        const tgId = (document.getElementById("auth-nc-tg-id")?.value || "").trim();
+        const pushEn = Boolean(document.getElementById("auth-nc-push-en")?.checked);
+        const nc = ensureProfileNotificationChannels(STATE.profile, email);
+        nc.email_enabled = emEn;
+        if (emEn && !nc.email_address) nc.email_address = email;
+        nc.telegram_enabled = tgEn;
+        if (tgId) nc.telegram_chat_id = tgId;
+        nc.web_push_enabled = pushEn;
+        ensureProfileNotificationChannels(STATE.profile, email);
+        STATE.pendingSignupNotifSync = true;
         await root.KPRFirebase.signUpWithEmail(email, pass, fullName);
         if (fullName) STATE.profile.full_name = fullName;
         saveLocalProfile();
@@ -920,6 +1116,340 @@
   }
 
   /* =====================================================================
+     213-KODLU BÖLÜM ÖSYM AUTOCOMPLETE & OPSİYONEL BİLDİRİM KANALLARI (v4.0)
+     ===================================================================== */
+  function getDeptCatalogEntries() {
+    const byCode = new Map();
+    const addEntry = (code, title, eduLevel, keywords) => {
+      const c = String(code || "").trim();
+      if (!c || !/^\d{4}$/.test(c)) return;
+      const t = String(title || "").trim();
+      if (!t) return;
+      const kws = Array.isArray(keywords) ? keywords.map((k) => String(k || "")) : [];
+      const hay = foldTr([c, t].concat(kws).join(" "));
+      byCode.set(c, {
+        code: c,
+        title: t,
+        education_level: String(eduLevel || (c.startsWith("2") ? "ortaogretim" : (c.startsWith("3") ? "onlisans" : "lisans"))),
+        keywords: kws,
+        normTitle: foldTr(t),
+        normHay: hay
+      });
+    };
+
+    (STATE.osymCodes || []).forEach((item) => {
+      if (item && item.category === "mezuniyet") {
+        addEntry(item.code, item.title, item.education_level, item.keywords);
+      }
+    });
+
+    const rulesCodes = STATE.rules && STATE.rules.osym_codes;
+    if (Array.isArray(rulesCodes)) {
+      rulesCodes.forEach((item) => {
+        if (item && (!item.category || item.category === "mezuniyet") && !byCode.has(String(item.code))) {
+          addEntry(item.code, item.title || item.name, item.education_level, item.keywords);
+        }
+      });
+    } else if (rulesCodes && typeof rulesCodes === "object") {
+      Object.keys(rulesCodes).forEach((codeKey) => {
+        const val = rulesCodes[codeKey];
+        if (!val || byCode.has(String(codeKey))) return;
+        const cat = val.category || "mezuniyet";
+        if (cat !== "mezuniyet") return;
+        addEntry(codeKey, val.title || val.name, val.education_level, val.keywords);
+      });
+    }
+
+    return Array.from(byCode.values());
+  }
+
+  function searchDepartmentCodes(rawQuery, eduLevel) {
+    const all = getDeptCatalogEntries();
+    if (!all.length) return [];
+    const q = foldTr(rawQuery || "");
+    const targetEdu = String(eduLevel || "lisans");
+
+    if (!q) {
+      const popular = {
+        lisans: ["4001", "4431", "4421", "4419", "4531", "4605", "4459", "4155"],
+        onlisans: ["3001", "3179", "3003", "3163", "3249", "3047", "3173", "3290"],
+        ortaogretim: ["2001", "2005", "2007", "2003", "2023", "2025", "2053", "2061"]
+      }[targetEdu] || ["4001", "3001", "2001"];
+      const byC = new Map(all.map((e) => [e.code, e]));
+      const out = [];
+      popular.forEach((c) => {
+        const hit = byC.get(c);
+        if (hit) out.push(Object.assign({}, hit, { isSameEdu: true }));
+      });
+      if (out.length < 8) {
+        all.filter((e) => e.education_level === targetEdu && !out.some((x) => x.code === e.code))
+          .slice(0, 8 - out.length)
+          .forEach((e) => out.push(Object.assign({}, e, { isSameEdu: true })));
+      }
+      return out.slice(0, 8);
+    }
+
+    const tokens = q.split(" ").filter(Boolean);
+    const sameEdu = [];
+    const otherEdu = [];
+
+    all.forEach((e) => {
+      const allMatch = tokens.every((tok) => e.normHay.includes(tok));
+      if (!allMatch) return;
+      let rank = 50;
+      if (e.code === q) rank = 0;
+      else if (e.code.startsWith(q)) rank = 5;
+      else if (e.normTitle.startsWith(q)) rank = 10;
+      else if (e.normTitle.includes(q)) rank = 20;
+      else if (e.keywords.some((kw) => foldTr(kw).includes(q))) rank = 25;
+      const item = Object.assign({}, e, { _rank: rank, isSameEdu: e.education_level === targetEdu || e.education_level === "tum" });
+      if (item.isSameEdu) sameEdu.push(item);
+      else otherEdu.push(item);
+    });
+
+    const sorter = (a, b) => (a._rank - b._rank) || a.code.localeCompare(b.code);
+    sameEdu.sort(sorter);
+    otherEdu.sort(sorter);
+    return sameEdu.concat(otherEdu).slice(0, 10);
+  }
+
+  function getDeptAcDom(scope) {
+    return scope === "prof"
+      ? {
+        inp: document.getElementById("prof-dept"),
+        list: document.getElementById("prof-dept-ac"),
+        res: document.getElementById("prof-dept-resolved"),
+        edu: document.getElementById("prof-edu")?.value || STATE.profile.education_level || "lisans"
+      }
+      : {
+        inp: document.getElementById("wiz-dept-inp"),
+        list: document.getElementById("wiz-dept-ac"),
+        res: document.getElementById("wiz-dept-resolved"),
+        edu: STATE.profile.education_level || "lisans"
+      };
+  }
+
+  function renderDeptResolvedBadges(scope) {
+    const dom = getDeptAcDom(scope);
+    if (!dom.res) return;
+    const text = (dom.inp ? dom.inp.value : STATE.profile.department_text) || "";
+    const edu = dom.edu || "lisans";
+    const gen = edu === "lisans" ? "4001" : (edu === "onlisans" ? "3001" : "2001");
+    let codes = [gen];
+    if (root.KPRCareerEngine) {
+      const mapped = root.KPRCareerEngine.mapTextToOsymCodes(text, edu, "mezuniyet", STATE.osymCodes);
+      codes = Array.from(new Set([gen].concat(mapped)));
+    }
+    const specific = codes.filter((c) => c !== gen);
+    if (specific.length) {
+      dom.res.innerHTML =
+        `<span class="ms-pill ms-pass">✓ ÖSYM Eşleşti</span>` +
+        specific.slice(0, 4).map((c) => renderOsymCodeChip(c)).join("");
+    } else if (text.trim()) {
+      dom.res.innerHTML =
+        `<span class="dept-resolved-hint">Listeden bölüm seçebilir veya genel ${escHtml(gen)} + metin eşleşmesiyle devam edebilirsiniz.</span>`;
+    } else {
+      dom.res.innerHTML =
+        `<span class="dept-resolved-hint">213 ÖSYM bölüm kodunda arayabilirsiniz (örn. "uygulamalı ingilizce", "3163", "işletme").</span>`;
+    }
+  }
+
+  function renderDeptAcDropdown(scope, results) {
+    const dom = getDeptAcDom(scope);
+    if (!dom.list || !dom.inp) return;
+    STATE.deptAcResults[scope] = results;
+    STATE.deptAcIndex[scope] = -1;
+
+    if (!results.length) {
+      dom.list.innerHTML = `<div class="dept-ac-empty">Eşleşen ÖSYM bölüm kodu bulunamadı — bölüm adınızı serbest metin olarak bırakabilirsiniz.</div>`;
+      dom.list.classList.add("open");
+      dom.inp.setAttribute("aria-expanded", "true");
+      return;
+    }
+
+    const hasSame = results.some((r) => r.isSameEdu);
+    const hasOther = results.some((r) => !r.isSameEdu);
+    let html = "";
+    let printedOtherHeader = false;
+    if (hasSame) {
+      html += `<div class="dept-ac-group-lbl">${escHtml(getEduLabel(dom.edu))} Bölümleri</div>`;
+    }
+    results.forEach((item, idx) => {
+      if (!item.isSameEdu && hasOther && !printedOtherHeader) {
+        printedOtherHeader = true;
+        html += `<div class="dept-ac-group-lbl">Diğer Öğrenim Düzeylerinden Eşleşmeler</div>`;
+      }
+      html +=
+        `<button type="button" class="dept-ac-item" role="option" data-ac-idx="${idx}" onmousedown="event.preventDefault();selectDeptAcItem('${scope}', ${idx})">` +
+          `<span class="dept-ac-main">` +
+            `<span class="dept-ac-code">${escHtml(item.code)}</span>` +
+            `<span class="dept-ac-title">${escHtml(item.title)}</span>` +
+          `</span>` +
+          `<span class="dept-ac-edu">${escHtml(getEduLabel(item.education_level))}</span>` +
+        `</button>`;
+    });
+    dom.list.innerHTML = html;
+    dom.list.classList.add("open");
+    dom.inp.setAttribute("aria-expanded", "true");
+  }
+
+  function onDeptAcInput(scope) {
+    clearTimeout(STATE.deptAcTimers[scope]);
+    const dom = getDeptAcDom(scope);
+    if (!dom.inp) return;
+    if (scope === "wiz") wizSyncCurrentStepInputs();
+    const results = searchDepartmentCodes(dom.inp.value, dom.edu);
+    renderDeptAcDropdown(scope, results);
+    renderDeptResolvedBadges(scope);
+  }
+
+  function closeDeptAc(scope) {
+    const dom = getDeptAcDom(scope);
+    if (dom.list) dom.list.classList.remove("open");
+    if (dom.inp) dom.inp.setAttribute("aria-expanded", "false");
+    STATE.deptAcIndex[scope] = -1;
+  }
+
+  function scheduleCloseDeptAc(scope) {
+    clearTimeout(STATE.deptAcTimers[scope]);
+    STATE.deptAcTimers[scope] = setTimeout(() => closeDeptAc(scope), 160);
+  }
+
+  function onDeptAcKeydown(ev, scope) {
+    const dom = getDeptAcDom(scope);
+    const results = STATE.deptAcResults[scope] || [];
+    if (!dom.list || !dom.list.classList.contains("open") || !results.length) return;
+
+    if (ev.key === "ArrowDown") {
+      ev.preventDefault();
+      STATE.deptAcIndex[scope] = (STATE.deptAcIndex[scope] + 1) % results.length;
+      updateDeptAcHighlight(scope);
+    } else if (ev.key === "ArrowUp") {
+      ev.preventDefault();
+      STATE.deptAcIndex[scope] = STATE.deptAcIndex[scope] <= 0 ? results.length - 1 : STATE.deptAcIndex[scope] - 1;
+      updateDeptAcHighlight(scope);
+    } else if (ev.key === "Enter" && STATE.deptAcIndex[scope] >= 0) {
+      ev.preventDefault();
+      selectDeptAcItem(scope, STATE.deptAcIndex[scope]);
+    } else if (ev.key === "Escape") {
+      ev.preventDefault();
+      closeDeptAc(scope);
+    }
+  }
+
+  function updateDeptAcHighlight(scope) {
+    const dom = getDeptAcDom(scope);
+    if (!dom.list) return;
+    const activeIdx = STATE.deptAcIndex[scope];
+    dom.list.querySelectorAll(".dept-ac-item").forEach((el, i) => {
+      el.classList.toggle("active", i === activeIdx);
+      if (i === activeIdx && typeof el.scrollIntoView === "function") {
+        try { el.scrollIntoView({ block: "nearest" }); } catch (_) {}
+      }
+    });
+  }
+
+  function selectDeptAcItem(scope, idx) {
+    const results = STATE.deptAcResults[scope] || [];
+    const item = results[Number(idx)];
+    const dom = getDeptAcDom(scope);
+    if (!item || !dom.inp) return;
+    const cleanVal = `${item.code} ${item.title}`;
+    dom.inp.value = cleanVal;
+    closeDeptAc(scope);
+
+    if (scope === "wiz") {
+      if (item.education_level && item.education_level !== "tum" && item.education_level !== STATE.profile.education_level) {
+        STATE.profile.education_level = item.education_level;
+        STATE.profile.department_text = cleanVal;
+        const gen = item.education_level === "lisans" ? "4001" : (item.education_level === "onlisans" ? "3001" : "2001");
+        STATE.profile.dept_osym_codes = Array.from(new Set([gen, item.code]));
+        saveLocalProfile();
+        showToast(`${item.code} (${getEduLabel(item.education_level)}) seçildi — öğrenim düzeyi güncellendi ✓`);
+        renderWizard();
+        return;
+      }
+      wizSyncCurrentStepInputs();
+      if (!STATE.profile.dept_osym_codes.includes(item.code)) {
+        STATE.profile.dept_osym_codes.push(item.code);
+        saveLocalProfile();
+        updateWizardLivePreview();
+      }
+      renderDeptResolvedBadges("wiz");
+    } else {
+      const eduSel = document.getElementById("prof-edu");
+      if (eduSel && item.education_level && item.education_level !== "tum" && eduSel.value !== item.education_level) {
+        eduSel.value = item.education_level;
+        onProfileEduChange();
+        showToast(`${item.code} (${getEduLabel(item.education_level)}) seçildi — öğrenim düzeyi güncellendi ✓`);
+      }
+      renderDeptResolvedBadges("prof");
+    }
+  }
+
+  function onNotifChannelToggle(scope) {
+    if (scope === "auth") {
+      const tgEn = Boolean(document.getElementById("auth-nc-tg-en")?.checked);
+      const wrap = document.getElementById("auth-nc-tg-wrap");
+      if (wrap) wrap.style.display = tgEn ? "block" : "none";
+      return;
+    }
+    const prefix = scope === "wiz" ? "wiz" : "prof";
+    const emEn = Boolean(document.getElementById(`${prefix}-nc-email-en`)?.checked);
+    const tgEn = Boolean(document.getElementById(`${prefix}-nc-tg-en`)?.checked);
+    const emWrap = document.getElementById(`${prefix}-nc-email-wrap`);
+    const tgWrap = document.getElementById(`${prefix}-nc-tg-wrap`);
+    if (emWrap) emWrap.style.display = emEn ? "block" : "none";
+    if (tgWrap) tgWrap.style.display = tgEn ? "block" : "none";
+    if (scope === "wiz") wizSyncCurrentStepInputs();
+  }
+
+  function handleWebPushToggle(chkEl, scope) {
+    if (!chkEl) return;
+    if (!chkEl.checked) {
+      if (scope === "wiz") wizSyncCurrentStepInputs();
+      return;
+    }
+    try {
+      if (typeof root.Notification === "undefined") {
+        chkEl.checked = false;
+        showToast("Bu tarayıcı Web Push bildirimlerini desteklemiyor.");
+        if (scope === "wiz") wizSyncCurrentStepInputs();
+        return;
+      }
+      if (root.Notification.permission === "granted") {
+        showToast("Tarayıcı bildirimleri etkinleştirildi ✓");
+        if (scope === "wiz") wizSyncCurrentStepInputs();
+        return;
+      }
+      if (root.Notification.permission === "denied") {
+        chkEl.checked = false;
+        showToast("Tarayıcı bildirim izni engellenmiş — tarayıcı ayarlarından izin verebilirsiniz.");
+        if (scope === "wiz") wizSyncCurrentStepInputs();
+        return;
+      }
+      if (typeof root.Notification.requestPermission === "function") {
+        Promise.resolve(root.Notification.requestPermission()).then((perm) => {
+          if (perm === "granted") {
+            chkEl.checked = true;
+            showToast("Tarayıcı bildirimleri açıldı ✓");
+          } else {
+            chkEl.checked = false;
+            showToast("Tarayıcı bildirim izni verilmedi.");
+          }
+          if (scope === "wiz") wizSyncCurrentStepInputs();
+        }).catch(() => {
+          chkEl.checked = false;
+          if (scope === "wiz") wizSyncCurrentStepInputs();
+        });
+      }
+    } catch (_) {
+      chkEl.checked = false;
+      if (scope === "wiz") wizSyncCurrentStepInputs();
+    }
+  }
+
+  /* =====================================================================
      4 ADIMLI REHBERLİ PROFİL SİHİRBAZI + 4 HIZLI PERSONA
      ===================================================================== */
   function applyQuickPersona(key) {
@@ -979,6 +1509,17 @@
       if (g("wiz-open-4b")) p.open_to_4b = Boolean(g("wiz-open-4b").checked);
       if (g("wiz-open-iskur")) p.open_to_iskur = Boolean(g("wiz-open-iskur").checked);
       if (g("wiz-open-askeri")) p.open_to_askeri = Boolean(g("wiz-open-askeri").checked);
+
+      const nc = ensureProfileNotificationChannels(p, (STATE.fbUser && STATE.fbUser.email) || "");
+      if (g("wiz-nc-email-en")) nc.email_enabled = Boolean(g("wiz-nc-email-en").checked);
+      if (g("wiz-nc-email-addr")) nc.email_address = g("wiz-nc-email-addr").value.trim();
+      if (g("wiz-nc-tg-en")) nc.telegram_enabled = Boolean(g("wiz-nc-tg-en").checked);
+      if (g("wiz-nc-tg-id")) nc.telegram_chat_id = g("wiz-nc-tg-id").value.trim();
+      if (g("wiz-nc-push-en")) nc.web_push_enabled = Boolean(g("wiz-nc-push-en").checked);
+      if (g("wiz-nc-trig-new")) nc.alert_new_match = Boolean(g("wiz-nc-trig-new").checked);
+      if (g("wiz-nc-trig-3d")) nc.alert_deadline_3d = Boolean(g("wiz-nc-trig-3d").checked);
+      if (g("wiz-nc-trig-exp")) nc.alert_applied_expiry = Boolean(g("wiz-nc-trig-exp").checked);
+      ensureProfileNotificationChannels(p, (STATE.fbUser && STATE.fbUser.email) || "");
     }
     saveLocalProfile();
     updateWizardLivePreview();
@@ -1055,7 +1596,8 @@
 
   function updateWizardLivePreview() {
     if (!root.KPRCareerEngine) return;
-    const ev = root.KPRCareerEngine.evaluateAll(STATE.profile, STATE.jobs, STATE.placements, STATE.osymCodes);
+    const ev = evaluateProfileWithEngine(STATE.profile);
+    if (!ev) return;
     const pillTxt = document.getElementById("wiz-live-match-text");
     if (pillTxt) {
       pillTxt.textContent = `Anlık Eşleşme: ${ev.active_matches.length} uygun ilan • ${ev.near_miss_jobs.length} kıl payı • ${ev.historical_matches.length} geçmiş taban`;
@@ -1105,8 +1647,13 @@
         (showPrior
           ? `<label class="checkbox-row" style="margin-bottom:12px;"><input type="checkbox" id="wiz-prior-onlisans" ${p.has_prior_onlisans ? "checked" : ""} onchange="wizSyncCurrentStepInputs()"><span>Daha önce bitirdiğim <strong>Ön Lisans (MYO)</strong> diplomam var (P93 ile başvurabilirim; işaretli değilse Lise P94 esas alınır).</span></label>`
           : "") +
-        `<div class="robot-field"><label for="wiz-dept-inp">Mezun Olunan / Okunan Bölüm</label>` +
-          `<input type="text" id="wiz-dept-inp" class="robot-input" value="${escHtml(p.department_text)}" placeholder="Örn: İşletme, Hemşirelik, Bilgisayar Mühendisliği, Adalet, Elektrik..." oninput="wizSyncCurrentStepInputs()"></div>` +
+        `<div class="robot-field dept-ac-field"><label for="wiz-dept-inp">Mezun Olunan / Okunan Bölüm (213 ÖSYM Kodu)</label>` +
+          `<div class="dept-ac-wrap">` +
+            `<input type="text" id="wiz-dept-inp" class="robot-input" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="wiz-dept-ac" value="${escHtml(p.department_text)}" placeholder="Örn: Uygulamalı İngilizce, 3163, İşletme, Hemşirelik, Adalet..." oninput="onDeptAcInput('wiz')" onfocus="onDeptAcInput('wiz')" onkeydown="onDeptAcKeydown(event, 'wiz')" onblur="scheduleCloseDeptAc('wiz')">` +
+            `<div class="dept-ac-list" id="wiz-dept-ac" role="listbox" aria-label="Bölüm ÖSYM Kodu Önerileri"></div>` +
+          `</div>` +
+          `<div class="dept-resolved-bar" id="wiz-dept-resolved"></div>` +
+        `</div>` +
         `<div class="profile-edit-grid">` +
           `<div class="robot-field"><label for="wiz-academic-sel">Akademik Derece (Opsiyonel)</label><select id="wiz-academic-sel" class="robot-select" onchange="wizSyncCurrentStepInputs()">` +
             `<option value="" ${!p.academic_level ? "selected" : ""}>Yok (Standart KPSS)</option>` +
@@ -1160,15 +1707,51 @@
           `</select></div>` +
         `</div>`;
     } else {
+      const nc = ensureProfileNotificationChannels(p, (STATE.fbUser && STATE.fbUser.email) || "");
       body.innerHTML =
-        `<h2 class="wiz-step-title">4. Şehir ve Alım Kanalı Tercihlerin</h2>` +
-        `<p class="wiz-step-desc">Hangi şehirleri ve kamu alım kanallarını incelemek istediğini belirle; analizi anında başlatalım.</p>` +
+        `<h2 class="wiz-step-title">4. Şehir, Alım Kanalları &amp; Bildirim Tercihlerin</h2>` +
+        `<p class="wiz-step-desc">Hangi şehirleri ve kamu alım kanallarını incelemek istediğini belirle; istersen acil son gün bildirimlerini de seçebilirsin.</p>` +
         `<div class="robot-field"><label for="wiz-cities-inp">Öncelikli Şehirler (virgülle ayırın)</label>` +
           `<input type="text" id="wiz-cities-inp" class="robot-input" value="${escHtml((p.preferred_cities || ["Türkiye Geneli"]).join(", "))}" placeholder="Türkiye Geneli veya Ankara, İstanbul, İzmir" oninput="wizSyncCurrentStepInputs()"></div>` +
         `<div class="checkbox-stack">` +
           `<label class="checkbox-row"><input type="checkbox" id="wiz-open-4b" ${p.open_to_4b !== false ? "checked" : ""} onchange="wizSyncCurrentStepInputs()"><span><strong>4/B Sözleşmeli Personel</strong> alımlarını dahil et</span></label>` +
           `<label class="checkbox-row"><input type="checkbox" id="wiz-open-iskur" ${p.open_to_iskur !== false ? "checked" : ""} onchange="wizSyncCurrentStepInputs()"><span><strong>İŞKUR Sürekli İşçi / KPSS'siz Kura</strong> ilanlarını dahil et</span></label>` +
           `<label class="checkbox-row"><input type="checkbox" id="wiz-open-askeri" ${p.open_to_askeri !== false ? "checked" : ""} onchange="wizSyncCurrentStepInputs()"><span><strong>Askeri / Emniyet / Jandarma</strong> ilanlarını dahil et</span></label>` +
+        `</div>` +
+        `<div class="notif-optin-card">` +
+          `<div class="notif-optin-head-row">` +
+            `<div>` +
+              `<h3 class="notif-optin-title">🔔 Opsiyonel İlan &amp; Son Gün Bildirimleri</h3>` +
+              `<p class="notif-optin-sub">Opsiyonel — İstediğin zaman profilinden değiştirebilirsin</p>` +
+            `</div>` +
+            `<span class="status-pill">İsteğe Bağlı</span>` +
+          `</div>` +
+          `<div class="notif-channels-stack">` +
+            `<div class="notif-channel-card">` +
+              `<label class="checkbox-row checkbox-row-plain"><input type="checkbox" id="wiz-nc-email-en" ${nc.email_enabled ? "checked" : ""} onchange="onNotifChannelToggle('wiz')"><span><strong>E-posta bildirimi</strong> — Yeni PDF-doğrulanmış ilanlar &amp; son gün özeti</span></label>` +
+              `<div class="notif-channel-extra" id="wiz-nc-email-wrap" style="display:${nc.email_enabled ? "block" : "none"};">` +
+                `<label for="wiz-nc-email-addr" class="sr-only">Bildirim E-posta Adresi</label>` +
+                `<input type="email" id="wiz-nc-email-addr" class="robot-input" value="${escHtml(nc.email_address || (STATE.fbUser && STATE.fbUser.email) || "")}" placeholder="ornek@eposta.com" oninput="wizSyncCurrentStepInputs()">` +
+              `</div>` +
+            `</div>` +
+            `<div class="notif-channel-card">` +
+              `<label class="checkbox-row checkbox-row-plain"><input type="checkbox" id="wiz-nc-tg-en" ${nc.telegram_enabled ? "checked" : ""} onchange="onNotifChannelToggle('wiz')"><span><strong>Telegram Bot anlık uyarı</strong> — Acil kadrolarda gecikmesiz uyarı</span></label>` +
+              `<div class="notif-channel-extra" id="wiz-nc-tg-wrap" style="display:${nc.telegram_enabled ? "block" : "none"};">` +
+                `<label for="wiz-nc-tg-id" class="sr-only">Telegram Chat ID</label>` +
+                `<input type="text" id="wiz-nc-tg-id" class="robot-input" value="${escHtml(nc.telegram_chat_id || "")}" placeholder="Chat ID (örn: 123456789)" oninput="wizSyncCurrentStepInputs()">` +
+                `<div class="notif-helper-line"><code>@kamupersonelrehberi_bot</code> başlatıp Chat ID girin.</div>` +
+              `</div>` +
+            `</div>` +
+            `<div class="notif-channel-card">` +
+              `<label class="checkbox-row checkbox-row-plain"><input type="checkbox" id="wiz-nc-push-en" ${nc.web_push_enabled ? "checked" : ""} onchange="handleWebPushToggle(this, 'wiz')"><span><strong>Tarayıcı bildirimi (Web Push)</strong> — Son başvuru hatırlatması</span></label>` +
+            `</div>` +
+          `</div>` +
+          `<div class="field-mini-kicker" style="margin-top:10px;margin-bottom:6px;">HANGİ DURUMLARDA BİLDİRİM ALAYIM?</div>` +
+          `<div class="notif-triggers-grid">` +
+            `<label class="checkbox-row checkbox-row-compact"><input type="checkbox" id="wiz-nc-trig-new" ${nc.alert_new_match !== false ? "checked" : ""} onchange="wizSyncCurrentStepInputs()"><span>Yeni PDF-doğrulanmış ilan</span></label>` +
+            `<label class="checkbox-row checkbox-row-compact"><input type="checkbox" id="wiz-nc-trig-3d" ${nc.alert_deadline_3d !== false ? "checked" : ""} onchange="wizSyncCurrentStepInputs()"><span>Son 3 gün &amp; son gün</span></label>` +
+            `<label class="checkbox-row checkbox-row-compact"><input type="checkbox" id="wiz-nc-trig-exp" ${nc.alert_applied_expiry !== false ? "checked" : ""} onchange="wizSyncCurrentStepInputs()"><span>Başvurduğum ilanın son günü dolunca</span></label>` +
+          `</div>` +
         `</div>`;
     }
 
@@ -1180,6 +1763,7 @@
           : `<button type="button" class="btn-robot-primary" onclick="wizFinish()">Kişisel Atama Analizini Başlat →</button>`) +
       `</div>`;
 
+    if (STATE.wizStep === 0) renderDeptResolvedBadges("wiz");
     updateWizardLivePreview();
   }
 
@@ -1207,10 +1791,13 @@
     const editBtn = document.getElementById("cmd-edit-profile-btn");
     const slBtn = document.getElementById("cmd-shortlist-btn");
     const printBtn = document.getElementById("cmd-print-btn");
+    const notifAnchor = document.getElementById("cmd-notif-anchor");
+    const proBtn = document.getElementById("cmd-pro-btn");
     const loginBtn = document.getElementById("robot-login-cta");
     const logoutBtn = document.getElementById("robot-logout-btn");
 
     const isDash = STATE.profile.onboarding_completed && Boolean(STATE.evalResult);
+    const pwCtx = getUiPaywallContext();
     if (personaSel) {
       personaSel.style.display = isDash ? "inline-flex" : "none";
       if (isDash) renderScenarioSelect();
@@ -1218,6 +1805,11 @@
     if (editBtn) editBtn.style.display = isDash ? "inline-flex" : "none";
     if (slBtn) slBtn.style.display = isDash ? "inline-flex" : "none";
     if (printBtn) printBtn.style.display = isDash ? "inline-flex" : "none";
+    if (notifAnchor) notifAnchor.style.display = isDash ? "inline-flex" : "none";
+    if (proBtn) {
+      const showPro = isDash && (pwCtx.paywallActive || pwCtx.previewOn || !STATE.memberRecord || String(STATE.memberRecord.plan_tier || "free").toLowerCase() === "free");
+      proBtn.style.display = showPro ? "inline-flex" : "none";
+    }
 
     if (STATE.fbUser) {
       if (cloudPill) {
@@ -1323,6 +1915,10 @@
     p.notif_high = raw.notif_high !== false;
     p.notif_weekly = raw.notif_weekly !== false;
     p.notif_expiry = raw.notif_expiry !== false;
+    if (raw.notification_channels && typeof raw.notification_channels === "object") {
+      p.notification_channels = raw.notification_channels;
+    }
+    ensureProfileNotificationChannels(p, "");
     p.onboarding_completed = raw.onboarding_completed !== false;
     return p;
   }
@@ -1654,13 +2250,57 @@
     applyQuickPersona(val);
   }
 
+  function togglePatronBlurPreview() {
+    STATE.previewPaywall = !STATE.previewPaywall;
+    if (STATE.previewPaywall) {
+      delete STATE.dismissedBanners["patron-preview-banner"];
+    }
+    updatePatronBlurButtonUi();
+    if (STATE.evalResult) {
+      renderDashboard();
+      updateCommandBar();
+      if (document.getElementById("shortlist-modal")?.classList.contains("open")) {
+        renderShortlistModalContent();
+      }
+      if (document.getElementById("pro-upgrade-modal")?.classList.contains("open")) {
+        renderProUpgradeModal();
+      }
+    }
+    showToast(STATE.previewPaywall
+      ? "Patron Pro Blur Önizleme AÇIK — Free aday deneyimi aktif 👁️"
+      : "Patron Pro Blur Önizleme kapatıldı.");
+  }
+
+  function updatePatronBlurButtonUi() {
+    const btn = document.getElementById("patron-blur-preview-btn");
+    const txt = document.getElementById("patron-preview-text");
+    const on = Boolean(STATE.previewPaywall);
+    if (btn) {
+      btn.classList.toggle("btn-patron-blur-on", on);
+      btn.textContent = on ? "👁️ Pro Blur: AÇIK (Kapat)" : "👁️ Pro Blur Önizle";
+    }
+    if (txt) {
+      if (!STATE.flag.enabled && STATE.isPatronPreview) {
+        txt.innerHTML = on
+          ? "<strong>Önizleme Modu + Pro Blur AÇIK:</strong> Robot ziyaretçilere PASİF; Free katman Pro Blur önizlemesi aktif."
+          : "<strong>Önizleme Modu:</strong> Robot ziyaretçilere PASİF; yalnızca yönetici oturumuyla görünür.";
+      } else if (on) {
+        txt.innerHTML = "<strong>Patron Pro Blur Önizleme AÇIK:</strong> Free adayların göreceği buzlu cam (blur) kilitlerini canlı test ediyorsunuz.";
+      } else if (STATE.isPatronPreview) {
+        txt.innerHTML = "<strong>Patron Yönetici Modu:</strong> Robot yayında; Free katman Pro Blur deneyimini tek tıkla önizleyebilirsiniz.";
+      }
+    }
+  }
+
   function renderWorkspace() {
     hideAllViews();
     const previewBanner = document.getElementById("patron-preview-banner");
     const verifyBanner = document.getElementById("email-verify-banner");
     if (previewBanner) {
-      const showPrev = (STATE.isPatronPreview && !STATE.flag.enabled) && !STATE.dismissedBanners["patron-preview-banner"];
+      const showPrev = ((STATE.isPatronPreview && !STATE.flag.enabled) || STATE.previewPaywall || STATE.isPatronPreview)
+        && !STATE.dismissedBanners["patron-preview-banner"];
       previewBanner.style.display = showPrev ? "flex" : "none";
+      updatePatronBlurButtonUi();
     }
     if (verifyBanner) verifyBanner.style.display = "none";
 
@@ -1726,7 +2366,7 @@
 
   function reEvaluateAndRender() {
     if (!root.KPRCareerEngine) return;
-    STATE.evalResult = root.KPRCareerEngine.evaluateAll(STATE.profile, STATE.jobs, STATE.placements, STATE.osymCodes);
+    STATE.evalResult = evaluateProfileWithEngine(STATE.profile);
     renderWorkspace();
   }
 
@@ -1969,7 +2609,8 @@
     setTxt("kpi-near-sub", `${ev.cert_impact_summary.length} getirili belge/dil`);
 
     setTxt("kpi-shortlist-cnt", STATE.shortlist.length);
-    setTxt("kpi-shortlist-sub", `${STATE.shortlist.length}/${MAX_SHORTLIST} slot • Karşılaştır`);
+    const slMax = getEffectiveShortlistLimit();
+    setTxt("kpi-shortlist-sub", `${STATE.shortlist.length}/${slMax} slot • Karşılaştır`);
 
     // Sekme sayaç rozetleri
     setTxt("badge-matches", visibleActive.length);
@@ -1977,15 +2618,372 @@
     setTxt("badge-eliminated", ev.eliminated_jobs.length);
     setTxt("badge-history", ev.historical_matches.length);
 
+    normalizeShortlistItems();
+    renderCoachingBriefing();
     renderWorkbench();
     updateSharedScenarioBanner();
-    normalizeShortlistItems();
     renderActiveMatchesTab();
     renderNearMissTab();
     renderEliminatedTab();
     renderHistoricalTab();
     renderRoadmapTab();
     updateShortlistBadges();
+    renderNotificationCenter();
+  }
+
+  /* =====================================================================
+     KİŞİSEL KARİYER KOÇLUĞU BRİFİNGİ & CANLI BİLDİRİM MERKEZİ (v4.0)
+     ===================================================================== */
+  function getTodayTsiIso() {
+    return new Date(Date.now() + 3 * 3600000).toISOString().slice(0, 10);
+  }
+
+  function parseFlexibleIsoDate(raw) {
+    const s = String(raw || "").trim();
+    if (!s) return "";
+    const isoM = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (isoM) return `${isoM[1]}-${isoM[2]}-${isoM[3]}`;
+    const trM = s.match(/^(\d{2})\.(\d{2})\.(\d{4})/);
+    if (trM) return `${trM[3]}-${trM[2]}-${trM[1]}`;
+    return "";
+  }
+
+  function getExpiredAppliedShortlistItems() {
+    const todayIso = getTodayTsiIso();
+    return (STATE.shortlist || []).filter((item) => {
+      if (!item || item.source_kind === "historical" || item.status !== "applied") return false;
+      const rec = findJobById(item.job_id);
+      const endIso = parseFlexibleIsoDate((rec && (rec.application_end_date || rec.end_date_str)) || item.deadline_date);
+      return Boolean(endIso && endIso < todayIso);
+    });
+  }
+
+  function pillarTagClass(tag) {
+    const t = foldTr(tag);
+    if (t.includes("acil")) return "ms-fail";
+    if (t.includes("roi") || t.includes("dil")) return "ms-pass";
+    if (t.includes("dogrulama")) return "ms-warn";
+    return "ms-info";
+  }
+
+  function renderCoachingBriefing() {
+    const box = document.getElementById("coaching-briefing-card");
+    const ev = STATE.evalResult;
+    if (!box) return;
+    const pc = ev && ev.profile_coaching;
+    if (!pc) {
+      box.style.display = "none";
+      return;
+    }
+
+    const pdfVerifiedMatches = (ev.active_matches || []).filter((m) => m.pdf_verified === true).length;
+    const verifiedBadgeHtml = pdfVerifiedMatches > 0
+      ? `<span class="ms-pill ms-pdf-verified">✓ ${pdfVerifiedMatches} PDF Doğrulandı</span>`
+      : `<span class="ms-pill ms-pass">✓ ${Number(pc.verified_count || 0)} Doğrulanmış İlan</span>`;
+    const vgCount = Number(pc.verify_guide_count || (ev.verify_guide_jobs || []).length || 0);
+    const expiredApplied = getExpiredAppliedShortlistItems();
+
+    const pillarsHtml = (pc.tactical_pillars || []).slice(0, 3).map((pl) => {
+      const cls = pillarTagClass(pl.tag);
+      return (
+        `<div class="briefing-pillar">` +
+          `<div class="briefing-pillar-top">` +
+            `<span class="pillar-tag ${cls}">${escHtml(pl.tag || "STRATEJİ")}</span>` +
+            (pl.impact ? `<span class="pillar-impact">${escHtml(pl.impact)}</span>` : "") +
+          `</div>` +
+          `<h3 class="briefing-pillar-title">${escHtml(pl.title || "")}</h3>` +
+          `<p class="briefing-pillar-desc">${escHtml(pl.summary || "")}</p>` +
+        `</div>`
+      );
+    }).join("");
+
+    const ctas = [];
+    if ((pc.urgent_deadline_count || 0) > 0) {
+      ctas.push(`<button type="button" class="btn-robot-primary btn-xs" onclick="kpiJumpToMatches('urgent')">🔴 ${pc.urgent_deadline_count} Acil İlanı İncele (Son 3 Gün) →</button>`);
+    }
+    if (expiredApplied.length > 0) {
+      ctas.push(`<button type="button" class="btn-robot-secondary btn-xs" onclick="openShortlistModal('list')">⏰ ${expiredApplied.length} Başvurunun Süresi Doldu — Sonuç Takibi</button>`);
+    }
+    if ((pc.near_miss_count || 0) > 0) {
+      ctas.push(`<button type="button" class="btn-robot-secondary btn-xs" onclick="robotSwitchTab('tab-nearmiss')">⚡ Kıl Payı Koçluğu (${pc.near_miss_count})</button>`);
+    }
+
+    box.style.display = "block";
+    box.innerHTML =
+      `<div class="briefing-head">` +
+        `<span class="robot-kicker">KİŞİSEL KARİYER KOÇLUĞU &amp; GERÇEKÇİ KONUM</span>` +
+        `<div class="briefing-seals">` +
+          verifiedBadgeHtml +
+          (vgCount > 0
+            ? `<button type="button" class="ms-pill ms-warn briefing-seal-btn" onclick="robotSwitchTab('tab-matches');setMatchFilter('verify_guide')">⚠ ${vgCount} Kılavuz İncelenmeli</button>`
+            : "") +
+        `</div>` +
+      `</div>` +
+      `<h2 class="briefing-headline">${escHtml(pc.headline || "")}</h2>` +
+      `<p class="briefing-diagnosis">${escHtml(pc.score_diagnosis || "")}</p>` +
+      (pc.language_advantage
+        ? `<div class="briefing-lang-strip"><span class="briefing-lang-badge">🌐 Yabancı Dil / Bölüm Avantajı</span><span>${escHtml(pc.language_advantage)}</span></div>`
+        : "") +
+      (pillarsHtml ? `<div class="briefing-pillars-grid">${pillarsHtml}</div>` : "") +
+      (ctas.length ? `<div class="briefing-cta-strip">${ctas.join("")}</div>` : "");
+  }
+
+  function buildNotifications() {
+    const ev = STATE.evalResult;
+    if (!ev) return [];
+    const readSet = new Set(STATE.readNotifIds || []);
+    const formatNotifJobTitle = (inst, rawTitle) => {
+      const iStr = String(inst || "").trim();
+      const tStr = String(rawTitle || "").trim();
+      let combined = tStr || iStr || "Kamu İlanı";
+      if (iStr && tStr) {
+        const iLow = iStr.toLocaleLowerCase("tr-TR");
+        const tLow = tStr.toLocaleLowerCase("tr-TR");
+        combined = tLow.startsWith(iLow) ? tStr : `${iStr} — ${tStr}`;
+      }
+      if (combined.length > 86) {
+        const cut = combined.slice(0, 84);
+        const lastSpace = cut.lastIndexOf(" ");
+        combined = (lastSpace > 50 ? cut.slice(0, lastSpace) : cut).trim() + "…";
+      }
+      return combined;
+    };
+
+    const list = [];
+    const seenKeys = new Set();
+    const pushItem = (item) => {
+      if (!item || !item.id || seenKeys.has(item.id)) return;
+      seenKeys.add(item.id);
+      list.push(Object.assign({}, item, { read: readSet.has(item.id) }));
+    };
+
+    // 1. Süresi Dolmuş Başvurular (Shortlist status === "applied")
+    getExpiredAppliedShortlistItems().forEach((item) => {
+      pushItem({
+        id: `applied_exp_${item.job_id}`,
+        kind: "applied_expired",
+        badge: "Başvuru Kapandı",
+        badgeCls: "ms-info",
+        title: formatNotifJobTitle(item.institution, item.job_title),
+        desc: "Başvuru tarihi kapandı — Kurum mülakat/sonuç duyurusunu takip edin.",
+        action: { type: "shortlist" }
+      });
+    });
+
+    // 2. Acil Son Gün / Son 3 Gün (Uygun aktif ilanlar + Sepetteki aktif ilanlar)
+    const urgentMap = new Map();
+    (ev.active_matches || []).forEach((m) => {
+      if (m.days_to_end !== null && m.days_to_end !== undefined && m.days_to_end >= 0 && m.days_to_end <= 3) {
+        urgentMap.set(String(m.job_id || m.id), { rec: m, inShortlist: false });
+      }
+    });
+    (STATE.shortlist || []).forEach((sl) => {
+      if (sl.source_kind === "historical") return;
+      const m = findJobById(sl.job_id);
+      if (m && m.days_to_end !== null && m.days_to_end !== undefined && m.days_to_end >= 0 && m.days_to_end <= 3) {
+        urgentMap.set(String(sl.job_id), { rec: m, inShortlist: true });
+      }
+    });
+    Array.from(urgentMap.values())
+      .sort((a, b) => (a.rec.days_to_end ?? 9) - (b.rec.days_to_end ?? 9))
+      .slice(0, 5)
+      .forEach(({ rec, inShortlist }) => {
+        const jid = String(rec.job_id || rec.id);
+        const d = rec.days_to_end;
+        pushItem({
+          id: `urg_${jid}_${d}`,
+          kind: "urgent_3d",
+          badge: d === 0 ? "🔴 SON GÜN!" : `🟠 Son ${d} Gün`,
+          badgeCls: d === 0 ? "ms-fail" : "ms-warn",
+          title: formatNotifJobTitle(rec.institution, rec.title || rec.position),
+          desc: inShortlist
+            ? `Tercih sepetinizdeki ilanın son başvurusu ${d === 0 ? "BUGÜN" : d + " gün sonra"} (${rec.end_date_str || rec.application_end_date || ""}).`
+            : `Şartlarınızı karşılayan ilanın kapanmasına ${d === 0 ? "saatler kaldı" : d + " gün kaldı"} (${rec.end_date_str || rec.application_end_date || ""}).`,
+          action: inShortlist ? { type: "shortlist" } : { type: "job", jobId: jid, tab: "tab-matches" }
+        });
+      });
+
+    // 3. Yeni PDF-Doğrulanmış Uyumlu İlanlar
+    const seenJobIds = new Set(STATE.profile.last_seen_job_ids || []);
+    const verifiedEligible = (ev.active_matches || []).filter((m) => m.pdf_verified === true);
+    const unseenVerified = seenJobIds.size
+      ? verifiedEligible.filter((m) => !seenJobIds.has(String(m.job_id || m.id)))
+      : verifiedEligible.slice(0, 2);
+    unseenVerified.slice(0, 3).forEach((m) => {
+      const jid = String(m.job_id || m.id);
+      const matchedRows = (m.matched_positions || []).length;
+      pushItem({
+        id: `new_pdf_${jid}`,
+        kind: "new_verified",
+        badge: "✓ PDF Doğrulandı",
+        badgeCls: "ms-pass",
+        title: formatNotifJobTitle(m.institution, m.title || m.position),
+        desc: matchedRows > 0
+          ? `Resmî PDF kadro tablosunda ${matchedRows} satırla %${m.score} uyum tespit edildi.`
+          : `PDF kılavuz doğrulamalı ilan profilinizle %${m.score} uyumlu.`,
+        action: { type: "job", jobId: jid, tab: "tab-matches" }
+      });
+    });
+
+    // 4. En Yüksek Getirili Kıl Payı Fırsat
+    const topCi = (ev.cert_impact_summary || [])[0];
+    if (topCi) {
+      pushItem({
+        id: `roi_${topCi.code}_${topCi.unlocked_count}`,
+        kind: "near_miss_roi",
+        badge: "⚡ Kıl Payı ROI",
+        badgeCls: "ms-warn",
+        title: `${topCi.code} — ${topCi.title}`,
+        desc: `~${topCi.weeks} haftada edinerek +${topCi.unlocked_count} ek ilan/kadronun kilidini açabilirsiniz.`,
+        action: { type: "tab", tab: "tab-nearmiss" }
+      });
+    } else if ((ev.near_miss_jobs || []).length && ev.near_miss_jobs[0].coaching) {
+      const nm0 = ev.near_miss_jobs[0];
+      pushItem({
+        id: `nm_top_${nm0.id}`,
+        kind: "near_miss_roi",
+        badge: nm0.coaching.urgency_badge || "⚡ Kıl Payı",
+        badgeCls: "ms-warn",
+        title: formatNotifJobTitle(nm0.institution, nm0.title),
+        desc: nm0.coaching.headline || "1–2 belge eksiğiyle kıl payı kaçan fırsat.",
+        action: { type: "tab", tab: "tab-nearmiss" }
+      });
+    }
+
+    return list;
+  }
+
+  function renderNotificationCenter() {
+    const items = buildNotifications();
+    STATE.lastNotifications = items;
+    const unreadCnt = items.filter((n) => !n.read).length;
+
+    const badge = document.getElementById("cmd-notif-badge");
+    if (badge) {
+      badge.textContent = unreadCnt > 9 ? "9+" : String(unreadCnt);
+      badge.style.display = unreadCnt > 0 ? "inline-flex" : "none";
+    }
+
+    const drawer = document.getElementById("notif-drawer");
+    if (!drawer) return;
+    const nc = ensureProfileNotificationChannels(STATE.profile, (STATE.fbUser && STATE.fbUser.email) || "");
+
+    const itemsHtml = items.length
+      ? items.map((n, idx) =>
+        `<button type="button" class="notif-item ${n.read ? "read" : "unread"}" onclick="onNotifItemClick(${idx})">` +
+          `<span class="notif-dot" aria-hidden="true"></span>` +
+          `<div class="notif-item-content">` +
+            `<div class="notif-item-top">` +
+              `<span class="ms-pill ${escHtml(n.badgeCls || "ms-info")}">${escHtml(n.badge || "Bildirim")}</span>` +
+            `</div>` +
+            `<div class="notif-item-title">${escHtml(n.title)}</div>` +
+            `<div class="notif-item-desc">${escHtml(n.desc)}</div>` +
+          `</div>` +
+        `</button>`
+      ).join("")
+      : `<div class="notif-empty">Şu an bekleyen acil uyarı bulunmuyor. Yeni PDF-doğrulanmış ilanlar ve son 3 gün uyarıları burada otomatik görünür.</div>`;
+
+    drawer.innerHTML =
+      `<div class="notif-drawer-head">` +
+        `<div class="notif-drawer-title"><span>🔔 Bildirim Merkezi</span><span class="status-pill">${unreadCnt} okunmamış</span></div>` +
+        `<button type="button" class="banner-dismiss-btn" aria-label="Bildirim merkezini kapat" onclick="closeNotifDrawer()">&times;</button>` +
+      `</div>` +
+      `<div class="notif-drawer-body">${itemsHtml}</div>` +
+      `<div class="notif-drawer-foot">` +
+        `<div class="notif-ch-pills">` +
+          `<span class="notif-ch-pill ${nc.email_enabled ? "on" : ""}">E-posta: ${nc.email_enabled ? "Açık" : "Kapalı"}</span>` +
+          `<span class="notif-ch-pill ${nc.telegram_enabled ? "on" : ""}">Telegram: ${nc.telegram_enabled ? "Açık" : "Kapalı"}</span>` +
+          `<span class="notif-ch-pill ${nc.web_push_enabled ? "on" : ""}">Web Push: ${nc.web_push_enabled ? "Açık" : "Kapalı"}</span>` +
+        `</div>` +
+        `<div class="notif-foot-actions">` +
+          `<button type="button" class="btn-robot-secondary btn-xs" onclick="closeNotifDrawer();openProfileModal({focusSection:'notifications'})">⚙ Kanalları Yönet</button>` +
+          `<button type="button" class="text-link-btn" style="min-height:32px;padding:4px;font-size:12px;" onclick="markAllNotificationsRead()">Tümünü Okundu İşaretle</button>` +
+        `</div>` +
+      `</div>`;
+  }
+
+  function toggleNotifDrawer(ev) {
+    if (ev && typeof ev.stopPropagation === "function") ev.stopPropagation();
+    if (STATE.notifDrawerOpen) {
+      closeNotifDrawer();
+      return;
+    }
+    renderNotificationCenter();
+    STATE.notifDrawerOpen = true;
+    const drawer = document.getElementById("notif-drawer");
+    const btn = document.getElementById("cmd-notif-btn");
+    const backdrop = document.getElementById("notif-backdrop");
+    if (drawer) drawer.classList.add("open");
+    if (btn) btn.setAttribute("aria-expanded", "true");
+    if (backdrop && window.innerWidth <= 768) backdrop.classList.add("open");
+  }
+
+  function closeNotifDrawer() {
+    STATE.notifDrawerOpen = false;
+    const drawer = document.getElementById("notif-drawer");
+    const btn = document.getElementById("cmd-notif-btn");
+    const backdrop = document.getElementById("notif-backdrop");
+    if (drawer) drawer.classList.remove("open");
+    if (btn) btn.setAttribute("aria-expanded", "false");
+    if (backdrop) backdrop.classList.remove("open");
+  }
+
+  function jumpToJobCard(jobId, tabId) {
+    const jid = String(jobId || "");
+    if (!jid) return;
+    STATE.highlightJobId = jid;
+    const targetTab = tabId || "tab-matches";
+    robotSwitchTab(targetTab);
+    if (targetTab === "tab-matches") {
+      STATE.matchFilter = "all";
+      const searchInp = document.getElementById("match-search-inp");
+      if (searchInp) searchInp.value = "";
+      const activeList = (STATE.evalResult && STATE.evalResult.active_matches) || [];
+      const idx = activeList.findIndex((m) => String(m.job_id || m.id) === jid);
+      if (idx >= STATE.matchVisibleCount) STATE.matchVisibleCount = idx + 6;
+      renderActiveMatchesTab();
+    }
+    setTimeout(() => {
+      const esc = (typeof CSS !== "undefined" && typeof CSS.escape === "function") ? CSS.escape(jid) : jid.replace(/"/g, "");
+      const card = document.querySelector(`[data-job-id="${esc}"]`);
+      if (card) card.scrollIntoView({ behavior: "smooth", block: "center" });
+    }, 90);
+  }
+
+  function onNotifItemClick(idx) {
+    const item = (STATE.lastNotifications || [])[Number(idx)];
+    if (!item) return;
+    if (!STATE.readNotifIds.includes(item.id)) {
+      STATE.readNotifIds.push(item.id);
+      saveLocalReadNotifs();
+    }
+    closeNotifDrawer();
+    renderNotificationCenter();
+    const act = item.action || {};
+    if (act.type === "shortlist") {
+      openShortlistModal("list");
+    } else if (act.type === "job" && act.jobId) {
+      jumpToJobCard(act.jobId, act.tab || "tab-matches");
+    } else if (act.type === "tab" && act.tab) {
+      robotSwitchTab(act.tab);
+    }
+  }
+
+  function markAllNotificationsRead() {
+    const set = new Set(STATE.readNotifIds || []);
+    (STATE.lastNotifications || []).forEach((n) => set.add(n.id));
+    STATE.readNotifIds = Array.from(set).slice(-200);
+    saveLocalReadNotifs();
+    if (STATE.evalResult && (STATE.evalResult.active_matches || []).length) {
+      const seen = new Set(STATE.profile.last_seen_job_ids || []);
+      (STATE.evalResult.active_matches || []).forEach((m) => {
+        if (m.pdf_verified) seen.add(String(m.job_id || m.id));
+      });
+      STATE.profile.last_seen_job_ids = Array.from(seen).slice(-400);
+      saveLocalProfile();
+    }
+    renderNotificationCenter();
+    showToast("Tüm bildirimler okundu olarak işaretlendi ✓");
   }
 
   function robotSwitchTab(tabId) {
@@ -2243,6 +3241,12 @@
   }
 
   function downloadShortlistIcs() {
+    const pwCtx = getUiPaywallContext();
+    if (pwCtx.paywallActive) {
+      showToast("Toplu Tercih Sepeti .ics dışa aktarımı Pro Aday özelliğidir — tekil ilan .ics her zaman ücretsizdir.");
+      openProUpgradeModal("strategy_optimizer");
+      return;
+    }
     const cal = root.KPRCalendarExport;
     if (!cal) {
       showToast("Takvim dışa aktarım modülü hazır değil.");
@@ -2328,8 +3332,14 @@
     if (target && willOpen) target.classList.add("open");
   }
 
-  document.addEventListener("click", function () {
+  document.addEventListener("click", function (ev) {
     document.querySelectorAll(".card-more-menu.open").forEach((m) => m.classList.remove("open"));
+    if (STATE.notifDrawerOpen) {
+      const anchor = document.getElementById("cmd-notif-anchor");
+      if (anchor && ev && ev.target && !anchor.contains(ev.target)) {
+        closeNotifDrawer();
+      }
+    }
   });
 
   function hideMatchJob(jobId) {
@@ -2357,7 +3367,276 @@
     showToast("Gizlenen tüm ilanlar geri yüklendi ✓");
   }
 
-  function renderMatchCardV2(m, mode = "active") {
+  /* =====================================================================
+     PDF KADRO TABLOSU, KIL PAYI KOÇLUK PANELİ & FROSTED-GLASS PRO BLUR (v4.0)
+     ===================================================================== */
+  function renderPdfPositionsAccordion(m, opts) {
+    const positions = Array.isArray(m && m.all_positions) ? m.all_positions : [];
+    if (!positions.length) return "";
+    const mode = (opts && opts.mode) || "active";
+    const defaultOpen = Boolean(opts && opts.defaultOpen);
+
+    const matchedCnt = positions.filter((r) => r.row_status === "eligible").length;
+    const nmCnt = positions.filter((r) => r.row_status === "near_miss").length;
+    const totalCnt = positions.length;
+    const totalHeadcount = positions.reduce((acc, r) => acc + (Number(r.adet) || 0), 0);
+
+    let sumLabel = `📋 Resmî PDF Kadro Tablosu — ${totalCnt} satır incelendi`;
+    if (mode === "eliminated") {
+      sumLabel = `📋 Resmî PDF Kadro Tablosu — ${totalCnt} satır incelendi`;
+    } else if (matchedCnt > 0) {
+      sumLabel = `📋 Resmî PDF Kadro Tablosu — ${matchedCnt}/${totalCnt} satır uygun${nmCnt > 0 ? ` (+${nmCnt} kıl payı)` : ""}`;
+    } else if (nmCnt > 0) {
+      sumLabel = `📋 Resmî PDF Kadro Tablosu — ${nmCnt}/${totalCnt} satır kıl payı`;
+    }
+
+    const orderRank = { eligible: 0, near_miss: 1, eliminated: 2 };
+    const sortedRows = positions.slice().sort((a, b) => {
+      const ra = orderRank[a.row_status] ?? 2;
+      const rb = orderRank[b.row_status] ?? 2;
+      if (ra !== rb) return ra - rb;
+      return (Number(a.sira) || 9999) - (Number(b.sira) || 9999);
+    });
+
+    const rowsHtml = sortedRows.map((row) => {
+      const st = row.row_status || "eliminated";
+      const rowCls = st === "eligible" ? "pdf-row-eligible" : (st === "near_miss" ? "pdf-row-nearmiss" : "pdf-row-eliminated");
+      const statusBadge = st === "eligible"
+        ? `<span class="ms-pill ms-pass">✓ Uygun</span>`
+        : (st === "near_miss" ? `<span class="ms-pill ms-warn">⚡ Kıl Payı</span>` : `<span class="ms-pill ms-fail">✕ Elenen</span>`);
+
+      const eduLbl = row.education_level ? getEduLabel(String(row.education_level).toLowerCase()) : "Kılavuzda";
+      let deptStr = row.accepts_any_department
+        ? "Herhangi bir bölüm"
+        : ((Array.isArray(row.departments) && row.departments.length)
+          ? row.departments.slice(0, 3).join(", ") + (row.departments.length > 3 ? ` +${row.departments.length - 3}` : "")
+          : "Kılavuzda");
+      const codeChips = (Array.isArray(row.osym_codes) ? row.osym_codes : []).slice(0, 4).map((c) => renderOsymCodeChip(c)).join(" ");
+
+      const reqParts = [];
+      if (row.score_type) {
+        reqParts.push(`${row.score_type}${row.min_kpss != null ? " ≥ " + row.min_kpss : ""}`);
+      } else if (row.min_kpss != null) {
+        reqParts.push(`KPSS ≥ ${row.min_kpss}`);
+      }
+      if (row.yds_min_score != null) reqParts.push(`YDS ≥ ${row.yds_min_score}`);
+      if (row.max_age != null) reqParts.push(`Yaş ≤ ${row.max_age}`);
+      if (row.gender === "erkek" || row.gender === "kadin") reqParts.push(row.gender === "erkek" ? "Erkek" : "Kadın");
+      if (Array.isArray(row.cert_codes) && row.cert_codes.length) reqParts.push(`Belge: ${row.cert_codes.join(", ")}`);
+      else if (Array.isArray(row.cert_notes) && row.cert_notes.length) reqParts.push(row.cert_notes[0]);
+      if (!reqParts.length) reqParts.push("Genel şartlar");
+
+      return (
+        `<tr class="${rowCls}">` +
+          `<td><strong>${escHtml(row.sira ?? "-")}</strong></td>` +
+          `<td><div class="pdf-pos-unvan">${escHtml(row.unvan || "Kadro")}</div>${row.adet ? `<span class="pdf-pos-adet">${escHtml(row.adet)} kişi</span>` : ""}</td>` +
+          `<td><div><strong>${escHtml(eduLbl)}</strong></div><div style="font-size:11.5px;color:var(--text-secondary);">${escHtml(deptStr)}</div>${codeChips ? `<div class="osym-chip-list" style="margin-top:4px;">${codeChips}</div>` : ""}</td>` +
+          `<td>${escHtml(reqParts.join(" • "))}</td>` +
+          `<td>${statusBadge}${row.reason ? `<div class="pdf-pos-reason">${escHtml(row.reason)}</div>` : ""}</td>` +
+        `</tr>`
+      );
+    }).join("");
+
+    const pdfHref = safePdfUrl(m.pdf_url) || safeUrl(m.source_url);
+    return (
+      `<details class="pdf-positions-acc" ${defaultOpen ? "open" : ""}>` +
+        `<summary>` +
+          `<span>${escHtml(sumLabel)}</span>` +
+          `<span class="pdf-acc-chev"><span class="pdf-acc-chev-closed">Tabloyu Aç ▾</span><span class="pdf-acc-chev-open">Gizle ▴</span></span>` +
+        `</summary>` +
+        `<div class="pdf-acc-body">` +
+          (m.pdf_summary ? `<div class="pdf-summary-bar">${escHtml(m.pdf_summary)}</div>` : "") +
+          `<div class="pdf-positions-table-wrap">` +
+            `<table class="pdf-positions-table">` +
+              `<thead><tr><th>Sıra</th><th>Kadro / Adet</th><th>Öğrenim &amp; Bölüm</th><th>KPSS / Şart</th><th>Sonuç</th></tr></thead>` +
+              `<tbody>${rowsHtml}</tbody>` +
+            `</table>` +
+          `</div>` +
+          `<div class="pdf-table-foot">` +
+            `<span>Toplam ${totalCnt} kadro satırı${totalHeadcount > 0 ? ` • ${totalHeadcount} kontenjan` : ""}</span>` +
+            (pdfHref ? `<a href="${escHtml(pdfHref)}" target="_blank" rel="noopener noreferrer" class="btn-robot-secondary btn-xs">📄 Resmî PDF Kılavuz ↗</a>` : "") +
+          `</div>` +
+        `</div>` +
+      `</details>`
+    );
+  }
+
+  function renderNearMissCoachingPanel(m, isGuideLocked) {
+    const c = m && m.coaching;
+    if (!c) return "";
+    const stateCls = c.can_make_deadline === true ? "can-make" : (c.can_make_deadline === false ? "next-cycle" : "");
+    const urgPillCls = c.can_make_deadline === true ? "ms-pass" : (c.can_make_deadline === false ? "ms-warn" : "ms-info");
+    const guides = Array.isArray(c.guides) ? c.guides : [];
+
+    let guidesHtml = "";
+    if (guides.length) {
+      if (isGuideLocked) {
+        guidesHtml =
+          `<button type="button" class="coaching-lock-btn" onclick="openProUpgradeModal('near_miss_coaching')">` +
+            `🔒 Adım Adım Belge Rehberi (${guides.length} belge • Kurum, Maliyet &amp; Adımlar) — Pro'da Aç →` +
+          `</button>`;
+      } else {
+        guidesHtml =
+          `<details class="coaching-guides-acc">` +
+            `<summary>🧭 Adım Adım Kazanım Rehberi (${guides.length} belge • Yetkili Kurum, Maliyet &amp; Yol Haritası)</summary>` +
+            `<div class="coaching-guide-list">` +
+              guides.map((g) =>
+                `<div class="coaching-guide-item">` +
+                  `<div class="coaching-guide-title">${escHtml(g.code)} — ${escHtml(g.name)}</div>` +
+                  `<div class="coaching-guide-meta">` +
+                    `<span>🏛 ${escHtml(g.authority || "Yetkili Kurum")}</span>` +
+                    `<span>⏱ ~${escHtml(g.weeks)} hafta</span>` +
+                    `<span>💳 ${escHtml(g.cost_band || "Kuruma göre değişir")}</span>` +
+                  `</div>` +
+                  (Array.isArray(g.steps) && g.steps.length
+                    ? `<ol class="coaching-steps-ol">${g.steps.map((st) => `<li>${escHtml(st)}</li>`).join("")}</ol>`
+                    : "") +
+                  (g.tip ? `<div class="coaching-tip"><strong>💡 İpucu:</strong> ${escHtml(g.tip)}</div>` : "") +
+                `</div>`
+              ).join("") +
+            `</div>` +
+          `</details>`;
+      }
+    }
+
+    return (
+      `<div class="coaching-panel ${stateCls}">` +
+        `<div class="coaching-panel-head">` +
+          `<span class="ms-pill ${urgPillCls}">${escHtml(c.urgency_badge || "Koçluk")}</span>` +
+          (c.unlock_90d_count > 0 ? `<span class="ms-pill ms-info">90 günde +${c.unlock_90d_count} ilan açar</span>` : "") +
+          `<span class="status-pill">Tahmini süre: ~${escHtml(c.acquire_weeks || 4)} hafta</span>` +
+        `</div>` +
+        `<h4 class="coaching-headline">${escHtml(c.headline || "")}</h4>` +
+        `<p class="coaching-advice">${escHtml(c.advice || "")}</p>` +
+        guidesHtml +
+      `</div>`
+    );
+  }
+
+  function renderProBlurGateHtml(lockedCardsHtml, title, desc, featureKey, previewOn) {
+    return (
+      `<div class="pro-blur-gate">` +
+        `<div class="pro-blur-cards" aria-hidden="true" inert>${lockedCardsHtml}</div>` +
+        `<div class="pro-blur-overlay">` +
+          `<div class="pro-blur-cta-card">` +
+            `<div class="pro-blur-badge-row">` +
+              `<span class="pro-blur-badge">✦ PRO ADAY</span>` +
+              (previewOn ? `<span class="pro-blur-preview-tag">PATRON ÖNİZLEME</span>` : "") +
+            `</div>` +
+            `<h4 class="pro-blur-title">${escHtml(title)}</h4>` +
+            `<p class="pro-blur-desc">${escHtml(desc)}</p>` +
+            `<button type="button" class="btn-robot-primary pro-blur-btn" onclick="openProUpgradeModal('${escHtml(featureKey)}')">Planları İncele &amp; Kilidi Aç →</button>` +
+          `</div>` +
+        `</div>` +
+      `</div>`
+    );
+  }
+
+  const PRICING_CONTEXT_COPY = {
+    all_verified_matches: "Tüm PDF-doğrulanmış uyumlu ilanları, satır bazlı PDF kadro tablolarını ve sınırsız listeyi anında açın.",
+    near_miss_coaching: "Tüm kıl payı fırsatlar için \"Yetişir mi?\" zamanlama analizi ve 90 günlük adım adım belge rehberlerini açın.",
+    strategy_optimizer: "30 slotluk ÖSYM Tercih Stüdyosu, tek tık Otomatik Sıralama ve toplu .ics takvim dışa aktarımını açın.",
+    instant_alerts: "Yeni PDF-doğrulanmış ilan, son 3 gün ve süresi dolan başvuru uyarılarını Telegram ve E-posta'dan anında alın.",
+    unlimited_ai_chat: "Aylık 500 mesaj (Pro) veya sınırsız (VIP) AI Kariyer Danışmanı erişimi ile tüm senaryolarınızı yönetin.",
+    general: "Aktif atama ve 4/B dönemlerinde hiçbir uygun kadroyu ve son başvuru tarihini kaçırmayın."
+  };
+
+  function openProUpgradeModal(featureKey) {
+    STATE.pricingFeature = featureKey || "general";
+    renderProUpgradeModal();
+    openModal("pro-upgrade-modal");
+  }
+
+  function setPricingPeriod(period) {
+    STATE.pricingPeriod = period === "monthly" ? "monthly" : "term";
+    renderProUpgradeModal();
+  }
+
+  function renderProUpgradeModal() {
+    const pwCtx = getUiPaywallContext();
+    const ent = pwCtx.ent;
+    const grid = document.getElementById("pro-pricing-grid");
+    const subEl = document.getElementById("pro-modal-context-sub");
+    const prevPill = document.getElementById("pro-modal-preview-pill");
+    const mBtn = document.getElementById("pricing-period-monthly");
+    const tBtn = document.getElementById("pricing-period-term");
+
+    if (subEl) subEl.textContent = PRICING_CONTEXT_COPY[STATE.pricingFeature] || PRICING_CONTEXT_COPY.general;
+    if (prevPill) prevPill.style.display = pwCtx.previewOn ? "inline-flex" : "none";
+    if (mBtn) {
+      mBtn.classList.toggle("active", STATE.pricingPeriod === "monthly");
+      mBtn.setAttribute("aria-selected", STATE.pricingPeriod === "monthly" ? "true" : "false");
+    }
+    if (tBtn) {
+      tBtn.classList.toggle("active", STATE.pricingPeriod === "term");
+      tBtn.setAttribute("aria-selected", STATE.pricingPeriod === "term" ? "true" : "false");
+    }
+    if (!grid) return;
+
+    const catalog = ent && typeof ent.getPlanCatalogList === "function" ? ent.getPlanCatalogList() : [];
+    const currentTier = ent && typeof ent.getEffectiveTier === "function" ? ent.getEffectiveTier(pwCtx.member) : "free";
+    const baseCheckout = (STATE.flag && STATE.flag.checkout_url) || "/iletisim/";
+
+    grid.innerHTML = catalog.map((plan) => {
+      const isFree = plan.id === "free";
+      const isFeatured = Boolean(plan.highlighted);
+      const isCurrent = currentTier === plan.id;
+
+      let priceMain = "0 ₺";
+      let priceUnit = "";
+      let priceAlt = plan.termPriceLabel || "Süresiz Ücretsiz";
+      if (!isFree) {
+        if (STATE.pricingPeriod === "monthly") {
+          priceMain = `${plan.priceMonthlyTry} ₺`;
+          priceUnit = "/ ay";
+          priceAlt = `Tercih paketi: ${plan.termPriceLabel}`;
+        } else {
+          priceMain = `${plan.priceTermTry} ₺`;
+          priceUnit = plan.id === "pro" ? "/ 3 Ay" : "/ 6 Ay";
+          priceAlt = `Aylık eşdeğeri: ~${Math.round(plan.priceTermTry / (plan.id === "pro" ? 3 : 6))} ₺/ay • Normal ${plan.priceMonthlyTry} ₺/ay`;
+        }
+      }
+
+      const perksHtml = (plan.perks || []).map((pk) =>
+        `<li class="pricing-perk-item"><span class="pricing-perk-ico ok" aria-hidden="true">✓</span><span>${escHtml(pk)}</span></li>`
+      ).join("") +
+      (plan.lockedPerks || []).slice(0, 3).map((lp) =>
+        `<li class="pricing-perk-item locked"><span class="pricing-perk-ico no" aria-hidden="true">✕</span><span>${escHtml(lp)}</span></li>`
+      ).join("");
+
+      const rawTarget = baseCheckout + (baseCheckout.includes("?") ? "&" : "?") + `plan=${encodeURIComponent(plan.id)}&period=${encodeURIComponent(STATE.pricingPeriod)}`;
+      const safeCheckout = ent && typeof ent.safeCheckoutUrl === "function"
+        ? ent.safeCheckoutUrl(rawTarget, "/iletisim/")
+        : "/iletisim/";
+
+      let ctaHtml;
+      if (isFree) {
+        ctaHtml = `<button type="button" class="btn-robot-secondary pricing-cta-btn" onclick="closeModal('pro-upgrade-modal')">${isCurrent ? "Mevcut Planınızla Devam Et" : escHtml(plan.ctaLabel || "Ücretsiz Devam Et")}</button>`;
+      } else {
+        ctaHtml = `<a href="${escHtml(safeCheckout)}" target="_blank" rel="noopener noreferrer" class="${isFeatured ? "btn-robot-primary" : "btn-robot-secondary"} pricing-cta-btn">${escHtml(plan.ctaLabel || "Planı Seç →")}</a>`;
+      }
+
+      return (
+        `<article class="pricing-card ${isFeatured ? "featured" : ""}">` +
+          `<div>` +
+            `<div class="pricing-card-head">` +
+              `<h3 class="pricing-plan-name">${escHtml(plan.name)}</h3>` +
+              `<span class="ms-pill ${isFeatured ? "ms-pass" : (isCurrent ? "ms-info" : "status-pill")}">${escHtml(isCurrent && isFree ? "Mevcut Plan" : (plan.badge || ""))}</span>` +
+            `</div>` +
+            `<div class="pricing-price-block">` +
+              `<div class="pricing-price-main">${escHtml(priceMain)} ${priceUnit ? `<span class="pricing-price-unit">${escHtml(priceUnit)}</span>` : ""}</div>` +
+              `<div class="pricing-price-alt">${escHtml(priceAlt)}</div>` +
+            `</div>` +
+            `<p class="pricing-desc">${escHtml(plan.termDescription || "")}</p>` +
+            `<ul class="pricing-perks-list">${perksHtml}</ul>` +
+          `</div>` +
+          `<div>${ctaHtml}</div>` +
+        `</article>`
+      );
+    }).join("");
+  }
+
+  function renderMatchCardV2(m, mode = "active", opts = {}) {
     const jid = String(m.job_id || m.id);
     const inShortlist = STATE.shortlist.some((x) => String(x.job_id) === jid);
     const dynChecklist = buildDynamicChecklist(m);
@@ -2370,6 +3649,9 @@
     const scoreLabel = mode === "nearmiss"
       ? `Kıl Payı • Potansiyel %${m.potential_score ?? m.score}`
       : `${m.band} • %${m.score}`;
+    const pdfSealHtml = m.pdf_verified === true
+      ? `<span class="ms-pill ms-pdf-verified" title="Kadro ve nitelik tablosu resmî PDF kılavuzdan doğrulandı">✓ PDF Kılavuz Doğrulandı</span>`
+      : "";
 
     // v2.5 Yüksek Sinyalli Rozet Seçici (En fazla 3 anlamlı rozet — tekrarlayan 5 yeşil rozet yok!)
     const checks = Array.isArray(m.checks) ? m.checks : [];
@@ -2408,6 +3690,7 @@
     }).join(" ");
 
     const rawUrl = safeUrl(m.source_url);
+    const pdfDirectUrl = safePdfUrl(m.pdf_url);
     const portalDetailUrl = m.job_id ? `/?ilan=${encodeURIComponent(m.job_id)}` : rawUrl;
     const dateTxt = m.is_upcoming
       ? `Başlangıç: ${m.start_date_str || m.application_start_date || "Yakında"}`
@@ -2415,6 +3698,10 @@
 
     const hasCalDate = Boolean(m.application_end_date || m.application_start_date);
     const isHighlighted = STATE.highlightJobId && String(STATE.highlightJobId) === jid;
+    const coachingHtml = mode === "nearmiss" && m.coaching
+      ? renderNearMissCoachingPanel(m, Boolean(opts && opts.lockCoachingGuide))
+      : "";
+    const pdfPositionsHtml = renderPdfPositionsAccordion(m, { mode });
 
     return (
       `<article class="match-card-v2" data-job-id="${escHtml(jid)}" ${isHighlighted ? 'style="border-color:var(--brand-blue);box-shadow:var(--robot-focus-ring);"' : ""}>` +
@@ -2422,6 +3709,7 @@
           `<div class="match-card-head-left">` +
             `<div class="match-eyebrow-row">` +
               `<span class="match-inst">${escHtml(m.institution)}</span>` +
+              pdfSealHtml +
               formatTrackBadge(m) +
               `<button type="button" class="channel-pill" onclick="openChannelGuidePopover('${escHtml(chMeta.key)}')" title="Başvuru kanalı rehberi">${escHtml(chMeta.short)}</button>` +
               marketHtml +
@@ -2440,6 +3728,8 @@
         `</div>` +
         (stripChecks ? `<div class="breakdown-strip">${stripChecks}</div>` : "") +
         (missingHtml ? `<div class="breakdown-strip">${missingHtml}</div>` : "") +
+        coachingHtml +
+        pdfPositionsHtml +
         `<details class="match-accordion">` +
           `<summary>Uygunluk Analizi &amp; Kural Kırılımı (${checks.length} kriter)</summary>` +
           `<div class="card-howto-box"><strong>Nasıl Başvurulur? (${escHtml(chMeta.label)}):</strong> ${escHtml(chMeta.howto)}</div>` +
@@ -2451,6 +3741,7 @@
             `<button type="button" class="btn-robot-secondary btn-sm ${inShortlist ? "btn-shortlist-active" : ""}" onclick="toggleShortlistJob('${escHtml(jid)}')">${inShortlist ? "★ Sepette" : "☆ Sepet"}</button>` +
             `<button type="button" class="btn-robot-secondary btn-sm" onclick="openChecklistModal('${escHtml(jid)}')">📋 Evrak (${chkDone}/${dynChecklist.length})</button>` +
             (hasCalDate ? `<button type="button" class="btn-robot-secondary btn-sm" onclick="openCalendarPopover('${escHtml(jid)}')" title="Google Takvim veya .ics indir">📅 Takvim</button>` : "") +
+            (pdfDirectUrl ? `<a href="${escHtml(pdfDirectUrl)}" target="_blank" rel="noopener noreferrer" class="btn-robot-secondary btn-sm">📄 PDF</a>` : "") +
           `</div>` +
           `<div class="match-actions-right">` +
             (portalDetailUrl ? `<a href="${escHtml(portalDetailUrl)}" target="_blank" rel="noopener noreferrer" class="btn-robot-primary btn-sm">İlan ↗</a>` : "") +
@@ -2538,11 +3829,18 @@
       return (b.score || 0) - (a.score || 0);
     });
 
-    const visible = filtered.slice(0, STATE.matchVisibleCount);
+    const pwCtx = getUiPaywallContext();
+    const visibleLimit = pwCtx.limits.visibleMatches || 4;
+    const isBlurGated = pwCtx.paywallActive && STATE.matchFilter !== "verify_guide" && filtered.length > visibleLimit;
+    const visible = isBlurGated ? filtered.slice(0, visibleLimit) : filtered.slice(0, STATE.matchVisibleCount);
+
     const metaBar = document.getElementById("matches-meta-bar");
     if (metaBar) {
+      const countText = isBlurGated
+        ? `<span><strong>${filtered.length}</strong> ilandan ilk <strong>${visible.length}</strong> tanesi ücretsiz açık • <strong>+${filtered.length - visible.length}</strong> ilan Pro Aday'da</span>`
+        : `<span><strong>${filtered.length}</strong> ilandan <strong>${visible.length}</strong> tanesi gösteriliyor</span>`;
       metaBar.innerHTML =
-        `<span><strong>${filtered.length}</strong> ilandan <strong>${visible.length}</strong> tanesi gösteriliyor</span>` +
+        countText +
         `<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">` +
           (hiddenActiveCnt > 0 ? `<button type="button" class="text-link-btn" style="min-height:auto;padding:2px 4px;font-size:12px;" onclick="restoreAllHiddenJobs()">Gizlenen (${hiddenActiveCnt}) • Geri Göster</button>` : "") +
           (STATE.matchFilter !== "all" || q ? `<button type="button" class="text-link-btn" style="min-height:auto;padding:2px 4px;font-size:12px;" onclick="document.getElementById('match-search-inp').value='';setMatchFilter('all')">Filtreyi Temizle</button>` : "") +
@@ -2551,15 +3849,32 @@
 
     const listEl = document.getElementById("active-matches-list");
     if (listEl) {
-      listEl.innerHTML = visible.length
-        ? visible.map((m) => renderMatchCardV2(m, "active")).join("")
-        : `<div class="robot-state-card" style="margin:12px auto;"><h3>Bu filtreye uyan aktif ilan bulunamadı</h3><p class="state-card-desc">Filtreleri temizleyebilir, <strong>Kıl Payı &amp; Simülatör</strong> veya <strong>Neden Elendi?</strong> sekmesinden diğer ilanları inceleyebilirsin.</p></div>`;
+      const verifyIntro = STATE.matchFilter === "verify_guide"
+        ? `<div class="verify-guide-note" style="margin-top:0;"><strong>Neden Ayrı Listeleniyor?</strong> Bu ilanların resmî PDF kılavuzundaki kadro satırları henüz otomatik ayrıştırılmamıştır. Yanıltıcı eşleşmeyi önlemek için <strong>Uygun İlanlar</strong> listesi dışında tutuldu; resmî PDF'ten bölüm ve puan şartlarını kontrol edebilirsiniz.</div>`
+        : "";
+      if (!visible.length) {
+        listEl.innerHTML = verifyIntro + `<div class="robot-state-card" style="margin:12px auto;"><h3>Bu filtreye uyan aktif ilan bulunamadı</h3><p class="state-card-desc">Filtreleri temizleyebilir, <strong>Kıl Payı &amp; Simülatör</strong> veya <strong>Neden Elendi?</strong> sekmesinden diğer ilanları inceleyebilirsin.</p></div>`;
+      } else {
+        let html = verifyIntro + visible.map((m) => renderMatchCardV2(m, "active")).join("");
+        if (isBlurGated) {
+          const lockedRem = filtered.length - visible.length;
+          const blurredCards = filtered.slice(visibleLimit, visibleLimit + 3).map((m) => renderMatchCardV2(m, "active")).join("");
+          html += renderProBlurGateHtml(
+            blurredCards,
+            `🔒 +${lockedRem} PDF-Doğrulanmış Uyumlu İlan Daha Var`,
+            "Tüm PDF kadro tabloları, sınırsız uygun ilan erişimi ve anlık Telegram/E-posta bildirimleri için Pro Aday planını açın.",
+            "all_verified_matches",
+            pwCtx.previewOn
+          );
+        }
+        listEl.innerHTML = html;
+      }
     }
 
     const moreWrap = document.getElementById("matches-load-more-wrap");
     const moreBtn = document.getElementById("matches-load-more-btn");
     if (moreWrap && moreBtn) {
-      const rem = filtered.length - visible.length;
+      const rem = isBlurGated ? 0 : (filtered.length - visible.length);
       moreWrap.style.display = rem > 0 ? "flex" : "none";
       moreBtn.textContent = `Daha Fazla Göster (+${Math.min(PAGE_SIZE, rem)} ilan daha)`;
     }
@@ -2634,7 +3949,7 @@
       STATE.jobs,
       STATE.placements,
       STATE.osymCodes,
-      { baseResult: STATE.evalResult }
+      { baseResult: STATE.evalResult, rules: STATE.rules }
     );
 
     const resEl = document.getElementById("whatif-result-summary");
@@ -2670,8 +3985,9 @@
     if (!ev) return;
     runWhatIfSimulation();
 
-    const ent = getEnt();
-    const canSeeNear = ent ? ent.canAccess("near_miss_details", STATE.memberRecord, STATE.flag, getGuestAiUsed()) : { allowed: true };
+    const pwCtx = getUiPaywallContext();
+    const nmLimit = pwCtx.limits.visibleNearMisses || 2;
+    const isNearLocked = pwCtx.paywallActive;
 
     const grid = document.getElementById("cert-impact-grid");
     if (grid) {
@@ -2679,7 +3995,13 @@
       if (!roi.length) {
         grid.innerHTML = `<div class="profile-section-card" style="grid-column:1/-1;margin:0;color:var(--text-secondary);">Eksik belge kaynaklı kaçan ek ilan görünmüyor.</div>`;
       } else {
-        const shown = canSeeNear.allowed ? roi : roi.slice(0, 2);
+        const shown = isNearLocked ? roi.slice(0, 2) : roi;
+        const extraRoiBanner = (isNearLocked && roi.length > 2)
+          ? `<div class="pro-inline-banner" style="grid-column:1/-1;margin-bottom:0;">` +
+              `<div class="pro-inline-banner-copy"><strong>🔒 +${roi.length - 2} Yüksek Getirili Sertifika/YDS Fırsatı Daha Var</strong> — Tüm 90 günlük belge ROI analizini ve adım adım kazanım rehberlerini Pro Aday ile açın.</div>` +
+              `<button type="button" class="btn-robot-primary btn-sm" onclick="openProUpgradeModal('near_miss_coaching')">Planları İncele →</button>` +
+            `</div>`
+          : "";
         grid.innerHTML = shown.map((c) =>
           `<div class="cert-impact-card">` +
             `<div>` +
@@ -2692,7 +4014,7 @@
               (c.kind === "sertifika" ? `<button type="button" class="btn-robot-primary btn-sm" onclick="quickAddCertAndReeval('${escHtml(c.code)}')">+ Bende Var</button>` : "") +
             `</div>` +
           `</div>`
-        ).join("") + (!canSeeNear.allowed && ent ? `<div style="grid-column:1/-1;">${ent.buildUpgradeCalloutHtml(canSeeNear.reason, STATE.flag)}</div>` : "");
+        ).join("") + extraRoiBanner;
       }
     }
 
@@ -2701,10 +4023,19 @@
       const items = ev.near_miss_jobs || [];
       if (!items.length) {
         listEl.innerHTML = `<div class="robot-state-card" style="margin:12px auto;"><h3>Kıl payı kaçan ilan bulunmuyor</h3><p class="state-card-desc">Yukarıdaki What-If Simülatörü ile puan artışının etkisini test edebilirsin.</p></div>`;
+      } else if (isNearLocked && items.length > nmLimit) {
+        const sharpCards = items.slice(0, nmLimit).map((m) => renderMatchCardV2(m, "nearmiss", { lockCoachingGuide: true })).join("");
+        const blurredCards = items.slice(nmLimit, nmLimit + 3).map((m) => renderMatchCardV2(m, "nearmiss", { lockCoachingGuide: true })).join("");
+        const rem = items.length - nmLimit;
+        listEl.innerHTML = sharpCards + renderProBlurGateHtml(
+          blurredCards,
+          `🔒 +${rem} Kıl Payı Fırsat & "Yetişir mi?" Koçluğu Daha Var`,
+          "Eksik sertifika ve YDS eşikleri için zamanlama analizi, yetkili kurum maliyetleri ve adım adım 90 günlük belge rehberini Pro Aday ile açın.",
+          "near_miss_coaching",
+          pwCtx.previewOn
+        );
       } else {
-        const shown = canSeeNear.allowed ? items.slice(0, 40) : items.slice(0, 3);
-        listEl.innerHTML = shown.map((m) => renderMatchCardV2(m, "nearmiss")).join("") +
-          (!canSeeNear.allowed && ent ? ent.buildUpgradeCalloutHtml(canSeeNear.reason, STATE.flag) : "");
+        listEl.innerHTML = items.slice(0, 40).map((m) => renderMatchCardV2(m, "nearmiss", { lockCoachingGuide: isNearLocked })).join("");
       }
     }
   }
@@ -2767,22 +4098,27 @@
       return;
     }
 
-    listEl.innerHTML = filtered.slice(0, 50).map((m) => {
+    listEl.innerHTML = filtered.slice(0, 50).map((m, idx) => {
       const checks = (m.checks || []).map((ch) => {
         const cls = ch.state === "PASS" ? "ms-pass" : (ch.state === "WARN" ? "ms-warn" : "ms-fail");
         const tag = ch.state === "PASS" ? "UYGUN" : (ch.state === "WARN" ? "UYARI" : "ENGEL");
         return `<div class="check-detail-row"><span class="check-state-tag ${cls}">${tag}</span><div><strong>${escHtml(ch.label)}:</strong> ${escHtml(ch.detail)}</div></div>`;
       }).join("");
+      const pdfSealHtml = m.pdf_verified === true
+        ? `<span class="ms-pill ms-pdf-verified">✓ PDF Kılavuz Doğrulandı</span>`
+        : "";
+      const pdfPositionsHtml = renderPdfPositionsAccordion(m, { mode: "eliminated", defaultOpen: Boolean(q) && idx === 0 });
       return (
-        `<article class="match-card-v2">` +
+        `<article class="match-card-v2" data-job-id="${escHtml(m.job_id || m.id)}">` +
           `<div class="match-card-top">` +
             `<div class="match-card-head-left">` +
-              `<div class="match-eyebrow-row"><span class="match-inst">${escHtml(m.institution)}</span><span class="status-pill">${escHtml(m.track || "")}</span></div>` +
+              `<div class="match-eyebrow-row"><span class="match-inst">${escHtml(m.institution)}</span>${pdfSealHtml}<span class="status-pill">${escHtml(m.track || "")}</span></div>` +
               `<h3 class="match-title">${escHtml(m.title || m.position)}</h3>` +
             `</div>` +
             `<div class="match-score-box"><span class="ms-pill ms-fail">✕ Elendi</span></div>` +
           `</div>` +
           `<div style="margin:6px 0 10px;"><span class="ms-pill ms-fail">Ana Engel: ${escHtml(m.primary_blocker || (m.blockers || [])[0] || "Şart uyumsuzluğu")}</span></div>` +
+          pdfPositionsHtml +
           `<details class="match-accordion"><summary>Tüm Kural Denetimi (${(m.checks || []).length} madde)</summary><div class="checks-detail-list">${checks}</div></details>` +
         `</article>`
       );
@@ -3048,12 +4384,13 @@
   function updateAdvisorQuotaBadge() {
     const badge = document.getElementById("advisor-quota-badge");
     if (!badge) return;
-    const ent = getEnt();
+    const pwCtx = getUiPaywallContext();
+    const ent = pwCtx.ent;
     if (!ent) { badge.textContent = "Açık"; return; }
-    const q = ent.getQuotaStatus(STATE.memberRecord, STATE.flag, getGuestAiUsed());
-    if (!STATE.flag.paywall_enabled) {
+    const q = ent.getQuotaStatus(pwCtx.member, pwCtx.flag, getGuestAiUsed());
+    if (!q.paywallEnabled) {
       badge.textContent = "Ücretsiz Erişim";
-    } else if (!STATE.fbUser) {
+    } else if (q.isGuest) {
       badge.textContent = `Misafir Önizleme: ${q.remaining}/${ent.GUEST_AI_QUOTA || 3}`;
     } else {
       badge.textContent = `Plan: ${String(q.tier || "free").toUpperCase()} • Kalan: ${q.remaining}`;
@@ -3322,11 +4659,16 @@
     const q = (inp ? inp.value : "").trim();
     if (!q) return;
 
-    const ent = getEnt();
-    if (ent && STATE.flag.paywall_enabled) {
-      const access = ent.canAccess("unlimited_ai_chat", STATE.memberRecord, STATE.flag, getGuestAiUsed());
+    const pwCtx = getUiPaywallContext();
+    const ent = pwCtx.ent;
+    if (ent && pwCtx.paywallActive) {
+      const access = ent.canAccess("unlimited_ai_chat", pwCtx.member, pwCtx.flag, getGuestAiUsed());
       if (!access.allowed) {
-        STATE.advisorMessages.push({ role: "bot", text: access.reason || "AI danışman kotanız doldu.", actions: [] });
+        STATE.advisorMessages.push({
+          role: "bot",
+          text: access.reason || "AI danışman kotanız doldu.",
+          actions: [{ label: "✦ Planları İncele", run: () => openProUpgradeModal("unlimited_ai_chat") }]
+        });
         renderAdvisorLog();
         showToast(access.reason || "Kota sınırına ulaşıldı.");
         return;
@@ -3502,11 +4844,13 @@
 
   function updateShortlistBadges() {
     const cnt = STATE.shortlist.length;
+    const maxSlots = getEffectiveShortlistLimit();
     const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = String(v); };
     setTxt("cmd-shortlist-count", cnt);
     setTxt("kpi-shortlist-cnt", cnt);
-    setTxt("kpi-shortlist-sub", `${cnt}/${MAX_SHORTLIST} slot • Strateji & Denetim`);
+    setTxt("kpi-shortlist-sub", `${cnt}/${maxSlots} slot • Strateji & Denetim`);
     setTxt("sl-tab-list-cnt", cnt);
+    setTxt("sl-tab-list-max", maxSlots);
     setTxt("sl-tab-cmp-cnt", STATE.compareIds.length);
     const risks = cnt ? auditPreferenceStrategy().filter((r) => r.severity === "fail" || r.severity === "warn").length : 0;
     setTxt("sl-tab-audit-cnt", risks);
@@ -3526,6 +4870,12 @@
   }
 
   function autoOptimizeShortlistOrder() {
+    const pwCtx = getUiPaywallContext();
+    if (pwCtx.paywallActive) {
+      showToast("Tek tık Otomatik Sıralama Pro Aday özelliğidir.");
+      openProUpgradeModal("strategy_optimizer");
+      return;
+    }
     normalizeShortlistItems();
     const uScore = STATE.evalResult ? STATE.evalResult.user_score : null;
     const orderMap = { hayal: 0, gercekci: 1, garanti: 2, kura: 3 };
@@ -3558,8 +4908,15 @@
       }
       showToast("İlan Tercih Sepetinden çıkarıldı.");
     } else {
-      if (STATE.shortlist.length >= MAX_SHORTLIST) {
-        showToast(`Tercih Sepetinde en fazla ${MAX_SHORTLIST} kadro tutabilirsiniz.`);
+      const slotLimit = getEffectiveShortlistLimit();
+      if (STATE.shortlist.length >= slotLimit) {
+        const pwCtx = getUiPaywallContext();
+        if (pwCtx.paywallActive) {
+          showToast(`Ücretsiz planda en fazla ${slotLimit} tercih slotu açıktır. 30 slot için Pro Aday'a geçin.`);
+          openProUpgradeModal("strategy_optimizer");
+        } else {
+          showToast(`Tercih Sepetinde en fazla ${MAX_SHORTLIST} kadro tutabilirsiniz.`);
+        }
         return;
       }
       const m = findJobById(jid);
@@ -3609,8 +4966,15 @@
       saveLocalShortlist();
       showToast("Geçmiş kadro Tercih Stratejisinden çıkarıldı.");
     } else {
-      if (STATE.shortlist.length >= MAX_SHORTLIST) {
-        showToast(`Tercih Stratejisinde en fazla ${MAX_SHORTLIST} kadro tutabilirsiniz.`);
+      const slotLimit = getEffectiveShortlistLimit();
+      if (STATE.shortlist.length >= slotLimit) {
+        const pwCtx = getUiPaywallContext();
+        if (pwCtx.paywallActive) {
+          showToast(`Ücretsiz planda en fazla ${slotLimit} tercih slotu açıktır. 30 slot için Pro Aday'a geçin.`);
+          openProUpgradeModal("strategy_optimizer");
+        } else {
+          showToast(`Tercih Stratejisinde en fazla ${MAX_SHORTLIST} kadro tutabilirsiniz.`);
+        }
         return;
       }
       const h = findHistoricalById(hid);
@@ -3657,6 +5021,8 @@
       ).catch(() => {});
     }
     showToast("Başvuru durumu güncellendi ✓");
+    renderCoachingBriefing();
+    renderNotificationCenter();
   }
 
   function updateShortlistNotes(jobId, noteText) {
@@ -3719,6 +5085,8 @@
     const cmpBox = document.getElementById("shortlist-panel-compare");
     const uScore = STATE.evalResult ? STATE.evalResult.user_score : null;
     const risks = auditPreferenceStrategy();
+    const pwCtx = getUiPaywallContext();
+    const slotLimit = getEffectiveShortlistLimit();
     updateShortlistBadges();
 
     // Sticky 3-Segment Strategy Band Summary Bar
@@ -3726,7 +5094,7 @@
       const total = STATE.shortlist.length;
       if (!total) {
         sumBar.innerHTML =
-          `<div class="strategy-band-head"><span>ÖSYM Tercih Dağılımı (0/${MAX_SHORTLIST})</span><span class="status-pill">Kadro bekleniyor</span></div>` +
+          `<div class="strategy-band-head"><span>ÖSYM Tercih Dağılımı (0/${slotLimit})</span><span class="status-pill">Kadro bekleniyor</span></div>` +
           `<div class="strategy-seg-track"></div>`;
       } else {
         const cnt = { hayal: 0, gercekci: 0, garanti: 0, kura: 0 };
@@ -3738,7 +5106,7 @@
           ? `<span class="ms-pill ms-fail">✕ ${failCnt} Kritik Risk</span>`
           : (warnCnt > 0 ? `<span class="ms-pill ms-warn">! ${warnCnt} Uyarı</span>` : `<span class="ms-pill ms-pass">✓ Dengeli Liste</span>`);
         sumBar.innerHTML =
-          `<div class="strategy-band-head"><span>Strateji Dağılımı (${total}/${MAX_SHORTLIST} slot)</span>${healthPill}</div>` +
+          `<div class="strategy-band-head"><span>Strateji Dağılımı (${total}/${slotLimit} slot)</span>${healthPill}</div>` +
           `<div class="strategy-seg-track" role="img" aria-label="Hayal ${cnt.hayal}, Gerçekçi ${cnt.gercekci}, Garanti ${cnt.garanti}">` +
             (cnt.hayal ? `<div class="strategy-seg strategy-seg-hayal" style="width:${pct(cnt.hayal)}%;"></div>` : "") +
             (cnt.gercekci ? `<div class="strategy-seg strategy-seg-gercekci" style="width:${pct(cnt.gercekci)}%;"></div>` : "") +
@@ -3812,13 +5180,20 @@
 
     // Tab 2: Strateji & Risk Denetimi (5 Deterministik Kural)
     if (auditBox) {
+      const proAuditBanner = pwCtx.paywallActive
+        ? `<div class="pro-inline-banner">` +
+            `<div class="pro-inline-banner-copy"><strong>✦ 30 Slot + Tek Tık Otomatik Sıralama + Toplu .ics Takvim</strong> — Ücretsiz planda ${slotLimit} slot ve temel uyarılar açıktır. Tam ÖSYM tercih stüdyosunu Pro Aday ile açın (tekil ilan .ics her zaman ücretsizdir).</div>` +
+            `<button type="button" class="btn-robot-primary btn-sm" onclick="openProUpgradeModal('strategy_optimizer')">Pro'yu İncele →</button>` +
+          `</div>`
+        : "";
       if (!STATE.shortlist.length) {
-        auditBox.innerHTML = `<div class="robot-state-card" style="margin:8px auto;"><h3>Denetlenecek Tercih Bulunmuyor</h3><p class="state-card-desc">En az 1 kadro eklediğinizde 5 kurallı ÖSYM tercih denetimi (Ölü Tercih, Açıkta Kalma, Puan Yanması, 4/B Çakışması, Acil Eksik Evrak) otomatik çalışır.</p></div>`;
+        auditBox.innerHTML = proAuditBanner + `<div class="robot-state-card" style="margin:8px auto;"><h3>Denetlenecek Tercih Bulunmuyor</h3><p class="state-card-desc">En az 1 kadro eklediğinizde 5 kurallı ÖSYM tercih denetimi (Ölü Tercih, Açıkta Kalma, Puan Yanması, 4/B Çakışması, Acil Eksik Evrak) otomatik çalışır.</p></div>`;
       } else {
         auditBox.innerHTML =
+          proAuditBanner +
           `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">` +
             `<span style="font-size:12.5px;color:var(--text-secondary);">5 kurallı ÖSYM &amp; 657/4-B deterministik strateji denetimi</span>` +
-            `<button type="button" class="btn-robot-secondary btn-sm" onclick="autoOptimizeShortlistOrder()">✨ Hayal → Gerçekçi → Garanti Sırala</button>` +
+            `<button type="button" class="btn-robot-secondary btn-sm" onclick="autoOptimizeShortlistOrder()">${pwCtx.paywallActive ? "🔒 " : "✨ "}Hayal → Gerçekçi → Garanti Sırala</button>` +
           `</div>` +
           risks.map((r) => {
             const sevLabel = r.severity === "fail" ? "KRİTİK" : (r.severity === "warn" ? "UYARI" : (r.severity === "pass" ? "UYGUN" : "BİLGİ"));
@@ -3924,8 +5299,9 @@
   /* =====================================================================
      PROFİL DÜZENLEME MODALI (DIRTY-STATE KORUMALI)
      ===================================================================== */
-  function openProfileModal() {
+  function openProfileModal(opts) {
     const p = STATE.profile;
+    const nc = ensureProfileNotificationChannels(p, (STATE.fbUser && STATE.fbUser.email) || "");
     const setV = (id, v) => { const el = document.getElementById(id); if (el) el.value = v ?? ""; };
     const setC = (id, v) => { const el = document.getElementById(id); if (el) el.checked = Boolean(v); };
 
@@ -3953,17 +5329,24 @@
     setC("prof-open-4b", p.open_to_4b !== false);
     setC("prof-open-iskur", p.open_to_iskur !== false);
     setC("prof-open-askeri", p.open_to_askeri !== false);
-    setV("prof-telegram-id", p.telegram_chat_id || "");
-    setC("prof-notif-high", p.notif_high !== false);
-    setC("prof-notif-weekly", p.notif_weekly !== false);
-    setC("prof-notif-expiry", p.notif_expiry !== false);
+
+    setC("prof-nc-email-en", nc.email_enabled);
+    setV("prof-nc-email-addr", nc.email_address || (STATE.fbUser && STATE.fbUser.email) || "");
+    setC("prof-nc-tg-en", nc.telegram_enabled);
+    setV("prof-telegram-id", nc.telegram_chat_id || "");
+    setC("prof-nc-push-en", nc.web_push_enabled);
+    setC("prof-nc-trig-new", nc.alert_new_match !== false);
+    setC("prof-nc-trig-3d", nc.alert_deadline_3d !== false);
+    setC("prof-nc-trig-exp", nc.alert_applied_expiry !== false);
+    onNotifChannelToggle("prof");
 
     const refEl = document.getElementById("prof-ref-code");
     if (refEl) refEl.textContent = (STATE.memberRecord && STATE.memberRecord.referral_code) || "MİSAFİR";
     const planEl = document.getElementById("prof-plan-badge");
     if (planEl) {
-      const tier = (STATE.memberRecord && STATE.memberRecord.plan_tier) || "free";
-      planEl.textContent = `${tier.toUpperCase()} Plan`;
+      const pwCtx = getUiPaywallContext();
+      const tier = (pwCtx.member && pwCtx.member.plan_tier) || "free";
+      planEl.textContent = pwCtx.previewOn ? "FREE (Önizleme)" : `${String(tier).toUpperCase()} Plan`;
     }
     const delBtn = document.getElementById("prof-delete-btn");
     if (delBtn) delBtn.style.display = STATE.fbUser ? "inline-flex" : "none";
@@ -3973,7 +5356,17 @@
 
     onProfileEduChange();
     renderProfileCertChipsOnly();
+    renderDeptResolvedBadges("prof");
     openModal("profile-modal");
+
+    if (opts && opts.focusSection === "notifications") {
+      setTimeout(() => {
+        const sec = document.getElementById("profile-notif-section");
+        if (sec && typeof sec.scrollIntoView === "function") {
+          sec.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      }, 80);
+    }
   }
 
   function onProfileEduChange() {
@@ -3981,6 +5374,7 @@
     const grad = document.getElementById("prof-grad")?.value || "mezun";
     const wrap = document.getElementById("prof-prior-onlisans-wrap");
     if (wrap) wrap.style.display = (edu === "lisans" && grad === "ogrenci") ? "flex" : "none";
+    renderDeptResolvedBadges("prof");
   }
 
   function renderProfileCertChipsOnly() {
@@ -4052,10 +5446,16 @@
     p.open_to_4b = Boolean(g("prof-open-4b")?.checked);
     p.open_to_iskur = Boolean(g("prof-open-iskur")?.checked);
     p.open_to_askeri = Boolean(g("prof-open-askeri")?.checked);
-    p.telegram_chat_id = (g("prof-telegram-id")?.value || "").trim();
-    p.notif_high = Boolean(g("prof-notif-high")?.checked);
-    p.notif_weekly = Boolean(g("prof-notif-weekly")?.checked);
-    p.notif_expiry = Boolean(g("prof-notif-expiry")?.checked);
+    const nc = ensureProfileNotificationChannels(p, (STATE.fbUser && STATE.fbUser.email) || "");
+    nc.email_enabled = Boolean(g("prof-nc-email-en")?.checked);
+    nc.email_address = (g("prof-nc-email-addr")?.value || "").trim();
+    nc.telegram_enabled = Boolean(g("prof-nc-tg-en")?.checked);
+    nc.telegram_chat_id = (g("prof-telegram-id")?.value || "").trim();
+    nc.web_push_enabled = Boolean(g("prof-nc-push-en")?.checked);
+    nc.alert_new_match = Boolean(g("prof-nc-trig-new")?.checked);
+    nc.alert_deadline_3d = Boolean(g("prof-nc-trig-3d")?.checked);
+    nc.alert_applied_expiry = Boolean(g("prof-nc-trig-exp")?.checked);
+    ensureProfileNotificationChannels(p, (STATE.fbUser && STATE.fbUser.email) || "");
     p.onboarding_completed = true;
 
     // Bölüm kodlarını yeni metinden tazele (kategori: "mezuniyet")
@@ -4232,6 +5632,7 @@
     loadLocalChecklists();
     loadLocalHiddenJobs();
     loadLocalScenarios();
+    loadLocalReadNotifs();
 
     let sp = null;
     try {
@@ -4240,6 +5641,9 @@
       const exp = parseInt(localStorage.getItem("kpr_patron_preview_exp") || "0", 10);
       if (sp.get("preview") === "patron" && exp > Date.now()) {
         STATE.isPatronPreview = true;
+      }
+      if (sp.get("preview_paywall") === "1") {
+        STATE.previewPaywall = true;
       }
       // Davet kodu (?ref=)
       const refCode = (sp.get("ref") || "").trim().slice(0, 40);
@@ -4299,6 +5703,9 @@
 
     if (flagRes && typeof flagRes === "object") {
       STATE.flag = Object.assign({}, STATE.flag, flagRes);
+      if (STATE.flag.preview_paywall === true && STATE.flag.paywall_enabled !== true) {
+        STATE.previewPaywall = true;
+      }
     }
 
     STATE.jobs = Array.isArray(jobsJson) ? jobsJson : (jobsJson && Array.isArray(jobsJson.jobs) ? jobsJson.jobs : []);
@@ -4311,11 +5718,12 @@
 
     const tickerSum = document.getElementById("ticker-live-summary");
     if (tickerSum && STATE.jobs.length) {
-      tickerSum.textContent = `${STATE.jobs.length} Tekil Aktif Kamu İlanı • ${STATE.osymCodes.length} ÖSYM Nitelik Kodu • 30-Slot Tercih Stratejisi & 4/B Analizi`;
+      const pdfCount = STATE.jobs.filter((j) => j && j.req_v2 && j.req_v2.pdf_verified).length;
+      tickerSum.textContent = `${STATE.jobs.length} Tekil Aktif İlan (${pdfCount} PDF Doğrulanmış) • ${STATE.osymCodes.length} ÖSYM Nitelik Kodu • 30-Slot Tercih Stratejisi`;
     }
 
     if (STATE.profile.onboarding_completed && root.KPRCareerEngine) {
-      STATE.evalResult = root.KPRCareerEngine.evaluateAll(STATE.profile, STATE.jobs, STATE.placements, STATE.osymCodes);
+      STATE.evalResult = evaluateProfileWithEngine(STATE.profile);
     }
     normalizeShortlistItems();
     renderWorkspace();
@@ -4466,7 +5874,22 @@
     renderScoreBulletBar,
     buildDynamicChecklist,
     encodeProfileToHash,
-    decodeProfileFromHash
+    decodeProfileFromHash,
+    getUiPaywallContext,
+    togglePatronBlurPreview,
+    openProUpgradeModal,
+    setPricingPeriod,
+    toggleNotifDrawer,
+    closeNotifDrawer,
+    onNotifItemClick,
+    markAllNotificationsRead,
+    onDeptAcInput,
+    onDeptAcKeydown,
+    selectDeptAcItem,
+    closeDeptAc,
+    scheduleCloseDeptAc,
+    onNotifChannelToggle,
+    handleWebPushToggle
   });
 
   if (document.readyState === "loading") {

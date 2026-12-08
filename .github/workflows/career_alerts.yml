@@ -1,0 +1,83 @@
+name: Kamu Personel Rehberi - Kariyer Robotu Üye Bildirim Motoru
+
+on:
+  schedule:
+    # Günde 2 kez: 10:00 TSİ (07:00 UTC) ve 18:00 TSİ (15:00 UTC)
+    - cron: '0 7,15 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Test modu (gerçek Telegram bildirimi göndermez, durum dosyasını güncellemez)'
+        required: false
+        default: false
+        type: boolean
+      limit:
+        description: 'Opsiyonel maksimum taranacak aktif üye sayısı (0 = tüm aktif üyeler)'
+        required: false
+        default: '0'
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kpr-repo-writer
+  cancel-in-progress: false
+
+jobs:
+  notify-career-matches:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Kodu Çek
+        uses: actions/checkout@v4
+
+      - name: Python Kurulumu
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Bağımlılıkları Yükle
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Kariyer Eşleşme & Son Gün Bildirimlerini Çalıştır
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          DRY_RUN_INPUT: ${{ inputs.dry_run }}
+          LIMIT_INPUT: ${{ inputs.limit || '0' }}
+        run: |
+          if [ -z "$DATABASE_URL" ]; then
+            echo "❌ DATABASE_URL GitHub Secret tanımlı değil!"
+            exit 1
+          fi
+          python scripts/check_db_connection.py
+
+          ARGS=""
+          if [ "$DRY_RUN_INPUT" = "true" ]; then
+            ARGS="$ARGS --dry-run"
+          fi
+          if [ -n "$LIMIT_INPUT" ] && [ "$LIMIT_INPUT" != "0" ]; then
+            ARGS="$ARGS --limit $LIMIT_INPUT"
+          fi
+
+          echo ">>> Çalıştırılıyor: python scripts/notify_career_matches.py $ARGS"
+          python scripts/notify_career_matches.py $ARGS
+
+      - name: Bildirim Tekilleştirme Durumunu Kaydet
+        if: ${{ inputs.dry_run != true }}
+        run: |
+          if [ -f "data/career_alerts_sent.json" ]; then
+            git config --global user.name "KamuBot CareerAlerts"
+            git config --global user.email "bot@kamupersonelrehberi.com"
+            git add data/career_alerts_sent.json
+            if git diff --staged --quiet; then
+              echo "Bildirim tekilleştirme dosyasında yeni değişiklik yok."
+            else
+              git commit -m "bot(alerts): kariyer bildirim tekillestirme durumu guncellendi [skip ci]"
+              git pull --rebase origin main || true
+              git push origin main
+            fi
+          fi

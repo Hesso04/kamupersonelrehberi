@@ -1,7 +1,7 @@
 {
   "meta": {
     "version": "2.0",
-    "generated_at": "2026-12-08T18:33:01.616271+00:00",
+    "generated_at": "2026-12-08T22:42:04.026848+00:00",
     "total": 92
   },
   "placements": [
@@ -1380,6 +1380,7 @@
       "quota": 110,
       "required_dept_codes": [
         "3001",
+        "3207",
         "3225"
       ],
       "required_cert_codes": [
@@ -1565,7 +1566,7 @@
       "max_score": 84.1,
       "quota": 140,
       "required_dept_codes": [
-        "3163",
+        "3167",
         "3179",
         "3225",
         "3395"
