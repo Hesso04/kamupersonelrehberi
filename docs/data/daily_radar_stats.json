@@ -1,19 +1,19 @@
 {
-  "generated_at": "2026-12-07T21:40:48.090984+00:00",
-  "total_open_jobs": 150,
-  "total_open_quotas": 1782,
+  "generated_at": "2026-12-08T18:32:54.222467+00:00",
+  "total_open_jobs": 172,
+  "total_open_quotas": 1871,
   "education_distribution": {
-    "lisans": 149,
-    "onlisans": 78,
-    "ortaogretim": 61,
+    "lisans": 171,
+    "onlisans": 86,
+    "ortaogretim": 66,
     "ilkogretim": 3
   },
   "score_band_distribution": {
-    "KPSS_SIZ": 50,
+    "KPSS_SIZ": 59,
     "60_69": 7,
-    "70_79": 19,
+    "70_79": 24,
     "80_PLUS": 2,
-    "BELIRTILMEMIS": 72
+    "BELIRTILMEMIS": 80
   },
   "top_dept_codes": [
     [
@@ -97,11 +97,11 @@
       "end_date_str": "18 Aralık 2026"
     },
     {
-      "id": 1666,
-      "institution": "UŞAK ÜNİVERSİTESİ",
-      "title": "UŞAK ÜNİVERSİTESİ - 37 ÖĞRETİM ÜYESİ ALACAK",
-      "quota_display": "37 Kişi",
-      "end_date_str": "14 Aralık 2026"
+      "id": 1912,
+      "institution": "Kültür ve Turizm Bakanlığı",
+      "title": "Kültür ve Turizm Bakanlığı Sözleşmeli Restoratör Alım İlanı 30.12.2026",
+      "quota_display": "42 Kişi",
+      "end_date_str": "30 Aralık 2026"
     }
   ],
   "member_aggregate": {

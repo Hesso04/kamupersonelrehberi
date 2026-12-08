@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-06T22:53:08.886895+00:00",
-  "generated_at_tr": "07.12.2026 01:53 TSİ",
+  "generated_at": "2026-12-08T18:37:11.786277+00:00",
+  "generated_at_tr": "08.12.2026 21:37 TSİ",
   "schedule": "Günde 3 kez otomatik (09:17 / 14:17 / 19:17 TSİ — GitHub Actions)",
   "agents": [
     {
@@ -9,10 +9,10 @@
       "module": "ArticleFetcherAgent",
       "role": "Resmi kurumlardan tam metin çekimi ve mükerrer kayıt eleme",
       "status": "active",
-      "last_run": "2026-12-06T22:52:20.803658+00:00",
+      "last_run": "2026-12-08T18:33:01.210820+00:00",
       "metrics": {
-        "Taranan Ham Bülten": 7,
-        "Benzersiz Kaynak": 7,
+        "Taranan Ham Bülten": 13,
+        "Benzersiz Kaynak": 13,
         "Elenen Mükerrer": 0
       }
     },
@@ -23,11 +23,11 @@
       "role": "NVIDIA Nemotron-3-Ultra-550B ile özgün Türkçe haber üretimi",
       "status": "active",
       "model": "nvidia/nemotron-3-ultra-550b-a55b",
-      "last_run": "2026-12-06T22:52:42.642956+00:00",
+      "last_run": "2026-12-08T18:36:39.738420+00:00",
       "metrics": {
-        "Üretilen Makale": 7,
-        "Ort. Kelime": 362,
-        "Min / Max Kelime": "311 / 415"
+        "Üretilen Makale": 13,
+        "Ort. Kelime": 354,
+        "Min / Max Kelime": "296 / 415"
       }
     },
     {
@@ -36,11 +36,11 @@
       "module": "VisualCuratorAgent",
       "role": "Stok kütüphanesi + blur/karartma ile 1200x675 WebP dergi kapağı üretimi",
       "status": "active",
-      "last_run": "2026-12-06T22:52:42.642956+00:00",
+      "last_run": "2026-12-08T18:36:39.738420+00:00",
       "metrics": {
-        "WebP Kapak": 55,
+        "WebP Kapak": 61,
         "Stok Havuzu": 16,
-        "Ort. Boyut": "37.4 KB"
+        "Ort. Boyut": "37.7 KB"
       }
     },
     {
@@ -49,9 +49,9 @@
       "module": "QualityGateAgent",
       "role": "Kelime, kesik metin ([...]), encoding ve görsel yayın denetimi",
       "status": "active",
-      "last_run": "2026-12-06T22:52:42.642956+00:00",
+      "last_run": "2026-12-08T18:36:39.738420+00:00",
       "metrics": {
-        "Onaylanan": 7,
+        "Onaylanan": 13,
         "Reddedilen": 0,
         "Onay Oranı": "%100.0"
       }
@@ -62,15 +62,63 @@
       "module": "SSGBuilder + PatronAIBriefing",
       "role": "Statik HTML derleme, temiz sitemap ve NVIDIA yönetici brifingi",
       "status": "active",
-      "last_run": "2026-12-06T22:53:08.827808+00:00",
+      "last_run": "2026-12-08T18:37:11.145741+00:00",
       "metrics": {
-        "Statik Sayfa": 86,
-        "Aktif İlan": 181,
+        "Statik Sayfa": 91,
+        "Aktif İlan": 172,
         "Brifing": "Nemotron-550B"
       }
     }
   ],
   "recent_outputs": [
+    {
+      "headline": "Danıştay: EYT talep edilmeden resen emeklilik yapılamaz Danıştay, EYT gerekçesiyle sözleşmesi feshedilen…",
+      "institution": "Sosyal Güvenlik Kurumu",
+      "slug": "danistay-eyt-talep-edilmeden-resen-emeklilik-yapilamaz-danistay-eyt",
+      "word_count": 386,
+      "generated_by": "structured_source_agent",
+      "publish_date": "08 Aralık 2026"
+    },
+    {
+      "headline": "TOKİ İstanbul Gaziosmanpaşa'da 431 Konutlu Kentsel Dönüşüm Projesini Tamamladı",
+      "institution": "T.C. Çevre, Şehircilik ve İklim Değişikliği Bakanlığı (TOKİ)",
+      "slug": "toki-istanbul-gaziosmanpasa-da-431-konutlu-kentsel-donusum-projesini",
+      "word_count": 296,
+      "generated_by": "nvidia_nemotron_550b_agent",
+      "publish_date": "08 Aralık 2026"
+    },
+    {
+      "headline": "ÖSYM 2026-YDS/2 Sınav Sonuçlarını Açıklandı Kılavuz ve Başvuru Ekranı Erişime Açıldı",
+      "institution": "T.C. Ölçme, Seçme ve Yerleştirme Merkezi (ÖSYM)",
+      "slug": "osym-2026-yds-2-sinav-sonuclarini-aciklandi-kilavuz-ve-basvuru-ekrani",
+      "word_count": 335,
+      "generated_by": "nvidia_nemotron_550b_agent",
+      "publish_date": "08 Aralık 2026"
+    },
+    {
+      "headline": "DMM 220 Numaralı Dezenformasyon Bülteni Yayınladı",
+      "institution": "Dezenformasyonla Mücadele Merkezi (DMM)",
+      "slug": "dmm-220-numarali-dezenformasyon-bulteni-yayinladi",
+      "word_count": 343,
+      "generated_by": "nvidia_nemotron_550b_agent",
+      "publish_date": "07 Aralık 2026"
+    },
+    {
+      "headline": "Kütahya Domaniç'te Yaşam Başladı",
+      "institution": "T.C. Çevre, Şehircilik ve İklim Değişikliği Bakanlığı (TOKİ)",
+      "slug": "kutahya-domanic-te-yasam-basladi",
+      "word_count": 302,
+      "generated_by": "structured_source_agent",
+      "publish_date": "07 Aralık 2026"
+    },
+    {
+      "headline": "TOKİ 65 İlde 883 Arsa Açık Artırmayla Satışa Sunuyor",
+      "institution": "T.C. Çevre, Şehircilik ve İklim Değişikliği Bakanlığı (TOKİ)",
+      "slug": "toki-65-ilde-883-arsa-acik-artirmayla-satisa-sunuyor",
+      "word_count": 404,
+      "generated_by": "nvidia_nemotron_550b_agent",
+      "publish_date": "07 Aralık 2026"
+    },
     {
       "headline": "Danıştay: Yargı kararını şeklen uygulayan atama hukuka aykırı",
       "institution": "Kamu Gündemi",

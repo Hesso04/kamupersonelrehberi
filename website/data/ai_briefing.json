@@ -1,69 +1,74 @@
 {
-  "generated_at": "2026-12-06T22:53:08.827808+00:00",
-  "generated_at_tr": "07.12.2026 01:53 TSİ",
+  "generated_at": "2026-12-08T18:37:11.145741+00:00",
+  "generated_at_tr": "08.12.2026 21:37 TSİ",
   "model": "nvidia/nemotron-3-ultra-550b-a55b",
   "briefing": {
-    "executive_summary": "Son 1000 olayda 177 başvuru tıklaması (APPLY_CLICK) ve 279 ilan görüntülemesi (JOB_VIEW) ile site, iş ilanı başına ~0.64 başvuru oranı yakalayan yüksek dönüşümlü bir performans sergiliyor. Son 24 saatteki 126 başvuru tıklaması (APPLY_CLICK) ve 211 ilan görüntülemesi (JOB_VIEW), günlük ~5.2 başvuru/ilgı oranı ile trafiğin kalitesinin arttığını ve kullanıcı niyetinin çok güçlü olduğunu kanıtlıyor. Toplam 181 aktif ilan ve 11.708 kontenjan envanteri, mevcut trafikle tamamen tüketilebilir durumda.",
-    "traffic_insight": "Trafiğin %60'ı (601) 'Doğrudan' gelerek marka sadakati ve yer imi/uygulama kullanımının baskın olduğunu gösterirken, Instagram (%23.4, 234) ve Instagram Uygulama İçi (%23.8, 238) birleşik olarak ikinci büyük kaynağı oluşturuyor; bu da mobil/sosyal tüketim alışkanlığının hakim olduğunu kanıtlıyor. Google Arama (%14.4, 144) organik büyüme potansiyeli taşıyor ancak henüz sosyal kanallara yetişemiyor. Cihaz dağılımında Mobil (Android %44.2 + iOS %17.4 = %61.6) ve Uygulama İçi (%23.8) ile toplam %85.4'lük mobil hakimiyeti, masaüstü (%13.7) üzerinde baskın.",
-    "content_insight": "'2026 Güncel Memur Alımları' ana sayfa içeriği (302 görüntüleme) ve 'Sözleşmeli Personel' kategorisi (144) trafiğin yarısından fazlasını çekerek, KPSS'sz/genel alım anahtar kelimelerinin en güçlü çekim merkezi olduğunu ortaya koyuyor. 'İstanbul Üni. Cerrahpaşa Sözleşmeli İlanı' (131) tek başına ikinci sıradadır; bu da büyük kurum/şehir bazlı detay ilanlarının yüksek CTR sağladığını gösteriyor. Arama verisi boş (top_searches: []) gelmiş; bu ya teknik bir eksikliktir ya da kullanıcılar arama yerine doğrudan listeleme/menü navigasyonu kullanıyordur.",
+    "executive_summary": "Son 24 saatte 296 sayfa görüntülemesi ve 80 başvuru tıklaması ile site yüksek bir dönüşüm potansiyeli (APPLY_CLICK/JOB_VIEW ≈ %81) sergiliyor. Toplam 172 aktif ilan ve 11.617 kontenjan, güçlü bir içerik envanteri ve talep uyumu gösteriyor. Doğrudan trafik (%62) marka sadakatini; Google organik trafiği (%26) ise SEO başarısını kanıtlıyor.",
+    "traffic_insight": "Trafiğin %62'si 'Doğrudan' kaynaktan gelirken Google Arama ikinci büyük kaynak (%26); Instagram ise %11 ile sosyal medyanın mobil trafiğe etkili katkısını gösteriyor. Cihaz dağılımında Mobil (Android %34 + iOS %31) toplam %65 ile baskın; Instagram Uygulama İçi trafiği (%11) ayrı bir mobil segment olarak dikkat çekiyor.",
+    "content_insight": "'2026 Güncel Memur Alımları' ana sayfa içeriği 266 görüntüleme ile tek başına trafiğin %46'sını çekiyor; 'İstihdam Rehberi' kategorisi (%35) ve 'Sözleşmeli Personel' (%22) takip ediyor. En popüler 3 ilan (Genel alımlar, Kariyer Kapısı rehberi, İstanbul Ü. Cerrahpaşa) toplam JOB_VIEW'ların %60'ını oluşturuyor; arama verisi boş gelmiş olsa da ilan başlıkları net bir '2026 alım takvimi ve başvuru rehberi' niyeti ortaya koyuyor.",
     "action_items": [
-      "Instagram'dan gelen %23.4'lük trafiği 'Kaydet/İleride Başvur' CTA'sı ve Instagram Story 'Link' yapısıyla yeniden hedefleyerek (retargeting) başvuru tamamlama oranını artır.",
-      "Google Arama payını (%14.4) 25%+ seviyelerine taşımak için 'Sözleşmeli Personel' ve '2026 Memur Alımları' ana sayfalarına FAQ/Şema markup, sayfa hızı ve uzun kuyruklu il/kurum bazlı landing page'ler ekle.",
-      "Top_searches verisi boş geldiği için; site içi arama event tracking'ini (GA4/GTM) doğrula ve 'Arama Terimleri' raporunu aktif hale getirerek içerik stratejisini arama niyetine göre şekillendir."
+      "En çok tıklanan '2026 Memur Alımları' sayfasına sticky 'Başvur' butonu ve ilan filtreleme (şehir/kadro) ekleyerek APPLY_CLICK oranını %85'in üzerine çıkarın.",
+      "Instagram Uygulama İçi trafiği (%11) için anlık hikaye/Reels ile 'Günün İlanı' formatı başlatarak mobil dönüşümü artırın; UTM parametreleri ile ayrı takip edin.",
+      "Arama verisi eksikliği giderilsin: Site içi arama kutusuna event tracking (search_term) ekleyin ve en çok aranan 10 terimi haftalık 'Hızlı Erişim' menüsüne taşıyın."
     ],
     "model": "nvidia/nemotron-3-ultra-550b-a55b"
   },
   "snapshot": {
     "total_events_analyzed": 1000,
     "event_counts": {
-      "PAGEVIEW": 543,
-      "APPLY_CLICK": 177,
-      "JOB_VIEW": 279,
-      "PDF_DOWNLOAD": 1
+      "APPLY_CLICK": 178,
+      "JOB_VIEW": 235,
+      "PAGEVIEW": 577,
+      "PDF_DOWNLOAD": 10
     },
     "last_24h_counts": {
-      "PAGEVIEW": 388,
-      "APPLY_CLICK": 126,
-      "JOB_VIEW": 211
+      "APPLY_CLICK": 80,
+      "JOB_VIEW": 99,
+      "PAGEVIEW": 296,
+      "PDF_DOWNLOAD": 2
     },
     "top_referrers": [
       [
         "Doğrudan (Direct)",
-        601
-      ],
-      [
-        "Instagram",
-        234
+        621
       ],
       [
         "Google Arama",
-        144
+        262
+      ],
+      [
+        "Instagram",
+        107
+      ],
+      [
+        "tr.search.yahoo.com",
+        4
       ],
       [
         "Facebook",
-        18
+        4
       ],
       [
         "l.threads.com",
-        3
+        2
       ]
     ],
     "device_breakdown": [
       [
         "Mobil (Android)",
-        442
-      ],
-      [
-        "Instagram Uygulama İçi",
-        238
+        338
       ],
       [
         "Mobil (iOS)",
-        174
+        306
       ],
       [
         "Masaüstü",
-        137
+        239
+      ],
+      [
+        "Instagram Uygulama İçi",
+        108
       ],
       [
         "Diğer",
@@ -73,73 +78,73 @@
     "top_jobs": [
       [
         "Kamu Personel Rehberi — 2026 Güncel Memur Alımları, KPSS'siz İlanlar ve Atamalar",
-        302
-      ],
-      [
-        "İSTANBUL ÜNİVERSİTESİ-CERRAHPAŞA REKTÖRLÜĞÜ - SÖZLEŞMELİ PERSONEL ALIM İLANI (5 ARALIK 2026)",
-        131
+        266
       ],
       [
         "Kariyer Kapısı (isealimkariyerkapisi.cbiko.gov.tr) Adım Adım Başvuru Rehberi — Kamu Personel Rehberi",
-        51
+        74
       ],
       [
-        "Sağlık Bakanlığı Kamu Hastaneleri Genel Müdürlüğünden",
-        32
+        "İSTANBUL ÜNİVERSİTESİ-CERRAHPAŞA REKTÖRLÜĞÜ - SÖZLEŞMELİ PERSONEL ALIM İLANI (5 ARALIK 2026)",
+        27
       ],
       [
         "Milli Eğitim Bakanlığı Ortaöğretim Genel Müdürlüğünden",
-        31
+        25
       ],
       [
         "Bursa Büyükşehir Belediyesi Zabıta Memuru Alım İlanı 08.01.2027",
-        26
+        24
       ],
       [
-        "ULA BELEDİYE BAŞKANLIĞI - 4 ZABITA MEMURU ALACAK",
-        19
+        "2026 KPSS 4/B Sözleşmeli Personel Alım Şartları ve Başvuru Rehberi — Kamu Personel Rehberi",
+        22
       ],
       [
-        "Dışişleri Bakanlığı Avrupa Birliği Başkanlığı 4B Sözleşmeli Destek Personeli Şoför Alım İlanı 14.12.2026",
-        17
+        "Sağlık Bakanlığı Kamu Hastaneleri Genel Müdürlüğünden",
+        22
+      ],
+      [
+        "Belediye Memur, Zabıta ve İtfaiye Eri Alımı Şartları ve Sınav Süreci — Kamu Personel Rehberi",
+        21
       ]
     ],
     "top_categories": [
       [
         "Ana Sayfa",
-        302
-      ],
-      [
-        "Sözleşmeli Personel",
-        144
-      ],
-      [
-        "Kamu Personeli / Diğer",
-        113
+        266
       ],
       [
         "İstihdam Rehberi",
-        107
+        201
+      ],
+      [
+        "Sözleşmeli Personel",
+        129
+      ],
+      [
+        "Kamu Personeli / Diğer",
+        112
+      ],
+      [
+        "Belediye Başkanlıkları",
+        103
       ],
       [
         "İlan Detay",
-        100
-      ],
-      [
-        "Akademik Kadrolar",
-        69
+        77
       ]
     ],
     "top_searches": [],
     "jobs_meta": {
-      "total_jobs": 181,
-      "total_archive_jobs": 268,
-      "total_quota": 11708,
-      "generated_at": "2026-12-06T22:52:16.381704+00:00"
+      "total_jobs": 172,
+      "total_archive_jobs": 258,
+      "total_quota": 11617,
+      "generated_at": "2026-12-08T18:32:52.897783+00:00"
     },
     "news_meta": {
-      "total_approved_news": 7,
-      "generated_at": "2026-12-06T22:52:42.642956+00:00"
+      "total_approved_news": 13,
+      "generated_at": "2026-12-08T18:36:39.738420+00:00"
     }
   }
 }

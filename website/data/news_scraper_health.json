@@ -1,19 +1,19 @@
 {
-  "generated_at": "2026-12-06T22:48:14.402673Z",
+  "generated_at": "2026-12-08T18:28:18.397225Z",
   "total_sources": 12,
   "sources": [
     {
       "source_name": "ÖSYM Duyuruları",
       "status": "ok",
-      "found": 7,
-      "saved": 0,
+      "found": 6,
+      "saved": 1,
       "error": ""
     },
     {
       "source_name": "TOKİ Haber Portalı",
       "status": "ok",
       "found": 8,
-      "saved": 0,
+      "saved": 3,
       "error": ""
     },
     {
@@ -34,7 +34,7 @@
       "source_name": "Dezenformasyonla Mücadele Merkezi",
       "status": "ok",
       "found": 6,
-      "saved": 0,
+      "saved": 1,
       "error": ""
     },
     {
