@@ -1,44 +1,44 @@
 {
-  "generated_at": "2026-12-08T18:37:11.145741+00:00",
-  "generated_at_tr": "08.12.2026 21:37 TSİ",
+  "generated_at": "2026-12-09T21:10:44.225003+00:00",
+  "generated_at_tr": "10.12.2026 00:10 TSİ",
   "model": "nvidia/nemotron-3-ultra-550b-a55b",
   "briefing": {
-    "executive_summary": "Son 24 saatte 296 sayfa görüntülemesi ve 80 başvuru tıklaması ile site yüksek bir dönüşüm potansiyeli (APPLY_CLICK/JOB_VIEW ≈ %81) sergiliyor. Toplam 172 aktif ilan ve 11.617 kontenjan, güçlü bir içerik envanteri ve talep uyumu gösteriyor. Doğrudan trafik (%62) marka sadakatini; Google organik trafiği (%26) ise SEO başarısını kanıtlıyor.",
-    "traffic_insight": "Trafiğin %62'si 'Doğrudan' kaynaktan gelirken Google Arama ikinci büyük kaynak (%26); Instagram ise %11 ile sosyal medyanın mobil trafiğe etkili katkısını gösteriyor. Cihaz dağılımında Mobil (Android %34 + iOS %31) toplam %65 ile baskın; Instagram Uygulama İçi trafiği (%11) ayrı bir mobil segment olarak dikkat çekiyor.",
-    "content_insight": "'2026 Güncel Memur Alımları' ana sayfa içeriği 266 görüntüleme ile tek başına trafiğin %46'sını çekiyor; 'İstihdam Rehberi' kategorisi (%35) ve 'Sözleşmeli Personel' (%22) takip ediyor. En popüler 3 ilan (Genel alımlar, Kariyer Kapısı rehberi, İstanbul Ü. Cerrahpaşa) toplam JOB_VIEW'ların %60'ını oluşturuyor; arama verisi boş gelmiş olsa da ilan başlıkları net bir '2026 alım takvimi ve başvuru rehberi' niyeti ortaya koyuyor.",
+    "executive_summary": "Son 1.000 olayda 141 başvuru tıklaması (APPLY_CLICK) alınıp 234 ilan görüntülenmesi (JOB_VIEW) gerçekleşmiş; ilan görüntüleme-başvuru dönüşüm oranı %60.3 seviyesinde oldukça güçlü. Son 24 saatte 34 başvuru tıklaması ve 103 ilan görüntülenmesi ile günlük trafik ve ilgi canlı kalmaya devam ediyor. Toplam 172 aktif ilanda 11.624 kontenjan ve 265 arşiv ilanı, site içeriğinin genişliğini ve derinliğini kanıtlıyor.",
+    "traffic_insight": "Trafiğin %60.2'si Doğrudan (Direct), %23.1'i Google Arama, %15.9'u Instagram'dan gelmekte; marka sadakati ve organik arama güçlü, sosyal medya da önemli bir destek kanalı. Cihaz dağılımında Mobil (Android %40.7 + iOS %24.7 + Instagram Uygulama İçi %15.4) toplam %80.8 payla sahipse Masaüstü %18.6'da kalıyor; mobil-öncelikli deneyim zorunlu.",
+    "content_insight": "En popüler içerik '2026 Güncel Memur Alımları' ana sayfası (304 görüntüleme) ve 'İstihdam Rehberi' kategorisi (189); 'Sözleşmeli Personel' ve 'Belediye Başkanlıkları' kategorileri de eşit güçlü (125). Kariyer Kapısı başvuru rehberi (68) ve Bursa Zabıta ilanı (36) gibi spesifik rehber/ilan sayfaları yüksek ilgi çekiyor; kullanıcılar hem genel listeleme hem adım adım rehber arıyor.",
     "action_items": [
-      "En çok tıklanan '2026 Memur Alımları' sayfasına sticky 'Başvur' butonu ve ilan filtreleme (şehir/kadro) ekleyerek APPLY_CLICK oranını %85'in üzerine çıkarın.",
-      "Instagram Uygulama İçi trafiği (%11) için anlık hikaye/Reels ile 'Günün İlanı' formatı başlatarak mobil dönüşümü artırın; UTM parametreleri ile ayrı takip edin.",
-      "Arama verisi eksikliği giderilsin: Site içi arama kutusuna event tracking (search_term) ekleyin ve en çok aranan 10 terimi haftalık 'Hızlı Erişim' menüsüne taşıyın."
+      "Mobil sayfa hızı ve form kullanım kolaylığını (özellikle APPLY_CLICK akışı) öncelikli optimize et; Instagram uygulama içi tarayıcı (%15.4) için meta tag/önizleme ve anında yüklenme testi yap.",
+      "Google Arama trafiğini (%23.1) artırmak için '2026 KPSS 4/B', 'Belediye Memur/Zabıta/İtfaiye', 'Kariyer Kapısı başvuru' gibi yüksek ilgi çekli konularda şema işaretlemesi (JobPosting, HowTo) ve FAQ bölümü ekle.",
+      "Doğrudan trafiğin (%60.2) büyük kısmını oluşturan sadık ziyaretçileri e-posta bülteni / push bildirimi abonesine dönüştürmek için 'Yeni ilan anında haberdar ol' CTA'sını mobil ana ekran ve ilan detay sayfalarına yerleştir."
     ],
     "model": "nvidia/nemotron-3-ultra-550b-a55b"
   },
   "snapshot": {
     "total_events_analyzed": 1000,
     "event_counts": {
-      "APPLY_CLICK": 178,
-      "JOB_VIEW": 235,
-      "PAGEVIEW": 577,
-      "PDF_DOWNLOAD": 10
+      "PAGEVIEW": 583,
+      "PDF_DOWNLOAD": 42,
+      "JOB_VIEW": 234,
+      "APPLY_CLICK": 141
     },
     "last_24h_counts": {
-      "APPLY_CLICK": 80,
-      "JOB_VIEW": 99,
-      "PAGEVIEW": 296,
-      "PDF_DOWNLOAD": 2
+      "PAGEVIEW": 250,
+      "PDF_DOWNLOAD": 39,
+      "JOB_VIEW": 103,
+      "APPLY_CLICK": 34
     },
     "top_referrers": [
       [
         "Doğrudan (Direct)",
-        621
+        602
       ],
       [
         "Google Arama",
-        262
+        231
       ],
       [
         "Instagram",
-        107
+        159
       ],
       [
         "tr.search.yahoo.com",
@@ -47,104 +47,100 @@
       [
         "Facebook",
         4
-      ],
-      [
-        "l.threads.com",
-        2
       ]
     ],
     "device_breakdown": [
       [
         "Mobil (Android)",
-        338
+        407
       ],
       [
         "Mobil (iOS)",
-        306
+        247
       ],
       [
         "Masaüstü",
-        239
+        186
       ],
       [
         "Instagram Uygulama İçi",
-        108
+        154
       ],
       [
         "Diğer",
-        9
+        6
       ]
     ],
     "top_jobs": [
       [
         "Kamu Personel Rehberi — 2026 Güncel Memur Alımları, KPSS'siz İlanlar ve Atamalar",
-        266
+        304
       ],
       [
         "Kariyer Kapısı (isealimkariyerkapisi.cbiko.gov.tr) Adım Adım Başvuru Rehberi — Kamu Personel Rehberi",
-        74
-      ],
-      [
-        "İSTANBUL ÜNİVERSİTESİ-CERRAHPAŞA REKTÖRLÜĞÜ - SÖZLEŞMELİ PERSONEL ALIM İLANI (5 ARALIK 2026)",
-        27
-      ],
-      [
-        "Milli Eğitim Bakanlığı Ortaöğretim Genel Müdürlüğünden",
-        25
+        68
       ],
       [
         "Bursa Büyükşehir Belediyesi Zabıta Memuru Alım İlanı 08.01.2027",
-        24
-      ],
-      [
-        "2026 KPSS 4/B Sözleşmeli Personel Alım Şartları ve Başvuru Rehberi — Kamu Personel Rehberi",
-        22
+        36
       ],
       [
         "Sağlık Bakanlığı Kamu Hastaneleri Genel Müdürlüğünden",
-        22
+        23
+      ],
+      [
+        "2026 KPSS 4/B Sözleşmeli Personel Alım Şartları ve Başvuru Rehberi — Kamu Personel Rehberi",
+        21
+      ],
+      [
+        "İSTANBUL ÜNİVERSİTESİ-CERRAHPAŞA REKTÖRLÜĞÜ - SÖZLEŞMELİ PERSONEL ALIM İLANI (5 ARALIK 2026)",
+        21
+      ],
+      [
+        "Milli Eğitim Bakanlığı Ortaöğretim Genel Müdürlüğünden",
+        19
       ],
       [
         "Belediye Memur, Zabıta ve İtfaiye Eri Alımı Şartları ve Sınav Süreci — Kamu Personel Rehberi",
-        21
+        18
       ]
     ],
     "top_categories": [
       [
         "Ana Sayfa",
-        266
+        304
       ],
       [
         "İstihdam Rehberi",
-        201
+        189
       ],
       [
         "Sözleşmeli Personel",
-        129
-      ],
-      [
-        "Kamu Personeli / Diğer",
-        112
+        125
       ],
       [
         "Belediye Başkanlıkları",
-        103
+        125
+      ],
+      [
+        "Kamu Personeli / Diğer",
+        99
       ],
       [
         "İlan Detay",
-        77
+        40
       ]
     ],
     "top_searches": [],
     "jobs_meta": {
       "total_jobs": 172,
-      "total_archive_jobs": 258,
-      "total_quota": 11617,
-      "generated_at": "2026-12-08T18:32:52.897783+00:00"
+      "total_archive_jobs": 265,
+      "total_quota": 11624,
+      "generated_at": "2026-12-09T21:08:27.355339+00:00"
     },
     "news_meta": {
-      "total_approved_news": 13,
-      "generated_at": "2026-12-08T18:36:39.738420+00:00"
+      "total_approved_news": 12,
+      "generated_at": "2026-12-09T21:10:11.159668+00:00"
     }
   }
 }

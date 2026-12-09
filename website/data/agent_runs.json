@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-08T18:37:11.786277+00:00",
-  "generated_at_tr": "08.12.2026 21:37 TSİ",
+  "generated_at": "2026-12-09T21:10:44.266511+00:00",
+  "generated_at_tr": "10.12.2026 00:10 TSİ",
   "schedule": "Günde 3 kez otomatik (09:17 / 14:17 / 19:17 TSİ — GitHub Actions)",
   "agents": [
     {
@@ -9,7 +9,7 @@
       "module": "ArticleFetcherAgent",
       "role": "Resmi kurumlardan tam metin çekimi ve mükerrer kayıt eleme",
       "status": "active",
-      "last_run": "2026-12-08T18:33:01.210820+00:00",
+      "last_run": "2026-12-09T21:08:33.473064+00:00",
       "metrics": {
         "Taranan Ham Bülten": 13,
         "Benzersiz Kaynak": 13,
@@ -23,11 +23,11 @@
       "role": "NVIDIA Nemotron-3-Ultra-550B ile özgün Türkçe haber üretimi",
       "status": "active",
       "model": "nvidia/nemotron-3-ultra-550b-a55b",
-      "last_run": "2026-12-08T18:36:39.738420+00:00",
+      "last_run": "2026-12-09T21:10:11.159668+00:00",
       "metrics": {
-        "Üretilen Makale": 13,
-        "Ort. Kelime": 354,
-        "Min / Max Kelime": "296 / 415"
+        "Üretilen Makale": 12,
+        "Ort. Kelime": 340,
+        "Min / Max Kelime": "261 / 404"
       }
     },
     {
@@ -36,11 +36,11 @@
       "module": "VisualCuratorAgent",
       "role": "Stok kütüphanesi + blur/karartma ile 1200x675 WebP dergi kapağı üretimi",
       "status": "active",
-      "last_run": "2026-12-08T18:36:39.738420+00:00",
+      "last_run": "2026-12-09T21:10:11.159668+00:00",
       "metrics": {
-        "WebP Kapak": 61,
+        "WebP Kapak": 64,
         "Stok Havuzu": 16,
-        "Ort. Boyut": "37.7 KB"
+        "Ort. Boyut": "37.9 KB"
       }
     },
     {
@@ -49,11 +49,11 @@
       "module": "QualityGateAgent",
       "role": "Kelime, kesik metin ([...]), encoding ve görsel yayın denetimi",
       "status": "active",
-      "last_run": "2026-12-08T18:36:39.738420+00:00",
+      "last_run": "2026-12-09T21:10:11.159668+00:00",
       "metrics": {
-        "Onaylanan": 13,
-        "Reddedilen": 0,
-        "Onay Oranı": "%100.0"
+        "Onaylanan": 12,
+        "Reddedilen": 1,
+        "Onay Oranı": "%92.3"
       }
     },
     {
@@ -62,15 +62,55 @@
       "module": "SSGBuilder + PatronAIBriefing",
       "role": "Statik HTML derleme, temiz sitemap ve NVIDIA yönetici brifingi",
       "status": "active",
-      "last_run": "2026-12-08T18:37:11.145741+00:00",
+      "last_run": "2026-12-09T21:10:44.225003+00:00",
       "metrics": {
-        "Statik Sayfa": 91,
+        "Statik Sayfa": 90,
         "Aktif İlan": 172,
         "Brifing": "Nemotron-550B"
       }
     }
   ],
   "recent_outputs": [
+    {
+      "headline": "Koruma altındaki gençlere 3 bin 708 kadroya kamu kapısı açılıyor",
+      "institution": "Kamu Gündemi",
+      "slug": "koruma-altindaki-genclere-3-bin-708-kadroya-kamu-kapisi-aciliyor",
+      "word_count": 393,
+      "generated_by": "nvidia_nemotron_550b_agent",
+      "publish_date": "09 Aralık 2026"
+    },
+    {
+      "headline": "Gelir İdaresi Başkanlığı Vergi Dairesi Müdürlüğü sınav sonuçlarını açıkladı",
+      "institution": "Kamu Gündemi",
+      "slug": "gelir-idaresi-baskanligi-vergi-dairesi-mudurlugu-sinav-sonuclarini",
+      "word_count": 261,
+      "generated_by": "nvidia_nemotron_550b_agent",
+      "publish_date": "09 Aralık 2026"
+    },
+    {
+      "headline": "ÖSYM Aday İşlemleri Sistemi Engelli Başvuru Kılavuzunu Yayınladı",
+      "institution": "T.C. Ölçme, Seçme ve Yerleştirme Merkezi (ÖSYM)",
+      "slug": "osym-aday-islemleri-sistemi-engelli-basvuru-kilavuzunu-yayinladi",
+      "word_count": 371,
+      "generated_by": "nvidia_nemotron_550b_agent",
+      "publish_date": "05 Aralık 2026"
+    },
+    {
+      "headline": "2026 e-YDS Kılavuzu Yayımlandı Başvurular Başladı",
+      "institution": "T.C. Ölçme, Seçme ve Yerleştirme Merkezi (ÖSYM)",
+      "slug": "2026-e-yds-kilavuzu-yayimlandi-basvurular-basladi",
+      "word_count": 327,
+      "generated_by": "nvidia_nemotron_550b_agent",
+      "publish_date": "03 Aralık 2026"
+    },
+    {
+      "headline": "ÖSYM 2026 Elektronik İngilizce Yeterlik Sınavı Kılavuzunu Yayınladı",
+      "institution": "T.C. Ölçme, Seçme ve Yerleştirme Merkezi (ÖSYM)",
+      "slug": "osym-2026-elektronik-ingilizce-yeterlik-sinavi-kilavuzunu-yayinladi",
+      "word_count": 311,
+      "generated_by": "nvidia_nemotron_550b_agent",
+      "publish_date": "05 Aralık 2026"
+    },
     {
       "headline": "Danıştay: EYT talep edilmeden resen emeklilik yapılamaz Danıştay, EYT gerekçesiyle sözleşmesi feshedilen…",
       "institution": "Sosyal Güvenlik Kurumu",
@@ -126,54 +166,6 @@
       "word_count": 351,
       "generated_by": "nvidia_nemotron_550b_agent",
       "publish_date": "06 Aralık 2026"
-    },
-    {
-      "headline": "Rize Güneysu'da cinayet sonrası emniyet ve jandarma komutanları görevden alındı",
-      "institution": "İçişleri Bakanlığı",
-      "slug": "rize-guneysu-da-cinayet-sonrasi-emniyet-ve-jandarma-komutanlari",
-      "word_count": 415,
-      "generated_by": "nvidia_nemotron_550b_agent",
-      "publish_date": "06 Aralık 2026"
-    },
-    {
-      "headline": "2026 e-YDS Kılavuzu Yayımlandı Başvurular Başladı",
-      "institution": "T.C. Ölçme, Seçme ve Yerleştirme Merkezi (ÖSYM)",
-      "slug": "2026-e-yds-kilavuzu-yayimlandi-basvurular-basladi",
-      "word_count": 327,
-      "generated_by": "nvidia_nemotron_550b_agent",
-      "publish_date": "03 Aralık 2026"
-    },
-    {
-      "headline": "Akademik kadro ilanlarında şeffaflık ve adalet arayışı",
-      "institution": "Kamu Gündemi",
-      "slug": "akademik-kadro-ilanlarinda-seffaflik-ve-adalet-arayisi",
-      "word_count": 347,
-      "generated_by": "nvidia_nemotron_550b_agent",
-      "publish_date": "05 Aralık 2026"
-    },
-    {
-      "headline": "KDK tüp bebek tedavisi için öğretmene yer değiştirme hakkı tanıdı",
-      "institution": "Kamu Gündemi",
-      "slug": "kdk-tup-bebek-tedavisi-icin-ogretmene-yer-degistirme-hakki-tanidi",
-      "word_count": 414,
-      "generated_by": "nvidia_nemotron_550b_agent",
-      "publish_date": "05 Aralık 2026"
-    },
-    {
-      "headline": "ÖSYM 2026 Elektronik İngilizce Yeterlik Sınavı Kılavuzunu Yayınladı",
-      "institution": "T.C. Ölçme, Seçme ve Yerleştirme Merkezi (ÖSYM)",
-      "slug": "osym-2026-elektronik-ingilizce-yeterlik-sinavi-kilavuzunu-yayinladi",
-      "word_count": 311,
-      "generated_by": "nvidia_nemotron_550b_agent",
-      "publish_date": "05 Aralık 2026"
-    },
-    {
-      "headline": "ÖSYM Aday İşlemleri Sistemi Engelli Başvuru Kılavuzunu Yayınladı",
-      "institution": "T.C. Ölçme, Seçme ve Yerleştirme Merkezi (ÖSYM)",
-      "slug": "osym-aday-islemleri-sistemi-engelli-basvuru-kilavuzunu-yayinladi",
-      "word_count": 371,
-      "generated_by": "nvidia_nemotron_550b_agent",
-      "publish_date": "05 Aralık 2026"
     }
   ]
 }
