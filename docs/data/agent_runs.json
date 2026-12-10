@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-09T21:10:44.266511+00:00",
-  "generated_at_tr": "10.12.2026 00:10 TSİ",
+  "generated_at": "2026-12-10T22:59:08.479825+00:00",
+  "generated_at_tr": "11.12.2026 01:59 TSİ",
   "schedule": "Günde 3 kez otomatik (09:17 / 14:17 / 19:17 TSİ — GitHub Actions)",
   "agents": [
     {
@@ -9,10 +9,10 @@
       "module": "ArticleFetcherAgent",
       "role": "Resmi kurumlardan tam metin çekimi ve mükerrer kayıt eleme",
       "status": "active",
-      "last_run": "2026-12-09T21:08:33.473064+00:00",
+      "last_run": "2026-12-10T22:54:55.266550+00:00",
       "metrics": {
-        "Taranan Ham Bülten": 13,
-        "Benzersiz Kaynak": 13,
+        "Taranan Ham Bülten": 17,
+        "Benzersiz Kaynak": 17,
         "Elenen Mükerrer": 0
       }
     },
@@ -23,11 +23,11 @@
       "role": "NVIDIA Nemotron-3-Ultra-550B ile özgün Türkçe haber üretimi",
       "status": "active",
       "model": "nvidia/nemotron-3-ultra-550b-a55b",
-      "last_run": "2026-12-09T21:10:11.159668+00:00",
+      "last_run": "2026-12-10T22:58:50.559166+00:00",
       "metrics": {
-        "Üretilen Makale": 12,
-        "Ort. Kelime": 340,
-        "Min / Max Kelime": "261 / 404"
+        "Üretilen Makale": 16,
+        "Ort. Kelime": 348,
+        "Min / Max Kelime": "261 / 547"
       }
     },
     {
@@ -36,11 +36,11 @@
       "module": "VisualCuratorAgent",
       "role": "Stok kütüphanesi + blur/karartma ile 1200x675 WebP dergi kapağı üretimi",
       "status": "active",
-      "last_run": "2026-12-09T21:10:11.159668+00:00",
+      "last_run": "2026-12-10T22:58:50.559166+00:00",
       "metrics": {
-        "WebP Kapak": 64,
+        "WebP Kapak": 74,
         "Stok Havuzu": 16,
-        "Ort. Boyut": "37.9 KB"
+        "Ort. Boyut": "38.4 KB"
       }
     },
     {
@@ -49,11 +49,11 @@
       "module": "QualityGateAgent",
       "role": "Kelime, kesik metin ([...]), encoding ve görsel yayın denetimi",
       "status": "active",
-      "last_run": "2026-12-09T21:10:11.159668+00:00",
+      "last_run": "2026-12-10T22:58:50.559166+00:00",
       "metrics": {
-        "Onaylanan": 12,
+        "Onaylanan": 16,
         "Reddedilen": 1,
-        "Onay Oranı": "%92.3"
+        "Onay Oranı": "%94.1"
       }
     },
     {
@@ -62,20 +62,76 @@
       "module": "SSGBuilder + PatronAIBriefing",
       "role": "Statik HTML derleme, temiz sitemap ve NVIDIA yönetici brifingi",
       "status": "active",
-      "last_run": "2026-12-09T21:10:44.225003+00:00",
+      "last_run": "2026-12-10T22:59:08.429943+00:00",
       "metrics": {
-        "Statik Sayfa": 90,
-        "Aktif İlan": 172,
+        "Statik Sayfa": 92,
+        "Aktif İlan": 182,
         "Brifing": "Nemotron-550B"
       }
     }
   ],
   "recent_outputs": [
     {
-      "headline": "Koruma altındaki gençlere 3 bin 708 kadroya kamu kapısı açılıyor",
+      "headline": "Kariyer dışı görevde ek gösterge koruma şartı netleştirildi",
       "institution": "Kamu Gündemi",
-      "slug": "koruma-altindaki-genclere-3-bin-708-kadroya-kamu-kapisi-aciliyor",
-      "word_count": 393,
+      "slug": "kariyer-disi-gorevde-ek-gosterge-koruma-sarti-netlestirildi",
+      "word_count": 376,
+      "generated_by": "nvidia_nemotron_550b_agent",
+      "publish_date": "10 Aralık 2026"
+    },
+    {
+      "headline": "Resmi Gazete'de 9 kurumu kapsayan atama kararnameleri yayımlandı",
+      "institution": "Resmi Gazete",
+      "slug": "resmi-gazete-de-9-kurumu-kapsayan-atama-kararnameleri-yayimlandi",
+      "word_count": 316,
+      "generated_by": "nvidia_nemotron_550b_agent",
+      "publish_date": "10 Aralık 2026"
+    },
+    {
+      "headline": "Kültür ve Turizm Bakanlığı bilişim sözleşmeli personel sınav sonuçları ilan edildi",
+      "institution": "Kamu Gündemi",
+      "slug": "kultur-ve-turizm-bakanligi-bilisim-sozlesmeli-personel-sinav-sonuclari",
+      "word_count": 361,
+      "generated_by": "nvidia_nemotron_550b_agent",
+      "publish_date": "10 Aralık 2026"
+    },
+    {
+      "headline": "Dört kamu kurumu 35 personel alacak TİKA KPSS şartsız iş ilanı",
+      "institution": "ÖSYM",
+      "slug": "dort-kamu-kurumu-35-personel-alacak-tika-kpss-sartsiz-is-ilani",
+      "word_count": 547,
+      "generated_by": "nvidia_nemotron_550b_agent",
+      "publish_date": "10 Aralık 2026"
+    },
+    {
+      "headline": "SGK Sosyal Güvenlik Denetmen Yardımcısı Yedek Sıra Atamalarını Açıkladı",
+      "institution": "T.C. Sosyal Güvenlik Kurumu Başkanlığı (SGK)",
+      "slug": "sgk-sosyal-guvenlik-denetmen-yardimcisi-yedek-sira-atamalarini-acikladi",
+      "word_count": 356,
+      "generated_by": "nvidia_nemotron_550b_agent",
+      "publish_date": "10 Aralık 2026"
+    },
+    {
+      "headline": "Tokat Kaledibi Kentsel Dönüşüm Konutları Kura Çekimi Gerçekleştirildi",
+      "institution": "T.C. Çevre, Şehircilik ve İklim Değişikliği Bakanlığı (TOKİ)",
+      "slug": "tokat-kaledibi-kentsel-donusum-konutlari-kura-cekimi-gerceklestirildi",
+      "word_count": 338,
+      "generated_by": "nvidia_nemotron_550b_agent",
+      "publish_date": "10 Aralık 2026"
+    },
+    {
+      "headline": "ÖSYM 2027 Kaymakamlık Nihai Başvuruları İçin Kılavuzu Yayınladı",
+      "institution": "T.C. Ölçme, Seçme ve Yerleştirme Merkezi (ÖSYM)",
+      "slug": "osym-2027-kaymakamlik-nihai-basvurulari-icin-kilavuzu-yayinladi",
+      "word_count": 279,
+      "generated_by": "nvidia_nemotron_550b_agent",
+      "publish_date": "10 Aralık 2026"
+    },
+    {
+      "headline": "Koruma altındaki gençlere 3.708 kadroya kamu kapısı açılıyor",
+      "institution": "Kamu Gündemi",
+      "slug": "koruma-altindaki-genclere-3-708-kadroya-kamu-kapisi-aciliyor",
+      "word_count": 428,
       "generated_by": "nvidia_nemotron_550b_agent",
       "publish_date": "09 Aralık 2026"
     },
@@ -112,6 +168,14 @@
       "publish_date": "05 Aralık 2026"
     },
     {
+      "headline": "ÖSYM e-TEP 2026/4 sınav sonuçlarını açıkladı",
+      "institution": "T.C. Ölçme, Seçme ve Yerleştirme Merkezi (ÖSYM)",
+      "slug": "osym-e-tep-2026-4-sinav-sonuclarini-acikladi",
+      "word_count": 287,
+      "generated_by": "nvidia_nemotron_550b_agent",
+      "publish_date": "09 Aralık 2026"
+    },
+    {
       "headline": "Danıştay: EYT talep edilmeden resen emeklilik yapılamaz Danıştay, EYT gerekçesiyle sözleşmesi feshedilen…",
       "institution": "Sosyal Güvenlik Kurumu",
       "slug": "danistay-eyt-talep-edilmeden-resen-emeklilik-yapilamaz-danistay-eyt",
@@ -134,38 +198,6 @@
       "word_count": 335,
       "generated_by": "nvidia_nemotron_550b_agent",
       "publish_date": "08 Aralık 2026"
-    },
-    {
-      "headline": "DMM 220 Numaralı Dezenformasyon Bülteni Yayınladı",
-      "institution": "Dezenformasyonla Mücadele Merkezi (DMM)",
-      "slug": "dmm-220-numarali-dezenformasyon-bulteni-yayinladi",
-      "word_count": 343,
-      "generated_by": "nvidia_nemotron_550b_agent",
-      "publish_date": "07 Aralık 2026"
-    },
-    {
-      "headline": "Kütahya Domaniç'te Yaşam Başladı",
-      "institution": "T.C. Çevre, Şehircilik ve İklim Değişikliği Bakanlığı (TOKİ)",
-      "slug": "kutahya-domanic-te-yasam-basladi",
-      "word_count": 302,
-      "generated_by": "structured_source_agent",
-      "publish_date": "07 Aralık 2026"
-    },
-    {
-      "headline": "TOKİ 65 İlde 883 Arsa Açık Artırmayla Satışa Sunuyor",
-      "institution": "T.C. Çevre, Şehircilik ve İklim Değişikliği Bakanlığı (TOKİ)",
-      "slug": "toki-65-ilde-883-arsa-acik-artirmayla-satisa-sunuyor",
-      "word_count": 404,
-      "generated_by": "nvidia_nemotron_550b_agent",
-      "publish_date": "07 Aralık 2026"
-    },
-    {
-      "headline": "Danıştay: Yargı kararını şeklen uygulayan atama hukuka aykırı",
-      "institution": "Kamu Gündemi",
-      "slug": "danistay-yargi-kararini-seklen-uygulayan-atama-hukuka-aykiri",
-      "word_count": 351,
-      "generated_by": "nvidia_nemotron_550b_agent",
-      "publish_date": "06 Aralık 2026"
     }
   ]
 }

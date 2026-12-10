@@ -1,40 +1,40 @@
 {
-  "generated_at": "2026-12-09T21:08:28.402258+00:00",
-  "total_open_jobs": 172,
-  "total_open_quotas": 1793,
+  "generated_at": "2026-12-10T22:54:50.613325+00:00",
+  "total_open_jobs": 182,
+  "total_open_quotas": 1718,
   "education_distribution": {
-    "ortaogretim": 35,
-    "lisans": 164,
-    "onlisans": 62,
+    "lisans": 173,
+    "onlisans": 74,
+    "ortaogretim": 42,
     "ilkogretim": 2
   },
   "score_band_distribution": {
-    "KPSS_SIZ": 62,
-    "60_69": 14,
-    "70_79": 32,
+    "KPSS_SIZ": 64,
+    "60_69": 13,
+    "70_79": 35,
     "80_PLUS": 7,
-    "BELIRTILMEMIS": 57
+    "BELIRTILMEMIS": 63
   },
   "top_dept_codes": [
     [
       "4421",
-      22
+      23
     ],
     [
       "4431",
-      22
+      23
     ],
     [
       "4409",
-      20
-    ],
-    [
-      "4531",
-      14
+      18
     ],
     [
       "4419",
-      13
+      14
+    ],
+    [
+      "4531",
+      12
     ],
     [
       "4459",
@@ -45,11 +45,11 @@
       11
     ],
     [
-      "4689",
-      11
+      "4463",
+      10
     ],
     [
-      "4463",
+      "4689",
       10
     ],
     [
@@ -60,11 +60,11 @@
   "top_cert_codes": [
     [
       "6519",
-      24
+      25
     ],
     [
       "6551",
-      5
+      4
     ],
     [
       "6506",
@@ -75,15 +75,11 @@
       3
     ],
     [
-      "6552",
-      2
-    ],
-    [
       "6341",
       1
     ],
     [
-      "6556",
+      "6552",
       1
     ]
   ],
@@ -94,13 +90,6 @@
       "title": "İÇİŞLERİ BAKANLIĞI - 1170 SÖZLEŞMELİ PERSONEL ALACAK",
       "quota_display": "1.170 Kişi",
       "end_date_str": "11 Aralık 2026"
-    },
-    {
-      "id": 1670,
-      "institution": "KAHRAMANMARAŞ SÜTÇÜ İMAM ÜNİVERSİTESİ",
-      "title": "KAHRAMANMARAŞ SÜTÇÜ İMAM ÜNİVERSİTESİ - 55 ÖĞRETİM ELEMANI ALACAK",
-      "quota_display": "55 Kişi",
-      "end_date_str": "10 Aralık 2026"
     },
     {
       "id": 1656,
@@ -122,6 +111,13 @@
       "title": "Kültür ve Turizm Bakanlığı Sözleşmeli Restoratör Alım İlanı 30.12.2026",
       "quota_display": "42 Kişi",
       "end_date_str": "30 Aralık 2026"
+    },
+    {
+      "id": 1666,
+      "institution": "UŞAK ÜNİVERSİTESİ",
+      "title": "UŞAK ÜNİVERSİTESİ - 37 ÖĞRETİM ÜYESİ ALACAK",
+      "quota_display": "37 Kişi",
+      "end_date_str": "14 Aralık 2026"
     }
   ],
   "member_aggregate": {
