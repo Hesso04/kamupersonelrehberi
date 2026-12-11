@@ -1,9 +1,41 @@
 {
   "meta": {
-    "generated_at": "2026-12-11T21:05:37.535465+00:00",
-    "total_news": 18
+    "generated_at": "2026-12-11T23:51:47.873689+00:00",
+    "total_news": 19
   },
   "news": [
+    {
+      "id": 635,
+      "title": "GİB sözleşmeli personel sınav yerleri açıklandı: İşte taban puanlar",
+      "institution": "Hazine ve Maliye Bakanlığı",
+      "category": "ISCI_SOZLESMELI",
+      "category_label": "📢 Resmi Açıklama",
+      "summary": "GİB sözleşmeli personel sınav yerleri açıklandı: İşte taban puanlar",
+      "content": "GİB sözleşmeli personel sınav yerleri açıklandı: İşte taban puanlar",
+      "source_name": "Kamu Personel Rehberi — Gündem Masası",
+      "source_url": "",
+      "source_hash": "20abff7597f86f71",
+      "publish_date": "2026-12-11T23:31:06.638976",
+      "publish_date_formatted": "11 Aralık 2026",
+      "created_at": "2026-12-11T23:31:26.163496",
+      "is_verified": true
+    },
+    {
+      "id": 634,
+      "title": "📚 YURT DIŞINDA GÖREVLENDİRİLECEK ÖĞRETMEN VE OKUTMANLARI SEÇME SINAVI BAŞVURU KILAVUZU YAYIMLANDI",
+      "institution": "T.C. Millî Eğitim Bakanlığı",
+      "category": "ATAMA_KADRO",
+      "category_label": "📢 Resmi Açıklama",
+      "summary": "Millî Eğitim Bakanlığı resmi duyurusu: YURT DIŞINDA GÖREVLENDİRİLECEK ÖĞRETMEN VE OKUTMANLARI SEÇME SINAVI BAŞVURU KILAVUZU YAYIMLANDI",
+      "content": "T.C. Millî Eğitim Bakanlığı tarafından yayımlanan güncel kamu bülteni: YURT DIŞINDA GÖREVLENDİRİLECEK ÖĞRETMEN VE OKUTMANLARI SEÇME SINAVI BAŞVURU KILAVUZU YAYIMLANDI",
+      "source_name": "MEB Haber Portalı",
+      "source_url": "https://www.meb.gov.tr/yurt-disinda-gorevlendirilecek-ogretmen-ve-okutmanlari-secme-sinavi-basvuru-kilavuzu-yayimlandi/haber/42830/tr",
+      "source_hash": "70a47043a4ad564c",
+      "publish_date": "2026-12-11T23:30:53.896651",
+      "publish_date_formatted": "11 Aralık 2026",
+      "created_at": "2026-12-11T23:31:20.420191",
+      "is_verified": true
+    },
     {
       "id": 633,
       "title": "Sayıştay denetçilerine görev tahsisli konut yolu açıldı Kamu Konutları Yönetmeliği değişikliği Resmi Gazete'de yayımlandı.",
@@ -274,22 +306,6 @@
       "publish_date": "2026-12-09T00:00:00",
       "publish_date_formatted": "09 Aralık 2026",
       "created_at": "2026-12-09T20:59:56.374760",
-      "is_verified": true
-    },
-    {
-      "id": 614,
-      "title": "Danıştay: EYT talep edilmeden resen emeklilik yapılamaz Danıştay, EYT gerekçesiyle sözleşmesi feshedilen 4/B idari destek görevlisinin resen emekli",
-      "institution": "Sosyal Güvenlik Kurumu",
-      "category": "ISCI_SOZLESMELI",
-      "category_label": "📢 Resmi Açıklama",
-      "summary": "Danıştay: EYT talep edilmeden resen emeklilik yapılamaz Danıştay, EYT gerekçesiyle sözleşmesi feshedilen 4/B idari destek görevlisinin resen emekli edilemeyeceğine hükmetti; erken emeklilik talebe bağlı.",
-      "content": "Danıştay: EYT talep edilmeden resen emeklilik yapılamaz Danıştay, EYT gerekçesiyle sözleşmesi feshedilen 4/B idari destek görevlisinin resen emekli edilemeyeceğine hükmetti; erken emeklilik talebe bağlı.",
-      "source_name": "Kamu Personel Rehberi — Gündem Masası",
-      "source_url": "",
-      "source_hash": "c64acd100c1d9bba",
-      "publish_date": "2026-12-08T18:27:47.606050",
-      "publish_date_formatted": "08 Aralık 2026",
-      "created_at": "2026-12-08T18:28:13.820483",
       "is_verified": true
     }
   ]

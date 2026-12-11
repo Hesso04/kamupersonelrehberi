@@ -1,48 +1,52 @@
 {
-  "generated_at": "2026-12-11T15:12:03.952159+00:00",
-  "generated_at_tr": "11.12.2026 18:12 TSİ",
+  "generated_at": "2026-12-11T23:53:17.096610+00:00",
+  "generated_at_tr": "12.12.2026 02:53 TSİ",
   "model": "nvidia/nemotron-3-ultra-550b-a55b",
   "briefing": {
-    "executive_summary": "Son 24 saatte 233 sayfa görüntülenmesi ve 110 başvuru tıklaması ile site yüksek bir dönüşüm potansiyeli gösteriyor. JOB_VIEW (205) / APPLY_CLICK (110) oranı %53.6 ile ilan detay sayfalarının yarısından fazlası işe başvuruya yönlendiriyor. Toplam 196 aktif ilan ve 11.691 kontenjan envanteri, içerik derinliğini ve kullanıcı değerini kanıtlıyor.",
-    "traffic_insight": "Trafiğin %68.8'i (688/1000) 'Doğrudan' kaynaktan geliyor; bu, marka sadakatinin ve/veya uygulama içi (Instagram In-App 141 oturum) paylaşımların güçlü olduğunu gösteriyor. Organik arama (Google %17.9) ikinci büyük kaynakken, mobil trafik (Android %36.2 + iOS %34.7 = %70.9) baskın cihaz türüdür; masaüstü sadece %14.7 payda sahip.",
-    "content_insight": "En popüler içerik '2026 Memur Alımları/KPSS'siz İlanlar' ana sayfası (326 görüntüleme) ve 'Belediye Başkanlıkları' kategorisi (157 görüntüleme) ile yerel yönetim alımları en yüksek talep görüyor. 'Uzman Erbaş' (96) ve 'Kariyer Kapısı Rehberi' (35) gibi niş içerikler de güçlü ilgi çekiyor; arama verisi boş gelmesine rağmen ilan başlıklarındaki anahtar kelimeler (2026, KPSS'siz, Belediye) SEO odaklı içeriğin işlediğini kanıtlıyor.",
+    "executive_summary": "Son 24 saatte 390 sayfa görüntüleme ve 184 başvuru tıklaması ile site yüksek trafik ve güçlü dönüşüm yakalıyor. JOB_VIEW/PAGEVIEW oranı %91, APPLY_CLICK/JOB_VIEW oranı ise %51 seviyesinde; bu da içeriğin hedef kitapla tam uyumlu olduğunu ve neredeyse her iki ilan incelemesinden birinin aksiyona geçirildiğini kanıtlıyor. 171 aktif ilanda 11.659 toplam kontenjan, içerik envanterinin derinliğini ve otoritesini gösteriyor.",
+    "traffic_insight": "Trafiğin %69'u doğrudan/yer imi geliyor; bu, marka sadakati ve tekrar ziyaretçisinin çok yüksek olduğunu kanıtlıyor. Instagram tek başına %21'lik bir dilimle (209 oturum + 212 in-app) mobil trafiğin motoru; masaüstü payı sadece %5'te kalıyor. Google Arama %6.7 ile organik büyüme potansiyeli hâlâ büyük oranda kullanılamamış durumda.",
+    "content_insight": "Ana sayfa (326 görüntüleme) ve '2026 Memur Alımları/KPSS'siz' başlıklı özet içerik (326 JOB_VIEW) trafiğin %80'ini tek başına çekiyor. 'Sözleşmeli Personel' (143) ve 'Askeri/Emniyet' (114) kategorileri uzun kuyruk talebi karşılıyor; arama verisi boş gelmesi, kullanıcıların menü/linke dayalı keşif yaptığını gösteriyor.",
     "action_items": [
-      "Mobil kullanıcı deneyimini (özellikle başvuru butonu görünürlüğü ve form akışı) öncelikli test edin; %71 mobil trafik için AMP/şablon optimizasyonu yapın.",
-      "'Doğrudan/Instagram In-App' trafiğini yakalamak için ilan sayfalarına 'Paylaş' butonları (WhatsApp/Telegram/Link Kopyala) ve 'Bildirim Abone Ol' CTA'ları ekleyin.",
-      "'Belediye' ve 'Sözleşmeli Personel' kategorileri için programatik sayfa şablonları (şehir/ilçe bazlı filtre, son başvuru tarihi sayacı) üreterek uzun kuyruklu organik trafiği artırın."
+      "Instagram bio/story/linktree'ye '2026 KPSS'siz Alımlar' doğrudan bağlantısı koyarak mobil dönüşümü %10+ artır.",
+      "Google Search Console'da 'KPSSsiz memur alımı 2026', 'uzman erbaş başvuru' gibi yüksek hacimli sorgular için sayfa başlıklarını ve şema işaretlemesini optimize et.",
+      "Masaüstü deneyimini (sadece %5 trafik ama olası yüksek değerli kullanıcı) hızlandır: AMP/önbellek, sticky başvuru butonu ve PDF indirme ikonlarını test et."
     ],
     "model": "nvidia/nemotron-3-ultra-550b-a55b"
   },
   "snapshot": {
     "total_events_analyzed": 1000,
     "event_counts": {
-      "PAGEVIEW": 456,
-      "JOB_VIEW": 315,
-      "APPLY_CLICK": 151,
-      "PDF_DOWNLOAD": 78
+      "PAGEVIEW": 402,
+      "JOB_VIEW": 364,
+      "APPLY_CLICK": 186,
+      "PDF_DOWNLOAD": 48
     },
     "last_24h_counts": {
-      "PAGEVIEW": 233,
-      "JOB_VIEW": 205,
-      "APPLY_CLICK": 110,
-      "PDF_DOWNLOAD": 34
+      "PAGEVIEW": 390,
+      "JOB_VIEW": 357,
+      "APPLY_CLICK": 184,
+      "PDF_DOWNLOAD": 48
     },
     "top_referrers": [
       [
         "Doğrudan (Direct)",
-        688
-      ],
-      [
-        "Google Arama",
-        179
+        692
       ],
       [
         "Instagram",
-        127
+        209
+      ],
+      [
+        "Google Arama",
+        67
       ],
       [
         "Facebook",
-        4
+        28
+      ],
+      [
+        "l.threads.com",
+        2
       ],
       [
         "Telegram Kanalı",
@@ -52,23 +56,23 @@
     "device_breakdown": [
       [
         "Mobil (Android)",
-        362
+        423
       ],
       [
         "Mobil (iOS)",
-        347
-      ],
-      [
-        "Masaüstü",
-        147
+        310
       ],
       [
         "Instagram Uygulama İçi",
-        141
+        212
+      ],
+      [
+        "Masaüstü",
+        53
       ],
       [
         "Diğer",
-        3
+        2
       ]
     ],
     "top_jobs": [
@@ -78,31 +82,31 @@
       ],
       [
         "MİLLİ SAVUNMA BAKANLIĞI - KARA KUVVETLERİ KOMUTANLIĞI 2026 YILI (2026/5 DÖNEM) UZMAN ERBAŞ TEMİNİ",
-        96
+        114
+      ],
+      [
+        "Nükleer Düzenleme Kurumu Personel Alımı Sınav İlanı 31.12.2026",
+        75
+      ],
+      [
+        "Antalya Belek Üniversitesi Rektörlüğü Öğretim Üyesi Alım İlanı",
+        67
+      ],
+      [
+        "TİKA Türk İşbirliği ve Koordinasyon Ajansı Sözleşmeli Alan Uzmanı Alım İlanı 23.12.2026",
+        63
       ],
       [
         "Kariyer Kapısı (isealimkariyerkapisi.cbiko.gov.tr) Adım Adım Başvuru Rehberi — Kamu Personel Rehberi",
-        35
-      ],
-      [
-        "Antalya Gündoğmuş Belediyesi Memur Alım İlanı 05.01.2027",
-        33
-      ],
-      [
-        "Milli Eğitim Bakanlığı Ortaöğretim Genel Müdürlüğünden",
-        31
+        22
       ],
       [
         "Bursa Büyükşehir Belediyesi Zabıta Memuru Alım İlanı 08.01.2027",
-        29
+        22
       ],
       [
-        "Kültür ve Turizm Bakanlığı Sözleşmeli Restoratör Alım İlanı 30.12.2026",
-        26
-      ],
-      [
-        "Antalya Akseki Belediyesi Memur Alım İlanı 25.12.2026",
-        19
+        "Antalya Gündoğmuş Belediyesi Memur Alım İlanı 05.01.2027",
+        17
       ]
     ],
     "top_categories": [
@@ -111,36 +115,36 @@
         326
       ],
       [
-        "Belediye Başkanlıkları",
-        157
-      ],
-      [
         "Sözleşmeli Personel",
-        128
-      ],
-      [
-        "Kamu Personeli / Diğer",
-        112
+        143
       ],
       [
         "Askeri & Emniyet Personeli",
-        96
+        114
       ],
       [
-        "İstihdam Rehberi",
-        79
+        "Belediye Başkanlıkları",
+        105
+      ],
+      [
+        "Kamu Personel Alımı",
+        80
+      ],
+      [
+        "Akademik Kadrolar",
+        76
       ]
     ],
     "top_searches": [],
     "jobs_meta": {
-      "total_jobs": 196,
-      "total_archive_jobs": 276,
-      "total_quota": 11691,
-      "generated_at": "2026-12-11T15:07:59.964338+00:00"
+      "total_jobs": 171,
+      "total_archive_jobs": 244,
+      "total_quota": 11659,
+      "generated_at": "2026-12-11T23:51:40.433666+00:00"
     },
     "news_meta": {
-      "total_approved_news": 17,
-      "generated_at": "2026-12-11T15:11:34.250947+00:00"
+      "total_approved_news": 19,
+      "generated_at": "2026-12-11T23:53:02.546315+00:00"
     }
   }
 }

@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-11T15:12:04.016281+00:00",
-  "generated_at_tr": "11.12.2026 18:12 TSİ",
+  "generated_at": "2026-12-11T23:53:17.137986+00:00",
+  "generated_at_tr": "12.12.2026 02:53 TSİ",
   "schedule": "Günde 3 kez otomatik (09:17 / 14:17 / 19:17 TSİ — GitHub Actions)",
   "agents": [
     {
@@ -9,10 +9,10 @@
       "module": "ArticleFetcherAgent",
       "role": "Resmi kurumlardan tam metin çekimi ve mükerrer kayıt eleme",
       "status": "active",
-      "last_run": "2026-12-11T15:08:06.942136+00:00",
+      "last_run": "2026-12-11T23:51:47.873689+00:00",
       "metrics": {
-        "Taranan Ham Bülten": 18,
-        "Benzersiz Kaynak": 18,
+        "Taranan Ham Bülten": 19,
+        "Benzersiz Kaynak": 19,
         "Elenen Mükerrer": 0
       }
     },
@@ -23,10 +23,10 @@
       "role": "NVIDIA Nemotron-3-Ultra-550B ile özgün Türkçe haber üretimi",
       "status": "active",
       "model": "nvidia/nemotron-3-ultra-550b-a55b",
-      "last_run": "2026-12-11T15:11:34.250947+00:00",
+      "last_run": "2026-12-11T23:53:02.546315+00:00",
       "metrics": {
-        "Üretilen Makale": 17,
-        "Ort. Kelime": 351,
+        "Üretilen Makale": 19,
+        "Ort. Kelime": 350,
         "Min / Max Kelime": "261 / 547"
       }
     },
@@ -36,11 +36,11 @@
       "module": "VisualCuratorAgent",
       "role": "Stok kütüphanesi + blur/karartma ile 1200x675 WebP dergi kapağı üretimi",
       "status": "active",
-      "last_run": "2026-12-11T15:11:34.250947+00:00",
+      "last_run": "2026-12-11T23:53:02.546315+00:00",
       "metrics": {
-        "WebP Kapak": 78,
+        "WebP Kapak": 81,
         "Stok Havuzu": 16,
-        "Ort. Boyut": "38.6 KB"
+        "Ort. Boyut": "38.8 KB"
       }
     },
     {
@@ -49,11 +49,11 @@
       "module": "QualityGateAgent",
       "role": "Kelime, kesik metin ([...]), encoding ve görsel yayın denetimi",
       "status": "active",
-      "last_run": "2026-12-11T15:11:34.250947+00:00",
+      "last_run": "2026-12-11T23:53:02.546315+00:00",
       "metrics": {
-        "Onaylanan": 17,
-        "Reddedilen": 1,
-        "Onay Oranı": "%94.4"
+        "Onaylanan": 19,
+        "Reddedilen": 0,
+        "Onay Oranı": "%100.0"
       }
     },
     {
@@ -62,15 +62,31 @@
       "module": "SSGBuilder + PatronAIBriefing",
       "role": "Statik HTML derleme, temiz sitemap ve NVIDIA yönetici brifingi",
       "status": "active",
-      "last_run": "2026-12-11T15:12:03.952159+00:00",
+      "last_run": "2026-12-11T23:53:17.096610+00:00",
       "metrics": {
-        "Statik Sayfa": 96,
-        "Aktif İlan": 196,
+        "Statik Sayfa": 95,
+        "Aktif İlan": 171,
         "Brifing": "Nemotron-550B"
       }
     }
   ],
   "recent_outputs": [
+    {
+      "headline": "GİB sözleşmeli personel sınav yerleri ve taban puanları açıklandı",
+      "institution": "Hazine ve Maliye Bakanlığı",
+      "slug": "gib-sozlesmeli-personel-sinav-yerleri-ve-taban-puanlari-aciklandi",
+      "word_count": 386,
+      "generated_by": "nvidia_nemotron_550b_agent",
+      "publish_date": "11 Aralık 2026"
+    },
+    {
+      "headline": "Yurt Dışı Görevli Öğretmen Seçme Sınavı Başvuru Kilavuzu Yayımlandı",
+      "institution": "T.C. Millî Eğitim Bakanlığı",
+      "slug": "yurt-disi-gorevli-ogretmen-secme-sinavi-basvuru-kilavuzu-yayimlandi",
+      "word_count": 325,
+      "generated_by": "nvidia_nemotron_550b_agent",
+      "publish_date": "11 Aralık 2026"
+    },
     {
       "headline": "Sayıştay denetçilerine görev tahsisli konut yolu açıldı",
       "institution": "Resmi Gazete",
@@ -84,6 +100,14 @@
       "institution": "Kamu Gündemi",
       "slug": "ogretmenler-mazerete-bagli-yer-degistirme-takvimi-ve-sartlari-aciklandi",
       "word_count": 484,
+      "generated_by": "nvidia_nemotron_550b_agent",
+      "publish_date": "11 Aralık 2026"
+    },
+    {
+      "headline": "Öğretmenler 2027 Yarıyıl Tatili Mazeretli Yer Değiştirme Başvuruları 21 Aralık'ta Başlıyor",
+      "institution": "T.C. Millî Eğitim Bakanlığı",
+      "slug": "ogretmenler-2027-yariyil-tatili-mazeretli-yer-degistirme-basvurulari-21",
+      "word_count": 292,
       "generated_by": "nvidia_nemotron_550b_agent",
       "publish_date": "11 Aralık 2026"
     },
@@ -152,10 +176,10 @@
       "publish_date": "10 Aralık 2026"
     },
     {
-      "headline": "Koruma altındaki gençlere 3.708 kadroya kamu kapısı açılıyor",
+      "headline": "Koruma altındaki gençlere 3 bin 708 kadroya kamu kapısı açılıyor",
       "institution": "Kamu Gündemi",
-      "slug": "koruma-altindaki-genclere-3-708-kadroya-kamu-kapisi-aciliyor",
-      "word_count": 314,
+      "slug": "koruma-altindaki-genclere-3-bin-708-kadroya-kamu-kapisi-aciliyor",
+      "word_count": 389,
       "generated_by": "nvidia_nemotron_550b_agent",
       "publish_date": "09 Aralık 2026"
     },
@@ -198,14 +222,6 @@
       "word_count": 287,
       "generated_by": "nvidia_nemotron_550b_agent",
       "publish_date": "09 Aralık 2026"
-    },
-    {
-      "headline": "Danıştay: EYT talep edilmeden resen emeklilik yapılamaz Danıştay, EYT gerekçesiyle sözleşmesi feshedilen…",
-      "institution": "Sosyal Güvenlik Kurumu",
-      "slug": "danistay-eyt-talep-edilmeden-resen-emeklilik-yapilamaz-danistay-eyt",
-      "word_count": 386,
-      "generated_by": "structured_source_agent",
-      "publish_date": "08 Aralık 2026"
     }
   ]
 }
