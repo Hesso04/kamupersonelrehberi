@@ -1351,6 +1351,7 @@
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <a href="/kariyer-robotu/?preview=patron" target="_blank" rel="noopener noreferrer" onclick="try{localStorage.setItem('kpr_patron_preview_exp',String(Date.now()+12*3600*1000));}catch(e){}" class="btn-outline btn-sm">Yönetici Önizlemesi ↗</a>
+            <a href="/kariyer-robotu/?preview=patron&preview_paywall=1" target="_blank" rel="noopener noreferrer" onclick="try{localStorage.setItem('kpr_patron_preview_exp',String(Date.now()+12*3600*1000));}catch(e){}" class="btn-outline btn-sm">👁️ Pro Blur Önizle ↗</a>
             <a href="https://console.firebase.google.com/project/kamurehberiniz/authentication/providers" target="_blank" rel="noopener noreferrer" class="btn-outline btn-sm">Firebase Auth ↗</a>
           </div>
         </div>
@@ -3607,8 +3608,12 @@
         } else {
           const sb = rd.score_band_distribution || {};
           const topC = (rd.top_cert_codes || []).slice(0, 4).map(x => `${x[0]} (${x[1]})`).join(', ') || '-';
+          const pdfLine = (rd.pdf_verified_open_jobs !== undefined && rd.non_academic_open_jobs !== undefined)
+            ? `<div><strong>PDF Kadro Doğrulama Kapsamı:</strong> <span class="mono">${rd.pdf_verified_open_jobs}/${rd.non_academic_open_jobs}</span> akademik-dışı açık ilan (%${rd.pdf_verified_coverage_pct || 0})</div>`
+            : '';
           radarBox.innerHTML =
             `<div><strong>Açık İlan / Kontenjan:</strong> ${rd.total_open_jobs} ilan • ${Number(rd.total_open_quotas || 0).toLocaleString('tr-TR')} kadro</div>` +
+            pdfLine +
             `<div><strong>Puan Bantları:</strong> KPSS'siz: ${sb.KPSS_SIZ || 0} | 60-69: ${sb['60_69'] || 0} | 70-79: ${sb['70_79'] || 0} | 80+: ${sb['80_PLUS'] || 0}</div>` +
             `<div><strong>İlanlarda Aranan Kodlar:</strong> <span class="mono">${esc(topC)}</span></div>`;
         }
@@ -3748,6 +3753,13 @@
       const box = document.getElementById('rb-member-detail');
       if (!m || !box) return;
       box.style.display = 'block';
+      const pj = (m.profile_json && typeof m.profile_json === 'object') ? m.profile_json : {};
+      const nc = (pj.notification_channels && typeof pj.notification_channels === 'object') ? pj.notification_channels : {};
+      const chBadges = [
+        `Telegram: ${nc.telegram_enabled ? ('Açık (' + esc(nc.telegram_chat_id || m.telegram_chat_id || '-') + ')') : 'Kapalı'}`,
+        `E-posta: ${nc.email_enabled ? ('Açık (' + esc(nc.email_address || m.email || '-') + ')') : 'Kapalı'}`,
+        `Tarayıcı: ${nc.web_push_enabled ? 'Açık' : 'Kapalı'}`
+      ].join(' • ');
       box.innerHTML = `
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
           <strong style="color:var(--text);font-size:13px;">Üye Detayı: ${esc(m.full_name || m.email)}</strong>
@@ -3756,6 +3768,7 @@
         <div><strong>Firebase UID:</strong> <span class="mono">${esc(m.firebase_uid)}</span></div>
         <div><strong>E-posta / KVKK:</strong> ${esc(m.email)} • ${m.consent_accepted_at ? ('KVKK Onay: ' + new Date(m.consent_accepted_at).toLocaleString('tr-TR')) : 'KVKK Onay Yok'}</div>
         <div><strong>Abonelik / Kota:</strong> <span class="mono">${esc((m.plan_tier || 'free').toUpperCase())}</span> • AI Kullanım: ${m.ai_chat_used || 0}/${m.ai_chat_quota || 15} • Ref: <span class="mono">${esc(m.referral_code || '-')}</span></div>
+        <div><strong>Bildirim Kanalları:</strong> ${chBadges}</div>
         <div><strong>ÖSYM Bölüm / Sertifika:</strong> <span class="mono">${esc((m.dept_osym_codes || []).join(', ') || '-')}</span> | <span class="mono">${esc((m.cert_osym_codes || []).join(', ') || '-')}</span></div>
         <div><strong>KPSS / Tarih:</strong> <span class="mono">${esc(JSON.stringify(m.kpss_scores || {}))}</span> • ${esc(m.kpss_exam_date || '-')}</div>
         ${m.is_blocked ? `<div style="color:var(--err);margin-top:4px;"><strong>Engel Nedeni:</strong> ${esc(m.block_reason || 'Belirtilmedi')}</div>` : ''}

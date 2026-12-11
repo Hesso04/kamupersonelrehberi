@@ -348,18 +348,14 @@ def resolve_notification_channels(member_row: Dict[str, Any], profile: Dict[str,
 
 
 def is_pdf_verified_match(match: Dict[str, Any], raw_job: Optional[Dict[str, Any]] = None) -> bool:
+    """Sıkı v4.0 Sıfır-Yanılgı kuralı: yalnızca yapısal PDF/belge ayrıştırması doğrulanmış ilanlar."""
     job = raw_job or {}
     req_v2 = job.get("req_v2") if isinstance(job.get("req_v2"), dict) else {}
-    if match.get("pdf_verified") or job.get("pdf_verified") or req_v2.get("pdf_verified"):
-        return True
-    if job.get("pdf_parsed") or job.get("pdf_positions") or match.get("pdf_positions"):
-        return True
-    if match.get("has_pdf") or job.get("has_pdf") or bool(match.get("pdf_url") or job.get("pdf_url")):
-        return True
-    src = str(match.get("source_url") or job.get("source_url") or "").strip().lower()
-    if src.endswith(".pdf") and (match.get("confidence") == "high" or req_v2.get("confidence") == "high"):
-        return True
-    return False
+    verified = bool(match.get("pdf_verified") or job.get("pdf_verified") or req_v2.get("pdf_verified"))
+    if not verified:
+        return False
+    positions = match.get("all_positions") or req_v2.get("positions") or []
+    return len(positions) > 0
 
 
 def detect_member_alerts(
@@ -607,6 +603,80 @@ def _get_telegram_bot_token() -> str:
     return (os.getenv("TELEGRAM_BOT_TOKEN") or get_system_setting("TELEGRAM_BOT_TOKEN") or "").strip()
 
 
+def _get_email_provider_config() -> Dict[str, str]:
+    resend_key = (os.getenv("RESEND_API_KEY") or get_system_setting("RESEND_API_KEY") or "").strip()
+    if resend_key:
+        return {
+            "provider": "resend",
+            "api_key": resend_key,
+            "from_addr": (os.getenv("EMAIL_FROM") or os.getenv("SMTP_FROM") or "Kamu Personel Rehberi <bildirim@kamupersonelrehberiniz.me>").strip(),
+        }
+    smtp_host = (os.getenv("SMTP_HOST") or get_system_setting("SMTP_HOST") or "").strip()
+    smtp_user = (os.getenv("SMTP_USER") or get_system_setting("SMTP_USER") or "").strip()
+    smtp_pass = (os.getenv("SMTP_PASS") or get_system_setting("SMTP_PASS") or "").strip()
+    if smtp_host and smtp_user and smtp_pass:
+        return {
+            "provider": "smtp",
+            "host": smtp_host,
+            "port": (os.getenv("SMTP_PORT") or "587").strip(),
+            "user": smtp_user,
+            "pass": smtp_pass,
+            "from_addr": (os.getenv("SMTP_FROM") or smtp_user).strip(),
+        }
+    return {"provider": ""}
+
+
+def send_email_digest_html(to_email: str, subject: str, body_html: str, cfg: Dict[str, str]) -> bool:
+    if not to_email or "@" not in to_email or not cfg.get("provider"):
+        return False
+    email_doc = (
+        '<div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;color:#111827;line-height:1.6;">'
+        + body_html.replace("\n", "<br>")
+        + '<hr style="border:none;border-top:1px solid #e5e7eb;margin:18px 0;">'
+        + '<p style="font-size:12px;color:#6b7280;">Bu bildirim Kamu Personel Rehberi Atama Robotu tercihlerinize göre gönderilmiştir. '
+        + f'Tercihlerinizi <a href="{ROBOT_URL}">Profil Ayarları</a> bölümünden istediğiniz zaman kapatabilirsiniz.</p></div>'
+    )
+    if cfg["provider"] == "resend":
+        try:
+            resp = requests.post(
+                "https://api.resend.com/emails",
+                headers={
+                    "Authorization": f"Bearer {cfg['api_key']}",
+                    "Content-Type": "application/json",
+                },
+                json={
+                    "from": cfg["from_addr"],
+                    "to": [to_email],
+                    "subject": subject,
+                    "html": email_doc,
+                },
+                timeout=20,
+            )
+            return 200 <= resp.status_code < 300
+        except Exception as ex:
+            print(f"⚠️ Resend e-posta gönderim hatası: {_safe_err(ex, cfg.get('api_key', ''))}")
+            return False
+    if cfg["provider"] == "smtp":
+        try:
+            import smtplib
+            from email.mime.text import MIMEText
+
+            msg = MIMEText(email_doc, "html", "utf-8")
+            msg["Subject"] = subject
+            msg["From"] = cfg["from_addr"]
+            msg["To"] = to_email
+            port = int(cfg.get("port") or 587)
+            with smtplib.SMTP(cfg["host"], port, timeout=20) as srv:
+                srv.starttls()
+                srv.login(cfg["user"], cfg["pass"])
+                srv.sendmail(cfg["from_addr"], [to_email], msg.as_string())
+            return True
+        except Exception as ex:
+            print(f"⚠️ SMTP e-posta gönderim hatası: {_safe_err(ex, cfg.get('pass', ''))}")
+            return False
+    return False
+
+
 def send_telegram_html(chat_id: str, text_html: str, bot_token: str) -> bool:
     if not bot_token or not chat_id:
         return False
@@ -717,6 +787,8 @@ def run_notification_cycle(
 
     bot_token = "" if dry_run else _get_telegram_bot_token()
     bot_token_configured = bool(bot_token)
+    email_cfg = {"provider": ""} if dry_run else _get_email_provider_config()
+    email_provider_configured = bool(email_cfg.get("provider"))
 
     stats: Dict[str, Any] = {
         "date_tsi": today_iso,
@@ -725,11 +797,14 @@ def run_notification_cycle(
         "active_jobs_loaded": len(active_jobs),
         "members_scanned": len(members),
         "members_opted_in_telegram": 0,
+        "members_opted_in_email": 0,
         "members_with_alerts": 0,
         "total_new_pdf_matches": 0,
         "total_deadline_urgent": 0,
         "total_applied_expired": 0,
         "telegram_sent": 0,
+        "email_sent": 0,
+        "email_provider": email_cfg.get("provider") or "unconfigured",
         "telegram_skipped_entitlement": 0,
         "telegram_skipped_not_opted_in": 0,
         "telegram_failed": 0,
@@ -737,7 +812,7 @@ def run_notification_cycle(
 
     print(
         f"🚀 Kariyer Bildirim Motoru | tarih={today_iso} (TSİ) | dry_run={dry_run} | "
-        f"ilan={len(active_jobs)} | aktif_uye={len(members)} | paywall={paywall_enabled}"
+        f"ilan={len(active_jobs)} | aktif_uye={len(members)} | paywall={paywall_enabled} | email={stats['email_provider']}"
     )
 
     state_dirty = False
@@ -752,11 +827,16 @@ def run_notification_cycle(
         tier = get_effective_tier(member)
 
         is_tg_opted = bool(channels["telegram_enabled"] and channels["telegram_chat_id"])
+        is_email_opted = bool(channels["email_enabled"] and channels["email_address"] and "@" in channels["email_address"])
         if is_tg_opted:
             stats["members_opted_in_telegram"] += 1
+        if is_email_opted:
+            stats["members_opted_in_email"] += 1
+
+        has_any_channel = is_tg_opted or (is_email_opted and email_provider_configured)
 
         # Opt-in olmayan kullanıcıları canlı modda boşuna değerlendirme; dry-run'da teşhis için değerlendir
-        if not dry_run and not is_tg_opted:
+        if not dry_run and not has_any_channel:
             stats["telegram_skipped_not_opted_in"] += 1
             continue
 
@@ -804,28 +884,40 @@ def run_notification_cycle(
 
         if dry_run:
             tg_state = "opted_in" if is_tg_opted else "not_opted_in"
+            em_state = "opted_in" if is_email_opted else "off"
             print(
-                f"  [DRY-RUN] uid={_mask_uid(uid)} tier={tier} tg={tg_state} shortlist={len(shortlist)} -> "
+                f"  [DRY-RUN] uid={_mask_uid(uid)} tier={tier} tg={tg_state} email={em_state} shortlist={len(shortlist)} -> "
                 f"new_pdf={n_new}, urgent_3d={n_urg}, applied_expired={n_exp} (html_len={len(msg_html)})"
             )
             continue
 
-        if not bot_token_configured:
-            print("⚠️ TELEGRAM_BOT_TOKEN yapılandırılmamış; canlı Telegram gönderimi atlandı.")
-            stats["telegram_failed"] += 1
-            break
+        delivered_any = False
+        if is_tg_opted:
+            if not bot_token_configured:
+                print("⚠️ TELEGRAM_BOT_TOKEN yapılandırılmamış; canlı Telegram gönderimi atlandı.")
+                stats["telegram_failed"] += 1
+            else:
+                ok_tg = send_telegram_html(channels["telegram_chat_id"], msg_html, bot_token)
+                if ok_tg:
+                    delivered_any = True
+                    stats["telegram_sent"] += 1
+                    print(
+                        f"  ✅ Telegram gönderildi uid={_mask_uid(uid)} -> new_pdf={n_new}, urgent_3d={n_urg}, applied_expired={n_exp}"
+                    )
+                else:
+                    stats["telegram_failed"] += 1
+                    print(f"  ⚠️ Telegram gönderilemedi uid={_mask_uid(uid)}")
 
-        ok = send_telegram_html(channels["telegram_chat_id"], msg_html, bot_token)
-        if ok:
+        if is_email_opted and email_provider_configured:
+            subj = f"Kamu Atama Robotu Uyarısı ({today_tsi.strftime('%d.%m.%Y')}): {total_for_user} Güncelleme"
+            if send_email_digest_html(channels["email_address"], subj, msg_html, email_cfg):
+                delivered_any = True
+                stats["email_sent"] += 1
+                print(f"  ✅ E-posta gönderildi uid={_mask_uid(uid)} ({email_cfg['provider']})")
+
+        if delivered_any:
             mark_alerts_sent(state, uid, all_user_alerts, today_iso)
             state_dirty = True
-            stats["telegram_sent"] += 1
-            print(
-                f"  ✅ Gönderildi uid={_mask_uid(uid)} -> new_pdf={n_new}, urgent_3d={n_urg}, applied_expired={n_exp}"
-            )
-        else:
-            stats["telegram_failed"] += 1
-            print(f"  ⚠️ Gönderilemedi uid={_mask_uid(uid)}")
 
     if not dry_run and state_dirty:
         save_alert_state(state_file, state, today_tsi)
@@ -834,7 +926,7 @@ def run_notification_cycle(
     print(
         f"✅ Özet | taranan_uye={stats['members_scanned']} | uyarili_uye={stats['members_with_alerts']} | "
         f"yeni_pdf={stats['total_new_pdf_matches']} | acil_3g={stats['total_deadline_urgent']} | "
-        f"suresi_dolan_basvuru={stats['total_applied_expired']} | telegram_gonderilen={stats['telegram_sent']}"
+        f"suresi_dolan_basvuru={stats['total_applied_expired']} | telegram_gonderilen={stats['telegram_sent']} | email_gonderilen={stats['email_sent']}"
     )
     return stats
 

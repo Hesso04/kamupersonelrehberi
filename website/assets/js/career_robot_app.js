@@ -15,8 +15,9 @@
   const SCENARIOS_LS_KEY = "kpr_career_scenarios_v1";
   const NOTIF_READ_LS_KEY = "kpr_career_notif_read_v1";
   const MAX_SHORTLIST = 30;
-  const MAX_SCENARIOS = 3;
+  const MAX_SCENARIOS_HARD = 20;
   const PAGE_SIZE = 24;
+  const BROWSER_NOTIF_SESSION_KEY = "kpr_browser_notif_fired_v1";
 
   const FALLBACK_OSYM_EVENT = {
     id: "kpss-2026-2",
@@ -604,15 +605,26 @@
     }
   }
 
+  function getScenarioLimit() {
+    const pwCtx = getUiPaywallContext();
+    if (pwCtx.ent && typeof pwCtx.ent.getFeatureLimits === "function") {
+      const lim = pwCtx.ent.getFeatureLimits(pwCtx.member, pwCtx.flag);
+      if (lim && typeof lim.savedScenarios === "number" && lim.savedScenarios > 0) {
+        return Math.min(MAX_SCENARIOS_HARD, lim.savedScenarios);
+      }
+    }
+    return MAX_SCENARIOS_HARD;
+  }
+
   function saveLocalScenarios() {
-    try { localStorage.setItem(SCENARIOS_LS_KEY, JSON.stringify(STATE.savedScenarios.slice(0, MAX_SCENARIOS))); } catch (_) {}
+    try { localStorage.setItem(SCENARIOS_LS_KEY, JSON.stringify(STATE.savedScenarios.slice(0, MAX_SCENARIOS_HARD))); } catch (_) {}
   }
 
   function loadLocalScenarios() {
     try {
       const raw = localStorage.getItem(SCENARIOS_LS_KEY);
       const arr = raw ? JSON.parse(raw) : [];
-      STATE.savedScenarios = Array.isArray(arr) ? arr.filter((x) => x && x.id && x.profile).slice(0, MAX_SCENARIOS) : [];
+      STATE.savedScenarios = Array.isArray(arr) ? arr.filter((x) => x && x.id && x.profile).slice(0, MAX_SCENARIOS_HARD) : [];
     } catch (_) {
       STATE.savedScenarios = [];
     }
@@ -1728,14 +1740,14 @@
           `</div>` +
           `<div class="notif-channels-stack">` +
             `<div class="notif-channel-card">` +
-              `<label class="checkbox-row checkbox-row-plain"><input type="checkbox" id="wiz-nc-email-en" ${nc.email_enabled ? "checked" : ""} onchange="onNotifChannelToggle('wiz')"><span><strong>E-posta bildirimi</strong> — Yeni PDF-doğrulanmış ilanlar &amp; son gün özeti</span></label>` +
+              `<label class="checkbox-row checkbox-row-plain"><input type="checkbox" id="wiz-nc-email-en" ${nc.email_enabled ? "checked" : ""} onchange="onNotifChannelToggle('wiz')"><span><strong>E-posta özeti</strong> — Tercihin kaydedilir (otomatik e-posta servisi aktif olduğunda iletilir)</span></label>` +
               `<div class="notif-channel-extra" id="wiz-nc-email-wrap" style="display:${nc.email_enabled ? "block" : "none"};">` +
                 `<label for="wiz-nc-email-addr" class="sr-only">Bildirim E-posta Adresi</label>` +
                 `<input type="email" id="wiz-nc-email-addr" class="robot-input" value="${escHtml(nc.email_address || (STATE.fbUser && STATE.fbUser.email) || "")}" placeholder="ornek@eposta.com" oninput="wizSyncCurrentStepInputs()">` +
               `</div>` +
             `</div>` +
             `<div class="notif-channel-card">` +
-              `<label class="checkbox-row checkbox-row-plain"><input type="checkbox" id="wiz-nc-tg-en" ${nc.telegram_enabled ? "checked" : ""} onchange="onNotifChannelToggle('wiz')"><span><strong>Telegram Bot anlık uyarı</strong> — Acil kadrolarda gecikmesiz uyarı</span></label>` +
+              `<label class="checkbox-row checkbox-row-plain"><input type="checkbox" id="wiz-nc-tg-en" ${nc.telegram_enabled ? "checked" : ""} onchange="onNotifChannelToggle('wiz')"><span><strong>Telegram Bot anlık uyarı (Aktif Kanal)</strong> — Yeni PDF ilanlar &amp; son 3 gün otomatik iletilir</span></label>` +
               `<div class="notif-channel-extra" id="wiz-nc-tg-wrap" style="display:${nc.telegram_enabled ? "block" : "none"};">` +
                 `<label for="wiz-nc-tg-id" class="sr-only">Telegram Chat ID</label>` +
                 `<input type="text" id="wiz-nc-tg-id" class="robot-input" value="${escHtml(nc.telegram_chat_id || "")}" placeholder="Chat ID (örn: 123456789)" oninput="wizSyncCurrentStepInputs()">` +
@@ -1743,7 +1755,7 @@
               `</div>` +
             `</div>` +
             `<div class="notif-channel-card">` +
-              `<label class="checkbox-row checkbox-row-plain"><input type="checkbox" id="wiz-nc-push-en" ${nc.web_push_enabled ? "checked" : ""} onchange="handleWebPushToggle(this, 'wiz')"><span><strong>Tarayıcı bildirimi (Web Push)</strong> — Son başvuru hatırlatması</span></label>` +
+              `<label class="checkbox-row checkbox-row-plain"><input type="checkbox" id="wiz-nc-push-en" ${nc.web_push_enabled ? "checked" : ""} onchange="handleWebPushToggle(this, 'wiz')"><span><strong>Tarayıcı bildirimi</strong> — Site açıkken acil son gün &amp; yeni ilan masaüstü uyarısı</span></label>` +
             `</div>` +
           `</div>` +
           `<div class="field-mini-kicker" style="margin-top:10px;margin-bottom:6px;">HANGİ DURUMLARDA BİLDİRİM ALAYIM?</div>` +
@@ -2070,8 +2082,9 @@
           ).join("") +
         `</optgroup>`
       : "";
+    const scLimit = getScenarioLimit();
     const manageOpt = STATE.savedScenarios.length
-      ? `<option value="__manage_scenarios__">🗑 Kayıtlı Senaryoları Yönet (${STATE.savedScenarios.length}/${MAX_SCENARIOS})</option>`
+      ? `<option value="__manage_scenarios__">🗑 Kayıtlı Senaryoları Yönet (${STATE.savedScenarios.length}/${scLimit})</option>`
       : "";
     sel.innerHTML =
       `<option value="">Senaryolarım</option>` +
@@ -2092,8 +2105,15 @@
   }
 
   function saveCurrentScenario() {
-    if (STATE.savedScenarios.length >= MAX_SCENARIOS) {
-      openManageScenariosPopover("En fazla 3 senaryo saklayabilirsiniz. Yeni eklemek için mevcutlardan birini silin:");
+    const pwCtx = getUiPaywallContext();
+    const scLimit = getScenarioLimit();
+    if (STATE.savedScenarios.length >= scLimit) {
+      if (pwCtx.paywallActive && scLimit < 5) {
+        showToast(`Ücretsiz planda en fazla ${scLimit} senaryo saklanabilir. Pro ile 5, VIP ile 20 senaryo açılır.`);
+        openProUpgradeModal("saved_scenarios");
+        return;
+      }
+      openManageScenariosPopover(`Mevcut planınızda en fazla ${scLimit} senaryo saklayabilirsiniz. Yeni eklemek için mevcutlardan birini silin:`);
       return;
     }
     const defName = buildScenarioShortLabel(STATE.profile);
@@ -2108,7 +2128,7 @@
     });
     saveLocalScenarios();
     renderScenarioSelect();
-    showToast(`"${name.trim().slice(0, 36)}" senaryosu kaydedildi (${STATE.savedScenarios.length}/${MAX_SCENARIOS}) ✓`);
+    showToast(`"${name.trim().slice(0, 36)}" senaryosu kaydedildi (${STATE.savedScenarios.length}/${scLimit}) ✓`);
   }
 
   function loadSavedScenario(id) {
@@ -2140,8 +2160,9 @@
     const body = document.getElementById("osym-pop-body");
     const foot = document.getElementById("osym-pop-foot");
     if (!body) return;
+    const scLimit = getScenarioLimit();
     if (kicker) kicker.textContent = "KAYITLI SENARYOLARIM";
-    if (title) title.textContent = `Senaryo Yöneticisi (${STATE.savedScenarios.length}/${MAX_SCENARIOS})`;
+    if (title) title.textContent = `Senaryo Yöneticisi (${STATE.savedScenarios.length}/${scLimit})`;
     body.innerHTML =
       (introMsg ? `<p style="margin:0 0 10px;font-size:13px;color:var(--ms-warn-fg);">${escHtml(introMsg)}</p>` : "") +
       (STATE.savedScenarios.length
@@ -2160,7 +2181,7 @@
         : `<p style="margin:0;font-size:13px;color:var(--text-secondary);">Henüz kayıtlı senaryonuz yok.</p>`);
     if (foot) {
       foot.innerHTML =
-        (STATE.savedScenarios.length < MAX_SCENARIOS
+        (STATE.savedScenarios.length < scLimit
           ? `<button type="button" class="btn-robot-secondary" onclick="closeModal('osym-popover');saveCurrentScenario()">+ Mevcut Profili Kaydet</button>`
           : "") +
         `<button type="button" class="btn-robot-primary" onclick="closeModal('osym-popover')">Kapat</button>`;
@@ -2853,6 +2874,28 @@
     return list;
   }
 
+  function maybeFireBrowserNotification(items, nc) {
+    try {
+      if (!nc || !nc.web_push_enabled) return;
+      if (typeof root.Notification === "undefined" || root.Notification.permission !== "granted") return;
+      const topUnread = (items || []).find((n) => !n.read && (n.kind === "urgent_3d" || n.kind === "new_verified" || n.kind === "applied_expired"));
+      if (!topUnread) return;
+      const sig = String(topUnread.id || "");
+      if (!sig) return;
+      if (sessionStorage.getItem(BROWSER_NOTIF_SESSION_KEY) === sig) return;
+      sessionStorage.setItem(BROWSER_NOTIF_SESSION_KEY, sig);
+      const n = new root.Notification(`Kamu Atama Robotu • ${topUnread.badge || "Uyarı"}`, {
+        body: `${topUnread.title} — ${topUnread.desc}`,
+        icon: "/assets/img/apple-touch-icon.png",
+        tag: sig
+      });
+      n.onclick = function () {
+        try { root.focus(); } catch (_) {}
+        n.close();
+      };
+    } catch (_) {}
+  }
+
   function renderNotificationCenter() {
     const items = buildNotifications();
     STATE.lastNotifications = items;
@@ -2867,6 +2910,7 @@
     const drawer = document.getElementById("notif-drawer");
     if (!drawer) return;
     const nc = ensureProfileNotificationChannels(STATE.profile, (STATE.fbUser && STATE.fbUser.email) || "");
+    maybeFireBrowserNotification(items, nc);
 
     const itemsHtml = items.length
       ? items.map((n, idx) =>
@@ -4675,7 +4719,9 @@
       }
     }
 
-    if (STATE.fbUser && root.KPRFirebase && STATE.flag.paywall_enabled) {
+    if (pwCtx.previewMode) {
+      incGuestAiUsed();
+    } else if (STATE.fbUser && root.KPRFirebase && STATE.flag.paywall_enabled) {
       const qRes = await root.KPRFirebase.consumeAiQuota(STATE.fbUser, { paywall_enabled: true });
       if (!qRes.allowed) {
         if (qRes.blocked) {

@@ -723,6 +723,8 @@ def _ground_position_row(raw_pos: Dict[str, Any], idx: int) -> Optional[Dict[str
     edu = _normalize_edu(raw_pos.get("education_level"))
     min_kpss = _coerce_kpss(raw_pos.get("min_kpss"))
     score_type = _normalize_score_type(raw_pos.get("score_type"), edu, min_kpss)
+    if edu == "karma" and score_type in ("P3", "P93", "P94"):
+        edu = {"P3": "lisans", "P93": "onlisans", "P94": "ortaogretim"}[score_type]
     if score_type == "KPSS_SIZ":
         min_kpss = None
 
@@ -811,6 +813,8 @@ def _ground_position_row(raw_pos: Dict[str, Any], idx: int) -> Optional[Dict[str
         osym_codes = specific_codes
     elif gen_code and not departments:
         osym_codes = [gen_code]
+    else:
+        osym_codes = []
 
     # Sertifika kodlarını ve notlarını doğrula + zenginleştir
     cert_notes: List[str] = []
@@ -1036,41 +1040,32 @@ def build_verified_qual_text(entry: Dict[str, Any]) -> str:
 def _select_target_jobs(only_ids: Optional[List[int]] = None) -> List[Dict[str, Any]]:
     """
     Açık / yakında başlayan tüm akademik-dışı ilanları (veya belirli ID listesini)
-    mevcut jobs.json + veritabanından seçer.
+    doğrudan veritabanından seçer (yeni kazınan ilanlarda 0 tur gecikme!).
     """
-    jobs_json_path = ROOT_DIR / "website" / "data" / "jobs.json"
-    candidate_ids: List[int] = []
-
-    if only_ids:
-        candidate_ids = list(dict.fromkeys(only_ids))
-    elif jobs_json_path.exists():
-        try:
-            jd = json.loads(jobs_json_path.read_text(encoding="utf-8"))
-            for j in jd.get("jobs", []):
-                if j.get("is_cancellation") or j.get("status") == "SÜRESİ DOLDU":
-                    continue
-                rv = j.get("req_v2") or {}
-                if rv.get("track") == "AKADEMIK_YOK" or j.get("category_slug") == "akademik":
-                    continue
-                if rv.get("is_non_recruitment"):
-                    continue
-                if j.get("id"):
-                    candidate_ids.append(int(j["id"]))
-        except Exception:
-            pass
+    _ACAD_RE = re.compile(
+        r"\b(ogretim\s+uyesi|ogretim\s+gorevlisi|arastirma\s+gorevlisi|profesor|docent|dr\.\s*ogretim|akademik\s+personel|akademik\s+kadro)\b",
+        re.IGNORECASE,
+    )
+    _CANC_RE = re.compile(r"\b(iptal|duzeltme\s+ilani)\b", re.IGNORECASE)
 
     results: List[Dict[str, Any]] = []
     with get_db() as db:
-        if candidate_ids:
-            db_rows = db.query(JobAnnouncement).filter(JobAnnouncement.id.in_(candidate_ids)).all()
+        if only_ids:
+            uniq_ids = list(dict.fromkeys(only_ids))
+            db_rows = db.query(JobAnnouncement).filter(JobAnnouncement.id.in_(uniq_ids)).all()
             by_id = {r.id: r for r in db_rows}
-            ordered = [by_id[i] for i in candidate_ids if i in by_id]
+            ordered = [by_id[i] for i in uniq_ids if i in by_id]
         else:
             today_tsi = (datetime.now(timezone.utc) + timedelta(hours=3)).date()
-            ordered = [
-                r for r in db.query(JobAnnouncement).order_by(JobAnnouncement.id.desc()).all()
-                if not r.application_end_date or r.application_end_date.date() >= today_tsi
-            ]
+            all_rows = db.query(JobAnnouncement).order_by(JobAnnouncement.id.desc()).all()
+            ordered = []
+            for r in all_rows:
+                if r.application_end_date and r.application_end_date.date() < today_tsi:
+                    continue
+                blob_norm = normalize_tr(f"{r.title or ''} {r.position or ''} {r.institution or ''}")
+                if _ACAD_RE.search(blob_norm) or _CANC_RE.search(blob_norm):
+                    continue
+                ordered.append(r)
 
         for r in ordered:
             results.append({

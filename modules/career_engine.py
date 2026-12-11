@@ -1912,7 +1912,7 @@ def _evaluate_position_rows(
         elif row_edu == "doktora":
             edu_ok = (eff_edu == "lisans") and (acad_level in ("doktora", "docent", "profesor"))
         else:
-            if has_multi_karma_sts and row_st in SCORE_TYPE_TO_EDU:
+            if row_st in SCORE_TYPE_TO_EDU:
                 edu_ok = eff_edu == SCORE_TYPE_TO_EDU[row_st]
             else:
                 gen_c = GENERIC_EDU_CODE.get(eff_edu)
@@ -1921,13 +1921,14 @@ def _evaluate_position_rows(
                     edu_ok = True
                 elif gen_c and gen_c in row_code_set:
                     edu_ok = True
-                elif row_st in SCORE_TYPE_TO_EDU and SCORE_TYPE_TO_EDU[row_st] == eff_edu:
-                    edu_ok = True
                 elif eff_edu == "ilkogretim" and track == "ISKUR_4D_KURA":
                     edu_ok = True
 
         if not edu_ok:
-            req_edu_lbl = EDU_LABELS.get(row_edu, row_edu_raw or "Belirtilmemiş")
+            if row_edu in ("karma", "any", "") and row_st in SCORE_TYPE_TO_EDU:
+                req_edu_lbl = f"{EDU_LABELS.get(SCORE_TYPE_TO_EDU[row_st], row_st)} ({row_st})"
+            else:
+                req_edu_lbl = EDU_LABELS.get(row_edu, row_edu_raw or "Belirtilmemiş")
             usr_edu_lbl = EDU_LABELS.get(eff_edu, eff_edu)
             hard_fails.append(
                 ("education", f"Sıra {sira} ({unvan}) öğrenim düzeyi uyumsuz (gerekli: {req_edu_lbl}, sizin: {usr_edu_lbl})")
@@ -1960,7 +1961,7 @@ def _evaluate_position_rows(
             elif k_code == "MISSING" or u_score is None:
                 st_lbl = row_st if row_st in ("P3", "P93", "P94", "KPSS_A", "EKPSS") else EDU_TO_SCORE_TYPE.get(eff_edu, "P3")
                 hard_fails.append(("kpss_score", f"Sıra {sira} ({unvan}) için geçerli {st_lbl} KPSS puanı girilmemiş"))
-            elif row_st in ("P3", "P93", "P94") and row_edu not in ("karma", "any", "") and row_st != kpss_status.get("score_type"):
+            elif row_st in ("P3", "P93", "P94") and row_st != kpss_status.get("score_type"):
                 hard_fails.append(("kpss_score", f"Sıra {sira} ({unvan}) {row_st} puanı istiyor; profiliniz {kpss_status.get('score_type')}"))
             elif row_min_kpss is not None:
                 row_score_delta = _round2(u_score - row_min_kpss)
@@ -2390,7 +2391,12 @@ def _evaluate_position_rows(
     else:
         avail_edus: List[str] = []
         for p, _ in eval_pairs:
-            lbl = EDU_LABELS.get(normalize_tr(p.get("education_level") or ""), str(p.get("education_level") or ""))
+            p_edu = normalize_tr(p.get("education_level") or "")
+            p_st = str(p.get("score_type") or "").upper().strip()
+            if p_edu in ("karma", "any", "") and p_st in SCORE_TYPE_TO_EDU:
+                lbl = f"{EDU_LABELS.get(SCORE_TYPE_TO_EDU[p_st], p_st)} ({p_st})"
+            else:
+                lbl = EDU_LABELS.get(p_edu, str(p.get("education_level") or ""))
             if lbl and lbl not in avail_edus:
                 avail_edus.append(lbl)
         blocker_cat = "education"

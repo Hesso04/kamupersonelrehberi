@@ -622,7 +622,23 @@ def _apply_verified_positions_to_extracted(
     """
     req_v2 = extracted_v2["req_v2"]
     is_verified = bool(isinstance(pos_entry, dict) and pos_entry.get("pdf_verified"))
-    positions = list(pos_entry.get("positions") or []) if is_verified else []
+    raw_positions = list(pos_entry.get("positions") or []) if is_verified else []
+    _ST_EDU_MAP = {"P3": "lisans", "P93": "onlisans", "P94": "ortaogretim"}
+    positions: List[Dict[str, Any]] = []
+    for raw_p in raw_positions:
+        if not isinstance(raw_p, dict):
+            continue
+        p = dict(raw_p)
+        p_edu = str(p.get("education_level") or "").strip().lower()
+        p_st = str(p.get("score_type") or "").strip().upper()
+        if p_edu in ("karma", "any", "") and p_st in _ST_EDU_MAP:
+            p["education_level"] = _ST_EDU_MAP[p_st]
+        if not p.get("accepts_any_department") and (p.get("departments") or []):
+            p["osym_codes"] = [
+                c for c in (p.get("osym_codes") or [])
+                if str(c).strip() not in ("2001", "3001", "4001")
+            ]
+        positions.append(p)
     summary_tr = (pos_entry.get("summary_tr") or "").strip() if is_verified else ""
 
     req_v2["pdf_verified"] = is_verified
@@ -899,6 +915,9 @@ def export_data(output_paths: List[Path], extract_pdfs: bool = False) -> None:
             extracted_v2 = extract_job_requirements_v2(pre_item)
             _apply_verified_positions_to_extracted(extracted_v2, pos_entry)
             req_v2 = extracted_v2["req_v2"]
+            if req_v2.get("is_non_recruitment"):
+                skipped_hygiene += 1
+                continue
             if req_v2.get("pdf_verified"):
                 pdf_verified_count += 1
                 pdf_verified_positions_total += len(req_v2.get("positions") or [])
@@ -1242,9 +1261,22 @@ def export_daily_radar_stats(exported_jobs: List[Dict[str, Any]]) -> None:
     except Exception:
         pass
 
+    non_acad_open = [
+        j for j in open_jobs
+        if (j.get("req_v2") or {}).get("track") != "AKADEMIK_YOK"
+        and j.get("category_slug") != "akademik"
+    ]
+    pdf_verified_open = [
+        j for j in non_acad_open
+        if j.get("pdf_verified") and (j.get("positions_count") or 0) > 0
+    ]
+
     radar = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "total_open_jobs": len(open_jobs),
+        "non_academic_open_jobs": len(non_acad_open),
+        "pdf_verified_open_jobs": len(pdf_verified_open),
+        "pdf_verified_coverage_pct": round(100.0 * len(pdf_verified_open) / max(1, len(non_acad_open)), 1),
         "total_open_quotas": sum(int(j.get("total_positions") or 0) for j in open_jobs),
         "education_distribution": dict(edu_counter),
         "score_band_distribution": score_bands,

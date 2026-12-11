@@ -1,70 +1,73 @@
 {
-  "generated_at": "2026-12-11T15:08:00.906196+00:00",
-  "total_open_jobs": 196,
-  "total_open_quotas": 1893,
+  "generated_at": "2026-12-11T21:05:29.939933+00:00",
+  "total_open_jobs": 157,
+  "non_academic_open_jobs": 97,
+  "pdf_verified_open_jobs": 48,
+  "pdf_verified_coverage_pct": 49.5,
+  "total_open_quotas": 633,
   "education_distribution": {
-    "lisans": 187,
-    "onlisans": 76,
-    "ortaogretim": 40,
+    "lisans": 147,
+    "onlisans": 47,
+    "ortaogretim": 35,
     "ilkogretim": 2
   },
   "score_band_distribution": {
-    "KPSS_SIZ": 68,
-    "60_69": 14,
-    "70_79": 39,
-    "80_PLUS": 7,
-    "BELIRTILMEMIS": 68
+    "KPSS_SIZ": 64,
+    "60_69": 11,
+    "70_79": 36,
+    "80_PLUS": 6,
+    "BELIRTILMEMIS": 40
   },
   "top_dept_codes": [
     [
       "4421",
-      23
+      22
     ],
     [
       "4431",
-      23
+      22
     ],
     [
       "4409",
-      18
+      17
     ],
     [
       "4419",
-      14
-    ],
-    [
-      "4531",
       12
     ],
     [
       "4459",
-      12
-    ],
-    [
-      "4453",
       11
     ],
     [
-      "4463",
+      "4531",
       10
+    ],
+    [
+      "4453",
+      9
+    ],
+    [
+      "4463",
+      9
     ],
     [
       "4689",
-      10
+      7
     ],
     [
-      "4429",
-      7
+      "4509",
+      6
     ]
   ],
   "top_cert_codes": [
     [
       "6519",
-      29
+      26
     ],
     [
       "6551",
-      4
+      3
     ],
     [
       "6506",
@@ -77,20 +80,9 @@
     [
       "6341",
       1
-    ],
-    [
-      "6552",
-      1
     ]
   ],
   "top_quota_open_jobs": [
-    {
-      "id": 1659,
-      "institution": "İÇİŞLERİ BAKANLIĞI",
-      "title": "İÇİŞLERİ BAKANLIĞI - 1170 SÖZLEŞMELİ PERSONEL ALACAK",
-      "quota_display": "1.170 Kişi",
-      "end_date_str": "11 Aralık 2026"
-    },
     {
       "id": 1978,
       "institution": "TARIM VE ORMAN BAKANLIĞI",
@@ -118,6 +110,13 @@
       "title": "Kültür ve Turizm Bakanlığı Sözleşmeli Restoratör Alım İlanı 30.12.2026",
       "quota_display": "42 Kişi",
       "end_date_str": "30 Aralık 2026"
+    },
+    {
+      "id": 1666,
+      "institution": "UŞAK ÜNİVERSİTESİ",
+      "title": "UŞAK ÜNİVERSİTESİ - 37 ÖĞRETİM ÜYESİ ALACAK",
+      "quota_display": "37 Kişi",
+      "end_date_str": "14 Aralık 2026"
     }
   ],
   "member_aggregate": {

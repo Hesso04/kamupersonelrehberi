@@ -797,6 +797,107 @@ def test_v4_zero_hallucination_and_coaching_parity() -> None:
     all_live_jobs: List[Dict[str, Any]] = json.loads(jobs_path.read_text(encoding="utf-8"))["jobs"]
     assert len(all_live_jobs) > 100, f"Canlı jobs.json yetersiz: {len(all_live_jobs)}"
 
+    # Süresi dolup canlı jobs.json'dan düşen veya SÜRESİ DOLDU işaretlenen referans ilanlar için kalıcı PDF-doğrulamalı regresyon fikstürleri
+    live_active_by_id = {
+        j.get("id"): j for j in all_live_jobs
+        if j.get("status") != "SÜRESİ DOLDU" and not j.get("is_cancellation")
+    }
+    canonical_fixtures = [
+        {
+            "id": 1190,
+            "institution": "GAZİOSMANPAŞA BELEDİYE BAŞKANLIĞI",
+            "title": "GAZİOSMANPAŞA BELEDİYE BAŞKANLIĞI - 36 ZABITA MEMURU ALACAK",
+            "status": "BAŞVURUYA AÇIK",
+            "city": "İstanbul",
+            "application_end_date": "2026-12-11",
+            "pdf_verified": True,
+            "req_v2": {
+                "track": "KPSS_B_MERKEZI",
+                "confidence": "high",
+                "pdf_verified": True,
+                "pdf_summary": "Gaziosmanpaşa Belediyesi 36 zabıta memuru (18+5 Lisans P3>=65, 13 Ön Lisans P93>=65, B ehliyet, 30 yaş).",
+                "education_allowed": ["onlisans", "lisans"],
+                "score_by_edu": {
+                    "lisans": {"score_type": "P3", "min_score": 65, "is_kpss_free": False},
+                    "onlisans": {"score_type": "P93", "min_score": 65, "is_kpss_free": False},
+                },
+                "positions": [
+                    {
+                        "sira": 1, "unvan": "Zabıta Memuru", "adet": 18, "education_level": "lisans",
+                        "accepts_any_department": False,
+                        "departments": ["Kamu Yönetimi", "Yerel Yönetimler", "İşletme", "Siyaset Bilimi ve Kamu Yönetimi"],
+                        "osym_codes": ["4459", "4469", "4431"], "score_type": "P3", "min_kpss": 65,
+                        "cert_codes": ["6519"], "cert_notes": ["En az (B) sınıfı sürücü belgesi"], "max_age": 30,
+                    },
+                    {
+                        "sira": 2, "unvan": "Zabıta Memuru", "adet": 5, "education_level": "lisans",
+                        "accepts_any_department": False,
+                        "departments": ["İnşaat Mühendisliği", "Çevre Mühendisliği", "Veteriner", "Gıda Mühendisliği"],
+                        "osym_codes": ["4661", "4575", "4617", "4581"], "score_type": "P3", "min_kpss": 65,
+                        "cert_codes": ["6519"], "cert_notes": ["En az (B) sınıfı sürücü belgesi"], "max_age": 30,
+                    },
+                    {
+                        "sira": 3, "unvan": "Zabıta Memuru", "adet": 13, "education_level": "onlisans",
+                        "accepts_any_department": False,
+                        "departments": ["Mahalli İdareler", "Mahalli İdareler (Zabıta)", "Yerel Yönetimler", "Halkla İlişkiler", "Adalet", "Acil Durum ve Afet Yönetimi", "İlk ve Acil Yardım"],
+                        "osym_codes": ["3207", "3167", "3003", "3005", "3011"], "score_type": "P93", "min_kpss": 65,
+                        "cert_codes": ["6519"], "cert_notes": ["En az (B) sınıfı sürücü belgesi"], "max_age": 30,
+                    },
+                ],
+            },
+        },
+        {
+            "id": 1567,
+            "institution": "ULA BELEDİYE BAŞKANLIĞI",
+            "title": "ULA BELEDİYE BAŞKANLIĞI - 4 ZABITA MEMURU ALACAK",
+            "status": "BAŞVURUYA AÇIK",
+            "city": "Muğla",
+            "application_end_date": "2026-12-18",
+            "pdf_verified": True,
+            "req_v2": {
+                "track": "KPSS_B_MERKEZI",
+                "confidence": "high",
+                "pdf_verified": True,
+                "education_allowed": ["onlisans"],
+                "score_by_edu": {"onlisans": {"score_type": "P93", "min_score": 70, "is_kpss_free": False}},
+                "positions": [
+                    {
+                        "sira": 1, "unvan": "Zabıta Memuru", "adet": 4, "education_level": "onlisans",
+                        "accepts_any_department": True, "departments": [], "osym_codes": ["3001"],
+                        "score_type": "P93", "min_kpss": 70, "cert_codes": ["6519"], "max_age": 30,
+                    }
+                ],
+            },
+        },
+        {
+            "id": 1869,
+            "institution": "ANKARA KALKINMA AJANSI",
+            "title": "Ankara Kalkınma Ajansı Uzman Personel Alım İlanı",
+            "status": "BAŞVURUYA AÇIK",
+            "city": "Ankara",
+            "application_end_date": "2026-12-25",
+            "pdf_verified": True,
+            "req_v2": {
+                "track": "KPSS_B_4B",
+                "confidence": "high",
+                "pdf_verified": True,
+                "education_allowed": ["lisans"],
+                "score_by_edu": {"lisans": {"score_type": "P3", "min_score": 80, "is_kpss_free": False}},
+                "positions": [
+                    {
+                        "sira": 1, "unvan": "Uzman", "adet": 4, "education_level": "lisans",
+                        "accepts_any_department": False, "departments": ["İstatistik"], "osym_codes": ["4409"],
+                        "score_type": "P3", "min_kpss": 80, "yds_min_score": 70, "cert_codes": [],
+                    }
+                ],
+            },
+        },
+    ]
+    for fx in canonical_fixtures:
+        if fx["id"] not in live_active_by_id:
+            all_live_jobs = [j for j in all_live_jobs if j.get("id") != fx["id"]]
+            all_live_jobs.append(fx)
+
     v4_profiles = [
         {
             "name": "V4_RealCV_UygIngCevirmenlik_675",
@@ -1056,6 +1157,48 @@ process.stdout.write(JSON.stringify(out));
     e1869 = next((e for e in r_yds["eliminated_jobs"] if e.get("id") == 1869), None)
     assert e1869 is not None and e1869["blocker_category"] == "yds", (
         f"Girilen YDS 55 vs baraj 70 (fark 15 > 10) -> ELIMINATED (yds) olmalı: {e1869}"
+    )
+
+    # --- 5. v4.1 Puan Türü Kilidi (karma + P3/P94 sızıntı engeli) ---
+    # Ön Lisans (P93) adayı education_level="karma", score_type="P3" satırıyla ASLA eşleşmemeli!
+    if 1659 in live_by_id:
+        assert not any(m.get("id") == 1659 for m in r1["eligible_jobs"]), (
+            "ID 1659 (karma + P3 satırı) Ön Lisans P93 (3163) adayı için eligible_jobs içine sızmamalı!"
+        )
+    karma_lock_job = {
+        "id": 9991659,
+        "institution": "Test Bakanlığı",
+        "title": "Test 4/B Büro Personeli",
+        "city": "Türkiye Geneli",
+        "application_end_date": "2026-12-25",
+        "req_v2": {
+            "track": "KPSS_B_4B",
+            "confidence": "high",
+            "pdf_verified": True,
+            "education_allowed": ["ortaogretim", "onlisans", "lisans"],
+            "positions": [
+                {
+                    "sira": 1,
+                    "unvan": "Büro Personeli",
+                    "adet": 10,
+                    "education_level": "karma",
+                    "accepts_any_department": True,
+                    "departments": [],
+                    "osym_codes": [],
+                    "score_type": "P3",
+                    "min_kpss": 60,
+                    "cert_codes": [],
+                }
+            ],
+        },
+    }
+    py_kl = evaluate_profile_matches(v4_profiles[0], [karma_lock_job], [], OSYM_CODES, ref_date=REF_DATE)
+    assert len(py_kl["eligible_jobs"]) == 0 and len(py_kl["eliminated_jobs"]) == 1, (
+        f"karma+P3 satırı P93 adayını elemeli: {py_kl}"
+    )
+    assert py_kl["eliminated_jobs"][0]["blocker_category"] == "education"
+    assert "P3" in (py_kl["eliminated_jobs"][0]["primary_blocker"] or ""), (
+        f"Eleme gerekçesi Lisans (P3) belirtmeli: {py_kl['eliminated_jobs'][0]['primary_blocker']}"
     )
 
     print(

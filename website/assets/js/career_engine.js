@@ -2002,20 +2002,21 @@
       } else if (rowEdu === "doktora") {
         eduOk = (ctx.effEdu === "lisans") && (["doktora", "docent", "profesor"].indexOf(ctx.acadLevel) !== -1);
       } else {
-        if (hasMultiKarmaSts && SCORE_TYPE_TO_EDU[rowSt]) {
+        if (SCORE_TYPE_TO_EDU[rowSt]) {
           eduOk = ctx.effEdu === SCORE_TYPE_TO_EDU[rowSt];
         } else {
           var genC = GENERIC_EDU_CODE[ctx.effEdu] || null;
           var rowCodeSet = new Set((row.osym_codes || []).map(function (c) { return String(c || "").trim(); }));
           if (eduAllowed.indexOf(ctx.effEdu) !== -1) eduOk = true;
           else if (genC && rowCodeSet.has(genC)) eduOk = true;
-          else if (SCORE_TYPE_TO_EDU[rowSt] && SCORE_TYPE_TO_EDU[rowSt] === ctx.effEdu) eduOk = true;
           else if (ctx.effEdu === "ilkogretim" && track === "ISKUR_4D_KURA") eduOk = true;
         }
       }
 
       if (!eduOk) {
-        var reqEduLbl = EDU_LABELS[rowEdu] || rowEduRaw || "Belirtilmemiş";
+        var reqEduLbl = ((rowEdu === "karma" || rowEdu === "any" || rowEdu === "") && SCORE_TYPE_TO_EDU[rowSt])
+          ? ((EDU_LABELS[SCORE_TYPE_TO_EDU[rowSt]] || rowSt) + " (" + rowSt + ")")
+          : (EDU_LABELS[rowEdu] || rowEduRaw || "Belirtilmemiş");
         var usrEduLbl = EDU_LABELS[ctx.effEdu] || ctx.effEdu;
         hardFails.push(["education", "Sıra " + sira + " (" + unvan + ") öğrenim düzeyi uyumsuz (gerekli: " + reqEduLbl + ", sizin: " + usrEduLbl + ")"]);
       }
@@ -2039,7 +2040,7 @@
         } else if (kCode === "MISSING" || uScore === null) {
           var stLbl = (["P3", "P93", "P94", "KPSS_A", "EKPSS"].indexOf(rowSt) !== -1) ? rowSt : (EDU_TO_SCORE_TYPE[ctx.effEdu] || "P3");
           hardFails.push(["kpss_score", "Sıra " + sira + " (" + unvan + ") için geçerli " + stLbl + " KPSS puanı girilmemiş"]);
-        } else if ((rowSt === "P3" || rowSt === "P93" || rowSt === "P94") && rowEdu !== "karma" && rowEdu !== "any" && rowEdu !== "" && rowSt !== ctx.kpssStatus.score_type) {
+        } else if ((rowSt === "P3" || rowSt === "P93" || rowSt === "P94") && rowSt !== ctx.kpssStatus.score_type) {
           hardFails.push(["kpss_score", "Sıra " + sira + " (" + unvan + ") " + rowSt + " puanı istiyor; profiliniz " + ctx.kpssStatus.score_type]);
         } else if (rowMinKpss !== null) {
           rowScoreDelta = round2(uScore - rowMinKpss);
@@ -2469,7 +2470,11 @@
     } else {
       var availEdus = [];
       evalPairs.forEach(function (pm) {
-        var lbl = EDU_LABELS[normalizeTr(pm.pub.education_level || "")] || String(pm.pub.education_level || "");
+        var pEdu = normalizeTr(pm.pub.education_level || "");
+        var pSt = String(pm.pub.score_type || "").toUpperCase().trim();
+        var lbl = ((pEdu === "karma" || pEdu === "any" || pEdu === "") && SCORE_TYPE_TO_EDU[pSt])
+          ? ((EDU_LABELS[SCORE_TYPE_TO_EDU[pSt]] || pSt) + " (" + pSt + ")")
+          : (EDU_LABELS[pEdu] || String(pm.pub.education_level || ""));
         if (lbl && availEdus.indexOf(lbl) === -1) availEdus.push(lbl);
       });
       blockerCat = "education";

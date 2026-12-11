@@ -75,7 +75,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/portal.css?v=8.5.0">
-  <link rel="stylesheet" href="/assets/css/career-robot.css?v=6.0.0">
+  <link rel="stylesheet" href="/assets/css/career-robot.css?v=6.1.0">
 
   <script>
     (function(){
@@ -773,12 +773,12 @@
             <div class="auth-notif-optin-body">
               <label class="checkbox-row checkbox-row-compact">
                 <input type="checkbox" id="auth-nc-email-en">
-                <span><strong>E-posta uyarısı:</strong> Yeni PDF-doğrulanmış ilanlar &amp; son 3 gün özeti (kayıt e-postama)</span>
+                <span><strong>E-posta özeti:</strong> Tercih kaydedilir (otomatik e-posta servisi aktif olduğunda iletilir)</span>
               </label>
               <div class="auth-notif-tg-row">
                 <label class="checkbox-row checkbox-row-compact">
                   <input type="checkbox" id="auth-nc-tg-en" onchange="onNotifChannelToggle('auth')">
-                  <span><strong>Telegram Bot anlık uyarı</strong></span>
+                  <span><strong>Telegram Bot anlık uyarı (Aktif Kanal)</strong></span>
                 </label>
                 <div class="auth-notif-tg-input-wrap" id="auth-nc-tg-wrap" style="display:none;">
                   <label for="auth-nc-tg-id" class="sr-only">Telegram Chat ID</label>
@@ -788,7 +788,7 @@
               </div>
               <label class="checkbox-row checkbox-row-compact">
                 <input type="checkbox" id="auth-nc-push-en" onchange="handleWebPushToggle(this, 'auth')">
-                <span><strong>Tarayıcı bildirimi (Web Push):</strong> Son başvuru uyarılarını tarayıcıda al</span>
+                <span><strong>Tarayıcı bildirimi:</strong> Site açıkken acil son gün &amp; yeni ilan masaüstü uyarısı</span>
               </label>
             </div>
           </details>
@@ -974,7 +974,7 @@
                 <div class="notif-channel-card">
                   <label class="checkbox-row checkbox-row-plain">
                     <input type="checkbox" id="prof-nc-email-en" onchange="onNotifChannelToggle('prof')">
-                    <span><strong>E-posta Bildirimi</strong> — Yeni PDF-doğrulanmış ilanlar ve son gün hatırlatmaları</span>
+                    <span><strong>E-posta Özeti</strong> — Tercihiniz kaydedilir (otomatik e-posta servisi etkinleştirildiğinde gönderilir)</span>
                   </label>
                   <div class="notif-channel-extra" id="prof-nc-email-wrap">
                     <label for="prof-nc-email-addr" class="sr-only">Bildirim E-posta Adresi</label>
@@ -985,7 +985,7 @@
                 <div class="notif-channel-card">
                   <label class="checkbox-row checkbox-row-plain">
                     <input type="checkbox" id="prof-nc-tg-en" onchange="onNotifChannelToggle('prof')">
-                    <span><strong>Telegram Bot Anlık Uyarı</strong> — Acil kadrolarda gecikmesiz bildirim</span>
+                    <span><strong>Telegram Bot Anlık Uyarı (Aktif Kanal)</strong> — Yeni PDF ilanlar &amp; son 3 gün otomatik iletilir</span>
                   </label>
                   <div class="notif-channel-extra" id="prof-nc-tg-wrap">
                     <label for="prof-telegram-id" class="sr-only">Telegram Chat ID</label>
@@ -997,7 +997,7 @@
                 <div class="notif-channel-card">
                   <label class="checkbox-row checkbox-row-plain">
                     <input type="checkbox" id="prof-nc-push-en" onchange="handleWebPushToggle(this, 'prof')">
-                    <span><strong>Tarayıcı Bildirimi (Web Push)</strong> — Site açıkken veya son gün yaklaştığında anlık uyarı</span>
+                    <span><strong>Tarayıcı Bildirimi</strong> — Site açıkken acil son gün &amp; yeni ilan masaüstü uyarısı</span>
                   </label>
                 </div>
               </div>
@@ -1237,10 +1237,10 @@
   </script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
-  <script src="/assets/js/firebase_client.js?v=6.0.0"></script>
-  <script src="/assets/js/career_entitlements.js?v=6.0.0"></script>
-  <script src="/assets/js/career_engine.js?v=6.0.0"></script>
-  <script src="/assets/js/calendar_export.js?v=6.0.0"></script>
-  <script src="/assets/js/career_robot_app.js?v=6.0.0"></script>
+  <script src="/assets/js/firebase_client.js?v=6.1.0"></script>
+  <script src="/assets/js/career_entitlements.js?v=6.1.0"></script>
+  <script src="/assets/js/career_engine.js?v=6.1.0"></script>
+  <script src="/assets/js/calendar_export.js?v=6.1.0"></script>
+  <script src="/assets/js/career_robot_app.js?v=6.1.0"></script>
 </body>
 </html>
