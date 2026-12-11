@@ -1,19 +1,19 @@
 {
-  "generated_at": "2026-12-10T22:54:50.613325+00:00",
-  "total_open_jobs": 182,
-  "total_open_quotas": 1718,
+  "generated_at": "2026-12-11T15:08:00.906196+00:00",
+  "total_open_jobs": 196,
+  "total_open_quotas": 1893,
   "education_distribution": {
-    "lisans": 173,
-    "onlisans": 74,
-    "ortaogretim": 42,
+    "lisans": 187,
+    "onlisans": 76,
+    "ortaogretim": 40,
     "ilkogretim": 2
   },
   "score_band_distribution": {
-    "KPSS_SIZ": 64,
-    "60_69": 13,
-    "70_79": 35,
+    "KPSS_SIZ": 68,
+    "60_69": 14,
+    "70_79": 39,
     "80_PLUS": 7,
-    "BELIRTILMEMIS": 63
+    "BELIRTILMEMIS": 68
   },
   "top_dept_codes": [
     [
@@ -60,7 +60,7 @@
   "top_cert_codes": [
     [
       "6519",
-      25
+      29
     ],
     [
       "6551",
@@ -92,6 +92,13 @@
       "end_date_str": "11 Aralık 2026"
     },
     {
+      "id": 1978,
+      "institution": "TARIM VE ORMAN BAKANLIĞI",
+      "title": "TARIM VE ORMAN BAKANLIĞI - 128 SÖZLEŞMELİ PERSONEL ALIM İLANI",
+      "quota_display": "128 Kişi",
+      "end_date_str": "28 Aralık 2026"
+    },
+    {
       "id": 1656,
       "institution": "REKABET KURUMU BAŞKANLIĞI",
       "title": "REKABET KURUMU BAŞKANLIĞI - 55 REKABET UZMAN YARDIMCISI ALACAK",
@@ -111,13 +118,6 @@
       "title": "Kültür ve Turizm Bakanlığı Sözleşmeli Restoratör Alım İlanı 30.12.2026",
       "quota_display": "42 Kişi",
       "end_date_str": "30 Aralık 2026"
-    },
-    {
-      "id": 1666,
-      "institution": "UŞAK ÜNİVERSİTESİ",
-      "title": "UŞAK ÜNİVERSİTESİ - 37 ÖĞRETİM ÜYESİ ALACAK",
-      "quota_display": "37 Kişi",
-      "end_date_str": "14 Aralık 2026"
     }
   ],
   "member_aggregate": {

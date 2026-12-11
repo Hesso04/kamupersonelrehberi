@@ -1,26 +1,26 @@
 {
-  "generated_at": "2026-12-10T22:46:24.573410Z",
+  "generated_at": "2026-12-11T14:59:01.468537Z",
   "total_sources": 12,
   "sources": [
     {
       "source_name": "ÖSYM Duyuruları",
       "status": "ok",
-      "found": 8,
-      "saved": 2,
+      "found": 7,
+      "saved": 1,
       "error": ""
     },
     {
       "source_name": "TOKİ Haber Portalı",
       "status": "ok",
       "found": 8,
-      "saved": 1,
+      "saved": 0,
       "error": ""
     },
     {
       "source_name": "MEB Haber Portalı",
       "status": "ok",
       "found": 8,
-      "saved": 0,
+      "saved": 1,
       "error": ""
     },
     {
@@ -69,7 +69,7 @@
       "source_name": "Kamu Gündem Akışı",
       "status": "ok",
       "found": 15,
-      "saved": 5,
+      "saved": 2,
       "error": ""
     },
     {
@@ -83,7 +83,7 @@
       "source_name": "SGK Duyuruları",
       "status": "ok",
       "found": 8,
-      "saved": 1,
+      "saved": 0,
       "error": ""
     }
   ]
