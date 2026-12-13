@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-12T22:32:06.287086+00:00",
-  "total_open_jobs": 177,
-  "non_academic_open_jobs": 96,
+  "generated_at": "2026-12-13T21:55:24.775601+00:00",
+  "total_open_jobs": 176,
+  "non_academic_open_jobs": 95,
   "pdf_verified_open_jobs": 54,
-  "pdf_verified_coverage_pct": 56.2,
-  "total_open_quotas": 653,
+  "pdf_verified_coverage_pct": 56.8,
+  "total_open_quotas": 674,
   "education_distribution": {
-    "lisans": 167,
-    "onlisans": 40,
-    "ortaogretim": 30,
+    "lisans": 166,
+    "onlisans": 39,
+    "ortaogretim": 28,
     "ilkogretim": 2
   },
   "score_band_distribution": {
@@ -16,7 +16,7 @@
     "60_69": 11,
     "70_79": 38,
     "80_PLUS": 9,
-    "BELIRTILMEMIS": 34
+    "BELIRTILMEMIS": 33
   },
   "top_dept_codes": [
     [
@@ -25,34 +25,34 @@
     ],
     [
       "4421",
-      31
+      32
     ],
     [
       "4419",
       24
     ],
     [
-      "4409",
+      "4531",
       22
     ],
     [
-      "4531",
-      22
+      "4409",
+      21
+    ],
+    [
+      "4611",
+      18
     ],
     [
       "4639",
       18
     ],
     [
-      "4611",
-      17
+      "4689",
+      15
     ],
     [
       "4463",
-      14
-    ],
-    [
-      "4689",
       14
     ],
     [
@@ -105,18 +105,18 @@
       "end_date_str": "18 Aralık 2026"
     },
     {
+      "id": 1990,
+      "institution": "TÜRKİYE CUMHURİYETİ DEVLET DEMİRYOLLARI İŞLETMESİ GENEL MÜDÜRLÜĞÜ",
+      "title": "TÜRKİYE CUMHURİYETİ DEVLET DEMİRYOLLARI İŞLETMESİ GENEL MÜDÜRLÜĞÜ - 47 ENGELLİ - 20 ESKİ HÜKÜMLÜ/TMY ALIMI",
+      "quota_display": "47 Kişi",
+      "end_date_str": "28 Aralık 2026"
+    },
+    {
       "id": 1912,
       "institution": "Kültür ve Turizm Bakanlığı",
       "title": "Kültür ve Turizm Bakanlığı Sözleşmeli Restoratör Alım İlanı 30.12.2026",
       "quota_display": "42 Kişi",
       "end_date_str": "30 Aralık 2026"
-    },
-    {
-      "id": 1666,
-      "institution": "UŞAK ÜNİVERSİTESİ",
-      "title": "UŞAK ÜNİVERSİTESİ - 37 ÖĞRETİM ÜYESİ ALACAK",
-      "quota_display": "37 Kişi",
-      "end_date_str": "14 Aralık 2026"
     }
   ],
   "member_aggregate": {

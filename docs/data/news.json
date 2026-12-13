@@ -1,9 +1,41 @@
 {
   "meta": {
-    "generated_at": "2026-12-12T22:32:11.060753+00:00",
-    "total_news": 18
+    "generated_at": "2026-12-13T21:55:30.495270+00:00",
+    "total_news": 16
   },
   "news": [
+    {
+      "id": 643,
+      "title": "İki defa istifa eden memur yeniden atanabilir mi?",
+      "institution": "Kamu Gündemi",
+      "category": "ISCI_SOZLESMELI",
+      "category_label": "📢 Resmi Açıklama",
+      "summary": "İki defa istifa eden memur yeniden atanabilir mi? İki defa memurluktan çekilen kişi, bekleme süresini tamamlar ve kadro şartlarını taşırsa 657 sayılı Kanun'un 92. maddesiyle yeniden atanabilir.",
+      "content": "İki defa istifa eden memur yeniden atanabilir mi? İki defa memurluktan çekilen kişi, bekleme süresini tamamlar ve kadro şartlarını taşırsa 657 sayılı Kanun'un 92. maddesiyle yeniden atanabilir.",
+      "source_name": "Kamu Personel Rehberi — Gündem Masası",
+      "source_url": "",
+      "source_hash": "7cfcf96d85f71b35",
+      "publish_date": "2026-12-13T21:37:37.988344",
+      "publish_date_formatted": "13 Aralık 2026",
+      "created_at": "2026-12-13T21:37:55.017083",
+      "is_verified": true
+    },
+    {
+      "id": 642,
+      "title": "Asgari ücrette ikinci toplantı 15 Aralık'ta: İşte zam senaryoları",
+      "institution": "Kamu Gündemi",
+      "category": "OZLUK_MAAS",
+      "category_label": "📊 Özlük & Mali Haklar",
+      "summary": "Asgari ücrette ikinci toplantı 15 Aralık'ta: İşte zam senaryoları",
+      "content": "Asgari ücrette ikinci toplantı 15 Aralık'ta: İşte zam senaryoları",
+      "source_name": "Kamu Personel Rehberi — Gündem Masası",
+      "source_url": "",
+      "source_hash": "45b5aef9b2fdb708",
+      "publish_date": "2026-12-13T21:37:37.987157",
+      "publish_date_formatted": "13 Aralık 2026",
+      "created_at": "2026-12-13T21:37:52.453842",
+      "is_verified": true
+    },
     {
       "id": 641,
       "title": "Boztepe Belediyesinin memur alımında sınav listesine ilişkin ciddi iddia!",
@@ -226,70 +258,6 @@
       "publish_date": "2026-12-10T22:46:02.449365",
       "publish_date_formatted": "10 Aralık 2026",
       "created_at": "2026-12-10T22:46:18.094890",
-      "is_verified": true
-    },
-    {
-      "id": 630,
-      "title": "🎯 2026-GUY/2: Sınav Sonuçları Açıklandı",
-      "institution": "T.C. Ölçme, Seçme ve Yerleştirme Merkezi (ÖSYM)",
-      "category": "ATAMA_KADRO",
-      "category_label": "📢 Resmi Açıklama",
-      "summary": "ÖSYM Başkanlığı resmi duyurusu yayımlandı: 2026-GUY/2: Sınav Sonuçları Açıklandı. Kılavuz ve başvuru ekranı erişime açılmıştır.",
-      "content": "Ölçme, Seçme ve Yerleştirme Merkezi (ÖSYM) tarafından yayımlanan resmi duyuru metni: 2026-GUY/2: Sınav Sonuçları Açıklandı. Adaylar AİS (ais.osym.gov.tr) üzerinden işlemlerini gerçekleştirebilirler.",
-      "source_name": "ÖSYM Resmi Duyurular",
-      "source_url": "https://www.osym.gov.tr/2026-guy2-sinav-sonuclari-aciklandi",
-      "source_hash": "9bbd551380d21a87",
-      "publish_date": "2026-12-10T00:00:00",
-      "publish_date_formatted": "10 Aralık 2026",
-      "created_at": "2026-12-11T14:58:44.143794",
-      "is_verified": true
-    },
-    {
-      "id": 629,
-      "title": "🏦 Sosyal Güvenlik Denetmen Yardımcısı Yedek Sırada Başarılı Olan Adayların Atama İşlemlerine İlişkin Duyuru PERSONEL DAİRE BAŞKANLIĞI",
-      "institution": "T.C. Sosyal Güvenlik Kurumu Başkanlığı (SGK)",
-      "category": "ATAMA_KADRO",
-      "category_label": "📢 Resmi Açıklama",
-      "summary": "SGK resmi duyurusu: Sosyal Güvenlik Denetmen Yardımcısı Yedek Sırada Başarılı Olan Adayların Atama İşlemlerine İlişkin Duyuru PERSONEL DAİRE BAŞKANLIĞI. Emeklilik, sigortalılık ve sosyal güvence hakları hakkında.",
-      "content": "Sosyal Güvenlik Denetmen Yardımcısı Yedek Sırada Başarılı Olan Adayların Atama İşlemlerine İlişkin Duyuru PERSONEL DAİRE BAŞKANLIĞI",
-      "source_name": "SGK Resmi Duyurular",
-      "source_url": "https://www.sgk.gov.tr/duyuru/detay/Sosyal-Guvenlik-Denetmen-Yardimcisi-Yedek-Sirada-Basarili-Olan-Adaylarin-Atama-Islemlerine-Iliskin-Duyuru-2026-12-10-04-14-31",
-      "source_hash": "034dc85d37bba444",
-      "publish_date": "2026-12-10T00:00:00",
-      "publish_date_formatted": "10 Aralık 2026",
-      "created_at": "2026-12-10T22:46:24.117796",
-      "is_verified": true
-    },
-    {
-      "id": 623,
-      "title": "🏠 Tokat Kaledibi 1. Etap Kentsel Dönüşüm Konutları Kura Çekim Töreni gerçekleştirildi",
-      "institution": "T.C. Çevre, Şehircilik ve İklim Değişikliği Bakanlığı (TOKİ)",
-      "category": "SOSYAL_HAK_TOKI",
-      "category_label": "📢 Resmi Açıklama",
-      "summary": "TOKİ resmi duyurusu: Tokat Kaledibi 1. Etap Kentsel Dönüşüm Konutları Kura Çekim Töreni gerçekleştirildi. Sosyal konut teslimleri, kura tarihleri ve başvuru süreci detayları.",
-      "content": "Toplu Konut İdaresi Başkanlığı (TOKİ) tarafından paylaşılan resmi kamu duyurusu: Tokat Kaledibi 1. Etap Kentsel Dönüşüm Konutları Kura Çekim Töreni gerçekleştirildi. Detaylar ve takvim toki.gov.tr adresinde ilan edilmiştir.",
-      "source_name": "TOKİ Haber Portalı",
-      "source_url": "https://www.toki.gov.tr/haber/tokat-kaledibi-1-etap-kentsel-donusum-konutlari-kura-cekim-toreni-gerceklestirildi",
-      "source_hash": "6ad6a383017a860d",
-      "publish_date": "2026-12-10T00:00:00",
-      "publish_date_formatted": "10 Aralık 2026",
-      "created_at": "2026-12-10T22:46:12.547419",
-      "is_verified": true
-    },
-    {
-      "id": 621,
-      "title": "🎯 2027-Kaymakamlık: Ön Başvuru Sonuçlarının Açıklanması ve Nihai Başvuruların Alınması",
-      "institution": "T.C. Ölçme, Seçme ve Yerleştirme Merkezi (ÖSYM)",
-      "category": "ATAMA_KADRO",
-      "category_label": "📢 Resmi Açıklama",
-      "summary": "ÖSYM Başkanlığı resmi duyurusu yayımlandı: 2027-Kaymakamlık: Ön Başvuru Sonuçlarının Açıklanması ve Nihai Başvuruların Alınması. Kılavuz ve başvuru ekranı erişime açılmıştır.",
-      "content": "Ölçme, Seçme ve Yerleştirme Merkezi (ÖSYM) tarafından yayımlanan resmi duyuru metni: 2027-Kaymakamlık: Ön Başvuru Sonuçlarının Açıklanması ve Nihai Başvuruların Alınması. Adaylar AİS (ais.osym.gov.tr) üzerinden işlemlerini gerçekleştirebilirler.",
-      "source_name": "ÖSYM Resmi Duyurular",
-      "source_url": "https://www.osym.gov.tr/2027-kaymakamlik-on-basvuru-sonuclarinin-aciklanmasi-ve-nihai-basvurularin-alinmasi",
-      "source_hash": "e8fd55d01853f4cc",
-      "publish_date": "2026-12-10T00:00:00",
-      "publish_date_formatted": "10 Aralık 2026",
-      "created_at": "2026-12-10T22:46:08.161644",
       "is_verified": true
     }
   ]

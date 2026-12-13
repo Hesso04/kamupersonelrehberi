@@ -3,20 +3,20 @@
     "portal_name": "Kamu Personel Rehberi",
     "tagline": "Türkiye Cumhuriyeti Resmi Kamu Personel Alım İlanları Portalı",
     "domain": "kamupersonelrehberiniz.me",
-    "generated_at": "2026-12-12T22:32:05.450057+00:00",
-    "total_active_jobs": 241,
-    "total_quotas": 11393,
+    "generated_at": "2026-12-13T21:55:23.763624+00:00",
+    "total_active_jobs": 238,
+    "total_quotas": 11436,
     "active_visitors": 2140,
     "telegram_channel": "https://t.me/kamupersonelrehberi",
     "instagram_account": "https://instagram.com/kamupersonelrehberi",
     "categories": [
       {
         "name": "Akademik Kadrolar",
-        "count": 109
+        "count": 112
       },
       {
         "name": "Sözleşmeli Personel",
-        "count": 43
+        "count": 42
       },
       {
         "name": "Memur & Genel İdari Kadrolar",
@@ -28,7 +28,7 @@
       },
       {
         "name": "Kamu Personeli / Diğer",
-        "count": 23
+        "count": 18
       },
       {
         "name": "Askeri & Emniyet Personeli",
@@ -65,8 +65,13 @@
         "sort_key": 20261230
       },
       {
-        "name": "28 Aralık",
+        "name": "29 Aralık",
         "count": 3,
+        "sort_key": 20261229
+      },
+      {
+        "name": "28 Aralık",
+        "count": 5,
         "sort_key": 20261228
       },
       {
@@ -91,7 +96,7 @@
       },
       {
         "name": "23 Aralık",
-        "count": 13,
+        "count": 14,
         "sort_key": 20261223
       },
       {
@@ -116,7 +121,7 @@
       },
       {
         "name": "18 Aralık",
-        "count": 11,
+        "count": 12,
         "sort_key": 20261218
       },
       {
@@ -136,7 +141,7 @@
       },
       {
         "name": "14 Aralık",
-        "count": 27,
+        "count": 24,
         "sort_key": 20261214
       },
       {
@@ -178,11 +183,6 @@
         "name": "6 Aralık",
         "count": 1,
         "sort_key": 20261206
-      },
-      {
-        "name": "5 Aralık",
-        "count": 6,
-        "sort_key": 20261205
       },
       {
         "name": "4 Aralık",
@@ -235,17 +235,108 @@
         "sort_key": 20261121
       },
       {
-        "name": "20 Kasım",
-        "count": 1,
-        "sort_key": 20261120
-      },
-      {
         "name": "25 Eylül",
         "count": 1,
         "sort_key": 20260925
       }
     ],
     "featured_jobs": [
+      {
+        "id": 1990,
+        "institution": "TÜRKİYE CUMHURİYETİ DEVLET DEMİRYOLLARI İŞLETMESİ GENEL MÜDÜRLÜĞÜ",
+        "title": "TÜRKİYE CUMHURİYETİ DEVLET DEMİRYOLLARI İŞLETMESİ GENEL MÜDÜRLÜĞÜ - 47 ENGELLİ - 20 ESKİ HÜKÜMLÜ/TMY ALIMI",
+        "position": "47 ENGELLİ - 20 ESKİ HÜKÜMLÜ/TMY ALIMI",
+        "total_positions": 47,
+        "is_exact_quota": true,
+        "quota_display": "47 Kişi",
+        "category": "Kamu Personeli / Diğer",
+        "category_slug": "diger",
+        "category_icon": "📋",
+        "date_interval": "Son Başvuru: 28 Aralık 2026",
+        "pub_date_group": "28 Aralık",
+        "sort_key": 20261228,
+        "created_at": "2026-12-13T21:38:11.662512",
+        "created_date_str": "13 Aralık 2026",
+        "application_start_date": "2026-12-13",
+        "start_date_str": "13 Aralık 2026",
+        "is_upcoming": false,
+        "application_end_date": "2026-12-28",
+        "sort_timestamp": "2026-12-13T21:38:11.662512",
+        "end_date_str": "28 Aralık 2026",
+        "is_cancellation": false,
+        "status": "BAŞVURUYA AÇIK",
+        "education_level": "Resmi Kılavuzda Belirtilmiştir",
+        "kpss_requirement": "Resmi İlanda Belirtilmiştir",
+        "city": "Türkiye Geneli / İlanda Belirtilen İller",
+        "source_name": "Kariyer Kapısı (CBİKO)",
+        "has_pdf": false,
+        "pdf_url": null,
+        "pdf_verified": false,
+        "pdf_summary": "",
+        "positions_count": 0,
+        "source_url": "https://kariyerkapisi.gov.tr/IlanDetay?i=2835566c-81a9-4ce7-9e92-6a16438e075e",
+        "is_featured": true,
+        "req_v2": {
+          "track": "EKPSS",
+          "institution_sector": "devlet",
+          "confidence": "high",
+          "is_non_recruitment": false,
+          "is_tus_dus": false,
+          "is_pilot": false,
+          "employment_regime": "4A_MEMUR",
+          "application_channel": "kariyer_kapisi",
+          "special_conditions": [],
+          "market_role_key": null,
+          "education_allowed": [
+            "lisans",
+            "onlisans"
+          ],
+          "score_by_edu": {
+            "lisans": {
+              "score_type": "EKPSS",
+              "min_baraj": null
+            },
+            "onlisans": {
+              "score_type": "EKPSS",
+              "min_baraj": null
+            }
+          },
+          "dept_by_edu": {
+            "lisans": [],
+            "onlisans": []
+          },
+          "certs_required": [],
+          "yds": {
+            "required": false,
+            "min_level": null,
+            "min_score": null
+          },
+          "age_rule": {
+            "max_age": null,
+            "min_age": null,
+            "basis": "jan1"
+          },
+          "gender": null,
+          "is_4b": false,
+          "has_interview": false,
+          "cities": [],
+          "is_nationwide": true,
+          "pdf_verified": false,
+          "pdf_summary": "",
+          "positions": []
+        },
+        "inferred_education": [
+          "lisans",
+          "onlisans"
+        ],
+        "inferred_score_type": "EKPSS",
+        "inferred_min_kpss": null,
+        "inferred_dept_codes": [],
+        "inferred_cert_codes": [],
+        "inferred_max_age": null,
+        "inferred_is_kpss_free": false,
+        "inferred_is_4b": false
+      },
       {
         "id": 1983,
         "institution": "TİKA",
@@ -813,115 +904,209 @@
         "inferred_max_age": 35,
         "inferred_is_kpss_free": false,
         "inferred_is_4b": false
-      },
-      {
-        "id": 1956,
-        "institution": "MİLLİ SAVUNMA BAKANLIĞI",
-        "title": "MİLLİ SAVUNMA BAKANLIĞI - KARA KUVVETLERİ KOMUTANLIĞI 2026 YILI (2026/5 DÖNEM) UZMAN ERBAŞ TEMİNİ",
-        "position": "KARA KUVVETLERİ KOMUTANLIĞI 2026 YILI (2026/5 DÖNEM) UZMAN ERBAŞ TEMİNİ",
-        "total_positions": 1,
-        "is_exact_quota": false,
-        "quota_display": "Resmi Kılavuzda",
-        "category": "Askeri & Emniyet Personeli",
-        "category_slug": "askeri",
-        "category_icon": "🛡",
-        "date_interval": "Son Başvuru: 24 Aralık 2026",
-        "pub_date_group": "24 Aralık",
-        "sort_key": 20261224,
-        "created_at": "2026-12-10T22:46:41.226205",
-        "created_date_str": "10 Aralık 2026",
-        "application_start_date": "2026-12-09",
-        "start_date_str": "09 Aralık 2026",
-        "is_upcoming": false,
-        "application_end_date": "2026-12-24",
-        "sort_timestamp": "2026-12-10T22:46:41.226205",
-        "end_date_str": "24 Aralık 2026",
-        "is_cancellation": false,
-        "status": "BAŞVURUYA AÇIK",
-        "education_level": "Resmi Kılavuzda Belirtilmiştir",
-        "kpss_requirement": "Resmi İlanda Belirtilmiştir",
-        "city": "Türkiye Geneli / İlanda Belirtilen İller",
-        "source_name": "Kariyer Kapısı (CBİKO)",
-        "has_pdf": false,
-        "pdf_url": null,
-        "pdf_verified": false,
-        "pdf_summary": "",
-        "positions_count": 0,
-        "source_url": "https://kariyerkapisi.gov.tr/IlanDetay?i=fd2c023e-494f-4d6f-a5f5-d1248ec0f650",
-        "is_featured": true,
-        "req_v2": {
-          "track": "ASKERI_EMNIYET",
-          "institution_sector": "devlet",
-          "confidence": "high",
-          "is_non_recruitment": false,
-          "is_tus_dus": false,
-          "is_pilot": false,
-          "employment_regime": "ASKERI",
-          "application_channel": "kariyer_kapisi",
-          "special_conditions": [
-            "mulakat"
-          ],
-          "market_role_key": null,
-          "education_allowed": [
-            "ortaogretim",
-            "onlisans",
-            "lisans"
-          ],
-          "score_by_edu": {
-            "ortaogretim": {
-              "score_type": "KPSS_SIZ",
-              "min_baraj": null
-            },
-            "onlisans": {
-              "score_type": "KPSS_SIZ",
-              "min_baraj": null
-            },
-            "lisans": {
-              "score_type": "KPSS_SIZ",
-              "min_baraj": null
-            }
-          },
-          "dept_by_edu": {
-            "ortaogretim": [],
-            "onlisans": [],
-            "lisans": []
-          },
-          "certs_required": [],
-          "yds": {
-            "required": false,
-            "min_level": null,
-            "min_score": null
-          },
-          "age_rule": {
-            "max_age": 27,
-            "min_age": null,
-            "basis": "jan1"
-          },
-          "gender": "erkek",
-          "is_4b": false,
-          "has_interview": true,
-          "cities": [],
-          "is_nationwide": true,
-          "pdf_verified": false,
-          "pdf_summary": "",
-          "positions": []
-        },
-        "inferred_education": [
-          "ortaogretim",
-          "onlisans",
-          "lisans"
-        ],
-        "inferred_score_type": "KPSS_SIZ",
-        "inferred_min_kpss": null,
-        "inferred_dept_codes": [],
-        "inferred_cert_codes": [],
-        "inferred_max_age": 27,
-        "inferred_is_kpss_free": true,
-        "inferred_is_4b": false
       }
     ]
   },
   "jobs": [
+    {
+      "id": 1991,
+      "institution": "SİBER GÜVENLİK BAŞKANLIĞI",
+      "title": "SİBER GÜVENLİK BAŞKANLIĞI - 2026 YILI SÖZLEŞMELİ PERSONEL ALIM İLANI",
+      "position": "2026 YILI SÖZLEŞMELİ PERSONEL ALIM İLANI",
+      "total_positions": 1,
+      "is_exact_quota": false,
+      "quota_display": "Resmi Kılavuzda",
+      "category": "Sözleşmeli Personel",
+      "category_slug": "sozlesmeli",
+      "category_icon": "📑",
+      "date_interval": "Son Başvuru: 28 Aralık 2026",
+      "pub_date_group": "28 Aralık",
+      "sort_key": 20261228,
+      "created_at": "2026-12-13T21:38:13.374906",
+      "created_date_str": "13 Aralık 2026",
+      "application_start_date": "2026-12-13",
+      "start_date_str": "13 Aralık 2026",
+      "is_upcoming": false,
+      "application_end_date": "2026-12-28",
+      "sort_timestamp": "2026-12-13T21:38:13.374906",
+      "end_date_str": "28 Aralık 2026",
+      "is_cancellation": false,
+      "status": "BAŞVURUYA AÇIK",
+      "education_level": "Resmi Kılavuzda Belirtilmiştir",
+      "kpss_requirement": "Resmi İlanda Belirtilmiştir",
+      "city": "Türkiye Geneli / İlanda Belirtilen İller",
+      "source_name": "Kariyer Kapısı (CBİKO)",
+      "has_pdf": false,
+      "pdf_url": null,
+      "pdf_verified": false,
+      "pdf_summary": "",
+      "positions_count": 0,
+      "source_url": "https://kariyerkapisi.gov.tr/IlanDetay?i=54ca1398-d1f3-4153-b224-432afdb2fbfc",
+      "is_featured": false,
+      "req_v2": {
+        "track": "KPSS_B_4B",
+        "institution_sector": "devlet",
+        "confidence": "medium",
+        "is_non_recruitment": false,
+        "is_tus_dus": false,
+        "is_pilot": false,
+        "employment_regime": "4B_SOZLESMELI",
+        "application_channel": "kariyer_kapisi",
+        "special_conditions": [],
+        "market_role_key": "KPSS_B_4B_BURO",
+        "education_allowed": [
+          "lisans",
+          "onlisans",
+          "ortaogretim"
+        ],
+        "score_by_edu": {
+          "lisans": {
+            "score_type": "P3",
+            "min_baraj": null
+          },
+          "onlisans": {
+            "score_type": "P93",
+            "min_baraj": null
+          },
+          "ortaogretim": {
+            "score_type": "P94",
+            "min_baraj": null
+          }
+        },
+        "dept_by_edu": {
+          "lisans": [],
+          "onlisans": [],
+          "ortaogretim": []
+        },
+        "certs_required": [],
+        "yds": {
+          "required": false,
+          "min_level": null,
+          "min_score": null
+        },
+        "age_rule": {
+          "max_age": null,
+          "min_age": null,
+          "basis": "jan1"
+        },
+        "gender": null,
+        "is_4b": true,
+        "has_interview": false,
+        "cities": [],
+        "is_nationwide": true,
+        "pdf_verified": false,
+        "pdf_summary": "",
+        "positions": []
+      },
+      "inferred_education": [
+        "lisans",
+        "onlisans",
+        "ortaogretim"
+      ],
+      "inferred_score_type": "P3",
+      "inferred_min_kpss": null,
+      "inferred_dept_codes": [],
+      "inferred_cert_codes": [],
+      "inferred_max_age": null,
+      "inferred_is_kpss_free": false,
+      "inferred_is_4b": true
+    },
+    {
+      "id": 1990,
+      "institution": "TÜRKİYE CUMHURİYETİ DEVLET DEMİRYOLLARI İŞLETMESİ GENEL MÜDÜRLÜĞÜ",
+      "title": "TÜRKİYE CUMHURİYETİ DEVLET DEMİRYOLLARI İŞLETMESİ GENEL MÜDÜRLÜĞÜ - 47 ENGELLİ - 20 ESKİ HÜKÜMLÜ/TMY ALIMI",
+      "position": "47 ENGELLİ - 20 ESKİ HÜKÜMLÜ/TMY ALIMI",
+      "total_positions": 47,
+      "is_exact_quota": true,
+      "quota_display": "47 Kişi",
+      "category": "Kamu Personeli / Diğer",
+      "category_slug": "diger",
+      "category_icon": "📋",
+      "date_interval": "Son Başvuru: 28 Aralık 2026",
+      "pub_date_group": "28 Aralık",
+      "sort_key": 20261228,
+      "created_at": "2026-12-13T21:38:11.662512",
+      "created_date_str": "13 Aralık 2026",
+      "application_start_date": "2026-12-13",
+      "start_date_str": "13 Aralık 2026",
+      "is_upcoming": false,
+      "application_end_date": "2026-12-28",
+      "sort_timestamp": "2026-12-13T21:38:11.662512",
+      "end_date_str": "28 Aralık 2026",
+      "is_cancellation": false,
+      "status": "BAŞVURUYA AÇIK",
+      "education_level": "Resmi Kılavuzda Belirtilmiştir",
+      "kpss_requirement": "Resmi İlanda Belirtilmiştir",
+      "city": "Türkiye Geneli / İlanda Belirtilen İller",
+      "source_name": "Kariyer Kapısı (CBİKO)",
+      "has_pdf": false,
+      "pdf_url": null,
+      "pdf_verified": false,
+      "pdf_summary": "",
+      "positions_count": 0,
+      "source_url": "https://kariyerkapisi.gov.tr/IlanDetay?i=2835566c-81a9-4ce7-9e92-6a16438e075e",
+      "is_featured": true,
+      "req_v2": {
+        "track": "EKPSS",
+        "institution_sector": "devlet",
+        "confidence": "high",
+        "is_non_recruitment": false,
+        "is_tus_dus": false,
+        "is_pilot": false,
+        "employment_regime": "4A_MEMUR",
+        "application_channel": "kariyer_kapisi",
+        "special_conditions": [],
+        "market_role_key": null,
+        "education_allowed": [
+          "lisans",
+          "onlisans"
+        ],
+        "score_by_edu": {
+          "lisans": {
+            "score_type": "EKPSS",
+            "min_baraj": null
+          },
+          "onlisans": {
+            "score_type": "EKPSS",
+            "min_baraj": null
+          }
+        },
+        "dept_by_edu": {
+          "lisans": [],
+          "onlisans": []
+        },
+        "certs_required": [],
+        "yds": {
+          "required": false,
+          "min_level": null,
+          "min_score": null
+        },
+        "age_rule": {
+          "max_age": null,
+          "min_age": null,
+          "basis": "jan1"
+        },
+        "gender": null,
+        "is_4b": false,
+        "has_interview": false,
+        "cities": [],
+        "is_nationwide": true,
+        "pdf_verified": false,
+        "pdf_summary": "",
+        "positions": []
+      },
+      "inferred_education": [
+        "lisans",
+        "onlisans"
+      ],
+      "inferred_score_type": "EKPSS",
+      "inferred_min_kpss": null,
+      "inferred_dept_codes": [],
+      "inferred_cert_codes": [],
+      "inferred_max_age": null,
+      "inferred_is_kpss_free": false,
+      "inferred_is_4b": false
+    },
     {
       "id": 1989,
       "institution": "Kırklareli Üniversitesi Rektörlüğü",
@@ -3130,19 +3315,19 @@
       "category": "Sözleşmeli Personel",
       "category_slug": "sozlesmeli",
       "category_icon": "📑",
-      "date_interval": "14 Aralık 2026 - 29 Aralık 2026",
-      "pub_date_group": "14 Aralık",
-      "sort_key": 20261214,
+      "date_interval": "Son Başvuru: 29 Aralık 2026",
+      "pub_date_group": "29 Aralık",
+      "sort_key": 20261229,
       "created_at": "2026-12-10T22:46:40.699631",
       "created_date_str": "10 Aralık 2026",
       "application_start_date": "2026-12-14",
       "start_date_str": "14 Aralık 2026",
-      "is_upcoming": true,
+      "is_upcoming": false,
       "application_end_date": "2026-12-29",
       "sort_timestamp": "2026-12-10T22:46:40.699631",
       "end_date_str": "29 Aralık 2026",
       "is_cancellation": false,
-      "status": "YAKINDA BAŞLIYOR",
+      "status": "BAŞVURUYA AÇIK",
       "education_level": "Resmi Kılavuzda Belirtilmiştir",
       "kpss_requirement": "Resmi İlanda Belirtilmiştir",
       "city": "Türkiye Geneli / İlanda Belirtilen İller",
@@ -7271,7 +7456,7 @@
       "sort_timestamp": "2026-12-08T18:29:07.173324",
       "end_date_str": "13 Aralık 2026",
       "is_cancellation": false,
-      "status": "BAŞVURUYA AÇIK",
+      "status": "SÜRESİ DOLDU",
       "education_level": "Resmi Kılavuzda Belirtilmiştir",
       "kpss_requirement": "Resmi İlanda Belirtilmiştir",
       "city": "Ankara",
@@ -7560,19 +7745,19 @@
       "category": "Memur & Genel İdari Kadrolar",
       "category_slug": "memur",
       "category_icon": "👔",
-      "date_interval": "14 Aralık 2026 - 29 Aralık 2026",
-      "pub_date_group": "14 Aralık",
-      "sort_key": 20261214,
+      "date_interval": "Son Başvuru: 29 Aralık 2026",
+      "pub_date_group": "29 Aralık",
+      "sort_key": 20261229,
       "created_at": "2026-12-08T18:28:51.346680",
       "created_date_str": "08 Aralık 2026",
       "application_start_date": "2026-12-14",
       "start_date_str": "14 Aralık 2026",
-      "is_upcoming": true,
+      "is_upcoming": false,
       "application_end_date": "2026-12-29",
       "sort_timestamp": "2026-12-08T18:28:51.346680",
       "end_date_str": "29 Aralık 2026",
       "is_cancellation": false,
-      "status": "YAKINDA BAŞLIYOR",
+      "status": "BAŞVURUYA AÇIK",
       "education_level": "Resmi Kılavuzda Belirtilmiştir",
       "kpss_requirement": "Resmi İlanda Belirtilmiştir",
       "city": "Türkiye Geneli / İlanda Belirtilen İller",
@@ -9303,6 +9488,140 @@
       "inferred_cert_codes": [],
       "inferred_max_age": 35,
       "inferred_is_kpss_free": false,
+      "inferred_is_4b": false
+    },
+    {
+      "id": 1883,
+      "institution": "Yeditepe Üniversitesi Rektörlüğü",
+      "title": "Yeditepe Üniversitesi Rektörlüğünden",
+      "position": "Yeditepe Üniversitesi Rektörlüğünden",
+      "total_positions": 1,
+      "is_exact_quota": false,
+      "quota_display": "Resmi Kılavuzda",
+      "category": "Akademik Kadrolar",
+      "category_slug": "akademik",
+      "category_icon": "🎓",
+      "date_interval": "Son Başvuru: 23 Aralık 2026",
+      "pub_date_group": "23 Aralık",
+      "sort_key": 20261223,
+      "created_at": "2026-12-08T18:28:34.560418",
+      "created_date_str": "08 Aralık 2026",
+      "application_start_date": "2026-12-08",
+      "start_date_str": "08 Aralık 2026",
+      "is_upcoming": false,
+      "application_end_date": "2026-12-23",
+      "sort_timestamp": "2026-12-08T18:28:34.560418",
+      "end_date_str": "23 Aralık 2026",
+      "is_cancellation": false,
+      "status": "BAŞVURUYA AÇIK",
+      "education_level": "Resmi Kılavuzda Belirtilmiştir",
+      "kpss_requirement": "Resmi İlanda Belirtilmiştir",
+      "city": "Türkiye Geneli / İlanda Belirtilen İller",
+      "source_name": "Resmi Gazete",
+      "has_pdf": true,
+      "pdf_url": "documents/sbb_1883.pdf",
+      "pdf_verified": true,
+      "pdf_summary": "Yeditepe Üniversitesi İnsan ve Toplum Bilimleri Fakültesi Psikoloji Bölümü için 2 adet Araştırma Görevlisi kadro ilanı duyurulmuştur. ALES 70 ve YDS 50 puan barajı ile tezli yüksek lisans veya doktora şartı aranmaktadır.",
+      "positions_count": 1,
+      "source_url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261208-4-17.pdf",
+      "is_featured": false,
+      "req_v2": {
+        "track": "AKADEMIK_YOK",
+        "institution_sector": "vakif_universitesi",
+        "confidence": "high",
+        "is_non_recruitment": false,
+        "is_tus_dus": false,
+        "is_pilot": false,
+        "employment_regime": "AKADEMIK",
+        "application_channel": "kurum_web",
+        "special_conditions": [],
+        "market_role_key": null,
+        "education_allowed": [
+          "lisans"
+        ],
+        "score_by_edu": {
+          "lisans": {
+            "score_type": "ALES_YOK",
+            "min_baraj": null
+          }
+        },
+        "dept_by_edu": {
+          "lisans": [
+            "4125",
+            "4133"
+          ]
+        },
+        "certs_required": [],
+        "yds": {
+          "required": true,
+          "min_level": "E",
+          "min_score": 50
+        },
+        "age_rule": {
+          "max_age": null,
+          "min_age": null,
+          "basis": "jan1"
+        },
+        "gender": null,
+        "is_4b": false,
+        "has_interview": false,
+        "cities": [],
+        "is_nationwide": true,
+        "pdf_verified": true,
+        "pdf_summary": "Yeditepe Üniversitesi İnsan ve Toplum Bilimleri Fakültesi Psikoloji Bölümü için 2 adet Araştırma Görevlisi kadro ilanı duyurulmuştur. ALES 70 ve YDS 50 puan barajı ile tezli yüksek lisans veya doktora şartı aranmaktadır.",
+        "positions": [
+          {
+            "sira": 1,
+            "unvan": "Araştırma Görevlisi",
+            "adet": 2,
+            "education_level": "yukseklisans",
+            "accepts_any_department": false,
+            "departments": [
+              "Psikoloji",
+              "Endüstri ve Örgüt Psikolojisi",
+              "Bilişsel Psikoloji",
+              "Sosyal Psikoloji",
+              "Gelişim Psikolojisi",
+              "Deneysel Psikoloji",
+              "Klinik Psikoloji",
+              "Aile Psikolojisi",
+              "Sağlık Psikolojisi",
+              "Adli Psikoloji"
+            ],
+            "osym_codes": [],
+            "score_type": "OZEL",
+            "min_kpss": null,
+            "cert_codes": [],
+            "cert_notes": [
+              "Psikoloji lisans mezunu olmak",
+              "Psikoloji alanlarından birinde tezli yüksek lisans veya doktora yapıyor olmak"
+            ],
+            "yds_min_score": 50,
+            "max_age": null,
+            "gender": null,
+            "special_notes": [
+              "ALES 70",
+              "YDS 50",
+              "Yazılı sınav: 12.01.2027 saat 14:00, Sanat ve Tasarım Binası 201",
+              "Son başvuru tarihi: 21.12.2026",
+              "Ön değerlendirme tarihi: 05.01.2027",
+              "Sonuç açıklama tarihi: 19.01.2027"
+            ]
+          }
+        ]
+      },
+      "inferred_education": [
+        "lisans"
+      ],
+      "inferred_score_type": "ALES_YOK",
+      "inferred_min_kpss": null,
+      "inferred_dept_codes": [
+        "4125",
+        "4133"
+      ],
+      "inferred_cert_codes": [],
+      "inferred_max_age": null,
+      "inferred_is_kpss_free": true,
       "inferred_is_4b": false
     },
     {
@@ -14913,6 +15232,200 @@
       "inferred_is_4b": false
     },
     {
+      "id": 1818,
+      "institution": "Ankara Hacı Bayram Veli Üniversitesi Rektörlüğü",
+      "title": "Ankara Hacı Bayram Veli Üniversitesi Rektörlüğünden",
+      "position": "Ankara Hacı Bayram Veli Üniversitesi Rektörlüğünden",
+      "total_positions": 1,
+      "is_exact_quota": false,
+      "quota_display": "Resmi Kılavuzda",
+      "category": "Akademik Kadrolar",
+      "category_slug": "akademik",
+      "category_icon": "🎓",
+      "date_interval": "Son Başvuru: 18 Aralık 2026",
+      "pub_date_group": "18 Aralık",
+      "sort_key": 20261218,
+      "created_at": "2026-12-03T07:21:54.213569",
+      "created_date_str": "03 Aralık 2026",
+      "application_start_date": "2026-12-03",
+      "start_date_str": "03 Aralık 2026",
+      "is_upcoming": false,
+      "application_end_date": "2026-12-18",
+      "sort_timestamp": "2026-12-03T07:21:54.213569",
+      "end_date_str": "18 Aralık 2026",
+      "is_cancellation": false,
+      "status": "BAŞVURUYA AÇIK",
+      "education_level": "Resmi Kılavuzda Belirtilmiştir",
+      "kpss_requirement": "Resmi İlanda Belirtilmiştir",
+      "city": "Ankara",
+      "source_name": "Resmi Gazete",
+      "has_pdf": true,
+      "pdf_url": "documents/sbb_1818.pdf",
+      "pdf_verified": true,
+      "pdf_summary": "Ankara Hacı Bayram Veli Üniversitesi Rektörlüğü tarafından Öğretim Elemanı Alım İlanı yayınlanmıştır. Belge metninde pozisyon, adet, şart veya bölüm bilgisi yer almamaktadır.",
+      "positions_count": 0,
+      "source_url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261203-4-16.pdf",
+      "is_featured": false,
+      "req_v2": {
+        "track": "AKADEMIK_YOK",
+        "institution_sector": "devlet",
+        "confidence": "high",
+        "is_non_recruitment": false,
+        "is_tus_dus": false,
+        "is_pilot": false,
+        "employment_regime": "AKADEMIK",
+        "application_channel": "kurum_web",
+        "special_conditions": [],
+        "market_role_key": null,
+        "education_allowed": [
+          "lisans"
+        ],
+        "score_by_edu": {
+          "lisans": {
+            "score_type": "ALES_YOK",
+            "min_baraj": null
+          }
+        },
+        "dept_by_edu": {
+          "lisans": []
+        },
+        "certs_required": [],
+        "yds": {
+          "required": false,
+          "min_level": null,
+          "min_score": null
+        },
+        "age_rule": {
+          "max_age": null,
+          "min_age": null,
+          "basis": "jan1"
+        },
+        "gender": null,
+        "is_4b": false,
+        "has_interview": false,
+        "cities": [
+          "ankara"
+        ],
+        "is_nationwide": false,
+        "pdf_verified": true,
+        "pdf_summary": "Ankara Hacı Bayram Veli Üniversitesi Rektörlüğü tarafından Öğretim Elemanı Alım İlanı yayınlanmıştır. Belge metninde pozisyon, adet, şart veya bölüm bilgisi yer almamaktadır.",
+        "positions": []
+      },
+      "inferred_education": [
+        "lisans"
+      ],
+      "inferred_score_type": "ALES_YOK",
+      "inferred_min_kpss": null,
+      "inferred_dept_codes": [],
+      "inferred_cert_codes": [],
+      "inferred_max_age": null,
+      "inferred_is_kpss_free": true,
+      "inferred_is_4b": false
+    },
+    {
+      "id": 1817,
+      "institution": "TOBB Ekonomi ve Teknoloji Üniversitesi Rektörlüğü",
+      "title": "TOBB Ekonomi ve Teknoloji Üniversitesi Rektörlüğünden",
+      "position": "TOBB Ekonomi ve Teknoloji Üniversitesi Rektörlüğünden",
+      "total_positions": 1,
+      "is_exact_quota": false,
+      "quota_display": "Resmi Kılavuzda",
+      "category": "Akademik Kadrolar",
+      "category_slug": "akademik",
+      "category_icon": "🎓",
+      "date_interval": "Son Başvuru: 18 Aralık 2026",
+      "pub_date_group": "18 Aralık",
+      "sort_key": 20261218,
+      "created_at": "2026-12-03T07:21:54.059970",
+      "created_date_str": "03 Aralık 2026",
+      "application_start_date": "2026-12-03",
+      "start_date_str": "03 Aralık 2026",
+      "is_upcoming": false,
+      "application_end_date": "2026-12-18",
+      "sort_timestamp": "2026-12-03T07:21:54.059970",
+      "end_date_str": "18 Aralık 2026",
+      "is_cancellation": false,
+      "status": "BAŞVURUYA AÇIK",
+      "education_level": "Resmi Kılavuzda Belirtilmiştir",
+      "kpss_requirement": "Resmi İlanda Belirtilmiştir",
+      "city": "Ankara",
+      "source_name": "Resmi Gazete",
+      "has_pdf": true,
+      "pdf_url": "documents/sbb_1817.pdf",
+      "pdf_verified": false,
+      "pdf_summary": "",
+      "positions_count": 0,
+      "source_url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261203-4-15.pdf",
+      "is_featured": false,
+      "req_v2": {
+        "track": "AKADEMIK_YOK",
+        "institution_sector": "vakif_universitesi",
+        "confidence": "high",
+        "is_non_recruitment": false,
+        "is_tus_dus": false,
+        "is_pilot": false,
+        "employment_regime": "AKADEMIK",
+        "application_channel": "kurum_web",
+        "special_conditions": [],
+        "market_role_key": null,
+        "education_allowed": [
+          "lisans"
+        ],
+        "score_by_edu": {
+          "lisans": {
+            "score_type": "ALES_YOK",
+            "min_baraj": null
+          }
+        },
+        "dept_by_edu": {
+          "lisans": [
+            "4421",
+            "4531",
+            "4611",
+            "4647",
+            "4689"
+          ]
+        },
+        "certs_required": [],
+        "yds": {
+          "required": false,
+          "min_level": null,
+          "min_score": null
+        },
+        "age_rule": {
+          "max_age": null,
+          "min_age": null,
+          "basis": "jan1"
+        },
+        "gender": "erkek",
+        "is_4b": false,
+        "has_interview": false,
+        "cities": [
+          "ankara"
+        ],
+        "is_nationwide": false,
+        "pdf_verified": false,
+        "pdf_summary": "",
+        "positions": []
+      },
+      "inferred_education": [
+        "lisans"
+      ],
+      "inferred_score_type": "ALES_YOK",
+      "inferred_min_kpss": null,
+      "inferred_dept_codes": [
+        "4421",
+        "4531",
+        "4611",
+        "4647",
+        "4689"
+      ],
+      "inferred_cert_codes": [],
+      "inferred_max_age": null,
+      "inferred_is_kpss_free": true,
+      "inferred_is_4b": false
+    },
+    {
       "id": 1816,
       "institution": "Kırşehir İli Mucur Belediye Başkanlığı",
       "title": "Kırşehir İli Mucur Belediye Başkanlığından",
@@ -15052,111 +15565,6 @@
       "inferred_cert_codes": [
         "6519"
       ],
-      "inferred_max_age": null,
-      "inferred_is_kpss_free": false,
-      "inferred_is_4b": false
-    },
-    {
-      "id": 1813,
-      "institution": "Ankara Üniversitesi Rektörlüğü",
-      "title": "Ankara Üniversitesi Rektörlüğünden",
-      "position": "Ankara Üniversitesi Rektörlüğünden",
-      "total_positions": 1,
-      "is_exact_quota": false,
-      "quota_display": "Resmi Kılavuzda",
-      "category": "Kamu Personeli / Diğer",
-      "category_slug": "diger",
-      "category_icon": "📋",
-      "date_interval": "Son Başvuru: 18 Aralık 2026",
-      "pub_date_group": "18 Aralık",
-      "sort_key": 20261218,
-      "created_at": "2026-12-03T07:21:53.147560",
-      "created_date_str": "03 Aralık 2026",
-      "application_start_date": "2026-12-03",
-      "start_date_str": "03 Aralık 2026",
-      "is_upcoming": false,
-      "application_end_date": "2026-12-18",
-      "sort_timestamp": "2026-12-03T07:21:53.147560",
-      "end_date_str": "18 Aralık 2026",
-      "is_cancellation": false,
-      "status": "BAŞVURUYA AÇIK",
-      "education_level": "Resmi Kılavuzda Belirtilmiştir",
-      "kpss_requirement": "Resmi İlanda Belirtilmiştir",
-      "city": "Ankara",
-      "source_name": "Resmi Gazete",
-      "has_pdf": false,
-      "pdf_url": null,
-      "pdf_verified": false,
-      "pdf_summary": "",
-      "positions_count": 0,
-      "source_url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261203-4-9.pdf",
-      "is_featured": false,
-      "req_v2": {
-        "track": "KPSS_B_MERKEZI",
-        "institution_sector": "devlet",
-        "confidence": "low",
-        "is_non_recruitment": false,
-        "is_tus_dus": false,
-        "is_pilot": false,
-        "employment_regime": "4A_MEMUR",
-        "application_channel": "kurum_web",
-        "special_conditions": [],
-        "market_role_key": "KPSS_B_MERKEZI_GENEL",
-        "education_allowed": [
-          "lisans",
-          "onlisans",
-          "ortaogretim"
-        ],
-        "score_by_edu": {
-          "lisans": {
-            "score_type": "P3",
-            "min_baraj": null
-          },
-          "onlisans": {
-            "score_type": "P93",
-            "min_baraj": null
-          },
-          "ortaogretim": {
-            "score_type": "P94",
-            "min_baraj": null
-          }
-        },
-        "dept_by_edu": {
-          "lisans": [],
-          "onlisans": [],
-          "ortaogretim": []
-        },
-        "certs_required": [],
-        "yds": {
-          "required": false,
-          "min_level": null,
-          "min_score": null
-        },
-        "age_rule": {
-          "max_age": null,
-          "min_age": null,
-          "basis": "jan1"
-        },
-        "gender": null,
-        "is_4b": false,
-        "has_interview": false,
-        "cities": [
-          "ankara"
-        ],
-        "is_nationwide": false,
-        "pdf_verified": false,
-        "pdf_summary": "",
-        "positions": []
-      },
-      "inferred_education": [
-        "lisans",
-        "onlisans",
-        "ortaogretim"
-      ],
-      "inferred_score_type": "P3",
-      "inferred_min_kpss": null,
-      "inferred_dept_codes": [],
-      "inferred_cert_codes": [],
       "inferred_max_age": null,
       "inferred_is_kpss_free": false,
       "inferred_is_4b": false
@@ -21908,19 +22316,19 @@
       "category": "Kamu Personeli / Diğer",
       "category_slug": "diger",
       "category_icon": "📋",
-      "date_interval": "14 Aralık 2026 - 29 Aralık 2026",
-      "pub_date_group": "14 Aralık",
-      "sort_key": 20261214,
+      "date_interval": "Son Başvuru: 29 Aralık 2026",
+      "pub_date_group": "29 Aralık",
+      "sort_key": 20261229,
       "created_at": "2026-11-29T19:44:19.597140",
       "created_date_str": "29 Kasım 2026",
       "application_start_date": "2026-12-14",
       "start_date_str": "14 Aralık 2026",
-      "is_upcoming": true,
+      "is_upcoming": false,
       "application_end_date": "2026-12-29",
       "sort_timestamp": "2026-11-29T19:44:19.597140",
       "end_date_str": "29 Aralık 2026",
       "is_cancellation": false,
-      "status": "YAKINDA BAŞLIYOR",
+      "status": "BAŞVURUYA AÇIK",
       "education_level": "Resmi Kılavuzda Belirtilmiştir",
       "kpss_requirement": "Resmi İlanda Belirtilmiştir",
       "city": "Türkiye Geneli / İlanda Belirtilen İller",
@@ -24302,7 +24710,7 @@
       "sort_timestamp": "2026-11-27T22:55:17.410611",
       "end_date_str": "13 Aralık 2026",
       "is_cancellation": false,
-      "status": "BAŞVURUYA AÇIK",
+      "status": "SÜRESİ DOLDU",
       "education_level": "Resmi Kılavuzda Belirtilmiştir",
       "kpss_requirement": "Resmi İlanda Belirtilmiştir",
       "city": "Ankara",
@@ -24430,7 +24838,7 @@
       "sort_timestamp": "2026-11-27T22:55:17.221251",
       "end_date_str": "13 Aralık 2026",
       "is_cancellation": false,
-      "status": "BAŞVURUYA AÇIK",
+      "status": "SÜRESİ DOLDU",
       "education_level": "Resmi Kılavuzda Belirtilmiştir",
       "kpss_requirement": "Resmi İlanda Belirtilmiştir",
       "city": "Türkiye Geneli / İlanda Belirtilen İller",
@@ -24533,7 +24941,7 @@
       "sort_timestamp": "2026-11-27T22:55:16.277711",
       "end_date_str": "13 Aralık 2026",
       "is_cancellation": false,
-      "status": "BAŞVURUYA AÇIK",
+      "status": "SÜRESİ DOLDU",
       "education_level": "Resmi Kılavuzda Belirtilmiştir",
       "kpss_requirement": "Resmi İlanda Belirtilmiştir",
       "city": "Niğde",
@@ -24653,7 +25061,7 @@
       "sort_timestamp": "2026-11-27T22:55:15.904845",
       "end_date_str": "13 Aralık 2026",
       "is_cancellation": false,
-      "status": "BAŞVURUYA AÇIK",
+      "status": "SÜRESİ DOLDU",
       "education_level": "Resmi Kılavuzda Belirtilmiştir",
       "kpss_requirement": "Resmi İlanda Belirtilmiştir",
       "city": "Türkiye Geneli / İlanda Belirtilen İller",
@@ -30374,636 +30782,6 @@
       "inferred_is_4b": true
     },
     {
-      "id": 1598,
-      "institution": "İstanbul Üniversitesi",
-      "title": "İstanbul Üniversitesi-Cerrahpaşa Rektörlüğünden",
-      "position": "İstanbul Üniversitesi-Cerrahpaşa Rektörlüğünden",
-      "total_positions": 1,
-      "is_exact_quota": false,
-      "quota_display": "Resmi Kılavuzda",
-      "category": "Kamu Personeli / Diğer",
-      "category_slug": "diger",
-      "category_icon": "📋",
-      "date_interval": "Son Başvuru: 05 Aralık 2026",
-      "pub_date_group": "5 Aralık",
-      "sort_key": 20261205,
-      "created_at": "2026-11-20T00:06:22.279238",
-      "created_date_str": "20 Kasım 2026",
-      "application_start_date": "",
-      "start_date_str": "",
-      "is_upcoming": false,
-      "application_end_date": "2026-12-05",
-      "sort_timestamp": "2026-11-20T00:06:22.279238",
-      "end_date_str": "05 Aralık 2026",
-      "is_cancellation": false,
-      "status": "SÜRESİ DOLDU",
-      "education_level": "İlgili bölüm mezuniyeti",
-      "kpss_requirement": "Resmi ilanda belirtilen şartlar",
-      "city": "İstanbul",
-      "source_name": "Resmi Gazete",
-      "has_pdf": false,
-      "pdf_url": null,
-      "pdf_verified": false,
-      "pdf_summary": "",
-      "positions_count": 0,
-      "source_url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/11/20261120-4-19.pdf",
-      "is_featured": false,
-      "req_v2": {
-        "track": "KPSS_B_MERKEZI",
-        "institution_sector": "devlet",
-        "confidence": "low",
-        "is_non_recruitment": false,
-        "is_tus_dus": false,
-        "is_pilot": false,
-        "employment_regime": "4A_MEMUR",
-        "application_channel": "kurum_web",
-        "special_conditions": [],
-        "market_role_key": "KPSS_B_MERKEZI_GENEL",
-        "education_allowed": [
-          "lisans",
-          "onlisans",
-          "ortaogretim"
-        ],
-        "score_by_edu": {
-          "lisans": {
-            "score_type": "P3",
-            "min_baraj": null
-          },
-          "onlisans": {
-            "score_type": "P93",
-            "min_baraj": null
-          },
-          "ortaogretim": {
-            "score_type": "P94",
-            "min_baraj": null
-          }
-        },
-        "dept_by_edu": {
-          "lisans": [],
-          "onlisans": [],
-          "ortaogretim": []
-        },
-        "certs_required": [],
-        "yds": {
-          "required": false,
-          "min_level": null,
-          "min_score": null
-        },
-        "age_rule": {
-          "max_age": null,
-          "min_age": null,
-          "basis": "jan1"
-        },
-        "gender": null,
-        "is_4b": false,
-        "has_interview": false,
-        "cities": [
-          "istanbul"
-        ],
-        "is_nationwide": false,
-        "pdf_verified": false,
-        "pdf_summary": "",
-        "positions": []
-      },
-      "inferred_education": [
-        "lisans",
-        "onlisans",
-        "ortaogretim"
-      ],
-      "inferred_score_type": "P3",
-      "inferred_min_kpss": null,
-      "inferred_dept_codes": [],
-      "inferred_cert_codes": [],
-      "inferred_max_age": null,
-      "inferred_is_kpss_free": false,
-      "inferred_is_4b": false
-    },
-    {
-      "id": 1597,
-      "institution": "Balıkesir Üniversitesi Rektörlüğü",
-      "title": "Balıkesir Üniversitesi Rektörlüğünden",
-      "position": "Balıkesir Üniversitesi Rektörlüğünden",
-      "total_positions": 1,
-      "is_exact_quota": false,
-      "quota_display": "Resmi Kılavuzda",
-      "category": "Kamu Personeli / Diğer",
-      "category_slug": "diger",
-      "category_icon": "📋",
-      "date_interval": "Son Başvuru: 05 Aralık 2026",
-      "pub_date_group": "5 Aralık",
-      "sort_key": 20261205,
-      "created_at": "2026-11-20T00:06:21.980651",
-      "created_date_str": "20 Kasım 2026",
-      "application_start_date": "",
-      "start_date_str": "",
-      "is_upcoming": false,
-      "application_end_date": "2026-12-05",
-      "sort_timestamp": "2026-11-20T00:06:21.980651",
-      "end_date_str": "05 Aralık 2026",
-      "is_cancellation": false,
-      "status": "SÜRESİ DOLDU",
-      "education_level": "İlgili bölüm mezuniyeti",
-      "kpss_requirement": "Resmi ilanda belirtilen şartlar",
-      "city": "Balıkesir",
-      "source_name": "Resmi Gazete",
-      "has_pdf": false,
-      "pdf_url": null,
-      "pdf_verified": false,
-      "pdf_summary": "",
-      "positions_count": 0,
-      "source_url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/11/20261120-4-18.pdf",
-      "is_featured": false,
-      "req_v2": {
-        "track": "KPSS_B_MERKEZI",
-        "institution_sector": "devlet",
-        "confidence": "low",
-        "is_non_recruitment": false,
-        "is_tus_dus": false,
-        "is_pilot": false,
-        "employment_regime": "4A_MEMUR",
-        "application_channel": "kurum_web",
-        "special_conditions": [],
-        "market_role_key": "KPSS_B_MERKEZI_GENEL",
-        "education_allowed": [
-          "lisans",
-          "onlisans",
-          "ortaogretim"
-        ],
-        "score_by_edu": {
-          "lisans": {
-            "score_type": "P3",
-            "min_baraj": null
-          },
-          "onlisans": {
-            "score_type": "P93",
-            "min_baraj": null
-          },
-          "ortaogretim": {
-            "score_type": "P94",
-            "min_baraj": null
-          }
-        },
-        "dept_by_edu": {
-          "lisans": [],
-          "onlisans": [],
-          "ortaogretim": []
-        },
-        "certs_required": [],
-        "yds": {
-          "required": false,
-          "min_level": null,
-          "min_score": null
-        },
-        "age_rule": {
-          "max_age": null,
-          "min_age": null,
-          "basis": "jan1"
-        },
-        "gender": null,
-        "is_4b": false,
-        "has_interview": false,
-        "cities": [
-          "balikesir"
-        ],
-        "is_nationwide": false,
-        "pdf_verified": false,
-        "pdf_summary": "",
-        "positions": []
-      },
-      "inferred_education": [
-        "lisans",
-        "onlisans",
-        "ortaogretim"
-      ],
-      "inferred_score_type": "P3",
-      "inferred_min_kpss": null,
-      "inferred_dept_codes": [],
-      "inferred_cert_codes": [],
-      "inferred_max_age": null,
-      "inferred_is_kpss_free": false,
-      "inferred_is_4b": false
-    },
-    {
-      "id": 1595,
-      "institution": "Abdullah Gül Üniversitesi Rektörlüğü",
-      "title": "Abdullah Gül Üniversitesi Rektörlüğünden",
-      "position": "Abdullah Gül Üniversitesi Rektörlüğünden",
-      "total_positions": 1,
-      "is_exact_quota": false,
-      "quota_display": "Resmi Kılavuzda",
-      "category": "Kamu Personeli / Diğer",
-      "category_slug": "diger",
-      "category_icon": "📋",
-      "date_interval": "Son Başvuru: 05 Aralık 2026",
-      "pub_date_group": "5 Aralık",
-      "sort_key": 20261205,
-      "created_at": "2026-11-20T00:06:21.382764",
-      "created_date_str": "20 Kasım 2026",
-      "application_start_date": "",
-      "start_date_str": "",
-      "is_upcoming": false,
-      "application_end_date": "2026-12-05",
-      "sort_timestamp": "2026-11-20T00:06:21.382764",
-      "end_date_str": "05 Aralık 2026",
-      "is_cancellation": false,
-      "status": "SÜRESİ DOLDU",
-      "education_level": "İlgili bölüm mezuniyeti",
-      "kpss_requirement": "Resmi ilanda belirtilen şartlar",
-      "city": "Kayseri",
-      "source_name": "Resmi Gazete",
-      "has_pdf": false,
-      "pdf_url": null,
-      "pdf_verified": false,
-      "pdf_summary": "",
-      "positions_count": 0,
-      "source_url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/11/20261120-4-16.pdf",
-      "is_featured": false,
-      "req_v2": {
-        "track": "KPSS_B_MERKEZI",
-        "institution_sector": "devlet",
-        "confidence": "low",
-        "is_non_recruitment": false,
-        "is_tus_dus": false,
-        "is_pilot": false,
-        "employment_regime": "4A_MEMUR",
-        "application_channel": "kurum_web",
-        "special_conditions": [],
-        "market_role_key": "KPSS_B_MERKEZI_GENEL",
-        "education_allowed": [
-          "lisans",
-          "onlisans",
-          "ortaogretim"
-        ],
-        "score_by_edu": {
-          "lisans": {
-            "score_type": "P3",
-            "min_baraj": null
-          },
-          "onlisans": {
-            "score_type": "P93",
-            "min_baraj": null
-          },
-          "ortaogretim": {
-            "score_type": "P94",
-            "min_baraj": null
-          }
-        },
-        "dept_by_edu": {
-          "lisans": [],
-          "onlisans": [],
-          "ortaogretim": []
-        },
-        "certs_required": [],
-        "yds": {
-          "required": false,
-          "min_level": null,
-          "min_score": null
-        },
-        "age_rule": {
-          "max_age": null,
-          "min_age": null,
-          "basis": "jan1"
-        },
-        "gender": null,
-        "is_4b": false,
-        "has_interview": false,
-        "cities": [
-          "kayseri"
-        ],
-        "is_nationwide": false,
-        "pdf_verified": false,
-        "pdf_summary": "",
-        "positions": []
-      },
-      "inferred_education": [
-        "lisans",
-        "onlisans",
-        "ortaogretim"
-      ],
-      "inferred_score_type": "P3",
-      "inferred_min_kpss": null,
-      "inferred_dept_codes": [],
-      "inferred_cert_codes": [],
-      "inferred_max_age": null,
-      "inferred_is_kpss_free": false,
-      "inferred_is_4b": false
-    },
-    {
-      "id": 1593,
-      "institution": "Mardin Artuklu Üniversitesi Rektörlüğü",
-      "title": "Mardin Artuklu Üniversitesi Rektörlüğünden",
-      "position": "Mardin Artuklu Üniversitesi Rektörlüğünden",
-      "total_positions": 1,
-      "is_exact_quota": false,
-      "quota_display": "Resmi Kılavuzda",
-      "category": "Kamu Personeli / Diğer",
-      "category_slug": "diger",
-      "category_icon": "📋",
-      "date_interval": "Son Başvuru: 05 Aralık 2026",
-      "pub_date_group": "5 Aralık",
-      "sort_key": 20261205,
-      "created_at": "2026-11-20T00:06:20.486094",
-      "created_date_str": "20 Kasım 2026",
-      "application_start_date": "",
-      "start_date_str": "",
-      "is_upcoming": false,
-      "application_end_date": "2026-12-05",
-      "sort_timestamp": "2026-11-20T00:06:20.486094",
-      "end_date_str": "05 Aralık 2026",
-      "is_cancellation": false,
-      "status": "SÜRESİ DOLDU",
-      "education_level": "İlgili bölüm mezuniyeti",
-      "kpss_requirement": "Resmi ilanda belirtilen şartlar",
-      "city": "Mardin",
-      "source_name": "Resmi Gazete",
-      "has_pdf": false,
-      "pdf_url": null,
-      "pdf_verified": false,
-      "pdf_summary": "",
-      "positions_count": 0,
-      "source_url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/11/20261120-4-13.pdf",
-      "is_featured": false,
-      "req_v2": {
-        "track": "KPSS_B_MERKEZI",
-        "institution_sector": "devlet",
-        "confidence": "low",
-        "is_non_recruitment": false,
-        "is_tus_dus": false,
-        "is_pilot": false,
-        "employment_regime": "4A_MEMUR",
-        "application_channel": "kurum_web",
-        "special_conditions": [],
-        "market_role_key": "KPSS_B_MERKEZI_GENEL",
-        "education_allowed": [
-          "lisans",
-          "onlisans",
-          "ortaogretim"
-        ],
-        "score_by_edu": {
-          "lisans": {
-            "score_type": "P3",
-            "min_baraj": null
-          },
-          "onlisans": {
-            "score_type": "P93",
-            "min_baraj": null
-          },
-          "ortaogretim": {
-            "score_type": "P94",
-            "min_baraj": null
-          }
-        },
-        "dept_by_edu": {
-          "lisans": [],
-          "onlisans": [],
-          "ortaogretim": []
-        },
-        "certs_required": [],
-        "yds": {
-          "required": false,
-          "min_level": null,
-          "min_score": null
-        },
-        "age_rule": {
-          "max_age": null,
-          "min_age": null,
-          "basis": "jan1"
-        },
-        "gender": null,
-        "is_4b": false,
-        "has_interview": false,
-        "cities": [
-          "mardin"
-        ],
-        "is_nationwide": false,
-        "pdf_verified": false,
-        "pdf_summary": "",
-        "positions": []
-      },
-      "inferred_education": [
-        "lisans",
-        "onlisans",
-        "ortaogretim"
-      ],
-      "inferred_score_type": "P3",
-      "inferred_min_kpss": null,
-      "inferred_dept_codes": [],
-      "inferred_cert_codes": [],
-      "inferred_max_age": null,
-      "inferred_is_kpss_free": false,
-      "inferred_is_4b": false
-    },
-    {
-      "id": 1592,
-      "institution": "Beykoz Üniversitesi Rektörlüğü",
-      "title": "Beykoz Üniversitesi Rektörlüğünden",
-      "position": "Beykoz Üniversitesi Rektörlüğünden",
-      "total_positions": 1,
-      "is_exact_quota": false,
-      "quota_display": "Resmi Kılavuzda",
-      "category": "Kamu Personeli / Diğer",
-      "category_slug": "diger",
-      "category_icon": "📋",
-      "date_interval": "Son Başvuru: 05 Aralık 2026",
-      "pub_date_group": "5 Aralık",
-      "sort_key": 20261205,
-      "created_at": "2026-11-20T00:06:19.597089",
-      "created_date_str": "20 Kasım 2026",
-      "application_start_date": "",
-      "start_date_str": "",
-      "is_upcoming": false,
-      "application_end_date": "2026-12-05",
-      "sort_timestamp": "2026-11-20T00:06:19.597089",
-      "end_date_str": "05 Aralık 2026",
-      "is_cancellation": false,
-      "status": "SÜRESİ DOLDU",
-      "education_level": "İlgili bölüm mezuniyeti",
-      "kpss_requirement": "Resmi ilanda belirtilen şartlar",
-      "city": "İstanbul",
-      "source_name": "Resmi Gazete",
-      "has_pdf": false,
-      "pdf_url": null,
-      "pdf_verified": false,
-      "pdf_summary": "",
-      "positions_count": 0,
-      "source_url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/11/20261120-4-10.pdf",
-      "is_featured": false,
-      "req_v2": {
-        "track": "KPSS_B_MERKEZI",
-        "institution_sector": "vakif_universitesi",
-        "confidence": "low",
-        "is_non_recruitment": false,
-        "is_tus_dus": false,
-        "is_pilot": false,
-        "employment_regime": "4A_MEMUR",
-        "application_channel": "kurum_web",
-        "special_conditions": [],
-        "market_role_key": "KPSS_B_MERKEZI_GENEL",
-        "education_allowed": [
-          "lisans",
-          "onlisans",
-          "ortaogretim"
-        ],
-        "score_by_edu": {
-          "lisans": {
-            "score_type": "P3",
-            "min_baraj": null
-          },
-          "onlisans": {
-            "score_type": "P93",
-            "min_baraj": null
-          },
-          "ortaogretim": {
-            "score_type": "P94",
-            "min_baraj": null
-          }
-        },
-        "dept_by_edu": {
-          "lisans": [],
-          "onlisans": [],
-          "ortaogretim": []
-        },
-        "certs_required": [],
-        "yds": {
-          "required": false,
-          "min_level": null,
-          "min_score": null
-        },
-        "age_rule": {
-          "max_age": null,
-          "min_age": null,
-          "basis": "jan1"
-        },
-        "gender": null,
-        "is_4b": false,
-        "has_interview": false,
-        "cities": [
-          "istanbul"
-        ],
-        "is_nationwide": false,
-        "pdf_verified": false,
-        "pdf_summary": "",
-        "positions": []
-      },
-      "inferred_education": [
-        "lisans",
-        "onlisans",
-        "ortaogretim"
-      ],
-      "inferred_score_type": "P3",
-      "inferred_min_kpss": null,
-      "inferred_dept_codes": [],
-      "inferred_cert_codes": [],
-      "inferred_max_age": null,
-      "inferred_is_kpss_free": false,
-      "inferred_is_4b": false
-    },
-    {
-      "id": 1584,
-      "institution": "BARTIN ÜNİVERSİTESİ",
-      "title": "BARTIN ÜNİVERSİTESİ - 1 SÖZLEŞMELİ PERSONEL ALACAK",
-      "position": "SÖZLEŞMELİ PERSONEL",
-      "total_positions": 1,
-      "is_exact_quota": false,
-      "quota_display": "Resmi Kılavuzda",
-      "category": "Sözleşmeli Personel",
-      "category_slug": "sozlesmeli",
-      "category_icon": "📑",
-      "date_interval": "20 Kasım - 5 Aralık",
-      "pub_date_group": "20 Kasım",
-      "sort_key": 20261120,
-      "created_at": "2026-11-19T22:32:32.978120",
-      "created_date_str": "19 Kasım 2026",
-      "application_start_date": "2026-11-20",
-      "start_date_str": "20 Kasım 2026",
-      "is_upcoming": false,
-      "application_end_date": "2026-12-05",
-      "sort_timestamp": "2026-11-19T22:32:32.978120",
-      "end_date_str": "05 Aralık 2026",
-      "is_cancellation": false,
-      "status": "SÜRESİ DOLDU",
-      "education_level": "İlgili bölüm mezuniyeti",
-      "kpss_requirement": "Resmi ilanda belirtilen şartlar",
-      "city": "Bartın",
-      "source_name": "SBB Kamu İlan",
-      "has_pdf": false,
-      "pdf_url": null,
-      "pdf_verified": false,
-      "pdf_summary": "",
-      "positions_count": 0,
-      "source_url": "https://kamuilan.sbb.gov.tr/",
-      "is_featured": false,
-      "req_v2": {
-        "track": "KPSS_B_4B",
-        "institution_sector": "devlet",
-        "confidence": "medium",
-        "is_non_recruitment": false,
-        "is_tus_dus": false,
-        "is_pilot": false,
-        "employment_regime": "4B_SOZLESMELI",
-        "application_channel": "kurum_web",
-        "special_conditions": [],
-        "market_role_key": "KPSS_B_4B_BURO",
-        "education_allowed": [
-          "lisans",
-          "onlisans",
-          "ortaogretim"
-        ],
-        "score_by_edu": {
-          "lisans": {
-            "score_type": "P3",
-            "min_baraj": null
-          },
-          "onlisans": {
-            "score_type": "P93",
-            "min_baraj": null
-          },
-          "ortaogretim": {
-            "score_type": "P94",
-            "min_baraj": null
-          }
-        },
-        "dept_by_edu": {
-          "lisans": [],
-          "onlisans": [],
-          "ortaogretim": []
-        },
-        "certs_required": [],
-        "yds": {
-          "required": false,
-          "min_level": null,
-          "min_score": null
-        },
-        "age_rule": {
-          "max_age": null,
-          "min_age": null,
-          "basis": "jan1"
-        },
-        "gender": null,
-        "is_4b": true,
-        "has_interview": false,
-        "cities": [
-          "bartin"
-        ],
-        "is_nationwide": false,
-        "pdf_verified": false,
-        "pdf_summary": "",
-        "positions": []
-      },
-      "inferred_education": [
-        "lisans",
-        "onlisans",
-        "ortaogretim"
-      ],
-      "inferred_score_type": "P3",
-      "inferred_min_kpss": null,
-      "inferred_dept_codes": [],
-      "inferred_cert_codes": [],
-      "inferred_max_age": null,
-      "inferred_is_kpss_free": false,
-      "inferred_is_4b": true
-    },
-    {
       "id": 1583,
       "institution": "ADLİ TIP KURUMU BAŞKANLIĞI",
       "title": "ADLİ TIP KURUMU BAŞKANLIĞI - 181 SÖZLEŞMELİ PERSONEL ALACAK",
@@ -31943,12 +31721,12 @@
       "created_date_str": "19 Kasım 2026",
       "application_start_date": "2026-12-14",
       "start_date_str": "14 Aralık 2026",
-      "is_upcoming": true,
+      "is_upcoming": false,
       "application_end_date": "2026-12-25",
       "sort_timestamp": "2026-11-19T05:47:17.278985",
       "end_date_str": "25 Aralık 2026",
       "is_cancellation": false,
-      "status": "YAKINDA BAŞLIYOR",
+      "status": "BAŞVURUYA AÇIK",
       "education_level": "İlgili bölüm mezuniyeti",
       "kpss_requirement": "Resmi ilanda belirtilen şartlar",
       "city": "Bolu",
@@ -33611,109 +33389,6 @@
       "inferred_is_4b": true
     },
     {
-      "id": 1405,
-      "institution": "SAVUNMA SANAYİİ BAŞKANLIĞI",
-      "title": "SAVUNMA SANAYİİ BAŞKANLIĞI - PROJE BAZLI SÖZLEŞMELİ PERSONEL ALIMI GİRİŞ SINAVI 2026",
-      "position": "PROJE BAZLI SÖZLEŞMELİ PERSONEL",
-      "total_positions": 1,
-      "is_exact_quota": false,
-      "quota_display": "Resmi Kılavuzda",
-      "category": "Sözleşmeli Personel",
-      "category_slug": "sozlesmeli",
-      "category_icon": "📑",
-      "date_interval": "Son Başvuru: 05 Aralık 2026",
-      "pub_date_group": "5 Aralık",
-      "sort_key": 20261205,
-      "created_at": "2026-11-11T21:12:57.445687",
-      "created_date_str": "11 Kasım 2026",
-      "application_start_date": "",
-      "start_date_str": "",
-      "is_upcoming": false,
-      "application_end_date": "2026-12-05",
-      "sort_timestamp": "2026-11-11T21:12:57.445687",
-      "end_date_str": "05 Aralık 2026",
-      "is_cancellation": false,
-      "status": "SÜRESİ DOLDU",
-      "education_level": "İlgili bölüm mezuniyeti",
-      "kpss_requirement": "Resmi ilanda belirtilen şartlar",
-      "city": "Türkiye Geneli / İlanda Belirtilen İller",
-      "source_name": "Kariyer Kapısı (CBİKO)",
-      "has_pdf": false,
-      "pdf_url": null,
-      "pdf_verified": false,
-      "pdf_summary": "",
-      "positions_count": 0,
-      "source_url": "https://kariyerkapisi.gov.tr/IlanDetay?i=41353f9d-7dda-4b65-b2ba-de6bf8e72f54",
-      "is_featured": true,
-      "req_v2": {
-        "track": "KPSS_B_4B",
-        "institution_sector": "devlet",
-        "confidence": "medium",
-        "is_non_recruitment": false,
-        "is_tus_dus": false,
-        "is_pilot": false,
-        "employment_regime": "4B_SOZLESMELI",
-        "application_channel": "kariyer_kapisi",
-        "special_conditions": [],
-        "market_role_key": "KPSS_B_4B_BURO",
-        "education_allowed": [
-          "lisans",
-          "onlisans",
-          "ortaogretim"
-        ],
-        "score_by_edu": {
-          "lisans": {
-            "score_type": "P3",
-            "min_baraj": null
-          },
-          "onlisans": {
-            "score_type": "P93",
-            "min_baraj": null
-          },
-          "ortaogretim": {
-            "score_type": "P94",
-            "min_baraj": null
-          }
-        },
-        "dept_by_edu": {
-          "lisans": [],
-          "onlisans": [],
-          "ortaogretim": []
-        },
-        "certs_required": [],
-        "yds": {
-          "required": false,
-          "min_level": null,
-          "min_score": null
-        },
-        "age_rule": {
-          "max_age": null,
-          "min_age": null,
-          "basis": "jan1"
-        },
-        "gender": null,
-        "is_4b": true,
-        "has_interview": false,
-        "cities": [],
-        "is_nationwide": true,
-        "pdf_verified": false,
-        "pdf_summary": "",
-        "positions": []
-      },
-      "inferred_education": [
-        "lisans",
-        "onlisans",
-        "ortaogretim"
-      ],
-      "inferred_score_type": "P3",
-      "inferred_min_kpss": null,
-      "inferred_dept_codes": [],
-      "inferred_cert_codes": [],
-      "inferred_max_age": null,
-      "inferred_is_kpss_free": false,
-      "inferred_is_4b": true
-    },
-    {
       "id": 1375,
       "institution": "Antalya Gündoğmuş Belediyesi",
       "title": "Antalya Gündoğmuş Belediyesi Memur Alım İlanı 05.01.2027",
@@ -34631,12 +34306,12 @@
       "created_date_str": "30 Ekim 2026",
       "application_start_date": "2026-12-14",
       "start_date_str": "14 Aralık 2026",
-      "is_upcoming": true,
+      "is_upcoming": false,
       "application_end_date": "2026-12-18",
       "sort_timestamp": "2026-10-30T09:52:26.957716",
       "end_date_str": "18 Aralık 2026",
       "is_cancellation": false,
-      "status": "YAKINDA BAŞLIYOR",
+      "status": "BAŞVURUYA AÇIK",
       "education_level": "İlgili bölüm mezuniyeti",
       "kpss_requirement": "Resmi ilanda belirtilen şartlar",
       "city": "Konya",

@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-12T22:34:01.552160+00:00",
-  "generated_at_tr": "13.12.2026 01:34 TSİ",
+  "generated_at": "2026-12-13T21:57:41.398208+00:00",
+  "generated_at_tr": "14.12.2026 00:57 TSİ",
   "schedule": "Günde 3 kez otomatik (09:17 / 14:17 / 19:17 TSİ — GitHub Actions)",
   "agents": [
     {
@@ -9,10 +9,10 @@
       "module": "ArticleFetcherAgent",
       "role": "Resmi kurumlardan tam metin çekimi ve mükerrer kayıt eleme",
       "status": "active",
-      "last_run": "2026-12-12T22:32:11.060753+00:00",
+      "last_run": "2026-12-13T21:55:30.495270+00:00",
       "metrics": {
-        "Taranan Ham Bülten": 18,
-        "Benzersiz Kaynak": 18,
+        "Taranan Ham Bülten": 16,
+        "Benzersiz Kaynak": 16,
         "Elenen Mükerrer": 0
       }
     },
@@ -23,11 +23,11 @@
       "role": "NVIDIA Nemotron-3-Ultra-550B ile özgün Türkçe haber üretimi",
       "status": "active",
       "model": "nvidia/nemotron-3-ultra-550b-a55b",
-      "last_run": "2026-12-12T22:33:46.613124+00:00",
+      "last_run": "2026-12-13T21:57:23.039551+00:00",
       "metrics": {
-        "Üretilen Makale": 18,
-        "Ort. Kelime": 356,
-        "Min / Max Kelime": "277 / 547"
+        "Üretilen Makale": 16,
+        "Ort. Kelime": 370,
+        "Min / Max Kelime": "292 / 547"
       }
     },
     {
@@ -36,9 +36,9 @@
       "module": "VisualCuratorAgent",
       "role": "Stok kütüphanesi + blur/karartma ile 1200x675 WebP dergi kapağı üretimi",
       "status": "active",
-      "last_run": "2026-12-12T22:33:46.613124+00:00",
+      "last_run": "2026-12-13T21:57:23.039551+00:00",
       "metrics": {
-        "WebP Kapak": 85,
+        "WebP Kapak": 88,
         "Stok Havuzu": 16,
         "Ort. Boyut": "39.0 KB"
       }
@@ -49,9 +49,9 @@
       "module": "QualityGateAgent",
       "role": "Kelime, kesik metin ([...]), encoding ve görsel yayın denetimi",
       "status": "active",
-      "last_run": "2026-12-12T22:33:46.613124+00:00",
+      "last_run": "2026-12-13T21:57:23.039551+00:00",
       "metrics": {
-        "Onaylanan": 18,
+        "Onaylanan": 16,
         "Reddedilen": 0,
         "Onay Oranı": "%100.0"
       }
@@ -62,20 +62,36 @@
       "module": "SSGBuilder + PatronAIBriefing",
       "role": "Statik HTML derleme, temiz sitemap ve NVIDIA yönetici brifingi",
       "status": "active",
-      "last_run": "2026-12-12T22:34:01.488081+00:00",
+      "last_run": "2026-12-13T21:57:41.356380+00:00",
       "metrics": {
-        "Statik Sayfa": 96,
-        "Aktif İlan": 177,
+        "Statik Sayfa": 94,
+        "Aktif İlan": 176,
         "Brifing": "Nemotron-550B"
       }
     }
   ],
   "recent_outputs": [
     {
+      "headline": "İki defa istifa eden memur yeniden atanabilir mi?",
+      "institution": "Kamu Gündemi",
+      "slug": "iki-defa-istifa-eden-memur-yeniden-atanabilir-mi",
+      "word_count": 338,
+      "generated_by": "nvidia_nemotron_550b_agent",
+      "publish_date": "13 Aralık 2026"
+    },
+    {
+      "headline": "Asgari Ücret Komisyonu 15 Aralık'ta İkinci Toplantı Yapacak",
+      "institution": "Kamu Gündemi",
+      "slug": "asgari-ucret-komisyonu-15-aralik-ta-ikinci-toplanti-yapacak",
+      "word_count": 366,
+      "generated_by": "nvidia_nemotron_550b_agent",
+      "publish_date": "13 Aralık 2026"
+    },
+    {
       "headline": "Boztepe Belediyesi maden mühendisi alımında sınav listesi iddiaları gündemde",
       "institution": "Kamu Gündemi",
       "slug": "boztepe-belediyesi-maden-muhendisi-aliminda-sinav-listesi-iddialari",
-      "word_count": 298,
+      "word_count": 312,
       "generated_by": "nvidia_nemotron_550b_agent",
       "publish_date": "12 Aralık 2026"
     },
@@ -96,10 +112,10 @@
       "publish_date": "12 Aralık 2026"
     },
     {
-      "headline": "MEB yurt dışı öğretmen seçme sınavı başvuru kılavuzunu yayımladı",
+      "headline": "MEB Yurt Dışı Görevli Öğretmen Seçme Sınavı Başvuru Kilavuzunu Yayınladı",
       "institution": "T.C. Millî Eğitim Bakanlığı",
-      "slug": "meb-yurt-disi-ogretmen-secme-sinavi-basvuru-kilavuzunu-yayimladi",
-      "word_count": 322,
+      "slug": "meb-yurt-disi-gorevli-ogretmen-secme-sinavi-basvuru-kilavuzunu-yayinladi",
+      "word_count": 366,
       "generated_by": "nvidia_nemotron_550b_agent",
       "publish_date": "12 Aralık 2026"
     },
@@ -180,38 +196,6 @@
       "institution": "ÖSYM",
       "slug": "dort-kamu-kurumu-35-personel-alacak-tika-kpss-sartsiz-is-ilani",
       "word_count": 547,
-      "generated_by": "nvidia_nemotron_550b_agent",
-      "publish_date": "10 Aralık 2026"
-    },
-    {
-      "headline": "ÖSYM 2026-GUY/2 Sınav Sonuçlarını Açladı Kılavuz Yayınlandı",
-      "institution": "T.C. Ölçme, Seçme ve Yerleştirme Merkezi (ÖSYM)",
-      "slug": "osym-2026-guy-2-sinav-sonuclarini-acladi-kilavuz-yayinlandi",
-      "word_count": 277,
-      "generated_by": "nvidia_nemotron_550b_agent",
-      "publish_date": "10 Aralık 2026"
-    },
-    {
-      "headline": "SGK Sosyal Güvenlik Denetmen Yardımcısı Yedek Sıra Atamalarını Açıkladı",
-      "institution": "T.C. Sosyal Güvenlik Kurumu Başkanlığı (SGK)",
-      "slug": "sgk-sosyal-guvenlik-denetmen-yardimcisi-yedek-sira-atamalarini-acikladi",
-      "word_count": 356,
-      "generated_by": "nvidia_nemotron_550b_agent",
-      "publish_date": "10 Aralık 2026"
-    },
-    {
-      "headline": "Tokat Kaledibi Kentsel Dönüşüm Konutları Kura Çekimi Gerçekleştirildi",
-      "institution": "T.C. Çevre, Şehircilik ve İklim Değişikliği Bakanlığı (TOKİ)",
-      "slug": "tokat-kaledibi-kentsel-donusum-konutlari-kura-cekimi-gerceklestirildi",
-      "word_count": 338,
-      "generated_by": "nvidia_nemotron_550b_agent",
-      "publish_date": "10 Aralık 2026"
-    },
-    {
-      "headline": "ÖSYM 2027 Kaymakamlık Nihai Başvuruları İçin Kılavuzu Yayınladı",
-      "institution": "T.C. Ölçme, Seçme ve Yerleştirme Merkezi (ÖSYM)",
-      "slug": "osym-2027-kaymakamlik-nihai-basvurulari-icin-kilavuzu-yayinladi",
-      "word_count": 279,
       "generated_by": "nvidia_nemotron_550b_agent",
       "publish_date": "10 Aralık 2026"
     }

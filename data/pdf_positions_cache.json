@@ -132,7 +132,7 @@
     "text_sha256": "",
     "source_type": "kk_empty",
     "pdf_local_path": null,
-    "extracted_at": "2026-12-12T22:23:16.242876+00:00",
+    "extracted_at": "2026-12-13T21:48:10.760722+00:00",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
@@ -271,7 +271,7 @@
     "text_sha256": "",
     "source_type": "kk_empty",
     "pdf_local_path": null,
-    "extracted_at": "2026-12-12T22:23:18.445386+00:00",
+    "extracted_at": "2026-12-13T21:48:27.713118+00:00",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
@@ -285,7 +285,7 @@
     "text_sha256": "",
     "source_type": "kk_empty",
     "pdf_local_path": null,
-    "extracted_at": "2026-12-12T22:23:48.979875+00:00",
+    "extracted_at": "2026-12-13T21:48:41.914605+00:00",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
@@ -312,15 +312,15 @@
     "version": "4.0",
     "job_id": 1843,
     "text_sha256": "",
-    "source_type": "fetch_err",
-    "pdf_local_path": null,
-    "extracted_at": "2026-12-12T22:24:35.698165+00:00",
+    "source_type": "resmi_gazete_pdf_scanned",
+    "pdf_local_path": "data/documents/sbb_1843.pdf",
+    "extracted_at": "2026-12-13T21:49:15.680349+00:00",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
     "summary_tr": "",
     "positions": [],
-    "fetch_note": "fetch_err:HTTPSConnectionPool(host='www.resmigazete.gov.tr', port=443): Max retries exceed"
+    "fetch_note": "resmi_gazete_pdf_low_text:106c"
   },
   "1842": {
     "version": "4.0",
@@ -358,7 +358,7 @@
     "text_sha256": "",
     "source_type": "kk_empty",
     "pdf_local_path": null,
-    "extracted_at": "2026-12-12T22:23:48.979521+00:00",
+    "extracted_at": "2026-12-13T21:48:59.010718+00:00",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
@@ -372,7 +372,7 @@
     "text_sha256": "",
     "source_type": "kk_empty",
     "pdf_local_path": null,
-    "extracted_at": "2026-12-12T22:25:07.362433+00:00",
+    "extracted_at": "2026-12-13T21:49:47.545741+00:00",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
@@ -386,7 +386,7 @@
     "text_sha256": "",
     "source_type": "igt_empty",
     "pdf_local_path": null,
-    "extracted_at": "2026-12-12T22:25:08.232922+00:00",
+    "extracted_at": "2026-12-13T21:49:47.717673+00:00",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
@@ -400,7 +400,7 @@
     "text_sha256": "",
     "source_type": "igt_empty",
     "pdf_local_path": null,
-    "extracted_at": "2026-12-12T22:25:08.376569+00:00",
+    "extracted_at": "2026-12-13T21:49:48.197800+00:00",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
@@ -563,7 +563,7 @@
     "text_sha256": "",
     "source_type": "kk_empty",
     "pdf_local_path": null,
-    "extracted_at": "2026-12-12T22:25:10.981302+00:00",
+    "extracted_at": "2026-12-13T21:49:47.711441+00:00",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
@@ -720,7 +720,7 @@
     "text_sha256": "",
     "source_type": "igt_empty",
     "pdf_local_path": null,
-    "extracted_at": "2026-12-12T22:26:04.119334+00:00",
+    "extracted_at": "2026-12-13T21:50:53.774659+00:00",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
@@ -1063,7 +1063,7 @@
     "text_sha256": "",
     "source_type": "kk_empty",
     "pdf_local_path": null,
-    "extracted_at": "2026-12-12T22:27:50.528646+00:00",
+    "extracted_at": "2026-12-13T21:52:08.993735+00:00",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
@@ -1126,7 +1126,7 @@
     "text_sha256": "",
     "source_type": "kk_empty",
     "pdf_local_path": null,
-    "extracted_at": "2026-12-12T22:28:03.247274+00:00",
+    "extracted_at": "2026-12-13T21:52:31.731992+00:00",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
@@ -1140,7 +1140,7 @@
     "text_sha256": "",
     "source_type": "igt_empty",
     "pdf_local_path": null,
-    "extracted_at": "2026-12-12T22:27:53.461988+00:00",
+    "extracted_at": "2026-12-13T21:52:11.625113+00:00",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
@@ -1616,7 +1616,7 @@
     "text_sha256": "",
     "source_type": "kk_empty",
     "pdf_local_path": null,
-    "extracted_at": "2026-12-12T22:25:32.367311+00:00",
+    "extracted_at": "2026-12-13T21:49:52.000653+00:00",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
@@ -2547,7 +2547,7 @@
     "text_sha256": "",
     "source_type": "kk_empty",
     "pdf_local_path": null,
-    "extracted_at": "2026-12-12T22:29:49.240359+00:00",
+    "extracted_at": "2026-12-13T21:53:03.095617+00:00",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
@@ -4037,7 +4037,7 @@
     "text_sha256": "",
     "source_type": "sbb_no_pdf",
     "pdf_local_path": null,
-    "extracted_at": "2026-12-12T22:31:07.494582+00:00",
+    "extracted_at": "2026-12-13T21:54:27.668293+00:00",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
@@ -4673,13 +4673,13 @@
     "text_sha256": "3b42488ed8bb246dffe6035afffa2caf6a3bde545aa123e2ca080b43dc4a50b8",
     "source_type": "local_pdf",
     "pdf_local_path": "data/documents/sbb_1412.pdf",
-    "extracted_at": "2026-12-12T22:31:13.952547+00:00",
+    "extracted_at": "2026-12-13T21:54:37.372336+00:00",
     "fetch_note": "local_pdf:149c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
-    "summary_tr": "Cumhurbaşkanlığı Savunma Sanayii Başkanlığı Proje Bazlı Sözleşmeli Personel Alımı Giriş Sınavı ilanı mevcuttur. Belge metninde pozisyon, adet, eğitim, bölüm, puan türü, yaş, cinsiyet veya sertifika gibi kadro detayları yer almamaktadır.",
+    "summary_tr": "Belge sadece ilan başlığı ve sayfa numarası içerir; pozisyon, adet, şart veya kadro tablosu bulunmamaktadır.",
     "positions": []
   },
   "1457": {
@@ -5183,7 +5183,7 @@
     "text_sha256": "",
     "source_type": "kk_empty",
     "pdf_local_path": null,
-    "extracted_at": "2026-12-12T22:31:45.374601+00:00",
+    "extracted_at": "2026-12-13T21:55:08.242054+00:00",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
@@ -5551,327 +5551,16 @@
   "1861": {
     "version": "4.0",
     "job_id": 1861,
-    "text_sha256": "15577fe61b485b3947cc3d1dba3f1807053679a80753f716fb3d9ac823d11b81",
-    "source_type": "ilan_gov_tr_api",
+    "text_sha256": "",
+    "source_type": "igt_empty",
     "pdf_local_path": null,
-    "extracted_at": "2026-12-08T21:48:28.247346+00:00",
-    "fetch_note": "igt_api:41332c",
-    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
-    "pdf_verified": true,
+    "extracted_at": "2026-12-13T21:48:11.568477+00:00",
+    "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
-    "summary_tr": "Doğa Koruma ve Millî Parklar Genel Müdürlüğü tarafından toplam 406 sözleşmeli personel alımı yapılacaktır. Merkezde 21, taşrada 385 pozisyon bulunmaktadır.",
-    "positions": [
-      {
-        "sira": 1,
-        "unvan": "Destek Personeli (Temizlik)",
-        "adet": 166,
-        "education_level": "ortaogretim",
-        "accepts_any_department": true,
-        "departments": [],
-        "osym_codes": [
-          "2001"
-        ],
-        "score_type": "P94",
-        "min_kpss": 50,
-        "cert_codes": [],
-        "cert_notes": [
-          "SGK temizlik meslek kodlarında en az 140 gün çalışma tecrübesi",
-          "Bulaşıcı hastalık engeli bulunmaması sağlık raporu"
-        ],
-        "yds_min_score": null,
-        "max_age": null,
-        "gender": null,
-        "special_notes": [
-          "Vardiyalı çalışma",
-          "Temizlik, taşıma ve servis hizmeti"
-        ]
-      },
-      {
-        "sira": 2,
-        "unvan": "Destek Personeli (Şoför)",
-        "adet": 152,
-        "education_level": "ortaogretim",
-        "accepts_any_department": true,
-        "departments": [],
-        "osym_codes": [
-          "2001"
-        ],
-        "score_type": "P94",
-        "min_kpss": 50,
-        "cert_codes": [
-          "6552",
-          "6555"
-        ],
-        "cert_notes": [
-          "En az D sınıfı sürücü belgesi ve SRC belgesi (İstanbul ve Van'da zorunlu)"
-        ],
-        "yds_min_score": null,
-        "max_age": null,
-        "gender": null,
-        "special_notes": [
-          "En az 1 yıl şoförlük tecrübesi",
-          "Şoförlük sağlık raporu"
-        ]
-      },
-      {
-        "sira": 3,
-        "unvan": "Destek Personeli (Aşçı)",
-        "adet": 1,
-        "education_level": "ortaogretim",
-        "accepts_any_department": true,
-        "departments": [],
-        "osym_codes": [
-          "2001"
-        ],
-        "score_type": "P94",
-        "min_kpss": 50,
-        "cert_codes": [],
-        "cert_notes": [
-          "En az 1 yıl aşçılık tecrübesi",
-          "Bulaşıcı hastalık engeli bulunmaması sağlık raporu"
-        ],
-        "yds_min_score": null,
-        "max_age": null,
-        "gender": null,
-        "special_notes": []
-      },
-      {
-        "sira": 4,
-        "unvan": "Mühendis (Gıda)",
-        "adet": 1,
-        "education_level": "lisans",
-        "accepts_any_department": false,
-        "departments": [
-          "Gıda Mühendisliği",
-          "Gıda İşleme Mühendisliği"
-        ],
-        "osym_codes": [
-          "4581"
-        ],
-        "score_type": "P3",
-        "min_kpss": 70,
-        "cert_codes": [],
-        "cert_notes": [],
-        "yds_min_score": null,
-        "max_age": null,
-        "gender": null,
-        "special_notes": [
-          "Sağlık beyan formu"
-        ]
-      },
-      {
-        "sira": 5,
-        "unvan": "Tekniker (Gıda)",
-        "adet": 2,
-        "education_level": "onlisans",
-        "accepts_any_department": false,
-        "departments": [
-          "Gıda Teknolojisi",
-          "Gıda Teknikerliği",
-          "Fermantasyon",
-          "Fermantasyon Teknikerliği",
-          "Fermente Ürünler"
-        ],
-        "osym_codes": [
-          "3059"
-        ],
-        "score_type": "P93",
-        "min_kpss": 70,
-        "cert_codes": [],
-        "cert_notes": [],
-        "yds_min_score": null,
-        "max_age": null,
-        "gender": null,
-        "special_notes": [
-          "Sağlık beyan formu"
-        ]
-      },
-      {
-        "sira": 6,
-        "unvan": "Tekniker (Bilgisayar)",
-        "adet": 2,
-        "education_level": "onlisans",
-        "accepts_any_department": false,
-        "departments": [
-          "Bilgisayar ve Enformasyon Sistemleri",
-          "Bilişim Sistemleri ve Teknolojileri",
-          "Bilgisayar Teknolojileri ve Yönetimi",
-          "Bilgisayar Teknolojisi",
-          "Bilgisayar Donanımı",
-          "Bilgisayar Teknolojileri ve Bilişim Sistemleri",
-          "Muhabere ve Elektronik Bilgi Sistemleri",
-          "Bulut Bilişim Operatörlüğü",
-          "Bilgisayar Programcılığı",
-          "Bilgisayar Programcılığı (İnternet)",
-          "Bilgisayar Programlama",
-          "Bilgisayar Teknolojisi ve Programlama",
-          "Web Teknolojileri ve Programlama",
-          "Bilgisayar Bilimleri",
-          "Arka-Yüz Yazılım Geliştirme",
-          "Ön-Yüz Yazılım Geliştirme"
-        ],
-        "osym_codes": [
-          "3249",
-          "3293"
-        ],
-        "score_type": "P93",
-        "min_kpss": 70,
-        "cert_codes": [],
-        "cert_notes": [],
-        "yds_min_score": null,
-        "max_age": null,
-        "gender": null,
-        "special_notes": [
-          "Sağlık beyan formu"
-        ]
-      },
-      {
-        "sira": 7,
-        "unvan": "Teknisyen (Tesisat Teknolojisi ve İklimlendirme)",
-        "adet": 2,
-        "education_level": "ortaogretim",
-        "accepts_any_department": false,
-        "departments": [
-          "Tesisat Teknolojisi Alanı ve Dalları",
-          "Tesisat Teknolojisi ve İklimlendirme Alanı ve Dallarından"
-        ],
-        "osym_codes": [
-          "2061"
-        ],
-        "score_type": "P94",
-        "min_kpss": 50,
-        "cert_codes": [],
-        "cert_notes": [],
-        "yds_min_score": null,
-        "max_age": null,
-        "gender": null,
-        "special_notes": [
-          "Sağlık raporu"
-        ]
-      },
-      {
-        "sira": 8,
-        "unvan": "Teknisyen (Elektrik-Elektronik)",
-        "adet": 2,
-        "education_level": "ortaogretim",
-        "accepts_any_department": false,
-        "departments": [
-          "Elektrik-Elektronik Teknolojisi Alanı ve Dallarından"
-        ],
-        "osym_codes": [
-          "2023"
-        ],
-        "score_type": "P94",
-        "min_kpss": 50,
-        "cert_codes": [],
-        "cert_notes": [],
-        "yds_min_score": null,
-        "max_age": null,
-        "gender": null,
-        "special_notes": []
-      },
-      {
-        "sira": 9,
-        "unvan": "Avukat",
-        "adet": 10,
-        "education_level": "lisans",
-        "accepts_any_department": false,
-        "departments": [
-          "Hukuk"
-        ],
-        "osym_codes": [
-          "4419"
-        ],
-        "score_type": "P3",
-        "min_kpss": 70,
-        "cert_codes": [],
-        "cert_notes": [],
-        "yds_min_score": null,
-        "max_age": null,
-        "gender": null,
-        "special_notes": []
-      },
-      {
-        "sira": 10,
-        "unvan": "Biolog",
-        "adet": 12,
-        "education_level": "lisans",
-        "accepts_any_department": false,
-        "departments": [
-          "Biyoloji",
-          "Tıbbi Biyolojik Bilimler",
-          "Biyoloji Bilimleri ve Biyomühendislik",
-          "Moleküler Biyoloji",
-          "Moleküler Biyoloji ve Genetik",
-          "Biyoteknoloji ve Moleküler Biyoloji"
-        ],
-        "osym_codes": [
-          "4533",
-          "4535"
-        ],
-        "score_type": "P3",
-        "min_kpss": 70,
-        "cert_codes": [],
-        "cert_notes": [],
-        "yds_min_score": null,
-        "max_age": null,
-        "gender": null,
-        "special_notes": []
-      },
-      {
-        "sira": 11,
-        "unvan": "Koruma ve Güvenlik Görevlisi",
-        "adet": 36,
-        "education_level": "karma",
-        "accepts_any_department": true,
-        "departments": [],
-        "osym_codes": [],
-        "score_type": "OZEL",
-        "min_kpss": null,
-        "cert_codes": [
-          "6217"
-        ],
-        "cert_notes": [
-          "Geçerli özel güvenlik görevlisi kimlik kartı (en az 6 ay)"
-        ],
-        "yds_min_score": null,
-        "max_age": null,
-        "gender": "erkek",
-        "special_notes": [
-          "160 cm'den kısa boylu olmamak",
-          "Özel güvenlik sağlık raporu"
-        ]
-      },
-      {
-        "sira": 12,
-        "unvan": "Mühendis (Bilgisayar)",
-        "adet": 62,
-        "education_level": "lisans",
-        "accepts_any_department": false,
-        "departments": [
-          "Bilgisayar Mühendisliği",
-          "Bilgisayar Bilimleri Mühendisliği",
-          "Bilgisayar Bilimi ve Mühendisliği",
-          "Bilişim Sistemleri Mühendisliği",
-          "Bilgisayar ve Enformatik Mühendisliği",
-          "Kontrol ve Bilgisayar Mühendisliği",
-          "Yazılım Mühendisliği",
-          "Bilgisayar ve Yazılım Mühendisliği"
-        ],
-        "osym_codes": [
-          "4531"
-        ],
-        "score_type": "P3",
-        "min_kpss": 70,
-        "cert_codes": [],
-        "cert_notes": [],
-        "yds_min_score": null,
-        "max_age": null,
-        "gender": null,
-        "special_notes": []
-      }
-    ]
+    "summary_tr": "",
+    "positions": [],
+    "fetch_note": "igt_empty:0c"
   },
   "1857": {
     "version": "4.0",
@@ -5879,7 +5568,7 @@
     "text_sha256": "",
     "source_type": "kk_empty",
     "pdf_local_path": null,
-    "extracted_at": "2026-12-12T22:24:20.226669+00:00",
+    "extracted_at": "2026-12-13T21:49:12.938627+00:00",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
@@ -6525,7 +6214,7 @@
     "text_sha256": "",
     "source_type": "kk_empty",
     "pdf_local_path": null,
-    "extracted_at": "2026-12-12T22:21:28.387660+00:00",
+    "extracted_at": "2026-12-13T21:46:37.949983+00:00",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
@@ -6539,7 +6228,7 @@
     "text_sha256": "",
     "source_type": "kk_empty",
     "pdf_local_path": null,
-    "extracted_at": "2026-12-12T22:20:54.931914+00:00",
+    "extracted_at": "2026-12-13T21:46:22.938026+00:00",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
@@ -6553,7 +6242,7 @@
     "text_sha256": "",
     "source_type": "kk_empty",
     "pdf_local_path": null,
-    "extracted_at": "2026-12-12T22:21:49.281594+00:00",
+    "extracted_at": "2026-12-13T21:46:53.673671+00:00",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
@@ -6567,7 +6256,7 @@
     "text_sha256": "",
     "source_type": "kk_empty",
     "pdf_local_path": null,
-    "extracted_at": "2026-12-12T22:22:20.009823+00:00",
+    "extracted_at": "2026-12-13T21:47:24.901275+00:00",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
@@ -6581,7 +6270,7 @@
     "text_sha256": "",
     "source_type": "kk_empty",
     "pdf_local_path": null,
-    "extracted_at": "2026-12-12T22:22:33.046020+00:00",
+    "extracted_at": "2026-12-13T21:47:39.196067+00:00",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
@@ -6647,7 +6336,7 @@
     "text_sha256": "",
     "source_type": "kk_empty",
     "pdf_local_path": null,
-    "extracted_at": "2026-12-12T22:21:59.107974+00:00",
+    "extracted_at": "2026-12-13T21:47:07.981402+00:00",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
@@ -7304,7 +6993,7 @@
     "text_sha256": "",
     "source_type": "kk_empty",
     "pdf_local_path": null,
-    "extracted_at": "2026-12-12T22:20:18.837387+00:00",
+    "extracted_at": "2026-12-13T21:45:32.569737+00:00",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
@@ -7318,7 +7007,7 @@
     "text_sha256": "",
     "source_type": "kk_empty",
     "pdf_local_path": null,
-    "extracted_at": "2026-12-12T22:19:43.139965+00:00",
+    "extracted_at": "2026-12-13T21:45:01.537729+00:00",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
@@ -7401,7 +7090,7 @@
     "text_sha256": "",
     "source_type": "kk_empty",
     "pdf_local_path": null,
-    "extracted_at": "2026-12-12T22:18:50.359724+00:00",
+    "extracted_at": "2026-12-13T21:44:19.992136+00:00",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
@@ -7415,7 +7104,7 @@
     "text_sha256": "",
     "source_type": "kk_empty",
     "pdf_local_path": null,
-    "extracted_at": "2026-12-12T22:18:40.993649+00:00",
+    "extracted_at": "2026-12-13T21:43:58.560197+00:00",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
@@ -7531,7 +7220,7 @@
     "text_sha256": "",
     "source_type": "kk_empty",
     "pdf_local_path": null,
-    "extracted_at": "2026-12-12T22:19:11.052510+00:00",
+    "extracted_at": "2026-12-13T21:44:29.198134+00:00",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
@@ -7605,7 +7294,7 @@
     "text_sha256": "",
     "source_type": "resmi_gazete_pdf_scanned",
     "pdf_local_path": "data/documents/sbb_1933.pdf",
-    "extracted_at": "2026-12-12T22:19:11.889839+00:00",
+    "extracted_at": "2026-12-13T21:44:29.562006+00:00",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
@@ -7634,7 +7323,7 @@
     "text_sha256": "",
     "source_type": "resmi_gazete_pdf_scanned",
     "pdf_local_path": "data/documents/sbb_1931.pdf",
-    "extracted_at": "2026-12-12T22:19:12.081717+00:00",
+    "extracted_at": "2026-12-13T21:44:29.758000+00:00",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
@@ -7781,13 +7470,13 @@
     "text_sha256": "a11dc84ae4147b6e17f55c744ad44ffe076a7d6021c25eb1951f9ab7b8718044",
     "source_type": "local_pdf",
     "pdf_local_path": "data/documents/sbb_1983.pdf",
-    "extracted_at": "2026-12-12T22:16:31.832079+00:00",
+    "extracted_at": "2026-12-13T21:42:23.002559+00:00",
     "fetch_note": "local_pdf:138c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
-    "summary_tr": "TİKA Sözleşmeli Alan Uzmanı alım ilanı mevcuttur ancak belge metni pozisyon, adet, şart ve tablo bilgilerini içermemektedir.",
+    "summary_tr": "TİKA tarafından Sözleşmeli Alan Uzmanı alım ilanı yayımlandı. Belge metninde pozisyon, adet, eğitim, bölüm, puan türü, yaş, cinsiyet ve sertifika gibi detaylı alım şartları yer almamaktadır.",
     "positions": []
   },
   "1982": {
@@ -7796,7 +7485,7 @@
     "text_sha256": "",
     "source_type": "kk_empty",
     "pdf_local_path": null,
-    "extracted_at": "2026-12-12T22:16:59.188004+00:00",
+    "extracted_at": "2026-12-13T21:42:53.712060+00:00",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
@@ -7810,7 +7499,7 @@
     "text_sha256": "",
     "source_type": "kk_empty",
     "pdf_local_path": null,
-    "extracted_at": "2026-12-12T22:17:05.220159+00:00",
+    "extracted_at": "2026-12-13T21:43:18.553747+00:00",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
@@ -7824,7 +7513,7 @@
     "text_sha256": "",
     "source_type": "kk_empty",
     "pdf_local_path": null,
-    "extracted_at": "2026-12-12T22:17:30.569677+00:00",
+    "extracted_at": "2026-12-13T21:43:18.553919+00:00",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
@@ -7990,7 +7679,7 @@
     "text_sha256": "",
     "source_type": "kk_empty",
     "pdf_local_path": null,
-    "extracted_at": "2026-12-12T22:17:38.600285+00:00",
+    "extracted_at": "2026-12-13T21:43:24.431669+00:00",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
@@ -8004,7 +7693,7 @@
     "text_sha256": "",
     "source_type": "kk_empty",
     "pdf_local_path": null,
-    "extracted_at": "2026-12-12T22:18:04.707978+00:00",
+    "extracted_at": "2026-12-13T21:43:49.277921+00:00",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
@@ -8200,13 +7889,13 @@
     "text_sha256": "a11dc84ae4147b6e17f55c744ad44ffe076a7d6021c25eb1951f9ab7b8718044",
     "source_type": "local_pdf",
     "pdf_local_path": "data/documents/sbb_1966.pdf",
-    "extracted_at": "2026-12-12T22:17:52.811362+00:00",
+    "extracted_at": "2026-12-13T21:43:25.822935+00:00",
     "fetch_note": "local_pdf:138c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
-    "summary_tr": "Türk İşbirliği ve Koordinasyon Ajansı Başkanlığı (TİKA) tarafından Sözlemlü Alan Uzmanı alım ilanı yayınlanmıştır. Belge metninde pozisyon sayısı, adet, eğitim, bölüm, puan türü, yaş, cinsiyet ve sertifika gibi detaylı alım şartları yer almamaktadır.",
+    "summary_tr": "Türk İşbirliği ve Koordinasyon Ajansı Başkanlığı (TİKA) tarafından Sözlemlü Alan Uzmanı alım ilanı yayınlanmıştır. Belge metninde pozisyon sayısı, unvan, eğitim, bölüm, puan türü, yaş ve sertifika gibi detaylı kadro bilgileri yer almamaktadır.",
     "positions": []
   },
   "1964": {
@@ -8411,29 +8100,29 @@
     "version": "4.0",
     "job_id": 1961,
     "text_sha256": "",
-    "source_type": "fetch_err",
-    "pdf_local_path": null,
-    "extracted_at": "2026-12-12T22:18:08.032443+00:00",
+    "source_type": "resmi_gazete_pdf_scanned",
+    "pdf_local_path": "data/documents/sbb_1961.pdf",
+    "extracted_at": "2026-12-13T21:43:28.109880+00:00",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
     "summary_tr": "",
     "positions": [],
-    "fetch_note": "fetch_err:HTTPSConnectionPool(host='www.resmigazete.gov.tr', port=443): Read timed out. (r"
+    "fetch_note": "resmi_gazete_pdf_low_text:104c"
   },
   "1960": {
     "version": "4.0",
     "job_id": 1960,
     "text_sha256": "",
-    "source_type": "fetch_err",
-    "pdf_local_path": null,
-    "extracted_at": "2026-12-12T22:18:19.728391+00:00",
+    "source_type": "resmi_gazete_pdf_scanned",
+    "pdf_local_path": "data/documents/sbb_1960.pdf",
+    "extracted_at": "2026-12-13T21:43:28.291668+00:00",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
     "summary_tr": "",
     "positions": [],
-    "fetch_note": "fetch_err:HTTPSConnectionPool(host='www.resmigazete.gov.tr', port=443): Read timed out. (r"
+    "fetch_note": "resmi_gazete_pdf_low_text:117c"
   },
   "1959": {
     "version": "4.0",
@@ -8456,7 +8145,7 @@
     "text_sha256": "",
     "source_type": "resmi_gazete_pdf_scanned",
     "pdf_local_path": "data/documents/sbb_1958.pdf",
-    "extracted_at": "2026-12-12T22:18:09.658232+00:00",
+    "extracted_at": "2026-12-13T21:43:28.482383+00:00",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
@@ -10410,44 +10099,86 @@
   "1883": {
     "version": "4.0",
     "job_id": 1883,
-    "text_sha256": "",
-    "source_type": "fetch_err",
-    "pdf_local_path": null,
-    "extracted_at": "2026-12-12T22:22:37.645560+00:00",
-    "pdf_verified": false,
-    "is_academic_doc": false,
+    "text_sha256": "8960a4aee84de38dd6914a0183314146ab8b53d3f88d67b325e7a9d175e50135",
+    "source_type": "resmi_gazete_pdf",
+    "pdf_local_path": "data/documents/sbb_1883.pdf",
+    "extracted_at": "2026-12-13T21:47:33.012421+00:00",
+    "fetch_note": "resmi_gazete_pdf:1253c",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "pdf_verified": true,
+    "is_academic_doc": true,
     "is_non_recruitment_doc": false,
-    "summary_tr": "",
-    "positions": [],
-    "fetch_note": "fetch_err:HTTPSConnectionPool(host='www.resmigazete.gov.tr', port=443): Max retries exceed"
+    "summary_tr": "Yeditepe Üniversitesi İnsan ve Toplum Bilimleri Fakültesi Psikoloji Bölümü için 2 adet Araştırma Görevlisi kadro ilanı duyurulmuştur. ALES 70 ve YDS 50 puan barajı ile tezli yüksek lisans veya doktora şartı aranmaktadır.",
+    "positions": [
+      {
+        "sira": 1,
+        "unvan": "Araştırma Görevlisi",
+        "adet": 2,
+        "education_level": "yukseklisans",
+        "accepts_any_department": false,
+        "departments": [
+          "Psikoloji",
+          "Endüstri ve Örgüt Psikolojisi",
+          "Bilişsel Psikoloji",
+          "Sosyal Psikoloji",
+          "Gelişim Psikolojisi",
+          "Deneysel Psikoloji",
+          "Klinik Psikoloji",
+          "Aile Psikolojisi",
+          "Sağlık Psikolojisi",
+          "Adli Psikoloji"
+        ],
+        "osym_codes": [],
+        "score_type": "OZEL",
+        "min_kpss": null,
+        "cert_codes": [],
+        "cert_notes": [
+          "Psikoloji lisans mezunu olmak",
+          "Psikoloji alanlarından birinde tezli yüksek lisans veya doktora yapıyor olmak"
+        ],
+        "yds_min_score": 50,
+        "max_age": null,
+        "gender": null,
+        "special_notes": [
+          "ALES 70",
+          "YDS 50",
+          "Yazılı sınav: 12.01.2027 saat 14:00, Sanat ve Tasarım Binası 201",
+          "Son başvuru tarihi: 21.12.2026",
+          "Ön değerlendirme tarihi: 05.01.2027",
+          "Sonuç açıklama tarihi: 19.01.2027"
+        ]
+      }
+    ]
   },
   "1882": {
     "version": "4.0",
     "job_id": 1882,
-    "text_sha256": "",
-    "source_type": "fetch_err",
-    "pdf_local_path": null,
-    "extracted_at": "2026-12-12T22:22:42.044976+00:00",
-    "pdf_verified": false,
-    "is_academic_doc": false,
+    "text_sha256": "bf0c33f5af4b724f45a468b0fe4d4867ae45f88538648f83a472643351244279",
+    "source_type": "resmi_gazete_pdf",
+    "pdf_local_path": "data/documents/sbb_1882.pdf",
+    "extracted_at": "2026-12-13T21:47:34.959572+00:00",
+    "fetch_note": "resmi_gazete_pdf:320c",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "pdf_verified": true,
+    "is_academic_doc": true,
     "is_non_recruitment_doc": false,
-    "summary_tr": "",
-    "positions": [],
-    "fetch_note": "fetch_err:HTTPSConnectionPool(host='www.resmigazete.gov.tr', port=443): Read timed out. (r"
+    "summary_tr": "Piri Reis Üniversitesi Rektörlüğü tarafından Öğretim Elemanı Alım İlanı yayınlanmıştır. Belge metninde pozisyon, adet, şartlar veya bölüm bilgisi yer almamaktadır.",
+    "positions": []
   },
   "1881": {
     "version": "4.0",
     "job_id": 1881,
-    "text_sha256": "",
-    "source_type": "fetch_err",
-    "pdf_local_path": null,
-    "extracted_at": "2026-12-12T22:22:48.062846+00:00",
+    "text_sha256": "0911f7890b981d3716029af893a7df0d0e11f5db7d655a307b44cc7869a94bb9",
+    "source_type": "resmi_gazete_pdf",
+    "pdf_local_path": "data/documents/sbb_1881.pdf",
+    "extracted_at": "2026-12-13T21:47:37.130569+00:00",
+    "fetch_note": "resmi_gazete_pdf:354c",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
-    "summary_tr": "",
-    "positions": [],
-    "fetch_note": "fetch_err:HTTPSConnectionPool(host='www.resmigazete.gov.tr', port=443): Read timed out. (r"
+    "summary_tr": "Sivas Bilim ve Teknoloji Üniversitesi Rektörlüğü'ne bağlı 657 Sayılı Kanun'un 4/B maddesi kapsamında sözleşmeli personel alım ilanı yayınlanmıştır. Belge metninde herhangi bir kadro pozisyon, adet, bölüm, puan türü veya başvuru şartı yer almamaktadır.",
+    "positions": []
   },
   "1880": {
     "version": "4.0",
@@ -11751,27 +11482,27 @@
     "text_sha256": "",
     "source_type": "fetch_err",
     "pdf_local_path": null,
-    "extracted_at": "2026-12-12T22:24:04.899888+00:00",
+    "extracted_at": "2026-12-13T21:49:15.100457+00:00",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
     "summary_tr": "",
     "positions": [],
-    "fetch_note": "fetch_err:HTTPSConnectionPool(host='www.resmigazete.gov.tr', port=443): Max retries exceed"
+    "fetch_note": "fetch_err:HTTPSConnectionPool(host='www.resmigazete.gov.tr', port=443): Read timed out. (r"
   },
   "1846": {
     "version": "4.0",
     "job_id": 1846,
     "text_sha256": "",
-    "source_type": "fetch_err",
-    "pdf_local_path": null,
-    "extracted_at": "2026-12-12T22:24:20.665938+00:00",
+    "source_type": "resmi_gazete_pdf_scanned",
+    "pdf_local_path": "data/documents/sbb_1846.pdf",
+    "extracted_at": "2026-12-13T21:49:15.487083+00:00",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
     "summary_tr": "",
     "positions": [],
-    "fetch_note": "fetch_err:HTTPSConnectionPool(host='www.resmigazete.gov.tr', port=443): Max retries exceed"
+    "fetch_note": "resmi_gazete_pdf_low_text:99c"
   },
   "1845": {
     "version": "4.0",
@@ -11779,13 +11510,13 @@
     "text_sha256": "5ca89e946392dd4eb2325f47f3b8cfe746d1461b4d45a2f33fe01c0eb92c6a9b",
     "source_type": "local_pdf",
     "pdf_local_path": "data/documents/sbb_1845.pdf",
-    "extracted_at": "2026-12-12T22:24:21.906513+00:00",
+    "extracted_at": "2026-12-13T21:49:16.693801+00:00",
     "fetch_note": "local_pdf:150c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
-    "summary_tr": "Tarım ve Orman Bakanlığı Doğa Koruma ve Millî Parklar Genel Müdürlüğü'ne bağlı sözleşmeli personel alım ilanı duyurulmuştur. Belge metninde pozisyon, adet, şartlar ve başvuru detayları yer almamaktadır.",
+    "summary_tr": "Tarım ve Orman Bakanlığı Doğa Koruma ve Millî Parklar Genel Müdürlüğü'ne bağlı sözleşmeli personel alım ilanıdır. Belge metninde pozisyon, adet, eğitim, bölüm, puan türü, yaş, cinsiyet, sertifika veya KPSS barajı gibi herhangi bir kadro satırı yer almamaktadır.",
     "positions": []
   },
   "1847": {
@@ -12067,16 +11798,17 @@
   "1841": {
     "version": "4.0",
     "job_id": 1841,
-    "text_sha256": "",
-    "source_type": "fetch_err",
-    "pdf_local_path": null,
-    "extracted_at": "2026-12-12T22:24:40.324008+00:00",
-    "pdf_verified": false,
+    "text_sha256": "75ee22af011880c712abd485e09b63f3a5423988a93078c6f3d4cb06f5472692",
+    "source_type": "resmi_gazete_pdf",
+    "pdf_local_path": "data/documents/sbb_1841.pdf",
+    "extracted_at": "2026-12-13T21:49:17.106362+00:00",
+    "fetch_note": "resmi_gazete_pdf:131c",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "pdf_verified": true,
     "is_academic_doc": false,
-    "is_non_recruitment_doc": false,
-    "summary_tr": "",
-    "positions": [],
-    "fetch_note": "fetch_err:HTTPSConnectionPool(host='www.resmigazete.gov.tr', port=443): Max retries exceed"
+    "is_non_recruitment_doc": true,
+    "summary_tr": "Tarım ve Orman Bakanlığı'na ait 12567/1-1 numaralı ilan, ihalelere katılma yasağı kaldırma kararına ilişkindir ve alım kadrosu içermez.",
+    "positions": []
   },
   "1839": {
     "version": "4.0",
@@ -12925,16 +12657,17 @@
   "1818": {
     "version": "4.0",
     "job_id": 1818,
-    "text_sha256": "",
-    "source_type": "fetch_err",
-    "pdf_local_path": null,
-    "extracted_at": "2026-12-12T22:25:27.317938+00:00",
-    "pdf_verified": false,
-    "is_academic_doc": false,
+    "text_sha256": "142eeffbb2b3dae42b46fa22b45da0eeaabe6f8f2ec95806df440bc29f41220f",
+    "source_type": "resmi_gazete_pdf",
+    "pdf_local_path": "data/documents/sbb_1818.pdf",
+    "extracted_at": "2026-12-13T21:49:51.993572+00:00",
+    "fetch_note": "resmi_gazete_pdf:348c",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "pdf_verified": true,
+    "is_academic_doc": true,
     "is_non_recruitment_doc": false,
-    "summary_tr": "",
-    "positions": [],
-    "fetch_note": "fetch_err:HTTPSConnectionPool(host='www.resmigazete.gov.tr', port=443): Max retries exceed"
+    "summary_tr": "Ankara Hacı Bayram Veli Üniversitesi Rektörlüğü tarafından Öğretim Elemanı Alım İlanı yayınlanmıştır. Belge metninde pozisyon, adet, şart veya bölüm bilgisi yer almamaktadır.",
+    "positions": []
   },
   "1817": {
     "version": "4.0",
@@ -12956,41 +12689,205 @@
     "text_sha256": "",
     "source_type": "fetch_err",
     "pdf_local_path": null,
-    "extracted_at": "2026-12-12T22:25:47.483029+00:00",
+    "extracted_at": "2026-12-13T21:50:07.085826+00:00",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
     "summary_tr": "",
     "positions": [],
-    "fetch_note": "fetch_err:HTTPSConnectionPool(host='www.resmigazete.gov.tr', port=443): Max retries exceed"
+    "fetch_note": "fetch_err:HTTPSConnectionPool(host='www.resmigazete.gov.tr', port=443): Read timed out. (r"
   },
   "1813": {
     "version": "4.0",
     "job_id": 1813,
-    "text_sha256": "",
-    "source_type": "fetch_err",
-    "pdf_local_path": null,
-    "extracted_at": "2026-12-12T22:26:00.590442+00:00",
-    "pdf_verified": false,
-    "is_academic_doc": false,
-    "is_non_recruitment_doc": false,
-    "summary_tr": "",
-    "positions": [],
-    "fetch_note": "fetch_err:HTTPSConnectionPool(host='www.resmigazete.gov.tr', port=443): Max retries exceed"
+    "text_sha256": "a64aad607d0756f636eb14d1e951056825d03b2dc4380d21bd15ee9832c56afb",
+    "source_type": "resmi_gazete_pdf",
+    "pdf_local_path": "data/documents/sbb_1813.pdf",
+    "extracted_at": "2026-12-13T21:50:10.052969+00:00",
+    "fetch_note": "resmi_gazete_pdf:548c",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "pdf_verified": true,
+    "is_academic_doc": true,
+    "is_non_recruitment_doc": true,
+    "summary_tr": "Ankara Üniversitesi Rektörlüğü, 28.09.2026 tarihli ve 33384 sayılı Resmî Gazete'de yayımlanan Eğitim Bilimleri Fakültesi Bilgisayar ve Öğretim Teknolojileri Eğitimi Anabilim Dalındaki 1 adet profesör kadrosunun ilanını iptal etmiştir.",
+    "positions": []
   },
   "1812": {
     "version": "4.0",
     "job_id": 1812,
-    "text_sha256": "",
-    "source_type": "fetch_err",
-    "pdf_local_path": null,
-    "extracted_at": "2026-12-12T22:26:03.082125+00:00",
-    "pdf_verified": false,
+    "text_sha256": "82ddecdb32a6016a5f672476677db2fb6d86ad58bf3743a503aaebbe09344530",
+    "source_type": "resmi_gazete_pdf",
+    "pdf_local_path": "data/documents/sbb_1812.pdf",
+    "extracted_at": "2026-12-13T21:50:21.031335+00:00",
+    "fetch_note": "resmi_gazete_pdf:14479c",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "pdf_verified": true,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
-    "summary_tr": "",
-    "positions": [],
-    "fetch_note": "fetch_err:HTTPSConnectionPool(host='www.resmigazete.gov.tr', port=443): Max retries exceed"
+    "summary_tr": "Karayolları Genel Müdürlüğü tarafından 14 sözleşmeli personel pozisyonu ilan edilmiştir. Lisans ve ön lisans mezunları için 2026 KPSS (B) grubu puan türlerinden (KPSSP3 ve KPSSP93) en az 70 puan alınması gerekmektedir. Başvurular 03/12/2026 ile 17/12/2026 tarihleri arasında Kariyer Kapısı üzerinden yapılacaktır.",
+    "positions": [
+      {
+        "sira": 1,
+        "unvan": "Haberleşme Mühendisi",
+        "adet": 1,
+        "education_level": "lisans",
+        "accepts_any_department": false,
+        "departments": [
+          "Haberleşme Mühendisliği",
+          "Telekomünikasyon Mühendisliği"
+        ],
+        "osym_codes": [
+          "4611"
+        ],
+        "score_type": "P3",
+        "min_kpss": 70,
+        "cert_codes": [],
+        "cert_notes": [],
+        "yds_min_score": null,
+        "max_age": null,
+        "gender": null,
+        "special_notes": [
+          "Seyahate ve/veya arazide çalışmaya elverişli olmak"
+        ]
+      },
+      {
+        "sira": 2,
+        "unvan": "İnşaat Mühendisi",
+        "adet": 1,
+        "education_level": "lisans",
+        "accepts_any_department": false,
+        "departments": [
+          "İnşaat Mühendisliği"
+        ],
+        "osym_codes": [
+          "4661"
+        ],
+        "score_type": "P3",
+        "min_kpss": 70,
+        "cert_codes": [],
+        "cert_notes": [],
+        "yds_min_score": null,
+        "max_age": null,
+        "gender": null,
+        "special_notes": [
+          "Seyahate ve/veya arazide çalışmaya elverişli olmak"
+        ]
+      },
+      {
+        "sira": 3,
+        "unvan": "Geomatik Mühendisi",
+        "adet": 1,
+        "education_level": "lisans",
+        "accepts_any_department": false,
+        "departments": [
+          "Geomatik Mühendisliği"
+        ],
+        "osym_codes": [
+          "4507"
+        ],
+        "score_type": "P3",
+        "min_kpss": 70,
+        "cert_codes": [],
+        "cert_notes": [],
+        "yds_min_score": null,
+        "max_age": null,
+        "gender": null,
+        "special_notes": [
+          "Seyahate ve/veya arazide çalışmaya elverişli olmak"
+        ]
+      },
+      {
+        "sira": 4,
+        "unvan": "Makine ve Malzeme Mühendisi",
+        "adet": 1,
+        "education_level": "lisans",
+        "accepts_any_department": false,
+        "departments": [
+          "Makine Mühendisliği",
+          "Malzeme Mühendisliği"
+        ],
+        "osym_codes": [
+          "4639"
+        ],
+        "score_type": "P3",
+        "min_kpss": 70,
+        "cert_codes": [],
+        "cert_notes": [],
+        "yds_min_score": null,
+        "max_age": null,
+        "gender": null,
+        "special_notes": [
+          "Seyahate ve/veya arazide çalışmaya elverişli olmak"
+        ]
+      },
+      {
+        "sira": 5,
+        "unvan": "İnşaat Teknikeri",
+        "adet": 1,
+        "education_level": "onlisans",
+        "accepts_any_department": false,
+        "departments": [
+          "İnşaat Teknolojisi"
+        ],
+        "osym_codes": [
+          "3331"
+        ],
+        "score_type": "P93",
+        "min_kpss": 70,
+        "cert_codes": [
+          "6519"
+        ],
+        "cert_notes": [
+          "B sınıfı sürücü belgesine sahip olmak"
+        ],
+        "yds_min_score": null,
+        "max_age": null,
+        "gender": null,
+        "special_notes": []
+      },
+      {
+        "sira": 6,
+        "unvan": "Büro Personeli (Lisans Mezunu)",
+        "adet": 1,
+        "education_level": "lisans",
+        "accepts_any_department": false,
+        "departments": [
+          "Yönetim ve Organizasyon",
+          "Yönetim Bilimleri/Yönetim Bilimleri Programları",
+          "Yönetim Finans Yönetimi",
+          "Pazarlama",
+          "İşletme Bilgi Yönetimi",
+          "Kamu Yönetimi",
+          "Siyaset Bilimi ve Kamu Yönetimi",
+          "Siyaset Bilimi",
+          "Uluslararası İlişkiler",
+          "Siyaset Bilimi ve Uluslararası İlişkiler",
+          "Küresel ve Uluslararası İlişkiler",
+          "Küresel Siyaset ve Uluslararası ilişkiler",
+          "Uluslararası İlişkiler Uluslararası İlişkiler ve Deniz Güvenliği",
+          "Toplumsal ve Siyasal Bilimler",
+          "Uluslararası Halkla İlişkiler ve Tanıtım"
+        ],
+        "osym_codes": [
+          "4431",
+          "4459",
+          "4463",
+          "4273"
+        ],
+        "score_type": "P3",
+        "min_kpss": 70,
+        "cert_codes": [
+          "6225"
+        ],
+        "cert_notes": [
+          "MEB onaylı bilgisayar sertifikasına sahip olmak veya üniversitede bilgisayar dersi aldığını gösterir transkript belgesi"
+        ],
+        "yds_min_score": null,
+        "max_age": null,
+        "gender": null,
+        "special_notes": []
+      }
+    ]
   },
   "1804": {
     "version": "4.0",
@@ -13207,7 +13104,7 @@
     "text_sha256": "",
     "source_type": "kk_empty",
     "pdf_local_path": null,
-    "extracted_at": "2026-12-12T22:26:31.875072+00:00",
+    "extracted_at": "2026-12-13T21:50:52.538319+00:00",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
@@ -13509,7 +13406,7 @@
     "text_sha256": "",
     "source_type": "kk_empty",
     "pdf_local_path": null,
-    "extracted_at": "2026-12-12T22:27:16.419987+00:00",
+    "extracted_at": "2026-12-13T21:52:01.141306+00:00",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
@@ -16811,7 +16708,7 @@
     "text_sha256": "",
     "source_type": "kk_empty",
     "pdf_local_path": null,
-    "extracted_at": "2026-12-12T22:29:52.851853+00:00",
+    "extracted_at": "2026-12-13T21:53:12.381402+00:00",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
@@ -16825,7 +16722,7 @@
     "text_sha256": "",
     "source_type": "kk_empty",
     "pdf_local_path": null,
-    "extracted_at": "2026-12-12T22:30:20.293082+00:00",
+    "extracted_at": "2026-12-13T21:53:34.576636+00:00",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
@@ -16839,7 +16736,7 @@
     "text_sha256": "",
     "source_type": "kk_empty",
     "pdf_local_path": null,
-    "extracted_at": "2026-12-12T22:30:23.365334+00:00",
+    "extracted_at": "2026-12-13T21:53:52.421767+00:00",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
@@ -16853,7 +16750,7 @@
     "text_sha256": "",
     "source_type": "kk_empty",
     "pdf_local_path": null,
-    "extracted_at": "2026-12-12T22:30:50.919212+00:00",
+    "extracted_at": "2026-12-13T21:54:08.113326+00:00",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
@@ -16867,7 +16764,7 @@
     "text_sha256": "",
     "source_type": "kk_empty",
     "pdf_local_path": null,
-    "extracted_at": "2026-12-12T22:30:56.829929+00:00",
+    "extracted_at": "2026-12-13T21:54:26.220015+00:00",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
@@ -17352,7 +17249,7 @@
     "text_sha256": "",
     "source_type": "kk_empty",
     "pdf_local_path": null,
-    "extracted_at": "2026-12-12T22:31:37.206045+00:00",
+    "extracted_at": "2026-12-13T21:54:41.720689+00:00",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
@@ -17366,7 +17263,7 @@
     "text_sha256": "",
     "source_type": "kk_empty",
     "pdf_local_path": null,
-    "extracted_at": "2026-12-12T22:31:38.592406+00:00",
+    "extracted_at": "2026-12-13T21:54:58.034280+00:00",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
@@ -17549,5 +17446,48 @@
         ]
       }
     ]
+  },
+  "1992": {
+    "version": "4.0",
+    "job_id": 1992,
+    "text_sha256": "5fc191fbf7c5f762444c583c860ffba9dbda17a23bcc549c05c5e515d8fb2efa",
+    "source_type": "official_html",
+    "pdf_local_path": null,
+    "extracted_at": "2026-12-13T21:42:19.003527+00:00",
+    "fetch_note": "official_html:2240c",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "pdf_verified": true,
+    "is_academic_doc": false,
+    "is_non_recruitment_doc": true,
+    "summary_tr": "Belge, T.C. Sağlık Bakanlığı Yönetim Hizmetleri Genel Müdürlüğü'ne ait 2025 Yılı Görevde Yükselme ve Unvan Değişikliği Sınavı sonucuna göre 2. Ek Yerleştirme duyurusudur ve yeni personel alımı içermemektedir.",
+    "positions": []
+  },
+  "1990": {
+    "version": "4.0",
+    "job_id": 1990,
+    "text_sha256": "",
+    "source_type": "kk_empty",
+    "pdf_local_path": null,
+    "extracted_at": "2026-12-13T21:42:47.831854+00:00",
+    "pdf_verified": false,
+    "is_academic_doc": false,
+    "is_non_recruitment_doc": false,
+    "summary_tr": "",
+    "positions": [],
+    "fetch_note": "kk_empty:0c"
+  },
+  "1991": {
+    "version": "4.0",
+    "job_id": 1991,
+    "text_sha256": "",
+    "source_type": "kk_empty",
+    "pdf_local_path": null,
+    "extracted_at": "2026-12-13T21:42:47.837722+00:00",
+    "pdf_verified": false,
+    "is_academic_doc": false,
+    "is_non_recruitment_doc": false,
+    "summary_tr": "",
+    "positions": [],
+    "fetch_note": "kk_empty:0c"
   }
 }
