@@ -45,10 +45,21 @@ serve(async (req) => {
     }
 
     const body = await req.json();
-    const { data, error } = await client.rpc(body.rpc, {
+    const rpcName = typeof body?.rpc === "string" ? body.rpc.trim() : "";
+    if (!/^rpc_patron_[a-z0-9_]+$/.test(rpcName)) {
+      return new Response(JSON.stringify({ ok: false, error: "RPC not allowed" }), {
+        status: 403,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
+    const safeParams = body?.params && typeof body.params === "object" && !Array.isArray(body.params)
+      ? body.params
+      : {};
+    const { data, error } = await client.rpc(rpcName, {
+      ...safeParams,
       p_id_token: token,
       p_admin_uid: String(payload.sub),
-      ...(body.params || {}),
     });
     if (error) throw error;
 

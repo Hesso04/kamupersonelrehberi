@@ -817,6 +817,8 @@ def export_data(output_paths: List[Path], extract_pdfs: bool = False) -> None:
         category_counts = {}
         date_groups_dict = {}
         total_quotas = 0
+        open_jobs_count = 0
+        open_quotas_total = 0
         featured_candidates = []
         seen_job_fps = set()
         seen_iq_keys = set()
@@ -1038,23 +1040,37 @@ def export_data(output_paths: List[Path], extract_pdfs: bool = False) -> None:
             elif is_upcoming:
                 status_text = "YAKINDA BAŞLIYOR"
 
+            if not is_canc and status_text != "SÜRESİ DOLDU":
+                open_jobs_count += 1
+                open_quotas_total += quota
+
             # Resmi Kılavuz (PDF) Doğrudan Yerel Dosya Eşleştirmesi
             pdf_filename = f"sbb_{j.id}.pdf"
+            data_pdf_dest = ROOT_DIR / "data" / "documents" / pdf_filename
             docs_pdf_dest = ROOT_DIR / "docs" / "documents" / pdf_filename
             website_pdf_dest = ROOT_DIR / "website" / "documents" / pdf_filename
 
             src_cand = None
-            for candidate in [j.pdf_path, ROOT_DIR / "data" / "documents" / pdf_filename, ROOT_DIR / "data" / "documents" / f"{j.id}.pdf"]:
+            for candidate in [
+                j.pdf_path,
+                data_pdf_dest,
+                ROOT_DIR / "data" / "documents" / f"{j.id}.pdf",
+                docs_pdf_dest,
+                website_pdf_dest,
+            ]:
                 if candidate and Path(candidate).exists() and Path(candidate).stat().st_size > 100:
                     src_cand = Path(candidate)
                     break
 
             if src_cand:
-                for dest in [docs_pdf_dest, website_pdf_dest]:
+                import shutil
+                src_resolved = src_cand.resolve()
+                for dest in [data_pdf_dest, docs_pdf_dest, website_pdf_dest]:
                     if not dest.exists():
                         try:
+                            if src_resolved == dest.resolve():
+                                continue
                             dest.parent.mkdir(parents=True, exist_ok=True)
-                            import shutil
                             shutil.copy2(src_cand, dest)
                         except Exception:
                             pass
@@ -1146,14 +1162,14 @@ def export_data(output_paths: List[Path], extract_pdfs: bool = False) -> None:
         # Gerçek Ziyaretçi & Canlı Trafik Tabanı
         active_visitors_count = 2140
         try:
-            db_url = os.getenv("SUPABASE_DB_URL")
-            if db_url:
-                import psycopg2
-                with psycopg2.connect(db_url) as conn:
-                    with conn.cursor() as cur:
-                        cur.execute("SELECT count(*) FROM site_analytics_events")
-                        ev_c = cur.fetchone()[0]
-                        active_visitors_count = max(1850, 1850 + (ev_c * 4))
+            from sqlalchemy import text as _sql_text
+            from core.database import engine as _eng
+            with _eng.connect() as _conn:
+                ev_24h = _conn.execute(_sql_text(
+                    "SELECT count(*) FROM public.site_analytics_events "
+                    "WHERE created_at >= NOW() - INTERVAL '24 hours'"
+                )).scalar() or 0
+                active_visitors_count = max(1850, 1850 + (int(ev_24h) * 3))
         except Exception:
             pass
 
@@ -1164,8 +1180,10 @@ def export_data(output_paths: List[Path], extract_pdfs: bool = False) -> None:
                 "tagline": "Türkiye Cumhuriyeti Resmi Kamu Personel Alım İlanları Portalı",
                 "domain": "kamupersonelrehberiniz.me",
                 "generated_at": datetime.now(timezone.utc).isoformat(),
-                "total_active_jobs": len(exported_jobs),
-                "total_quotas": total_quotas,
+                "total_active_jobs": open_jobs_count,
+                "total_listed_jobs": len(exported_jobs),
+                "total_quotas": open_quotas_total,
+                "total_listed_quotas": total_quotas,
                 "active_visitors": active_visitors_count,
                 "telegram_channel": "https://t.me/kamupersonelrehberi",
                 "instagram_account": "https://instagram.com/kamupersonelrehberi",
@@ -1253,7 +1271,33 @@ def export_daily_radar_stats(exported_jobs: List[Dict[str, Any]]) -> None:
             row = conn.execute(_sql_text("""
                 SELECT
                     count(*),
-                    count(*) FILTER (WHERE COALESCE((notification_preferences->>'instant_high_match')::boolean, true) AND NOT is_blocked)
+                    count(*) FILTER (
+                        WHERE NOT COALESCE(is_blocked, false)
+                        AND (
+                            (
+                                COALESCE(
+                                    (profile_json->'notification_channels'->>'telegram_enabled')::boolean,
+                                    (notification_preferences->>'telegram_enabled')::boolean,
+                                    false
+                                ) = true
+                                AND COALESCE(
+                                    NULLIF(TRIM(profile_json->'notification_channels'->>'telegram_chat_id'), ''),
+                                    NULLIF(TRIM(telegram_chat_id), '')
+                                ) IS NOT NULL
+                            )
+                            OR (
+                                COALESCE(
+                                    (profile_json->'notification_channels'->>'email_enabled')::boolean,
+                                    (notification_preferences->>'email_enabled')::boolean,
+                                    false
+                                ) = true
+                                AND COALESCE(
+                                    NULLIF(TRIM(profile_json->'notification_channels'->>'email_address'), ''),
+                                    NULLIF(TRIM(email), '')
+                                ) LIKE '%@%'
+                            )
+                        )
+                    )
                 FROM public.career_members
             """)).fetchone()
             if row:

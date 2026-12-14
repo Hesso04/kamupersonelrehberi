@@ -12,7 +12,6 @@
 
   <!-- Google AdSense -->
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6698554585648483" crossorigin="anonymous"></script>
-
   <!-- Open Graph & Twitter -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://kamupersonelrehberiniz.me/araclar/kpss-puan-hesaplama/">
@@ -60,6 +59,46 @@
   ]
 }
 </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "KPSS hesaplamasında 4 yanlış 1 doğruyu götürüyor mu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Evet. ÖSYM tarafından uygulanan KPSS Genel Yetenek ve Genel Kültür testlerinin her birinde ayrı ayrı 4 yanlış cevap 1 doğru cevabı götürür ve net sayınız bu kesinti sonrası hesaplanır."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Aynı netle neden yıldan yıla farklı KPSS puanı gelir?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "ÖSYM puanı ham nete göre değil, sınava giren tüm adayların ortalama ve standart sapmasına dayalı Standart Puan formülüyle hesaplar. Sınavın zor olduğu yıllarda aynı netle 2–4 puan daha yüksek sonuç gelebilir."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "KPSS P3, P93 ve P94 puanları kaç yıl geçerlidir?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tüm B Grubu puan türleri (P3, P93, P94) ve KPSS A Grubu puanları sonuçların açıklandığı tarihten itibaren 2 yıl geçerlidir; bir sonraki dönem KPSS sonucu açıklanana kadar tüm merkezi ve 4/B ilanlarında kullanılabilir."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Sınava girerken sadece Genel Yetenek veya sadece Genel Kültür çözmek yeterli mi?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hayır. ÖSYM kuralları gereği P3, P93 ve P94 puanlarının hesaplanabilmesi için her iki testten de en az 0.50 ham net çıkarılması gerekir; bir testten hiç doğru yoksa ilgili puan türü hesaplanmaz."
+      }
+    }
+  ]
+}
+</script>
   <script>
     (function(){
       try {
@@ -77,7 +116,7 @@
       <div class="ticker-viewport">
         <span class="ticker-item">T.C. Resmi Gazete, SBB Kamu İlan Portalı ve Kariyer Kapısı teyitli güncel alım duyuruları</span>
       </div>
-      <span class="ticker-date">12.12.2026</span>
+      <span class="ticker-date">15.12.2026</span>
     </div>
   </div>
 
@@ -161,24 +200,118 @@
             Toplam Net: <strong id="tot-net-out">75.50 / 120</strong>
           </div>
           <div style="font-size:0.78rem;color:var(--text-tertiary);">Son 3 sınav döneminin ÖSYM standart sapma ortalamalarına göre hesaplanan tahmini puandır.</div>
-          <div style="margin-top:16px;">
+          <div style="margin-top:16px;" data-career-robot-entry="1" style="display:none;">
             <a id="kpss-robot-cta" href="/kariyer-robotu/?edu=lisans&amp;score=81.45" class="btn-editorial-primary" style="display:inline-flex;align-items:center;justify-content:center;width:100%;text-align:center;">🎯 Bu Puanla Uygun İlanları Atama Robotunda Gör →</a>
+          </div>
+          <div style="margin-top:16px;" data-career-robot-fallback="1">
+            <a href="/" class="btn-editorial-primary" style="display:inline-flex;align-items:center;justify-content:center;width:100%;text-align:center;">📋 Güncel Açık Kamu İlanlarını İncele →</a>
           </div>
         </div>
       </div>
     </section>
 
     <article class="article-body-card apple-glass prose">
-      <h2>KPSS Puanı Nasıl Hesaplanır?</h2>
-      <p>ÖSYM tarafından uygulanan KPSS Genel Yetenek ve Genel Kültür oturumlarında her testte <strong>60’ar soru</strong> (toplam 120 soru) yer alır. Her iki test için ayrı ayrı <strong>4 yanlış cevap 1 doğru cevabı</strong> götürerek ham net sayısı bulunur.</p>
-      <p>Ardından sınava giren tüm adayların ortalaması ve standart sapması kullanılarak <strong>Standart Puan (SP)</strong> elde edilir. KPSS P3 (Lisans), P93 (Ön Lisans) ve P94 (Ortaöğretim) puan türlerinde Genel Yetenek testinin ağırlığı <strong>%50</strong>, Genel Kültür testinin ağırlığı ise <strong>%50</strong> olarak uygulanır.</p>
-      <h2>Hangi Puanla Hangi İlanlara Başvurabilirsiniz?</h2>
+      <h2>KPSS B Grubu Puanı Nasıl Hesaplanır? (Standart Sapma ve Katsayılar)</h2>
+      <p>ÖSYM tarafından uygulanan KPSS Genel Yetenek ve Genel Kültür oturumlarında her testte <strong>60’ar soru</strong> (toplam 120 soru) yer alır. Genel Yetenek testi 30 Türkçe ve 30 Matematik/Geometri sorusundan; Genel Kültür testi ise 27 Tarih, 18 Coğrafya, 9 Vatandaşlık ve 6 Güncel Bilgiler sorusundan oluşur. Her iki test için ayrı ayrı <strong>4 yanlış cevap 1 doğru cevabı</strong> götürerek ham net sayısı bulunur.</p>
+      <p>Ham netler bulunduktan sonra sınava giren tüm adayların test ortalamaları ve standart sapmaları kullanılarak <strong>Standart Puan (SP)</strong> elde edilir. Ardından KPSS P3 (Lisans), P93 (Ön Lisans) ve P94 (Ortaöğretim) puan türlerinde Genel Yetenek testinin ağırlığı <strong>%50</strong>, Genel Kültür testinin ağırlığı ise <strong>%50</strong> olarak uygulanıp 100 üzerinden KPSS puanı türetilir. Sınav ortalamasının düşük kaldığı zor oturumlarda aynı net sayısının getirdiği standart puan 1 ila 3 puan daha yüksek çıkabilmektedir.</p>
+
+      <h2>KPSS P3, P93 ve P94 Puan Türleri Karşılaştırması</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Puan Türü</th>
+            <th>Öğrenim Düzeyi</th>
+            <th>Test Ağırlığı</th>
+            <th>Geçerlilik Süresi</th>
+            <th>Temel Kullanım Alanları</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>KPSS P3</strong></td>
+            <td>Lisans (4 Yıllık)</td>
+            <td>%50 GY + %50 GK</td>
+            <td>2 Yıl</td>
+            <td>Merkezi atama (4/A &amp; 399 KİT), bakanlık/üniversite 4/B, Adalet, POMEM, 375 Bilişim</td>
+          </tr>
+          <tr>
+            <td><strong>KPSS P93</strong></td>
+            <td>Ön Lisans (2 Yıllık)</td>
+            <td>%50 GY + %50 GK</td>
+            <td>2 Yıl (Çift Yıllar)</td>
+            <td>Tekniker, sağlık teknikeri, 4/B büro personeli, İKM, koruma ve güvenlik görevlisi</td>
+          </tr>
+          <tr>
+            <td><strong>KPSS P94</strong></td>
+            <td>Ortaöğretim (Lise)</td>
+            <td>%50 GY + %50 GK</td>
+            <td>2 Yıl (Çift Yıllar)</td>
+            <td>Destek personeli (şoför, aşçı, temizlik), teknisyen, zabıta ve itfaiye eri alımları</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>2024 – 2026 Dönemi Örnek Atama Taban Puan Bantları</h2>
+      <p>Aşağıdaki tablo, son KPSS yerleştirme ve 4/B açıktan alım dönemlerinde farklı kadro gruplarında gözlenen gerçekçi puan aralıklarını özetlemektedir:</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Kadro / Unvan Grubu</th>
+            <th>Tipik İlan Barajı</th>
+            <th>Fiili Yerleşme Taban Bandı</th>
+            <th>Öne Çıkan Ek Şartlar</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Merkezi VHKİ / Memur (4001 / 3001)</strong></td>
+            <td>Baraj Yok (Sıralama)</td>
+            <td>85 – 92 Puan</td>
+            <td>VHKİ için 6225 Bilgisayar Sertifikası</td>
+          </tr>
+          <tr>
+            <td><strong>Mühendislik / Mimarlık (Merkezi &amp; KİT)</strong></td>
+            <td>Baraj Yok / 70+</td>
+            <td>82 – 91 Puan</td>
+            <td>KİT’lerde YDS D/C (60–70) avantajı</td>
+          </tr>
+          <tr>
+            <td><strong>Sağlık (Hemşire / Ebe / Tekniker)</strong></td>
+            <td>50 – 60 Puan</td>
+            <td>66 – 80 Puan</td>
+            <td>Yüksek kontenjan dönemlerinde 65 bandına iner</td>
+          </tr>
+          <tr>
+            <td><strong>Adalet Zabıt Katibi / İKM / KYK</strong></td>
+            <td>60 – 70 Puan</td>
+            <td>71 – 79 Puan</td>
+            <td>Katip için klavye (6506), İKM için 30 yaş + boy-kilo</td>
+          </tr>
+          <tr>
+            <td><strong>Belediye Zabıta &amp; İtfaiye Eri</strong></td>
+            <td>55 – 65 Puan</td>
+            <td>63 – 76 Puan</td>
+            <td>30 yaş sınırı + B/C ehliyet + fiziki parkur</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>Netlerinizi Artırmak İçin Pratik Sınav Stratejisi</h2>
       <ul>
-        <li><strong>60 – 70 Puan Aralığı:</strong> Belediye zabıta/itfaiye alımları, bazı destek personeli ve mülakatlı kurum sınavları.</li>
-        <li><strong>70 – 80 Puan Aralığı:</strong> Adalet Bakanlığı zabıt katipliği / İKM, üniversite 4/B sağlık ve teknik kadrolar, bakanlık sözleşmeli alımları.</li>
-        <li><strong>80 – 90+ Puan Aralığı:</strong> Merkezi atama (ÖSYM KPSS tercihleri), VHKİ, mühendislik ve yüksek rekabetli bakanlık büro kadroları.</li>
+        <li><strong>Emin Olmadığınız Soruyu Boş Bırakın:</strong> 4 yanlış 1 doğruyu götürdüğü için iki şık arasında kararsız kalınmayan soruları işaretlemek net kaybına yol açabilir.</li>
+        <li><strong>Genel Yetenek Hız Dengesi:</strong> Paragraf ve sayısal mantık sorularında zaman yönetimi yaparak Tarih ve Coğrafya sorularına en az 40 dakika ayırmak toplam neti 5–8 puan yukarı taşır.</li>
+        <li><strong>Sınav Yılı ve Puan Geçerliliği Planlaması:</strong> KPSS B Grubu puanları genel olarak iki yıl süreyle geçerliliğini korur (lisans düzeyinde çift yıllarda alınan puanlar bir sonraki çift yıla kadar kullanılır). Hesapladığınız netler hedeflediğiniz barajın birkaç puan altındaysa sözleşmeli personel veya İŞKUR ilanlarına alternatif başvuru planı oluşturabilirsiniz.</li>
+        <li><strong>Puan Türüne Uygun İlan Seçimi:</strong> Hesapladığınız puanın hangi kadrolara yettiğini görmek için <a href="/">Güncel Kamu İlanları Listesi</a>’ni, puan türlerinin tüm ayrıntıları için <a href="/rehber/kpss-puan-turleri-p3-p93-p94-hangi-kadrolar/">KPSS Puan Türleri Rehberi</a>’ni ve merkezi atama ipuçları için <a href="/rehber/osym-merkezi-atama-tercih-stratejisi-ve-nitelik-kodlari/">ÖSYM Merkezi Atama Stratejisi</a>’ni inceleyebilirsiniz.</li>
       </ul>
-      <p>Puanınızla başvurabileceğiniz güncel ilanları görmek için <a href="/">Güncel Kamu İlanları Listesi</a>’ni ziyaret edebilir veya <a href="/rehber/kpss-puan-turleri-p3-p93-p94-hangi-kadrolar/">KPSS Puan Türleri Rehberi</a>’ni inceleyebilirsiniz.</p>
+
+      <h2>Doğru Net Hesaplama ve Tercih Dönemi Takibi</h2>
+      <p>KPSS puanınızı hesaplarken geçmiş yıllardaki standart sapma ortalamalarını baz almak gerçekçi bir öngörü sağlar; ancak ÖSYM yerleştirme dönemlerinde asıl belirleyici faktör ilgili unvana ayrılan kontenjan sayısıdır. Tercih kılavuzları yayımlandığında puanınızın yanında mutlaka nitelik kodlarını, belge ve sertifika koşullarını ve yaş sınırlarını da kontrol etmeniz önerilir.</p>
+
+      <h2>Sıkça Sorulan Sorular</h2>
+      <details class="faq-item"><summary>KPSS hesaplamasında 4 yanlış 1 doğruyu götürüyor mu?</summary><div class="faq-answer">Evet. ÖSYM tarafından uygulanan KPSS Genel Yetenek ve Genel Kültür testlerinin her birinde ayrı ayrı 4 yanlış cevap 1 doğru cevabı götürür ve net sayınız bu kesinti sonrası hesaplanır.</div></details>
+<details class="faq-item"><summary>Aynı netle neden yıldan yıla farklı KPSS puanı gelir?</summary><div class="faq-answer">ÖSYM puanı ham nete göre değil, sınava giren tüm adayların ortalama ve standart sapmasına dayalı Standart Puan formülüyle hesaplar. Sınavın zor olduğu yıllarda aynı netle 2–4 puan daha yüksek sonuç gelebilir.</div></details>
+<details class="faq-item"><summary>KPSS P3, P93 ve P94 puanları kaç yıl geçerlidir?</summary><div class="faq-answer">Tüm B Grubu puan türleri (P3, P93, P94) ve KPSS A Grubu puanları sonuçların açıklandığı tarihten itibaren 2 yıl geçerlidir; bir sonraki dönem KPSS sonucu açıklanana kadar tüm merkezi ve 4/B ilanlarında kullanılabilir.</div></details>
+<details class="faq-item"><summary>Sınava girerken sadece Genel Yetenek veya sadece Genel Kültür çözmek yeterli mi?</summary><div class="faq-answer">Hayır. ÖSYM kuralları gereği P3, P93 ve P94 puanlarının hesaplanabilmesi için her iki testten de en az 0.50 ham net çıkarılması gerekir; bir testten hiç doğru yoksa ilgili puan türü hesaplanmaz.</div></details>
     </article>
     
     </div>
@@ -221,6 +354,7 @@
             <li><a href="/hakkimizda/">Hakkımızda &amp; Künye</a></li>
             <li><a href="/iletisim/">İletişim &amp; Düzeltme</a></li>
             <li><a href="/gizlilik-politikasi/">Gizlilik Politikası &amp; KVKK</a></li>
+            <li><a href="/cerez-politikasi/">Çerez Politikası</a></li>
             <li><a href="/kullanim-kosullari/">Kullanım Koşulları</a></li>
             <li><a href="https://t.me/kamupersonelrehberi" target="_blank" rel="noopener noreferrer">Telegram Kanalımız</a></li>
           </ul>

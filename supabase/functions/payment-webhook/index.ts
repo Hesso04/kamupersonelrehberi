@@ -32,6 +32,17 @@ async function hmacSha256Base64(secret: string, message: string): Promise<string
   return btoa(String.fromCharCode(...new Uint8Array(sig)));
 }
 
+function timingSafeEqual(a: string, b: string): boolean {
+  const bytesA = new TextEncoder().encode(a);
+  const bytesB = new TextEncoder().encode(b);
+  if (bytesA.length !== bytesB.length) return false;
+  let diff = 0;
+  for (let i = 0; i < bytesA.length; i++) {
+    diff |= bytesA[i] ^ bytesB[i];
+  }
+  return diff === 0;
+}
+
 serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
   if (req.method !== "POST") return new Response("Method Not Allowed", { status: 405, headers: corsHeaders });
@@ -42,6 +53,13 @@ serve(async (req) => {
   const shopierSecret = Deno.env.get("SHOPIER_API_SECRET") ?? "";
   const paytrKey = Deno.env.get("PAYTR_MERCHANT_KEY") ?? "";
   const paytrSalt = Deno.env.get("PAYTR_MERCHANT_SALT") ?? "";
+
+  if (!supabaseUrl || !serviceKey || !internalWebhookSecret) {
+    return new Response(JSON.stringify({ ok: false, error: "Webhook server misconfigured" }), {
+      status: 500,
+      headers: { ...corsHeaders, "Content-Type": "application/json" },
+    });
+  }
 
   try {
     const rawText = await req.text();
@@ -56,12 +74,12 @@ serve(async (req) => {
     if (provider === "paytr" && paytrKey && paytrSalt) {
       const hashStr = `${payload.merchant_oid}${paytrSalt}${payload.status}${payload.total_amount}`;
       const expected = await hmacSha256Base64(paytrKey, hashStr);
-      verified = expected === String(payload.hash ?? "") && String(payload.status) === "success";
+      verified = timingSafeEqual(expected, String(payload.hash ?? "")) && String(payload.status) === "success";
     } else if (provider === "shopier" && shopierSecret) {
-      const sig = req.headers.get("x-shopier-signature") ?? String(payload.signature ?? "");
+      const sig = (req.headers.get("x-shopier-signature") ?? String(payload.signature ?? "")).trim();
       const expHex = await hmacSha256Hex(shopierSecret, rawText);
       const expB64 = await hmacSha256Base64(shopierSecret, rawText);
-      verified = sig.toLowerCase() === expHex || sig === expB64;
+      verified = timingSafeEqual(sig.toLowerCase(), expHex) || timingSafeEqual(sig, expB64);
     }
 
     if (!verified) {
@@ -71,15 +89,39 @@ serve(async (req) => {
       });
     }
 
+    const firebaseUid = String(payload.firebase_uid ?? payload.custom_uid ?? "").trim();
+    const externalRef = String(payload.external_ref ?? payload.merchant_oid ?? payload.order_id ?? "").trim();
+    if (!firebaseUid || !externalRef) {
+      return new Response(JSON.stringify({ ok: false, error: "Missing firebase_uid or external_ref" }), {
+        status: 400,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
+    let amountTry = 0;
+    if (payload.amount_try !== undefined && payload.amount_try !== null && String(payload.amount_try).trim() !== "") {
+      amountTry = Number(payload.amount_try);
+    } else if (provider === "paytr" && payload.total_amount !== undefined && payload.total_amount !== null && String(payload.total_amount).trim() !== "") {
+      amountTry = Number(payload.total_amount) / 100;
+    }
+    if (!Number.isFinite(amountTry) || amountTry < 0) {
+      amountTry = 0;
+    }
+
+    const rawDuration = Number(payload.duration_days || 30);
+    const durationDays = Number.isFinite(rawDuration) && rawDuration > 0 ? Math.floor(rawDuration) : 30;
+    const rawTier = String(payload.plan_tier || "pro").trim().toLowerCase();
+    const planTier = rawTier === "pro" || rawTier === "vip" ? rawTier : "pro";
+
     const client = createClient(supabaseUrl, serviceKey);
     const { data, error } = await client.rpc("rpc_apply_payment_webhook", {
       p_webhook_secret: internalWebhookSecret,
       p_provider: provider,
-      p_external_ref: String(payload.external_ref || payload.merchant_oid || payload.order_id),
-      p_firebase_uid: String(payload.firebase_uid || payload.custom_uid),
-      p_plan_tier: String(payload.plan_tier || "pro"),
-      p_duration_days: Number(payload.duration_days || 30),
-      p_amount_try: Number(payload.amount_try || 0),
+      p_external_ref: externalRef,
+      p_firebase_uid: firebaseUid,
+      p_plan_tier: planTier,
+      p_duration_days: durationDays,
+      p_amount_try: amountTry,
       p_raw_payload: payload,
     });
 

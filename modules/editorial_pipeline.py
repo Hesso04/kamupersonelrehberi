@@ -100,7 +100,7 @@ DEFAULT_PATRON_CONFIG: Dict[str, Any] = {
     },
     "editor_settings": {
         "nvidia_model": "nvidia/nemotron-3-ultra-550b-a55b",
-        "min_word_count": 200,
+        "min_word_count": 300,
         "max_articles_per_run": 35,
         "extra_instructions": "",
     },
@@ -176,14 +176,21 @@ def clean_whitespace(text: str) -> str:
 
 
 def sanitize_headline(text: str, max_len: int = 110) -> str:
-    """Kesik tırnakları veya aşırı uzun cümleleri temiz Türkçe başlığa dönüştürür."""
-    t = clean_whitespace(strip_emojis(text)).replace("[...]", "").strip(" ,;-:")
+    """Kesik tırnakları, yazım bozukluklarını veya aşırı uzun cümleleri temiz Türkçe başlığa dönüştürür."""
+    t = clean_whitespace(strip_emojis(text)).replace("[...]", "").replace("Açladı", "Açıkladı").replace("açladı", "açıkladı").strip(" ,;-:….")
     if len(t) > max_len:
-        t = t[:max_len].rsplit(" ", 1)[0].strip(" ,;-:") + "…"
+        cut = t[:max_len]
+        for sep in (". ", ": ", " — ", " - "):
+            idx = cut.rfind(sep)
+            if idx >= 40:
+                t = cut[:idx].strip(" ,;-:")
+                break
+        else:
+            t = cut.rsplit(" ", 1)[0].strip(" ,;-:")
     # Tek kalan çift tırnağı kapat
     if t.count('"') % 2 == 1:
         t = t.replace('"', "")
-    return t
+    return t.rstrip("….")
 
 
 # =============================================================================
@@ -732,10 +739,13 @@ class QualityGateAgent:
         a["source_url"] = pub_url
         for field in ("headline", "excerpt", "meta_description", "body_html"):
             if a.get(field):
-                a[field] = scrub_competitor_mentions(a[field])
+                val = scrub_competitor_mentions(a[field])
+                if field == "headline":
+                    val = sanitize_headline(val, max_len=110)
+                a[field] = val
         return a
 
-    def audit(self, article: Dict[str, Any], min_words: int = 160) -> Tuple[bool, str, int]:
+    def audit(self, article: Dict[str, Any], min_words: int = 240) -> Tuple[bool, str, int]:
         from modules.content_hygiene import PRIVATE_COMPETITOR_NAME_RX
 
         body_html = article.get("body_html") or ""
@@ -747,8 +757,14 @@ class QualityGateAgent:
         if word_count < min_words:
             return False, f"Kelime sayısı yetersiz ({word_count} < {min_words})", word_count
 
+        hl_raw = clean_whitespace(article.get("headline") or "")
+        if not hl_raw or len(hl_raw) > 115:
+            return False, f"Başlık boş veya aşırı uzun ({len(hl_raw)})", word_count
+        if hl_raw.endswith("…") or hl_raw.endswith("...") or "Açladı" in hl_raw or "açladı" in hl_raw:
+            return False, f"Kusurlu/kesik başlık tespit edildi: {hl_raw}", word_count
+
         for bad in self.BAD_MARKERS:
-            if bad in text or bad in (article.get("headline") or ""):
+            if bad in text or bad in hl_raw:
                 return False, f"Bozuk/kesik metin tespit edildi: {bad}", word_count
 
         if PRIVATE_COMPETITOR_NAME_RX.search(

@@ -110,6 +110,7 @@ jobs:
             run_step "ÖSYM Bilgi Tabanı Eşitleme" 0 python modules/career_knowledge_base.py
             run_step "AI Editör & Görsel Ajanı" 0 python modules/editorial_pipeline.py
             run_step "SSG Statik Site Derleyici" 1 python scripts/ssg_builder.py
+            run_step "AdSense & SEO Hazırlık Denetimi" 0 python scripts/check_adsense_readiness.py
             run_step "NVIDIA Yönetici Brifingi" 0 python modules/patron_ai_briefing.py
             run_step "Ajan Telemetri Raporu" 0 python modules/agent_telemetry.py
           elif [ "$RUN_MODE" = "jobs_only" ]; then
@@ -118,6 +119,7 @@ jobs:
             run_step "PDF Kadro Satırı Çıkarıcı" 0 python modules/pdf_position_extractor.py --workers 3
             run_step "JSON Veri İhracı" 1 python scripts/export_website_data.py
             run_step "SSG Statik Site Derleyici" 1 python scripts/ssg_builder.py
+            run_step "AdSense & SEO Hazırlık Denetimi" 0 python scripts/check_adsense_readiness.py
             run_step "Ajan Telemetri Raporu" 0 python modules/agent_telemetry.py
           elif [ "$RUN_MODE" = "news_only" ]; then
             run_step "Resmi Haber Tarayıcı" 1 python scrapers/official_news.py
@@ -125,15 +127,18 @@ jobs:
             run_step "JSON Veri İhracı" 1 python scripts/export_website_data.py
             run_step "AI Editör & Görsel Ajanı" 0 python modules/editorial_pipeline.py
             run_step "SSG Statik Site Derleyici" 1 python scripts/ssg_builder.py
+            run_step "AdSense & SEO Hazırlık Denetimi" 0 python scripts/check_adsense_readiness.py
             run_step "Ajan Telemetri Raporu" 0 python modules/agent_telemetry.py
           elif [ "$RUN_MODE" = "hygiene_only" ]; then
             run_step "İçerik Hijyen & Eski Kayıt Temizliği" 1 python modules/content_hygiene.py --prune
             run_step "JSON Veri İhracı" 1 python scripts/export_website_data.py
             run_step "SSG Statik Site Derleyici" 1 python scripts/ssg_builder.py
+            run_step "AdSense & SEO Hazırlık Denetimi" 0 python scripts/check_adsense_readiness.py
             run_step "Ajan Telemetri Raporu" 0 python modules/agent_telemetry.py
           elif [ "$RUN_MODE" = "editorial_only" ]; then
             run_step "AI Editör & Görsel Ajanı" 0 python modules/editorial_pipeline.py
             run_step "SSG Statik Site Derleyici" 1 python scripts/ssg_builder.py
+            run_step "AdSense & SEO Hazırlık Denetimi" 0 python scripts/check_adsense_readiness.py
             run_step "Ajan Telemetri Raporu" 0 python modules/agent_telemetry.py
           elif [ "$RUN_MODE" = "rebuild_covers" ]; then
             run_step "Kapak Yenileme (Haberler)" 0 python modules/editorial_pipeline.py --repair-existing --rebuild-covers

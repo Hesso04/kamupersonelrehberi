@@ -5,7 +5,12 @@
 
 User-agent: *
 Allow: /
+Disallow: /admin/
+Disallow: /patron/
 Disallow: /data/temp/
+
+User-agent: Mediapartners-Google
+Allow: /
 
 # -------------------------------------------------------------------------
 # Yapay Zeka Arama Motorları & LLM Tarayıcıları (GEO İzinleri)

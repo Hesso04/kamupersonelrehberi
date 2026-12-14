@@ -122,21 +122,29 @@
 
   function matchCategory(job, cat) {
     if (cat === "all") return true;
+    var slug = String(job.category_slug || "").toLowerCase();
     var text = norm((job.title || "") + " " + (job.institution || "") + " " + (job.position || "") + " " + (job.category || "") + " " + (job.kpss_requirement || ""));
-    if (cat === "kpss_sartsiz") return text.indexOf("sartsiz") !== -1 || text.indexOf("kpss'siz") !== -1 || text.indexOf("aranmaz") !== -1 || text.indexOf("iskur") !== -1;
-    if (cat === "belediye") return text.indexOf("belediye") !== -1 || text.indexOf("zabita") !== -1 || text.indexOf("itfaiye") !== -1;
-    if (cat === "universite") return text.indexOf("universite") !== -1 || text.indexOf("rektor") !== -1;
-    if (cat === "bilisim") return text.indexOf("bilisim") !== -1 || text.indexOf("yazilim") !== -1 || text.indexOf("programci") !== -1 || text.indexOf("cozumleyici") !== -1;
-    if (cat === "akademik") return text.indexOf("ogretim") !== -1 || text.indexOf("akademik") !== -1 || text.indexOf("arastirma gorevlisi") !== -1 || text.indexOf("ogretmen") !== -1;
-    if (cat === "saglik") return text.indexOf("saglik") !== -1 || text.indexOf("hemsire") !== -1 || text.indexOf("hastane") !== -1 || text.indexOf("doktor") !== -1 || text.indexOf("tip") !== -1;
-    if (cat === "guvenlik") return text.indexOf("guvenlik") !== -1 || text.indexOf("zabita") !== -1 || text.indexOf("polis") !== -1 || text.indexOf("infaz") !== -1 || text.indexOf("bekci") !== -1;
-    if (cat === "sozlesmeli") return text.indexOf("sozlesmeli") !== -1 || text.indexOf("4/b") !== -1;
-    if (cat === "memur") return text.indexOf("memur") !== -1 || text.indexOf("uzman yardimci") !== -1 || text.indexOf("mufettis") !== -1;
+    if (cat === "kpss_sartsiz") return Boolean(job.inferred_is_kpss_free) || text.indexOf("sartsiz") !== -1 || text.indexOf("kpss'siz") !== -1 || text.indexOf("aranmaz") !== -1 || text.indexOf("iskur") !== -1;
+    if (cat === "belediye") return slug === "belediye" || text.indexOf("belediye") !== -1 || text.indexOf("zabita") !== -1 || text.indexOf("itfaiye") !== -1;
+    if (cat === "universite") return slug === "akademik" || text.indexOf("universite") !== -1 || text.indexOf("rektor") !== -1;
+    if (cat === "bilisim") return slug === "bilisim" || text.indexOf("bilisim") !== -1 || text.indexOf("yazilim") !== -1 || text.indexOf("programci") !== -1 || text.indexOf("cozumleyici") !== -1;
+    if (cat === "akademik") return slug === "akademik" || text.indexOf("ogretim") !== -1 || text.indexOf("akademik") !== -1 || text.indexOf("arastirma gorevlisi") !== -1 || text.indexOf("ogretmen") !== -1;
+    if (cat === "saglik") return slug === "saglik" || text.indexOf("saglik") !== -1 || text.indexOf("hemsire") !== -1 || text.indexOf("hastane") !== -1 || text.indexOf("doktor") !== -1 || text.indexOf("tip") !== -1;
+    if (cat === "guvenlik") return slug === "askeri" || text.indexOf("guvenlik") !== -1 || text.indexOf("zabita") !== -1 || text.indexOf("polis") !== -1 || text.indexOf("infaz") !== -1 || text.indexOf("bekci") !== -1;
+    if (cat === "sozlesmeli") return slug === "sozlesmeli" || Boolean(job.inferred_is_4b) || text.indexOf("sozlesmeli") !== -1 || text.indexOf("4/b") !== -1;
+    if (cat === "memur") return slug === "memur" || text.indexOf("memur") !== -1 || text.indexOf("uzman yardimci") !== -1 || text.indexOf("mufettis") !== -1 || text.indexOf("kontrolor") !== -1;
     return true;
   }
 
   function matchEdu(job, edu) {
     if (edu === "all") return true;
+    var inf = Array.isArray(job.inferred_education) ? job.inferred_education.map(function (x) { return norm(x); }) : [];
+    if (inf.length) {
+      if (edu === "ilkokul") return inf.indexOf("ilkogretim") !== -1 || inf.indexOf("ilkokul") !== -1;
+      if (edu === "lise") return inf.indexOf("ortaogretim") !== -1 || inf.indexOf("lise") !== -1;
+      if (edu === "onlisans") return inf.indexOf("onlisans") !== -1;
+      if (edu === "lisans") return inf.indexOf("lisans") !== -1;
+    }
     var text = norm((job.education_level || "") + " " + (job.title || "") + " " + (job.position || ""));
     if (edu === "ilkokul") return text.indexOf("ilkokul") !== -1 || text.indexOf("ortaokul") !== -1 || text.indexOf("ilkogretim") !== -1 || text.indexOf("isci") !== -1 || text.indexOf("destek") !== -1;
     if (edu === "lise") return text.indexOf("lise") !== -1 || text.indexOf("ortaogretim") !== -1 || text.indexOf("teknisyen") !== -1 || text.indexOf("sofor") !== -1;
@@ -167,8 +175,7 @@
     var city = job.city || "Türkiye Geneli";
     var isKpssFree = norm(kpss).indexOf("sartsiz") !== -1;
 
-    return (
-      '<article class="job-visual-card" onclick="openJobModal(' + Number(job.id) + ')" style="cursor:pointer;">' +
+    var cardBodyHtml =
         '<div class="job-visual-media">' +
           '<img src="' + photo + '" alt="' + esc(job.institution) + '" loading="lazy" width="480" height="270">' +
           '<div class="job-badge-row">' +
@@ -184,16 +191,23 @@
             '<span class="meta-chip">' + esc(city) + '</span>' +
             '<span class="meta-chip">' + esc(kpss) + '</span>' +
           '</div>' +
-        '</div>' +
-      '</article>'
-    );
+        '</div>';
+
+    if (job.detail_url) {
+      return '<a href="' + esc(job.detail_url) + '" class="job-visual-card" style="text-decoration:none;color:inherit;">' + cardBodyHtml + '</a>';
+    }
+    return '<article class="job-visual-card" onclick="openJobModal(' + Number(job.id) + ')" style="cursor:pointer;">' + cardBodyHtml + '</article>';
   }
 
   function renderTicker(jobs) {
     var track = document.getElementById("ticker-track");
     if (!track || !jobs.length) return;
     var items = jobs.slice(0, 10).map(function (j) {
-      return '<a href="#tum-ilanlar" class="ticker-item" onclick="openJobModal(' + Number(j.id) + ');return false;">• ' + esc(j.institution) + ' — ' + esc(j.position || j.title) + ' (' + esc(j.quota_display || "Aktif") + ')</a>';
+      var label = '• ' + esc(j.institution) + ' — ' + esc(j.position || j.title) + ' (' + esc(j.quota_display || "Aktif") + ')';
+      if (j.detail_url) {
+        return '<a href="' + esc(j.detail_url) + '" class="ticker-item">' + label + '</a>';
+      }
+      return '<a href="#tum-ilanlar" class="ticker-item" onclick="openJobModal(' + Number(j.id) + ');return false;">' + label + '</a>';
     }).join("");
     track.innerHTML = items + items;
   }
@@ -201,7 +215,7 @@
   function updateCounters(jobs) {
     var set = function (id, val, suffix) {
       var el = document.getElementById(id);
-      if (el) el.textContent = val.toLocaleString("tr-TR") + (suffix || "");
+      if (el) el.textContent = val > 0 || !suffix ? (val.toLocaleString("tr-TR") + (suffix || "")) : "Güncel yok";
     };
     var cAll = jobs.length;
     var cKpssSiz = jobs.filter(function (j) { return matchCategory(j, "kpss_sartsiz"); }).length;
@@ -243,10 +257,13 @@
       var el = document.getElementById(elId);
       if (!el) return;
       var matched = jobs.filter(function (j) { return matchCategory(j, cat); }).slice(0, 3);
-      if (matched.length < 3) matched = jobs.slice(0, 3);
+      if (!matched.length) {
+        el.innerHTML = '<p style="grid-column:1/-1;color:var(--text-muted);font-size:0.9rem;">Bu kategoride şu an açık ilan bulunmamaktadır.</p>';
+        return;
+      }
       el.innerHTML = matched.map(renderVisualCard).join("");
     };
-    fill("grid-bilisim", "bilisim");
+    fill("grid-memur", "memur");
     fill("grid-belediye", "belediye");
     fill("grid-sozlesmeli", "sozlesmeli");
   }
@@ -381,8 +398,7 @@
         : (job.date_interval || job.end_date_str || "Resmi Kılavuzda");
       var city = job.city || "Türkiye Geneli";
       var kpss = job.kpss_requirement || "Kılavuzda";
-      return (
-        '<div class="job-row-item" onclick="openJobModal(' + Number(job.id) + ')">' +
+      var rowInner =
           '<div class="job-row-main">' +
             '<div class="job-row-inst">' + esc(job.institution) + (isUpcoming ? ' <span style="display:inline-block;margin-left:6px;padding:1px 7px;border-radius:99px;background:rgba(217,119,6,0.14);color:#b45309;font-size:11px;font-weight:700;">Yakında Başlıyor</span>' : '') + '</div>' +
             '<div class="job-row-title">' + esc(job.title) + '</div>' +
@@ -395,9 +411,11 @@
           '<div class="job-row-right">' +
             '<span class="job-row-quota">' + esc(quota) + '</span>' +
             '<span class="job-row-date">' + esc(dates) + '</span>' +
-          '</div>' +
-        '</div>'
-      );
+          '</div>';
+      if (job.detail_url) {
+        return '<a href="' + esc(job.detail_url) + '" class="job-row-item" style="text-decoration:none;color:inherit;">' + rowInner + '</a>';
+      }
+      return '<div class="job-row-item" onclick="openJobModal(' + Number(job.id) + ')">' + rowInner + '</div>';
     }).join("");
 
     if (moreBtn) {
@@ -412,7 +430,7 @@
     if (cnt) cnt.textContent = articles.length + " haber";
 
     if (grid && articles.length) {
-      grid.innerHTML = articles.slice(0, 3).map(function (a) {
+      grid.innerHTML = articles.slice(0, 6).map(function (a) {
         return (
           '<a href="/haber/' + esc(a.slug) + '/" class="job-visual-card">' +
             '<div class="job-visual-media">' +
@@ -443,7 +461,9 @@
     if (!job) return;
     var modal = document.getElementById("job-modal");
     if (!modal) return;
-    var deepLink = "https://kamupersonelrehberiniz.me/?ilan=" + encodeURIComponent(job.id);
+    var deepLink = job.detail_url
+      ? ("https://kamupersonelrehberiniz.me" + job.detail_url)
+      : ("https://kamupersonelrehberiniz.me/?ilan=" + encodeURIComponent(job.id));
     document.getElementById("modal-job-inst").textContent = job.institution || "T.C. Kamu Kurumu";
     document.getElementById("modal-job-title").textContent = job.title || "";
     var expiredNotice = (job.status === "SÜRESİ DOLDU")
@@ -466,6 +486,9 @@
       '</div>';
 
     var btns = "";
+    if (job.detail_url) {
+      btns += '<a href="' + esc(job.detail_url) + '" class="btn-portal-primary" style="background:var(--brand-navy);">Detaylı Kadro &amp; Analiz Sayfasını Aç →</a>';
+    }
     if (job.pdf_url) {
       var href = job.pdf_url.indexOf("http") === 0 ? job.pdf_url : "/" + job.pdf_url.replace(/^\/+/, "");
       btns += '<a href="' + esc(href) + '" target="_blank" rel="noopener noreferrer" onclick="window._kprTrack(\'PDF_DOWNLOAD\',' + Number(job.id) + ')" class="btn-portal-primary">Resmi PDF Kılavuzunu Aç ↗</a>';
@@ -544,7 +567,9 @@
     var job = ALL_JOBS.find(function (j) { return Number(j.id) === Number(jobId); })
       || ARCHIVE_JOBS.find(function (j) { return Number(j.id) === Number(jobId); });
     if (!job || !navigator.clipboard) return;
-    var deepLink = "https://kamupersonelrehberiniz.me/?ilan=" + encodeURIComponent(job.id);
+    var deepLink = job.detail_url
+      ? ("https://kamupersonelrehberiniz.me" + job.detail_url)
+      : ("https://kamupersonelrehberiniz.me/?ilan=" + encodeURIComponent(job.id));
     var text = (job.institution || "") + " — " + (job.title || "") + " (" + (job.quota_display || "") + ") | " + deepLink;
     navigator.clipboard.writeText(text).then(function () {
       var btn = document.getElementById("copy-job-link-btn");

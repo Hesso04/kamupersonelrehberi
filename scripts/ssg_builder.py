@@ -9,12 +9,14 @@ ve temiz sitemap.xml üretir.
   - /hakkimizda/index.html
   - /iletisim/index.html
   - /gizlilik-politikasi/index.html
+  - /cerez-politikasi/index.html
   - /kullanim-kosullari/index.html
   - /sss/index.html                  (FAQPage JSON-LD)
   - /araclar/kpss-puan-hesaplama/index.html
-  - /rehber/index.html               + 12 bağımsız /rehber/<slug>/index.html (Article JSON-LD)
+  - /rehber/index.html               + 16 bağımsız /rehber/<slug>/index.html (Article + FAQPage JSON-LD)
   - /haberler/index.html             + tüm onaylı /haber/<slug>/index.html  (NewsArticle JSON-LD)
-  - /ilan/<slug>/index.html          + en güncel 60 aktif ilan sayfası       (JobPosting JSON-LD)
+  - /ilan/<slug>/index.html          + en güncel 40 açık & doğrulanmış ilan sayfası (JobPosting JSON-LD)
+  - /index.html                      (Ana sayfa SSG ön-derleme blokları)
   - /sitemap.xml                     (Sadece gerçek, benzersiz statik URL'ler!)
 """
 
@@ -41,9 +43,33 @@ except Exception:
 
 from modules.editorial_pipeline import VisualCuratorAgent, load_patron_config, slugify
 from modules.guides_data import GUIDES
+from modules.career_knowledge_base import (
+    COACHING_ACTION_GUIDES,
+    EMPLOYMENT_REGIME_MATRIX,
+    OSYM_CODES,
+)
 
 BASE_URL = "https://kamupersonelrehberiniz.me"
 ADSENSE_CLIENT = "ca-pub-6698554585648483"
+TR_MONTHS_LIST = [
+    "Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran",
+    "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık",
+]
+_OSYM_TITLE_BY_CODE: Dict[str, str] = {c["code"]: c["title"] for c in OSYM_CODES}
+_VAGUE_TITLE_RE = re.compile(
+    r"(Rektörlüğünden|Bakanlığından|Başkanlığından|Müdürlüğünden|Genel Müdürlüğünden|Valiliğinden|Kaymakamlığından)\.?$",
+    re.I,
+)
+_EDU_LABEL_TR = {
+    "lisans": "Lisans (4 Yıllık Fakülte)",
+    "onlisans": "Ön Lisans (2 Yıllık MYO)",
+    "ortaogretim": "Ortaöğretim (Lise)",
+    "ilkogretim": "İlköğretim",
+    "yukseklisans": "Yüksek Lisans",
+    "yuksek_lisans": "Yüksek Lisans",
+    "doktora": "Doktora",
+    "karma": "Birden Fazla Öğrenim Düzeyi",
+}
 
 
 def esc(text: Any) -> str:
@@ -90,6 +116,8 @@ def render_page_shell(
     json_ld: Optional[Any] = None,
     active_nav: str = "",
     extra_script: str = "",
+    include_adsense: bool = True,
+    robots_meta: str = "index, follow, max-image-preview:large, max-snippet:-1",
 ) -> str:
     canonical_url = f"{BASE_URL}{canonical_path}"
     full_og_image = og_image if og_image.startswith("http") else f"{BASE_URL}{og_image}"
@@ -102,6 +130,12 @@ def render_page_shell(
             if item
         ]
         ld_script = "\n  ".join(ld_blocks)
+
+    adsense_tag = (
+        f'  <!-- Google AdSense -->\n  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADSENSE_CLIENT}" crossorigin="anonymous"></script>\n'
+        if include_adsense
+        else ""
+    )
 
     def nav_cls(key: str) -> str:
         return ' class="header-nav-link active"' if active_nav == key else ' class="header-nav-link"'
@@ -117,14 +151,11 @@ def render_page_shell(
   <title>{esc(title)}</title>
   <link rel="canonical" href="{esc(canonical_url)}">
   <meta name="description" content="{esc(description)}">
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="robots" content="{esc(robots_meta)}">
   <meta name="author" content="Kamu Personel Rehberi Editoryal Kurulu">
   <meta name="theme-color" content="#133B5C">
 
-  <!-- Google AdSense -->
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADSENSE_CLIENT}" crossorigin="anonymous"></script>
-
-  <!-- Open Graph & Twitter -->
+{adsense_tag}  <!-- Open Graph & Twitter -->
   <meta property="og:type" content="{esc(og_type)}">
   <meta property="og:url" content="{esc(canonical_url)}">
   <meta property="og:site_name" content="Kamu Personel Rehberi">
@@ -248,6 +279,7 @@ def render_page_shell(
             <li><a href="/hakkimizda/">Hakkımızda &amp; Künye</a></li>
             <li><a href="/iletisim/">İletişim &amp; Düzeltme</a></li>
             <li><a href="/gizlilik-politikasi/">Gizlilik Politikası &amp; KVKK</a></li>
+            <li><a href="/cerez-politikasi/">Çerez Politikası</a></li>
             <li><a href="/kullanim-kosullari/">Kullanım Koşulları</a></li>
             <li><a href="https://t.me/kamupersonelrehberi" target="_blank" rel="noopener noreferrer">Telegram Kanalımız</a></li>
           </ul>
@@ -382,30 +414,38 @@ def build_static_core_pages(website_dir: Path) -> List[Tuple[str, str, str]]:
     about_body = """
     <nav class="breadcrumb-nav" aria-label="Konum"><a href="/">Ana Sayfa</a><span class="breadcrumb-sep">/</span><span>Hakkımızda</span></nav>
     <section class="page-hero-card apple-glass">
-      <span class="page-kicker">KURUMSAL & EDİTORYAL İLKELER</span>
+      <span class="page-kicker">KURUMSAL &amp; EDİTORYAL İLKELER</span>
       <h1 class="page-h1">Hakkımızda — Kamu Personel Rehberi</h1>
       <p class="page-lead">Türkiye Cumhuriyeti kamu kurumlarının resmi personel alım duyurularını, mevzuat rehberlerini ve kariyer haberlerini doğru, şeffaf ve erişilebilir biçimde tek platformda sunuyoruz.</p>
     </section>
     <article class="article-body-card apple-glass prose">
-      <h2>Misyonumuz</h2>
-      <p><strong>Kamu Personel Rehberi (kamupersonelrehberiniz.me)</strong>, memur, 4/B sözleşmeli personel, kamu işçisi ve akademik kadro adaylarının resmi duyurulara dağınık kaynaklarda kaybolmadan, bilgi kirliliğine maruz kalmadan ulaşabilmesi amacıyla kurulmuş bağımsız bir dijital bilgilendirme ve rehberlik platformudur.</p>
-      <h2>Veri Doğrulama ve Editoryal Metodolojimiz</h2>
-      <p>Sitemizde yayımlanan her ilan ve haber metni, yalnızca resmi devlet kurumlarının kamuya açık kaynakları esas alınarak derlenir:</p>
-      <ul>
-        <li><strong>T.C. Resmi Gazete</strong> (resmigazete.gov.tr)</li>
-        <li><strong>Cumhurbaşkanlığı Strateji ve Bütçe Başkanlığı Kamu İlan Portalı</strong> (kamuilan.sbb.gov.tr)</li>
-        <li><strong>Cumhurbaşkanlığı Kariyer Kapısı</strong> (isealimkariyerkapisi.cbiko.gov.tr)</li>
-        <li><strong>ÖSYM, MEB, İŞKUR, Basın İlan Kurumu ve T.C. Bakanlık Resmi Portalları</strong></li>
-      </ul>
-      <p>Otomatik tarama ve editoryal denetim katmanlarımız sayesinde mükerrer kayıtlar ayıklanır, son başvuru tarihi geçmiş ilanlar arşivlenir ve her duyurunun doğrudan resmi başvuru/PDF bağlantısı adaylara şeffaf biçimde sunulur.</p>
-      <h2>Bağımsızlık İlkesi</h2>
-      <p>Kamu Personel Rehberi herhangi bir resmi devlet kurumu, bakanlık veya siyasi kuruluşun resmi temsilcisi değildir; adaylardan başvuru ücreti, komisyon veya danışmanlık bedeli talep etmez. Tüm başvurular yalnızca ilgili resmi kurumların belirttiği e-Devlet, Kariyer Kapısı veya resmi başvuru kanalları üzerinden gerçekleştirilir.</p>
+      <h2>Misyonumuz ve Yayın Amacımız</h2>
+      <p><strong>Kamu Personel Rehberi (kamupersonelrehberiniz.me)</strong>, memur, 4/B sözleşmeli personel, KİT (399 KHK) personeli, kamu işçisi ve akademik kadro adaylarının resmi duyurulara dağınık kaynaklarda kaybolmadan, bilgi kirliliğine veya yönlendirme tuzaklarına maruz kalmadan ulaşabilmesi amacıyla kurulmuş bağımsız bir dijital bilgilendirme ve rehberlik platformudur.</p>
+      <p>Kamu istihdamı alanında bilgi arama sürecini sadeleştirmeyi hedefliyoruz. Adaylar her gün onlarca kurum web sitesini ayrı ayrı kontrol etmek zorunda kalmadan; kontenjan dağılımını, öğrenim ve KPSS puan şartlarını, yaş/ehliyet/sertifika gereksinimlerini ve doğrudan resmi başvuru kılavuzlarını tek bir doğrulama süzgecinden geçmiş biçimde inceleyebilir.</p>
+
+      <h2>4 Aşamalı Veri Doğrulama ve Editoryal Metodolojimiz</h2>
+      <p>Sitemizde yayımlanan her ilan, istihdam rehberi ve haber bülteni yalnızca Türkiye Cumhuriyeti’nin yetkili resmi kaynakları esas alınarak 4 aşamalı kontrol hattından geçirilir:</p>
+      <ol>
+        <li><strong>Resmi Kaynak Tarama:</strong> İlanlar ve bültenler yalnızca <em>T.C. Resmi Gazete</em> (resmigazete.gov.tr), <em>Cumhurbaşkanlığı Strateji ve Bütçe Başkanlığı Kamu İlan Portalı</em> (kamuilan.sbb.gov.tr), <em>Cumhurbaşkanlığı Kariyer Kapısı</em> (isealimkariyerkapisi.cbiko.gov.tr), <em>ÖSYM</em>, <em>İŞKUR</em>, <em>Basın İlan Kurumu</em> (ilan.gov.tr) ve T.C. bakanlık resmi portallarından derlenir. İkinci el dedikodu, teyitsiz sosyal medya söylentisi veya spekülatif kontenjan tahmini kesinlikle yayınlanmaz.</li>
+        <li><strong>PDF Kılavuz ve Nitelik Kodu Ayrıştırması:</strong> Her ilanın resmi PDF kılavuzu veya API detay metni incelenerek unvan bazlı kadro sayıları, 4 haneli ÖSYM mezuniyet/sertifika kodları (4001, 3001, 6225, 6519 vb.) ve taban KPSS puan şartları yapısal olarak çıkarılır.</li>
+        <li><strong>İçerik Hijyeni ve Mükerrer Temizliği:</strong> Aynı kurumun farklı portallarda yayımlanan kopya duyuruları birleştirilir; protokol ziyaretleri, ihale/satış ilanları ve geçersiz kaynaklar yayına alınmaz.</li>
+        <li><strong>Günlük Güncelleme ve Süresi Dolan İlan Arşivleme:</strong> Başvuru süresi dolan ilanlar günde birkaç kez güncellenerek açık ilan listelerinden ayrıştırılır ve adayların süresi geçmiş ilanlara yanlışlıkla başvurması engellenir.</li>
+      </ol>
+
+      <h2>Editoryal Bağımsızlık ve Ücretsiz Erişim İlkesi</h2>
+      <p>Kamu Personel Rehberi herhangi bir resmi devlet kurumu, bakanlık, belediye, siyasi parti veya özel istihdam bürosunun resmi temsilcisi değildir. Platformumuz adaylardan başvuru ücreti, evrak takip bedeli, komisyon veya üyelik zorunluluğu talep etmez. Tüm başvurular yalnızca ilgili resmi kurumların belirttiği e-Devlet, Kariyer Kapısı, İŞKUR veya resmi başvuru kanalları üzerinden gerçekleştirilir.</p>
+
+      <h2>Düzeltme, Güncelleme ve Tekzip Politikamız</h2>
+      <p>Resmi kurumlar tarafından ilanlarda sonradan yayımlanan iptal, ek süre veya kontenjan düzeltme duyuruları sitemizde hızla güncellenir. Bir ilan veya haber içeriğinde maddi hata fark eden ziyaretçilerimiz <a href="/iletisim/">İletişim</a> sayfamız üzerinden resmi kaynak bağlantısını paylaşarak düzeltme talep edebilir; editoryal kurulumuz tüm bildirimleri en geç 24 saat içinde sonuçlandırır.</p>
+
       <h2>Yayın Künyesi</h2>
       <ul>
         <li><strong>Platform Adı:</strong> Kamu Personel Rehberi</li>
         <li><strong>Alan Adı:</strong> https://kamupersonelrehberiniz.me</li>
-        <li><strong>İçerik Kategorisi:</strong> Kamu Personeli Alım İlanları, KPSS ve Mevzuat Rehberliği</li>
-        <li><strong>İletişim:</strong> <a href="/iletisim/">İletişim Sayfası</a> | Telegram: @kamupersonelrehberi</li>
+        <li><strong>Sorumlu Birim:</strong> Kamu Personel Rehberi Editoryal Kurulu</li>
+        <li><strong>İçerik Alanları:</strong> Kamu Personeli Alım İlanları, KPSS/EKPSS Mevzuat Rehberliği, Resmi Kamu Bültenleri</li>
+        <li><strong>Resmi İletişim:</strong> iletisim@kamupersonelrehberiniz.me | <a href="/iletisim/">İletişim Formu &amp; Kanallar</a></li>
+        <li><strong>Yasal Metinler:</strong> <a href="/gizlilik-politikasi/">Gizlilik &amp; KVKK</a> | <a href="/cerez-politikasi/">Çerez Politikası</a> | <a href="/kullanim-kosullari/">Kullanım Koşulları</a></li>
       </ul>
     </article>
     """
@@ -414,10 +454,11 @@ def build_static_core_pages(website_dir: Path) -> List[Tuple[str, str, str]]:
         "hakkimizda/index.html",
         render_page_shell(
             title="Hakkımızda & Yayın İlkeleri — Kamu Personel Rehberi",
-            description="Kamu Personel Rehberi misyonu, resmi veri doğrulama metodolojisi, editoryal ilkeleri ve yayın künyesi.",
+            description="Kamu Personel Rehberi misyonu, 4 aşamalı resmi veri doğrulama metodolojisi, editoryal ilkeleri ve yayın künyesi.",
             canonical_path="/hakkimizda/",
             body_html=about_body,
             active_nav="hakkimizda",
+            include_adsense=False,
         ),
     )
     urls.append(("/hakkimizda/", today, "0.7"))
@@ -426,21 +467,35 @@ def build_static_core_pages(website_dir: Path) -> List[Tuple[str, str, str]]:
     contact_body = """
     <nav class="breadcrumb-nav" aria-label="Konum"><a href="/">Ana Sayfa</a><span class="breadcrumb-sep">/</span><span>İletişim</span></nav>
     <section class="page-hero-card apple-glass">
-      <span class="page-kicker">DESTEK & EDİTORYAL BİLDİRİM</span>
+      <span class="page-kicker">DESTEK &amp; EDİTORYAL BİLDİRİM</span>
       <h1 class="page-h1">İletişim ve Düzeltme Talepleri</h1>
-      <p class="page-lead">İlan düzeltme bildirimleri, resmi kurum duyuru paylaşımları, telif/tekzip talepleri ve önerileriniz için bize doğrudan ulaşabilirsiniz.</p>
+      <p class="page-lead">İlan düzeltme bildirimleri, resmi kurum duyuru paylaşımları, telif/tekzip talepleri ve önerileriniz için editoryal ekibimize doğrudan ulaşabilirsiniz.</p>
     </section>
     <article class="article-body-card apple-glass prose">
       <h2>Resmi İletişim Kanallarımız</h2>
+      <p>Platformumuzla ilgili her türlü editoryal görüş, teknik bildirim, düzeltme talebi ve kurumsal iletişim için aşağıdaki resmi kanalları kullanabilirsiniz:</p>
       <ul>
-        <li><strong>E-posta:</strong> iletisim@kamupersonelrehberiniz.me</li>
+        <li><strong>Editoryal E-posta:</strong> iletisim@kamupersonelrehberiniz.me</li>
         <li><strong>Resmi Telegram Kanalı:</strong> <a href="https://t.me/kamupersonelrehberi" target="_blank" rel="noopener noreferrer">t.me/kamupersonelrehberi</a></li>
         <li><strong>Instagram:</strong> <a href="https://instagram.com/kamupersonelrehberi" target="_blank" rel="noopener noreferrer">@kamupersonelrehberi</a></li>
       </ul>
-      <h2>İlan Düzeltme ve Tekzip Prosedürü</h2>
-      <p>Yayımlanan herhangi bir kamu ilanında kontenjan, son başvuru tarihi, PDF bağlantısı veya kurum bilgisinde eksiklik/güncelleme fark ederseniz ilgili sayfa adresini ve resmi kaynak bağlantısını e-posta ile iletmeniz yeterlidir. Editoryal ekibimiz gelen bildirimleri en geç <strong>24 saat içinde</strong> inceleyerek günceller.</p>
-      <h2>Önemli Bilgilendirme</h2>
-      <p>Platformumuz üzerinden <strong>iş başvurusu veya özgeçmiş (CV) kabul edilmemektedir</strong>. Başvurularınızı her ilanın detay sayfasında yer alan resmi kurum bağlantısı veya Kariyer Kapısı üzerinden gerçekleştiriniz.</p>
+
+      <h2>İlan Düzeltme ve Tekzip Prosedürü (24 Saat İnceleme)</h2>
+      <p>Yayımlanan herhangi bir kamu ilanında kontenjan, son başvuru tarihi, öğrenim/KPSS şartı, PDF bağlantısı veya kurum bilgisinde eksiklik ya da sonradan yapılmış bir değişiklik fark ederseniz ilgili sayfa adresini (URL) ve resmi kaynak bağlantısını e-posta ile iletmeniz yeterlidir. Editoryal ekibimiz gelen düzeltme ve tekzip bildirimlerini mesai günlerinde en geç <strong>24 saat içinde</strong> inceleyerek gerekli güncellemeyi gerçekleştirir.</p>
+
+      <h2>Resmi Kurumlar İçin Duyuru Paylaşımı</h2>
+      <p>Belediyeler, devlet üniversiteleri, kalkınma ajansları ve kamu iktisadi teşebbüsleri; Resmi Gazete veya kendi resmi portallarında yayımladıkları güncel personel alım duyurularının daha hızlı arşivlenmesi için duyuru bağlantılarını e-posta adresimize gönderebilirler.</p>
+
+      <h2>Adaylar İçin Hızlı Yardım Kaynakları</h2>
+      <p>Başvuru süreci, belge temini veya KPSS puan hesaplama konularında sık sorulan soruların yanıtlarına aşağıdaki rehberlerden anında ulaşabilirsiniz:</p>
+      <ul>
+        <li><a href="/sss/">Sıkça Sorulan Sorular (KPSS, 4/B, İŞKUR ve Güvenlik Soruşturması)</a></li>
+        <li><a href="/rehber/kariyer-kapisi-basvuru-rehberi-adim-adim/">Kariyer Kapısı Adım Adım Başvuru Rehberi</a></li>
+        <li><a href="/araclar/kpss-puan-hesaplama/">2026 KPSS Puan ve Net Hesaplama Robotu</a></li>
+      </ul>
+
+      <h2>Önemli Bilgilendirme (CV ve İş Başvurusu Hakkında)</h2>
+      <p>Platformumuz üzerinden <strong>iş başvurusu, özgeçmiş (CV) veya kişisel evrak kabul edilmemektedir</strong>. Lütfen e-posta yoluyla T.C. kimlik numarası, diploma veya adli sicil belgesi göndermeyiniz. Tüm başvurularınızı her ilanın detay sayfasında yer alan resmi kurum bağlantısı veya Kariyer Kapısı üzerinden gerçekleştiriniz.</p>
     </article>
     """
     write_html(
@@ -452,6 +507,7 @@ def build_static_core_pages(website_dir: Path) -> List[Tuple[str, str, str]]:
             canonical_path="/iletisim/",
             body_html=contact_body,
             active_nav="iletisim",
+            include_adsense=False,
         ),
     )
     urls.append(("/iletisim/", today, "0.6"))
@@ -460,16 +516,16 @@ def build_static_core_pages(website_dir: Path) -> List[Tuple[str, str, str]]:
     privacy_body = """
     <nav class="breadcrumb-nav" aria-label="Konum"><a href="/">Ana Sayfa</a><span class="breadcrumb-sep">/</span><span>Gizlilik Politikası</span></nav>
     <section class="page-hero-card apple-glass">
-      <span class="page-kicker">KVKK & ÇEREZ POLİTİKASI</span>
+      <span class="page-kicker">KVKK &amp; GİZLİLİK POLİTİKASI</span>
       <h1 class="page-h1">Gizlilik Politikası ve Kişisel Verilerin Korunması</h1>
-      <p class="page-lead">Son Güncelleme: 24 Kasım 2026. Ziyaretçilerimizin gizliliğine saygı duyuyor, 6698 sayılı KVKK ve Google yayıncı politikalarına tam uyum sağlıyoruz.</p>
+      <p class="page-lead">Son Güncelleme: 15 Aralık 2026. Ziyaretçilerimizin gizliliğine saygı duyuyor, 6698 sayılı KVKK ve Google yayıncı politikalarına tam uyum sağlıyoruz.</p>
     </section>
     <article class="article-body-card apple-glass prose">
       <h2>1. Toplanan Veriler ve Kullanım Amacı</h2>
       <p><strong>kamupersonelrehberiniz.me</strong> ana kamu ilan ve haber portalı herhangi bir zorunlu üyelik gerektirmez; ziyaretçilerinden T.C. kimlik numarası talep etmez. Standart gezinmede yalnızca hizmet kalitesini ve güvenliği sağlamak amacıyla anonim teknik veriler (tarayıcı türü, ekran boyutu, ziyaret edilen sayfa, tema tercihi) işlenebilir.</p>
       <p>İsteğe bağlı olarak kullanabileceğiniz <strong>Kamu Atama ve Kariyer Rehber Robotu</strong> modülüne üye olmanız halinde; Firebase Authentication (Google ile Giriş veya E-posta/Şifre) aracılığıyla adınız, e-posta adresiniz ve sohbet akışında kendi açık rızanızla paylaştığınız öğrenim düzeyi, mezuniyet bölümü, KPSS/YDS puanı, sınav tarihi, sertifika kodları ve şehir tercihleri yalnızca size özel ÖSYM kadro eşleştirmesi ve atama stratejisi üretmek amacıyla güvenli bulut veritabanında saklanır. İleride ücretli abonelik sunulması durumunda kredi/banka kartı bilgileriniz sitemizde kesinlikle tutulmaz; tüm tahsilat işlemleri BDDK lisanslı ödeme kuruluşları (Shopier / PayTR vb.) üzerinden yürütülür ve yalnızca abonelik referans kimliği kaydedilir.</p>
       <h2>2. Çerezler (Cookies) ve Yerel Depolama</h2>
-      <p>Sitemizde açık/koyu tema tercihinizi, çerez onay durumunuzu ve (misafir modunu seçtiyseniz) kariyer profil taslağınızı hatırlamak için tarayıcı yerel depolaması (localStorage) kullanılmaktadır. Tarayıcı ayarlarınızdan çerezleri dilediğiniz zaman silebilir veya engelleyebilirsiniz.</p>
+      <p>Sitemizde açık/koyu tema tercihinizi, çerez onay durumunuzu ve (misafir modunu seçtiyseniz) kariyer profil taslağınızı hatırlamak için tarayıcı yerel depolaması (localStorage) kullanılmaktadır. Çerez türleri ve tarayıcı ayarlarından yönetimi hakkında ayrıntılı bilgi için <a href="/cerez-politikasi/">Çerez Politikası</a> sayfamızı inceleyebilirsiniz.</p>
       <h2>3. Üçüncü Taraf Reklamları ve Google AdSense</h2>
       <p>Sitemizde reklam hizmetleri sunmak amacıyla <strong>Google AdSense</strong> kullanılabilir. Google dahil üçüncü taraf satıcılar, kullanıcının bu web sitesine veya diğer web sitelerine yaptığı önceki ziyaretlere dayalı olarak reklam yayınlamak için çerezler (DART çerezi dahil) kullanır.</p>
       <p>Kullanıcılar, <a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer">Google Reklam Ayarları</a> sayfasını ziyaret ederek kişiselleştirilmiş reklamcılığı devre dışı bırakabilirler.</p>
@@ -487,25 +543,104 @@ def build_static_core_pages(website_dir: Path) -> List[Tuple[str, str, str]]:
             description="Kamu Personel Rehberi gizlilik politikası, 6698 sayılı KVKK aydınlatma metni, çerez kullanımı ve Google AdSense reklam bilgilendirmesi.",
             canonical_path="/gizlilik-politikasi/",
             body_html=privacy_body,
+            include_adsense=False,
         ),
     )
     urls.append(("/gizlilik-politikasi/", today, "0.5"))
+
+    # 3B. ÇEREZ POLİTİKASI
+    cookie_body = """
+    <nav class="breadcrumb-nav" aria-label="Konum"><a href="/">Ana Sayfa</a><span class="breadcrumb-sep">/</span><span>Çerez Politikası</span></nav>
+    <section class="page-hero-card apple-glass">
+      <span class="page-kicker">ÇEREZ &amp; YEREL DEPOLAMA AYDINLATMASI</span>
+      <h1 class="page-h1">Çerez (Cookie) Politikası</h1>
+      <p class="page-lead">Son Güncelleme: 15 Aralık 2026. kamupersonelrehberiniz.me üzerinde kullanılan çerez türleri, reklam teknolojileri ve tarayıcı tercih yönetimi.</p>
+    </section>
+    <article class="article-body-card apple-glass prose">
+      <h2>1. Çerez ve Yerel Depolama Nedir?</h2>
+      <p>Çerezler, ziyaret ettiğiniz internet siteleri tarafından tarayıcınız aracılığıyla cihazınıza kaydedilen küçük boyutlu metin dosyalarıdır. Benzer şekilde HTML5 yerel depolama (<code>localStorage</code>) teknolojisi, sayfa tercihlerinizin sonraki ziyaretlerde hatırlanmasını sağlar.</p>
+
+      <h2>2. Sitemizde Kullanılan Çerez ve Depolama Türleri</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Kategori</th>
+            <th>Amaç ve Örnekler</th>
+            <th>Saklama Süresi</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Zorunlu ve İşlevsel Tercihler</strong></td>
+            <td>Açık/koyu tema seçimi (<code>kpr_theme</code>), servis çalışanı önbelleği ve kullanıcı arayüzü kararlılığı.</td>
+            <td>Tarayıcı önbelleği temizlenene kadar</td>
+          </tr>
+          <tr>
+            <td><strong>Performans ve Anonim Analitik</strong></td>
+            <td>Sayfa görüntülenmeleri ve popüler ilan kategorilerinin ölçülmesi (T.C. kimlik/ad gibi doğrudan kişisel veri içermez).</td>
+            <td>Oturum / Anonim kayıt</td>
+          </tr>
+          <tr>
+            <td><strong>Google AdSense Reklam Çerezleri</strong></td>
+            <td>Google ve yetkili reklam ortaklarının içerikle uyumlu veya ilgi alanına dayalı reklam sunması, frekans sınırlandırması ve sahte tıklama önleme.</td>
+            <td>Google politikalarına tabidir</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>3. Google AdSense ve Üçüncü Taraf Reklam Çerezleri</h2>
+      <p>Sitemizin içerik üretimi ve sunucu/otomasyon giderlerinin karşılanması amacıyla zengin içerikli rehber, haber ve ilan sayfalarımızda <strong>Google AdSense</strong> reklam hizmeti kullanılmaktadır. Google’ın reklam çerezlerini nasıl kullandığı hakkında ayrıntılı bilgi almak için <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">Google Reklam Teknolojileri Politikası</a> sayfasını ziyaret edebilirsiniz. Kişiselleştirilmiş reklamları dilediğiniz zaman <a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer">Google Reklam Ayarları</a> üzerinden kapatabilirsiniz.</p>
+
+      <h2>4. Çerezleri Nasıl Kontrol Edebilir veya Silebilirsiniz?</h2>
+      <p>Ziyaretçilerimiz kullandıkları tarayıcının ayarlar menüsünden çerezleri tamamen engelleyebilir, yalnızca üçüncü taraf çerezlerini reddedebilir veya kayıtlı tüm çerezleri silebilir:</p>
+      <ul>
+        <li><strong>Google Chrome:</strong> Ayarlar &gt; Gizlilik ve güvenlik &gt; Üçüncü taraf çerezleri / Site verileri.</li>
+        <li><strong>Mozilla Firefox:</strong> Ayarlar &gt; Gizlilik ve Güvenlik &gt; Çerezler ve Site Verileri.</li>
+        <li><strong>Apple Safari:</strong> Tercihler &gt; Gizlilik &gt; Web Sitesi Verilerini Yönet.</li>
+        <li><strong>Microsoft Edge:</strong> Ayarlar &gt; Çerezler ve site izinleri.</li>
+      </ul>
+      <p>Kişisel verilerinizin işlenmesine dair tüm haklarınız için <a href="/gizlilik-politikasi/">Gizlilik Politikası ve KVKK</a> sayfamızı inceleyebilir, sorularınız için <a href="/iletisim/">İletişim</a> kanallarımızdan bize ulaşabilirsiniz.</p>
+    </article>
+    """
+    write_html(
+        website_dir,
+        "cerez-politikasi/index.html",
+        render_page_shell(
+            title="Çerez Politikası — Kamu Personel Rehberi",
+            description="Kamu Personel Rehberi çerez politikası, localStorage kullanımı, Google AdSense reklam çerezleri ve tarayıcı gizlilik ayarları.",
+            canonical_path="/cerez-politikasi/",
+            body_html=cookie_body,
+            include_adsense=False,
+        ),
+    )
+    urls.append(("/cerez-politikasi/", today, "0.5"))
 
     # 4. KULLANIM KOŞULLARI & YASAL UYARI
     terms_body = """
     <nav class="breadcrumb-nav" aria-label="Konum"><a href="/">Ana Sayfa</a><span class="breadcrumb-sep">/</span><span>Kullanım Koşulları</span></nav>
     <section class="page-hero-card apple-glass">
-      <span class="page-kicker">YASAL UYARI & SORUMLULUK REDDİ</span>
+      <span class="page-kicker">YASAL UYARI &amp; SORUMLULUK REDDİ</span>
       <h1 class="page-h1">Kullanım Koşulları ve Yasal Uyarı</h1>
-      <p class="page-lead">Kamu Personel Rehberi platformunun kullanım şartları, resmi kaynak teyit sorumluluğu ve fikri mülkiyet hakları.</p>
+      <p class="page-lead">Kamu Personel Rehberi platformunun kullanım şartları, resmi kaynak teyit sorumluluğu, fikri mülkiyet hakları ve yasal bildirimleri.</p>
     </section>
     <article class="article-body-card apple-glass prose">
-      <h2>1. Bilgilendirme Amaçlı Yayın</h2>
-      <p><strong>kamupersonelrehberiniz.me</strong> üzerinde yayımlanan tüm kamu alım ilanları, haberler, rehber makaleleri ve KPSS hesaplama araçları yalnızca genel bilgilendirme amacıyla hazırlanmıştır. İlgili kamu kurumları tarafından yapılabilecek ilan iptali, tarih uzatımı veya nitelik değişikliklerinde <strong>T.C. Resmi Gazete</strong> ve ilgili kurumun resmi duyuru metni esastır.</p>
-      <h2>2. Sorumluluk Reddi</h2>
-      <p>Editoryal ekibimiz verilerin doğruluğu ve güncelliği için azami özen göstermekle birlikte, teknik aksaklıklar veya kurum kaynaklı son dakika değişikliklerinden doğabilecek doğrudan ya da dolaylı hak kayıplarından platform sorumlu tutulamaz. Başvuru öncesi resmi PDF kılavuzunun incelenmesi adayın sorumluluğundadır.</p>
-      <h2>3. Fikri Mülkiyet ve Telif Hakları</h2>
-      <p>Sitemizde yayımlanan özgün rehber makaleleri, editoryal değerlendirmeler, tasarım bileşenleri ve hesaplama araçları Kamu Personel Rehberi’ne aittir. Aktif kaynak linki (dofollow/nofollow belirtilerek) verilmeden izinsiz kopyalanması yasaktır.</p>
+      <h2>1. Hizmet Kapsamı ve Bilgilendirme Niteliği</h2>
+      <p><strong>kamupersonelrehberiniz.me</strong> üzerinde yayımlanan tüm kamu alım ilanları, haber bültenleri, mevzuat rehberleri ve KPSS puan hesaplama araçları yalnızca genel bilgilendirme ve adaylara yol gösterme amacıyla hazırlanmıştır. Sitemiz herhangi bir devlet kurumunun resmi yayın organı değildir; platform üzerinden iş başvurusu, evrak kabulü veya yerleştirme işlemi yürütülmez.</p>
+
+      <h2>2. Resmi Kaynak Önceliği ve Aday Teyit Sorumluluğu</h2>
+      <p>Sitemizdeki tüm özetler ve tablolar <strong>T.C. Resmi Gazete</strong>, SBB Kamu İlan Portalı, Kariyer Kapısı, ÖSYM ve İŞKUR resmi kaynaklarından derlenmektedir. Ancak ilgili kamu kurumları tarafından yapılabilecek ilan iptali, başvuru süresi uzatımı, ek kontenjan veya nitelik kodu değişikliklerinde her zaman ilgili kurumun resmi başvuru kılavuzu ve T.C. Resmi Gazete yayımı esastır. Adayların başvuru işlemini tamamlamadan önce ilanda yer alan resmi PDF kılavuzunu incelemesi kendi sorumluluğundadır.</p>
+
+      <h2>3. Sorumluluk Sınırları</h2>
+      <p>Editoryal ekibimiz ve otomatik doğrulama sistemlerimiz verilerin güncelliği ve doğruluğu için azami özen göstermekle birlikte; internet altyapısından, kaynak kurum portallarındaki anlık kesintilerden veya kurum kaynaklı son dakika değişikliklerinden doğabilecek doğrudan ya da dolaylı hak kayıplarından Kamu Personel Rehberi sorumlu tutulamaz. KPSS puan hesaplama aracında üretilen skorlar son dönem ÖSYM standart sapma ortalamalarına dayalı tahmini değerlerdir; resmi sonuç yerine geçmez.</p>
+
+      <h2>4. Fikri Mülkiyet ve Telif Hakları</h2>
+      <p>Sitemizde yayımlanan özgün rehber makaleleri, editoryal analizler, özet tablolar, görsel tasarımlar, yazılım bileşenleri ve hesaplama araçları Kamu Personel Rehberi’ne aittir. Resmi mevzuat metinleri ve kamu duyuruları dışındaki özgün derleme, analiz ve rehber içeriklerin aktif kaynak bağlantısı verilmeden izinsiz kopyalanması veya otomatik araçlarla çoğaltılması yasaktır.</p>
+
+      <h2>5. Üçüncü Taraf Bağlantılar</h2>
+      <p>Sayfalarımızda adayları doğrudan başvuru ekranlarına ulaştırmak amacıyla <code>.gov.tr</code>, <code>.bel.tr</code> ve <code>.edu.tr</code> uzantılı resmi kurum sitelerine dış bağlantılar verilmektedir. Bu sitelerin erişilebilirliği, içerik güvenliği ve gizlilik politikaları ilgili kurumların sorumluluğundadır.</p>
+
+      <h2>6. Koşullarda Değişiklik ve İletişim</h2>
+      <p>Kamu Personel Rehberi, işbu Kullanım Koşullarını mevzuat veya platform güncellemeleri doğrultusunda önceden bildirim yapmaksızın güncelleme hakkını saklı tutar. Telif, düzeltme ve kullanım koşullarına ilişkin tüm bildirimleriniz için <a href="/iletisim/">İletişim</a> sayfamızdan bize ulaşabilirsiniz.</p>
     </article>
     """
     write_html(
@@ -513,9 +648,10 @@ def build_static_core_pages(website_dir: Path) -> List[Tuple[str, str, str]]:
         "kullanim-kosullari/index.html",
         render_page_shell(
             title="Kullanım Koşulları ve Yasal Uyarı — Kamu Personel Rehberi",
-            description="Kamu Personel Rehberi kullanım şartları, resmi kaynak sorumluluk reddi ve telif hakları bilgilendirmesi.",
+            description="Kamu Personel Rehberi kullanım şartları, resmi kaynak sorumluluk reddi, fikri mülkiyet ve telif hakları bilgilendirmesi.",
             canonical_path="/kullanim-kosullari/",
             body_html=terms_body,
+            include_adsense=False,
         ),
     )
     urls.append(("/kullanim-kosullari/", today, "0.5"))
@@ -586,7 +722,17 @@ def build_static_core_pages(website_dir: Path) -> List[Tuple[str, str, str]]:
 
 def build_kpss_calculator_page(website_dir: Path, today: Optional[str] = None) -> Tuple[str, str, str]:
     today = today or datetime.now().strftime("%Y-%m-%d")
-    kpss_body = """
+    kpss_faqs = [
+        ("KPSS hesaplamasında 4 yanlış 1 doğruyu götürüyor mu?", "Evet. ÖSYM tarafından uygulanan KPSS Genel Yetenek ve Genel Kültür testlerinin her birinde ayrı ayrı 4 yanlış cevap 1 doğru cevabı götürür ve net sayınız bu kesinti sonrası hesaplanır."),
+        ("Aynı netle neden yıldan yıla farklı KPSS puanı gelir?", "ÖSYM puanı ham nete göre değil, sınava giren tüm adayların ortalama ve standart sapmasına dayalı Standart Puan formülüyle hesaplar. Sınavın zor olduğu yıllarda aynı netle 2–4 puan daha yüksek sonuç gelebilir."),
+        ("KPSS P3, P93 ve P94 puanları kaç yıl geçerlidir?", "Tüm B Grubu puan türleri (P3, P93, P94) ve KPSS A Grubu puanları sonuçların açıklandığı tarihten itibaren 2 yıl geçerlidir; bir sonraki dönem KPSS sonucu açıklanana kadar tüm merkezi ve 4/B ilanlarında kullanılabilir."),
+        ("Sınava girerken sadece Genel Yetenek veya sadece Genel Kültür çözmek yeterli mi?", "Hayır. ÖSYM kuralları gereği P3, P93 ve P94 puanlarının hesaplanabilmesi için her iki testten de en az 0.50 ham net çıkarılması gerekir; bir testten hiç doğru yoksa ilgili puan türü hesaplanmaz."),
+    ]
+    kpss_faq_html = "\n".join(
+        f'<details class="faq-item"><summary>{esc(q)}</summary><div class="faq-answer">{esc(a)}</div></details>'
+        for q, a in kpss_faqs
+    )
+    kpss_body = f"""
     <nav class="breadcrumb-nav" aria-label="Konum"><a href="/">Ana Sayfa</a><span class="breadcrumb-sep">/</span><a href="/rehber/">Rehber</a><span class="breadcrumb-sep">/</span><span>KPSS Puan Hesaplama</span></nav>
     <section class="page-hero-card apple-glass">
       <span class="page-kicker">ÜCRETSİZ İNTERAKTİF ARAÇ</span>
@@ -626,24 +772,115 @@ def build_kpss_calculator_page(website_dir: Path, today: Optional[str] = None) -
             Toplam Net: <strong id="tot-net-out">75.50 / 120</strong>
           </div>
           <div style="font-size:0.78rem;color:var(--text-tertiary);">Son 3 sınav döneminin ÖSYM standart sapma ortalamalarına göre hesaplanan tahmini puandır.</div>
-          <div style="margin-top:16px;">
+          <div style="margin-top:16px;" data-career-robot-entry="1" style="display:none;">
             <a id="kpss-robot-cta" href="/kariyer-robotu/?edu=lisans&amp;score=81.45" class="btn-editorial-primary" style="display:inline-flex;align-items:center;justify-content:center;width:100%;text-align:center;">🎯 Bu Puanla Uygun İlanları Atama Robotunda Gör →</a>
+          </div>
+          <div style="margin-top:16px;" data-career-robot-fallback="1">
+            <a href="/" class="btn-editorial-primary" style="display:inline-flex;align-items:center;justify-content:center;width:100%;text-align:center;">📋 Güncel Açık Kamu İlanlarını İncele →</a>
           </div>
         </div>
       </div>
     </section>
 
     <article class="article-body-card apple-glass prose">
-      <h2>KPSS Puanı Nasıl Hesaplanır?</h2>
-      <p>ÖSYM tarafından uygulanan KPSS Genel Yetenek ve Genel Kültür oturumlarında her testte <strong>60’ar soru</strong> (toplam 120 soru) yer alır. Her iki test için ayrı ayrı <strong>4 yanlış cevap 1 doğru cevabı</strong> götürerek ham net sayısı bulunur.</p>
-      <p>Ardından sınava giren tüm adayların ortalaması ve standart sapması kullanılarak <strong>Standart Puan (SP)</strong> elde edilir. KPSS P3 (Lisans), P93 (Ön Lisans) ve P94 (Ortaöğretim) puan türlerinde Genel Yetenek testinin ağırlığı <strong>%50</strong>, Genel Kültür testinin ağırlığı ise <strong>%50</strong> olarak uygulanır.</p>
-      <h2>Hangi Puanla Hangi İlanlara Başvurabilirsiniz?</h2>
+      <h2>KPSS B Grubu Puanı Nasıl Hesaplanır? (Standart Sapma ve Katsayılar)</h2>
+      <p>ÖSYM tarafından uygulanan KPSS Genel Yetenek ve Genel Kültür oturumlarında her testte <strong>60’ar soru</strong> (toplam 120 soru) yer alır. Genel Yetenek testi 30 Türkçe ve 30 Matematik/Geometri sorusundan; Genel Kültür testi ise 27 Tarih, 18 Coğrafya, 9 Vatandaşlık ve 6 Güncel Bilgiler sorusundan oluşur. Her iki test için ayrı ayrı <strong>4 yanlış cevap 1 doğru cevabı</strong> götürerek ham net sayısı bulunur.</p>
+      <p>Ham netler bulunduktan sonra sınava giren tüm adayların test ortalamaları ve standart sapmaları kullanılarak <strong>Standart Puan (SP)</strong> elde edilir. Ardından KPSS P3 (Lisans), P93 (Ön Lisans) ve P94 (Ortaöğretim) puan türlerinde Genel Yetenek testinin ağırlığı <strong>%50</strong>, Genel Kültür testinin ağırlığı ise <strong>%50</strong> olarak uygulanıp 100 üzerinden KPSS puanı türetilir. Sınav ortalamasının düşük kaldığı zor oturumlarda aynı net sayısının getirdiği standart puan 1 ila 3 puan daha yüksek çıkabilmektedir.</p>
+
+      <h2>KPSS P3, P93 ve P94 Puan Türleri Karşılaştırması</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Puan Türü</th>
+            <th>Öğrenim Düzeyi</th>
+            <th>Test Ağırlığı</th>
+            <th>Geçerlilik Süresi</th>
+            <th>Temel Kullanım Alanları</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>KPSS P3</strong></td>
+            <td>Lisans (4 Yıllık)</td>
+            <td>%50 GY + %50 GK</td>
+            <td>2 Yıl</td>
+            <td>Merkezi atama (4/A &amp; 399 KİT), bakanlık/üniversite 4/B, Adalet, POMEM, 375 Bilişim</td>
+          </tr>
+          <tr>
+            <td><strong>KPSS P93</strong></td>
+            <td>Ön Lisans (2 Yıllık)</td>
+            <td>%50 GY + %50 GK</td>
+            <td>2 Yıl (Çift Yıllar)</td>
+            <td>Tekniker, sağlık teknikeri, 4/B büro personeli, İKM, koruma ve güvenlik görevlisi</td>
+          </tr>
+          <tr>
+            <td><strong>KPSS P94</strong></td>
+            <td>Ortaöğretim (Lise)</td>
+            <td>%50 GY + %50 GK</td>
+            <td>2 Yıl (Çift Yıllar)</td>
+            <td>Destek personeli (şoför, aşçı, temizlik), teknisyen, zabıta ve itfaiye eri alımları</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>2024 – 2026 Dönemi Örnek Atama Taban Puan Bantları</h2>
+      <p>Aşağıdaki tablo, son KPSS yerleştirme ve 4/B açıktan alım dönemlerinde farklı kadro gruplarında gözlenen gerçekçi puan aralıklarını özetlemektedir:</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Kadro / Unvan Grubu</th>
+            <th>Tipik İlan Barajı</th>
+            <th>Fiili Yerleşme Taban Bandı</th>
+            <th>Öne Çıkan Ek Şartlar</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Merkezi VHKİ / Memur (4001 / 3001)</strong></td>
+            <td>Baraj Yok (Sıralama)</td>
+            <td>85 – 92 Puan</td>
+            <td>VHKİ için 6225 Bilgisayar Sertifikası</td>
+          </tr>
+          <tr>
+            <td><strong>Mühendislik / Mimarlık (Merkezi &amp; KİT)</strong></td>
+            <td>Baraj Yok / 70+</td>
+            <td>82 – 91 Puan</td>
+            <td>KİT’lerde YDS D/C (60–70) avantajı</td>
+          </tr>
+          <tr>
+            <td><strong>Sağlık (Hemşire / Ebe / Tekniker)</strong></td>
+            <td>50 – 60 Puan</td>
+            <td>66 – 80 Puan</td>
+            <td>Yüksek kontenjan dönemlerinde 65 bandına iner</td>
+          </tr>
+          <tr>
+            <td><strong>Adalet Zabıt Katibi / İKM / KYK</strong></td>
+            <td>60 – 70 Puan</td>
+            <td>71 – 79 Puan</td>
+            <td>Katip için klavye (6506), İKM için 30 yaş + boy-kilo</td>
+          </tr>
+          <tr>
+            <td><strong>Belediye Zabıta &amp; İtfaiye Eri</strong></td>
+            <td>55 – 65 Puan</td>
+            <td>63 – 76 Puan</td>
+            <td>30 yaş sınırı + B/C ehliyet + fiziki parkur</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>Netlerinizi Artırmak İçin Pratik Sınav Stratejisi</h2>
       <ul>
-        <li><strong>60 – 70 Puan Aralığı:</strong> Belediye zabıta/itfaiye alımları, bazı destek personeli ve mülakatlı kurum sınavları.</li>
-        <li><strong>70 – 80 Puan Aralığı:</strong> Adalet Bakanlığı zabıt katipliği / İKM, üniversite 4/B sağlık ve teknik kadrolar, bakanlık sözleşmeli alımları.</li>
-        <li><strong>80 – 90+ Puan Aralığı:</strong> Merkezi atama (ÖSYM KPSS tercihleri), VHKİ, mühendislik ve yüksek rekabetli bakanlık büro kadroları.</li>
+        <li><strong>Emin Olmadığınız Soruyu Boş Bırakın:</strong> 4 yanlış 1 doğruyu götürdüğü için iki şık arasında kararsız kalınmayan soruları işaretlemek net kaybına yol açabilir.</li>
+        <li><strong>Genel Yetenek Hız Dengesi:</strong> Paragraf ve sayısal mantık sorularında zaman yönetimi yaparak Tarih ve Coğrafya sorularına en az 40 dakika ayırmak toplam neti 5–8 puan yukarı taşır.</li>
+        <li><strong>Sınav Yılı ve Puan Geçerliliği Planlaması:</strong> KPSS B Grubu puanları genel olarak iki yıl süreyle geçerliliğini korur (lisans düzeyinde çift yıllarda alınan puanlar bir sonraki çift yıla kadar kullanılır). Hesapladığınız netler hedeflediğiniz barajın birkaç puan altındaysa sözleşmeli personel veya İŞKUR ilanlarına alternatif başvuru planı oluşturabilirsiniz.</li>
+        <li><strong>Puan Türüne Uygun İlan Seçimi:</strong> Hesapladığınız puanın hangi kadrolara yettiğini görmek için <a href="/">Güncel Kamu İlanları Listesi</a>’ni, puan türlerinin tüm ayrıntıları için <a href="/rehber/kpss-puan-turleri-p3-p93-p94-hangi-kadrolar/">KPSS Puan Türleri Rehberi</a>’ni ve merkezi atama ipuçları için <a href="/rehber/osym-merkezi-atama-tercih-stratejisi-ve-nitelik-kodlari/">ÖSYM Merkezi Atama Stratejisi</a>’ni inceleyebilirsiniz.</li>
       </ul>
-      <p>Puanınızla başvurabileceğiniz güncel ilanları görmek için <a href="/">Güncel Kamu İlanları Listesi</a>’ni ziyaret edebilir veya <a href="/rehber/kpss-puan-turleri-p3-p93-p94-hangi-kadrolar/">KPSS Puan Türleri Rehberi</a>’ni inceleyebilirsiniz.</p>
+
+      <h2>Doğru Net Hesaplama ve Tercih Dönemi Takibi</h2>
+      <p>KPSS puanınızı hesaplarken geçmiş yıllardaki standart sapma ortalamalarını baz almak gerçekçi bir öngörü sağlar; ancak ÖSYM yerleştirme dönemlerinde asıl belirleyici faktör ilgili unvana ayrılan kontenjan sayısıdır. Tercih kılavuzları yayımlandığında puanınızın yanında mutlaka nitelik kodlarını, belge ve sertifika koşullarını ve yaş sınırlarını da kontrol etmeniz önerilir.</p>
+
+      <h2>Sıkça Sorulan Sorular</h2>
+      {kpss_faq_html}
     </article>
     """
     kpss_script = """
@@ -695,6 +932,14 @@ def build_kpss_calculator_page(website_dir: Path, today: Optional[str] = None) -
         ("Rehber", "/rehber/"),
         ("KPSS Puan Hesaplama", "/araclar/kpss-puan-hesaplama/"),
     ])
+    kpss_faq_ld = {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
+            for q, a in kpss_faqs
+        ],
+    }
     write_html(
         website_dir,
         "araclar/kpss-puan-hesaplama/index.html",
@@ -703,9 +948,10 @@ def build_kpss_calculator_page(website_dir: Path, today: Optional[str] = None) -
             description="Genel Yetenek ve Genel Kültür doğru-yanlış sayılarınızı girerek 2026 KPSS Lisans P3, Ön Lisans P93 ve Ortaöğretim P94 puanınızı ücretsiz hesaplayın.",
             canonical_path="/araclar/kpss-puan-hesaplama/",
             body_html=kpss_body,
-            json_ld=tool_breadcrumb_ld,
+            json_ld=[tool_breadcrumb_ld, kpss_faq_ld],
             active_nav="kpss",
             extra_script=kpss_script,
+            include_adsense=True,
         ),
     )
     return ("/araclar/kpss-puan-hesaplama/", today, "0.9")
@@ -755,6 +1001,29 @@ def build_guides_pages(website_dir: Path, curator: VisualCuratorAgent, rebuild_c
             for r in related
         )
 
+        guide_faqs = g.get("faqs") or []
+        faq_section_html = ""
+        guide_faq_ld = None
+        if guide_faqs:
+            faq_items_html = "\n".join(
+                f'<details class="faq-item"><summary>{esc(q)}</summary><div class="faq-answer">{esc(a)}</div></details>'
+                for q, a in guide_faqs
+            )
+            faq_section_html = f"""
+            <section class="guide-faq-section" style="margin-top:26px;">
+              <h2>Sıkça Sorulan Sorular</h2>
+              {faq_items_html}
+            </section>
+            """
+            guide_faq_ld = {
+                "@context": "https://schema.org",
+                "@type": "FAQPage",
+                "mainEntity": [
+                    {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
+                    for q, a in guide_faqs
+                ],
+            }
+
         detail_body = f"""
         <nav class="breadcrumb-nav" aria-label="Konum">
           <a href="/">Ana Sayfa</a><span class="breadcrumb-sep">/</span>
@@ -782,6 +1051,7 @@ def build_guides_pages(website_dir: Path, curator: VisualCuratorAgent, rebuild_c
 
             <article class="article-body-card apple-glass prose">
               {g['body_html']}
+              {faq_section_html}
               <div class="editorial-actions">
                 <a href="/" class="btn-editorial-primary">Güncel Kamu İlanlarını İncele</a>
                 <a href="/araclar/kpss-puan-hesaplama/" class="btn-editorial-secondary">KPSS Puanını Hesapla</a>
@@ -822,6 +1092,14 @@ def build_guides_pages(website_dir: Path, curator: VisualCuratorAgent, rebuild_c
             },
             "mainEntityOfPage": f"{BASE_URL}/rehber/{g['slug']}/",
         }
+        guide_breadcrumb_ld = build_breadcrumb_ld([
+            ("Ana Sayfa", "/"),
+            ("İstihdam Rehberi", "/rehber/"),
+            (g["title"], f"/rehber/{g['slug']}/"),
+        ])
+        ld_list = [article_ld, guide_breadcrumb_ld]
+        if guide_faq_ld:
+            ld_list.append(guide_faq_ld)
         write_html(
             website_dir,
             f"rehber/{g['slug']}/index.html",
@@ -832,7 +1110,7 @@ def build_guides_pages(website_dir: Path, curator: VisualCuratorAgent, rebuild_c
                 body_html=detail_body,
                 og_type="article",
                 og_image=cover_url,
-                json_ld=article_ld,
+                json_ld=ld_list,
                 active_nav="rehber",
             ),
         )
@@ -969,6 +1247,10 @@ def build_news_pages(website_dir: Path, cfg: Optional[Dict[str, Any]] = None) ->
 
             <article class="article-body-card apple-glass prose">
               {a['body_html']}
+              <div class="callout-box" style="margin-top:24px;">
+                <div class="callout-box-title">Editoryal Doğrulama ve Kaynak Notu</div>
+                <p>Bu haber <strong>Kamu Personel Rehberi Editoryal Kurulu</strong> tarafından <strong>{esc(pub_sn)}</strong> ({esc(pub_inst)}) kaynaklı resmi bülten esas alınarak {esc(a.get('publish_date_formatted', pub_iso))} tarihinde teyit edilmiştir. İçerik yalnızca bilgilendirme amaçlıdır; maddi hata veya güncelleme bildirimi için <a href="/iletisim/">İletişim</a> ve yayın ilkelerimiz için <a href="/hakkimizda/">Hakkımızda</a> sayfalarını ziyaret edebilirsiniz.</p>
+              </div>
               <div class="editorial-actions">
                 {src_btn}
                 <a href="/haberler/" class="btn-editorial-secondary">Tüm Kamu Haberleri</a>
@@ -1061,33 +1343,372 @@ def build_news_pages(website_dir: Path, cfg: Optional[Dict[str, Any]] = None) ->
 
 
 # =============================================================================
-# 4. EN GÜNCEL AKTİF İLAN DETAY SAYFALARI (/ilan/<slug>/)
+# 4. EN GÜNCEL AÇIK & DOĞRULANMIŞ İLAN DETAY SAYFALARI (/ilan/<slug>/)
 # =============================================================================
-def build_top_job_pages(website_dir: Path, limit: int = 60) -> List[Tuple[str, str, str]]:
+def _format_tr_date(dt: Optional[datetime] = None) -> str:
+    d = dt or datetime.now()
+    return f"{d.day} {TR_MONTHS_LIST[d.month - 1]} {d.year}"
+
+
+def _smart_job_title_and_pos(job: Dict[str, Any]) -> Tuple[str, str, str]:
+    """Vague ('...Rektörlüğünden') başlıkları kadro unvanlarıyla anlamlı H1 ve pozisyon adına dönüştürür."""
+    inst = (job.get("institution") or "Kamu Kurumu").strip()
+    raw_pos = (job.get("position") or "").strip()
+    raw_title = (job.get("title") or "").strip()
+    req_v2 = job.get("req_v2") or {}
+    positions = req_v2.get("positions") or []
+
+    unique_unvans: List[str] = []
+    for p in positions:
+        u = str(p.get("unvan") or "").strip()
+        if u and u not in unique_unvans and not _VAGUE_TITLE_RE.search(u):
+            unique_unvans.append(u)
+
+    def _is_vague(txt: str) -> bool:
+        if not txt or len(txt) < 6:
+            return True
+        if txt.lower() == inst.lower():
+            return True
+        return bool(_VAGUE_TITLE_RE.search(txt))
+
+    if not _is_vague(raw_pos):
+        smart_pos = raw_pos
+    elif unique_unvans:
+        if len(unique_unvans) == 1:
+            smart_pos = unique_unvans[0]
+        elif len(unique_unvans) == 2:
+            smart_pos = f"{unique_unvans[0]} ve {unique_unvans[1]}"
+        else:
+            smart_pos = f"{unique_unvans[0]}, {unique_unvans[1]} ve Diğer Kadrolar"
+    else:
+        cat_name = (job.get("category") or "Kamu Personeli").strip()
+        regime = (req_v2.get("employment_regime") or "").upper()
+        if regime == "AKADEMIK" or job.get("category_slug") == "akademik":
+            smart_pos = "Öğretim Üyesi ve Akademik Personel Alımı"
+        elif regime == "4B_SOZLESMELI":
+            smart_pos = "4/B Sözleşmeli Personel Alımı"
+        elif regime == "375_BILISIM":
+            smart_pos = "Sözleşmeli Bilişim Personeli Alımı"
+        elif regime == "4D_ISCI":
+            smart_pos = "Sürekli İşçi Alımı"
+        else:
+            smart_pos = f"{cat_name} Alımı"
+
+    if not _is_vague(raw_title):
+        smart_title = raw_title
+    else:
+        smart_title = f"{inst} — {smart_pos}"
+        if "alım" not in smart_title.lower() and "sınav" not in smart_title.lower() and "ilan" not in smart_title.lower():
+            smart_title += " İlanı"
+
+    quota_disp = (job.get("quota_display") or "").strip()
+    if (not quota_disp or quota_disp == "Resmi Kılavuzda") and positions:
+        pos_sum = sum(int(p.get("adet") or 0) for p in positions if str(p.get("adet") or "").isdigit())
+        if pos_sum > 0:
+            quota_disp = f"{pos_sum} Kadro"
+    if not quota_disp:
+        tp = int(job.get("total_positions") or 1)
+        quota_disp = f"{tp} Kadro" if tp > 0 else "Resmi Kılavuzda"
+
+    return smart_title, smart_pos, quota_disp
+
+
+def _build_regime_guidance_html(job: Dict[str, Any], inst: str, smart_pos: str) -> str:
+    req_v2 = job.get("req_v2") or {}
+    regime_code = str(req_v2.get("employment_regime") or "").upper().strip()
+    matrix_entry = EMPLOYMENT_REGIME_MATRIX.get(regime_code)
+    if matrix_entry:
+        return (
+            f"<h2>İstihdam Rejimi ve Özlük Hakları Analizi ({esc(matrix_entry['label'])})</h2>"
+            f"<p>Bu ilanda yer alan <strong>{esc(smart_pos)}</strong> pozisyonu, "
+            f"<strong>{esc(matrix_entry['legal_basis'])}</strong> kapsamında yürütülmektedir. "
+            f"{esc(matrix_entry['summary'])}</p>"
+            f"<ul>"
+            f"<li><strong>Kadro Güvencesi ve Statü:</strong> {esc(matrix_entry['job_security'])}</li>"
+            f"<li><strong>Kurumlar Arası Nakil / Tayin:</strong> {esc(matrix_entry['transfer_right'])}</li>"
+            f"<li><strong>Mali Haklar ve Ücret Yapısı:</strong> {esc(matrix_entry['salary_level'])}</li>"
+            f"<li><strong>İstifa ve Yaptırım Kuralı:</strong> {esc(matrix_entry['resignation_ban'])}</li>"
+            f"</ul>"
+        )
+    if regime_code == "KPSS_A" or req_v2.get("track") == "KPSS_A_KARIYER":
+        return (
+            f"<h2>Kariyer Meslek ve Sınav Statüsü Analizi</h2>"
+            f"<p><strong>{esc(inst)}</strong> bünyesindeki <strong>{esc(smart_pos)}</strong> alımı, "
+            f"A Grubu (Kariyer Meslek) kadrolar kapsamında yarışma sınavı esasına göre yürütülmektedir. "
+            f"Adaylar önce ilgili KPSS-A puan türünden (genellikle ilk 4 veya 5 katı kontenjan sınırı içinde) sıralamaya tabi tutulur; "
+            f"ardından kurum tarafından düzenlenen yazılı alan sınavı ve/veya sözlü mülakat aşamalarını başarıyla tamamlamaları gerekir.</p>"
+            f"<ul>"
+            f"<li><strong>Stajyer / Yardımcılık Dönemi:</strong> A Grubu kadrolara atananlar genellikle 3 yıllık yardımcılık/stajyerlik ve yeterlik sınavı sürecine tabidir.</li>"
+            f"<li><strong>Yaş ve Özel Şartlar:</strong> Yarışma sınavının yapıldığı yılın Ocak ayının birinci günü itibarıyla 35 yaşını doldurmamış olma şartı çoğu A Grubu yönetmeliğinde esastır.</li>"
+            f"</ul>"
+        )
+    if regime_code == "AKADEMIK" or job.get("category_slug") == "akademik":
+        return (
+            f"<h2>Akademik İstihdam ve 2547 Sayılı Kanun Değerlendirmesi</h2>"
+            f"<p><strong>{esc(inst)}</strong> tarafından ilan edilen <strong>{esc(smart_pos)}</strong> kadroları "
+            f"2547 sayılı Yükseköğretim Kanunu ile Öğretim Üyeliğine Yükseltilme ve Atanma Yönetmeliği hükümlerine göre değerlendirilir. "
+            f"Adayların üniversite senatosu tarafından belirlenmiş asgari akademik yayın/puan kriterlerini ve yabancı dil (YÖKDİL/YDS) taban şartlarını başvuru dosyasında belgelendirmesi zorunludur.</p>"
+        )
+    return (
+        f"<h2>Statü ve Başvuru Değerlendirmesi</h2>"
+        f"<p><strong>{esc(inst)}</strong> bünyesindeki <strong>{esc(smart_pos)}</strong> alımı kamu personel mevzuatı ve ilanda yayımlanan özel yönetmelik hükümleri çerçevesinde gerçekleştirilecektir. "
+        f"Adayların başvuru tarihleri içinde mezuniyet, varsa KPSS taban puanı ve ek belge yükümlülüklerini eksiksiz ibraz etmeleri gerekmektedir.</p>"
+    )
+
+
+def _build_positions_table_html(positions: List[Dict[str, Any]], inst: str) -> str:
+    if not positions:
+        return ""
+    total_cnt = sum(int(p.get("adet") or 0) for p in positions if str(p.get("adet") or "").isdigit())
+    sample_names = [str(p.get("unvan") or "").strip() for p in positions[:4] if p.get("unvan")]
+    rows_html: List[str] = []
+    for idx, p in enumerate(positions[:25], 1):
+        unvan = str(p.get("unvan") or "Kadro").strip()
+        adet = p.get("adet")
+        adet_str = f"{adet} Kişi" if adet else "Kılavuzda"
+        edu_key = str(p.get("education_level") or "").lower().strip()
+        edu_str = _EDU_LABEL_TR.get(edu_key, edu_key.title() if edu_key else "Belirtilmiştir")
+        depts = [str(d).strip() for d in (p.get("departments") or []) if str(d).strip()]
+        if p.get("accepts_any_department"):
+            dept_txt = "Herhangi bir bölüm mezunu"
+        elif depts:
+            dept_txt = ", ".join(depts[:5]) + (" vd." if len(depts) > 5 else "")
+        else:
+            dept_txt = "Kılavuzdaki ilgili bölümler"
+        osym_codes = [str(c).strip() for c in (p.get("osym_codes") or []) if str(c).strip()]
+        osym_labels = [f"{c} ({_OSYM_TITLE_BY_CODE[c]})" if c in _OSYM_TITLE_BY_CODE else c for c in osym_codes[:3]]
+        if osym_labels:
+            dept_txt += f"<br><small>ÖSYM Kodu: {esc(', '.join(osym_labels))}</small>"
+
+        score_parts: List[str] = []
+        st = p.get("score_type")
+        mk = p.get("min_kpss")
+        if st and st != "OZEL":
+            score_parts.append(f"{st}" + (f" ≥ {mk}" if mk else ""))
+        elif mk:
+            score_parts.append(f"KPSS ≥ {mk}")
+        if p.get("yds_min_score"):
+            score_parts.append(f"YDS ≥ {p['yds_min_score']}")
+        if p.get("max_age"):
+            score_parts.append(f"En fazla {p['max_age']} yaş")
+        notes = [str(n).strip() for n in (p.get("special_notes") or []) if str(n).strip()]
+        if notes:
+            score_parts.append(notes[0][:110])
+        note_html = " • ".join(esc(x) for x in score_parts) if score_parts else "Resmi kılavuz genel ve özel şartları"
+
+        rows_html.append(
+            f"<tr>"
+            f"<td><strong>{idx}. {esc(unvan)}</strong></td>"
+            f"<td>{esc(adet_str)}</td>"
+            f"<td><strong>{esc(edu_str)}</strong><br><small>{dept_txt}</small></td>"
+            f"<td>{note_html}</td>"
+            f"</tr>"
+        )
+    extra_note = (
+        f"<p><small>Not: Tabloda ilk 25 pozisyon satırı gösterilmektedir; ilanda toplam {len(positions)} farklı kadro kalemi bulunmaktadır.</small></p>"
+        if len(positions) > 25
+        else ""
+    )
+    intro_names = ", ".join(esc(x) for x in sample_names)
+    return f"""
+    <h2>Kadro Dağılımı ve Nitelik Tablosu</h2>
+    <p><strong>{esc(inst)}</strong> resmi PDF kılavuzundan ayrıştırılan verilere göre bu alımda {f'toplam <strong>{total_cnt}</strong> kontenjan için ' if total_cnt > 0 else ''}<strong>{len(positions)}</strong> kadro grubu ({intro_names}) yer almaktadır:</p>
+    <div style="overflow-x:auto;">
+      <table class="comparison-table">
+        <thead>
+          <tr>
+            <th>Kadro / Unvan</th>
+            <th>Kontenjan</th>
+            <th>Öğrenim &amp; Bölüm / Kod</th>
+            <th>Puan &amp; Özel Koşullar</th>
+          </tr>
+        </thead>
+        <tbody>
+          {"".join(rows_html)}
+        </tbody>
+      </table>
+    </div>
+    {extra_note}
+    """
+
+
+def _build_eligibility_and_certs_html(job: Dict[str, Any], edu_disp: str, kpss_disp: str) -> str:
+    req_v2 = job.get("req_v2") or {}
+    edu_list = req_v2.get("education_allowed") or job.get("inferred_education") or []
+    edu_labels = [_EDU_LABEL_TR.get(str(e).lower().strip(), str(e)) for e in edu_list if e]
+    edu_text = ", ".join(dict.fromkeys(edu_labels)) if edu_labels else edu_disp
+
+    items: List[str] = [
+        f"<strong>Öğrenim Düzeyi:</strong> {esc(edu_text)} mezunu olmak ve mezuniyetini son başvuru tarihi itibarıyla belgelendirmek (yurt dışı mezuniyetlerde YÖK denklik belgesi zorunludur).",
+        f"<strong>KPSS / Sınav Puanı Şartı:</strong> {esc(kpss_disp)}. Taban puanı aşmak tek başına atanma hakkı doğurmaz; ilan türüne göre merkezi sıralama veya sözlü/uygulamalı sınav başarı sırası esas alınır.",
+    ]
+
+    age_rule = req_v2.get("age_rule") or {}
+    max_age = age_rule.get("max_age") or job.get("inferred_max_age")
+    min_age = age_rule.get("min_age")
+    if max_age:
+        basis_txt = "sınavın/ilanın yapıldığı yılın Ocak ayının 1'i itibarıyla" if age_rule.get("basis") == "jan1" else "başvuru tarihi itibarıyla"
+        items.append(f"<strong>Yaş Şartı:</strong> {basis_txt} <strong>{esc(max_age)} yaşını doldurmamış</strong> olmak (ve en az 18 yaşını tamamlamış bulunmak).")
+    elif min_age:
+        items.append(f"<strong>Yaş Şartı:</strong> En az {esc(min_age)} yaşını doldurmuş olmak.")
+
+    yds = req_v2.get("yds") or {}
+    if yds.get("required") or yds.get("min_score") or yds.get("min_level"):
+        score_part = f" en az {yds['min_score']} puan" if yds.get("min_score") else ""
+        lvl_part = f" ({yds['min_level']} düzeyi)" if yds.get("min_level") else ""
+        items.append(f"<strong>Yabancı Dil (YDS / e-YDS) Şartı:</strong> ÖSYM tarafından yapılan YDS veya denkliği kabul edilen uluslararası dil sınavından{esc(score_part)}{esc(lvl_part)} almış olmak.")
+
+    gender = req_v2.get("gender")
+    if gender in ("E", "K", "erkek", "kadin", "Erkek", "Kadın"):
+        g_lbl = "Erkek adaylar" if str(gender).lower().startswith(("e",)) else "Kadın adaylar"
+        items.append(f"<strong>Cinsiyet / Kadro Özelliği:</strong> İlgili kadronun görevin niteliği gereği <strong>{g_lbl}</strong> için ayrılmış şartlarını karşılamak.")
+
+    if req_v2.get("has_interview"):
+        items.append("<strong>Mülakat / Uygulamalı Sınav Aşaması:</strong> Evrak incelemesi ve KPSS puan sıralamasının ardından adaylar ilan edilen kontenjanın katı oranında sözlü veya uygulamalı sınava davet edilecektir.")
+
+    if req_v2.get("is_nationwide"):
+        items.append("<strong>Görev Yeri Kapsamı:</strong> İlan Türkiye geneli veya kurumun belirlediği merkez/taşra teşkilatı birimleri için geçerlidir.")
+    elif req_v2.get("cities"):
+        cities_txt = ", ".join(str(c) for c in req_v2["cities"][:6])
+        items.append(f"<strong>Görev İli / Bölge:</strong> Atamalar <strong>{esc(cities_txt)}</strong> il sınırları içindeki birimlere yapılacaktır.")
+
+    items.extend([
+        "<strong>657 DMK Genel Koşulları:</strong> Türkiye Cumhuriyeti vatandaşı olmak, kamu haklarından mahrum bulunmamak, kasten işlenen bir suçtan bir yıl veya daha fazla hapis cezasına mahkûm olmamak ve güvenlik soruşturması ile arşiv araştırmasından olumlu sonuç almak.",
+        "<strong>Askerlik ve Sağlık Durumu:</strong> Erkek adaylar için askerlikle ilişiği bulunmamak (yapmış, muaf veya tecilli olmak) ve görevini devamlı yapmasına engel olabilecek akıl hastalığı veya sağlık engeli bulunmamak.",
+    ])
+
+    # Sertifika koçluk blokları (COACHING_ACTION_GUIDES)
+    cert_blocks: List[str] = []
+    certs = req_v2.get("certs_required") or []
+    seen_codes = set()
+    for c_obj in certs:
+        code = str(c_obj.get("code") or "").strip() if isinstance(c_obj, dict) else str(c_obj).strip()
+        if not code or code in seen_codes:
+            continue
+        seen_codes.add(code)
+        guide = COACHING_ACTION_GUIDES.get(code)
+        title_c = _OSYM_TITLE_BY_CODE.get(code, f"ÖSYM {code} Nitelik Kodu")
+        if guide:
+            steps_li = "".join(f"<li>{esc(s)}</li>" for s in (guide.get("steps") or [])[:3])
+            cert_blocks.append(
+                f"<div class=\"callout-box\" style=\"margin:14px 0;\">"
+                f"<div class=\"callout-box-title\">Belge / Sertifika Rehberi: {esc(code)} — {esc(title_c)}</div>"
+                f"<p><strong>Yetkili Kurum:</strong> {esc(guide.get('authority',''))} • <strong>Tahmini Süre:</strong> {esc(guide.get('weeks',''))} • <strong>Maliyet Bandı:</strong> {esc(guide.get('cost_band',''))}</p>"
+                f"<ul>{steps_li}</ul>"
+                f"<p><small>İpucu: {esc(guide.get('tip',''))}</small></p>"
+                f"</div>"
+            )
+        else:
+            cert_blocks.append(f"<p><strong>İstenen Nitelik Kodu ({esc(code)}):</strong> {esc(title_c)}</p>")
+
+    return (
+        "<h2>Kimler Başvurabilir? (Başvuru Şartları Kontrol Listesi)</h2>"
+        f"<ul>{''.join(f'<li>{it}</li>' for it in items)}</ul>"
+        f"{''.join(cert_blocks)}"
+    )
+
+
+def _build_channel_steps_html(channel: str, dates: str, source_name: str, inst: str) -> str:
+    ch = (channel or "").lower().strip()
+    if ch == "kariyer_kapisi":
+        return (
+            "<h2>Kariyer Kapısı Üzerinden Adım Adım Başvuru Süreci</h2>"
+            f"<p><strong>{esc(inst)}</strong> ilanına başvurular <strong>{esc(dates)}</strong> tarihleri arasında yalnızca dijital ortamda <strong>e-Devlet / Kariyer Kapısı Kamu İşe Alım Platformu</strong> üzerinden alınmaktadır. Şahsen, kargo veya e-posta yoluyla gönderilen evraklar işleme alınmaz.</p>"
+            "<ol>"
+            "<li><strong>e-Devlet Girişi:</strong> <em>isealimkariyerkapisi.cbiko.gov.tr</em> adresine T.C. Kimlik Numaranız ve e-Devlet şifrenizle oturum açın.</li>"
+            "<li><strong>Otomatik Veri Teyidi:</strong> Sistem; mezuniyet (YÖKSİS), KPSS puanı, askerlik ve adli sicil kayıtlarınızı otomatik çeker. Bilgilerinizde eksiklik varsa ilgili kurumdan güncelleme yaptırın.</li>"
+            "<li><strong>Ek Belge Yükleme ve Onay:</strong> İlana özel istenen sertifika, transkript veya dilekçeyi PDF olarak yükleyip başvuru özet formunu <em>Başvuruyu Tamamla</em> butonuyla onaylayın. Detaylar için <a href=\"/rehber/kariyer-kapisi-basvuru-rehberi-adim-adim/\">Kariyer Kapısı Başvuru Rehberi</a> sayfasını inceleyebilirsiniz.</li>"
+            "</ol>"
+        )
+    if ch == "iskur":
+        return (
+            "<h2>İŞKUR Üzerinden İşçi Alımı Başvuru Süreci</h2>"
+            f"<p>Bu alım <strong>{esc(dates)}</strong> tarihleri arasında Türkiye İş Kurumu (İŞKUR) e-Şube portalı veya ALO 170 / İŞKUR il müdürlükleri aracılığıyla yürütülmektedir.</p>"
+            "<ol>"
+            "<li><strong>İŞKUR Kaydı:</strong> <em>esube.iskur.gov.tr</em> adresinden İş Arayan girişi yaparak öğrenim ve iletişim bilgilerinizi güncelleyin.</li>"
+            "<li><strong>İlan Arama ve Başvuru:</strong> Kamu İş İlanları sekmesinden ilanı bularak ikamet veya öğrenim şartını sağladığınız tek meslek koluna başvurun.</li>"
+            f"<li><strong>Kura ve Evrak Teslimi:</strong> Başvuru sonrası noter kurası ve belge kontrol takvimini <strong>{esc(inst)}</strong> resmi duyurularından takip edin.</li>"
+            "</ol>"
+        )
+    if ch == "osym_ais":
+        return (
+            "<h2>ÖSYM Aday İşlemleri Sistemi (AİS) Tercih Süreci</h2>"
+            f"<p>Merkezi yerleştirme veya ÖSYM üzerinden yürütülen bu süreçte işlemler <strong>{esc(dates)}</strong> aralığında <em>ais.osym.gov.tr</em> adresi üzerinden yapılır. Adayların tercih yapmadan önce <a href=\"/rehber/osym-merkezi-atama-tercih-stratejisi-ve-nitelik-kodlari/\">ÖSYM Nitelik Kodları ve Tercih Rehberi</a> içeriğini incelemeleri önerilir.</p>"
+        )
+    return (
+        "<h2>Resmi Başvuru Kanalı ve Evrak Hazırlığı</h2>"
+        f"<p>Adayların başvurularını <strong>{esc(dates)}</strong> tarihleri arasında <strong>{esc(inst)}</strong> resmi internet sitesi veya <strong>{esc(source_name)}</strong> ilan metninde belirtilen başvuru adresi üzerinden tamamlamaları gerekmektedir. Başvuru dilekçesi, nüfus kimlik belgesi fotokopisi, barkodlu e-Devlet mezuniyet belgesi, KPSS sonuç çıktısı (ilgiliyse) ve adli sicil kaydı gibi evrakların tarihinden önce hazır edilmesi gecikmeleri önler.</p>"
+    )
+
+
+def build_top_job_pages(
+    website_dir: Path, limit: int = 40
+) -> Tuple[List[Tuple[str, str, str]], Dict[int, str]]:
     jobs_path = website_dir / "data" / "jobs.json"
     today = datetime.now().strftime("%Y-%m-%d")
     urls: List[Tuple[str, str, str]] = []
+    job_slug_map: Dict[int, str] = {}
     if not jobs_path.exists():
-        return urls
+        return urls, job_slug_map
 
     jobs_data = json.loads(jobs_path.read_text(encoding="utf-8"))
-    jobs = [j for j in jobs_data.get("jobs", []) if not j.get("is_cancellation")]
-    # En güncel ve yüksek kontenjanlı ilanlara öncelik ver
-    jobs.sort(key=lambda x: (int(x.get("sort_key") or 0), int(x.get("total_positions") or 0)), reverse=True)
-    selected = jobs[:limit]
+    all_raw_jobs = jobs_data.get("jobs", [])
 
+    # Sadece süresi dolmamış, iptal olmayan ve PDF/pozisyon verisi doğrulanmış zengin ilanları seç
+    candidates = [
+        j
+        for j in all_raw_jobs
+        if not j.get("is_cancellation")
+        and j.get("status") != "SÜRESİ DOLDU"
+        and (j.get("pdf_verified") or (j.get("req_v2") or {}).get("positions"))
+    ]
+
+    # Öncelik: akademik olmayan doğrulanmış + pozisyon tablosu olan + yüksek kontenjanlı + güncel ilanlar
+    candidates.sort(
+        key=lambda x: (
+            1 if x.get("category_slug") != "akademik" else 0,
+            1 if (x.get("positions_count") or len((x.get("req_v2") or {}).get("positions") or [])) > 0 else 0,
+            1 if x.get("pdf_verified") else 0,
+            int(x.get("total_positions") or 0),
+            int(x.get("sort_key") or 0),
+        ),
+        reverse=True,
+    )
+    selected = candidates[:limit]
+
+    # Çapraz linkleme için önce slug ve akıllı başlıkları hazırla
+    prepared: List[Dict[str, Any]] = []
     seen_slugs = set()
     for job in selected:
-        inst = job.get("institution") or "Kamu Kurumu"
-        pos = job.get("position") or "Kamu Personeli"
+        inst = (job.get("institution") or "Kamu Kurumu").strip()
+        smart_title, smart_pos, quota_disp = _smart_job_title_and_pos(job)
         j_id = job.get("id")
-        base_slug = slugify(f"{inst}-{pos}-{j_id}", max_len=78)
+        base_slug = slugify(f"{inst}-{smart_pos}-{j_id}", max_len=78)
         if base_slug in seen_slugs:
             continue
         seen_slugs.add(base_slug)
+        detail_path = f"/ilan/{base_slug}/"
+        if j_id is not None:
+            job_slug_map[int(j_id)] = detail_path
+        prepared.append({
+            "job": job,
+            "inst": inst,
+            "smart_title": smart_title,
+            "smart_pos": smart_pos,
+            "quota_disp": quota_disp,
+            "slug": base_slug,
+            "detail_path": detail_path,
+        })
 
-        title = job.get("title") or f"{inst} {pos} Alım İlanı"
-        quota_disp = job.get("quota_display") or f"{job.get('total_positions') or 1} Kadro"
+    for idx, item in enumerate(prepared):
+        job = item["job"]
+        inst = item["inst"]
+        title = item["smart_title"]
+        pos = item["smart_pos"]
+        quota_disp = item["quota_disp"]
+        base_slug = item["slug"]
+        j_id = job.get("id")
+
         city = job.get("city") or "Türkiye Geneli"
         edu = job.get("education_level") or "Resmi Kılavuzda Belirtilmiştir"
         kpss = job.get("kpss_requirement") or "Kılavuza Bakınız"
@@ -1096,14 +1717,39 @@ def build_top_job_pages(website_dir: Path, limit: int = 60) -> List[Tuple[str, s
         pdf_url = job.get("pdf_url") or ""
         source_url = job.get("source_url") or ""
         cat = job.get("category") or "Kamu Personeli"
+        req_v2 = job.get("req_v2") or {}
+        pdf_summary = (job.get("pdf_summary") or "").strip()
+        positions = req_v2.get("positions") or []
+        channel = req_v2.get("application_channel") or ""
+        regime_code = str(req_v2.get("employment_regime") or "").upper().strip()
+        regime_label = (EMPLOYMENT_REGIME_MATRIX.get(regime_code) or {}).get("label") or regime_code or cat
 
-        # Başvuru rehberi ile zenginleştirilmiş (350+ kelime) benzersiz ilan sayfası
         action_btns = []
         if pdf_url:
             href = pdf_url if pdf_url.startswith("http") else f"/{pdf_url.lstrip('/')}"
             action_btns.append(f'<a href="{esc(href)}" target="_blank" rel="noopener noreferrer" class="btn-editorial-primary">Resmi PDF Kılavuzunu Aç ↗</a>')
         if source_url:
             action_btns.append(f'<a href="{esc(source_url)}" target="_blank" rel="noopener noreferrer nofollow" class="btn-editorial-secondary">Resmi İlan Kaynağı ({esc(source_name)}) ↗</a>')
+
+        # Benzer 4 açık ilan çapraz linkleri
+        same_cat = [p for p in prepared if p["slug"] != base_slug and p["job"].get("category_slug") == job.get("category_slug")]
+        other_cat = [p for p in prepared if p["slug"] != base_slug and p["job"].get("category_slug") != job.get("category_slug")]
+        related_items = (same_cat + other_cat)[:4]
+        related_links_html = "".join(
+            f'<li><a href="{esc(r["detail_path"])}">{esc(r["smart_title"])}<small>{esc(r["quota_disp"])} • {esc(r["job"].get("end_date_str") or "Açık İlan")}</small></a></li>'
+            for r in related_items
+        )
+
+        summary_block = (
+            f"<p>{esc(pdf_summary)}</p>"
+            if pdf_summary
+            else f"<p><strong>{esc(inst)}</strong> tarafından <strong>{esc(source_name)}</strong> üzerinden yayımlanan resmi duyuruya göre <strong>{esc(pos)}</strong> pozisyonu için toplam <strong>{esc(quota_disp)}</strong> alım gerçekleştirilecektir.</p>"
+        )
+
+        positions_table_html = _build_positions_table_html(positions, inst)
+        regime_html = _build_regime_guidance_html(job, inst, pos)
+        eligibility_html = _build_eligibility_and_certs_html(job, edu, kpss)
+        channel_steps_html = _build_channel_steps_html(channel, dates, source_name, inst)
 
         job_body = f"""
         <nav class="breadcrumb-nav" aria-label="Konum">
@@ -1117,7 +1763,7 @@ def build_top_job_pages(website_dir: Path, limit: int = 60) -> List[Tuple[str, s
             <section class="page-hero-card apple-glass">
               <span class="page-kicker">{esc(cat)} • TEYİTLİ RESMİ İLAN</span>
               <h1 class="page-h1">{esc(title)}</h1>
-              <p class="page-lead"><strong>{esc(inst)}</strong> bünyesinde istihdam edilmek üzere yayımlanan <strong>{esc(pos)}</strong> alımına ilişkin kontenjan, öğrenim, KPSS şartı ve resmi başvuru adımları.</p>
+              <p class="page-lead"><strong>{esc(inst)}</strong> bünyesinde istihdam edilmek üzere yayımlanan <strong>{esc(pos)}</strong> alımına ilişkin kadro dağılımı, öğrenim ve KPSS şartları ile adım adım başvuru rehberi.</p>
             </section>
 
             <section class="article-body-card apple-glass prose">
@@ -1125,27 +1771,21 @@ def build_top_job_pages(website_dir: Path, limit: int = 60) -> List[Tuple[str, s
                 <div class="job-meta-box"><div class="job-meta-label">Kontenjan</div><div class="job-meta-val">{esc(quota_disp)}</div></div>
                 <div class="job-meta-box"><div class="job-meta-label">Başvuru Tarihleri</div><div class="job-meta-val">{esc(dates)}</div></div>
                 <div class="job-meta-box"><div class="job-meta-label">KPSS Şartı</div><div class="job-meta-val">{esc(kpss)}</div></div>
-                <div class="job-meta-box"><div class="job-meta-label">Şehir / Bölge</div><div class="job-meta-val">{esc(city)}</div></div>
+                <div class="job-meta-box"><div class="job-meta-label">Statü &amp; Şehir</div><div class="job-meta-val">{esc(regime_label)} • {esc(city)}</div></div>
               </div>
 
-              <h2>İlan Özeti ve Kadro Detayları</h2>
-              <p><strong>{esc(inst)}</strong> tarafından <strong>{esc(source_name)}</strong> üzerinden yayımlanan resmi duyuruya göre <strong>{esc(pos)}</strong> pozisyonu için toplam <strong>{esc(quota_disp)}</strong> alım gerçekleştirilecektir. İlanın öğrenim şartı <strong>{esc(edu)}</strong>, KPSS değerlendirme durumu ise <strong>{esc(kpss)}</strong> olarak bildirilmiştir.</p>
+              <h2>İlan Özeti ve Resmi Kılavuz Analizi</h2>
+              {summary_block}
+              <p>Yayımlanan resmi ilana göre <strong>{esc(inst)}</strong> kadrolarında <strong>{esc(quota_disp)}</strong> kontenjan açılmıştır. Başvuru yapacak adayların eğitim düzeyinin <strong>{esc(edu)}</strong>, puan/sınav şartının ise <strong>{esc(kpss)}</strong> kriterine uygun olması beklenmektedir. Tüm değerlendirme ve yerleştirme süreçleri <strong>{esc(source_name)}</strong> kaynaklı resmi ilan metnine dayanmaktadır.</p>
 
-              <h2>Genel Başvuru Şartları (657 DMK & Kurum Kılavuzu)</h2>
-              <ul>
-                <li>Türkiye Cumhuriyeti vatandaşı olmak ve kamu haklarından mahrum bulunmamak.</li>
-                <li>657 sayılı Devlet Memurları Kanunu’nun 48. maddesinde belirtilen genel şartları ve adli sicil koşullarını taşımak.</li>
-                <li>Erkek adaylar için askerlikle ilişiği bulunmamak (yapmış, muaf veya tecilli olmak).</li>
-                <li>Görevini devamlı yapmasına engel olabilecek sağlık sorunu bulunmamak ve güvenlik/arşiv araştırmasından olumlu sonuç almak.</li>
-                <li>İlanda belirtilen <strong>{esc(edu)}</strong> mezuniyet şartını ve özel nitelikleri son başvuru tarihi itibarıyla sağlamak.</li>
-              </ul>
-
-              <h2>Nasıl Başvuru Yapılır?</h2>
-              <p>Adayların başvuru işlemlerini ilan metninde belirtilen <strong>{esc(dates)}</strong> tarihleri arasında tamamlamaları gerekmektedir. Başvuru kanalı (e-Devlet / Kariyer Kapısı, kurum online başvuru sistemi veya şahsen/posta yoluyla teslim) ve istenen belgelerin tam listesi resmi başvuru kılavuzunda yer almaktadır. Eksik veya barkodsuz belgelerle yapılan başvurular komisyon tarafından değerlendirmeye alınmamaktadır.</p>
+              {positions_table_html}
+              {regime_html}
+              {eligibility_html}
+              {channel_steps_html}
 
               <div class="callout-box">
-                <div class="callout-box-title">Adaylar İçin Önemli Hatırlatma</div>
-                <p>Başvurunuzu tamamlamadan önce kılavuzdaki <strong>özel nitelik kodlarını</strong>, yaş sınırını ve varsa belge/sertifika şartlarını mutlaka teyit edin. Kariyer Kapısı başvurularında sürecin eksiksiz tamamlanması için <a href="/rehber/kariyer-kapisi-basvuru-rehberi-adim-adim/">Kariyer Kapısı Başvuru Rehberi</a>’mizi inceleyebilirsiniz.</p>
+                <div class="callout-box-title">Adaylar İçin Kritik Editör Notu</div>
+                <p><strong>{esc(inst)}</strong> alımında son başvuru penceresi (<strong>{esc(dates)}</strong>) kapanmadan önce resmi PDF kılavuzundaki özel nitelik kodlarını, belge formatlarını ve olası değişiklik duyurularını kontrol ediniz. Evrak hazırlığı için <a href="/rehber/e-devlet-kamu-ilan-basvuru-belgeleri-kontrol-listesi/">e-Devlet Başvuru Belgeleri Kontrol Listesi</a>’ne ve atama sonrası süreç için <a href="/rehber/guvenlik-sorusturmasi-ve-arsiv-arastirmasi-rehberi/">Güvenlik Soruşturması Rehberi</a>’ne göz atabilirsiniz.</p>
               </div>
 
               <div class="editorial-actions">
@@ -1157,11 +1797,15 @@ def build_top_job_pages(website_dir: Path, limit: int = 60) -> List[Tuple[str, s
 
           <aside class="editorial-sidebar">
             <div class="sidebar-card apple-glass">
-              <h3 class="sidebar-card-title">Faydalı Rehberler</h3>
+              <h3 class="sidebar-card-title">Benzer Açık Kamu İlanları</h3>
+              <ul class="sidebar-list">{related_links_html}</ul>
+            </div>
+            <div class="sidebar-card apple-glass">
+              <h3 class="sidebar-card-title">Faydalı Rehberler &amp; Araçlar</h3>
               <ul class="sidebar-list">
                 <li><a href="/rehber/2026-kpss-4b-sozlesmeli-personel-alim-sartlari/">2026 KPSS 4/B Başvuru Şartları<small>Sözleşmeli İstihdam</small></a></li>
-                <li><a href="/rehber/e-devlet-kamu-ilan-basvuru-belgeleri-kontrol-listesi/">e-Devlet Başvuru Belgeleri Listesi<small>Barkodlu Evrak Rehberi</small></a></li>
-                <li><a href="/rehber/guvenlik-sorusturmasi-ve-arsiv-arastirmasi-rehberi/">Güvenlik Soruşturması Rehberi<small>7315 Sayılı Kanun</small></a></li>
+                <li><a href="/rehber/kariyer-kapisi-basvuru-rehberi-adim-adim/">Kariyer Kapısı Başvuru Rehberi<small>Adım Adım Kılavuz</small></a></li>
+                <li><a href="/rehber/osym-merkezi-atama-tercih-stratejisi-ve-nitelik-kodlari/">ÖSYM Nitelik Kodları Rehberi<small>Merkezi Atama</small></a></li>
                 <li><a href="/araclar/kpss-puan-hesaplama/">KPSS Puan Hesaplama Robotu<small>P3, P93, P94</small></a></li>
               </ul>
             </div>
@@ -1198,7 +1842,7 @@ def build_top_job_pages(website_dir: Path, limit: int = 60) -> List[Tuple[str, s
         if valid_through_iso:
             job_ld["validThrough"] = f"{valid_through_iso}T23:59:59+03:00"
 
-        edu_allowed = (job.get("req_v2") or {}).get("education_allowed") or []
+        edu_allowed = req_v2.get("education_allowed") or []
         if isinstance(edu_allowed, list) and edu_allowed:
             edu_cred_map = {
                 "lisans": "bachelor degree",
@@ -1234,7 +1878,7 @@ def build_top_job_pages(website_dir: Path, limit: int = 60) -> List[Tuple[str, s
             f"ilan/{base_slug}/index.html",
             render_page_shell(
                 title=f"{title} — Kamu Personel Rehberi",
-                description=f"{inst} {pos} alımı ({quota_disp}). Başvuru tarihleri: {dates}. KPSS: {kpss}. Resmi PDF kılavuzu ve başvuru şartları.",
+                description=f"{inst} {pos} alımı ({quota_disp}). Başvuru tarihleri: {dates}. KPSS: {kpss}. Resmi PDF kılavuzu, kadro tablosu ve başvuru şartları.",
                 canonical_path=f"/ilan/{base_slug}/",
                 body_html=job_body,
                 json_ld=[job_ld, job_breadcrumb_ld],
@@ -1243,6 +1887,21 @@ def build_top_job_pages(website_dir: Path, limit: int = 60) -> List[Tuple[str, s
         )
         urls.append((f"/ilan/{base_slug}/", date_posted, "0.75"))
 
+    # jobs.json içine detail_url alanını geri yaz (portal.js + SSG senkronizasyonu)
+    updated_flag = False
+    for job in all_raw_jobs:
+        j_id = job.get("id")
+        target_url = job_slug_map.get(int(j_id)) if j_id is not None else None
+        if target_url:
+            if job.get("detail_url") != target_url:
+                job["detail_url"] = target_url
+                updated_flag = True
+        elif "detail_url" in job:
+            del job["detail_url"]
+            updated_flag = True
+    if updated_flag:
+        jobs_path.write_text(json.dumps(jobs_data, ensure_ascii=False, indent=2), encoding="utf-8")
+
     # Süresi dolmuş veya listeden düşmüş yetim /ilan/<slug>/ klasörlerini temizle
     for ilan_base in [website_dir / "ilan", ROOT_DIR / "docs" / "ilan"]:
         if ilan_base.exists():
@@ -1250,7 +1909,334 @@ def build_top_job_pages(website_dir: Path, limit: int = 60) -> List[Tuple[str, s
                 if child.is_dir() and child.name not in seen_slugs:
                     shutil.rmtree(child, ignore_errors=True)
 
-    return urls
+    return urls, job_slug_map
+
+
+# =============================================================================
+# 4B. ANA SAYFA (/index.html) ÖN-DERLEME ENJEKSİYONU (SSG PRESEED)
+# =============================================================================
+def _replace_ssg_block(html_text: str, marker: str, content: str) -> str:
+    pattern = re.compile(
+        rf"(<!--\s*SSG:{re.escape(marker)}_START\s*-->).*?(<!--\s*SSG:{re.escape(marker)}_END\s*-->)",
+        re.S,
+    )
+    if not pattern.search(html_text):
+        return html_text
+    return pattern.sub(lambda m: f"{m.group(1)}{content}{m.group(2)}", html_text, count=1)
+
+
+def _match_portal_cat(job: Dict[str, Any], cat: str) -> bool:
+    slug = str(job.get("category_slug") or "").lower()
+    pos = str(job.get("position") or "").lower()
+    inst = str(job.get("institution") or "").lower()
+    title = str(job.get("title") or "").lower()
+    kpss = str(job.get("kpss_requirement") or "").lower()
+    text_all = f"{title} {inst} {pos} {job.get('category') or ''} {kpss}".lower()
+    if cat == "all":
+        return True
+    if cat in ("kpss-siz", "kpss_sartsiz"):
+        return bool(job.get("inferred_is_kpss_free")) or any(w in text_all for w in ("şartsız", "kpss'siz", "kpss yok", "aranmaz", "işkur"))
+    if cat == "sozlesmeli":
+        return slug == "sozlesmeli" or "sözleşmeli" in text_all or "4/b" in text_all or bool(job.get("inferred_is_4b"))
+    if cat == "memur":
+        return slug == "memur" or "memur" in pos or "uzman yard" in pos or "müfettiş" in pos or "denetmen" in pos or "kontrolör" in pos
+    if cat == "isci":
+        return slug == "isci" or "işçi" in pos or "işkur" in pos or "şoför" in pos or "temizlik" in pos
+    if cat == "belediye":
+        return slug == "belediye" or "belediye" in text_all or "zabıta" in text_all or "itfaiye" in text_all
+    if cat == "akademik":
+        return slug == "akademik" or "öğretim" in text_all or "akademik" in text_all or "araştırma görevlisi" in text_all or "öğretmen" in text_all
+    if cat in ("askeri", "guvenlik"):
+        return slug == "askeri" or any(w in text_all for w in ("güvenlik", "zabıta", "polis", "infaz", "bekçi", "msb", "savunma", "jandarma", "emniyet", "sahil"))
+    if cat == "bilisim":
+        return slug == "bilisim" or any(w in text_all for w in ("bilişim", "yazılım", "programcı", "çözümleyici"))
+    if cat == "saglik":
+        return slug == "saglik" or any(w in text_all for w in ("sağlık", "hemşire", "hastane", "doktor", "tabip", "eczacı"))
+    if cat == "universite":
+        return slug == "akademik" or "üniversite" in inst or "rektör" in inst
+    return slug == cat
+
+
+def _pick_portal_photo(job: Dict[str, Any]) -> str:
+    if _match_portal_cat(job, "bilisim"):
+        return "/assets/img/categories/bilisim.webp"
+    if _match_portal_cat(job, "belediye"):
+        return "/assets/img/categories/belediye.webp"
+    if _match_portal_cat(job, "saglik"):
+        return "/assets/img/categories/saglik.webp"
+    if _match_portal_cat(job, "universite"):
+        return "/assets/img/categories/universite.webp"
+    if _match_portal_cat(job, "guvenlik"):
+        return "/assets/img/categories/guvenlik.webp"
+    if _match_portal_cat(job, "akademik"):
+        return "/assets/img/categories/ogretmen.webp"
+    if _match_portal_cat(job, "sozlesmeli"):
+        return "/assets/img/categories/sozlesmeli.webp"
+    return "/assets/img/categories/kamu-personel.webp"
+
+
+def _match_portal_edu(job: Dict[str, Any], edu: str) -> bool:
+    inferred = [str(e).lower() for e in (job.get("inferred_education") or [])]
+    if inferred:
+        if edu == "lise":
+            return "ortaogretim" in inferred or "lise" in inferred
+        if edu == "onlisans":
+            return "onlisans" in inferred or "önlisans" in inferred
+        if edu == "lisans":
+            return "lisans" in inferred
+        if edu == "ilkokul":
+            return "ilkogretim" in inferred or "ilkokul" in inferred
+    t = f"{job.get('education_level') or ''} {job.get('position') or ''} {job.get('title') or ''}".lower()
+    if edu == "lise":
+        return any(w in t for w in ("lise", "ortaöğretim", "ortaokul"))
+    if edu == "onlisans":
+        return any(w in t for w in ("önlisans", "ön lisans", "myo"))
+    if edu == "lisans":
+        return "lisans" in t and "önlisans" not in t
+    if edu == "ilkokul":
+        return "ilkokul" in t or "ilköğretim" in t
+    return False
+
+
+def _render_ssg_visual_card(job: Dict[str, Any], job_slug_map: Dict[int, str], card_type: str = "sozlesmeli") -> str:
+    j_id = job.get("id")
+    href = job_slug_map.get(int(j_id)) if j_id is not None else None
+    if not href:
+        href = f"/?ilan={j_id}"
+    photo = _pick_portal_photo(job)
+    is_upcoming = bool(job.get("is_upcoming") or job.get("status") == "YAKINDA BAŞLIYOR")
+    inst = str(job.get("institution") or "Kamu Kurumu")
+    smart_title, _, quota_disp = _smart_job_title_and_pos(job)
+    if is_upcoming:
+        deadline = f"Başl: {job.get('start_date_str') or 'Yakında'}"
+    else:
+        deadline = f"Son: {str(job.get('end_date_str') or job.get('date_interval') or 'Aktif İlan')[:18]}"
+    city = job.get("city") or "Türkiye Geneli"
+    kpss = job.get("kpss_requirement") or "Kılavuzda"
+    is_kpss_free = _match_portal_cat(job, "kpss-siz")
+    badge_right = "Yakında" if is_upcoming else ("KPSS'siz" if is_kpss_free else quota_disp)
+    badge_right_cls = "badge-days-left urgent" if is_kpss_free else "badge-days-left"
+    deadline_style = ' style="background:#b45309;color:#fff;"' if is_upcoming else ""
+    return (
+        f'<a class="job-visual-card" href="{esc(href)}" style="text-decoration:none;color:inherit;">'
+        f'<div class="job-visual-media">'
+        f'<img src="{esc(photo)}" alt="{esc(inst)}" loading="lazy" width="480" height="270">'
+        f'<div class="job-badge-row">'
+        f'<span class="badge-deadline"{deadline_style}>{esc(deadline)}</span>'
+        f'<span class="{badge_right_cls}">{esc(badge_right)}</span>'
+        f"</div>"
+        f'<div class="job-media-inst">{esc(inst)}</div>'
+        f"</div>"
+        f'<div class="job-visual-body">'
+        f'<h3 class="job-visual-title">{esc(smart_title)}</h3>'
+        f'<div class="job-visual-meta">'
+        f'<span class="meta-chip quota">{esc(quota_disp)}</span>'
+        f'<span class="meta-chip">{esc(city)}</span>'
+        f'<span class="meta-chip">{esc(kpss)}</span>'
+        f"</div>"
+        f"</div>"
+        f"</a>"
+    )
+
+
+def _render_ssg_main_job_row(job: Dict[str, Any], job_slug_map: Dict[int, str]) -> str:
+    j_id = job.get("id")
+    href = job_slug_map.get(int(j_id)) if j_id is not None else None
+    cta_href = href or f"/?ilan={j_id}"
+    inst = str(job.get("institution") or "Kamu Kurumu")
+    smart_title, _, quota_disp = _smart_job_title_and_pos(job)
+    is_upcoming = bool(job.get("is_upcoming") or job.get("status") == "YAKINDA BAŞLIYOR")
+    dates = (
+        f"Başlangıç: {job.get('start_date_str') or 'Yakında'}"
+        if is_upcoming
+        else (job.get("date_interval") or job.get("end_date_str") or "Resmi Kılavuzda")
+    )
+    city = job.get("city") or "Türkiye Geneli"
+    kpss = job.get("kpss_requirement") or "Kılavuzda"
+    source_name = job.get("source_name") or "Resmi Kaynak"
+    return (
+        f'<a class="job-row-item" href="{esc(cta_href)}" style="text-decoration:none;color:inherit;">'
+        f'<div class="job-row-main">'
+        f'<div class="job-row-inst">{esc(inst)}</div>'
+        f'<div class="job-row-title">{esc(smart_title)}</div>'
+        f'<div class="job-row-tags">'
+        f'<span>{esc(city)}</span><span>•</span>'
+        f'<span>{esc(kpss)}</span><span>•</span>'
+        f'<span>{esc(source_name)}</span>'
+        f"</div>"
+        f"</div>"
+        f'<div class="job-row-right">'
+        f'<span class="job-row-quota">{esc(quota_disp)}</span>'
+        f'<span class="job-row-date">{esc(dates)}</span>'
+        f"</div>"
+        f"</a>"
+    )
+
+
+def build_homepage_ssg(
+    website_dir: Path, job_slug_map: Dict[int, str], cfg: Optional[Dict[str, Any]] = None
+) -> None:
+    """Ana sayfa index.html içindeki SSG bloklarını gerçek ve teyitli verilerle idempotent biçimde doldurur."""
+    index_path = website_dir / "index.html"
+    jobs_path = website_dir / "data" / "jobs.json"
+    news_path = website_dir / "data" / "editorial_news.json"
+    if not index_path.exists() or not jobs_path.exists():
+        return
+
+    cfg = cfg or load_patron_config()
+    hidden_slugs = set(cfg.get("hidden_news_slugs") or [])
+    featured_slugs = list(cfg.get("featured_news_slugs") or [])
+
+    jobs_data = json.loads(jobs_path.read_text(encoding="utf-8"))
+    all_jobs = jobs_data.get("jobs", [])
+    open_jobs = [
+        j for j in all_jobs
+        if not j.get("is_cancellation") and j.get("status") != "SÜRESİ DOLDU"
+    ]
+    open_jobs.sort(key=lambda x: (int(x.get("sort_key") or 0), int(x.get("total_positions") or 0)), reverse=True)
+
+    articles: List[Dict[str, Any]] = []
+    if news_path.exists():
+        ndata = json.loads(news_path.read_text(encoding="utf-8"))
+        articles = [a for a in ndata.get("articles", []) if a.get("slug") not in hidden_slugs]
+        if featured_slugs:
+            feat_set = set(featured_slugs)
+            articles = [a for a in articles if a.get("slug") in feat_set] + [
+                a for a in articles if a.get("slug") not in feat_set
+            ]
+
+    today_tr = _format_tr_date()
+
+    # Kategori ve öğrenim sayaçları
+    cnt_all = len(open_jobs)
+    cnt_kpss_siz = sum(1 for j in open_jobs if _match_portal_cat(j, "kpss-siz"))
+    cnt_sozlesmeli = sum(1 for j in open_jobs if _match_portal_cat(j, "sozlesmeli"))
+    cnt_belediye = sum(1 for j in open_jobs if _match_portal_cat(j, "belediye"))
+    cnt_akademik = sum(1 for j in open_jobs if _match_portal_cat(j, "akademik"))
+    cnt_guvenlik = sum(1 for j in open_jobs if _match_portal_cat(j, "guvenlik"))
+    cnt_askeri = sum(1 for j in open_jobs if _match_portal_cat(j, "askeri"))
+    cnt_bilisim = sum(1 for j in open_jobs if _match_portal_cat(j, "bilisim"))
+    cnt_universite = sum(1 for j in open_jobs if _match_portal_cat(j, "universite"))
+    cnt_saglik = sum(1 for j in open_jobs if _match_portal_cat(j, "saglik"))
+    cnt_memur = sum(1 for j in open_jobs if _match_portal_cat(j, "memur"))
+    cnt_isci = sum(1 for j in open_jobs if _match_portal_cat(j, "isci"))
+    cnt_haber = len(articles)
+
+    cnt_ilkokul = sum(1 for j in open_jobs if _match_portal_edu(j, "ilkokul"))
+    cnt_lise = sum(1 for j in open_jobs if _match_portal_edu(j, "lise"))
+    cnt_onlisans = sum(1 for j in open_jobs if _match_portal_edu(j, "onlisans"))
+    cnt_lisans = sum(1 for j in open_jobs if _match_portal_edu(j, "lisans"))
+
+    # Ticker öğeleri (ilk 8 açık ilan + ilk 4 haber)
+    ticker_parts: List[str] = []
+    for j in open_jobs[:8]:
+        j_id = j.get("id")
+        href = job_slug_map.get(int(j_id)) if j_id is not None else f"/?ilan={j_id}"
+        _, smart_pos, quota_disp = _smart_job_title_and_pos(j)
+        ticker_parts.append(
+            f'<a class="ticker-item" href="{esc(href)}"><strong>{esc(j.get("institution",""))}</strong> — {esc(smart_pos)} ({esc(quota_disp)})</a>'
+        )
+    for a in articles[:4]:
+        ticker_parts.append(
+            f'<a class="ticker-item" href="/haber/{esc(a["slug"])}/"><strong>[HABER]</strong> {esc(a["headline"])}</a>'
+        )
+
+    # 3 Vitrin bloğu: memur, belediye, sozlesmeli (sahte dolgu YOK)
+    memur_cards = "".join(
+        _render_ssg_visual_card(j, job_slug_map, "memur")
+        for j in [x for x in open_jobs if _match_portal_cat(x, "memur")][:3]
+    )
+    belediye_cards = "".join(
+        _render_ssg_visual_card(j, job_slug_map, "belediye")
+        for j in [x for x in open_jobs if _match_portal_cat(x, "belediye")][:3]
+    )
+    sozlesmeli_cards = "".join(
+        _render_ssg_visual_card(j, job_slug_map, "sozlesmeli")
+        for j in [x for x in open_jobs if _match_portal_cat(x, "sozlesmeli")][:3]
+    )
+
+    # Ana liste ilk 16 açık ilan (öncelik detay sayfası olanlara)
+    ordered_main = sorted(
+        open_jobs,
+        key=lambda x: (
+            1 if (x.get("id") is not None and int(x.get("id")) in job_slug_map) else 0,
+            1 if x.get("category_slug") != "akademik" else 0,
+            int(x.get("sort_key") or 0),
+        ),
+        reverse=True,
+    )
+    main_rows_html = "".join(_render_ssg_main_job_row(j, job_slug_map) for j in ordered_main[:16])
+
+    # 6 Editoryal haber kartı (#grid-news — portal.css .job-visual-card yapısına tam uyumlu)
+    news_cards_html = "".join(
+        f'<a href="/haber/{esc(a["slug"])}/" class="job-visual-card">'
+        f'<div class="job-visual-media">'
+        f'<img src="{esc(a.get("cover_image") or "/assets/img/og-banner.png")}" alt="{esc(a.get("cover_alt") or a["headline"])}" loading="lazy" width="600" height="338">'
+        f'<div class="job-badge-row"><span class="badge-deadline">{esc(a.get("publish_date_formatted","Güncel"))}</span></div>'
+        f'<div class="job-media-inst">{esc(a.get("institution",""))}</div>'
+        f"</div>"
+        f'<div class="job-visual-body">'
+        f'<h3 class="job-visual-title">{esc(a["headline"])}</h3>'
+        f'<div class="job-visual-meta">'
+        f'<span class="meta-chip">{esc(a.get("category_label","Resmi Duyuru"))}</span>'
+        f'<span class="meta-chip quota">Haberi Oku →</span>'
+        f"</div>"
+        f"</div>"
+        f"</a>"
+        for a in articles[:6]
+    )
+
+    # Sidebar son 5 haber (<ul class="popular-list"> içinde <li> öğeleri)
+    sidebar_news_html = "".join(
+        f'<li class="popular-item"><a href="/haber/{esc(a["slug"])}/" style="font-size:0.84rem;line-height:1.4;font-weight:600;">{esc(a["headline"])}</a></li>'
+        for a in articles[:5]
+    )
+
+    def _fmt_cnt(n: int) -> str:
+        return f"{n} ilan" if n > 0 else "Güncel yok"
+
+    html_text = index_path.read_text(encoding="utf-8")
+    replacements = {
+        "TICKER_TRACK": "".join(ticker_parts) or '<span class="ticker-item">Resmi Gazete ve Kamu İlanları Güncel Arşivi</span>',
+        "TODAY_DATE": today_tr,
+        "CNT_KPSS_SIZ": _fmt_cnt(cnt_kpss_siz),
+        "CNT_ALL_JOBS": _fmt_cnt(cnt_all),
+        "CNT_SOZLESMELI": _fmt_cnt(cnt_sozlesmeli),
+        "CNT_BELEDIYE": _fmt_cnt(cnt_belediye),
+        "CNT_AKADEMIK": _fmt_cnt(cnt_akademik),
+        "CNT_GUVENLIK": _fmt_cnt(cnt_guvenlik),
+        "CNT_BILISIM": _fmt_cnt(cnt_bilisim),
+        "CNT_UNIVERSITE": _fmt_cnt(cnt_universite),
+        "CNT_HABERLER": f"{cnt_haber} haber",
+        "CNT_SAGLIK": _fmt_cnt(cnt_saglik),
+        "TRUST_UPDATED": f"Son Güncelleme: {today_tr} • {cnt_all} Açık İlan",
+        "EDU_ILKOKUL": _fmt_cnt(cnt_ilkokul),
+        "EDU_LISE": _fmt_cnt(cnt_lise),
+        "EDU_ONLISANS": _fmt_cnt(cnt_onlisans),
+        "EDU_LISANS": _fmt_cnt(cnt_lisans),
+        "GRID_MEMUR": memur_cards,
+        "GRID_BELEDIYE": belediye_cards,
+        "GRID_SOZLESMELI": sozlesmeli_cards,
+        "FILTERED_COUNT": f"{cnt_all} açık ilan listeleniyor",
+        "MAIN_JOBS_LIST": main_rows_html,
+        "GRID_NEWS": news_cards_html,
+        "GUIDES_COUNT_CTA": f"{len(GUIDES)} Rehberin Tamamı →",
+        "POP_KPSS_SIZ": str(cnt_kpss_siz),
+        "POP_SOZLESMELI": str(cnt_sozlesmeli),
+        "POP_MEMUR": str(cnt_memur),
+        "POP_ISCI": str(cnt_isci),
+        "POP_BILISIM": str(cnt_bilisim),
+        "POP_UNIVERSITE": str(cnt_universite),
+        "POP_BELEDIYE": str(cnt_belediye),
+        "POP_AKADEMIK": str(cnt_akademik),
+        "POP_ASKERI": str(cnt_askeri),
+        "SIDEBAR_NEWS_LIST": sidebar_news_html,
+    }
+    for marker, value in replacements.items():
+        html_text = _replace_ssg_block(html_text, marker, value)
+
+    index_path.write_text(html_text, encoding="utf-8")
+    print(f"🏠 Ana sayfa SSG ön-derleme tamamlandı ({cnt_all} açık ilan, {len(job_slug_map)} detay linki, {cnt_haber} haber).")
 
 
 # =============================================================================
@@ -1291,10 +2277,13 @@ def write_clean_sitemap(website_dir: Path, all_urls: List[Tuple[str, str, str]])
 def sync_website_to_docs(website_dir: Path, docs_dir: Path) -> None:
     """Yeni üretilen tüm SSG klasörlerini ve dosyalarını docs/ içine senkronize eder."""
     dirs_to_sync = [
-        "hakkimizda", "iletisim", "gizlilik-politikasi", "kullanim-kosullari",
+        "hakkimizda", "iletisim", "gizlilik-politikasi", "cerez-politikasi", "kullanim-kosullari",
         "sss", "araclar", "rehber", "haberler", "haber", "ilan", "patron", "kariyer-robotu",
         "assets/css", "assets/js", "assets/img", "assets/audio", "data",
     ]
+    # docs/admin mevcutsa temizle
+    if (docs_dir / "admin").exists():
+        shutil.rmtree(docs_dir / "admin", ignore_errors=True)
     # docs/haber ve docs/ilan içinde website tarafında artık olmayan yetim klasörleri temizle
     for orphan_dir in ("haber", "ilan"):
         w_sub = website_dir / orphan_dir
@@ -1361,6 +2350,24 @@ def is_career_robot_enabled(cfg: Dict[str, Any]) -> bool:
     return bool((cfg.get("career_robot") or {}).get("enabled", False))
 
 
+def _sync_career_robot_robots_meta(website_dir: Path, robot_enabled: bool) -> None:
+    """Atama Robotu kapalıyken /kariyer-robotu/ sayfasını noindex, açıkken index olarak ayarlar."""
+    robot_html = website_dir / "kariyer-robotu" / "index.html"
+    if not robot_html.exists():
+        return
+    txt = robot_html.read_text(encoding="utf-8")
+    target_meta = "index, follow" if robot_enabled else "noindex, nofollow"
+    new_txt, n = re.subn(
+        r'<meta\s+name="robots"\s+content="[^"]*"\s*/?>',
+        f'<meta name="robots" content="{target_meta}">',
+        txt,
+        count=1,
+        flags=re.I,
+    )
+    if n > 0 and new_txt != txt:
+        robot_html.write_text(new_txt, encoding="utf-8")
+
+
 def build_all(sync_docs: bool = True, rebuild_covers: bool = False) -> None:
     cfg = load_patron_config()
     if not cfg.get("agents_enabled", {}).get("publisher", True):
@@ -1373,14 +2380,19 @@ def build_all(sync_docs: bool = True, rebuild_covers: bool = False) -> None:
     clean_orphan_non_ascii_covers(website_dir, docs_dir)
     curator = VisualCuratorAgent(covers_dir, cfg)
 
+    robot_enabled = is_career_robot_enabled(cfg)
+    _sync_career_robot_robots_meta(website_dir, robot_enabled)
+
     all_urls: List[Tuple[str, str, str]] = []
-    if is_career_robot_enabled(cfg):
+    if robot_enabled:
         all_urls.append(("/kariyer-robotu/", datetime.now().strftime("%Y-%m-%d"), "0.95"))
     all_urls.extend(build_static_core_pages(website_dir))
     all_urls.extend(build_guides_pages(website_dir, curator, rebuild_covers=rebuild_covers))
     all_urls.extend(build_news_pages(website_dir, cfg))
-    all_urls.extend(build_top_job_pages(website_dir, limit=60))
+    job_urls, job_slug_map = build_top_job_pages(website_dir, limit=40)
+    all_urls.extend(job_urls)
 
+    build_homepage_ssg(website_dir, job_slug_map, cfg)
     write_clean_sitemap(website_dir, all_urls)
     if sync_docs:
         sync_website_to_docs(website_dir, docs_dir)

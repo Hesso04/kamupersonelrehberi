@@ -299,60 +299,64 @@ def _fetch_kariyer_kapisi_text(url: str) -> str:
         return ""
 
     sess = _get_http_session()
+    kk_headers = {
+        "Accept": "application/json, text/plain, */*",
+        "Origin": "https://kariyerkapisi.gov.tr",
+        "Referer": "https://kariyerkapisi.gov.tr/",
+    }
     parts: List[str] = []
-    try:
-        r1 = sess.post(
-            "https://api.kariyerkapisi.gov.tr/api/ilan/GetIlanPreviewPublic",
-            json={"ilanGuid": guid},
-            verify=False,
-            timeout=DOWNLOAD_TIMEOUT,
-        )
-        if r1.status_code == 200 and r1.text.strip():
-            d1 = r1.json()
-            if isinstance(d1, dict):
-                header_bits = [
-                    f"Kurum: {d1.get('kurumAdi') or ''}",
-                    f"Birim: {d1.get('birimAdi') or ''}",
-                    f"Başlık: {d1.get('ilanBaslik') or ''}",
-                    f"İlan Türü: {d1.get('ilanTuru') or ''}",
-                    f"Toplam Kontenjan: {d1.get('kontenjan') or ''}",
-                ]
-                parts.append("\n".join(h for h in header_bits if not h.endswith(": ")))
-                metin = _clean_bbcode_and_html(d1.get("ilanMetni") or "")
-                if metin:
-                    parts.append("=== ANA İLAN METNİ ===\n" + metin)
-    except Exception:
-        pass
 
-    try:
-        r2 = sess.post(
-            "https://api.kariyerkapisi.gov.tr/api/altilan/GetAltIlanInfoByIlanIdPublic",
-            json={"ilanGuid": guid},
-            verify=False,
-            timeout=DOWNLOAD_TIMEOUT,
-        )
-        if r2.status_code == 200 and r2.text.strip():
-            d2 = r2.json()
-            if isinstance(d2, list) and d2:
-                sub_lines = ["=== ALT İLAN / POZİSYON DETAYLARI ==="]
-                for idx, sub in enumerate(d2[:40], 1):
-                    if not isinstance(sub, dict):
-                        continue
-                    sb_title = sub.get("ilanBaslik") or sub.get("unvanAdi") or sub.get("unvan") or ""
-                    sb_kont = sub.get("kontenjan") or sub.get("kadroSayisi") or ""
-                    sb_sehir = sub.get("ilAdi") or sub.get("sehir") or ""
-                    sb_text = _clean_bbcode_and_html(sub.get("ilanMetni") or "")
-                    head = f"[{idx}] {sb_title}"
-                    if sb_kont:
-                        head += f" | Kontenjan: {sb_kont}"
-                    if sb_sehir:
-                        head += f" | İl: {sb_sehir}"
-                    sub_lines.append(head)
-                    if sb_text:
-                        sub_lines.append(sb_text)
-                parts.append("\n".join(sub_lines))
-    except Exception:
-        pass
+    def _post_json_with_retry(endpoint: str) -> Any:
+        for attempt in range(2):
+            try:
+                resp = sess.post(
+                    endpoint,
+                    json={"ilanGuid": guid},
+                    headers=kk_headers,
+                    verify=False,
+                    timeout=DOWNLOAD_TIMEOUT,
+                )
+                if resp.status_code == 200 and resp.text.strip():
+                    return resp.json()
+            except Exception:
+                pass
+            if attempt == 0:
+                time.sleep(1.0)
+        return None
+
+    d1 = _post_json_with_retry("https://api.kariyerkapisi.gov.tr/api/ilan/GetIlanPreviewPublic")
+    if isinstance(d1, dict):
+        header_bits = [
+            f"Kurum: {d1.get('kurumAdi') or ''}",
+            f"Birim: {d1.get('birimAdi') or ''}",
+            f"Başlık: {d1.get('ilanBaslik') or ''}",
+            f"İlan Türü: {d1.get('ilanTuru') or ''}",
+            f"Toplam Kontenjan: {d1.get('kontenjan') or ''}",
+        ]
+        parts.append("\n".join(h for h in header_bits if not h.endswith(": ")))
+        metin = _clean_bbcode_and_html(d1.get("ilanMetni") or "")
+        if metin:
+            parts.append("=== ANA İLAN METNİ ===\n" + metin)
+
+    d2 = _post_json_with_retry("https://api.kariyerkapisi.gov.tr/api/altilan/GetAltIlanInfoByIlanIdPublic")
+    if isinstance(d2, list) and d2:
+        sub_lines = ["=== ALT İLAN / POZİSYON DETAYLARI ==="]
+        for idx, sub in enumerate(d2[:40], 1):
+            if not isinstance(sub, dict):
+                continue
+            sb_title = sub.get("ilanBaslik") or sub.get("unvanAdi") or sub.get("unvan") or ""
+            sb_kont = sub.get("kontenjan") or sub.get("kadroSayisi") or ""
+            sb_sehir = sub.get("ilAdi") or sub.get("sehir") or ""
+            sb_text = _clean_bbcode_and_html(sub.get("ilanMetni") or "")
+            head = f"[{idx}] {sb_title}"
+            if sb_kont:
+                head += f" | Kontenjan: {sb_kont}"
+            if sb_sehir:
+                head += f" | İl: {sb_sehir}"
+            sub_lines.append(head)
+            if sb_text:
+                sub_lines.append(sb_text)
+        parts.append("\n".join(sub_lines))
 
     return "\n\n".join(p for p in parts if p.strip()).strip()
 
@@ -725,6 +729,12 @@ def _ground_position_row(raw_pos: Dict[str, Any], idx: int) -> Optional[Dict[str
     score_type = _normalize_score_type(raw_pos.get("score_type"), edu, min_kpss)
     if edu == "karma" and score_type in ("P3", "P93", "P94"):
         edu = {"P3": "lisans", "P93": "onlisans", "P94": "ortaogretim"}[score_type]
+    elif edu in ("lisans", "yukseklisans", "doktora") and score_type in ("P93", "P94"):
+        score_type = "KPSS_A" if re.search(r"mufettis|uzman yardim|denetmen|kontrolor|kaymakam", normalize_tr(unvan)) else "P3"
+    elif edu == "onlisans" and score_type in ("P3", "P94"):
+        score_type = "P93"
+    elif edu == "ortaogretim" and score_type in ("P3", "P93"):
+        score_type = "P94"
     if score_type == "KPSS_SIZ":
         min_kpss = None
 

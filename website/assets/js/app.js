@@ -143,21 +143,24 @@ async function initApp() {
 }
 
 function updatePortalStats() {
-  // Toplam İlan
-  const totalJobs = state.allJobs.length;
+  const openJobs = state.allJobs.filter(j => !j.is_cancellation && j.status !== 'SÜRESİ DOLDU');
+  const displayJobs = openJobs.length > 0 ? openJobs : state.allJobs;
+
+  // Açık İlan Sayısı
+  const totalJobs = displayJobs.length;
   const totalJobsEl = document.getElementById('stat-total-jobs');
   const totalJobsFooterEl = document.getElementById('stat-total-jobs-footer');
   if (totalJobsEl) totalJobsEl.textContent = totalJobs.toLocaleString('tr-TR');
   if (totalJobsFooterEl) totalJobsFooterEl.textContent = totalJobs.toLocaleString('tr-TR');
 
-  // Toplam Kontenjan
-  const totalQuota = state.allJobs.reduce((acc, j) => acc + (parseInt(j.total_positions, 10) || 1), 0);
+  // Açık Kontenjan Toplamı
+  const totalQuota = displayJobs.reduce((acc, j) => acc + (parseInt(j.total_positions, 10) || 1), 0);
   const quotaEl = document.getElementById('stat-total-quota');
-  if (quotaEl) quotaEl.textContent = totalQuota > 0 ? `${totalQuota.toLocaleString('tr-TR')}+` : '14.850+';
+  if (quotaEl) quotaEl.textContent = totalQuota > 0 ? `${totalQuota.toLocaleString('tr-TR')}+` : '0';
 
   // Canlı Şerit Rozeti
   const countBadge = document.getElementById('strip-count-badge');
-  if (countBadge) countBadge.textContent = `${totalJobs} İLAN YAYINDA`;
+  if (countBadge) countBadge.textContent = `${totalJobs} AÇIK İLAN`;
 }
 
 async function fetchLiveVisitorCount() {
@@ -216,19 +219,33 @@ function applyFiltersAndPaginate(page = 1) {
     // 2. Arama Metni (Çoklu kelime & tüm alanları kapsayan akıllı arama)
     if (state.searchQuery) {
       const q = state.searchQuery.toLocaleLowerCase('tr-TR').trim();
-      const searchTarget = `${job.institution || ''} ${job.title || ''} ${job.position || ''} ${job.city || ''} ${job.education_level || ''} ${job.kpss_requirement || ''} ${job.category_name || ''}`.toLocaleLowerCase('tr-TR');
+      const searchTarget = `${job.institution || ''} ${job.title || ''} ${job.position || ''} ${job.city || ''} ${job.education_level || ''} ${job.kpss_requirement || ''} ${job.category || ''}`.toLocaleLowerCase('tr-TR');
       const qWords = q.split(/\s+/).filter(w => w.length > 0);
       const matchesAll = qWords.every(word => searchTarget.includes(word));
       if (!matchesAll) return false;
     }
 
-    // 3. Öğrenim Düzeyi Filtresi
+    // 3. Öğrenim Düzeyi Filtresi (v4 inferred_education + ham metin yedeği)
     if (state.educationLevel !== 'all') {
+      const infEdu = Array.isArray(job.inferred_education) ? job.inferred_education : [];
       const edu = (job.education_level || '').toLocaleLowerCase('tr-TR');
-      if (state.educationLevel === 'lisans' && !edu.includes('lisans') && !edu.includes('fakülte')) return false;
-      if (state.educationLevel === 'onlisans' && !edu.includes('ön lisans') && !edu.includes('önlisans') && !edu.includes('meslek yüksek')) return false;
-      if (state.educationLevel === 'lise' && !edu.includes('lise') && !edu.includes('ortaöğretim')) return false;
-      if (state.educationLevel === 'ilkogretim' && !edu.includes('ilköğretim') && !edu.includes('ilkokul') && !edu.includes('ortaokul')) return false;
+      if (state.educationLevel === 'lisans') {
+        const okInf = infEdu.includes('lisans');
+        const okRaw = edu.includes('lisans') || edu.includes('fakülte');
+        if (!okInf && !okRaw) return false;
+      } else if (state.educationLevel === 'onlisans') {
+        const okInf = infEdu.includes('onlisans');
+        const okRaw = edu.includes('ön lisans') || edu.includes('önlisans') || edu.includes('meslek yüksek');
+        if (!okInf && !okRaw) return false;
+      } else if (state.educationLevel === 'lise') {
+        const okInf = infEdu.includes('ortaogretim');
+        const okRaw = edu.includes('lise') || edu.includes('ortaöğretim');
+        if (!okInf && !okRaw) return false;
+      } else if (state.educationLevel === 'ilkogretim') {
+        const okInf = infEdu.includes('ilkogretim');
+        const okRaw = edu.includes('ilköğretim') || edu.includes('ilkokul') || edu.includes('ortaokul');
+        if (!okInf && !okRaw) return false;
+      }
     }
 
     // 4. Hızlı Durum Filtreleri (Başvuruya Açık + Yakında Başlayacak aktif ilanlar dahil)
@@ -237,8 +254,9 @@ function applyFiltersAndPaginate(page = 1) {
     if (state.filterOnlyPdf && !job.has_pdf) return false;
     if (state.filterKpssSartsiz) {
       const kpss = (job.kpss_requirement || '').toLocaleLowerCase('tr-TR');
-      const isSartsiz = kpss.includes('şartsız') || kpss.includes('aranmamaktadır') || kpss.includes('muaf') || kpss.includes('kura');
-      if (!isSartsiz) return false;
+      const isInfKpssFree = job.inferred_is_kpss_free === true || job.inferred_score_type === 'KPSS_SIZ';
+      const isRawSartsiz = kpss.includes('şartsız') || kpss.includes('aranmamaktadır') || kpss.includes('muaf') || kpss.includes('kura');
+      if (!isInfKpssFree && !isRawSartsiz) return false;
     }
 
     return true;

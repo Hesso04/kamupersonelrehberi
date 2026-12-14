@@ -8,9 +8,11 @@ service cloud.firestore {
       return request.resource.data.get('is_blocked', resource.data.get('is_blocked', false)) == resource.data.get('is_blocked', false)
           && request.resource.data.get('block_reason', resource.data.get('block_reason', '')) == resource.data.get('block_reason', '')
           && request.resource.data.get('plan_tier', resource.data.get('plan_tier', 'free')) == resource.data.get('plan_tier', 'free')
+          && request.resource.data.get('plan_started_at', resource.data.get('plan_started_at', null)) == resource.data.get('plan_started_at', null)
           && request.resource.data.get('plan_expires_at', resource.data.get('plan_expires_at', null)) == resource.data.get('plan_expires_at', null)
           && request.resource.data.get('payment_provider_ref', resource.data.get('payment_provider_ref', '')) == resource.data.get('payment_provider_ref', '')
-          && request.resource.data.get('ai_chat_quota', resource.data.get('ai_chat_quota', 15)) == resource.data.get('ai_chat_quota', 15);
+          && request.resource.data.get('ai_chat_quota', resource.data.get('ai_chat_quota', 15)) == resource.data.get('ai_chat_quota', 15)
+          && request.resource.data.get('ai_chat_used', resource.data.get('ai_chat_used', 0)) == resource.data.get('ai_chat_used', 0);
     }
 
     match /career_members/{userId} {
@@ -19,11 +21,15 @@ service cloud.firestore {
                     && request.auth.uid == userId
                     && request.resource.data.get('is_blocked', false) == false
                     && request.resource.data.get('plan_tier', 'free') == 'free'
-                    && request.resource.data.get('payment_provider_ref', '') == '';
+                    && request.resource.data.get('plan_started_at', null) == null
+                    && request.resource.data.get('plan_expires_at', null) == null
+                    && request.resource.data.get('payment_provider_ref', '') == ''
+                    && request.resource.data.get('ai_chat_quota', 15) == 15
+                    && request.resource.data.get('ai_chat_used', 0) == 0;
       allow update: if request.auth != null
                     && request.auth.uid == userId
                     && privilegedUnchanged();
-      allow delete: if request.auth != null && request.auth.uid == userId;
+      allow delete: if request.auth != null && request.auth.uid == userId && resource.data.get('is_blocked', false) == false;
     }
 
     // Genel özellik bayrakları (herkes okuyabilir, yalnız sunucu/Admin SDK yazabilir)

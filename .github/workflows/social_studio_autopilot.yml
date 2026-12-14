@@ -153,7 +153,7 @@ jobs:
         run: |
           git config --global user.name "KamuBot SocialStudio"
           git config --global user.email "bot@kamupersonelrehberi.com"
-          git add website/assets/img/social_queue/ docs/assets/img/social_queue/ website/assets/img/social_samples/ docs/assets/img/social_samples/ website/data/ docs/data/ website/haber/ docs/haber/ || true
+          git add website/assets/img/social_queue/ docs/assets/img/social_queue/ website/assets/img/social_samples/ docs/assets/img/social_samples/ website/data/ docs/data/ website/haber/ docs/haber/ data/processed_ig_comments.json data/processed_ig_post_users.json data/ig_comment_actions.json data/ig_post_job_map.json data/telegram_sent_cache.json || true
           if git diff --staged --quiet; then
             echo "Yeni sosyal medya değişikliği yok."
           else

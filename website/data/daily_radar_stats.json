@@ -1,84 +1,96 @@
 {
-  "generated_at": "2026-12-11T21:05:29.939933+00:00",
-  "total_open_jobs": 157,
-  "non_academic_open_jobs": 97,
-  "pdf_verified_open_jobs": 48,
-  "pdf_verified_coverage_pct": 49.5,
-  "total_open_quotas": 633,
+  "generated_at": "2026-12-14T20:55:25.194824+00:00",
+  "total_open_jobs": 179,
+  "non_academic_open_jobs": 96,
+  "pdf_verified_open_jobs": 80,
+  "pdf_verified_coverage_pct": 83.3,
+  "total_open_quotas": 677,
   "education_distribution": {
-    "lisans": 147,
-    "onlisans": 47,
-    "ortaogretim": 35,
+    "lisans": 166,
+    "onlisans": 33,
+    "ortaogretim": 26,
     "ilkogretim": 2
   },
   "score_band_distribution": {
-    "KPSS_SIZ": 64,
-    "60_69": 11,
-    "70_79": 36,
-    "80_PLUS": 6,
-    "BELIRTILMEMIS": 40
+    "KPSS_SIZ": 87,
+    "60_69": 20,
+    "70_79": 37,
+    "80_PLUS": 13,
+    "BELIRTILMEMIS": 22
   },
   "top_dept_codes": [
     [
-      "4421",
-      22
-    ],
-    [
       "4431",
-      22
+      46
     ],
     [
-      "4409",
-      17
+      "4421",
+      42
     ],
     [
       "4419",
-      12
+      28
     ],
     [
-      "4459",
-      11
+      "4409",
+      26
     ],
     [
       "4531",
-      10
+      26
+    ],
+    [
+      "4639",
+      23
+    ],
+    [
+      "4611",
+      21
+    ],
+    [
+      "4459",
+      19
     ],
     [
       "4453",
-      9
-    ],
-    [
-      "4463",
-      9
+      16
     ],
     [
       "4689",
-      7
-    ],
-    [
-      "4509",
-      6
+      15
     ]
   ],
   "top_cert_codes": [
     [
       "6519",
-      26
-    ],
-    [
-      "6551",
-      3
-    ],
-    [
-      "6506",
-      3
+      31
     ],
     [
       "6225",
-      3
+      7
+    ],
+    [
+      "6551",
+      5
+    ],
+    [
+      "6506",
+      4
     ],
     [
       "6341",
+      2
+    ],
+    [
+      "6552",
+      1
+    ],
+    [
+      "6514",
+      1
+    ],
+    [
+      "6229",
       1
     ]
   ],
@@ -105,22 +117,22 @@
       "end_date_str": "18 Aralık 2026"
     },
     {
+      "id": 1990,
+      "institution": "TÜRKİYE CUMHURİYETİ DEVLET DEMİRYOLLARI İŞLETMESİ GENEL MÜDÜRLÜĞÜ",
+      "title": "TÜRKİYE CUMHURİYETİ DEVLET DEMİRYOLLARI İŞLETMESİ GENEL MÜDÜRLÜĞÜ - 47 ENGELLİ - 20 ESKİ HÜKÜMLÜ/TMY ALIMI",
+      "quota_display": "47 Kişi",
+      "end_date_str": "28 Aralık 2026"
+    },
+    {
       "id": 1912,
       "institution": "Kültür ve Turizm Bakanlığı",
       "title": "Kültür ve Turizm Bakanlığı Sözleşmeli Restoratör Alım İlanı 30.12.2026",
       "quota_display": "42 Kişi",
       "end_date_str": "30 Aralık 2026"
-    },
-    {
-      "id": 1666,
-      "institution": "UŞAK ÜNİVERSİTESİ",
-      "title": "UŞAK ÜNİVERSİTESİ - 37 ÖĞRETİM ÜYESİ ALACAK",
-      "quota_display": "37 Kişi",
-      "end_date_str": "14 Aralık 2026"
     }
   ],
   "member_aggregate": {
     "total_members": 1,
-    "instant_match_subscribers": 1
+    "instant_match_subscribers": 0
   }
 }
