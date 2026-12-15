@@ -333,6 +333,9 @@ def resolve_notification_channels(member_row: Dict[str, Any], profile: Dict[str,
     alert_new_match = bool(
         nc.get("alert_new_match", np.get("alert_new_match", np.get("instant_high_match", True)))
     )
+    alert_review_needed = bool(
+        nc.get("alert_review_needed", np.get("alert_review_needed", True))
+    )
     alert_deadline_3d = bool(nc.get("alert_deadline_3d", np.get("alert_deadline_3d", True)))
     alert_applied_expiry = bool(nc.get("alert_applied_expiry", np.get("alert_applied_expiry", True)))
 
@@ -343,6 +346,7 @@ def resolve_notification_channels(member_row: Dict[str, Any], profile: Dict[str,
         "telegram_chat_id": chat_id,
         "web_push_enabled": web_push_enabled,
         "alert_new_match": alert_new_match,
+        "alert_review_needed": alert_review_needed,
         "alert_deadline_3d": alert_deadline_3d,
         "alert_applied_expiry": alert_applied_expiry,
     }
@@ -386,10 +390,19 @@ def detect_member_alerts(
         ref_date=today_tsi,
     )
     active_matches: List[Dict[str, Any]] = list(eval_res.get("active_matches") or [])
+    verify_guide_jobs: List[Dict[str, Any]] = list(eval_res.get("verify_guide_jobs") or [])
 
     new_pdf_alerts: List[Dict[str, Any]] = []
+    review_needed_alerts: List[Dict[str, Any]] = []
+    review_seen_jids: Set[str] = set()
     urgent_by_job: Dict[str, Dict[str, Any]] = {}
     applied_expired_alerts: List[Dict[str, Any]] = []
+
+    def _full_detail_url(m_obj: Dict[str, Any], r_job: Optional[Dict[str, Any]]) -> str:
+        raw_du = str(m_obj.get("detail_url") or (r_job or {}).get("detail_url") or "").strip()
+        if raw_du.startswith("/"):
+            return f"https://kamupersonelrehberiniz.me{raw_du}"
+        return _safe_https_url(raw_du)
 
     # 1. Yeni PDF-Doğrulanmış Uyumlu İlanlar
     if channels.get("alert_new_match", True):
@@ -415,7 +428,37 @@ def detect_member_alerts(
                 "band": str(m.get("band") or ""),
                 "end_date_str": str(m.get("end_date_str") or m.get("application_end_date") or ""),
                 "days_left": days_to_end,
-                "source_url": _safe_https_url(m.get("source_url") or (raw_job or {}).get("source_url")),
+                "source_url": _safe_https_url(m.get("pdf_url") or m.get("source_url") or (raw_job or {}).get("pdf_url") or (raw_job or {}).get("source_url")),
+                "detail_url": _full_detail_url(m, raw_job),
+            })
+
+    # 1B. PDF'i Okunamayan / Manuel İnceleme Gereken Uyumlu İlanlar
+    if channels.get("alert_review_needed", True):
+        for m in active_matches + verify_guide_jobs:
+            jid = str(m.get("id") or m.get("job_id") or "").strip()
+            if not jid or jid in seen_ids or jid in review_seen_jids:
+                continue
+            days_to_end = m.get("days_to_end")
+            if days_to_end is not None and days_to_end < 0:
+                continue
+            raw_job = jobs_by_id.get(jid)
+            if is_pdf_verified_match(m, raw_job):
+                continue
+            review_seen_jids.add(jid)
+            if is_already_sent(state, uid, jid, "new_review_needed", today_iso):
+                continue
+            review_needed_alerts.append({
+                "alert_type": "new_review_needed",
+                "job_id": jid,
+                "institution": str(m.get("institution") or (raw_job or {}).get("institution") or "Kamu Kurumu"),
+                "title": str(m.get("title") or m.get("position") or (raw_job or {}).get("title") or "Personel Alım İlanı"),
+                "city": str(m.get("city") or "Türkiye Geneli"),
+                "score": int(m.get("score") or 0),
+                "end_date_str": str(m.get("end_date_str") or m.get("application_end_date") or ""),
+                "days_left": days_to_end,
+                "source_url": _safe_https_url(m.get("pdf_url") or m.get("source_url") or (raw_job or {}).get("pdf_url") or (raw_job or {}).get("source_url")),
+                "detail_url": _full_detail_url(m, raw_job),
+                "review_reason": "PDF metni okunamadı veya ek kılavuz içeriyor — profilinle uyumlu görünüyor, resmi ilanı incele",
             })
 
     # 2A. Son 3 Gün / Son Gün Acil Uyarılar — Uyumlu İlanlardan
@@ -508,10 +551,12 @@ def detect_member_alerts(
         key=lambda x: (x["days_left"], 0 if "shortlist" in x["origin"] else 1, x["job_id"]),
     )
     new_pdf_alerts.sort(key=lambda x: (-x["score"], x["job_id"]))
+    review_needed_alerts.sort(key=lambda x: (-x["score"], x["job_id"]))
     applied_expired_alerts.sort(key=lambda x: (x["end_date"], x["job_id"]), reverse=True)
 
     return {
         "new_pdf_matches": new_pdf_alerts,
+        "review_needed_matches": review_needed_alerts,
         "deadline_urgent": urgent_alerts,
         "applied_expired": applied_expired_alerts,
     }
@@ -533,6 +578,7 @@ def format_telegram_digest_html(
 ) -> str:
     """3 bildirim türünü tek bir okunaklı, güvenli Türkçe Telegram HTML mesajında toplar."""
     new_matches = alerts.get("new_pdf_matches") or []
+    review_needed = alerts.get("review_needed_matches") or []
     urgents = alerts.get("deadline_urgent") or []
     expired = alerts.get("applied_expired") or []
 
@@ -579,6 +625,21 @@ def format_telegram_digest_html(
             )
         if len(new_matches) > 6:
             lines.append(f"  <i>... ve {len(new_matches) - 6} yeni PDF-doğrulanmış ilan daha.</i>")
+        lines.append("")
+
+    if review_needed:
+        lines.append(f"🔍 <b>PDF'i Okunamayan / İncelenmesi Gereken İlanlar ({len(review_needed)})</b>")
+        lines.append("<i>Bu ilanların PDF/ek belgesi otomatik okunamadı ancak profilinle uyumlu görünüyor; başvuru öncesi resmi kılavuzu incele:</i>")
+        for item in review_needed[:5]:
+            inst = html.escape(item["institution"][:90])
+            ttl = html.escape(item["title"][:110])
+            end_txt = html.escape(item["end_date_str"]) if item.get("end_date_str") else "Kılavuza bakınız"
+            link_url = item.get("source_url") or item.get("detail_url") or ""
+            link_txt = f' | <a href="{html.escape(link_url)}">Resmi PDF/İlan</a>' if link_url else ""
+            lines.append(f"• <b>{inst}</b> — {ttl}")
+            lines.append(f"  📍 {html.escape(item['city'])} | ⏳ Son: {end_txt}{link_txt}")
+        if len(review_needed) > 5:
+            lines.append(f"  <i>... ve incelenmesi gereken {len(review_needed) - 5} ilan daha (/incele yazın).</i>")
         lines.append("")
 
     if expired:
@@ -1113,6 +1174,7 @@ def run_notification_cycle(
         "members_opted_in_email": 0,
         "members_with_alerts": 0,
         "total_new_pdf_matches": 0,
+        "total_review_needed": 0,
         "total_deadline_urgent": 0,
         "total_applied_expired": 0,
         "telegram_sent": 0,
@@ -1172,20 +1234,23 @@ def run_notification_cycle(
         )
 
         n_new = len(alerts["new_pdf_matches"])
+        n_rev = len(alerts.get("review_needed_matches") or [])
         n_urg = len(alerts["deadline_urgent"])
         n_exp = len(alerts["applied_expired"])
-        total_for_user = n_new + n_urg + n_exp
+        total_for_user = n_new + n_rev + n_urg + n_exp
 
         if total_for_user == 0:
             continue
 
         stats["members_with_alerts"] += 1
         stats["total_new_pdf_matches"] += n_new
+        stats["total_review_needed"] += n_rev
         stats["total_deadline_urgent"] += n_urg
         stats["total_applied_expired"] += n_exp
 
         all_user_alerts = (
             alerts["new_pdf_matches"]
+            + (alerts.get("review_needed_matches") or [])
             + alerts["deadline_urgent"]
             + alerts["applied_expired"]
         )
@@ -1200,7 +1265,7 @@ def run_notification_cycle(
             em_state = "opted_in" if is_email_opted else "off"
             print(
                 f"  [DRY-RUN] uid={_mask_uid(uid)} tier={tier} tg={tg_state} email={em_state} shortlist={len(shortlist)} -> "
-                f"new_pdf={n_new}, urgent_3d={n_urg}, applied_expired={n_exp} (html_len={len(msg_html)})"
+                f"new_pdf={n_new}, review_needed={n_rev}, urgent_3d={n_urg}, applied_expired={n_exp} (html_len={len(msg_html)})"
             )
             continue
 
@@ -1215,7 +1280,7 @@ def run_notification_cycle(
                     delivered_any = True
                     stats["telegram_sent"] += 1
                     print(
-                        f"  ✅ Telegram gönderildi uid={_mask_uid(uid)} -> new_pdf={n_new}, urgent_3d={n_urg}, applied_expired={n_exp}"
+                        f"  ✅ Telegram gönderildi uid={_mask_uid(uid)} -> new_pdf={n_new}, review_needed={n_rev}, urgent_3d={n_urg}, applied_expired={n_exp}"
                     )
                 else:
                     stats["telegram_failed"] += 1
@@ -1238,8 +1303,9 @@ def run_notification_cycle(
 
     print(
         f"✅ Özet | taranan_uye={stats['members_scanned']} | uyarili_uye={stats['members_with_alerts']} | "
-        f"yeni_pdf={stats['total_new_pdf_matches']} | acil_3g={stats['total_deadline_urgent']} | "
-        f"suresi_dolan_basvuru={stats['total_applied_expired']} | telegram_gonderilen={stats['telegram_sent']} | email_gonderilen={stats['email_sent']}"
+        f"yeni_pdf={stats['total_new_pdf_matches']} | inceleme_gereken={stats['total_review_needed']} | "
+        f"acil_3g={stats['total_deadline_urgent']} | suresi_dolan_basvuru={stats['total_applied_expired']} | "
+        f"telegram_gonderilen={stats['telegram_sent']} | email_gonderilen={stats['email_sent']}"
     )
     return stats
 
