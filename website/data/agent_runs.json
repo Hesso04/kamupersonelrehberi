@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-15T02:23:24.316670+00:00",
-  "generated_at_tr": "15.12.2026 05:23 TSİ",
+  "generated_at": "2026-12-15T21:17:20.082559+00:00",
+  "generated_at_tr": "16.12.2026 00:17 TSİ",
   "schedule": "Günde 3 kez otomatik (09:17 / 14:17 / 19:17 TSİ — GitHub Actions)",
   "agents": [
     {
@@ -9,7 +9,7 @@
       "module": "ArticleFetcherAgent",
       "role": "Resmi kurumlardan tam metin çekimi ve mükerrer kayıt eleme",
       "status": "active",
-      "last_run": "2026-12-15T02:17:21.189246+00:00",
+      "last_run": "2026-12-15T21:17:15.939107+00:00",
       "metrics": {
         "Taranan Ham Bülten": 13,
         "Benzersiz Kaynak": 13,
@@ -64,8 +64,8 @@
       "status": "active",
       "last_run": "2026-12-15T02:23:24.263313+00:00",
       "metrics": {
-        "Statik Sayfa": 76,
-        "Aktif İlan": 176,
+        "Statik Sayfa": 77,
+        "Aktif İlan": 159,
         "Brifing": "Nemotron-550B"
       }
     }

@@ -1086,6 +1086,7 @@ def _select_target_jobs(only_ids: Optional[List[int]] = None) -> List[Dict[str, 
                 "source_url": r.source_url or "",
                 "official_doc_url": r.official_doc_url or "",
                 "pdf_path": r.pdf_path or "",
+                "raw_content": r.raw_content or "",
             })
     return results
 
@@ -1099,6 +1100,25 @@ def _process_single_job(
 ) -> Tuple[int, str, Optional[Dict[str, Any]]]:
     jid = int(job["id"])
     key = str(jid)
+    existing = cache.get(key)
+
+    # Doğrulanmış önbellek varsa uzak ağ çağrısı yapmadan doğrudan kullan
+    if (
+        not force
+        and isinstance(existing, dict)
+        and existing.get("version") == CACHE_VERSION
+        and existing.get("pdf_verified") is True
+        and (
+            bool(existing.get("positions"))
+            or bool(existing.get("is_academic_doc"))
+            or bool(existing.get("is_non_recruitment_doc"))
+        )
+    ):
+        if not existing.get("pdf_local_path"):
+            local_cand = _find_existing_local_pdf(jid, job["pdf_path"], job["official_doc_url"])
+            if local_cand:
+                existing["pdf_local_path"] = _ensure_pdf_mirrors_from_file(jid, local_cand)
+        return jid, "CACHE_HIT", existing
 
     doc_text, src_type, local_pdf_rel, fetch_note = fetch_official_document_text(
         job_id=jid,
@@ -1108,7 +1128,23 @@ def _process_single_job(
         pdf_path=job["pdf_path"],
     )
 
+    # Uzak portal boş/timeout dönerse veritabanındaki raw_content metnini yedek olarak dene
     if len(doc_text.strip()) < 120:
+        raw_db = _clean_bbcode_and_html(job.get("raw_content") or "")
+        if len(raw_db) >= 120:
+            doc_text = raw_db
+            src_type = "db_raw_content"
+            fetch_note = f"db_raw:{len(raw_db)}c"
+
+    if len(doc_text.strip()) < 120:
+        # Mevcut doğrulanmış kaydı geçici ağ/portal hatası yüzünden ASLA ezme
+        if (
+            isinstance(existing, dict)
+            and existing.get("version") == CACHE_VERSION
+            and existing.get("pdf_verified") is True
+        ):
+            return jid, f"CACHE_KEEP({fetch_note})", existing
+
         entry = {
             "version": CACHE_VERSION,
             "job_id": jid,
@@ -1126,7 +1162,6 @@ def _process_single_job(
         return jid, f"SKIP({fetch_note})", entry
 
     text_sha = hashlib.sha256(doc_text.encode("utf-8", "ignore")).hexdigest()
-    existing = cache.get(key)
     if (
         not force
         and isinstance(existing, dict)

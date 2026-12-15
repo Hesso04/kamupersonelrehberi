@@ -35,6 +35,8 @@ graphics/output/*
 !graphics/output/.gitkeep
 graphics/scratch/*
 !graphics/scratch/.gitkeep
+graphics/assets/audio/
+graphics/assets/backgrounds/ai_cache/
 website/documents/
 
 
