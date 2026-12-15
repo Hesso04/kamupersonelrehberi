@@ -45,6 +45,7 @@ jobs:
       - name: Kariyer Eşleşme & Son Gün Bildirimlerini Çalıştır
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          CAREER_TELEGRAM_BOT_TOKEN: ${{ secrets.CAREER_TELEGRAM_BOT_TOKEN }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
           EMAIL_FROM: ${{ secrets.EMAIL_FROM }}

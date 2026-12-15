@@ -1771,7 +1771,7 @@
               `<div class="notif-channel-extra" id="wiz-nc-tg-wrap" style="display:${nc.telegram_enabled ? "block" : "none"};">` +
                 `<label for="wiz-nc-tg-id" class="sr-only">Telegram Chat ID</label>` +
                 `<input type="text" id="wiz-nc-tg-id" class="robot-input" value="${escHtml(nc.telegram_chat_id || "")}" placeholder="Chat ID (örn: 123456789)" oninput="wizSyncCurrentStepInputs()">` +
-                `<div class="notif-helper-line"><code>@kamupersonelrehberi_bot</code> başlatıp Chat ID girin.</div>` +
+                `<div class="notif-helper-line"><a href="https://t.me/Atamabildirim_bot?start=id" target="_blank" rel="noopener noreferrer"><strong>@Atamabildirim_bot</strong></a> başlatıp <code>/id</code> ile aldığınız Chat ID'yi girin (üye girişi sonrası tek tıkla otomatik bağlanabilirsiniz).</div>` +
               `</div>` +
             `</div>` +
             `<div class="notif-channel-card">` +
@@ -5413,8 +5413,19 @@
     setC("prof-nc-trig-exp", nc.alert_applied_expiry !== false);
     onNotifChannelToggle("prof");
 
+    const rawRefCode = String((STATE.memberRecord && STATE.memberRecord.referral_code) || "").trim();
     const refEl = document.getElementById("prof-ref-code");
-    if (refEl) refEl.textContent = (STATE.memberRecord && STATE.memberRecord.referral_code) || "MİSAFİR";
+    if (refEl) refEl.textContent = rawRefCode || "MİSAFİR";
+    const tgDeepBtn = document.getElementById("prof-tg-deeplink-btn");
+    if (tgDeepBtn) {
+      if (STATE.fbUser && /^[A-Za-z0-9_-]{4,32}$/.test(rawRefCode)) {
+        tgDeepBtn.href = `https://t.me/Atamabildirim_bot?start=link_${encodeURIComponent(rawRefCode)}`;
+        tgDeepBtn.textContent = "🤖 @Atamabildirim_bot ile Otomatik Bağla →";
+      } else {
+        tgDeepBtn.href = "https://t.me/Atamabildirim_bot?start=id";
+        tgDeepBtn.textContent = "🤖 @Atamabildirim_bot'u Başlat (/id Al) →";
+      }
+    }
     const planEl = document.getElementById("prof-plan-badge");
     if (planEl) {
       const pwCtx = getUiPaywallContext();

@@ -83,7 +83,7 @@ Buna karşın 11 farklı aday profiliyle yapılan canlı davranış testleri ve 
     - **Durum:** [notify_career_matches.py](file:///c:/projeler/kamupersonelrehberi/scripts/notify_career_matches.py) kuru çalıştırmasında `email=unconfigured` raporlanmaktadır; Telegram bağlantısı ise kullanıcının manuel Chat ID kopyalamasına dayanmaktadır.
     - **Çözüm:**
       - GitHub Actions sırlarına Resend / SMTP (`RESEND_API_KEY` veya `SMTP_HOST/USER/PASS`) eklenerek e-posta özetlerinin aktif edilmesi.
-      - Bot tarafında `/start <token>` deep-link (`https://t.me/kamupersonelrehberi_bot?start=...`) desteklenerek Chat ID'nin otomatik bağlanması (kullanıcının elle sayı girmemesi).
+      - Bot tarafında `/start link_...` deep-link (`https://t.me/Atamabildirim_bot?start=...`) desteklenerek Chat ID'nin otomatik bağlanması (kullanıcının elle sayı girmemesi).
 
 12. **Ödeme Akışı (`checkout_url` + Shopier / PayTR Entegrasyonu)**
     - **Durum:** `site_feature_flags.career_robot.checkout_url` şu an `""` (boş olduğu için `/iletisim/` sayfasına yönlenir) ve [payment-webhook](file:///c:/projeler/kamupersonelrehberi/supabase/functions/payment-webhook/index.ts#L92) `firebase_uid` eşlemesi bekler.
@@ -107,5 +107,5 @@ Buna karşın 11 farklı aday profiliyle yapılan canlı davranış testleri ve 
 
 1. **Adım A (P0 — ✅ Tamamlandı):** `is_pilot` / `military_status` / `ilkogretim` UI / çapraz kaynak tekilleştirme / şehir çıkarımı düzeltmeleri + Python ↔ JS parite test güncellemesi uygulandı ve doğrulandı.
 2. **Adım B (P1 — ✅ Tamamlandı):** `ekpss_score` (4 yıl kuralı), `ales_score` + `open_to_academic`, KPSS-A alan puanları ve `detail_url` kart bağlantıları uygulandı ve doğrulandı.
-3. **Adım C (P2 — Onay / Harici Ayar Bekliyor):** E-posta servisi (`RESEND_API_KEY`) + Telegram `/start` otomatik bağlama + AI danışman kararının (Seçenek A vs Seçenek B) uygulanması + Shopier/PayTR `checkout_url` doğrulaması.
+3. **Adım C (P2 — Kısmen Tamamlandı / Onay Bekliyor):** `@Atamabildirim_bot` tanımlandı (`CAREER_TELEGRAM_BOT_TOKEN` sistem ayarlarına kaydedildi, `/start link_` + `/id` + `/durum` + `/dur` desteği `notify_career_matches.py` ve `telegram-career-webhook` Edge Function ile eklendi). Kalanlar: E-posta servisi (`RESEND_API_KEY`) + AI danışman kararının (Seçenek A vs Seçenek B) uygulanması + Shopier/PayTR `checkout_url` doğrulaması.
 4. **Adım D (P3 — Yayın Açılışı Bekliyor):** Tüm P0–P2 testleri geçtikten sonra `patron_config.json` / `site_feature_flags` üzerinden `career_robot.enabled = true` yapılması ve SSG + `sitemap.xml` yenilemesi.

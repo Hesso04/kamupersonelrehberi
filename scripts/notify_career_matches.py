@@ -40,12 +40,13 @@ try:
 except Exception:
     pass
 
-from core.database import engine, get_system_setting
+from core.database import engine, get_system_setting, set_system_setting
 from modules.career_engine import evaluate_profile_matches
 from modules.career_knowledge_base import HISTORICAL_PLACEMENTS, OSYM_CODES
 
 TSI_TZ = timezone(timedelta(hours=3))
 ROBOT_URL = "https://kamupersonelrehberiniz.me/kariyer-robotu/"
+CAREER_TELEGRAM_BOT_USERNAME = "Atamabildirim_bot"
 DEFAULT_STATE_FILE = ROOT_DIR / "data" / "career_alerts_sent.json"
 MAX_TELEGRAM_CHARS = 4050
 STATE_RETENTION_DAYS = 60
@@ -600,7 +601,16 @@ def format_telegram_digest_html(
 
 
 def _get_telegram_bot_token() -> str:
-    return (os.getenv("TELEGRAM_BOT_TOKEN") or get_system_setting("TELEGRAM_BOT_TOKEN") or "").strip()
+    for candidate in (
+        os.getenv("CAREER_TELEGRAM_BOT_TOKEN"),
+        get_system_setting("CAREER_TELEGRAM_BOT_TOKEN"),
+        os.getenv("TELEGRAM_BOT_TOKEN"),
+        get_system_setting("TELEGRAM_BOT_TOKEN"),
+    ):
+        val = (candidate or "").strip()
+        if val:
+            return val
+    return ""
 
 
 def _get_email_provider_config() -> Dict[str, str]:
@@ -706,6 +716,306 @@ def send_telegram_html(chat_id: str, text_html: str, bot_token: str) -> bool:
         return False
 
 
+def _tg_api_post(bot_token: str, method: str, payload: Optional[Dict[str, Any]] = None, timeout: int = 20) -> Dict[str, Any]:
+    if not bot_token:
+        return {"ok": False, "error": "missing_token"}
+    try:
+        resp = requests.post(
+            f"https://api.telegram.org/bot{bot_token}/{method}",
+            json=payload or {},
+            timeout=timeout,
+        )
+        try:
+            body = resp.json()
+        except Exception:
+            body = {}
+        if resp.status_code == 200 and isinstance(body, dict) and body.get("ok"):
+            return body
+        return {
+            "ok": False,
+            "status_code": resp.status_code,
+            "description": str((body or {}).get("description") or f"HTTP {resp.status_code}")[:180],
+        }
+    except Exception as ex:
+        return {"ok": False, "error": _safe_err(ex, bot_token)}
+
+
+def setup_career_telegram_bot(bot_token: str) -> Dict[str, Any]:
+    """
+    @Atamabildirim_bot kimliğini doğrular ve Telegram komutları ile Türkçe açıklamasını ayarlar.
+    """
+    me_res = _tg_api_post(bot_token, "getMe", {})
+    if not me_res.get("ok"):
+        raise RuntimeError(f"Telegram getMe başarısız: {me_res.get('description') or me_res.get('error')}")
+    me = me_res.get("result") or {}
+    username = str(me.get("username") or "").strip()
+    bot_id = me.get("id")
+
+    commands = [
+        {"command": "start", "description": "Botu başlat ve Atama Robotu hesabını bağla"},
+        {"command": "id", "description": "Telegram Chat ID numaranı öğren"},
+        {"command": "durum", "description": "Bağlantı ve bildirim durumunu kontrol et"},
+        {"command": "dur", "description": "Otomatik atama bildirimlerini durdur"},
+    ]
+    cmd_res = _tg_api_post(bot_token, "setMyCommands", {"commands": commands})
+
+    short_desc = "Kamu Personel Rehberi Atama Robotu — KPSS & 4/B kişisel ilan ve son gün bildirim botu."
+    full_desc = (
+        "Kamu Personel Rehberi Atama Robotu resmi bildirim botudur.\n\n"
+        "• Profilinize (KPSS, ÖSYM nitelik kodu, şehir, askerlik) uygun PDF-doğrulanmış yeni kamu ilanlarını anında bildirir.\n"
+        "• Tercih sepetinizdeki ilanlar için son 3 gün / son gün ve başvuru bitiş uyarıları gönderir.\n\n"
+        f"Bağlantı için Atama Robotu Profil Ayarlarını açın veya /id yazın:\n{ROBOT_URL}"
+    )
+    for lang in ("tr", ""):
+        s_payload: Dict[str, Any] = {"short_description": short_desc}
+        d_payload: Dict[str, Any] = {"description": full_desc}
+        if lang:
+            s_payload["language_code"] = lang
+            d_payload["language_code"] = lang
+        _tg_api_post(bot_token, "setMyShortDescription", s_payload)
+        _tg_api_post(bot_token, "setMyDescription", d_payload)
+
+    print(f"✅ Telegram bot doğrulandı: @{username} (id={bot_id}) | setMyCommands={bool(cmd_res.get('ok'))}")
+    return {
+        "ok": True,
+        "username": username,
+        "id": bot_id,
+        "commands_ok": bool(cmd_res.get("ok")),
+    }
+
+
+def _link_telegram_by_ref_code(ref_code: str, chat_id: str) -> Optional[Dict[str, str]]:
+    with engine.begin() as conn:
+        row = conn.execute(
+            text(
+                "SELECT firebase_uid, COALESCE(full_name, '') AS full_name "
+                "FROM public.career_members "
+                "WHERE UPPER(COALESCE(referral_code, '')) = UPPER(:code) "
+                "AND COALESCE(is_blocked, false) = false "
+                "LIMIT 1"
+            ),
+            {"code": ref_code},
+        ).mappings().first()
+        if not row:
+            return None
+        uid = str(row["firebase_uid"])
+        conn.execute(
+            text(
+                "UPDATE public.career_members "
+                "SET telegram_chat_id = :cid, "
+                "    notification_preferences = COALESCE(NULLIF(notification_preferences, 'null'::jsonb), '{}'::jsonb) "
+                "        || jsonb_build_object('telegram_enabled', true, 'telegram_chat_id', :cid), "
+                "    profile_json = jsonb_set("
+                "        COALESCE(NULLIF(profile_json, 'null'::jsonb), '{}'::jsonb), "
+                "        '{notification_channels}', "
+                "        COALESCE(NULLIF(profile_json->'notification_channels', 'null'::jsonb), '{}'::jsonb) "
+                "            || jsonb_build_object('telegram_enabled', true, 'telegram_chat_id', :cid), "
+                "        true"
+                "    ), "
+                "    updated_at = NOW() "
+                "WHERE firebase_uid = :uid"
+            ),
+            {"cid": chat_id, "uid": uid},
+        )
+        return {"firebase_uid": uid, "full_name": str(row.get("full_name") or "")}
+
+
+def _get_member_by_chat_id(chat_id: str) -> Optional[Dict[str, Any]]:
+    with engine.connect() as conn:
+        row = conn.execute(
+            text(
+                "SELECT firebase_uid, COALESCE(full_name, '') AS full_name, "
+                "notification_preferences, profile_json "
+                "FROM public.career_members "
+                "WHERE telegram_chat_id = :cid "
+                "AND COALESCE(is_blocked, false) = false "
+                "LIMIT 1"
+            ),
+            {"cid": chat_id},
+        ).mappings().first()
+        return dict(row) if row else None
+
+
+def _pause_telegram_by_chat_id(chat_id: str) -> int:
+    with engine.begin() as conn:
+        res = conn.execute(
+            text(
+                "UPDATE public.career_members "
+                "SET notification_preferences = COALESCE(NULLIF(notification_preferences, 'null'::jsonb), '{}'::jsonb) "
+                "        || jsonb_build_object('telegram_enabled', false), "
+                "    profile_json = jsonb_set("
+                "        COALESCE(NULLIF(profile_json, 'null'::jsonb), '{}'::jsonb), "
+                "        '{notification_channels}', "
+                "        COALESCE(NULLIF(profile_json->'notification_channels', 'null'::jsonb), '{}'::jsonb) "
+                "            || jsonb_build_object('telegram_enabled', false), "
+                "        true"
+                "    ), "
+                "    updated_at = NOW() "
+                "WHERE telegram_chat_id = :cid"
+            ),
+            {"cid": chat_id},
+        )
+        return int(res.rowcount or 0)
+
+
+def sync_telegram_bot_links(bot_token: str, dry_run: bool = False) -> Dict[str, int]:
+    """
+    @Atamabildirim_bot için gelen özel mesajları (getUpdates) işler:
+      - /start link_<CODE> : referral_code ile career_members kaydına Chat ID bağlar
+      - /start veya /id   : kullanıcının Chat ID numarasını döner
+      - /durum            : bağlı hesap ve bildirim durumunu döner
+      - /dur veya /stop   : Telegram bildirimlerini duraklatır
+    Webhook aktifse (HTTP 409) hata fırlatmadan uyarır ve atlar.
+    """
+    summary = {"updates": 0, "linked": 0, "replied": 0, "paused": 0, "webhook_conflict": 0}
+    if not bot_token:
+        return summary
+
+    try:
+        last_id = int((get_system_setting("CAREER_TELEGRAM_LAST_UPDATE_ID") or "0").strip() or "0")
+    except Exception:
+        last_id = 0
+
+    upd_res = _tg_api_post(
+        bot_token,
+        "getUpdates",
+        {
+            "offset": last_id + 1,
+            "timeout": 0,
+            "limit": 100,
+            "allowed_updates": ["message"],
+        },
+        timeout=20,
+    )
+    if not upd_res.get("ok"):
+        if upd_res.get("status_code") == 409:
+            summary["webhook_conflict"] = 1
+            print("ℹ️ Telegram getUpdates atlandı (aktif webhook algılandı, HTTP 409).")
+        else:
+            print(f"⚠️ Telegram getUpdates uyarısı: {upd_res.get('description') or upd_res.get('error')}")
+        return summary
+
+    updates = upd_res.get("result") or []
+    summary["updates"] = len(updates)
+    max_update_id = last_id
+
+    for upd in updates:
+        if not isinstance(upd, dict):
+            continue
+        uid_num = int(upd.get("update_id") or 0)
+        if uid_num > max_update_id:
+            max_update_id = uid_num
+
+        msg = upd.get("message") or {}
+        if not isinstance(msg, dict):
+            continue
+        chat = msg.get("chat") or {}
+        if str(chat.get("type") or "") != "private":
+            continue
+        raw_cid = chat.get("id")
+        if raw_cid is None:
+            continue
+        cid = str(raw_cid).strip()
+        if not re.match(r"^-?\d+$", cid):
+            continue
+
+        text_msg = str(msg.get("text") or "").strip()
+        if not text_msg:
+            continue
+
+        link_m = re.match(r"^/start(?:@\w+)?\s+link_([A-Za-z0-9_-]{4,32})$", text_msg, re.IGNORECASE)
+        if link_m:
+            ref_code = link_m.group(1)
+            if not dry_run:
+                linked = _link_telegram_by_ref_code(ref_code, cid)
+                if linked:
+                    summary["linked"] += 1
+                    name_disp = html.escape(linked["full_name"] or "Aday")
+                    reply = (
+                        f"✅ <b>Hesap Bağlandı ({name_disp})</b>\n\n"
+                        f"Telegram Chat ID (<code>{html.escape(cid)}</code>) Atama Robotu profilinize bağlandı ve anlık bildirimler açıldı.\n\n"
+                        "• Yeni PDF-doğrulanmış uyumlu ilanlar ve son 3 gün uyarıları buradan iletilecek.\n"
+                        "• Bildirimleri istediğiniz zaman /dur yazarak duraklatabilirsiniz."
+                    )
+                else:
+                    reply = (
+                        "⚠️ <b>Davet / Bağlantı Kodu Eşleşmedi</b>\n\n"
+                        f"Chat ID numaranız: <code>{html.escape(cid)}</code>\n\n"
+                        "Üye girişinizden emin olduktan sonra Atama Robotu → Profil Ayarları ekranına bu Chat ID'yi yapıştırabilir veya 'Otomatik Bağla' bağlantısına yeniden tıklayabilirsiniz."
+                    )
+                if send_telegram_html(cid, reply, bot_token):
+                    summary["replied"] += 1
+            continue
+
+        if re.match(r"^/(?:start|id)(?:@\w+)?(?:\s+.*)?$", text_msg, re.IGNORECASE):
+            if not dry_run:
+                reply = (
+                    "🤖 <b>Kamu Personel Rehberi — Atama Bildirim Botu</b>\n\n"
+                    f"Telegram Chat ID numaranız:\n<code>{html.escape(cid)}</code>\n\n"
+                    "<b>Nasıl Bağlanır?</b>\n"
+                    "1. Atama Robotu'nda <i>Profil Ayarları → Bildirim Kanalları</i> alanına bu kodu yapıştırın (veya giriş yaptıktan sonra <b>Otomatik Bağla</b> butonuna tıklayın).\n"
+                    "2. Durumu görmek için /durum, bildirimleri durdurmak için /dur yazabilirsiniz."
+                )
+                if send_telegram_html(cid, reply, bot_token):
+                    summary["replied"] += 1
+            continue
+
+        if re.match(r"^/durum(?:@\w+)?(?:\s|$)", text_msg, re.IGNORECASE):
+            if not dry_run:
+                m_row = _get_member_by_chat_id(cid)
+                if m_row:
+                    np_obj = _parse_json_obj(m_row.get("notification_preferences"), {})
+                    pj_obj = _parse_json_obj(m_row.get("profile_json"), {})
+                    pj_nc = pj_obj.get("notification_channels") if isinstance(pj_obj.get("notification_channels"), dict) else {}
+                    enabled_flag = pj_nc.get("telegram_enabled", np_obj.get("telegram_enabled", True))
+                    durum_txt = "🟢 Aktif" if enabled_flag else "⏸️ Duraklatıldı"
+                    name_disp = html.escape(str(m_row.get("full_name") or "Üye"))
+                    reply = (
+                        f"📋 <b>Atama Robotu Bildirim Durumu</b>\n\n"
+                        f"• Üye: <b>{name_disp}</b>\n"
+                        f"• Chat ID: <code>{html.escape(cid)}</code>\n"
+                        f"• Durum: {durum_txt}\n\n"
+                        "Bildirimleri durdurmak için /dur yazabilirsiniz."
+                    )
+                else:
+                    reply = (
+                        "ℹ️ <b>Henüz Bağlı Hesap Bulunamadı</b>\n\n"
+                        f"Chat ID numaranız: <code>{html.escape(cid)}</code>\n"
+                        "Atama Robotu Profil Ayarlarından hesabınızı bağlayabilirsiniz."
+                    )
+                if send_telegram_html(cid, reply, bot_token):
+                    summary["replied"] += 1
+            continue
+
+        if re.match(r"^/(?:dur|stop)(?:@\w+)?(?:\s|$)", text_msg, re.IGNORECASE):
+            if not dry_run:
+                affected = _pause_telegram_by_chat_id(cid)
+                summary["paused"] += affected
+                reply = (
+                    "⏸️ <b>Telegram Atama Bildirimleri Duraklatıldı</b>\n\n"
+                    + (
+                        "Profiliniz için Telegram anlık uyarıları kapatıldı. Profil Ayarlarından istediğiniz zaman tekrar açabilirsiniz."
+                        if affected > 0
+                        else "Bu Chat ID ile eşleşen aktif bir bildirim kaydı bulunamadı."
+                    )
+                )
+                if send_telegram_html(cid, reply, bot_token):
+                    summary["replied"] += 1
+
+    if not dry_run and max_update_id > last_id:
+        set_system_setting(
+            "CAREER_TELEGRAM_LAST_UPDATE_ID",
+            str(max_update_id),
+            description="Atamabildirim_bot son işlenen update_id",
+        )
+
+    print(
+        f"🤖 Telegram link sync | updates={summary['updates']} | linked={summary['linked']} | "
+        f"paused={summary['paused']} | replied={summary['replied']}"
+    )
+    return summary
+
+
 def fetch_db_context(limit: int = 0) -> Tuple[bool, List[Dict[str, Any]], Dict[str, List[Dict[str, Any]]]]:
     """
     PostgreSQL'den career_robot.paywall_enabled bayrağını, aktif engellenmemiş
@@ -783,9 +1093,12 @@ def run_notification_cycle(
     }
 
     state = load_alert_state(state_file)
+    bot_token = "" if dry_run else _get_telegram_bot_token()
+    if bot_token and not dry_run:
+        sync_telegram_bot_links(bot_token, dry_run=False)
+
     paywall_enabled, members, shortlist_by_uid = fetch_db_context(limit=limit)
 
-    bot_token = "" if dry_run else _get_telegram_bot_token()
     bot_token_configured = bool(bot_token)
     email_cfg = {"provider": ""} if dry_run else _get_email_provider_config()
     email_provider_configured = bool(email_cfg.get("provider"))
@@ -959,9 +1272,33 @@ def main() -> int:
         default=str(DEFAULT_STATE_FILE),
         help="Tekilleştirme JSON dosyası yolu.",
     )
+    parser.add_argument(
+        "--setup-bot",
+        action="store_true",
+        help="@Atamabildirim_bot komutlarını ve Türkçe açıklamasını Telegram API üzerinden tanımlar.",
+    )
+    parser.add_argument(
+        "--sync-links",
+        action="store_true",
+        help="Gelen /start link_<code> ve /id mesajlarını işleyip çıkar.",
+    )
     args = parser.parse_args()
 
     try:
+        if args.setup_bot:
+            bot_token = _get_telegram_bot_token()
+            if not bot_token:
+                print("❌ CAREER_TELEGRAM_BOT_TOKEN veya TELEGRAM_BOT_TOKEN bulunamadı.")
+                return 1
+            setup_career_telegram_bot(bot_token)
+            return 0
+        if args.sync_links:
+            bot_token = _get_telegram_bot_token()
+            if not bot_token:
+                print("❌ CAREER_TELEGRAM_BOT_TOKEN veya TELEGRAM_BOT_TOKEN bulunamadı.")
+                return 1
+            sync_telegram_bot_links(bot_token, dry_run=bool(args.dry_run))
+            return 0
         run_notification_cycle(
             dry_run=bool(args.dry_run),
             limit=max(0, int(args.limit or 0)),
