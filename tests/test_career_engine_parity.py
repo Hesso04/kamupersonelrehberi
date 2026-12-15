@@ -1207,7 +1207,168 @@ process.stdout.write(JSON.stringify(out));
     )
 
 
+def test_p0_p1_rules_parity() -> None:
+    """Faz 0 (P0) & Faz 1 (P1) yeni kurallarının Python <-> Node.js %100 bit-exact paritesini doğrular."""
+    synth_jobs = [
+        {
+            "id": 9101,
+            "institution": "Emniyet Genel Müdürlüğü",
+            "title": "Sözleşmeli Pilot (Uçak) Alım İlanı",
+            "position": "Sözleşmeli Pilot (Uçak)",
+            "city": "Türkiye Geneli",
+            "application_end_date": "2026-12-28",
+        },
+        {
+            "id": 9102,
+            "institution": "Sahil Güvenlik Komutanlığı",
+            "title": "Uzman Erbaş ve Askeri Personel Alımı",
+            "position": "Uzman Erbaş — Askerliğini Yapmış veya Muaf Olmak Şartıyla",
+            "city": "Türkiye Geneli",
+            "application_end_date": "2026-12-28",
+        },
+        {
+            "id": 9103,
+            "institution": "Et ve Süt Kurumu",
+            "title": "İlköğretim Mezunu Sürekli İşçi Kura Alımı (İŞKUR)",
+            "position": "Temizlik Görevlisi (İlköğretim)",
+            "city": "Ankara",
+            "application_end_date": "2026-12-28",
+        },
+        {
+            "id": 9104,
+            "institution": "Aile ve Sosyal Hizmetler Bakanlığı",
+            "title": "EKPSS Engelli Memur Yerleştirmesi (Taban 75 Puan)",
+            "position": "Memur — EKPSS En Az 75 Puan",
+            "city": "Türkiye Geneli",
+            "application_end_date": "2026-12-28",
+            "req_v2": {
+                "track": "EKPSS",
+                "confidence": "high",
+                "pdf_verified": True,
+                "education_allowed": ["lisans"],
+                "score_by_edu": {"lisans": {"score_type": "EKPSS", "min_score": 75, "is_kpss_free": False}},
+                "dept_by_edu": {"lisans": ["4001"]},
+                "certs_required": [],
+                "yds": {"required": False, "min_level": None, "min_score": None},
+                "age_rule": {"max_age": None, "min_age": None},
+                "is_nationwide": True,
+            },
+        },
+        {
+            "id": 9105,
+            "institution": "Gazi Üniversitesi Rektörlüğü",
+            "title": "Öğretim Üyesi ve Araştırma Görevlisi Alımı",
+            "position": "Araştırma Görevlisi",
+            "city": "Türkiye Geneli / İlanda Belirtilen İller",
+            "application_end_date": "2026-12-28",
+        },
+        {
+            "id": 9106,
+            "institution": "Zeytinburnu Belediye Başkanlığı",
+            "title": "Büro Personeli Alımı (4001)",
+            "position": "Büro Personeli (KPSS P3 En Az 70)",
+            "city": "Türkiye Geneli / İlanda Belirtilen İller",
+            "application_end_date": "2026-12-28",
+        },
+        {
+            "id": 9107,
+            "institution": "Hazine ve Maliye Bakanlığı",
+            "title": "Stajyer Muhasebat Kontrolörü Giriş Sınavı (KPSS P48 En Az 80)",
+            "position": "Stajyer Muhasebat Kontrolörü",
+            "city": "Ankara",
+            "application_end_date": "2026-12-28",
+            "req_v2": {
+                "track": "KPSS_A_KARIYER",
+                "confidence": "high",
+                "pdf_verified": True,
+                "education_allowed": ["lisans"],
+                "score_by_edu": {"lisans": {"score_type": "KPSS_A", "min_score": 80, "is_kpss_free": False}},
+                "dept_by_edu": {"lisans": ["4421"]},
+                "certs_required": [],
+                "yds": {"required": False, "min_level": None, "min_score": None},
+                "age_rule": {"max_age": 35, "min_age": None},
+                "is_nationwide": True,
+            },
+        },
+    ]
+
+    cases = [
+        ("Pilot_NoLicense", {"education_level": "lisans", "graduation_status": "mezun", "department_text": "İşletme", "kpss_scores": {"P3": 85.0}, "kpss_exam_date": "2026-09-06", "open_to_askeri": True}),
+        ("Pilot_WithLicense", {"education_level": "lisans", "graduation_status": "mezun", "department_text": "İşletme", "kpss_scores": {"P3": 85.0}, "kpss_exam_date": "2026-09-06", "certificates_text": "SHGM CPL Pilot Lisansı", "open_to_askeri": True}),
+        ("Mil_Tecilli", {"education_level": "ortaogretim", "graduation_status": "mezun", "kpss_scores": {"P94": 70.0}, "kpss_exam_date": "2026-10-25", "gender": "erkek", "military_status": "tecilli", "open_to_askeri": True}),
+        ("Mil_Completed", {"education_level": "ortaogretim", "graduation_status": "mezun", "kpss_scores": {"P94": 70.0}, "kpss_exam_date": "2026-10-25", "gender": "erkek", "military_status": "yapildi", "open_to_askeri": True}),
+        ("Ilkogretim_Kura", {"education_level": "ilkogretim", "graduation_status": "mezun", "open_to_iskur": True}),
+        ("EKPSS_4Y_Valid", {"education_level": "lisans", "graduation_status": "mezun", "disability_status": "var", "ekpss_score": 80.0, "ekpss_exam_date": "2024-04-28"}),
+        ("EKPSS_4Y_Expired", {"education_level": "lisans", "graduation_status": "mezun", "disability_status": "var", "ekpss_score": 80.0, "ekpss_exam_date": "2021-04-28"}),
+        ("Acad_Disabled", {"education_level": "lisans", "graduation_status": "mezun", "academic_level": "doktora", "open_to_academic": False, "department_text": "İşletme", "kpss_scores": {"P3": 82.0}, "kpss_exam_date": "2026-09-06", "preferred_cities": ["Ankara"], "strict_city_only": True}),
+        ("Acad_LowAles", {"education_level": "lisans", "graduation_status": "mezun", "academic_level": "doktora", "ales_score": 65.0, "open_to_academic": True, "department_text": "İşletme", "kpss_scores": {"P3": 82.0}, "kpss_exam_date": "2026-09-06", "preferred_cities": ["Ankara"], "strict_city_only": True}),
+        ("KpssA_High", {"education_level": "lisans", "graduation_status": "mezun", "department_text": "İktisat", "kpss_scores": {"P3": 70.0}, "kpss_a_score": 84.5, "kpss_exam_date": "2026-09-06", "birth_year": 1998, "open_to_kpss_a": True}),
+        ("KpssA_Low", {"education_level": "lisans", "graduation_status": "mezun", "department_text": "İktisat", "kpss_scores": {"P3": 85.0}, "kpss_a_score": 74.0, "kpss_exam_date": "2026-09-06", "birth_year": 1998, "open_to_kpss_a": True}),
+    ]
+
+    py_out: Dict[str, Any] = {}
+    for cname, prof in cases:
+        res = evaluate_profile_matches(prof, synth_jobs, [], OSYM_CODES, ref_date=REF_DATE)
+        py_out[cname] = {
+            "active_ids": sorted(m["id"] for m in res["active_matches"]),
+            "elim": {e["id"]: (e["blocker_category"], e["primary_blocker"]) for e in res["eliminated_jobs"]},
+            "checks": {m["id"]: [(c["gate"], c["state"], c["label"]) for c in m["checks"]] for m in res["active_matches"]},
+        }
+
+    js_driver = r"""
+const fs = require("fs");
+const engine = require("./website/assets/js/career_engine.js");
+const inp = JSON.parse(fs.readFileSync(0, "utf8"));
+const out = {};
+for (const [cname, prof] of inp.cases) {
+  const res = engine.evaluateAll(prof, inp.jobs, [], inp.osym_codes, { refDate: inp.ref_date });
+  const elim = {};
+  for (const e of res.eliminated_jobs) elim[e.id] = [e.blocker_category, e.primary_blocker];
+  const checks = {};
+  for (const m of res.active_matches) checks[m.id] = (m.checks || []).map(c => [c.gate, c.state, c.label]);
+  out[cname] = {
+    active_ids: res.active_matches.map(m => m.id).sort((a, b) => a - b),
+    elim,
+    checks
+  };
+}
+process.stdout.write(JSON.stringify(out));
+"""
+    proc = subprocess.run(
+        ["node", "-e", js_driver],
+        input=json.dumps({"cases": cases, "jobs": synth_jobs, "osym_codes": OSYM_CODES, "ref_date": str(REF_DATE)}, ensure_ascii=False),
+        text=True, encoding="utf-8", capture_output=True, check=True, cwd=str(ROOT_DIR),
+    )
+    js_out = json.loads(proc.stdout)
+
+    for cname, _ in cases:
+        py_c = py_out[cname]
+        js_c = js_out[cname]
+        assert py_c["active_ids"] == js_c["active_ids"], f"{cname} active_ids mismatch: PY={py_c['active_ids']} vs JS={js_c['active_ids']}"
+        assert {str(k): list(v) for k, v in py_c["elim"].items()} == {str(k): list(v) for k, v in js_c["elim"].items()}, (
+            f"{cname} elim mismatch: PY={py_c['elim']} vs JS={js_c['elim']}"
+        )
+        assert {str(k): [list(x) for x in v] for k, v in py_c["checks"].items()} == {str(k): v for k, v in js_c["checks"].items()}, (
+            f"{cname} checks mismatch"
+        )
+
+    assert 9101 not in py_out["Pilot_NoLicense"]["active_ids"] and py_out["Pilot_NoLicense"]["elim"][9101][0] == "special_license"
+    assert 9101 in py_out["Pilot_WithLicense"]["active_ids"]
+    assert 9102 not in py_out["Mil_Tecilli"]["active_ids"] and py_out["Mil_Tecilli"]["elim"][9102][0] == "military"
+    assert 9102 in py_out["Mil_Completed"]["active_ids"]
+    assert 9103 in py_out["Ilkogretim_Kura"]["active_ids"]
+    assert 9104 in py_out["EKPSS_4Y_Valid"]["active_ids"]
+    assert 9104 not in py_out["EKPSS_4Y_Expired"]["active_ids"] and py_out["EKPSS_4Y_Expired"]["elim"][9104][0] == "kpss_expired"
+    assert 9105 not in py_out["Acad_Disabled"]["active_ids"] and py_out["Acad_Disabled"]["elim"][9105][0] == "track"
+    assert 9105 in py_out["Acad_LowAles"]["active_ids"] and any(c[1] == "WARN" and "ALES" in c[2] for c in py_out["Acad_LowAles"]["checks"][9105])
+    assert 9106 not in py_out["Acad_LowAles"]["active_ids"] and py_out["Acad_LowAles"]["elim"][9106][0] == "city"
+    assert 9107 in py_out["KpssA_High"]["active_ids"] and any(c[1] == "PASS" and "KPSS A" in c[2] for c in py_out["KpssA_High"]["checks"][9107])
+    assert 9107 not in py_out["KpssA_Low"]["active_ids"] and py_out["KpssA_Low"]["elim"][9107][0] == "kpss_score"
+    print("✅ P0+P1 Yeni Kural Parite Süiti (%100 Python <-> Node.js bit-exact) BAŞARILI!")
+
+
 if __name__ == "__main__":
     test_unit_domain_rules()
     test_full_parity_and_invariants()
     test_v4_zero_hallucination_and_coaching_parity()
+    test_p0_p1_rules_parity()

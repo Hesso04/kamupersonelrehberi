@@ -828,6 +828,7 @@
               <div class="robot-field">
                 <label for="prof-edu">Öğrenim Düzeyi</label>
                 <select id="prof-edu" class="robot-select" onchange="onProfileEduChange()">
+                  <option value="ilkogretim">İlköğretim / Ortaokul (İŞKUR Kura)</option>
                   <option value="ortaogretim">Ortaöğretim (Lise)</option>
                   <option value="onlisans">Ön Lisans</option>
                   <option value="lisans">Lisans</option>
@@ -887,14 +888,32 @@
                 <input type="number" step="0.01" min="40" max="100" id="prof-kpss-p94" class="robot-input" placeholder="Örn: 75.00">
               </div>
             </div>
-            <div class="profile-edit-grid" style="margin-top:8px;">
+            <div class="profile-edit-grid-3" style="margin-top:8px;">
               <div class="robot-field">
-                <label for="prof-kpss-date">KPSS Sınav Tarihi (2 Yıllık Geçerlilik)</label>
+                <label for="prof-kpss-date">KPSS Sınav Tarihi (2 Yıl)</label>
                 <input type="date" id="prof-kpss-date" class="robot-input">
+              </div>
+              <div class="robot-field">
+                <label for="prof-kpss-a">KPSS A Alan Puanı (Opsiyonel)</label>
+                <input type="number" step="0.01" min="40" max="100" id="prof-kpss-a" class="robot-input" placeholder="Örn: 80.50">
               </div>
               <div class="robot-field">
                 <label for="prof-yds">YDS / YÖKDİL Puanı (0–100)</label>
                 <input type="number" step="0.5" min="0" max="100" id="prof-yds" class="robot-input" placeholder="Boş bırakılabilir">
+              </div>
+            </div>
+            <div class="profile-edit-grid-3" style="margin-top:8px;">
+              <div class="robot-field">
+                <label for="prof-ales">ALES Puanı (Akademik)</label>
+                <input type="number" step="0.01" min="50" max="100" id="prof-ales" class="robot-input" placeholder="Örn: 75.00">
+              </div>
+              <div class="robot-field">
+                <label for="prof-ekpss-score">EKPSS Puanı (Engelli)</label>
+                <input type="number" step="0.01" min="40" max="100" id="prof-ekpss-score" class="robot-input" placeholder="Örn: 78.00">
+              </div>
+              <div class="robot-field">
+                <label for="prof-ekpss-date">EKPSS Sınav Tarihi (4 Yıl)</label>
+                <input type="date" id="prof-ekpss-date" class="robot-input">
               </div>
             </div>
           </div>
@@ -957,6 +976,7 @@
               <label class="checkbox-row"><input type="checkbox" id="prof-open-4b"> <span>4/B Sözleşmeli personel alımları dahil</span></label>
               <label class="checkbox-row"><input type="checkbox" id="prof-open-iskur"> <span>İŞKUR Sürekli İşçi / KPSS'siz Kura alımları dahil</span></label>
               <label class="checkbox-row"><input type="checkbox" id="prof-open-askeri"> <span>Askeri / Emniyet / Jandarma (TSK-MSB-EGM) alımları dahil</span></label>
+              <label class="checkbox-row"><input type="checkbox" id="prof-open-academic"> <span>Akademik kadro (Üniversite / YÖK) alımları dahil</span></label>
             </div>
             <div class="profile-notif-box" id="profile-notif-section">
               <div class="notif-optin-head-row">

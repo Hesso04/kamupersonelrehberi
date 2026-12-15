@@ -451,6 +451,32 @@
     "adnan menderes": "aydin",
     "gaziosmanpasa universitesi": "tokat",
     "bozok universitesi": "yozgat",
+    "yuksek ihtisas": "ankara",
+    "yuksekogretim kalite": "ankara",
+    yokak: "ankara",
+    "istinye universitesi": "istanbul",
+    "biruni universitesi": "istanbul",
+    "ibn haldun": "istanbul",
+    "topkapi universitesi": "istanbul",
+    zeytinburnu: "istanbul",
+    karabaglar: "izmir",
+    bergama: "izmir",
+    karatay: "konya",
+    alanya: "antalya",
+    akseki: "antalya",
+    gundogmus: "antalya",
+    "kapadokya universitesi": "nevsehir",
+    safranbolu: "karabuk",
+    gerede: "bolu",
+    mudurnu: "bolu",
+    bozkoy: "nigde",
+    mucur: "kirsehir",
+    ula: "mugla",
+    tanoba: "tokat",
+    "ipekyolu kalkinma": "gaziantep",
+    "dicle kalkinma": "mardin",
+    "zafer kalkinma": "kutahya",
+    "kuzey anadolu kalkinma": "kastamonu",
     "hitit universitesi": "corum",
     "ahi evran": "kirsehir",
     "mehmet akif ersoy": "burdur",
@@ -832,7 +858,7 @@
     return matched;
   }
 
-  function evaluateKpssValidity(examDateStr, refDate) {
+  function evaluateKpssValidity(examDateStr, refDate, maxDays) {
     if (!examDateStr) {
       return { status: "none", is_valid: false, days_left: null, expires_on: null, label: "KPSS Sınav Tarihi Girilmedi" };
     }
@@ -841,7 +867,8 @@
       return { status: "none", is_valid: false, days_left: null, expires_on: null, label: "Geçersiz Tarih Formatı" };
     }
     var today = todayTsiUtc(refDate);
-    var expMs = parsed.ms + 730 * 86400000;
+    var ttlDays = maxDays || 730;
+    var expMs = parsed.ms + ttlDays * 86400000;
     var expDt = new Date(expMs);
     var expY = expDt.getUTCFullYear();
     var expMo = expDt.getUTCMonth() + 1;
@@ -871,6 +898,7 @@
 
     var examDate = String(profile.kpss_exam_date || "").trim() || null;
     var val = evaluateKpssValidity(examDate, refDate);
+    var refIso = todayTsiUtc(refDate).iso;
 
     if (userScore === null) {
       return {
@@ -883,6 +911,7 @@
         exam_date: examDate,
         days_left: val.days_left,
         expires_on: val.expires_on,
+        ref_date: refIso,
         label: "KPSS Puanı Girilmedi",
         warning: null
       };
@@ -899,6 +928,7 @@
         exam_date: null,
         days_left: null,
         expires_on: null,
+        ref_date: refIso,
         label: expectedScoreType + ": " + userScore.toFixed(2) + " (Sınav tarihi girilmedi — geçerli varsayıldı)",
         warning: "KPSS sınav tarihi girilmediği için puanınız geçerli varsayıldı; kesin 2 yıl kontrolü için sınav tarihini girin."
       };
@@ -915,6 +945,7 @@
         exam_date: examDate,
         days_left: val.days_left,
         expires_on: val.expires_on,
+        ref_date: refIso,
         label: val.label,
         warning: "KPSS puanınızın 2 yıllık yasal geçerlilik süresi dolmuştur."
       };
@@ -931,6 +962,7 @@
         exam_date: examDate,
         days_left: val.days_left,
         expires_on: val.expires_on,
+        ref_date: refIso,
         label: val.label,
         warning: "KPSS puanınızın geçerliliği " + val.days_left + " gün içinde doluyor."
       };
@@ -946,9 +978,55 @@
       exam_date: examDate,
       days_left: val.days_left,
       expires_on: val.expires_on,
+      ref_date: refIso,
       label: val.label,
       warning: null
     };
+  }
+
+  function computeEkpssStatus(profile, refDate) {
+    var rawS = profile.ekpss_score;
+    if (rawS === undefined || rawS === null || rawS === "" || rawS === 0 || rawS === "0") {
+      rawS = profile.kpss_scores ? profile.kpss_scores.EKPSS : null;
+    }
+    var uScore = null;
+    if (rawS !== undefined && rawS !== null && rawS !== "" && rawS !== 0 && rawS !== "0") {
+      var fv = parseFloat(String(rawS).replace(",", ".").trim());
+      if (!isNaN(fv) && fv > 0) uScore = round2(fv);
+    }
+    if (uScore === null) return null;
+    var exDate = String(profile.ekpss_exam_date || "").trim() || null;
+    var val = evaluateKpssValidity(exDate, refDate, 1461);
+    var code = "VALID";
+    if (!exDate || val.status === "none") code = "ASSUMED_VALID_NO_DATE";
+    else if (val.status === "expired") code = "EXPIRED";
+    else if (val.status === "expiring_soon") code = "EXPIRING_SOON";
+    return {
+      code: code,
+      user_score: uScore,
+      score_type: "EKPSS",
+      days_left: val.days_left,
+      expires_on: val.expires_on,
+      label: val.label
+    };
+  }
+
+  function getKpssAScore(profile) {
+    var rawA = profile.kpss_a_score;
+    if (rawA === undefined || rawA === null || rawA === "" || rawA === 0 || rawA === "0") {
+      rawA = profile.kpss_scores ? profile.kpss_scores.KPSS_A : null;
+    }
+    var v = parseOptionalFloat(rawA);
+    return (v !== null && v > 0) ? round2(v) : null;
+  }
+
+  function hasPilotLicense(profile) {
+    var certTxt = normalizeTr(profile.certificates_text || "");
+    var codesTxt = (profile.cert_osym_codes || []).map(function (x) { return String(x).toLowerCase(); }).join(" ");
+    var blob = certTxt + " " + codesTxt;
+    return ["pilot", "cpl", "atpl", "ppl", "shgm", "ucus lisans", "ucak pilot", "helikopter pilot"].some(function (k) {
+      return blob.indexOf(k) !== -1;
+    });
   }
 
   function scrubOrgNoiseForDept(textNorm) {
@@ -984,8 +1062,9 @@
 
   function extractCitiesFromTexts(cityField, instText, titleText) {
     var combined = normalizeTr((cityField || "") + " " + (instText || "") + " " + (titleText || ""));
-    var nwMarkers = ["turkiye geneli", "81 il", "tasra teskilati", "ilanda belirtilen iller", "tum iller", "anadolu illeri"];
-    var isNationwide = nwMarkers.some(function (k) { return combined.indexOf(k) !== -1; });
+    var nwCore = normalizeTr((instText || "") + " " + (titleText || ""));
+    var nwMarkers = ["turkiye geneli", "81 il", "tasra teskilati", "tum iller", "anadolu illeri"];
+    var isNationwide = nwMarkers.some(function (k) { return nwCore.indexOf(k) !== -1; });
     var found = [];
 
     Object.keys(CITY_ALIASES).forEach(function (alias) {
@@ -1535,6 +1614,13 @@
     }
 
     var isPilot = hasAny(titleAndRole, ["sozlesmeli pilot", "pilot (ucak)", "pilot (helikopter)"]);
+    var requiresMilitaryCompleted = hasAny(roleText, [
+      "askerligini yapmis veya muaf",
+      "askerlik hizmetini yapmis veya muaf",
+      "fiilen askerlik hizmetini tamamlamis",
+      "askerligini fiilen yapmis",
+      "askerligini tamamlamis olmak"
+    ]);
     var employmentRegime = resolveEmploymentRegime(track, is4b, instNorm);
     var applicationChannel = resolveApplicationChannel(track, isTusDus, sourceNameNorm, sourceUrlNorm, instNorm, roleText);
     var specialConditions = extractSpecialConditions(track, roleText, hasInterview);
@@ -1547,6 +1633,7 @@
       is_non_recruitment: isNonRecruitment,
       is_tus_dus: isTusDus,
       is_pilot: isPilot,
+      requires_military_completed: requiresMilitaryCompleted,
       employment_regime: employmentRegime,
       application_channel: applicationChannel,
       special_conditions: specialConditions,
@@ -2028,24 +2115,51 @@
         hardFails.push(["department", "Sıra " + sira + " (" + unvan + " — " + reqEduLbl2 + "): " + deptRes.detail]);
       }
 
-      // 3. KPSS puanı & puan türü
+      // 3. KPSS / EKPSS / KPSS-A puanı & puan türü
       var rowIsKpssFree = (track === "ISKUR_4D_KURA") || (rowSt === "KPSS_SIZ" || rowSt === "ALES" || rowSt === "ALES_YOK" || rowSt === "TUS_DUS");
       var rowIsOzelNoKpss = (track === "OZEL_SINAV") || (rowSt === "OZEL" && rowMinKpss === null);
       var rowScoreDelta = null;
       if (!rowIsKpssFree && !rowIsOzelNoKpss) {
-        var uScore = ctx.kpssStatus.user_score;
-        var kCode = ctx.kpssStatus.code;
-        if (kCode === "EXPIRED") {
-          hardFails.push(["kpss_expired", "KPSS puanınızın 2 yıllık geçerlilik süresi dolmuştur"]);
-        } else if (kCode === "MISSING" || uScore === null) {
-          var stLbl = (["P3", "P93", "P94", "KPSS_A", "EKPSS"].indexOf(rowSt) !== -1) ? rowSt : (EDU_TO_SCORE_TYPE[ctx.effEdu] || "P3");
-          hardFails.push(["kpss_score", "Sıra " + sira + " (" + unvan + ") için geçerli " + stLbl + " KPSS puanı girilmemiş"]);
-        } else if ((rowSt === "P3" || rowSt === "P93" || rowSt === "P94") && rowSt !== ctx.kpssStatus.score_type) {
-          hardFails.push(["kpss_score", "Sıra " + sira + " (" + unvan + ") " + rowSt + " puanı istiyor; profiliniz " + ctx.kpssStatus.score_type]);
-        } else if (rowMinKpss !== null) {
-          rowScoreDelta = round2(uScore - rowMinKpss);
-          if (uScore < rowMinKpss) {
-            hardFails.push(["kpss_score", "Sıra " + sira + " (" + unvan + ") için KPSS puanınız (" + uScore.toFixed(2) + ") yasal barajın (" + rowMinKpss.toFixed(0) + ") altında"]);
+        var isEkpssRow = (track === "EKPSS") || (rowSt === "EKPSS");
+        var isKpssARow = (track === "KPSS_A_KARIYER") || (rowSt === "KPSS_A");
+        var ekpssSt = isEkpssRow ? computeEkpssStatus(ctx.profile, ctx.kpssStatus.ref_date) : null;
+        var kpssANum = isKpssARow ? getKpssAScore(ctx.profile) : null;
+
+        if (ekpssSt !== null) {
+          var uScoreE = ekpssSt.user_score;
+          if (ekpssSt.code === "EXPIRED") {
+            hardFails.push(["kpss_expired", "EKPSS puanınızın 4 yıllık geçerlilik süresi dolmuştur"]);
+          } else if (rowMinKpss !== null) {
+            rowScoreDelta = round2(uScoreE - rowMinKpss);
+            if (uScoreE < rowMinKpss) {
+              hardFails.push(["kpss_score", "Sıra " + sira + " (" + unvan + ") için EKPSS puanınız (" + uScoreE.toFixed(2) + ") taban (" + rowMinKpss.toFixed(0) + ") altında"]);
+            }
+          }
+        } else if (isKpssARow && kpssANum !== null) {
+          var uScoreA = kpssANum;
+          if (ctx.kpssStatus.code === "EXPIRED") {
+            hardFails.push(["kpss_expired", "KPSS puanınızın 2 yıllık geçerlilik süresi dolmuştur"]);
+          } else if (rowMinKpss !== null) {
+            rowScoreDelta = round2(uScoreA - rowMinKpss);
+            if (uScoreA < rowMinKpss) {
+              hardFails.push(["kpss_score", "Sıra " + sira + " (" + unvan + ") için KPSS A alan puanınız (" + uScoreA.toFixed(2) + ") barajın (" + rowMinKpss.toFixed(0) + ") altında"]);
+            }
+          }
+        } else {
+          var uScore = ctx.kpssStatus.user_score;
+          var kCode = ctx.kpssStatus.code;
+          if (kCode === "EXPIRED") {
+            hardFails.push(["kpss_expired", "KPSS puanınızın 2 yıllık geçerlilik süresi dolmuştur"]);
+          } else if (kCode === "MISSING" || uScore === null) {
+            var stLbl = (["P3", "P93", "P94", "KPSS_A", "EKPSS"].indexOf(rowSt) !== -1) ? rowSt : (EDU_TO_SCORE_TYPE[ctx.effEdu] || "P3");
+            hardFails.push(["kpss_score", "Sıra " + sira + " (" + unvan + ") için geçerli " + stLbl + " KPSS puanı girilmemiş"]);
+          } else if ((rowSt === "P3" || rowSt === "P93" || rowSt === "P94") && rowSt !== ctx.kpssStatus.score_type) {
+            hardFails.push(["kpss_score", "Sıra " + sira + " (" + unvan + ") " + rowSt + " puanı istiyor; profiliniz " + ctx.kpssStatus.score_type]);
+          } else if (rowMinKpss !== null) {
+            rowScoreDelta = round2(uScore - rowMinKpss);
+            if (uScore < rowMinKpss) {
+              hardFails.push(["kpss_score", "Sıra " + sira + " (" + unvan + ") için KPSS puanınız (" + uScore.toFixed(2) + ") yasal barajın (" + rowMinKpss.toFixed(0) + ") altında"]);
+            }
           }
         }
       }
@@ -2603,9 +2717,16 @@
         } else {
           addFail("G2", "Sınav Kulvarı", "TUS/DUS ilanı yalnızca Tıp veya Diş Hekimliği mezunlarına açıktır", "track");
         }
+      } else if (profile.open_to_academic === false) {
+        addFail("G2", "Sınav Kulvarı", "Profil ayarlarınızda akademik kadro ilanları kapalı", "track");
       } else {
         if (hasAcadProfile) {
-          addPass("G2", "Sınav Kulvarı", "YÖK akademik kadro profilinizle uyumlu");
+          var alesNum = parseOptionalFloat(profile.ales_score);
+          if (alesNum !== null && alesNum < 70) {
+            addWarn("G2", "ALES Puanı", "ALES puanınız (" + alesNum.toFixed(1) + ") çoğu akademik ilan barajının (70) altında");
+          } else {
+            addPass("G2", "Sınav Kulvarı", "YÖK akademik kadro profilinizle uyumlu");
+          }
         } else {
           addFail("G2", "Sınav Kulvarı", "Akademik kadro (YÖK/ALES) — lisansüstü/akademik profil gerektirir", "track");
         }
@@ -2620,7 +2741,11 @@
       if (profile.open_to_askeri === false) {
         addFail("G2", "Sınav Kulvarı", "Profil ayarlarınızda askeri/emniyet temin ilanları kapalı", "track");
       } else if (reqV2.is_pilot) {
-        addWarn("G2", "Sınav Kulvarı", "Sözleşmeli Pilot temini — SHGM uçuş/pilot lisansı ve özel sağlık şartı aranır");
+        if (hasPilotLicense(profile)) {
+          addPass("G2", "Sınav Kulvarı", "Sözleşmeli Pilot uçuş lisansı profilinizde belirtilmiştir");
+        } else {
+          addFail("G2", "Sınav Kulvarı", "Sözleşmeli Pilot ilanı — geçerli SHGM uçuş/pilot lisansı (CPL/ATPL) gerektirir", "special_license");
+        }
       } else {
         addPass("G2", "Sınav Kulvarı", "Askeri / Emniyet personel temin kulvarı");
       }
@@ -2669,6 +2794,14 @@
       if (!isNationwide && !cityMatched) {
         addFail("G2", "Şehir Tercihi", "Yalnızca seçili iller filtresi aktif (ilan ili: " + opts.recCityDisplay + ")", "city");
       }
+    }
+    if (
+      opts.isActiveJob &&
+      reqV2.requires_military_completed &&
+      opts.userGender === "erkek" &&
+      normalizeTr(profile.military_status || "") === "tecilli"
+    ) {
+      addFail("G6", "Askerlik Şartı", "İlan fiilen askerlik hizmetini tamamlamış veya muaf olma şartı arıyor (profiliniz: tecilli)", "military");
     }
 
     // v4.0 PDF Kadro Satırı (req_v2.positions[]) Değerlendiricisi
@@ -2767,54 +2900,94 @@
       addPass("G5", "KPSS Şartı", "KPSS B puanı gerektirmez (Kura / Doğrudan / Özel Sınav)");
       reasons.push("KPSS puanı gerektirmez (KPSS'siz / Kura / Doğrudan)");
     } else {
-      var uScore = kpssStatus.user_score;
-      var kCode = kpssStatus.code;
+      var isEkpssTrack = (track === "EKPSS") || (recScoreType === "EKPSS");
       var isKpssATrack = track === "KPSS_A_KARIYER" || recScoreType === "KPSS_A";
-      if (kCode === "EXPIRED") {
-        addFail("G5", "KPSS Geçerliliği", "KPSS puanınızın 2 yıllık geçerlilik süresi dolmuştur", "kpss_expired");
-      } else if (kCode === "MISSING" || uScore === null) {
-        addFail("G5", "KPSS Puanı", "Geçerli " + recScoreType + " KPSS puanı girilmemiş", "kpss_score");
-      } else if ((recScoreType === "P3" || recScoreType === "P93" || recScoreType === "P94") && recScoreType !== kpssStatus.score_type) {
-        addFail("G5", "KPSS Puan Türü", "İlan " + recScoreType + " puanı istiyor; profiliniz " + kpssStatus.score_type, "kpss_score");
-      } else {
-        if (recMinScore !== undefined && recMinScore !== null && Number(recMinScore) > 0) {
-          var minF = Number(recMinScore);
-          scoreDelta = round2(uScore - minF);
-          if (opts.isActiveJob) {
-            if (uScore < minF) {
-              addFail("G5", "KPSS Barajı", "KPSS puanınız (" + uScore.toFixed(2) + ") yasal barajın (" + minF.toFixed(0) + ") altında", "kpss_score");
-            } else if (isKpssATrack) {
-              addWarn("G5", "KPSS A Puan Türü", "İlan KPSS A (P4/P14/P48 vb.) + kurum sınavı ister; P3 puanınız (" + uScore.toFixed(2) + ") ön referans alınmıştır");
-              reasons.push("KPSS A kariyer sınavı (P3 ön referans: +" + scoreDelta.toFixed(2) + ")");
-            } else if (kCode === "EXPIRING_SOON" || kCode === "ASSUMED_VALID_NO_DATE") {
-              addWarn("G5", "KPSS Barajı", "Barajı geçiyorsunuz (+" + scoreDelta.toFixed(2) + "); " + kpssStatus.label);
-              reasons.push("KPSS puanınız yasal barajın +" + scoreDelta.toFixed(2) + " puan üzerinde");
-            } else {
-              addPass("G5", "KPSS Barajı", "KPSS puanınız yasal barajın +" + scoreDelta.toFixed(2) + " puan üzerinde");
-              reasons.push("KPSS puanınız yasal barajın +" + scoreDelta.toFixed(2) + " puan üzerinde");
-            }
+      var ekpssSt = isEkpssTrack ? computeEkpssStatus(profile, kpssStatus.ref_date) : null;
+      var kpssANum = isKpssATrack ? getKpssAScore(profile) : null;
+
+      if (ekpssSt !== null) {
+        var uScoreE = ekpssSt.user_score;
+        if (ekpssSt.code === "EXPIRED") {
+          addFail("G5", "EKPSS Geçerliliği", "EKPSS puanınızın 4 yıllık geçerlilik süresi dolmuştur", "kpss_expired");
+        } else if (recMinScore !== undefined && recMinScore !== null && Number(recMinScore) > 0) {
+          var minFE = Number(recMinScore);
+          scoreDelta = round2(uScoreE - minFE);
+          if (uScoreE < minFE) {
+            addFail("G5", "EKPSS Barajı", "EKPSS puanınız (" + uScoreE.toFixed(2) + ") tabanın (" + minFE.toFixed(0) + ") altında", "kpss_score");
           } else {
-            if (scoreDelta < SCORING_WEIGHTS_V2.historical_warn_floor) {
-              addFail("G5", "Geçmiş Taban Puan", "Puanınız geçmiş tabanın (" + minF.toFixed(2) + ") " + Math.abs(scoreDelta).toFixed(2) + " puan altında", "kpss_score");
-            } else if (scoreDelta < 0) {
-              addWarn("G5", "Geçmiş Taban Puan", "Puanınız geçmiş tabana çok yakın (" + scoreDelta.toFixed(2) + " puan fark)");
-              reasons.push("KPSS puanınız geçmiş tabana çok yakın (" + scoreDelta.toFixed(2) + " puan fark)");
-            } else {
-              addPass("G5", "Geçmiş Taban Puan", "KPSS puanınız geçmiş tabanın +" + scoreDelta.toFixed(2) + " puan üzerinde");
-              reasons.push("KPSS puanınız geçmiş tabanın +" + scoreDelta.toFixed(2) + " puan üzerinde");
-            }
+            addPass("G5", "EKPSS Puanı", "EKPSS puanınız tabanın +" + scoreDelta.toFixed(2) + " puan üzerinde");
+            reasons.push("EKPSS puanı tabanın +" + scoreDelta.toFixed(2) + " puan üzerinde");
           }
         } else {
-          if (isKpssATrack) {
-            addWarn("G5", "KPSS A Puan Türü", "İlan KPSS A puan türü + kurum sınavı ister; P3 puanınız (" + uScore.toFixed(2) + ") ön referans alınmıştır");
-          } else if (kCode === "ASSUMED_VALID_NO_DATE") {
-            addWarn("G5", "KPSS Puanı", "Geçerli varsayılan " + recScoreType + ": " + uScore.toFixed(2) + " (sınav tarihi eksik)");
-          } else if (kCode === "EXPIRING_SOON") {
-            addWarn("G5", "KPSS Puanı", "Süresi yakında dolacak " + recScoreType + ": " + uScore.toFixed(2));
+          addPass("G5", "EKPSS Puanı", "Geçerli EKPSS (4 yıl): " + uScoreE.toFixed(2) + " puan mevcut");
+          reasons.push("Geçerli EKPSS (4 yıl): " + uScoreE.toFixed(2) + " puan mevcut");
+        }
+      } else if (isKpssATrack && kpssANum !== null) {
+        var uScoreA = kpssANum;
+        if (kpssStatus.code === "EXPIRED") {
+          addFail("G5", "KPSS Geçerliliği", "KPSS puanınızın 2 yıllık geçerlilik süresi dolmuştur", "kpss_expired");
+        } else if (recMinScore !== undefined && recMinScore !== null && Number(recMinScore) > 0) {
+          var minFA = Number(recMinScore);
+          scoreDelta = round2(uScoreA - minFA);
+          if (uScoreA < minFA) {
+            addFail("G5", "KPSS A Barajı", "KPSS A alan puanınız (" + uScoreA.toFixed(2) + ") yasal barajın (" + minFA.toFixed(0) + ") altında", "kpss_score");
           } else {
-            addPass("G5", "KPSS Puanı", "Geçerli " + recScoreType + ": " + uScore.toFixed(2) + " puan mevcut");
+            addPass("G5", "KPSS A Alan Puanı", "KPSS A alan puanınız barajın +" + scoreDelta.toFixed(2) + " puan üzerinde");
+            reasons.push("KPSS A alan puanı barajın +" + scoreDelta.toFixed(2) + " puan üzerinde");
           }
-          reasons.push("Geçerli " + recScoreType + ": " + uScore.toFixed(2) + " puan mevcut");
+        } else {
+          addPass("G5", "KPSS A Alan Puanı", "Geçerli KPSS A alan puanı: " + uScoreA.toFixed(2));
+          reasons.push("Geçerli KPSS A alan puanı: " + uScoreA.toFixed(2));
+        }
+      } else {
+        var uScore = kpssStatus.user_score;
+        var kCode = kpssStatus.code;
+        if (kCode === "EXPIRED") {
+          addFail("G5", "KPSS Geçerliliği", "KPSS puanınızın 2 yıllık geçerlilik süresi dolmuştur", "kpss_expired");
+        } else if (kCode === "MISSING" || uScore === null) {
+          addFail("G5", "KPSS Puanı", "Geçerli " + recScoreType + " KPSS puanı girilmemiş", "kpss_score");
+        } else if ((recScoreType === "P3" || recScoreType === "P93" || recScoreType === "P94") && recScoreType !== kpssStatus.score_type) {
+          addFail("G5", "KPSS Puan Türü", "İlan " + recScoreType + " puanı istiyor; profiliniz " + kpssStatus.score_type, "kpss_score");
+        } else {
+          if (recMinScore !== undefined && recMinScore !== null && Number(recMinScore) > 0) {
+            var minF = Number(recMinScore);
+            scoreDelta = round2(uScore - minF);
+            if (opts.isActiveJob) {
+              if (uScore < minF) {
+                addFail("G5", "KPSS Barajı", "KPSS puanınız (" + uScore.toFixed(2) + ") yasal barajın (" + minF.toFixed(0) + ") altında", "kpss_score");
+              } else if (isKpssATrack) {
+                addWarn("G5", "KPSS A Puan Türü", "İlan KPSS A (P4/P14/P48 vb.) + kurum sınavı ister; P3 puanınız (" + uScore.toFixed(2) + ") ön referans alınmıştır");
+                reasons.push("KPSS A kariyer sınavı (P3 ön referans: +" + scoreDelta.toFixed(2) + ")");
+              } else if (kCode === "EXPIRING_SOON" || kCode === "ASSUMED_VALID_NO_DATE") {
+                addWarn("G5", "KPSS Barajı", "Barajı geçiyorsunuz (+" + scoreDelta.toFixed(2) + "); " + kpssStatus.label);
+                reasons.push("KPSS puanınız yasal barajın +" + scoreDelta.toFixed(2) + " puan üzerinde");
+              } else {
+                addPass("G5", "KPSS Barajı", "KPSS puanınız yasal barajın +" + scoreDelta.toFixed(2) + " puan üzerinde");
+                reasons.push("KPSS puanınız yasal barajın +" + scoreDelta.toFixed(2) + " puan üzerinde");
+              }
+            } else {
+              if (scoreDelta < SCORING_WEIGHTS_V2.historical_warn_floor) {
+                addFail("G5", "Geçmiş Taban Puan", "Puanınız geçmiş tabanın (" + minF.toFixed(2) + ") " + Math.abs(scoreDelta).toFixed(2) + " puan altında", "kpss_score");
+              } else if (scoreDelta < 0) {
+                addWarn("G5", "Geçmiş Taban Puan", "Puanınız geçmiş tabana çok yakın (" + scoreDelta.toFixed(2) + " puan fark)");
+                reasons.push("KPSS puanınız geçmiş tabana çok yakın (" + scoreDelta.toFixed(2) + " puan fark)");
+              } else {
+                addPass("G5", "Geçmiş Taban Puan", "KPSS puanınız geçmiş tabanın +" + scoreDelta.toFixed(2) + " puan üzerinde");
+                reasons.push("KPSS puanınız geçmiş tabanın +" + scoreDelta.toFixed(2) + " puan üzerinde");
+              }
+            }
+          } else {
+            if (isKpssATrack) {
+              addWarn("G5", "KPSS A Puan Türü", "İlan KPSS A puan türü + kurum sınavı ister; P3 puanınız (" + uScore.toFixed(2) + ") ön referans alınmıştır");
+            } else if (kCode === "ASSUMED_VALID_NO_DATE") {
+              addWarn("G5", "KPSS Puanı", "Geçerli varsayılan " + recScoreType + ": " + uScore.toFixed(2) + " (sınav tarihi eksik)");
+            } else if (kCode === "EXPIRING_SOON") {
+              addWarn("G5", "KPSS Puanı", "Süresi yakında dolacak " + recScoreType + ": " + uScore.toFixed(2));
+            } else {
+              addPass("G5", "KPSS Puanı", "Geçerli " + recScoreType + ": " + uScore.toFixed(2) + " puan mevcut");
+            }
+            reasons.push("Geçerli " + recScoreType + ": " + uScore.toFixed(2) + " puan mevcut");
+          }
         }
       }
     }
@@ -3675,6 +3848,7 @@
         source_name: job.source_name || "",
         has_pdf: Boolean(job.has_pdf),
         pdf_url: job.pdf_url || null,
+        detail_url: job.detail_url || null,
         source_url: job.source_url,
         track: reqV2.track,
         institution_sector: reqV2.institution_sector,

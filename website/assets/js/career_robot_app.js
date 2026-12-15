@@ -306,6 +306,10 @@
       dept_osym_codes: ["4001"],
       kpss_scores: { P3: null, P93: null, P94: null },
       kpss_exam_date: "",
+      kpss_a_score: null,
+      ekpss_score: null,
+      ekpss_exam_date: "",
+      ales_score: null,
       yds_score: null,
       certificates_text: "",
       cert_osym_codes: [],
@@ -322,6 +326,7 @@
       open_to_4b: true,
       open_to_iskur: true,
       open_to_askeri: true,
+      open_to_academic: true,
       telegram_chat_id: "",
       notif_high: true,
       notif_weekly: true,
@@ -1483,8 +1488,8 @@
         p.department_text = g("wiz-dept-inp").value.trim();
         if (root.KPRCareerEngine) {
           const mapped = root.KPRCareerEngine.mapTextToOsymCodes(p.department_text, p.education_level, "mezuniyet", STATE.osymCodes);
-          const gen = p.education_level === "lisans" ? "4001" : (p.education_level === "onlisans" ? "3001" : "2001");
-          p.dept_osym_codes = Array.from(new Set([gen].concat(mapped)));
+          const gen = p.education_level === "lisans" ? "4001" : (p.education_level === "onlisans" ? "3001" : (p.education_level === "ortaogretim" ? "2001" : null));
+          p.dept_osym_codes = Array.from(new Set((gen ? [gen] : []).concat(mapped)));
         }
       }
       if (g("wiz-prior-onlisans")) p.has_prior_onlisans = Boolean(g("wiz-prior-onlisans").checked);
@@ -1504,6 +1509,10 @@
       if (g("wiz-kpss-p94")) p.kpss_scores.P94 = parseScore("wiz-kpss-p94");
       if (g("wiz-kpss-date")) p.kpss_exam_date = g("wiz-kpss-date").value || "";
       if (g("wiz-yds-inp")) p.yds_score = parseScore("wiz-yds-inp");
+      if (g("wiz-kpss-a-inp")) p.kpss_a_score = parseScore("wiz-kpss-a-inp");
+      if (g("wiz-ales-inp")) p.ales_score = parseScore("wiz-ales-inp");
+      if (g("wiz-ekpss-inp")) p.ekpss_score = parseScore("wiz-ekpss-inp");
+      if (g("wiz-ekpss-date")) p.ekpss_exam_date = g("wiz-ekpss-date").value || "";
     } else if (STATE.wizStep === 2) {
       if (g("wiz-cert-text")) p.certificates_text = g("wiz-cert-text").value.trim();
       if (g("wiz-6225-transcript")) p.has_6225_transcript_exemption = Boolean(g("wiz-6225-transcript").checked);
@@ -1521,6 +1530,7 @@
       if (g("wiz-open-4b")) p.open_to_4b = Boolean(g("wiz-open-4b").checked);
       if (g("wiz-open-iskur")) p.open_to_iskur = Boolean(g("wiz-open-iskur").checked);
       if (g("wiz-open-askeri")) p.open_to_askeri = Boolean(g("wiz-open-askeri").checked);
+      if (g("wiz-open-academic")) p.open_to_academic = Boolean(g("wiz-open-academic").checked);
 
       const nc = ensureProfileNotificationChannels(p, (STATE.fbUser && STATE.fbUser.email) || "");
       if (g("wiz-nc-email-en")) nc.email_enabled = Boolean(g("wiz-nc-email-en").checked);
@@ -1540,11 +1550,11 @@
   function wizSelectEdu(edu) {
     wizSyncCurrentStepInputs();
     STATE.profile.education_level = edu;
-    const gen = edu === "lisans" ? "4001" : (edu === "onlisans" ? "3001" : "2001");
+    const gen = edu === "lisans" ? "4001" : (edu === "onlisans" ? "3001" : (edu === "ortaogretim" ? "2001" : null));
     const mapped = root.KPRCareerEngine
       ? root.KPRCareerEngine.mapTextToOsymCodes(STATE.profile.department_text, edu, "mezuniyet", STATE.osymCodes)
       : [];
-    STATE.profile.dept_osym_codes = Array.from(new Set([gen].concat(mapped)));
+    STATE.profile.dept_osym_codes = Array.from(new Set((gen ? [gen] : []).concat(mapped)));
     saveLocalProfile();
     renderWizard();
   }
@@ -1648,6 +1658,7 @@
         `<h2 class="wiz-step-title">1. Öğrenim Düzeyin ve Bölümün</h2>` +
         `<p class="wiz-step-desc">ÖSYM nitelik kodlarını (2001/3001/4001 ve özel branş kodlarını) doğru eşleştirmemiz için öğrenim durumunu seç.</p>` +
         `<div class="robot-field"><label>Öğrenim Düzeyi</label><div class="quick-chip-row">` +
+          `<button type="button" class="quick-chip ${p.education_level === "ilkogretim" ? "selected" : ""}" onclick="wizSelectEdu('ilkogretim')">İlköğretim / Ortaokul</button>` +
           `<button type="button" class="quick-chip ${p.education_level === "ortaogretim" ? "selected" : ""}" onclick="wizSelectEdu('ortaogretim')">Ortaöğretim (Lise)</button>` +
           `<button type="button" class="quick-chip ${p.education_level === "onlisans" ? "selected" : ""}" onclick="wizSelectEdu('onlisans')">Ön Lisans (MYO)</button>` +
           `<button type="button" class="quick-chip ${p.education_level === "lisans" ? "selected" : ""}" onclick="wizSelectEdu('lisans')">Lisans (4+ Yıl)</button>` +
@@ -1691,7 +1702,15 @@
         `<div class="profile-edit-grid">` +
           `<div class="robot-field"><label for="wiz-kpss-date">KPSS Sınav Tarihi (2 Yıllık Geçerlilik İçin)</label><input type="date" id="wiz-kpss-date" class="robot-input" value="${escHtml(p.kpss_exam_date)}" oninput="wizSyncCurrentStepInputs()"></div>` +
           `<div class="robot-field"><label for="wiz-yds-inp">YDS / YÖKDİL Puanı (0–100, Opsiyonel)</label><input type="number" step="0.5" min="0" max="100" id="wiz-yds-inp" class="robot-input" value="${p.yds_score ?? ""}" placeholder="Örn: 70" oninput="wizSyncCurrentStepInputs()"></div>` +
-        `</div>`;
+        `</div>` +
+        `<div class="profile-edit-grid-3" style="margin-top:8px;">` +
+          `<div class="robot-field"><label for="wiz-kpss-a-inp">KPSS A Alan Puanı (Opsiyonel)</label><input type="number" step="0.01" min="40" max="100" id="wiz-kpss-a-inp" class="robot-input" value="${p.kpss_a_score ?? ""}" placeholder="Örn: 80.50" oninput="wizSyncCurrentStepInputs()"></div>` +
+          `<div class="robot-field"><label for="wiz-ales-inp">ALES Puanı (Akademik)</label><input type="number" step="0.01" min="50" max="100" id="wiz-ales-inp" class="robot-input" value="${p.ales_score ?? ""}" placeholder="Örn: 75.00" oninput="wizSyncCurrentStepInputs()"></div>` +
+          `<div class="robot-field"><label for="wiz-ekpss-inp">EKPSS Puanı (4 Yıl Geçerli)</label><input type="number" step="0.01" min="40" max="100" id="wiz-ekpss-inp" class="robot-input" value="${p.ekpss_score ?? ""}" placeholder="Örn: 78.00" oninput="wizSyncCurrentStepInputs()"></div>` +
+        `</div>` +
+        (p.disability_status === "var"
+          ? `<div class="robot-field" style="margin-top:8px;"><label for="wiz-ekpss-date">EKPSS Sınav Tarihi (4 Yıllık Geçerlilik İçin)</label><input type="date" id="wiz-ekpss-date" class="robot-input" value="${escHtml(p.ekpss_exam_date)}" oninput="wizSyncCurrentStepInputs()"></div>`
+          : "");
     } else if (STATE.wizStep === 2) {
       const certSet = new Set(p.cert_osym_codes || []);
       body.innerHTML =
@@ -1729,6 +1748,7 @@
           `<label class="checkbox-row"><input type="checkbox" id="wiz-open-4b" ${p.open_to_4b !== false ? "checked" : ""} onchange="wizSyncCurrentStepInputs()"><span><strong>4/B Sözleşmeli Personel</strong> alımlarını dahil et</span></label>` +
           `<label class="checkbox-row"><input type="checkbox" id="wiz-open-iskur" ${p.open_to_iskur !== false ? "checked" : ""} onchange="wizSyncCurrentStepInputs()"><span><strong>İŞKUR Sürekli İşçi / KPSS'siz Kura</strong> ilanlarını dahil et</span></label>` +
           `<label class="checkbox-row"><input type="checkbox" id="wiz-open-askeri" ${p.open_to_askeri !== false ? "checked" : ""} onchange="wizSyncCurrentStepInputs()"><span><strong>Askeri / Emniyet / Jandarma</strong> ilanlarını dahil et</span></label>` +
+          `<label class="checkbox-row"><input type="checkbox" id="wiz-open-academic" ${p.open_to_academic !== false ? "checked" : ""} onchange="wizSyncCurrentStepInputs()"><span><strong>Akademik Kadro (YÖK / Üniversite)</strong> ilanlarını dahil et</span></label>` +
         `</div>` +
         `<div class="notif-optin-card">` +
           `<div class="notif-optin-head-row">` +
@@ -3735,7 +3755,9 @@
 
     const rawUrl = safeUrl(m.source_url);
     const pdfDirectUrl = safePdfUrl(m.pdf_url);
-    const portalDetailUrl = m.job_id ? `/?ilan=${encodeURIComponent(m.job_id)}` : rawUrl;
+    const portalDetailUrl = (m.detail_url && String(m.detail_url).startsWith("/"))
+      ? String(m.detail_url)
+      : (m.job_id ? `/?ilan=${encodeURIComponent(m.job_id)}` : rawUrl);
     const dateTxt = m.is_upcoming
       ? `Başlangıç: ${m.start_date_str || m.application_start_date || "Yakında"}`
       : `Son: ${m.end_date_str || m.application_end_date || "Kılavuzda"}`;
@@ -5362,7 +5384,11 @@
     setV("prof-kpss-p93", p.kpss_scores?.P93 ?? "");
     setV("prof-kpss-p94", p.kpss_scores?.P94 ?? "");
     setV("prof-kpss-date", p.kpss_exam_date || "");
+    setV("prof-kpss-a", p.kpss_a_score ?? "");
     setV("prof-yds", p.yds_score ?? "");
+    setV("prof-ales", p.ales_score ?? "");
+    setV("prof-ekpss-score", p.ekpss_score ?? "");
+    setV("prof-ekpss-date", p.ekpss_exam_date || "");
     setC("prof-6225-transcript", p.has_6225_transcript_exemption);
     setV("prof-certs-text", p.certificates_text || "");
     setV("prof-birth", p.birth_year ?? "");
@@ -5375,6 +5401,7 @@
     setC("prof-open-4b", p.open_to_4b !== false);
     setC("prof-open-iskur", p.open_to_iskur !== false);
     setC("prof-open-askeri", p.open_to_askeri !== false);
+    setC("prof-open-academic", p.open_to_academic !== false);
 
     setC("prof-nc-email-en", nc.email_enabled);
     setV("prof-nc-email-addr", nc.email_address || (STATE.fbUser && STATE.fbUser.email) || "");
@@ -5477,7 +5504,11 @@
       P94: parseOptNum("prof-kpss-p94")
     };
     p.kpss_exam_date = g("prof-kpss-date")?.value || "";
+    p.kpss_a_score = parseOptNum("prof-kpss-a");
     p.yds_score = parseOptNum("prof-yds");
+    p.ales_score = parseOptNum("prof-ales");
+    p.ekpss_score = parseOptNum("prof-ekpss-score");
+    p.ekpss_exam_date = g("prof-ekpss-date")?.value || "";
     p.has_6225_transcript_exemption = Boolean(g("prof-6225-transcript")?.checked);
     p.certificates_text = (g("prof-certs-text")?.value || "").trim();
     const by = parseInt(g("prof-birth")?.value || "", 10);
@@ -5492,6 +5523,7 @@
     p.open_to_4b = Boolean(g("prof-open-4b")?.checked);
     p.open_to_iskur = Boolean(g("prof-open-iskur")?.checked);
     p.open_to_askeri = Boolean(g("prof-open-askeri")?.checked);
+    p.open_to_academic = Boolean(g("prof-open-academic")?.checked);
     const nc = ensureProfileNotificationChannels(p, (STATE.fbUser && STATE.fbUser.email) || "");
     nc.email_enabled = Boolean(g("prof-nc-email-en")?.checked);
     nc.email_address = (g("prof-nc-email-addr")?.value || "").trim();
@@ -5506,9 +5538,9 @@
 
     // Bölüm kodlarını yeni metinden tazele (kategori: "mezuniyet")
     if (root.KPRCareerEngine) {
-      const gen = p.education_level === "lisans" ? "4001" : (p.education_level === "onlisans" ? "3001" : "2001");
+      const gen = p.education_level === "lisans" ? "4001" : (p.education_level === "onlisans" ? "3001" : (p.education_level === "ortaogretim" ? "2001" : null));
       const mapped = root.KPRCareerEngine.mapTextToOsymCodes(p.department_text, p.education_level, "mezuniyet", STATE.osymCodes);
-      p.dept_osym_codes = Array.from(new Set([gen].concat(mapped)));
+      p.dept_osym_codes = Array.from(new Set((gen ? [gen] : []).concat(mapped)));
     }
 
     saveLocalProfile();

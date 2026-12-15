@@ -103,9 +103,9 @@ Buna karşın 11 farklı aday profiliyle yapılan canlı davranış testleri ve 
 
 ---
 
-## 3. Uygulama Takibi (Onay Bekleyen İş Sırası)
+## 3. Uygulama Takibi
 
-1. **Adım A (P0 — Hemen Önerilen):** `is_pilot` / `military_status` / `ilkogretim` UI / çapraz kaynak tekilleştirme / şehir çıkarımı düzeltmeleri + Python ↔ JS parite test güncellemesi.
-2. **Adım B (P1 — Sınav & UX):** `ekpss_score` (4 yıl kuralı), `ales_score` + `open_to_academic`, KPSS-A alan puanları ve `detail_url` kart bağlantıları.
-3. **Adım C (P2 — Bildirim & Ödeme):** E-posta servisi (`RESEND_API_KEY`) + Telegram `/start` otomatik bağlama + AI danışman kararının uygulanması + Shopier/PayTR `checkout_url` doğrulaması.
-4. **Adım D (P3 — Yayın Açılışı):** Tüm P0–P2 testleri geçtikten sonra `patron_config.json` / `site_feature_flags` üzerinden `career_robot.enabled = true` yapılması ve SSG + `sitemap.xml` yenilemesi.
+1. **Adım A (P0 — ✅ Tamamlandı):** `is_pilot` / `military_status` / `ilkogretim` UI / çapraz kaynak tekilleştirme / şehir çıkarımı düzeltmeleri + Python ↔ JS parite test güncellemesi uygulandı ve doğrulandı.
+2. **Adım B (P1 — ✅ Tamamlandı):** `ekpss_score` (4 yıl kuralı), `ales_score` + `open_to_academic`, KPSS-A alan puanları ve `detail_url` kart bağlantıları uygulandı ve doğrulandı.
+3. **Adım C (P2 — Onay / Harici Ayar Bekliyor):** E-posta servisi (`RESEND_API_KEY`) + Telegram `/start` otomatik bağlama + AI danışman kararının (Seçenek A vs Seçenek B) uygulanması + Shopier/PayTR `checkout_url` doğrulaması.
+4. **Adım D (P3 — Yayın Açılışı Bekliyor):** Tüm P0–P2 testleri geçtikten sonra `patron_config.json` / `site_feature_flags` üzerinden `career_robot.enabled = true` yapılması ve SSG + `sitemap.xml` yenilemesi.

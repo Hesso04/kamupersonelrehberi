@@ -974,6 +974,24 @@ KPSS_VALIDITY_CALENDAR: List[Dict[str, Any]] = [
         "valid_until": "2028-11-19",
         "notes": "2026 Ortaöğretim P94 puanı 2 yıl geçerlidir.",
     },
+    {
+        "cycle": "2024-EKPSS",
+        "score_type": "EKPSS",
+        "education_level": "karma",
+        "exam_date": "2024-04-28",
+        "result_date": "2024-05-23",
+        "valid_until": "2028-04-28",
+        "notes": "2024 EKPSS puanı sınav tarihinden itibaren 4 yıl boyunca geçerlidir.",
+    },
+    {
+        "cycle": "2026-EKPSS",
+        "score_type": "EKPSS",
+        "education_level": "karma",
+        "exam_date": "2026-04-19",
+        "result_date": "2026-05-14",
+        "valid_until": "2030-04-19",
+        "notes": "2026 EKPSS puanı sınav tarihinden itibaren 4 yıl boyunca geçerlidir.",
+    },
 ]
 
 ROLE_MARKET_CUTOFF_OFFSETS: Dict[str, Dict[str, Any]] = {

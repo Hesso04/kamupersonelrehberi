@@ -168,6 +168,32 @@ CITY_ALIASES: Dict[str, str] = {
     "adnan menderes": "aydin",
     "gaziosmanpasa universitesi": "tokat",
     "bozok universitesi": "yozgat",
+    "yuksek ihtisas": "ankara",
+    "yuksekogretim kalite": "ankara",
+    "yokak": "ankara",
+    "istinye universitesi": "istanbul",
+    "biruni universitesi": "istanbul",
+    "ibn haldun": "istanbul",
+    "topkapi universitesi": "istanbul",
+    "zeytinburnu": "istanbul",
+    "karabaglar": "izmir",
+    "bergama": "izmir",
+    "karatay": "konya",
+    "alanya": "antalya",
+    "akseki": "antalya",
+    "gundogmus": "antalya",
+    "kapadokya universitesi": "nevsehir",
+    "safranbolu": "karabuk",
+    "gerede": "bolu",
+    "mudurnu": "bolu",
+    "bozkoy": "nigde",
+    "mucur": "kirsehir",
+    "ula": "mugla",
+    "tanoba": "tokat",
+    "ipekyolu kalkinma": "gaziantep",
+    "dicle kalkinma": "mardin",
+    "zafer kalkinma": "kutahya",
+    "kuzey anadolu kalkinma": "kastamonu",
     "hitit universitesi": "corum",
     "ahi evran": "kirsehir",
     "mehmet akif ersoy": "burdur",
@@ -456,8 +482,10 @@ def map_text_to_osym_codes(
     return matched
 
 
-def evaluate_kpss_validity(exam_date_str: Optional[str], ref_date: Optional[Any] = None) -> Dict[str, Any]:
-    """KPSS puanının 2 yıllık geçerlilik durumunu hesaplar (ref_date = TSİ bugün)."""
+def evaluate_kpss_validity(
+    exam_date_str: Optional[str], ref_date: Optional[Any] = None, max_days: int = 730
+) -> Dict[str, Any]:
+    """KPSS (2 yıl=730g) veya EKPSS (4 yıl=1461g) puanının geçerlilik durumunu hesaplar."""
     if not exam_date_str:
         return {
             "status": "none",
@@ -477,7 +505,7 @@ def evaluate_kpss_validity(exam_date_str: Optional[str], ref_date: Optional[Any]
         }
 
     today = _today_tsi(ref_date)
-    expires = parsed + timedelta(days=730)
+    expires = parsed + timedelta(days=int(max_days or 730))
     days_left = (expires - today).days
     exp_iso = expires.isoformat()
     exp_tr = f"{expires.day:02d}.{expires.month:02d}.{expires.year}"
@@ -530,6 +558,7 @@ def compute_kpss_status(
 
     exam_date = (profile.get("kpss_exam_date") or "").strip() or None
     val = evaluate_kpss_validity(exam_date, ref_date=ref_date)
+    ref_iso = _today_tsi(ref_date).isoformat()
 
     if user_score is None:
         return {
@@ -542,6 +571,7 @@ def compute_kpss_status(
             "exam_date": exam_date,
             "days_left": val["days_left"],
             "expires_on": val["expires_on"],
+            "ref_date": ref_iso,
             "label": "KPSS Puanı Girilmedi",
             "warning": None,
         }
@@ -557,6 +587,7 @@ def compute_kpss_status(
             "exam_date": None,
             "days_left": None,
             "expires_on": None,
+            "ref_date": ref_iso,
             "label": f"{expected_score_type}: {user_score:.2f} (Sınav tarihi girilmedi — geçerli varsayıldı)",
             "warning": "KPSS sınav tarihi girilmediği için puanınız geçerli varsayıldı; kesin 2 yıl kontrolü için sınav tarihini girin.",
         }
@@ -572,6 +603,7 @@ def compute_kpss_status(
             "exam_date": exam_date,
             "days_left": val["days_left"],
             "expires_on": val["expires_on"],
+            "ref_date": ref_iso,
             "label": val["label"],
             "warning": "KPSS puanınızın 2 yıllık yasal geçerlilik süresi dolmuştur.",
         }
@@ -587,6 +619,7 @@ def compute_kpss_status(
             "exam_date": exam_date,
             "days_left": val["days_left"],
             "expires_on": val["expires_on"],
+            "ref_date": ref_iso,
             "label": val["label"],
             "warning": f"KPSS puanınızın geçerliliği {val['days_left']} gün içinde doluyor.",
         }
@@ -601,9 +634,59 @@ def compute_kpss_status(
         "exam_date": exam_date,
         "days_left": val["days_left"],
         "expires_on": val["expires_on"],
+        "ref_date": ref_iso,
         "label": val["label"],
         "warning": None,
     }
+
+
+def _compute_ekpss_status(profile: Dict[str, Any], ref_date: Optional[Any] = None) -> Optional[Dict[str, Any]]:
+    raw_s = profile.get("ekpss_score")
+    if raw_s in (None, "", 0, "0"):
+        raw_s = (profile.get("kpss_scores") or {}).get("EKPSS")
+    u_score: Optional[float] = None
+    if raw_s not in (None, "", 0, "0"):
+        try:
+            v = float(str(raw_s).replace(",", ".").strip())
+            if v > 0:
+                u_score = _round2(v)
+        except Exception:
+            u_score = None
+    if u_score is None:
+        return None
+    ex_date = (profile.get("ekpss_exam_date") or "").strip() or None
+    val = evaluate_kpss_validity(ex_date, ref_date=ref_date, max_days=1461)
+    if not ex_date or val["status"] == "none":
+        code = "ASSUMED_VALID_NO_DATE"
+    elif val["status"] == "expired":
+        code = "EXPIRED"
+    elif val["status"] == "expiring_soon":
+        code = "EXPIRING_SOON"
+    else:
+        code = "VALID"
+    return {
+        "code": code,
+        "user_score": u_score,
+        "score_type": "EKPSS",
+        "days_left": val["days_left"],
+        "expires_on": val["expires_on"],
+        "label": val["label"],
+    }
+
+
+def _get_kpss_a_score(profile: Dict[str, Any]) -> Optional[float]:
+    raw_a = profile.get("kpss_a_score")
+    if raw_a in (None, "", 0, "0"):
+        raw_a = (profile.get("kpss_scores") or {}).get("KPSS_A")
+    v = _parse_optional_float(raw_a)
+    return _round2(v) if (v is not None and v > 0) else None
+
+
+def _has_pilot_license(profile: Dict[str, Any]) -> bool:
+    cert_txt = normalize_tr(profile.get("certificates_text") or "")
+    codes_txt = " ".join(str(x).lower() for x in (profile.get("cert_osym_codes") or []))
+    blob = f"{cert_txt} {codes_txt}"
+    return any(k in blob for k in ("pilot", "cpl", "atpl", "ppl", "shgm", "ucus lisans", "ucak pilot", "helikopter pilot"))
 
 
 _ORG_NAME_NOISE_PATTERNS: List[str] = [
@@ -690,9 +773,10 @@ def _strip_institution_prefix(text_norm: str, inst_norm: str) -> str:
 def extract_cities_from_texts(city_field: str, inst_text: str, title_text: str) -> Tuple[List[str], bool]:
     """81 il kanonik tokenlarını (city + institution + title) çıkarır ve is_nationwide belirler."""
     combined = normalize_tr(f"{city_field or ''} {inst_text or ''} {title_text or ''}")
+    nw_core = normalize_tr(f"{inst_text or ''} {title_text or ''}")
     is_nationwide = any(
-        k in combined
-        for k in ["turkiye geneli", "81 il", "tasra teskilati", "ilanda belirtilen iller", "tum iller", "anadolu illeri"]
+        k in nw_core
+        for k in ["turkiye geneli", "81 il", "tasra teskilati", "tum iller", "anadolu illeri"]
     )
     found: List[str] = []
 
@@ -1375,6 +1459,16 @@ def extract_job_requirements_v2(
         confidence = "medium"
 
     is_pilot = any(k in title_and_role for k in ["sozlesmeli pilot", "pilot (ucak)", "pilot (helikopter)"])
+    requires_military_completed = any(
+        k in role_text
+        for k in [
+            "askerligini yapmis veya muaf",
+            "askerlik hizmetini yapmis veya muaf",
+            "fiilen askerlik hizmetini tamamlamis",
+            "askerligini fiilen yapmis",
+            "askerligini tamamlamis olmak",
+        ]
+    )
     employment_regime = _resolve_employment_regime(track, is_4b, inst_norm)
     application_channel = _resolve_application_channel(
         track, is_tus_dus, source_name_norm, source_url_norm, inst_norm, role_text
@@ -1389,6 +1483,7 @@ def extract_job_requirements_v2(
         "is_non_recruitment": is_non_recruitment,
         "is_tus_dus": is_tus_dus,
         "is_pilot": is_pilot,
+        "requires_military_completed": requires_military_completed,
         "employment_regime": employment_regime,
         "application_channel": application_channel,
         "special_conditions": special_conditions,
@@ -1949,26 +2044,53 @@ def _evaluate_position_rows(
                 ("department", f"Sıra {sira} ({unvan} — {req_edu_lbl}): {dept_res['detail']}")
             )
 
-        # 3. KPSS puanı & puan türü
+        # 3. KPSS / EKPSS / KPSS-A puanı & puan türü
         row_is_kpss_free = (track == "ISKUR_4D_KURA") or (row_st in ("KPSS_SIZ", "ALES", "ALES_YOK", "TUS_DUS"))
         row_is_ozel_no_kpss = (track == "OZEL_SINAV") or (row_st == "OZEL" and row_min_kpss is None)
         row_score_delta: Optional[float] = None
         if not row_is_kpss_free and not row_is_ozel_no_kpss:
-            u_score = kpss_status.get("user_score")
-            k_code = kpss_status.get("code")
-            if k_code == "EXPIRED":
-                hard_fails.append(("kpss_expired", "KPSS puanınızın 2 yıllık geçerlilik süresi dolmuştur"))
-            elif k_code == "MISSING" or u_score is None:
-                st_lbl = row_st if row_st in ("P3", "P93", "P94", "KPSS_A", "EKPSS") else EDU_TO_SCORE_TYPE.get(eff_edu, "P3")
-                hard_fails.append(("kpss_score", f"Sıra {sira} ({unvan}) için geçerli {st_lbl} KPSS puanı girilmemiş"))
-            elif row_st in ("P3", "P93", "P94") and row_st != kpss_status.get("score_type"):
-                hard_fails.append(("kpss_score", f"Sıra {sira} ({unvan}) {row_st} puanı istiyor; profiliniz {kpss_status.get('score_type')}"))
-            elif row_min_kpss is not None:
-                row_score_delta = _round2(u_score - row_min_kpss)
-                if u_score < row_min_kpss:
-                    hard_fails.append(
-                        ("kpss_score", f"Sıra {sira} ({unvan}) için KPSS puanınız ({u_score:.2f}) yasal barajın ({row_min_kpss:.0f}) altında")
-                    )
+            is_ekpss_row = (track == "EKPSS") or (row_st == "EKPSS")
+            is_kpss_a_row = (track == "KPSS_A_KARIYER") or (row_st == "KPSS_A")
+            ekpss_st = _compute_ekpss_status(profile, ref_date=kpss_status.get("ref_date")) if is_ekpss_row else None
+            kpss_a_num = _get_kpss_a_score(profile) if is_kpss_a_row else None
+
+            if ekpss_st is not None:
+                u_score = ekpss_st["user_score"]
+                k_code = ekpss_st["code"]
+                if k_code == "EXPIRED":
+                    hard_fails.append(("kpss_expired", "EKPSS puanınızın 4 yıllık geçerlilik süresi dolmuştur"))
+                elif row_min_kpss is not None:
+                    row_score_delta = _round2(u_score - row_min_kpss)
+                    if u_score < row_min_kpss:
+                        hard_fails.append(
+                            ("kpss_score", f"Sıra {sira} ({unvan}) için EKPSS puanınız ({u_score:.2f}) taban ({row_min_kpss:.0f}) altında")
+                        )
+            elif is_kpss_a_row and kpss_a_num is not None:
+                u_score = kpss_a_num
+                if kpss_status.get("code") == "EXPIRED":
+                    hard_fails.append(("kpss_expired", "KPSS puanınızın 2 yıllık geçerlilik süresi dolmuştur"))
+                elif row_min_kpss is not None:
+                    row_score_delta = _round2(u_score - row_min_kpss)
+                    if u_score < row_min_kpss:
+                        hard_fails.append(
+                            ("kpss_score", f"Sıra {sira} ({unvan}) için KPSS A alan puanınız ({u_score:.2f}) barajın ({row_min_kpss:.0f}) altında")
+                        )
+            else:
+                u_score = kpss_status.get("user_score")
+                k_code = kpss_status.get("code")
+                if k_code == "EXPIRED":
+                    hard_fails.append(("kpss_expired", "KPSS puanınızın 2 yıllık geçerlilik süresi dolmuştur"))
+                elif k_code == "MISSING" or u_score is None:
+                    st_lbl = row_st if row_st in ("P3", "P93", "P94", "KPSS_A", "EKPSS") else EDU_TO_SCORE_TYPE.get(eff_edu, "P3")
+                    hard_fails.append(("kpss_score", f"Sıra {sira} ({unvan}) için geçerli {st_lbl} KPSS puanı girilmemiş"))
+                elif row_st in ("P3", "P93", "P94") and row_st != kpss_status.get("score_type"):
+                    hard_fails.append(("kpss_score", f"Sıra {sira} ({unvan}) {row_st} puanı istiyor; profiliniz {kpss_status.get('score_type')}"))
+                elif row_min_kpss is not None:
+                    row_score_delta = _round2(u_score - row_min_kpss)
+                    if u_score < row_min_kpss:
+                        hard_fails.append(
+                            ("kpss_score", f"Sıra {sira} ({unvan}) için KPSS puanınız ({u_score:.2f}) yasal barajın ({row_min_kpss:.0f}) altında")
+                        )
 
         # 4. Yaş & Cinsiyet
         if row_max_age and user_age is not None and user_age > row_max_age:
@@ -2549,9 +2671,15 @@ def _evaluate_record_v2(
                 add_pass("G2", "Sınav Kulvarı", "TUS/DUS uzmanlık kulvarı tıp/diş mezuniyetinizle uyumlu")
             else:
                 add_fail("G2", "Sınav Kulvarı", "TUS/DUS ilanı yalnızca Tıp veya Diş Hekimliği mezunlarına açıktır", "track")
+        elif profile.get("open_to_academic") is False:
+            add_fail("G2", "Sınav Kulvarı", "Profil ayarlarınızda akademik kadro ilanları kapalı", "track")
         else:
             if has_acad_profile:
-                add_pass("G2", "Sınav Kulvarı", "YÖK akademik kadro profilinizle uyumlu")
+                ales_num = _parse_optional_float(profile.get("ales_score"))
+                if ales_num is not None and ales_num < 70:
+                    add_warn("G2", "ALES Puanı", f"ALES puanınız ({ales_num:.1f}) çoğu akademik ilan barajının (70) altında")
+                else:
+                    add_pass("G2", "Sınav Kulvarı", "YÖK akademik kadro profilinizle uyumlu")
             else:
                 add_fail("G2", "Sınav Kulvarı", "Akademik kadro (YÖK/ALES) — lisansüstü/akademik profil gerektirir", "track")
     elif track == "EKPSS":
@@ -2562,8 +2690,11 @@ def _evaluate_record_v2(
     elif track == "ASKERI_EMNIYET":
         if profile.get("open_to_askeri") is False:
             add_fail("G2", "Sınav Kulvarı", "Profil ayarlarınızda askeri/emniyet temin ilanları kapalı", "track")
-        elif "pilot" in normalize_tr(req_v2.get("role_hint") or "") or req_v2.get("is_pilot"):
-            add_warn("G2", "Sınav Kulvarı", "Sözleşmeli Pilot temini — SHGM uçuş/pilot lisansı ve özel sağlık şartı aranır")
+        elif req_v2.get("is_pilot"):
+            if _has_pilot_license(profile):
+                add_pass("G2", "Sınav Kulvarı", "Sözleşmeli Pilot uçuş lisansı profilinizde belirtilmiştir")
+            else:
+                add_fail("G2", "Sınav Kulvarı", "Sözleşmeli Pilot ilanı — geçerli SHGM uçuş/pilot lisansı (CPL/ATPL) gerektirir", "special_license")
         else:
             add_pass("G2", "Sınav Kulvarı", "Askeri / Emniyet personel temin kulvarı")
     elif track == "ISKUR_4D_KURA":
@@ -2604,6 +2735,14 @@ def _evaluate_record_v2(
     if is_active_job and profile.get("strict_city_only") is True and pref_cities_norm and not wants_all_cities:
         if not is_nationwide and not city_matched:
             add_fail("G2", "Şehir Tercihi", f"Yalnızca seçili iller filtresi aktif (ilan ili: {rec_city_display})", "city")
+
+    if (
+        is_active_job
+        and req_v2.get("requires_military_completed")
+        and user_gender == "erkek"
+        and normalize_tr(profile.get("military_status") or "") == "tecilli"
+    ):
+        add_fail("G6", "Askerlik Şartı", "İlan fiilen askerlik hizmetini tamamlamış veya muaf olma şartı arıyor (profiliniz: tecilli)", "military")
 
     # v4.0 PDF Kadro Satırı (req_v2.positions[]) Değerlendiricisi
     if is_active_job and positions:
@@ -2700,65 +2839,98 @@ def _evaluate_record_v2(
         add_pass("G5", "KPSS Şartı", "KPSS B puanı gerektirmez (Kura / Doğrudan / Özel Sınav)")
         reasons.append("KPSS puanı gerektirmez (KPSS'siz / Kura / Doğrudan)")
     else:
-        u_score = kpss_status.get("user_score")
-        k_code = kpss_status.get("code")
+        is_ekpss_track = (track == "EKPSS") or (rec_score_type == "EKPSS")
         is_kpss_a_track = track == "KPSS_A_KARIYER" or rec_score_type == "KPSS_A"
-        if k_code == "EXPIRED":
-            add_fail("G5", "KPSS Geçerliliği", "KPSS puanınızın 2 yıllık geçerlilik süresi dolmuştur", "kpss_expired")
-        elif k_code == "MISSING" or u_score is None:
-            add_fail("G5", "KPSS Puanı", f"Geçerli {rec_score_type} KPSS puanı girilmemiş", "kpss_score")
-        elif rec_score_type in ("P3", "P93", "P94") and rec_score_type != kpss_status.get("score_type"):
-            add_fail("G5", "KPSS Puan Türü", f"İlan {rec_score_type} puanı istiyor; profiliniz {kpss_status.get('score_type')}", "kpss_score")
-        else:
-            if rec_min_score is not None and rec_min_score > 0:
+        ekpss_st = _compute_ekpss_status(profile, ref_date=kpss_status.get("ref_date")) if is_ekpss_track else None
+        kpss_a_num = _get_kpss_a_score(profile) if is_kpss_a_track else None
+
+        if ekpss_st is not None:
+            u_score = ekpss_st["user_score"]
+            if ekpss_st["code"] == "EXPIRED":
+                add_fail("G5", "EKPSS Geçerliliği", "EKPSS puanınızın 4 yıllık geçerlilik süresi dolmuştur", "kpss_expired")
+            elif rec_min_score is not None and rec_min_score > 0:
                 score_delta = _round2(u_score - float(rec_min_score))
-                if is_active_job:
-                    # Aktif ilanlarda yasal baraj KESİNDİR — baraj altı ASLA geçemez!
-                    if u_score < float(rec_min_score):
-                        add_fail(
-                            "G5",
-                            "KPSS Barajı",
-                            f"KPSS puanınız ({u_score:.2f}) yasal barajın ({float(rec_min_score):.0f}) altında",
-                            "kpss_score",
-                        )
-                    elif is_kpss_a_track:
-                        add_warn(
-                            "G5",
-                            "KPSS A Puan Türü",
-                            f"İlan KPSS A (P4/P14/P48 vb.) + kurum sınavı ister; P3 puanınız ({u_score:.2f}) ön referans alınmıştır",
-                        )
-                        reasons.append(f"KPSS A kariyer sınavı (P3 ön referans: +{score_delta:.2f})")
-                    elif k_code in ("EXPIRING_SOON", "ASSUMED_VALID_NO_DATE"):
-                        add_warn("G5", "KPSS Barajı", f"Barajı geçiyorsunuz (+{score_delta:.2f}); {kpss_status['label']}")
-                        reasons.append(f"KPSS puanınız yasal barajın +{score_delta:.2f} puan üzerinde")
-                    else:
-                        add_pass("G5", "KPSS Barajı", f"KPSS puanınız yasal barajın +{score_delta:.2f} puan üzerinde")
-                        reasons.append(f"KPSS puanınız yasal barajın +{score_delta:.2f} puan üzerinde")
+                if u_score < float(rec_min_score):
+                    add_fail("G5", "EKPSS Barajı", f"EKPSS puanınız ({u_score:.2f}) tabanın ({float(rec_min_score):.0f}) altında", "kpss_score")
                 else:
-                    # Geçmiş ÖSYM yerleştirmelerinde -3.5 puanlık istatistiksel WARN bandı
-                    if score_delta < SCORING_WEIGHTS_V2["historical_warn_floor"]:
-                        add_fail(
-                            "G5",
-                            "Geçmiş Taban Puan",
-                            f"Puanınız geçmiş tabanın ({float(rec_min_score):.2f}) {abs(score_delta):.2f} puan altında",
-                            "kpss_score",
-                        )
-                    elif score_delta < 0:
-                        add_warn("G5", "Geçmiş Taban Puan", f"Puanınız geçmiş tabana çok yakın ({score_delta:.2f} puan fark)")
-                        reasons.append(f"KPSS puanınız geçmiş tabana çok yakın ({score_delta:.2f} puan fark)")
-                    else:
-                        add_pass("G5", "Geçmiş Taban Puan", f"KPSS puanınız geçmiş tabanın +{score_delta:.2f} puan üzerinde")
-                        reasons.append(f"KPSS puanınız geçmiş tabanın +{score_delta:.2f} puan üzerinde")
+                    add_pass("G5", "EKPSS Puanı", f"EKPSS puanınız tabanın +{score_delta:.2f} puan üzerinde")
+                    reasons.append(f"EKPSS puanı tabanın +{score_delta:.2f} puan üzerinde")
             else:
-                if is_kpss_a_track:
-                    add_warn("G5", "KPSS A Puan Türü", f"İlan KPSS A puan türü + kurum sınavı ister; P3 puanınız ({u_score:.2f}) ön referans alınmıştır")
-                elif k_code == "ASSUMED_VALID_NO_DATE":
-                    add_warn("G5", "KPSS Puanı", f"Geçerli varsayılan {rec_score_type}: {u_score:.2f} (sınav tarihi eksik)")
-                elif k_code == "EXPIRING_SOON":
-                    add_warn("G5", "KPSS Puanı", f"Süresi yakında dolacak {rec_score_type}: {u_score:.2f}")
+                add_pass("G5", "EKPSS Puanı", f"Geçerli EKPSS (4 yıl): {u_score:.2f} puan mevcut")
+                reasons.append(f"Geçerli EKPSS (4 yıl): {u_score:.2f} puan mevcut")
+        elif is_kpss_a_track and kpss_a_num is not None:
+            u_score = kpss_a_num
+            if kpss_status.get("code") == "EXPIRED":
+                add_fail("G5", "KPSS Geçerliliği", "KPSS puanınızın 2 yıllık geçerlilik süresi dolmuştur", "kpss_expired")
+            elif rec_min_score is not None and rec_min_score > 0:
+                score_delta = _round2(u_score - float(rec_min_score))
+                if u_score < float(rec_min_score):
+                    add_fail("G5", "KPSS A Barajı", f"KPSS A alan puanınız ({u_score:.2f}) yasal barajın ({float(rec_min_score):.0f}) altında", "kpss_score")
                 else:
-                    add_pass("G5", "KPSS Puanı", f"Geçerli {rec_score_type}: {u_score:.2f} puan mevcut")
-                reasons.append(f"Geçerli {rec_score_type}: {u_score:.2f} puan mevcut")
+                    add_pass("G5", "KPSS A Alan Puanı", f"KPSS A alan puanınız barajın +{score_delta:.2f} puan üzerinde")
+                    reasons.append(f"KPSS A alan puanı barajın +{score_delta:.2f} puan üzerinde")
+            else:
+                add_pass("G5", "KPSS A Alan Puanı", f"Geçerli KPSS A alan puanı: {u_score:.2f}")
+                reasons.append(f"Geçerli KPSS A alan puanı: {u_score:.2f}")
+        else:
+            u_score = kpss_status.get("user_score")
+            k_code = kpss_status.get("code")
+            if k_code == "EXPIRED":
+                add_fail("G5", "KPSS Geçerliliği", "KPSS puanınızın 2 yıllık geçerlilik süresi dolmuştur", "kpss_expired")
+            elif k_code == "MISSING" or u_score is None:
+                add_fail("G5", "KPSS Puanı", f"Geçerli {rec_score_type} KPSS puanı girilmemiş", "kpss_score")
+            elif rec_score_type in ("P3", "P93", "P94") and rec_score_type != kpss_status.get("score_type"):
+                add_fail("G5", "KPSS Puan Türü", f"İlan {rec_score_type} puanı istiyor; profiliniz {kpss_status.get('score_type')}", "kpss_score")
+            else:
+                if rec_min_score is not None and rec_min_score > 0:
+                    score_delta = _round2(u_score - float(rec_min_score))
+                    if is_active_job:
+                        # Aktif ilanlarda yasal baraj KESİNDİR — baraj altı ASLA geçemez!
+                        if u_score < float(rec_min_score):
+                            add_fail(
+                                "G5",
+                                "KPSS Barajı",
+                                f"KPSS puanınız ({u_score:.2f}) yasal barajın ({float(rec_min_score):.0f}) altında",
+                                "kpss_score",
+                            )
+                        elif is_kpss_a_track:
+                            add_warn(
+                                "G5",
+                                "KPSS A Puan Türü",
+                                f"İlan KPSS A (P4/P14/P48 vb.) + kurum sınavı ister; P3 puanınız ({u_score:.2f}) ön referans alınmıştır",
+                            )
+                            reasons.append(f"KPSS A kariyer sınavı (P3 ön referans: +{score_delta:.2f})")
+                        elif k_code in ("EXPIRING_SOON", "ASSUMED_VALID_NO_DATE"):
+                            add_warn("G5", "KPSS Barajı", f"Barajı geçiyorsunuz (+{score_delta:.2f}); {kpss_status['label']}")
+                            reasons.append(f"KPSS puanınız yasal barajın +{score_delta:.2f} puan üzerinde")
+                        else:
+                            add_pass("G5", "KPSS Barajı", f"KPSS puanınız yasal barajın +{score_delta:.2f} puan üzerinde")
+                            reasons.append(f"KPSS puanınız yasal barajın +{score_delta:.2f} puan üzerinde")
+                    else:
+                        # Geçmiş ÖSYM yerleştirmelerinde -3.5 puanlık istatistiksel WARN bandı
+                        if score_delta < SCORING_WEIGHTS_V2["historical_warn_floor"]:
+                            add_fail(
+                                "G5",
+                                "Geçmiş Taban Puan",
+                                f"Puanınız geçmiş tabanın ({float(rec_min_score):.2f}) {abs(score_delta):.2f} puan altında",
+                                "kpss_score",
+                            )
+                        elif score_delta < 0:
+                            add_warn("G5", "Geçmiş Taban Puan", f"Puanınız geçmiş tabana çok yakın ({score_delta:.2f} puan fark)")
+                            reasons.append(f"KPSS puanınız geçmiş tabana çok yakın ({score_delta:.2f} puan fark)")
+                        else:
+                            add_pass("G5", "Geçmiş Taban Puan", f"KPSS puanınız geçmiş tabanın +{score_delta:.2f} puan üzerinde")
+                            reasons.append(f"KPSS puanınız geçmiş tabanın +{score_delta:.2f} puan üzerinde")
+                else:
+                    if is_kpss_a_track:
+                        add_warn("G5", "KPSS A Puan Türü", f"İlan KPSS A puan türü + kurum sınavı ister; P3 puanınız ({u_score:.2f}) ön referans alınmıştır")
+                    elif k_code == "ASSUMED_VALID_NO_DATE":
+                        add_warn("G5", "KPSS Puanı", f"Geçerli varsayılan {rec_score_type}: {u_score:.2f} (sınav tarihi eksik)")
+                    elif k_code == "EXPIRING_SOON":
+                        add_warn("G5", "KPSS Puanı", f"Süresi yakında dolacak {rec_score_type}: {u_score:.2f}")
+                    else:
+                        add_pass("G5", "KPSS Puanı", f"Geçerli {rec_score_type}: {u_score:.2f} puan mevcut")
+                    reasons.append(f"Geçerli {rec_score_type}: {u_score:.2f} puan mevcut")
 
     # --- G6: Yaş & Cinsiyet ---
     max_age = age_rule.get("max_age")
@@ -3631,6 +3803,7 @@ def evaluate_profile_matches(
             "source_name": job.get("source_name") or "",
             "has_pdf": bool(job.get("has_pdf")),
             "pdf_url": job.get("pdf_url"),
+            "detail_url": job.get("detail_url"),
             "source_url": job.get("source_url"),
             "track": req_v2.get("track"),
             "institution_sector": req_v2.get("institution_sector"),

@@ -558,12 +558,31 @@ def _canonical_inst_key(inst: str) -> str:
         if not nxt or nxt == s:
             break
         s = nxt
-    return re.sub(r"[^a-z0-9]", "", s)
+    key = re.sub(r"[^a-z0-9]", "", s)
+    abbrev_aliases = {
+        "tika": "turkisbirligivekoordinasyonajansi",
+        "tcdd": "turkiyecumhuriyetidevletdemiryollariisletmesi",
+        "tcddisletmesi": "turkiyecumhuriyetidevletdemiryollariisletmesi",
+        "ytb": "yurtdisiturklerveakrabatopluluklar",
+        "ndk": "nukleerduzenleme",
+        "esk": "etvesut",
+        "sgk": "sosyalguvenlik",
+        "gib": "geliridaresi",
+        "ogm": "ormangenel",
+        "kgm": "karayollari",
+        "hsk": "hakimlervesavcilar",
+        "yokak": "yuksekogretimkalite",
+        "tuba": "turkiyebilimlerakademisi",
+        "msb": "millisavunma",
+        "egm": "emniyetgenel",
+    }
+    return abbrev_aliases.get(key, key)
 
 
 def _dedup_role_bucket(title: str, req_v2: Dict[str, Any]) -> str:
     """Aynı kurumun farklı alımlarını korurken aynı ilanın kaynak kopyalarını birleştirir."""
-    t = normalize_tr(title)
+    pos_titles = " ".join(str(p.get("unvan") or "") for p in (req_v2.get("positions") or [])[:5])
+    t = normalize_tr(f"{title} {req_v2.get('pdf_summary') or ''} {pos_titles}")
     track = req_v2.get("track") or ""
     if req_v2.get("confidence") == "low":
         return "opaque_stub"
@@ -941,17 +960,27 @@ def export_data(output_paths: List[Path], extract_pdfs: bool = False) -> None:
             role_bkt = _dedup_role_bucket(clean_title, req_v2)
             j_end_date = j.application_end_date.date() if j.application_end_date else None
 
-            if inst_key and len(inst_key) >= 6:
-                # 1. Aynı kurum + aynı rol kovası + yakın son başvuru (±10 gün) -> üst öncelikli kaynak zaten eklendi!
+            if inst_key and len(inst_key) >= 4:
+                # 1. Aynı kurum + aynı rol kovası + yakın son başvuru (±16 gün) -> üst öncelikli kaynak zaten eklendi!
                 prev_dates = seen_inst_role_dates.get((inst_key, role_bkt), [])
-                if any(_dates_close(j_end_date, pd, max_days=10) for pd in prev_dates):
+                if any(_dates_close(j_end_date, pd, max_days=16) for pd in prev_dates):
                     skipped_cross_source += 1
                     continue
+
+                # 1b. KPSS-A kpss_a_other ↔ spesifik kpss_a_* kovaları (±16 gün) -> çapraz kaynak tekilleştirme!
+                if role_bkt.startswith("kpss_a_"):
+                    sibling_a_dates: List[Optional[date]] = []
+                    for (ik, rb), d_list in seen_inst_role_dates.items():
+                        if ik == inst_key and rb.startswith("kpss_a_") and (rb == "kpss_a_other" or role_bkt == "kpss_a_other"):
+                            sibling_a_dates.extend(d_list)
+                    if any(_dates_close(j_end_date, sd, max_days=16) for sd in sibling_a_dates):
+                        skipped_cross_source += 1
+                        continue
 
                 # 2. Düşük güvenli opak Resmi Gazete kaydı, aynı kurumun zengin kaydıyla çakışıyorsa ele!
                 if role_bkt == "opaque_stub":
                     rich_dates = seen_rich_inst_dates.get(inst_key, [])
-                    if any(_dates_close(j_end_date, rd, max_days=10) for rd in rich_dates):
+                    if any(_dates_close(j_end_date, rd, max_days=16) for rd in rich_dates):
                         skipped_cross_source += 1
                         continue
 
