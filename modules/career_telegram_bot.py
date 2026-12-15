@@ -1,26 +1,26 @@
 """
-Kamu Personel Rehberi — Herkese Açık İnteraktif Telegram Atama & Bildirim Robotu (@Atamabildirim_bot)
-==================================================================================================
+Kamu Personel Rehberi — Herkese Açık İnteraktif Telegram Atama & Bildirim Robotu (v2.5)
+=========================================================================================
 Site üzerindeki Atama Robotu ile %100 aynı karar motorunu (modules.career_engine) ve canlı
 website/data/jobs.json verisini kullanan çift yönlü Telegram uygulaması:
 
-  1. Üyelik & Senkronizasyon (career_members + candidate_shortlist):
-     - Telegram'da 1 dokunuşla Hızlı Kayıt Ol (tg_<chat_id>)
+  1. Zorunlu Ana Kanal Doğrulaması (@kamupersonelrehberi):
+     - Ücretsiz erişim öncesi @kamupersonelrehberi kanalına üyelik kontrolü + "Katıldım, Doğrula"
+  2. Üyelik & Senkronizasyon (career_members + candidate_shortlist):
+     - Telegram'dan 1 dokunuşla Hızlı Kayıt Ol (tg_<chat_id>)
      - Sitedeki mevcut hesaba /start link_<davet_kodu>, davet kodu veya e-posta ile Giriş Yap
-       (başka chat_id'ye bağlı web hesabını ele geçirmeye karşı koruma)
+       (başka chat_id'ye bağlı web hesabını ele geçirmeye karşı korumalı)
      - Çıkış Yap / Hesabı Ayır
-  2. 6 Adımlı Etkileşimli Profil Sihirbazı:
-     - Öğrenim düzeyi, ÖSYM bölüm kodu arama, KPSS/EKPSS/ALES/YDS puan & sınav dönemi,
-       doğum yılı/cinsiyet/askerlik, şehir & alım türü, sertifikalar
-  3. Canlı Kişisel İlan Tarama & Sepet Yönetimi:
-     - 🎯 Uygun İlanlar (PDF-Doğrulanmış)
+  3. 6 Adımlı Etkileşimli Profil Sihirbazı (Öğrenim, ÖSYM Kodu, KPSS/EKPSS/ALES/YDS, Şehir, Belge)
+  4. Gelişmiş İlan Tarama, Hızlı Filtreler & Website Trafik Yönlendirmesi:
+     - 🎯 Uygun İlanlar (PDF-Doğrulanmış) + [Tümü / KPSS'siz / 4-B / Acil] filtre çipleri
      - 🔍 İncelenmesi Gerekenler (PDF okunamayan veya kılavuz kontrolü gerektiren uyumlu ilanlar)
      - ⚡ Kıl Payı Fırsatlar + Koçluk
-     - ⏳ Son 3 Gün Acil
-     - ⭐ Favorilerim (Tercih Sepeti + Başvurdum takibi)
-     - 🔎 İlan Ara (kurum / şehir / unvan + kişiye özel uygunluk rozeti)
-  4. Günlük Bildirim Kontrol Merkezi & Anlık Özet Testi:
-     - Telegram anlık uyarılar + PDF okunamayan/inceleme gereken günlük uyarı anahtarı
+     - 📈 Taban Puanlar (Geçmiş ÖSYM / 4B referans atama arşivi)
+     - 🧭 Kariyer Yol Haritası & Belge ROI (+ kaç kadro kilidi açar)
+     - 🧮 Hızlı KPSS Net → Puan Hesaplayıcı (canlı uygun ilan simülasyonu + tek tık profile kaydet)
+     - ⭐ Favorilerim (Tercih Sepeti + Başvurdum takibi) & 🔎 İlan Ara
+     - Her ilan kartında & günlük bildirimde doğrudan https://kamupersonelrehberiniz.me yönlendirmesi
 """
 
 from __future__ import annotations
@@ -34,7 +34,7 @@ import secrets
 import signal
 import sys
 import time
-from datetime import date, datetime, timedelta, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -62,6 +62,7 @@ from scripts.notify_career_matches import (
     _safe_https_url,
     _today_tsi,
     build_member_profile,
+    build_site_job_url,
     detect_member_alerts,
     format_telegram_digest_html,
     is_pdf_verified_match,
@@ -72,6 +73,9 @@ from scripts.notify_career_matches import (
 TSI_TZ = timezone(timedelta(hours=3))
 SITE_BASE_URL = "https://kamupersonelrehberiniz.me"
 LIVE_JOBS_URL = f"{SITE_BASE_URL}/data/jobs.json"
+REQUIRED_CHANNEL_HANDLE = "@kamupersonelrehberi"
+REQUIRED_CHANNEL_URL = "https://t.me/kamupersonelrehberi"
+CHANNEL_CACHE_TTL_SECONDS = 600
 MAX_TELEGRAM_CHARS = 4050
 PAGE_SIZE = 5
 REMOTE_REFRESH_SECONDS = 900  # 15 dakika
@@ -82,11 +86,13 @@ BOT_COMMANDS: List[Dict[str, str]] = [
     {"command": "incele", "description": "PDF okunamayan / incelenmesi gereken ilanlar"},
     {"command": "kilpayi", "description": "Kıl payı kaçan fırsatlar ve koçluk"},
     {"command": "acil", "description": "Son 3 gün içinde kapanacak uygun ilanlar"},
+    {"command": "taban", "description": "Geçmiş dönem taban puanları & karşılaştırma"},
+    {"command": "yolharitasi", "description": "Kişisel yol haritası & belge ROI analizi"},
+    {"command": "hesapla", "description": "Hızlı KPSS net-puan hesaplayıcı"},
     {"command": "ara", "description": "Kurum, şehir veya unvana göre ilan ara"},
     {"command": "sepet", "description": "Kaydettiğim favori ilanlar (Tercih Sepeti)"},
     {"command": "profil", "description": "Profilimi görüntüle ve düzenle"},
     {"command": "bildirim", "description": "Günlük bildirim ve PDF-inceleme ayarları"},
-    {"command": "id", "description": "Telegram Chat ID numaramı göster"},
     {"command": "yardim", "description": "Kullanım kılavuzu ve komutlar"},
 ]
 
@@ -116,6 +122,23 @@ GENDER_LABELS: Dict[str, str] = {
     "belirtilmedi": "Belirtilmedi",
 }
 
+REGIME_LABELS: Dict[str, str] = {
+    "4A_MEMUR": "657 4/A Kadrolu Memur",
+    "4B_SOZLESMELI": "657 4/B Sözleşmeli Personel",
+    "4D_ISCI": "4/D Sürekli İşçi",
+    "399_KIT": "399 KİT Sözleşmeli",
+    "375_BILISIM": "375 KHK Bilişim Personeli",
+    "AKADEMIK_2547": "2547 Akademik Kadro",
+    "ASKERI_EMNIYET": "Askerî / Emniyet Personeli",
+}
+
+CHANNEL_LABELS: Dict[str, str] = {
+    "kariyer_kapisi": "Cumhurbaşkanlığı Kariyer Kapısı",
+    "osym": "ÖSYM AİS Merkezi Yerleştirme",
+    "iskur": "İŞKUR e-Şube",
+    "kurum_web": "Kurum Resmî Başvuru / Evrak Teslimi",
+}
+
 POPULAR_CITIES = [
     "Türkiye Geneli",
     "Ankara",
@@ -135,21 +158,21 @@ CERT_CHOICES: List[Tuple[str, str]] = [
     ("PILOT", "SHGM Pilot Lisansı (CPL/ATPL)"),
 ]
 
-EXAM_DATES: List[Tuple[str, str]] = [
-    ("2026-09-06", "2026 KPSS (Güncel)"),
-    ("2024-07-14", "2024 KPSS (2 Yıl Geçerli)"),
-    ("2024-04-28", "2024 EKPSS (4 Yıl Geçerli)"),
-]
+KPSS_COEFFS: Dict[str, Dict[str, Any]] = {
+    "lisans": {"key": "P3", "label": "KPSS P3 (Lisans)", "base": 48.2, "gy": 0.455, "gk": 0.415},
+    "onlisans": {"key": "P93", "label": "KPSS P93 (Ön Lisans)", "base": 50.1, "gy": 0.435, "gk": 0.405},
+    "ortaogretim": {"key": "P94", "label": "KPSS P94 (Ortaöğretim)", "base": 51.4, "gy": 0.425, "gk": 0.395},
+}
 
 MENU_BUTTON_MAP = {
     "🎯 Uygun İlanlar": "matches",
     "🔍 İncelenmesi Gerekenler": "review",
     "⚡ Kıl Payı Fırsatlar": "nearmiss",
-    "⏳ Son 3 Gün Acil": "urgent",
+    "📈 Taban & Yol Haritası": "tools_hub",
     "⭐ Favorilerim (Sepet)": "shortlist",
     "🔎 İlan Ara": "search_prompt",
-    "👤 Profilim & Düzenle": "profile",
-    "🔔 Bildirimler & Hesap": "notifications",
+    "👤 Profilim": "profile",
+    "🔔 Bildirim & Hesap": "notifications",
 }
 
 GUEST_BUTTON_MAP = {
@@ -159,12 +182,25 @@ GUEST_BUTTON_MAP = {
     "ℹ️ Nasıl Çalışır?": "help",
 }
 
-# Oturum durumu: chat_id -> {"mode": str | None, "last_search": str, "dept_hits": list[dict]}
+# Oturum durumu ve kanal üyelik önbelleği
 SESSION_STATE: Dict[str, Dict[str, Any]] = {}
+CHANNEL_MEMBERSHIP_CACHE: Dict[str, Tuple[bool, float]] = {}
 
 
 def _get_session(chat_id: str) -> Dict[str, Any]:
-    return SESSION_STATE.setdefault(str(chat_id), {"mode": None, "last_search": "", "dept_hits": []})
+    sess = SESSION_STATE.setdefault(
+        str(chat_id),
+        {
+            "mode": None,
+            "last_search": "",
+            "dept_hits": [],
+            "pending_start_arg": "",
+            "list_filter": {},
+        },
+    )
+    if not isinstance(sess.get("list_filter"), dict):
+        sess["list_filter"] = {}
+    return sess
 
 
 def _tr_fold(raw: Any) -> str:
@@ -224,12 +260,11 @@ class JobDataCache:
                         self.jobs = remote_jobs
                         self.jobs_by_id = {str(j.get("id")): j for j in remote_jobs if j.get("id") is not None}
             except Exception:
-                # Ağ erişimi yoksa veya geçici hata varsa yerel disk verisiyle devam et
                 pass
 
 
 # =============================================================================
-# Telegram Bot API Yardımcıları
+# Telegram Bot API Yardımcıları & Kanal Doğrulama Kapısı
 # =============================================================================
 
 def _tg_call(bot_token: str, method: str, payload: Optional[Dict[str, Any]] = None, timeout: int = 30) -> Dict[str, Any]:
@@ -256,13 +291,71 @@ def _tg_call(bot_token: str, method: str, payload: Optional[Dict[str, Any]] = No
         return {"ok": False, "error": _safe_err(ex, bot_token)}
 
 
+def check_channel_membership(bot_token: str, user_id: str, force: bool = False) -> Dict[str, Any]:
+    """
+    Kullanıcının @kamupersonelrehberi ana kanalına üye olup olmadığını doğrular.
+    Pozitif sonuçları 10 dk önbelleğe alır; 'Katıldım, Doğrula' tıklandığında force=True ile taze kontrol yapar.
+    """
+    uid = str(user_id or "").strip()
+    if not uid or not re.match(r"^-?\d+$", uid):
+        return {"verified": False, "status": "invalid_user", "admin_error": False}
+
+    now = time.monotonic()
+    if not force:
+        cached = CHANNEL_MEMBERSHIP_CACHE.get(uid)
+        if cached and cached[0] and (now - cached[1]) < CHANNEL_CACHE_TTL_SECONDS:
+            return {"verified": True, "status": "cached", "admin_error": False}
+
+    res = _tg_call(bot_token, "getChatMember", {"chat_id": REQUIRED_CHANNEL_HANDLE, "user_id": int(uid)}, timeout=15)
+    if res.get("ok"):
+        member_obj = res.get("result") or {}
+        status = str(member_obj.get("status") or "").lower()
+        is_member = status in ("creator", "administrator", "member") or (
+            status == "restricted" and bool(member_obj.get("is_member"))
+        )
+        if is_member:
+            CHANNEL_MEMBERSHIP_CACHE[uid] = (True, now)
+        else:
+            CHANNEL_MEMBERSHIP_CACHE.pop(uid, None)
+        return {"verified": is_member, "status": status, "admin_error": False}
+
+    desc = str(res.get("description") or res.get("error") or "")
+    low = desc.lower()
+    is_admin_err = any(k in low for k in ("member list is inaccessible", "not enough rights", "chat not found", "administrator"))
+    if is_admin_err:
+        print(f"⚠️ Kanal doğrulama uyarısı ({REQUIRED_CHANNEL_HANDLE}): {desc}")
+    return {"verified": False, "status": "error", "admin_error": is_admin_err, "description": desc}
+
+
+def _send_channel_gate(
+    bot_token: str,
+    chat_id: str,
+    message_id: Optional[int] = None,
+    retry_notice: str = "",
+) -> None:
+    notice_block = f"{retry_notice}\n\n" if retry_notice else ""
+    txt = (
+        notice_block
+        + f"🔒 <b>Ücretsiz Erişim İçin Ana Kanal Doğrulaması</b>\n\n"
+        f"<b>@Atamabildirim_bot</b> hizmetinden <b>%100 ücretsiz</b> yararlanmak ve kişisel ilan taraması / günlük bildirimleri açmak için resmî ana Telegram kanalımız olan <b>{REQUIRED_CHANNEL_HANDLE}</b> kanalını takip etmelisiniz.\n\n"
+        "<b>Nasıl Geçilir?</b>\n"
+        f"1️⃣ Aşağıdaki <b>📢 {REQUIRED_CHANNEL_HANDLE} Kanalına Katıl</b> butonuna tıklayıp kanalı takibe alın.\n"
+        "2️⃣ Ardından <b>✅ Katıldım, Doğrula</b> butonuna basın — sistem üyeliğinizi anında otomatik onaylayacaktır."
+    )
+    kb = [
+        [{"text": f"📢 {REQUIRED_CHANNEL_HANDLE} Kanalına Katıl", "url": REQUIRED_CHANNEL_URL}],
+        [{"text": "✅ Katıldım, Doğrula", "callback_data": "gate:verify"}],
+    ]
+    _edit_or_send(bot_token, chat_id, message_id, txt, kb)
+
+
 def _build_main_reply_keyboard(logged_in: bool) -> Dict[str, Any]:
     if logged_in:
         rows = [
             [{"text": "🎯 Uygun İlanlar"}, {"text": "🔍 İncelenmesi Gerekenler"}],
-            [{"text": "⚡ Kıl Payı Fırsatlar"}, {"text": "⏳ Son 3 Gün Acil"}],
+            [{"text": "⚡ Kıl Payı Fırsatlar"}, {"text": "📈 Taban & Yol Haritası"}],
             [{"text": "⭐ Favorilerim (Sepet)"}, {"text": "🔎 İlan Ara"}],
-            [{"text": "👤 Profilim & Düzenle"}, {"text": "🔔 Bildirimler & Hesap"}],
+            [{"text": "👤 Profilim"}, {"text": "🔔 Bildirim & Hesap"}],
         ]
     else:
         rows = [
@@ -337,12 +430,12 @@ def setup_bot(bot_token: str) -> Dict[str, Any]:
     bot_id = me.get("id")
 
     cmd_res = _tg_call(bot_token, "setMyCommands", {"commands": BOT_COMMANDS})
-    short_desc = "Kamu Personel Rehberi — Kişisel Atama Robotu, PDF Analizi ve Günlük İlan Bildirim Botu."
+    short_desc = "Kamu Personel Rehberi — Kişisel Atama Robotu, Taban Puan, Yol Haritası & Günlük Bildirim Botu."
     full_desc = (
         "Kamu Personel Rehberi resmi interaktif Atama & Bildirim Robotu.\n\n"
-        "• Telegram içinden kayıt olup profilinizi (öğrenim, bölüm, KPSS/EKPSS/ALES/YDS, şehir, askerlik) kurabilirsiniz.\n"
-        "• Profilinize uygun PDF-doğrulanmış kamu ilanlarını, PDF'i okunamayan/incelenmesi gereken fırsatları ve kıl payı kaçan kadroları anında listeler.\n"
-        "• Günlük yeni ilan, inceleme uyarısı ve son 3 gün bildirimlerini otomatik iletir."
+        "• Profilinize göre PDF-doğrulanmış uyumlu ilanları, PDF'i okunamayan/incelenmesi gereken fırsatları ve kıl payı kadroları tarar.\n"
+        "• Geçmiş taban puanları, belge ROI analizi ve KPSS net-puan hesaplayıcısını tek sohbetten sunar.\n"
+        "• Günlük kişisel ilan özetlerini ve son 3 gün uyarılarını otomatik gönderir."
     )
     for lang in ("tr", ""):
         s_payload: Dict[str, Any] = {"short_description": short_desc}
@@ -411,6 +504,15 @@ def get_member_by_chat_id(chat_id: str) -> Optional[Dict[str, Any]]:
 def _gen_referral_code() -> str:
     alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
     return "TG" + "".join(secrets.choice(alphabet) for _ in range(6))
+
+
+def _mask_email(email: str) -> str:
+    s = str(email or "").strip()
+    if "@" not in s or s.endswith("@telegram.local"):
+        return ""
+    local, dom = s.split("@", 1)
+    head = local[:2] if len(local) >= 2 else local[:1]
+    return f"{head}***@{dom}"
 
 
 def register_telegram_member(chat_id: str, full_name: str = "") -> Dict[str, Any]:
@@ -513,7 +615,7 @@ def register_telegram_member(chat_id: str, full_name: str = "") -> Dict[str, Any
 def login_by_code_or_email(chat_id: str, raw_query: str) -> Dict[str, Any]:
     """
     Mevcut site hesabını davet/bağlantı kodu (referral_code) veya e-posta ile Telegram'a bağlar.
-    Güvenlik: E-posta eşleştiğinde hesap BAŞKA bir telegram_chat_id'ye bağlıysa ele geçirmeye izin vermez.
+    PostgreSQL psycopg3 AmbiguousParameter hatası olmaması için JSONB birleştirme Python'da yapılır.
     """
     cid = str(chat_id).strip()
     q = str(raw_query or "").strip()
@@ -525,6 +627,7 @@ def login_by_code_or_email(chat_id: str, raw_query: str) -> Dict[str, Any]:
     is_email = "@" in q
     if is_email and q.lower().endswith("@telegram.local"):
         return {"ok": False, "reason": "not_found"}
+
     with engine.begin() as conn:
         if is_email:
             row = conn.execute(
@@ -556,7 +659,14 @@ def login_by_code_or_email(chat_id: str, raw_query: str) -> Dict[str, Any]:
                 return {"ok": False, "reason": "not_found"}
 
         target_uid = str(row["firebase_uid"])
-        # Aynı chat_id daha önce başka bir tg_ veya eski satıra bağlıysa çakışmayı önle
+        np = _parse_json_obj(row.get("notification_preferences"), {})
+        np.update({"telegram_enabled": True, "telegram_chat_id": cid})
+        if "alert_review_needed" not in np:
+            np["alert_review_needed"] = True
+        pj = _parse_json_obj(row.get("profile_json"), {})
+        pj_nc = pj.get("notification_channels") if isinstance(pj.get("notification_channels"), dict) else {}
+        pj["notification_channels"] = {**pj_nc, "telegram_enabled": True, "telegram_chat_id": cid, "alert_review_needed": np.get("alert_review_needed", True)}
+
         conn.execute(
             text(
                 "UPDATE public.career_members SET telegram_chat_id = NULL "
@@ -568,48 +678,56 @@ def login_by_code_or_email(chat_id: str, raw_query: str) -> Dict[str, Any]:
             text(
                 "UPDATE public.career_members "
                 "SET telegram_chat_id = :cid, "
-                "    notification_preferences = COALESCE(NULLIF(notification_preferences, 'null'::jsonb), '{}'::jsonb) "
-                "        || jsonb_build_object('telegram_enabled', true, 'telegram_chat_id', :cid), "
-                "    profile_json = jsonb_set("
-                "        COALESCE(NULLIF(profile_json, 'null'::jsonb), '{}'::jsonb), "
-                "        '{notification_channels}', "
-                "        COALESCE(NULLIF(profile_json->'notification_channels', 'null'::jsonb), '{}'::jsonb) "
-                "            || jsonb_build_object('telegram_enabled', true, 'telegram_chat_id', :cid), "
-                "        true"
-                "    ), "
+                "    notification_preferences = CAST(:np AS jsonb), "
+                "    profile_json = CAST(:pj AS jsonb), "
                 "    last_login_at = NOW(), updated_at = NOW() "
                 "WHERE firebase_uid = :uid"
             ),
-            {"cid": cid, "uid": target_uid},
+            {
+                "cid": cid,
+                "np": json.dumps(np, ensure_ascii=False),
+                "pj": json.dumps(pj, ensure_ascii=False),
+                "uid": target_uid,
+            },
         )
 
     member = get_member_by_chat_id(cid)
-    return {"ok": True, "member": member}
+    fname = str((member or row).get("full_name") or "Üye").strip()
+    m_email = _mask_email(str((member or row).get("email") or ""))
+    label = f"{fname} ({m_email})" if m_email else fname
+    return {"ok": True, "member": member, "account_label": label}
 
 
 def logout_telegram_member(chat_id: str) -> int:
     """Telegram oturumunu ve Chat ID bağlantısını ayırır (kayıt silinmez, tekrar giriş yapılabilir)."""
     cid = str(chat_id).strip()
     with engine.begin() as conn:
-        res = conn.execute(
-            text(
-                "UPDATE public.career_members "
-                "SET telegram_chat_id = NULL, "
-                "    notification_preferences = COALESCE(NULLIF(notification_preferences, 'null'::jsonb), '{}'::jsonb) "
-                "        || jsonb_build_object('telegram_enabled', false), "
-                "    profile_json = jsonb_set("
-                "        COALESCE(NULLIF(profile_json, 'null'::jsonb), '{}'::jsonb), "
-                "        '{notification_channels}', "
-                "        COALESCE(NULLIF(profile_json->'notification_channels', 'null'::jsonb), '{}'::jsonb) "
-                "            || jsonb_build_object('telegram_enabled', false), "
-                "        true"
-                "    ), "
-                "    updated_at = NOW() "
-                "WHERE telegram_chat_id = :cid"
-            ),
+        rows = conn.execute(
+            text("SELECT firebase_uid, notification_preferences, profile_json FROM public.career_members WHERE telegram_chat_id = :cid"),
             {"cid": cid},
-        )
-        return int(res.rowcount or 0)
+        ).mappings().all()
+        for r in rows:
+            np = _parse_json_obj(r.get("notification_preferences"), {})
+            np["telegram_enabled"] = False
+            pj = _parse_json_obj(r.get("profile_json"), {})
+            pj_nc = pj.get("notification_channels") if isinstance(pj.get("notification_channels"), dict) else {}
+            pj["notification_channels"] = {**pj_nc, "telegram_enabled": False}
+            conn.execute(
+                text(
+                    "UPDATE public.career_members "
+                    "SET telegram_chat_id = NULL, "
+                    "    notification_preferences = CAST(:np AS jsonb), "
+                    "    profile_json = CAST(:pj AS jsonb), "
+                    "    updated_at = NOW() "
+                    "WHERE firebase_uid = :uid"
+                ),
+                {
+                    "np": json.dumps(np, ensure_ascii=False),
+                    "pj": json.dumps(pj, ensure_ascii=False),
+                    "uid": str(r["firebase_uid"]),
+                },
+            )
+        return len(rows)
 
 
 def save_member_profile(member_row: Dict[str, Any], updates: Dict[str, Any]) -> Dict[str, Any]:
@@ -758,7 +876,7 @@ def toggle_shortlist_applied(uid: str, job_id: str) -> str:
 
 
 # =============================================================================
-# Bölüm Arama & Puan Ayrıştırma Yardımcıları (Saf Fonksiyonlar)
+# Bölüm Arama, Puan Ayrıştırma, KPSS Hesaplama & Hızlı Filtreler
 # =============================================================================
 
 def search_osym_departments(
@@ -809,10 +927,7 @@ def search_osym_departments(
 
 
 def parse_scores_input(raw_text: str, edu_level: str) -> Optional[Dict[str, Any]]:
-    """
-    '81.4', 'P3:81.4 YDS:65', 'EKPSS:78 ALES:75', 'kura', 'KPSS yok' gibi metinleri ayrıştırır.
-    Geçersizse None döner.
-    """
+    """'81.4', 'P3:81.4 YDS:65', 'EKPSS:78 ALES:75', 'kura' gibi metinleri ayrıştırır."""
     txt = (raw_text or "").strip()
     if not txt:
         return None
@@ -873,6 +988,50 @@ def parse_scores_input(raw_text: str, edu_level: str) -> Optional[Dict[str, Any]
             return res
 
     return None
+
+
+def estimate_kpss_score(gy_net: float, gk_net: float, edu_level: str = "lisans") -> Dict[str, Any]:
+    """Web sitesindeki KPSS Puan Hesaplama Aracı ile birebir aynı katsayıları kullanarak puan hesaplar."""
+    gy = max(0.0, min(60.0, float(gy_net)))
+    gk = max(0.0, min(60.0, float(gk_net)))
+    c = KPSS_COEFFS.get(edu_level, KPSS_COEFFS["lisans"])
+    score = round(max(40.0, min(100.0, c["base"] + gy * c["gy"] + gk * c["gk"])), 2)
+    return {
+        "score": score,
+        "score_type": c["key"],
+        "label": c["label"],
+        "gy_net": round(gy, 2),
+        "gk_net": round(gk, 2),
+        "total_net": round(gy + gk, 2),
+    }
+
+
+def parse_nets_input(raw_text: str) -> Optional[Tuple[float, float]]:
+    """'42 38' veya 'GY:42.5 GK:37' gibi net girişlerini (gy, gk) olarak ayrıştırır."""
+    norm = (raw_text or "").strip().replace(",", ".")
+    m_named = re.search(r"GY\s*[:=]?\s*(-?\d+(?:\.\d+)?).*?GK\s*[:=]?\s*(-?\d+(?:\.\d+)?)", norm, re.IGNORECASE)
+    if m_named:
+        gy, gk = float(m_named.group(1)), float(m_named.group(2))
+        if 0 <= gy <= 60 and 0 <= gk <= 60:
+            return gy, gk
+    m_pair = re.fullmatch(r"\s*(\d+(?:\.\d+)?)\s+[,/;]?\s*(\d+(?:\.\d+)?)\s*", norm)
+    if m_pair:
+        gy, gk = float(m_pair.group(1)), float(m_pair.group(2))
+        if 0 <= gy <= 60 and 0 <= gk <= 60:
+            return gy, gk
+    return None
+
+
+def filter_job_items(items: List[Dict[str, Any]], filter_key: str) -> List[Dict[str, Any]]:
+    """Liste üzerinde hızlı filtre çiplerini (all / kpss_free / 4b / urgent) uygular."""
+    fk = str(filter_key or "all").strip().lower()
+    if fk == "kpss_free":
+        return [m for m in items if m.get("is_kpss_free")]
+    if fk == "4b":
+        return [m for m in items if m.get("is_4b") or str(m.get("employment_regime") or "") == "4B_SOZLESMELI"]
+    if fk == "urgent":
+        return [m for m in items if m.get("days_to_end") is not None and 0 <= int(m["days_to_end"]) <= 3]
+    return list(items)
 
 
 def _normalize_job_id(raw_id: Any) -> str:
@@ -948,11 +1107,22 @@ def clamp_page(total_items: int, page: int, page_size: int = PAGE_SIZE) -> Tuple
     return safe_page, total_pages
 
 
+def _score_bar(score: int) -> str:
+    s = max(0, min(100, int(score)))
+    filled = max(1, min(5, round(s / 20)))
+    return ("🟩" * filled) + ("⬜" * (5 - filled)) + f" %{s}"
+
+
 # =============================================================================
-# HTML Mesaj & Kart Oluşturucuları
+# HTML Mesaj, Dashboard, İlan Detayı, Taban Puan & Yol Haritası Görünümleri
 # =============================================================================
 
-def _format_profile_summary_html(member_row: Dict[str, Any], profile: Dict[str, Any], buckets: Optional[Dict[str, List[Dict[str, Any]]]] = None) -> str:
+def _format_profile_summary_html(
+    member_row: Dict[str, Any],
+    profile: Dict[str, Any],
+    buckets: Optional[Dict[str, List[Dict[str, Any]]]] = None,
+    coaching_headline: str = "",
+) -> str:
     edu = EDU_LABELS.get(str(profile.get("education_level") or "lisans"), "Lisans")
     dept = str(profile.get("department_text") or "Belirtilmedi")
     codes = ", ".join(profile.get("dept_osym_codes") or []) or "Genel"
@@ -980,25 +1150,44 @@ def _format_profile_summary_html(member_row: Dict[str, Any], profile: Dict[str, 
     acct_type = "Telegram Üyesi" if uid.startswith("tg_") else "Web + Telegram Bağlı Hesap"
 
     lines = [
-        "👤 <b>Atama Robotu Profilin</b>",
+        "🏛️ <b>Kamu Atama &amp; Kariyer Kokpiti</b>",
         f"• Hesap: <i>{html.escape(acct_type)}</i> (Kod: <code>{html.escape(ref_code)}</code>)",
-        f"• Öğrenim: <b>{html.escape(edu)}</b>",
-        f"• Bölüm / Kodlar: <b>{html.escape(dept)}</b> (<code>{html.escape(codes)}</code>)",
+        f"• Öğrenim: <b>{html.escape(edu)}</b> | Bölüm: <b>{html.escape(dept)}</b> (<code>{html.escape(codes)}</code>)",
         f"• Puanlar: <b>{html.escape(score_txt)}</b>",
-        f"• Doğum / Cinsiyet / Askerlik: {html.escape(str(profile.get('birth_year') or '-'))} • {html.escape(gen)} • {html.escape(mil)}",
-        f"• Şehir Tercihi: <b>{html.escape(cities)}</b>",
+        f"• Kişisel: {html.escape(str(profile.get('birth_year') or '-'))} • {html.escape(gen)} • {html.escape(mil)} | Şehir: <b>{html.escape(cities)}</b>",
         f"• Belgeler: <code>{html.escape(certs)}</code>",
     ]
+    if coaching_headline:
+        lines.append(f"\n💡 <i>{html.escape(coaching_headline)}</i>")
     if buckets is not None:
         lines.extend([
             "",
-            "📊 <b>Anlık Canlı Tarama Özeti:</b>",
-            f"  🎯 PDF-Doğrulanmış Uygun: <b>{len(buckets['matches'])}</b>",
-            f"  🔍 PDF İncelemesi Gereken: <b>{len(buckets['review'])}</b>",
-            f"  ⚡ Kıl Payı Fırsat: <b>{len(buckets['nearmiss'])}</b>",
-            f"  ⏳ Son 3 Gün Acil: <b>{len(buckets['urgent'])}</b>",
+            "📊 <b>Canlı İlan Taraması:</b>",
+            f"  🎯 PDF-Doğrulanmış: <b>{len(buckets['matches'])}</b>  |  🔍 İncelenmeli: <b>{len(buckets['review'])}</b>",
+            f"  ⚡ Kıl Payı Fırsat: <b>{len(buckets['nearmiss'])}</b>  |  ⏳ Son 3 Gün Acil: <b>{len(buckets['urgent'])}</b>",
         ])
     return "\n".join(lines)
+
+
+def _build_dashboard_inline_kb(buckets: Dict[str, List[Dict[str, Any]]]) -> List[List[Dict[str, str]]]:
+    return [
+        [
+            {"text": f"🎯 Uygun ({len(buckets['matches'])})", "callback_data": "lst:matches:0"},
+            {"text": f"🔍 İncele ({len(buckets['review'])})", "callback_data": "lst:review:0"},
+        ],
+        [
+            {"text": f"⚡ Kıl Payı ({len(buckets['nearmiss'])})", "callback_data": "lst:nearmiss:0"},
+            {"text": f"⏳ Son 3 Gün ({len(buckets['urgent'])})", "callback_data": "lst:urgent:0"},
+        ],
+        [
+            {"text": "📈 Taban Puanlar", "callback_data": "view:taban:0"},
+            {"text": "🧭 Yol Haritam", "callback_data": "view:roadmap:0"},
+        ],
+        [
+            {"text": "🧮 KPSS Hesapla", "callback_data": "view:calc:0"},
+            {"text": "🌐 Sitede Tüm İlanlar", "url": f"{SITE_BASE_URL}/?utm_source=telegram_bot&utm_medium=dashboard"},
+        ],
+    ]
 
 
 def format_list_page_html(
@@ -1006,29 +1195,45 @@ def format_list_page_html(
     items: List[Dict[str, Any]],
     page: int,
     extra_note: str = "",
+    active_filter: str = "all",
 ) -> Tuple[str, List[List[Dict[str, str]]]]:
     headers = {
         "matches": ("🎯 PDF-Doğrulanmış Uygun İlanlar", "Profiline birebir uyan ve PDF kadro satırı doğrulanmış ilanlar:"),
-        "review": ("🔍 PDF'i Okunamayan / İncelenmesi Gerekenler", "PDF/ek belgesi otomatik okunamadı ama ön şartların tutuyor. Başvuru öncesi resmi ilanı incele:"),
+        "review": ("🔍 PDF'i Okunamayan / İncelenmesi Gerekenler", "PDF/ek belgesi otomatik okunamadı ama ön şartların tutuyor. İlan detayını sitemizden kontrol et:"),
         "nearmiss": ("⚡ Kıl Payı Kaçan Fırsatlar", "Küçük bir eksik (sertifika/puan/dil) nedeniyle kaçan ilanlar:"),
         "urgent": ("⏳ Son 3 Gün İçinde Kapananlar", "Başvuru süresi bitmek üzere olan uyumlu ilanlar:"),
         "search": ("🔎 Arama Sonuçları", extra_note or "Canlı ilan veritabanındaki eşleşmeler:"),
     }
     title, subtitle = headers.get(list_type, ("📋 İlan Listesi", ""))
-    safe_page, total_pages = clamp_page(len(items), page)
 
-    if not items:
+    filtered = filter_job_items(items, active_filter) if list_type in ("matches", "review") else list(items)
+    safe_page, total_pages = clamp_page(len(filtered), page)
+
+    kb_chips: List[Dict[str, str]] = []
+    if list_type in ("matches", "review"):
+        for fkey, flbl in (("all", "Tümü"), ("kpss_free", "KPSS'siz"), ("4b", "4/B"), ("urgent", "⏳ Acil")):
+            mark = "• " if active_filter == fkey else ""
+            kb_chips.append({"text": f"{mark}{flbl}", "callback_data": f"flt:{list_type}:{fkey}"})
+
+    if not filtered:
         empty_msg = (
             f"<b>{title}</b>\n\n"
-            "Bu kategoride şu an açık ilan bulunamadı.\n"
-            "• <b>👤 Profilim & Düzenle</b> üzerinden şehir veya alım kanallarını (4/B, İŞKUR, Akademik) genişletebilirsiniz."
+            "Bu filtre veya kategoride şu an açık ilan bulunamadı.\n"
+            "• Filtreyi <b>Tümü</b> yapabilir veya <b>👤 Profilim</b> menüsünden şehir/alım türlerini genişletebilirsin."
         )
-        return empty_msg, [[{"text": "👤 Profili Düzenle", "callback_data": "wiz:menu:0"}]]
+        kb: List[List[Dict[str, str]]] = []
+        if kb_chips:
+            kb.append(kb_chips)
+        kb.append([
+            {"text": "✏️ Profili Düzenle", "callback_data": "wiz:go:1"},
+            {"text": "🏠 Ana Menü", "callback_data": "home:main"},
+        ])
+        return empty_msg, kb
 
     start = safe_page * PAGE_SIZE
-    slice_items = items[start:start + PAGE_SIZE]
+    slice_items = filtered[start:start + PAGE_SIZE]
     lines = [
-        f"<b>{title} ({len(items)})</b>",
+        f"<b>{title} ({len(filtered)})</b>",
         f"<i>{html.escape(subtitle)}</i>",
         "",
     ]
@@ -1047,13 +1252,13 @@ def format_list_page_html(
             blocker = html.escape(str(item.get("primary_blocker") or (item.get("blockers") or ["Eksik şart"])[0])[:95])
             meta = f"📍 {city} | {dl_badge}\n   ⚠️ {blocker}"
         elif list_type == "review":
-            meta = f"📍 {city} | {dl_badge} | 🔍 <i>Resmi kılavuzu incele</i>"
+            meta = f"📍 {city} | {dl_badge} | 🔍 <i>İnceleme önerilir</i>"
         elif list_type == "search":
             badge = str(item.get("_search_badge") or "✅ İlan")
             meta = f"{badge} | 📍 {city} | {dl_badge}"
         else:
             sc = int(item.get("score") or 0)
-            meta = f"🎯 %{sc} Uyum | 📍 {city} | {dl_badge}"
+            meta = f"🎯 %{sc} | 📍 {city} | {dl_badge}"
 
         lines.append(f"<b>{idx}. {inst}</b> — {ttl}\n   {meta}")
         num_buttons.append({"text": f"{idx}️⃣ İncele", "callback_data": f"job:{list_type}:{safe_page}:{jid}"})
@@ -1061,6 +1266,8 @@ def format_list_page_html(
     lines.append(f"\n📄 <i>Sayfa {safe_page + 1} / {total_pages}</i>")
 
     keyboard: List[List[Dict[str, str]]] = []
+    if kb_chips:
+        keyboard.append(kb_chips)
     for i in range(0, len(num_buttons), 3):
         keyboard.append(num_buttons[i:i + 3])
 
@@ -1072,6 +1279,7 @@ def format_list_page_html(
         nav_row.append({"text": "Sonraki ▶️", "callback_data": f"lst:{list_type}:{safe_page + 1}"})
     if len(nav_row) > 1:
         keyboard.append(nav_row)
+    keyboard.append([{"text": "🏠 Ana Menü", "callback_data": "home:main"}])
 
     return "\n".join(lines), keyboard
 
@@ -1092,7 +1300,12 @@ def format_job_detail_html(
     quota = html.escape(str(src.get("quota_display") or raw.get("quota_display") or raw.get("total_positions") or "-"))
     end_str = html.escape(str(src.get("end_date_str") or raw.get("end_date_str") or raw.get("application_end_date") or "-"))
     dl = src.get("days_to_end")
-    dl_txt = "🔴 BUGÜN SON GÜN" if dl == 0 else (f"Son {dl} gün" if dl is not None and dl >= 0 else "")
+    dl_txt = "🔴 BUGÜN SON GÜN" if dl == 0 else (f"🟠 Son {dl} gün" if dl is not None and 0 < dl <= 3 else (f"Son {dl} gün" if dl is not None and dl >= 0 else ""))
+
+    regime_code = str(src.get("employment_regime") or "")
+    regime_txt = REGIME_LABELS.get(regime_code, "Kamu Alımı")
+    interview_txt = "Mülakat / Sözlü Sınavlı" if src.get("has_interview") else ("KPSS / Puan Esaslı" if not src.get("is_kpss_free") else "KPSS'siz / Kura")
+    app_ch = CHANNEL_LABELS.get(str(src.get("application_channel") or ""), "İlan Kılavuzunda")
 
     verified = is_pdf_verified_match(src, raw)
     bucket = str(src.get("bucket") or "")
@@ -1101,8 +1314,9 @@ def format_job_detail_html(
         f"🏛️ <b>{inst}</b>",
         f"📌 <b>{ttl}</b>",
         "",
-        f"📍 <b>Şehir:</b> {city}",
-        f"👥 <b>Kontenjan:</b> {quota}",
+        f"📍 <b>Şehir:</b> {city}  |  👥 <b>Kontenjan:</b> {quota}",
+        f"⚖️ <b>Statü:</b> {html.escape(regime_txt)} ({html.escape(interview_txt)})",
+        f"🧭 <b>Başvuru Kanalı:</b> {html.escape(app_ch)}",
         f"📅 <b>Son Başvuru:</b> {end_str}" + (f" ({dl_txt})" if dl_txt else ""),
     ]
 
@@ -1110,12 +1324,12 @@ def format_job_detail_html(
         sc = int(match_obj.get("score") or 0)
         band = html.escape(str(match_obj.get("band") or ""))
         if bucket == "ELIGIBLE" and verified:
-            lines.append(f"🎯 <b>Durum:</b> ✅ PDF-Doğrulanmış Uygun (%{sc} • {band})")
+            lines.append(f"🎯 <b>Uyum Skoru:</b> {_score_bar(sc)} ({band})")
         elif not verified or bucket == "VERIFY_GUIDE":
             lines.append("🔍 <b>Durum:</b> PDF okunamadı / İncelenmesi Gereken İlan")
-            lines.append("<i>Ön şartların profilinle uyuşuyor ancak PDF/ek kadro tablosu otomatik çözülemedi. Başvuru öncesi resmi ilandan bölüm ve özel şartları teyit et.</i>")
+            lines.append("<i>Ön şartların profilinle uyuşuyor ancak PDF kadro tablosu otomatik çözülemedi. Başvuru öncesi sitemizdeki ilandan bölüm ve özel şartları incele.</i>")
         elif bucket == "NEAR_MISS":
-            lines.append(f"⚡ <b>Durum:</b> Kıl Payı Fırsat (%{sc})")
+            lines.append(f"⚡ <b>Durum:</b> Kıl Payı Fırsat ({_score_bar(sc)})")
         elif bucket == "ELIMINATED":
             lines.append("❌ <b>Durum:</b> Elenen İlan")
 
@@ -1148,31 +1362,134 @@ def format_job_detail_html(
     pdf_sum = str(raw.get("pdf_summary") or src.get("pdf_summary") or "").strip()
     if pdf_sum:
         lines.append("")
-        lines.append(f"📝 <b>Özet:</b> {html.escape(pdf_sum[:320])}")
+        lines.append(f"📝 <b>Özet:</b> {html.escape(pdf_sum[:300])}")
 
     detail_path = str(src.get("detail_url") or raw.get("detail_url") or "").strip()
-    site_url = f"{SITE_BASE_URL}{detail_path}" if detail_path.startswith("/") else _safe_https_url(detail_path)
+    site_url = build_site_job_url(job_id, detail_path, utm_medium="bot_card")
     pdf_or_src = _safe_https_url(raw.get("pdf_url") or src.get("pdf_url") or raw.get("source_url") or src.get("source_url"))
 
-    keyboard: List[List[Dict[str, str]]] = []
-    link_row: List[Dict[str, str]] = []
-    if site_url:
-        link_row.append({"text": "🌐 İlan Detayı (Site)", "url": site_url})
+    keyboard: List[List[Dict[str, str]]] = [
+        [{"text": "🌐 İlanı Sitemizde İncele & Başvur →", "url": site_url}],
+    ]
+    row2: List[Dict[str, str]] = []
     if pdf_or_src:
-        link_row.append({"text": "📄 Resmi PDF / Kaynak", "url": pdf_or_src})
-    if link_row:
-        keyboard.append(link_row)
-
+        row2.append({"text": "📄 Resmi PDF / Kaynak", "url": pdf_or_src})
     sl_label = "🗑️ Sepetten Çıkar" if in_shortlist else "⭐ Sepete Ekle"
+    row2.append({"text": sl_label, "callback_data": f"sl_tog:{list_type}:{page}:{job_id}"})
+    keyboard.append(row2)
     keyboard.append([
-        {"text": sl_label, "callback_data": f"sl_tog:{list_type}:{page}:{job_id}"},
         {"text": "◀️ Listeye Dön", "callback_data": f"lst:{list_type}:{page}"},
+        {"text": "🏠 Ana Menü", "callback_data": "home:main"},
     ])
     return "\n".join(lines), keyboard
 
 
+def format_historical_taban_html(
+    eval_res: Dict[str, Any],
+    profile: Dict[str, Any],
+    page: int,
+) -> Tuple[str, List[List[Dict[str, str]]]]:
+    hist = list(eval_res.get("historical_matches") or [])
+    safe_page, total_pages = clamp_page(len(hist), page)
+    if not hist:
+        return (
+            "📈 <b>Geçmiş Dönem Taban Puanları</b>\n\nProfilinizdeki bölüm/öğrenim düzeyine uygun geçmiş dönem taban puanı referansı bulunamadı. Bölümünüzü düzenleyerek tekrar bakabilirsiniz.",
+            [[{"text": "✏️ Profili Düzenle", "callback_data": "wiz:go:1"}, {"text": "🏠 Ana Menü", "callback_data": "home:main"}]],
+        )
+
+    slice_items = hist[safe_page * PAGE_SIZE:(safe_page + 1) * PAGE_SIZE]
+    user_sc = eval_res.get("user_score")
+    lines = [
+        f"📈 <b>Profiline Uygun Geçmiş Taban Puanlar ({len(hist)})</b>",
+        f"<i>Senin KPSS puanın: <b>{user_sc if user_sc is not None else 'Girilmedi'}</b> • ÖSYM / 4B referans arşivi</i>",
+        "",
+    ]
+    for idx, h in enumerate(slice_items, start=1):
+        inst = html.escape(str(h.get("institution") or "Kurum")[:65])
+        ttl = html.escape(str(h.get("title") or "Kadro")[:75])
+        period = html.escape(str(h.get("period") or "-"))
+        city = html.escape(str(h.get("city") or "Türkiye Geneli")[:30])
+        min_s = h.get("min_score")
+        max_s = h.get("max_score")
+        quota = h.get("quota") or "-"
+        delta = h.get("score_delta")
+        band = html.escape(str(h.get("market_band") or ""))
+        if delta is not None:
+            d_val = float(delta)
+            d_txt = f"🟢 +{d_val:.2f} puan üstündesin" if d_val >= 1.5 else (f"🟡 {d_val:+.2f} sınırda" if d_val >= -1.5 else f"🔴 {d_val:.2f} altında")
+        else:
+            d_txt = band or "Referans"
+        sc_rng = f"{min_s} – {max_s}" if (min_s and max_s) else f"Taban: {min_s or '-'}"
+        lines.append(
+            f"<b>{idx}. {inst}</b> — {ttl}\n"
+            f"   📅 {period} | 📍 {city} | 👥 {quota} kişi\n"
+            f"   📊 {sc_rng} | {d_txt}"
+        )
+
+    lines.append(f"\n📄 <i>Sayfa {safe_page + 1} / {total_pages}</i>")
+    kb: List[List[Dict[str, str]]] = []
+    nav: List[Dict[str, str]] = []
+    if safe_page > 0:
+        nav.append({"text": "◀️ Önceki", "callback_data": f"view:taban:{safe_page - 1}"})
+    nav.append({"text": f"{safe_page + 1}/{total_pages}", "callback_data": "noop"})
+    if safe_page + 1 < total_pages:
+        nav.append({"text": "Sonraki ▶️", "callback_data": f"view:taban:{safe_page + 1}"})
+    if len(nav) > 1:
+        kb.append(nav)
+    kb.append([
+        {"text": "🧭 Yol Haritam", "callback_data": "view:roadmap:0"},
+        {"text": "🌐 Detaylı Rehber", "url": f"{SITE_BASE_URL}/rehber/osym-merkezi-atama-tercih-stratejisi-ve-nitelik-kodlari/?utm_source=telegram_bot"},
+    ])
+    kb.append([{"text": "🏠 Ana Menü", "callback_data": "home:main"}])
+    return "\n".join(lines), kb
+
+
+def format_roadmap_html(eval_res: Dict[str, Any]) -> Tuple[str, List[List[Dict[str, str]]]]:
+    coaching = eval_res.get("profile_coaching") if isinstance(eval_res.get("profile_coaching"), dict) else {}
+    certs = list(eval_res.get("cert_impact_summary") or [])
+    roadmap = eval_res.get("roadmap") if isinstance(eval_res.get("roadmap"), dict) else {}
+
+    lines = ["🧭 <b>Kişisel Kariyer Yol Haritası &amp; Belge ROI</b>", ""]
+    if coaching.get("score_diagnosis"):
+        lines.append(f"📊 <b>Puan Teşhisi:</b>\n{html.escape(str(coaching['score_diagnosis'])[:480])}\n")
+
+    pillars = list(coaching.get("tactical_pillars") or [])
+    if pillars:
+        lines.append("🎯 <b>Öncelikli Taktik Adımlar:</b>")
+        for p in pillars[:3]:
+            lines.append(f"• <b>[{html.escape(str(p.get('tag') or 'ADIM'))}] {html.escape(str(p.get('title') or ''))}:</b> {html.escape(str(p.get('summary') or '')[:220])}")
+        lines.append("")
+
+    if certs:
+        lines.append("📜 <b>En Yüksek Getirili Belgeler (Sertifika ROI):</b>")
+        for c in certs[:4]:
+            lines.append(
+                f"• <b>{html.escape(str(c.get('code') or ''))} — {html.escape(str(c.get('title') or '')[:55])}</b>\n"
+                f"  🔓 +{int(c.get('active_unlocked') or 0)} aktif / {int(c.get('unlocked_count') or 0)} toplam kadro • ⏱️ ~{int(c.get('weeks') or 1)} hafta"
+            )
+        lines.append("")
+
+    steps30 = list(roadmap.get("steps_30d") or [])
+    if steps30:
+        lines.append("🗓️ <b>İlk 30 Gün Eylem Planı:</b>")
+        for s in steps30[:3]:
+            lines.append(f"  ✓ {html.escape(str(s)[:160])}")
+
+    kb = [
+        [
+            {"text": "📈 Taban Puanları Gör", "callback_data": "view:taban:0"},
+            {"text": "⚡ Kıl Payı Fırsatlar", "callback_data": "lst:nearmiss:0"},
+        ],
+        [
+            {"text": "🌐 İstihdam Rehberini Oku", "url": f"{SITE_BASE_URL}/rehber/?utm_source=telegram_bot&utm_medium=roadmap"},
+            {"text": "🏠 Ana Menü", "callback_data": "home:main"},
+        ],
+    ]
+    return "\n".join(lines), kb
+
+
 # =============================================================================
-# 6 Adımlı Etkileşimli Sihirbaz & Bildirim Paneli Görünümleri
+# 6 Adımlı Etkileşimli Sihirbaz & Bildirim Paneli
 # =============================================================================
 
 def _send_or_edit_wizard(
@@ -1383,6 +1700,7 @@ def _format_notifications_panel(member_row: Dict[str, Any]) -> Tuple[str, List[L
             {"text": "🔑 Site Hesabına Bağlan", "callback_data": "auth:login_prompt"},
             {"text": "🚪 Çıkış Yap", "callback_data": "auth:logout"},
         ],
+        [{"text": "🏠 Ana Menü", "callback_data": "home:main"}],
     ]
     return txt, kb
 
@@ -1397,7 +1715,7 @@ def _show_shortlist_view(bot_token: str, chat_id: str, message_id: Optional[int]
             chat_id,
             message_id,
             "⭐ <b>Favorilerim (Tercih Sepeti)</b>\n\nHenüz sepetine eklediğin bir ilan yok. İlan detay kartından <b>⭐ Sepete Ekle</b> diyerek takip listene alabilirsin.",
-            [[{"text": "🎯 Uygun İlanları Aç", "callback_data": "lst:matches:0"}]],
+            [[{"text": "🎯 Uygun İlanları Aç", "callback_data": "lst:matches:0"}, {"text": "🏠 Ana Menü", "callback_data": "home:main"}]],
         )
         return
 
@@ -1424,6 +1742,7 @@ def _show_shortlist_view(bot_token: str, chat_id: str, message_id: Optional[int]
         nav.append({"text": "Sonraki ▶️", "callback_data": f"lst:shortlist:{safe_page + 1}"})
     if len(nav) > 1:
         kb.append(nav)
+    kb.append([{"text": "🏠 Ana Menü", "callback_data": "home:main"}])
     _edit_or_send(bot_token, chat_id, message_id, "\n".join(lines), kb)
 
 
@@ -1479,12 +1798,13 @@ def _send_guest_welcome(bot_token: str, chat_id: str, reason: str = "") -> None:
         intro
         + "🤖 <b>Kamu Personel Rehberi — Telegram Atama &amp; Bildirim Robotu</b>\n\n"
         "Profiline (öğrenim, bölüm/ÖSYM kodu, KPSS/EKPSS/ALES/YDS, şehir, askerlik) göre tüm açık kamu ilanlarını "
-        "tarayıp <b>PDF-doğrulanmış</b> uygun kadroları ve <b>PDF'i okunamayan / inceleme gereken</b> fırsatları burada görebilir, günlük bildirim alabilirsin.\n\n"
+        "tarayıp <b>PDF-doğrulanmış</b> uygun kadroları, <b>inceleme gereken</b> fırsatları ve <b>geçmiş taban puanları</b> burada görebilir, sitemizdeki tam kılavuzlara ulaşabilirsin.\n\n"
         "Başlamak için bir seçenek seç:"
     )
     inline_kb = [
         [{"text": "🆕 Telegram'dan Hızlı Kayıt Ol", "callback_data": "auth:register"}],
         [{"text": "🔑 Site Hesabımla Giriş Yap (Kod / E-posta)", "callback_data": "auth:login_prompt"}],
+        [{"text": "🌐 Web Sitemizi Ziyaret Et", "url": f"{SITE_BASE_URL}/?utm_source=telegram_bot&utm_medium=welcome"}],
     ]
     _send_msg(bot_token, chat_id, txt, reply_markup=_build_main_reply_keyboard(False))
     _send_msg(bot_token, chat_id, "👇 Hesap işlemini seç:", reply_markup={"inline_keyboard": inline_kb})
@@ -1494,26 +1814,84 @@ def _send_help(bot_token: str, chat_id: str, logged_in: bool) -> None:
     txt = (
         "ℹ️ <b>Atama Robotu Kullanım Kılavuzu</b>\n\n"
         "<b>Komutlar:</b>\n"
-        "• /start — Ana menü ve hesap durumu\n"
+        "• /start — Ana kokpit ve hesap durumu\n"
         "• /ilanlar — Profiline uygun PDF-doğrulanmış ilanlar\n"
         "• /incele — PDF okunamayan, manuel inceleme gereken uyumlu ilanlar\n"
         "• /kilpayi — Küçük eksiklerle kaçan kıl payı fırsatlar\n"
         "• /acil — Son 3 gün içinde kapanan ilanlar\n"
+        "• /taban — Geçmiş ÖSYM &amp; 4B taban puanları\n"
+        "• /yolharitasi — Puan teşhisi &amp; sertifika ROI planı\n"
+        "• /hesapla — Hızlı KPSS net-puan hesaplayıcı\n"
         "• /ara <i>kelime</i> — Kurum/şehir/unvan arama (ör. <code>/ara ankara</code>)\n"
         "• /sepet — Favori / başvurulan ilanlar listesi\n"
-        "• /profil — Profil özeti ve 6 adımlı düzenleme sihirbazı\n"
-        "• /bildirim — Günlük bildirim anahtarları ve anlık test özeti\n"
-        "• /id — Telegram Chat ID numaran\n\n"
-        f"🌐 Web Atama Robotu: {ROBOT_URL}"
+        "• /profil — Profil özeti ve 6 adımlı sihirbaz\n"
+        "• /bildirim — Günlük bildirim anahtarları ve anlık test özeti\n\n"
+        f"🌐 Web Sitemiz: {SITE_BASE_URL}/?utm_source=telegram_bot"
     )
     _send_msg(bot_token, chat_id, txt, reply_markup=_build_main_reply_keyboard(logged_in))
 
 
-def _send_member_home(bot_token: str, chat_id: str, member_row: Dict[str, Any], cache: JobDataCache, prefix: str = "") -> None:
-    prof, _, buckets = _evaluate_for_member(member_row, cache)
-    summary_txt = _format_profile_summary_html(member_row, prof, buckets)
-    full_txt = (f"{prefix}\n\n{summary_txt}" if prefix else summary_txt)
-    _send_msg(bot_token, chat_id, full_txt, reply_markup=_build_main_reply_keyboard(True))
+def _send_member_home(
+    bot_token: str,
+    chat_id: str,
+    member_row: Dict[str, Any],
+    cache: JobDataCache,
+    prefix: str = "",
+    message_id: Optional[int] = None,
+) -> None:
+    prof, eval_res, buckets = _evaluate_for_member(member_row, cache)
+    coaching = eval_res.get("profile_coaching") if isinstance(eval_res.get("profile_coaching"), dict) else {}
+    headline = str(coaching.get("headline") or "")
+    summary_txt = _format_profile_summary_html(member_row, prof, buckets, coaching_headline=headline)
+    full_txt = f"{prefix}\n\n{summary_txt}" if prefix else summary_txt
+    kb = _build_dashboard_inline_kb(buckets)
+    if message_id:
+        _edit_or_send(bot_token, chat_id, message_id, full_txt, kb)
+    else:
+        _send_msg(bot_token, chat_id, full_txt, reply_markup=_build_main_reply_keyboard(True))
+        _send_msg(bot_token, chat_id, "⚡ <b>Hızlı Erişim Kokpiti:</b>", reply_markup={"inline_keyboard": kb})
+
+
+def _send_tools_hub(bot_token: str, chat_id: str, message_id: Optional[int] = None) -> None:
+    txt = (
+        "📈 <b>Taban Puanlar, Yol Haritası &amp; KPSS Hesaplayıcı</b>\n\n"
+        "Profiline göre geçmiş dönem taban puanlarını kıyasla, hangi sertifikanın kaç yeni kadro açtığını gör "
+        "veya KPSS netlerinle puan simülasyonu yap:"
+    )
+    kb = [
+        [
+            {"text": "📈 Geçmiş Taban Puanlar", "callback_data": "view:taban:0"},
+            {"text": "🧭 Yol Haritam & Belge ROI", "callback_data": "view:roadmap:0"},
+        ],
+        [
+            {"text": "🧮 KPSS Net→Puan Hesapla", "callback_data": "view:calc:0"},
+            {"text": "⏳ Son 3 Gün Acil", "callback_data": "lst:urgent:0"},
+        ],
+        [
+            {"text": "🌐 Web Sitemizde KPSS Rehberleri", "url": f"{SITE_BASE_URL}/rehber/?utm_source=telegram_bot&utm_medium=tools_hub"},
+            {"text": "🏠 Ana Menü", "callback_data": "home:main"},
+        ],
+    ]
+    _edit_or_send(bot_token, chat_id, message_id, txt, kb)
+
+
+def _send_calc_prompt(bot_token: str, chat_id: str, message_id: Optional[int], member_row: Optional[Dict[str, Any]]) -> None:
+    sess = _get_session(chat_id)
+    sess["mode"] = "calc_input"
+    edu = str(build_member_profile(member_row).get("education_level") or "lisans") if member_row else "lisans"
+    lbl = KPSS_COEFFS.get(edu, KPSS_COEFFS["lisans"])["label"]
+    txt = (
+        "🧮 <b>Hızlı KPSS Net → Puan Hesaplayıcı</b>\n\n"
+        f"Hedef düzey: <b>{html.escape(lbl)}</b>\n\n"
+        "✍️ <b>Genel Yetenek ve Genel Kültür netlerini aralarında boşlukla yazıp gönder:</b>\n"
+        "• Örnek: <code>42 38</code> veya <code>GY:42.5 GK:37</code>\n\n"
+        "<i>Not: Puan hesaplanınca bu puanla şu an kaç PDF-doğrulanmış ilana uyduğunu simüle edip tek tıkla profiline kaydedebilirsin.</i>"
+    )
+    kb = [
+        [{"text": "🌐 Detaylı Puan Hesaplama Aracı (Site)", "url": f"{SITE_BASE_URL}/araclar/kpss-puan-hesaplama/?utm_source=telegram_bot"}],
+        [{"text": "🏠 Ana Menü", "callback_data": "home:main"}],
+    ]
+    _edit_or_send(bot_token, chat_id, message_id, txt, kb)
 
 
 # =============================================================================
@@ -1529,6 +1907,7 @@ def _dispatch_list(
     list_type: str,
     page: int,
 ) -> None:
+    sess = _get_session(chat_id)
     if list_type == "shortlist":
         if not member_row:
             _send_guest_welcome(bot_token, chat_id, "🔒 Tercih Sepetini görmek için kayıt ol veya giriş yap.")
@@ -1537,7 +1916,7 @@ def _dispatch_list(
         return
 
     if list_type == "search":
-        q = str(_get_session(chat_id).get("last_search") or "").strip()
+        q = str(sess.get("last_search") or "").strip()
         hits, note = _search_jobs_for_member(q, member_row, cache)
         txt, kb = format_list_page_html("search", hits, page, extra_note=note)
         _edit_or_send(bot_token, chat_id, message_id, txt, kb)
@@ -1549,8 +1928,44 @@ def _dispatch_list(
 
     _, _, buckets = _evaluate_for_member(member_row, cache)
     items = buckets.get(list_type, [])
-    txt, kb = format_list_page_html(list_type, items, page)
+    active_filter = str((sess.get("list_filter") or {}).get(list_type) or "all")
+    txt, kb = format_list_page_html(list_type, items, page, active_filter=active_filter)
     _edit_or_send(bot_token, chat_id, message_id, txt, kb)
+
+
+def _run_start_command(
+    bot_token: str,
+    cid: str,
+    start_arg: str,
+    member: Optional[Dict[str, Any]],
+    cache: JobDataCache,
+) -> None:
+    sess = _get_session(cid)
+    sess["mode"] = None
+    arg = str(start_arg or "").strip()
+    if arg.lower().startswith("link_"):
+        res = login_by_code_or_email(cid, arg[5:])
+        if res.get("ok") and res.get("member"):
+            lbl = html.escape(str(res.get("account_label") or "Üye"))
+            _send_member_home(
+                bot_token,
+                cid,
+                res["member"],
+                cache,
+                prefix=f"✅ <b>Web Hesabın Başarıyla Bağlandı ({lbl})!</b> Sitedeki profilin ve sepetin senkronize edildi.",
+            )
+        else:
+            _send_guest_welcome(
+                bot_token,
+                cid,
+                f"⚠️ Bağlantı kodu eşleşmedi. Chat ID numaran: <code>{html.escape(cid)}</code>",
+            )
+        return
+
+    if member:
+        _send_member_home(bot_token, cid, member, cache)
+    else:
+        _send_guest_welcome(bot_token, cid)
 
 
 def _handle_message(bot_token: str, msg: Dict[str, Any], cache: JobDataCache) -> None:
@@ -1576,38 +1991,34 @@ def _handle_message(bot_token: str, msg: Dict[str, Any], cache: JobDataCache) ->
     sess = _get_session(cid)
     member = get_member_by_chat_id(cid)
 
-    # 1. Deep-link /start link_<CODE> veya /start id
-    link_m = re.match(r"^/start(?:@\w+)?\s+link_([A-Za-z0-9_-]{4,32})$", text_msg, re.IGNORECASE)
-    if link_m:
-        sess["mode"] = None
-        res = login_by_code_or_email(cid, link_m.group(1))
-        if res.get("ok") and res.get("member"):
-            _send_member_home(
-                bot_token,
-                cid,
-                res["member"],
-                cache,
-                prefix="✅ <b>Web Hesabın Başarıyla Bağlandı!</b> Sitedeki profilin ve sepetin Telegram ile senkronize edildi.",
-            )
-        else:
-            _send_guest_welcome(
-                bot_token,
-                cid,
-                f"⚠️ Bağlantı kodu eşleşmedi. Chat ID numaran: <code>{html.escape(cid)}</code>",
-            )
-        return
-
+    # /id veya /start id doğrulamadan bağımsız Chat ID gösterir
     if re.match(r"^/start(?:@\w+)?\s+id$", text_msg, re.IGNORECASE) or re.match(r"^/id(?:@\w+)?(?:\s|$)", text_msg, re.IGNORECASE):
         _send_msg(
             bot_token,
             cid,
             f"🆔 Telegram Chat ID numaran:\n<code>{html.escape(cid)}</code>\n\n"
-            "Site → Profil Ayarları → Bildirim Kanalları alanına yapıştırabilir veya doğrudan buradan /start ile kayıt olabilirsin.",
+            f"📢 Ana Kanal: {REQUIRED_CHANNEL_URL}",
             reply_markup=_build_main_reply_keyboard(bool(member)),
         )
         return
 
-    # 2. Sabit klavye butonları
+    # /start argümanını sakla (kanal kapısı açılınca çalıştırılmak üzere)
+    start_m = re.match(r"^/start(?:@\w+)?(?:\s+(.*))?$", text_msg, re.IGNORECASE)
+    if start_m:
+        sess["pending_start_arg"] = str(start_m.group(1) or "").strip()
+
+    # Zorunlu @kamupersonelrehberi Kanal Üyeliği Kapısı
+    gate = check_channel_membership(bot_token, cid, force=False)
+    if not gate["verified"]:
+        _send_channel_gate(bot_token, cid)
+        return
+
+    if start_m:
+        pending_arg = sess.pop("pending_start_arg", "")
+        _run_start_command(bot_token, cid, pending_arg, member, cache)
+        return
+
+    # Sabit klavye butonları
     if text_msg in MENU_BUTTON_MAP or text_msg in GUEST_BUTTON_MAP:
         sess["mode"] = None
         act = MENU_BUTTON_MAP.get(text_msg) or GUEST_BUTTON_MAP.get(text_msg)
@@ -1621,12 +2032,18 @@ def _handle_message(bot_token: str, msg: Dict[str, Any], cache: JobDataCache) ->
             _send_msg(
                 bot_token,
                 cid,
-                "🔑 <b>Site Hesabıyla Giriş</b>\n\nSitedeki <b>Davet/Bağlantı Kodunu</b> (Profil Ayarlarında görünür) veya siteye kayıtlı <b>E-posta adresini</b> sohbete yazıp gönder:",
+                "🔑 <b>Site Hesabıyla Giriş</b>\n\nSitedeki <b>Davet/Bağlantı Kodunu</b> (örn. <code>KPR-XXXXXX</code>) veya siteye kayıtlı <b>E-posta adresini</b> sohbete yazıp gönder:",
                 reply_markup={"inline_keyboard": [[{"text": "❌ İptal", "callback_data": "auth:cancel"}]]},
             )
             return
         if act == "help":
             _send_help(bot_token, cid, bool(member))
+            return
+        if act == "tools_hub":
+            if not member:
+                _send_guest_welcome(bot_token, cid)
+                return
+            _send_tools_hub(bot_token, cid, None)
             return
         if act == "search_prompt":
             sess["mode"] = "search_input"
@@ -1636,12 +2053,13 @@ def _handle_message(bot_token: str, msg: Dict[str, Any], cache: JobDataCache) ->
             if not member:
                 _send_guest_welcome(bot_token, cid)
                 return
-            prof, _, buckets = _evaluate_for_member(member, cache)
+            prof, eval_res, buckets = _evaluate_for_member(member, cache)
+            coaching = eval_res.get("profile_coaching") if isinstance(eval_res.get("profile_coaching"), dict) else {}
             _send_msg(
                 bot_token,
                 cid,
-                _format_profile_summary_html(member, prof, buckets),
-                reply_markup={"inline_keyboard": [[{"text": "✏️ Profili Adım Adım Düzenle", "callback_data": "wiz:go:1"}]]},
+                _format_profile_summary_html(member, prof, buckets, coaching_headline=str(coaching.get("headline") or "")),
+                reply_markup={"inline_keyboard": [[{"text": "✏️ Profili Adım Adım Düzenle", "callback_data": "wiz:go:1"}, {"text": "🏠 Ana Menü", "callback_data": "home:main"}]]},
             )
             return
         if act == "notifications":
@@ -1654,15 +2072,9 @@ def _handle_message(bot_token: str, msg: Dict[str, Any], cache: JobDataCache) ->
         _dispatch_list(bot_token, cid, None, member, cache, act, 0)
         return
 
-    # 3. Slash Komutları
+    # Slash Komutları
     if text_msg.startswith("/"):
         sess["mode"] = None
-        if re.match(r"^/start(?:@\w+)?(?:\s|$)", text_msg, re.IGNORECASE):
-            if member:
-                _send_member_home(bot_token, cid, member, cache)
-            else:
-                _send_guest_welcome(bot_token, cid)
-            return
         if re.match(r"^/(?:yardim|help)(?:@\w+)?(?:\s|$)", text_msg, re.IGNORECASE):
             _send_help(bot_token, cid, bool(member))
             return
@@ -1678,6 +2090,25 @@ def _handle_message(bot_token: str, msg: Dict[str, Any], cache: JobDataCache) ->
         if re.match(r"^/acil(?:@\w+)?(?:\s|$)", text_msg, re.IGNORECASE):
             _dispatch_list(bot_token, cid, None, member, cache, "urgent", 0)
             return
+        if re.match(r"^/taban(?:@\w+)?(?:\s|$)", text_msg, re.IGNORECASE):
+            if not member:
+                _send_guest_welcome(bot_token, cid)
+                return
+            prof, eval_res, _ = _evaluate_for_member(member, cache)
+            txt, kb = format_historical_taban_html(eval_res, prof, 0)
+            _send_msg(bot_token, cid, txt, reply_markup={"inline_keyboard": kb})
+            return
+        if re.match(r"^/yolharitasi(?:@\w+)?(?:\s|$)", text_msg, re.IGNORECASE):
+            if not member:
+                _send_guest_welcome(bot_token, cid)
+                return
+            _, eval_res, _ = _evaluate_for_member(member, cache)
+            txt, kb = format_roadmap_html(eval_res)
+            _send_msg(bot_token, cid, txt, reply_markup={"inline_keyboard": kb})
+            return
+        if re.match(r"^/hesapla(?:@\w+)?(?:\s|$)", text_msg, re.IGNORECASE):
+            _send_calc_prompt(bot_token, cid, None, member)
+            return
         if re.match(r"^/sepet(?:@\w+)?(?:\s|$)", text_msg, re.IGNORECASE):
             _dispatch_list(bot_token, cid, None, member, cache, "shortlist", 0)
             return
@@ -1685,22 +2116,16 @@ def _handle_message(bot_token: str, msg: Dict[str, Any], cache: JobDataCache) ->
             if not member:
                 _send_guest_welcome(bot_token, cid)
                 return
-            prof, _, buckets = _evaluate_for_member(member, cache)
+            prof, eval_res, buckets = _evaluate_for_member(member, cache)
+            coaching = eval_res.get("profile_coaching") if isinstance(eval_res.get("profile_coaching"), dict) else {}
             _send_msg(
                 bot_token,
                 cid,
-                _format_profile_summary_html(member, prof, buckets),
+                _format_profile_summary_html(member, prof, buckets, coaching_headline=str(coaching.get("headline") or "")),
                 reply_markup={"inline_keyboard": [[{"text": "✏️ Profili Düzenle", "callback_data": "wiz:go:1"}]]},
             )
             return
-        if re.match(r"^/bildirim(?:@\w+)?(?:\s|$)", text_msg, re.IGNORECASE):
-            if not member:
-                _send_guest_welcome(bot_token, cid)
-                return
-            txt, kb = _format_notifications_panel(member)
-            _send_msg(bot_token, cid, txt, reply_markup={"inline_keyboard": kb})
-            return
-        if re.match(r"^/durum(?:@\w+)?(?:\s|$)", text_msg, re.IGNORECASE):
+        if re.match(r"^/(?:bildirim|durum)(?:@\w+)?(?:\s|$)", text_msg, re.IGNORECASE):
             if not member:
                 _send_guest_welcome(bot_token, cid)
                 return
@@ -1710,7 +2135,7 @@ def _handle_message(bot_token: str, msg: Dict[str, Any], cache: JobDataCache) ->
         if re.match(r"^/(?:dur|stop)(?:@\w+)?(?:\s|$)", text_msg, re.IGNORECASE):
             if member:
                 member = update_member_notif_pref(member, "telegram_enabled", False)
-                _send_msg(bot_token, cid, "⏸️ Telegram günlük bildirimleri duraklatıldı. İstediğin zaman <b>🔔 Bildirimler &amp; Hesap</b> menüsünden açabilirsin.")
+                _send_msg(bot_token, cid, "⏸️ Telegram günlük bildirimleri duraklatıldı. İstediğin zaman <b>🔔 Bildirim &amp; Hesap</b> menüsünden açabilirsin.")
             else:
                 _send_msg(bot_token, cid, "ℹ️ Bu Chat ID ile aktif bir bildirim aboneliği bulunamadı.")
             return
@@ -1725,18 +2150,19 @@ def _handle_message(bot_token: str, msg: Dict[str, Any], cache: JobDataCache) ->
             _dispatch_list(bot_token, cid, None, member, cache, "search", 0)
             return
 
-    # 4. Etkileşimli Metin Giriş Modları
+    # Etkileşimli Metin Giriş Modları
     mode = sess.get("mode")
     if mode == "login_input":
         sess["mode"] = None
         res = login_by_code_or_email(cid, text_msg)
         if res.get("ok") and res.get("member"):
+            lbl = html.escape(str(res.get("account_label") or "Üye"))
             _send_member_home(
                 bot_token,
                 cid,
                 res["member"],
                 cache,
-                prefix="✅ <b>Giriş Başarılı!</b> Hesabın Telegram'a bağlandı ve tüm profilin yüklendi.",
+                prefix=f"✅ <b>Giriş Başarılı ({lbl})!</b> Site hesabın Telegram'a bağlandı ve tüm profilin yüklendi.",
             )
         elif res.get("reason") == "already_linked_other":
             _send_msg(
@@ -1746,7 +2172,48 @@ def _handle_message(bot_token: str, msg: Dict[str, Any], cache: JobDataCache) ->
                 "Lütfen web sitesindeki <i>Profil Ayarları → Davet Kodun</i> değerini yazarak veya 'Otomatik Bağla' linkiyle giriş yap.",
             )
         else:
-            _send_msg(bot_token, cid, "⚠️ Girdiğin kod veya e-posta ile eşleşen bir hesap bulunamadı. Tekrar deneyebilir veya <b>🆕 Hızlı Kayıt Ol</b> kullanabilirsin.")
+            sess["mode"] = "login_input"
+            _send_msg(
+                bot_token,
+                cid,
+                "⚠️ Girdiğin kod veya e-posta ile eşleşen bir hesap bulunamadı.\n"
+                "• Site hesabının e-postasını veya <code>KPR-...</code> davet kodunu tekrar yazabilir,\n"
+                "• Ya da doğrudan <b>🆕 Hızlı Kayıt Ol</b> kullanabilirsin.",
+                reply_markup={"inline_keyboard": [[{"text": "🆕 Hızlı Kayıt Ol", "callback_data": "auth:register"}, {"text": "❌ İptal", "callback_data": "auth:cancel"}]]},
+            )
+        return
+
+    if mode == "calc_input":
+        nets = parse_nets_input(text_msg)
+        if nets is None:
+            _send_msg(bot_token, cid, "⚠️ Net formatı anlaşılamadı. Örnek: <code>42 38</code> veya <code>GY:42.5 GK:37</code>.")
+            return
+        sess["mode"] = None
+        prof = build_member_profile(member) if member else _default_profile_payload()
+        edu = str(prof.get("education_level") or "lisans")
+        calc = estimate_kpss_score(nets[0], nets[1], edu)
+        sim_prof = dict(prof)
+        sim_ks = dict(sim_prof.get("kpss_scores") or {})
+        sim_ks[calc["score_type"]] = calc["score"]
+        sim_prof["kpss_scores"] = sim_ks
+        sim_res = evaluate_profile_matches(sim_prof, cache.jobs, historical_placements=cache.historical, osym_codes=cache.osym_codes, ref_date=_today_tsi())
+        sim_buckets = _split_evaluation_buckets(sim_res, cache.jobs_by_id)
+
+        calc_txt = (
+            f"🧮 <b>{html.escape(calc['label'])} Sonucu</b>\n\n"
+            f"• GY Net: <b>{calc['gy_net']}</b> | GK Net: <b>{calc['gk_net']}</b> (Toplam: {calc['total_net']}/120)\n"
+            f"• Tahmini Puanın: <b>🎯 {calc['score']}</b>\n\n"
+            f"📊 <b>Canlı Simülasyon:</b> Bu puanla şu an:\n"
+            f"  ✅ <b>{len(sim_buckets['matches'])}</b> PDF-doğrulanmış ilana uyuyorsun\n"
+            f"  🔍 <b>{len(sim_buckets['review'])}</b> ek ilan incelemeye değer\n"
+            f"  📈 <b>{len(sim_res.get('historical_matches') or [])}</b> geçmiş dönem referans kadrosu eşleşiyor"
+        )
+        kb = [
+            [{"text": f"✅ {calc['score']} Puanını Profilime Kaydet", "callback_data": f"calc:apply:{calc['score']}"}],
+            [{"text": "🌐 Detaylı Hesaplama Aracı (Site)", "url": f"{SITE_BASE_URL}/araclar/kpss-puan-hesaplama/?utm_source=telegram_bot"}],
+            [{"text": "🏠 Ana Menü", "callback_data": "home:main"}],
+        ]
+        _send_msg(bot_token, cid, calc_txt, reply_markup={"inline_keyboard": kb})
         return
 
     if mode == "search_input":
@@ -1829,6 +2296,45 @@ def _handle_callback(bot_token: str, cb: Dict[str, Any], cache: JobDataCache) ->
     sess = _get_session(cid)
     member = get_member_by_chat_id(cid)
 
+    # Zorunlu Kanal Doğrulama Butonu
+    if data == "gate:verify":
+        gate = check_channel_membership(bot_token, cid, force=True)
+        if gate["verified"]:
+            _answer_callback(bot_token, cb_id, "✅ Kanal üyeliğiniz doğrulandı!")
+            pending_arg = sess.pop("pending_start_arg", "")
+            _run_start_command(bot_token, cid, pending_arg, member, cache)
+        elif gate.get("admin_error"):
+            _answer_callback(
+                bot_token,
+                cb_id,
+                f"⚠️ Kanal yönetici doğrulaması şu an Telegram API'den okunamıyor. Lütfen {REQUIRED_CHANNEL_HANDLE} → Yöneticiler kısmından bot kaydını kontrol edin.",
+                show_alert=True,
+            )
+        else:
+            _answer_callback(bot_token, cb_id, f"Henüz {REQUIRED_CHANNEL_HANDLE} kanalına katılmamış görünüyorsunuz.", show_alert=True)
+            _send_channel_gate(
+                bot_token,
+                cid,
+                message_id,
+                retry_notice=f"⚠️ <b>Doğrulanamadı:</b> Lütfen önce <b>{REQUIRED_CHANNEL_HANDLE}</b> kanalına katılın ve ardından tekrar doğrulayın.",
+            )
+        return
+
+    # Diğer tüm callback'ler için kanal kapısı kontrolü
+    gate = check_channel_membership(bot_token, cid, force=False)
+    if not gate["verified"]:
+        _answer_callback(bot_token, cb_id, f"Önce {REQUIRED_CHANNEL_HANDLE} kanalına katılmalısınız.", show_alert=True)
+        _send_channel_gate(bot_token, cid, message_id)
+        return
+
+    if data == "home:main":
+        _answer_callback(bot_token, cb_id)
+        if member:
+            _send_member_home(bot_token, cid, member, cache, message_id=message_id)
+        else:
+            _send_guest_welcome(bot_token, cid)
+        return
+
     if data == "auth:register":
         _answer_callback(bot_token, cb_id, "Hesap oluşturuluyor...")
         member = register_telegram_member(cid, tg_name)
@@ -1857,6 +2363,55 @@ def _handle_callback(bot_token: str, cb: Dict[str, Any], cache: JobDataCache) ->
         sess["mode"] = None
         _answer_callback(bot_token, cb_id, "Çıkış yapıldı")
         _send_guest_welcome(bot_token, cid, "🚪 <b>Oturum kapatıldı.</b> İstediğin zaman tekrar giriş yapabilirsin.")
+        return
+
+    if data.startswith("flt:"):
+        parts = data.split(":", 2)
+        if len(parts) == 3:
+            _, ltype, fkey = parts
+            sess.setdefault("list_filter", {})[ltype] = fkey
+            _answer_callback(bot_token, cb_id)
+            _dispatch_list(bot_token, cid, message_id, member, cache, ltype, 0)
+            return
+
+    if data.startswith("view:"):
+        parts = data.split(":", 2)
+        vtype = parts[1] if len(parts) > 1 else "taban"
+        vpage = int(parts[2]) if len(parts) > 2 and parts[2].isdigit() else 0
+        _answer_callback(bot_token, cb_id)
+        if vtype == "calc":
+            _send_calc_prompt(bot_token, cid, message_id, member)
+            return
+        if not member:
+            _send_guest_welcome(bot_token, cid)
+            return
+        prof, eval_res, _ = _evaluate_for_member(member, cache)
+        if vtype == "taban":
+            txt, kb = format_historical_taban_html(eval_res, prof, vpage)
+            _edit_or_send(bot_token, cid, message_id, txt, kb)
+            return
+        if vtype == "roadmap":
+            txt, kb = format_roadmap_html(eval_res)
+            _edit_or_send(bot_token, cid, message_id, txt, kb)
+            return
+
+    if data.startswith("calc:apply:"):
+        val_s = data.split(":", 2)[2]
+        if not member:
+            member = register_telegram_member(cid, tg_name)
+        try:
+            sc_val = float(val_s)
+        except ValueError:
+            _answer_callback(bot_token, cb_id, "Geçersiz puan")
+            return
+        prof = build_member_profile(member)
+        edu = str(prof.get("education_level") or "lisans")
+        sc_key = {"lisans": "P3", "onlisans": "P93", "ortaogretim": "P94"}.get(edu, "P3")
+        ks = dict(prof.get("kpss_scores") or {})
+        ks[sc_key] = sc_val
+        member = save_member_profile(member, {"kpss_scores": ks, "onboarding_completed": True})
+        _answer_callback(bot_token, cb_id, f"✅ {sc_key} = {sc_val} profiline kaydedildi!")
+        _send_member_home(bot_token, cid, member, cache, prefix=f"✅ <b>{sc_key} = {sc_val}</b> puanı profiline kaydedildi ve ilanlar güncellendi!", message_id=message_id)
         return
 
     if data.startswith("lst:"):
@@ -2104,10 +2659,7 @@ def _handle_callback(bot_token: str, cb: Dict[str, Any], cache: JobDataCache) ->
 # =============================================================================
 
 def process_updates_once(bot_token: str, cache: JobDataCache, poll_timeout: int = 0) -> Tuple[int, bool]:
-    """
-    Tek tur getUpdates çekip güncellemeleri işler.
-    Döner: (islenen_guncelleme_sayisi, conflict_409_mi)
-    """
+    """Tek tur getUpdates çekip güncellemeleri işler. Döner: (islenen_sayisi, conflict_409_mi)"""
     cache.ensure_fresh()
     try:
         last_id = int((get_system_setting("CAREER_TELEGRAM_LAST_UPDATE_ID") or "0").strip() or "0")
@@ -2150,6 +2702,15 @@ def process_updates_once(bot_token: str, cache: JobDataCache, poll_timeout: int 
                 processed += 1
         except Exception as ex:
             print(f"⚠️ Güncelleme işleme hatası (update={uid_num}): {_safe_err(ex, bot_token)}")
+            fallback_cid = None
+            if isinstance(upd.get("message"), dict):
+                fallback_cid = ((upd["message"].get("chat") or {}).get("id"))
+            elif isinstance(upd.get("callback_query"), dict):
+                _answer_callback(bot_token, str(upd["callback_query"].get("id") or ""), "Geçici hata oluştu")
+                cb_msg = upd["callback_query"].get("message") or {}
+                fallback_cid = ((cb_msg.get("chat") or {}).get("id"))
+            if fallback_cid is not None:
+                _send_msg(bot_token, str(fallback_cid), "⚠️ İşlem sırasında geçici bir teknik hata oluştu, lütfen tekrar deneyin.")
 
     if max_id > last_id:
         set_system_setting(
@@ -2173,7 +2734,7 @@ def run_daemon(bot_token: str) -> int:
     cache = JobDataCache()
     me = _tg_call(bot_token, "getMe", {})
     uname = (me.get("result") or {}).get("username") or CAREER_TELEGRAM_BOT_USERNAME
-    print(f"🤖 @{uname} canlı polling başlatıldı | açık_ilan={len(cache.jobs)} | osym_kodu={len(cache.osym_codes)}", flush=True)
+    print(f"🤖 @{uname} v2.5 canlı polling başlatıldı | açık_ilan={len(cache.jobs)} | osym_kodu={len(cache.osym_codes)}", flush=True)
 
     while not stop_flag:
         try:
@@ -2191,7 +2752,7 @@ def run_daemon(bot_token: str) -> int:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Kamu Personel Rehberi — Etkileşimli Telegram Atama & Bildirim Robotu")
+    parser = argparse.ArgumentParser(description="Kamu Personel Rehberi — Etkileşimli Telegram Atama & Bildirim Robotu (v2.5)")
     parser.add_argument("--setup", action="store_true", help="Bot komut menüsünü ve Türkçe açıklamalarını Telegram API'ye kaydeder.")
     parser.add_argument("--once", action="store_true", help="Bekleyen güncellemeleri tek sefer işleyip çıkar.")
     parser.add_argument("--daemon", action="store_true", help="Long-polling ile 7/24 canlı bot servisi başlatır.")

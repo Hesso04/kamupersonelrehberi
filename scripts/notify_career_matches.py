@@ -105,6 +105,23 @@ def _safe_https_url(raw_url: Any) -> str:
     return ""
 
 
+def build_site_job_url(job_id: Any, detail_url: Any = "", utm_medium: str = "digest") -> str:
+    """Kullanıcıyı trafiği web sitemize çekecek en doğru ilan sayfasına yönlendirir."""
+    jid = re.sub(r"^job-", "", str(job_id or "").strip())
+    du = str(detail_url or "").strip()
+    utm = f"utm_source=telegram_bot&utm_medium={utm_medium}"
+    if du.startswith("/"):
+        sep = "&" if "?" in du else "?"
+        return f"https://kamupersonelrehberiniz.me{du}{sep}{utm}"
+    safe_du = _safe_https_url(du)
+    if safe_du.startswith("https://kamupersonelrehberiniz.me"):
+        sep = "&" if "?" in safe_du else "?"
+        return f"{safe_du}{sep}{utm}"
+    if jid:
+        return f"https://kamupersonelrehberiniz.me/?ilan={jid}&{utm}"
+    return f"https://kamupersonelrehberiniz.me/?{utm}"
+
+
 def _parse_json_obj(val: Any, default: Any) -> Any:
     if val is None:
         return default
@@ -430,6 +447,7 @@ def detect_member_alerts(
                 "days_left": days_to_end,
                 "source_url": _safe_https_url(m.get("pdf_url") or m.get("source_url") or (raw_job or {}).get("pdf_url") or (raw_job or {}).get("source_url")),
                 "detail_url": _full_detail_url(m, raw_job),
+                "site_url": build_site_job_url(jid, m.get("detail_url") or (raw_job or {}).get("detail_url") or "", utm_medium="digest"),
             })
 
     # 1B. PDF'i Okunamayan / Manuel İnceleme Gereken Uyumlu İlanlar
@@ -458,6 +476,7 @@ def detect_member_alerts(
                 "days_left": days_to_end,
                 "source_url": _safe_https_url(m.get("pdf_url") or m.get("source_url") or (raw_job or {}).get("pdf_url") or (raw_job or {}).get("source_url")),
                 "detail_url": _full_detail_url(m, raw_job),
+                "site_url": build_site_job_url(jid, m.get("detail_url") or (raw_job or {}).get("detail_url") or "", utm_medium="digest"),
                 "review_reason": "PDF metni okunamadı veya ek kılavuz içeriyor — profilinle uyumlu görünüyor, resmi ilanı incele",
             })
 
@@ -483,6 +502,7 @@ def detect_member_alerts(
                 "days_left": int(days_left),
                 "end_date_str": str(m.get("end_date_str") or m.get("application_end_date") or ""),
                 "source_url": _safe_https_url(m.get("source_url") or raw_job.get("source_url")),
+                "site_url": build_site_job_url(jid, m.get("detail_url") or raw_job.get("detail_url") or "", utm_medium="digest"),
                 "origin": "match",
                 "shortlist_status": "",
             }
@@ -527,6 +547,7 @@ def detect_member_alerts(
                     "days_left": int(days_left),
                     "end_date_str": end_date_str,
                     "source_url": source_url,
+                    "site_url": build_site_job_url(jid, raw_job.get("detail_url") or "", utm_medium="digest"),
                     "origin": "shortlist",
                     "shortlist_status": status,
                 }
@@ -605,7 +626,8 @@ def format_telegram_digest_html(
             ttl = html.escape(item["title"][:110])
             sl_badge = _shortlist_badge_tr(item.get("shortlist_status") or "")
             sl_txt = f" <i>({html.escape(sl_badge)})</i>" if sl_badge else ""
-            link_txt = f' | <a href="{html.escape(item["source_url"])}">İlan</a>' if item.get("source_url") else ""
+            s_url = item.get("site_url") or build_site_job_url(item["job_id"], item.get("detail_url") or "", utm_medium="digest")
+            link_txt = f' | <a href="{html.escape(s_url)}">İlanı Sitede İncele</a>'
             lines.append(f"• {urgency_tag} <b>{inst}</b> — {ttl}{sl_txt}")
             lines.append(f"  📍 {html.escape(item['city'])} | 📅 Son: {html.escape(item['end_date_str'])}{link_txt}")
         if len(urgents) > 6:
@@ -618,7 +640,8 @@ def format_telegram_digest_html(
             inst = html.escape(item["institution"][:90])
             ttl = html.escape(item["title"][:110])
             end_txt = html.escape(item["end_date_str"]) if item.get("end_date_str") else "Kılavuza bakınız"
-            link_txt = f' | <a href="{html.escape(item["source_url"])}">Resmi PDF/İlan</a>' if item.get("source_url") else ""
+            s_url = item.get("site_url") or build_site_job_url(item["job_id"], item.get("detail_url") or "", utm_medium="digest")
+            link_txt = f' | <a href="{html.escape(s_url)}">İlanı Sitede İncele</a>'
             lines.append(f"• <b>{inst}</b> — {ttl}")
             lines.append(
                 f"  📍 {html.escape(item['city'])} | 🎯 Uyum: <b>%{item['score']}</b> | ⏳ Son: {end_txt}{link_txt}"
@@ -629,13 +652,14 @@ def format_telegram_digest_html(
 
     if review_needed:
         lines.append(f"🔍 <b>PDF'i Okunamayan / İncelenmesi Gereken İlanlar ({len(review_needed)})</b>")
-        lines.append("<i>Bu ilanların PDF/ek belgesi otomatik okunamadı ancak profilinle uyumlu görünüyor; başvuru öncesi resmi kılavuzu incele:</i>")
+        lines.append("<i>Bu ilanların PDF/ek belgesi otomatik okunamadı ancak profilinle uyumlu görünüyor; başvuru öncesi incele:</i>")
         for item in review_needed[:5]:
             inst = html.escape(item["institution"][:90])
             ttl = html.escape(item["title"][:110])
             end_txt = html.escape(item["end_date_str"]) if item.get("end_date_str") else "Kılavuza bakınız"
-            link_url = item.get("source_url") or item.get("detail_url") or ""
-            link_txt = f' | <a href="{html.escape(link_url)}">Resmi PDF/İlan</a>' if link_url else ""
+            s_url = item.get("site_url") or build_site_job_url(item["job_id"], item.get("detail_url") or "", utm_medium="digest")
+            pdf_sec = f' · <a href="{html.escape(item["source_url"])}">Resmi PDF</a>' if item.get("source_url") else ""
+            link_txt = f' | <a href="{html.escape(s_url)}">İlanı Sitede İncele</a>{pdf_sec}'
             lines.append(f"• <b>{inst}</b> — {ttl}")
             lines.append(f"  📍 {html.escape(item['city'])} | ⏳ Son: {end_txt}{link_txt}")
         if len(review_needed) > 5:
@@ -653,7 +677,7 @@ def format_telegram_digest_html(
             lines.append(f"  <i>... ve {len(expired) - 5} tamamlanan başvuru daha.</i>")
         lines.append("")
 
-    footer = f'👉 <a href="{ROBOT_URL}">Kariyer Robotu Panelini Aç</a>'
+    footer = '👉 <a href="https://kamupersonelrehberiniz.me/?utm_source=telegram_digest">Tüm Kamu İlanlarını Sitede Gör</a>'
     body = "\n".join(lines).strip()
     if len(body) + len(footer) + 2 > MAX_TELEGRAM_CHARS:
         allowed_len = MAX_TELEGRAM_CHARS - len(footer) - 40
@@ -849,7 +873,8 @@ def _link_telegram_by_ref_code(ref_code: str, chat_id: str) -> Optional[Dict[str
     with engine.begin() as conn:
         row = conn.execute(
             text(
-                "SELECT firebase_uid, COALESCE(full_name, '') AS full_name "
+                "SELECT firebase_uid, COALESCE(full_name, '') AS full_name, "
+                "notification_preferences, profile_json "
                 "FROM public.career_members "
                 "WHERE UPPER(COALESCE(referral_code, '')) = UPPER(:code) "
                 "AND COALESCE(is_blocked, false) = false "
@@ -860,23 +885,26 @@ def _link_telegram_by_ref_code(ref_code: str, chat_id: str) -> Optional[Dict[str
         if not row:
             return None
         uid = str(row["firebase_uid"])
+        np = _parse_json_obj(row.get("notification_preferences"), {})
+        np.update({"telegram_enabled": True, "telegram_chat_id": chat_id})
+        pj = _parse_json_obj(row.get("profile_json"), {})
+        pj_nc = pj.get("notification_channels") if isinstance(pj.get("notification_channels"), dict) else {}
+        pj["notification_channels"] = {**pj_nc, "telegram_enabled": True, "telegram_chat_id": chat_id}
         conn.execute(
             text(
                 "UPDATE public.career_members "
                 "SET telegram_chat_id = :cid, "
-                "    notification_preferences = COALESCE(NULLIF(notification_preferences, 'null'::jsonb), '{}'::jsonb) "
-                "        || jsonb_build_object('telegram_enabled', true, 'telegram_chat_id', :cid), "
-                "    profile_json = jsonb_set("
-                "        COALESCE(NULLIF(profile_json, 'null'::jsonb), '{}'::jsonb), "
-                "        '{notification_channels}', "
-                "        COALESCE(NULLIF(profile_json->'notification_channels', 'null'::jsonb), '{}'::jsonb) "
-                "            || jsonb_build_object('telegram_enabled', true, 'telegram_chat_id', :cid), "
-                "        true"
-                "    ), "
+                "    notification_preferences = CAST(:np AS jsonb), "
+                "    profile_json = CAST(:pj AS jsonb), "
                 "    updated_at = NOW() "
                 "WHERE firebase_uid = :uid"
             ),
-            {"cid": chat_id, "uid": uid},
+            {
+                "cid": chat_id,
+                "np": json.dumps(np, ensure_ascii=False),
+                "pj": json.dumps(pj, ensure_ascii=False),
+                "uid": uid,
+            },
         )
         return {"firebase_uid": uid, "full_name": str(row.get("full_name") or "")}
 
@@ -899,24 +927,34 @@ def _get_member_by_chat_id(chat_id: str) -> Optional[Dict[str, Any]]:
 
 def _pause_telegram_by_chat_id(chat_id: str) -> int:
     with engine.begin() as conn:
-        res = conn.execute(
+        rows = conn.execute(
             text(
-                "UPDATE public.career_members "
-                "SET notification_preferences = COALESCE(NULLIF(notification_preferences, 'null'::jsonb), '{}'::jsonb) "
-                "        || jsonb_build_object('telegram_enabled', false), "
-                "    profile_json = jsonb_set("
-                "        COALESCE(NULLIF(profile_json, 'null'::jsonb), '{}'::jsonb), "
-                "        '{notification_channels}', "
-                "        COALESCE(NULLIF(profile_json->'notification_channels', 'null'::jsonb), '{}'::jsonb) "
-                "            || jsonb_build_object('telegram_enabled', false), "
-                "        true"
-                "    ), "
-                "    updated_at = NOW() "
-                "WHERE telegram_chat_id = :cid"
+                "SELECT firebase_uid, notification_preferences, profile_json "
+                "FROM public.career_members WHERE telegram_chat_id = :cid"
             ),
             {"cid": chat_id},
-        )
-        return int(res.rowcount or 0)
+        ).mappings().all()
+        for row in rows:
+            np = _parse_json_obj(row.get("notification_preferences"), {})
+            np["telegram_enabled"] = False
+            pj = _parse_json_obj(row.get("profile_json"), {})
+            pj_nc = pj.get("notification_channels") if isinstance(pj.get("notification_channels"), dict) else {}
+            pj["notification_channels"] = {**pj_nc, "telegram_enabled": False}
+            conn.execute(
+                text(
+                    "UPDATE public.career_members "
+                    "SET notification_preferences = CAST(:np AS jsonb), "
+                    "    profile_json = CAST(:pj AS jsonb), "
+                    "    updated_at = NOW() "
+                    "WHERE firebase_uid = :uid"
+                ),
+                {
+                    "np": json.dumps(np, ensure_ascii=False),
+                    "pj": json.dumps(pj, ensure_ascii=False),
+                    "uid": str(row["firebase_uid"]),
+                },
+            )
+        return len(rows)
 
 
 def sync_telegram_bot_links(bot_token: str, dry_run: bool = False) -> Dict[str, int]:
