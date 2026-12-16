@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-15T21:28:36.890006+00:00",
-  "generated_at_tr": "16.12.2026 00:28 TSİ",
+  "generated_at": "2026-12-16T02:37:11.673117+00:00",
+  "generated_at_tr": "16.12.2026 05:37 TSİ",
   "schedule": "Günde 3 kez otomatik (09:17 / 14:17 / 19:17 TSİ — GitHub Actions)",
   "agents": [
     {
@@ -9,10 +9,10 @@
       "module": "ArticleFetcherAgent",
       "role": "Resmi kurumlardan tam metin çekimi ve mükerrer kayıt eleme",
       "status": "active",
-      "last_run": "2026-12-15T21:28:32.080026+00:00",
+      "last_run": "2026-12-16T02:34:51.348368+00:00",
       "metrics": {
-        "Taranan Ham Bülten": 13,
-        "Benzersiz Kaynak": 13,
+        "Taranan Ham Bülten": 11,
+        "Benzersiz Kaynak": 11,
         "Elenen Mükerrer": 0
       }
     },
@@ -23,11 +23,11 @@
       "role": "NVIDIA Nemotron-3-Ultra-550B ile özgün Türkçe haber üretimi",
       "status": "active",
       "model": "nvidia/nemotron-3-ultra-550b-a55b",
-      "last_run": "2026-12-15T02:22:58.671528+00:00",
+      "last_run": "2026-12-16T02:36:53.214526+00:00",
       "metrics": {
         "Üretilen Makale": 11,
-        "Ort. Kelime": 359,
-        "Min / Max Kelime": "292 / 487"
+        "Ort. Kelime": 348,
+        "Min / Max Kelime": "234 / 487"
       }
     },
     {
@@ -36,9 +36,9 @@
       "module": "VisualCuratorAgent",
       "role": "Stok kütüphanesi + blur/karartma ile 1200x675 WebP dergi kapağı üretimi",
       "status": "active",
-      "last_run": "2026-12-15T02:22:58.671528+00:00",
+      "last_run": "2026-12-16T02:36:53.214526+00:00",
       "metrics": {
-        "WebP Kapak": 98,
+        "WebP Kapak": 101,
         "Stok Havuzu": 16,
         "Ort. Boyut": "39.4 KB"
       }
@@ -49,11 +49,11 @@
       "module": "QualityGateAgent",
       "role": "Kelime, kesik metin ([...]), encoding ve görsel yayın denetimi",
       "status": "active",
-      "last_run": "2026-12-15T02:22:58.671528+00:00",
+      "last_run": "2026-12-16T02:36:53.214526+00:00",
       "metrics": {
         "Onaylanan": 11,
-        "Reddedilen": 2,
-        "Onay Oranı": "%84.6"
+        "Reddedilen": 0,
+        "Onay Oranı": "%100.0"
       }
     },
     {
@@ -62,15 +62,47 @@
       "module": "SSGBuilder + PatronAIBriefing",
       "role": "Statik HTML derleme, temiz sitemap ve NVIDIA yönetici brifingi",
       "status": "active",
-      "last_run": "2026-12-15T02:23:24.263313+00:00",
+      "last_run": "2026-12-16T02:37:11.622404+00:00",
       "metrics": {
         "Statik Sayfa": 77,
-        "Aktif İlan": 139,
+        "Aktif İlan": 146,
         "Brifing": "Nemotron-550B"
       }
     }
   ],
   "recent_outputs": [
+    {
+      "headline": "İBB Meclisi mezarlık ücretlerinde yüzde 100'e varan zam teklifini gündeme alıyor",
+      "institution": "Kamu Gündemi",
+      "slug": "ibb-meclisi-mezarlik-ucretlerinde-yuzde-100-e-varan-zam-teklifini",
+      "word_count": 422,
+      "generated_by": "nvidia_nemotron_550b_agent",
+      "publish_date": "16 Aralık 2026"
+    },
+    {
+      "headline": "MEB Norm Kadro Yönetmeliği için çalıştay başlatıyor",
+      "institution": "Milli Eğitim Bakanlığı",
+      "slug": "meb-norm-kadro-yonetmeligi-icin-calistay-baslatiyor",
+      "word_count": 332,
+      "generated_by": "nvidia_nemotron_550b_agent",
+      "publish_date": "16 Aralık 2026"
+    },
+    {
+      "headline": "2026 e-YDS Kılavuzu Yayımlandı Başvurular Başladı",
+      "institution": "T.C. Ölçme, Seçme ve Yerleştirme Merkezi (ÖSYM)",
+      "slug": "2026-e-yds-kilavuzu-yayimlandi-basvurular-basladi",
+      "word_count": 327,
+      "generated_by": "nvidia_nemotron_550b_agent",
+      "publish_date": "03 Aralık 2026"
+    },
+    {
+      "headline": "ÖSYM Engelli Adaylar İçin AİS Kılavuzunu Yayınladı",
+      "institution": "T.C. Ölçme, Seçme ve Yerleştirme Merkezi (ÖSYM)",
+      "slug": "osym-engelli-adaylar-icin-ais-kilavuzunu-yayinladi",
+      "word_count": 234,
+      "generated_by": "nvidia_nemotron_550b_agent",
+      "publish_date": "16 Aralık 2026"
+    },
     {
       "headline": "Tayin olan memur yeniden promosyon alabilir mi?",
       "institution": "Kamu Gündemi",
@@ -104,10 +136,18 @@
       "publish_date": "11 Aralık 2026"
     },
     {
+      "headline": "DMM 221 Numaralı Dezenformasyon Bültenini Yayınladı",
+      "institution": "Dezenformasyonla Mücadele Merkezi (DMM)",
+      "slug": "dmm-221-numarali-dezenformasyon-bultenini-yayinladi",
+      "word_count": 304,
+      "generated_by": "nvidia_nemotron_550b_agent",
+      "publish_date": "14 Aralık 2026"
+    },
+    {
       "headline": "İki defa istifa eden memur yeniden atanabilir mi?",
       "institution": "Kamu Gündemi",
       "slug": "iki-defa-istifa-eden-memur-yeniden-atanabilir-mi",
-      "word_count": 357,
+      "word_count": 332,
       "generated_by": "nvidia_nemotron_550b_agent",
       "publish_date": "13 Aralık 2026"
     },
@@ -118,46 +158,6 @@
       "word_count": 304,
       "generated_by": "structured_source_agent",
       "publish_date": "13 Aralık 2026"
-    },
-    {
-      "headline": "Boztepe Belediyesi maden mühendisi alımında sınav listesi iddiaları gündemde",
-      "institution": "Kamu Gündemi",
-      "slug": "boztepe-belediyesi-maden-muhendisi-aliminda-sinav-listesi-iddialari",
-      "word_count": 311,
-      "generated_by": "nvidia_nemotron_550b_agent",
-      "publish_date": "12 Aralık 2026"
-    },
-    {
-      "headline": "Eşin aynı kurumda çalışması harcırah engeli değildir",
-      "institution": "Kamu Gündemi",
-      "slug": "esin-ayni-kurumda-calismasi-harcirah-engeli-degildir",
-      "word_count": 332,
-      "generated_by": "nvidia_nemotron_550b_agent",
-      "publish_date": "12 Aralık 2026"
-    },
-    {
-      "headline": "MEB 2027 mazeret duyurusunda öğretmen eşleri için başvuru hakkı eksikliği gündemde",
-      "institution": "Milli Eğitim Bakanlığı",
-      "slug": "meb-2027-mazeret-duyurusunda-ogretmen-esleri-icin-basvuru-hakki",
-      "word_count": 373,
-      "generated_by": "nvidia_nemotron_550b_agent",
-      "publish_date": "12 Aralık 2026"
-    },
-    {
-      "headline": "2026 e-YDS Kılavuzu Yayımlandı Başvurular Başladı",
-      "institution": "T.C. Ölçme, Seçme ve Yerleştirme Merkezi (ÖSYM)",
-      "slug": "2026-e-yds-kilavuzu-yayimlandi-basvurular-basladi",
-      "word_count": 327,
-      "generated_by": "nvidia_nemotron_550b_agent",
-      "publish_date": "03 Aralık 2026"
-    },
-    {
-      "headline": "ÖSYM Aday İşlemleri Sistemi Engelli Başvuru Kılavuzunu Yayınladı",
-      "institution": "T.C. Ölçme, Seçme ve Yerleştirme Merkezi (ÖSYM)",
-      "slug": "osym-aday-islemleri-sistemi-engelli-basvuru-kilavuzunu-yayinladi",
-      "word_count": 371,
-      "generated_by": "nvidia_nemotron_550b_agent",
-      "publish_date": "05 Aralık 2026"
     }
   ]
 }

@@ -550,14 +550,14 @@
     "job_id": 1843,
     "text_sha256": "fbc7d01ef48d5936598087124995a7e930d427cf414ad6b38b338c84bfad3b33",
     "source_type": "db_raw_content",
-    "pdf_local_path": "data/documents/sbb_1843.pdf",
-    "extracted_at": "2026-12-15T21:14:13.255918+00:00",
+    "pdf_local_path": null,
+    "extracted_at": "2026-12-16T02:30:54.385308+00:00",
     "fetch_note": "db_raw:257c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
-    "summary_tr": "Anadolu Üniversitesi Rektörlüğü ilan metni sadece kurum adı ve başlık içermektedir; herhangi bir kadro, pozisyon, adet, şart veya başvuru kriteri bulunmamaktadır.",
+    "summary_tr": "Belge metni sadece ilan başlığı ve bağlantıyı içerir; kadro, pozisyon, adet, eğitim, bölüm, puan, yaş veya sertifika bilgisi bulunmamaktadır.",
     "positions": []
   },
   "1842": {
@@ -743,13 +743,13 @@
     "text_sha256": "595cc3fe0e9a4c422ded0686077b3bd931c5a138f88ff771a23b3639dfdab9ca",
     "source_type": "db_raw_content",
     "pdf_local_path": null,
-    "extracted_at": "2026-12-15T21:14:14.968313+00:00",
+    "extracted_at": "2026-12-16T02:30:41.115507+00:00",
     "fetch_note": "db_raw:318c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
-    "summary_tr": "Et ve Süt Kurumu Genel Müdürlüğü'ne bağlı Ankara'da engelli personel alım ilanı yayınlanmıştır. İlan numarası DPB845630 olup, belgedeki metin bölümde pozisyon, adet, eğitim, bölüm, puan türü, yaş ve sertifika gibi kadro detayları yer almamaktadır.",
+    "summary_tr": "Et ve Süt Kurumu Genel Müdürlüğü tarafından Ankara'da engelli personel alım ilanı yayınlanmıştır. İlan metni ve kadro tablosu belgede yer almamaktadır.",
     "positions": []
   },
   "1833": {
@@ -758,13 +758,13 @@
     "text_sha256": "c547980239559503870f9887d731c014039cc2b06ccfbca427d792a82514e7ad",
     "source_type": "db_raw_content",
     "pdf_local_path": null,
-    "extracted_at": "2026-12-15T21:14:18.315433+00:00",
+    "extracted_at": "2026-12-16T02:30:42.804128+00:00",
     "fetch_note": "db_raw:310c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
-    "summary_tr": "Et ve Süt Kurumu Genel Müdürlüğü'ne bağlı Ankara'da sürekli işçi alımı yapılmaktadır. İlan numarası DPB845631 olup, ilanda pozisyon, adet, eğitim, bölüm, puan türü, yaş, cinsiyet ve sertifika gibi detaylı kadro bilgileri yer almamaktadır.",
+    "summary_tr": "Et ve Süt Kurumu Genel Müdürlüğü'ne bağlı sürekli işçi alım ilanıdır. Belge metninde pozisyon, adet, eğitim, bölüm, puan türü, yaş, cinsiyet ve sertifika gibi detaylı alım şartları yer almamaktadır.",
     "positions": []
   },
   "1854": {
@@ -5477,13 +5477,13 @@
     "text_sha256": "3b42488ed8bb246dffe6035afffa2caf6a3bde545aa123e2ca080b43dc4a50b8",
     "source_type": "local_pdf",
     "pdf_local_path": "data/documents/sbb_1412.pdf",
-    "extracted_at": "2026-12-15T21:16:47.779628+00:00",
+    "extracted_at": "2026-12-16T02:32:47.099934+00:00",
     "fetch_note": "local_pdf:149c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
-    "summary_tr": "Belge metni sadece başlık ve sayfa numarası içeriyor; pozisyon, adet, şart veya kadro tablosu bulunamadı.",
+    "summary_tr": "Belge sadece ilan başlığı ve sayfa numarası içermektedir; pozisyon, adet, şart veya kadro tablosu bulunmamaktadır.",
     "positions": []
   },
   "1457": {
@@ -6391,13 +6391,13 @@
     "text_sha256": "e0b603078902ed054aab56e6e198e66c03177e47f049bd264e02ec8bbfa5a5c2",
     "source_type": "db_raw_content",
     "pdf_local_path": null,
-    "extracted_at": "2026-12-15T21:14:09.986820+00:00",
+    "extracted_at": "2026-12-16T02:30:33.647472+00:00",
     "fetch_note": "db_raw:346c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
-    "summary_tr": "Doğa Koruma ve Milli Parklar Genel Müdürlüğü'nün 4/A sözleşmeli personel alım ilanı (İlan No: DPB845636) ilan.gov.tr sitesinde yayınlanmış, ancak sağlanan metin sadece ilan başlığını ve linkini içeriyor, pozisyon detayları ve şartlar eksik.",
+    "summary_tr": "Doğa Koruma ve Milli Parklar Genel Müdürlüğü'ne yönelik sözleşmeli personel alım ilanıdır. Belge metni sadece ilan başlığı, kurum, şehir, ilan numarası ve resmi bağlantıyı içermektedir; pozisyon, adet, eğitim, bölüm, puan türü, yaş, sertifika veya başvuru şartları gibi herhangi bir kadro satırı bulunmamaktadır.",
     "positions": []
   },
   "1857": {
@@ -9090,31 +9090,31 @@
   "1955": {
     "version": "4.0",
     "job_id": 1955,
-    "text_sha256": "9454f54bf305f86400f0a4ea2363ddb582174dc633e3ce9c5e8b6c30fbdd8512",
-    "source_type": "kariyer_kapisi_api",
+    "text_sha256": "12084d9117a02d23079b3ff6d7dd3fc08c383e203fce1309ab7a23b24fd3f50a",
+    "source_type": "db_raw_content",
     "pdf_local_path": null,
-    "extracted_at": "2026-12-15T21:11:58.191430+00:00",
-    "fetch_note": "kk_api:214c",
+    "extracted_at": "2026-12-16T02:30:31.202681+00:00",
+    "fetch_note": "db_raw:408c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
-    "summary_tr": "Milli Savunma Bakanlığı Kara Kuvvetleri Komutanlığı 2026 yılı (2026/3 dönem) sözleşmeli er temini ilanı. Belge sadece ilan başlığını ve kurum/birim bilgisini içeriyor; pozisyon detayları, kontenjan sayıları, başvuru şartları ve KPSS/ehliyet/sertifika gibi kriterler metinde yer almadığı için positions dizisi boştur.",
+    "summary_tr": "Millî Savunma Bakanlığı Kara Kuvvetleri Komutanlığı tarafından 2026 yılı 3. dönem sözleşmeli er temin ilanı duyurulmuştur. Detaylı kadro ve şart bilgileri Kariyer Kapısı portalında yer almaktadır.",
     "positions": []
   },
   "1956": {
     "version": "4.0",
     "job_id": 1956,
-    "text_sha256": "60ab5ef83906e259c5ff6ab88c1cb0f1a10e1808c7bffd2a7187b0ef99656cac",
-    "source_type": "kariyer_kapisi_api",
+    "text_sha256": "d4ecae478e1adf97f30ca6772b7de6b2c2ead50c6ee5c0a1c4dcf07538abbfe5",
+    "source_type": "db_raw_content",
     "pdf_local_path": null,
-    "extracted_at": "2026-12-15T21:11:56.019598+00:00",
-    "fetch_note": "kk_api:212c",
+    "extracted_at": "2026-12-16T02:30:22.888108+00:00",
+    "fetch_note": "db_raw:404c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
-    "summary_tr": "Milli Savunma Bakanlığı Kara Kuvvetleri Komutanlığı 2026 yılı (2026/5 dönem) Uzman Erbaş temini ilanı. Belge metninde pozisyon detayları, kontenjan sayıları, öğrenim düzeyleri, bölümler, KPSS puan türleri, yaş sınırları veya sertifika şartları gibi alım kriterleri yer almamaktadır.",
+    "summary_tr": "Millî Savunma Bakanlığı Kara Kuvvetleri Komutanlığı tarafından 2026 yılı 2026/5 dönem Uzman Erbaş temin ilanı duyurulmuştur. Detaylı kadro ve şart bilgileri Kariyer Kapısı portalında yer almaktadır.",
     "positions": []
   },
   "1948": {
@@ -9577,16 +9577,16 @@
   "1990": {
     "version": "4.0",
     "job_id": 1990,
-    "text_sha256": "92de00a37d96b7b49ccfe541eb14fdea68a9f6519f71379e97a2585207b53b7d",
-    "source_type": "kariyer_kapisi_api",
+    "text_sha256": "3c2d1308661bd8e055049167bc5b065a9f0d012b9ee082fca23bf11a7112126f",
+    "source_type": "db_raw_content",
     "pdf_local_path": null,
-    "extracted_at": "2026-12-15T21:08:58.119842+00:00",
-    "fetch_note": "kk_api:273c",
+    "extracted_at": "2026-12-16T02:28:14.875468+00:00",
+    "fetch_note": "db_raw:470c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
-    "summary_tr": "TCDD Genel Müdürlüğü İnsan Kaynakları Dairesi Başkanlığı tarafından 47 engelli ve 20 eski hükümlü/TMY işçi alımı ilan edilmiştir.",
+    "summary_tr": "TCDD Genel Müdürlüğü'ne 47 engelli ve 20 eski hükümlü/TMY işçi alımı yapılmıştır.",
     "positions": []
   },
   "1992": {
@@ -10181,13 +10181,13 @@
     "text_sha256": "a11dc84ae4147b6e17f55c744ad44ffe076a7d6021c25eb1951f9ab7b8718044",
     "source_type": "local_pdf",
     "pdf_local_path": "data/documents/sbb_1983.pdf",
-    "extracted_at": "2026-12-15T21:09:01.653974+00:00",
+    "extracted_at": "2026-12-16T02:28:16.028507+00:00",
     "fetch_note": "local_pdf:138c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
-    "summary_tr": "TİKA tarafından Sözleşmeli Alan Uzmanı alım ilanı yayınlanmıştır. Belge metni sadece başlık ve belge numarası içermektedir; pozisyon, adet, şartlar ve başvuru detayları metinde yer almamaktadır.",
+    "summary_tr": "TİKA tarafından Sözleşmeli Alan Uzmanı alım ilanı yayınlanmıştır. Belge metni sadece başlık ve sayfa numarası içermektedir, detaylı pozisyon ve şart bilgileri bulunmamaktadır.",
     "positions": []
   },
   "1982": {
@@ -10909,8 +10909,8 @@
     "job_id": 1960,
     "text_sha256": "7b5cdb6fc1f2f8a046bc0f446e87feff713d40f93fb490249c5a7c3db7e59baa",
     "source_type": "db_raw_content",
-    "pdf_local_path": "data/documents/sbb_1960.pdf",
-    "extracted_at": "2026-12-15T21:10:40.540827+00:00",
+    "pdf_local_path": null,
+    "extracted_at": "2026-12-16T02:29:16.802788+00:00",
     "fetch_note": "db_raw:278c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "pdf_verified": false,
@@ -10939,14 +10939,14 @@
     "job_id": 1958,
     "text_sha256": "201fb0765186692afc71f12daed76683fd9f127cc85f3552e3c338dfd3cca589",
     "source_type": "db_raw_content",
-    "pdf_local_path": "data/documents/sbb_1958.pdf",
-    "extracted_at": "2026-12-15T21:10:41.749401+00:00",
+    "pdf_local_path": null,
+    "extracted_at": "2026-12-16T02:29:25.811185+00:00",
     "fetch_note": "db_raw:262c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
-    "summary_tr": "Belge metni sadece ilan başlığı ve bağlantıyı içerir; pozisyon, adet, şart veya kadro tablosu bulunmamaktadır.",
+    "summary_tr": "Belge metni sadece ilan başlığı, kurum adı, yayın tarihi ve bağlantı bilgilerini içerir; herhangi bir kadro, pozisyon, adet, bölüm, puan veya başvuru şartı bulunmamaktadır.",
     "positions": []
   },
   "1952": {
@@ -14113,13 +14113,13 @@
     "text_sha256": "0911f7890b981d3716029af893a7df0d0e11f5db7d655a307b44cc7869a94bb9",
     "source_type": "local_pdf",
     "pdf_local_path": "data/documents/sbb_1881.pdf",
-    "extracted_at": "2026-12-15T21:13:10.416301+00:00",
+    "extracted_at": "2026-12-16T02:30:24.670096+00:00",
     "fetch_note": "local_pdf:354c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
-    "summary_tr": "Belge Sivas Bilim ve Teknoloji Üniversitesi Rektörlüğü'ne ait 657 Sayılı Kanun'un 4/B maddesi kapsamında sözleşmeli personel alım ilanı başlığını içermektedir; ancak ilan metninde herhangi bir pozisyon, kadro sayısı, şart veya başvuru detayı yer almamaktadır.",
+    "summary_tr": "Sivas Bilim ve Teknoloji Üniversitesi Rektörlüğü tarafından 657 Sayılı Kanun'un 4/B maddesi kapsamında sözleşmeli personel alım ilanı yayımlanmıştır. Belge metninde herhangi bir kadro pozisyon, adet, bölüm, puan türü veya başvuru şartı yer almamaktadır.",
     "positions": []
   },
   "1880": {
@@ -15743,13 +15743,13 @@
     "text_sha256": "bd7f4e0e1afaaa9fca9dd892f46df1f3a7576edc955ef7ea6b0c06aefc5f2365",
     "source_type": "db_raw_content",
     "pdf_local_path": "data/documents/sbb_1846.pdf",
-    "extracted_at": "2026-12-15T21:14:20.938320+00:00",
+    "extracted_at": "2026-12-16T02:30:37.759773+00:00",
     "fetch_note": "db_raw:253c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
-    "summary_tr": "Kuzey Anadolu Kalkınma Ajansı'nın Resmi Gazete'de yayımladığı ilan metni, ilan başlığı ve bağlantısı dışında herhangi bir kadro, pozisyon, adet, eğitim düzeyi, bölüm, KPSS puanı, yaş sınırı veya sertifika şartı içermemektedir.",
+    "summary_tr": "Kuzey Anadolu Kalkınma Ajansı'nın Resmi Gazete'de (04.12.2026) yayımladığı ilan metni, kurum adı ve ilan başlığı dışında pozisyon, adet, şart veya tablo içermemektedir.",
     "positions": []
   },
   "1845": {
@@ -15758,13 +15758,13 @@
     "text_sha256": "5ca89e946392dd4eb2325f47f3b8cfe746d1461b4d45a2f33fe01c0eb92c6a9b",
     "source_type": "local_pdf",
     "pdf_local_path": "data/documents/sbb_1845.pdf",
-    "extracted_at": "2026-12-15T21:14:11.349640+00:00",
+    "extracted_at": "2026-12-16T02:30:39.759887+00:00",
     "fetch_note": "local_pdf:150c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
-    "summary_tr": "Tarım ve Orman Bakanlığı Doğa Koruma ve Millî Parklar Genel Müdürlüğü'ne bağlı sözleşmeli personel alım ilanıdır. Belge metninde pozisyon, adet, eğitim, bölüm, puan türü, yaş, cinsiyet ve sertifika gibi kadro detayları yer almamaktadır.",
+    "summary_tr": "Tarım ve Orman Bakanlığı Doğa Koruma ve Millî Parklar Genel Müdürlüğü'ne bağlı sözleşmeli personel alım ilanı mevcuttur. Belge metninde pozisyon, adet, eğitim, bölüm, puan türü, yaş, cinsiyet ve sertifika gibi detaylı alım şartları yer almamaktadır.",
     "positions": []
   },
   "1841": {
@@ -22897,13 +22897,13 @@
     "text_sha256": "be4e2850562a14e85384283fd4e7f1412a439be67939c13118f9367ddd4663cd",
     "source_type": "db_raw_content",
     "pdf_local_path": "data/documents/sbb_2026.pdf",
-    "extracted_at": "2026-12-15T21:06:04.596977+00:00",
+    "extracted_at": "2026-12-16T02:26:45.652373+00:00",
     "fetch_note": "db_raw:272c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
-    "summary_tr": "İpekyolu Kalkınma Ajansı personel alım ilanı 20.01.2027'de Gaziantep'teki pozisyonlar için başvuru süresi 20.01.2027 18:00 ile sona ermektedir.",
+    "summary_tr": "İpekyolu Kalkınma Ajansı personel alım ilanı 20.01.2027'de başvuru son tarihi 20.01.2027 18:00 olarak belirtilmiştir. Belge metninde pozisyon, adet, eğitim, bölüm, KPSS türü, puan barajı, sertifika, yaş, cinsiyet ve özel şartlar gibi kadro detayları yer almamaktadır.",
     "positions": []
   },
   "2024": {
@@ -22912,13 +22912,13 @@
     "text_sha256": "81589a90a23229063b4827996815540b94526d0a46206988b99a9a9918931425",
     "source_type": "local_pdf",
     "pdf_local_path": "data/documents/sbb_2024.pdf",
-    "extracted_at": "2026-12-15T21:06:00.844772+00:00",
+    "extracted_at": "2026-12-16T02:26:32.957200+00:00",
     "fetch_note": "local_pdf:958c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
-    "summary_tr": "Belge metni sadece sayfa başlıkları ve ilan başlığını içerir; pozisyon, adet, şart veya tablo verisi bulunmamaktadır.",
+    "summary_tr": "Cumhurbaşkanlığı Siber Güvenlik Başkanlığı'na yönelik 4/B sözleşmeli personel alım ilanıdır. Belge metninde pozisyon, adet, şart veya tablo bilgisi bulunmamaktadır.",
     "positions": []
   },
   "2027": {
@@ -24503,13 +24503,13 @@
     "text_sha256": "b1da15073f354eadcc5262aeb6b6970520d1e70e614edc50a43fe77600e72023",
     "source_type": "ilan_gov_tr_api",
     "pdf_local_path": null,
-    "extracted_at": "2026-12-15T21:06:28.443016+00:00",
+    "extracted_at": "2026-12-16T02:26:34.607432+00:00",
     "fetch_note": "igt_api:418c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
-    "summary_tr": "İçişleri Bakanlığı 4/B sözleşmeli personel alım ilanının başvuru süresi 18 Aralık 2026 saat 16.00'e kadar uzatılmıştır.",
+    "summary_tr": "İçişleri Bakanlığı 4/B sözleşmeli personel alım ilanının başvuru süresi 18 Aralık 2026 saat 16.00'ye kadar uzatılmıştır.",
     "positions": []
   },
   "2017": {
@@ -25770,13 +25770,13 @@
     "text_sha256": "d101384d1e376bfb65ce4c75f7b85c71a4b16a6867cdbacae1fb5cdfedd0316b",
     "source_type": "db_raw_content",
     "pdf_local_path": "data/documents/sbb_1993.pdf",
-    "extracted_at": "2026-12-15T21:09:00.263895+00:00",
+    "extracted_at": "2026-12-16T02:27:10.722168+00:00",
     "fetch_note": "db_raw:252c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
-    "summary_tr": "Dicle Üniversitesi Rektörlüğü ilan metni sadece başlık ve bağlantı içerir; pozisyon, adet, şart veya kadro satırı bulunmamaktadır.",
+    "summary_tr": "Dicle Üniversitesi Rektörlüğü ilan metni sadece başlık ve bağlantı içermektedir; herhangi bir kadro, pozisyon, adet, eğitim seviyesi, bölüm, puan türü veya başvuru şartı bulunmamaktadır.",
     "positions": []
   },
   "1997": {
@@ -26970,6 +26970,1437 @@
         "special_notes": [
           "En az 5 yıl mesleki tecrübe",
           "Yazılı ve sözlü sınav"
+        ]
+      }
+    ]
+  },
+  "2050": {
+    "version": "4.0",
+    "job_id": 2050,
+    "text_sha256": "ef0a43d8686381fc748e309ef506ef5ef53fda209d4e1663068808873f0e8f38",
+    "source_type": "iskur_pdf",
+    "pdf_local_path": "data/documents/sbb_2050.pdf",
+    "extracted_at": "2026-12-16T02:25:27.400291+00:00",
+    "fetch_note": "iskur_pdf:46696c",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "pdf_verified": true,
+    "is_academic_doc": false,
+    "is_non_recruitment_doc": false,
+    "summary_tr": "Adalet Bakanlığı Bilgi İşlem Genel Müdürlüğü'nde sözleşmeli olarak 18 mühendis pozisyonu için ilan yapılmıştır. KPSS P3 puan türünden 60 ve üzeri puan alan adaylar başvurabilir; sözlü sınav sonucuna göre işe alınacaklardır.",
+    "positions": [
+      {
+        "sira": 1,
+        "unvan": "Sözleşmeli Mühendis (Yazılım Test Uzmanı)",
+        "adet": 1,
+        "education_level": "lisans",
+        "accepts_any_department": false,
+        "departments": [
+          "bilgisayar mühendisliği",
+          "bilgisayar ve yazılım mühendisliği",
+          "bilgisayar sistemleri mühendisliği",
+          "bilişim sistemleri mühendisliği",
+          "elektrik mühendisliği",
+          "elektrik-elektronik mühendisliği",
+          "elektronik mühendisliği",
+          "elektronik ve haberleşme mühendisliği",
+          "endüstri mühendisliği",
+          "matematik mühendisliği",
+          "yazılım mühendisliği"
+        ],
+        "osym_codes": [
+          "4531",
+          "4611",
+          "4689",
+          "4409",
+          "4655"
+        ],
+        "score_type": "P3",
+        "min_kpss": 60,
+        "cert_codes": [],
+        "cert_notes": [
+          "Yazılım test uzmanlığı konusunda en az 3 yıllık tecrübe ve belgesi gerekli"
+        ],
+        "yds_min_score": null,
+        "max_age": null,
+        "gender": null,
+        "special_notes": [
+          "Sözlü sınavda en az 70 puan alınması gerekir",
+          "3 yıllık tecrübe gereklidir"
+        ]
+      },
+      {
+        "sira": 2,
+        "unvan": "Sözleşmeli Mühendis (Java Yazılım Geliştirme Uzmanı)",
+        "adet": 1,
+        "education_level": "lisans",
+        "accepts_any_department": false,
+        "departments": [
+          "bilgisayar mühendisliği",
+          "bilgisayar ve yazılım mühendisliği",
+          "bilgisayar sistemleri mühendisliği",
+          "bilişim sistemleri mühendisliği",
+          "elektrik mühendisliği",
+          "elektrik-elektronik mühendisliği",
+          "elektronik mühendisliği",
+          "elektronik ve haberleşme mühendisliği",
+          "endüstri mühendisliği",
+          "matematik mühendisliği",
+          "yazılım mühendisliği"
+        ],
+        "osym_codes": [
+          "4531",
+          "4611",
+          "4689",
+          "4409",
+          "4655"
+        ],
+        "score_type": "P3",
+        "min_kpss": 60,
+        "cert_codes": [],
+        "cert_notes": [
+          "Yazılım geliştirme uzmanlığı konusunda en az 3 yıllık tecrübe ve belgesi gerekli"
+        ],
+        "yds_min_score": null,
+        "max_age": null,
+        "gender": null,
+        "special_notes": [
+          "Sözlü sınavda en az 70 puan alınması gerekir",
+          "3 yıllık tecrübe gereklidir"
+        ]
+      },
+      {
+        "sira": 3,
+        "unvan": "Sözleşmeli Mühendis (Mobil Uygulama Geliştirme Uzmanı)",
+        "adet": 1,
+        "education_level": "lisans",
+        "accepts_any_department": false,
+        "departments": [
+          "bilgisayar mühendisliği",
+          "bilgisayar ve yazılım mühendisliği",
+          "bilgisayar sistemleri mühendisliği",
+          "bilişim sistemleri mühendisliği",
+          "elektrik mühendisliği",
+          "elektrik-elektronik mühendisliği",
+          "elektronik mühendisliği",
+          "elektronik ve haberleşme mühendisliği",
+          "endüstri mühendisliği",
+          "matematik mühendisliği",
+          "yazılım mühendisliği"
+        ],
+        "osym_codes": [
+          "4531",
+          "4611",
+          "4689",
+          "4409",
+          "4655"
+        ],
+        "score_type": "P3",
+        "min_kpss": 60,
+        "cert_codes": [],
+        "cert_notes": [
+          "Mobil uygulama geliştirme alanında en az 3 yıl profesyonel deneyim ve belgesi gerekli"
+        ],
+        "yds_min_score": null,
+        "max_age": null,
+        "gender": null,
+        "special_notes": [
+          "Sözlü sınavda en az 70 puan alınması gerekir",
+          "3 yıllık deneyim gereklidir"
+        ]
+      },
+      {
+        "sira": 4,
+        "unvan": "Sözleşmeli Mühendis (Ağ ve Sistem Mühendisi)",
+        "adet": 1,
+        "education_level": "lisans",
+        "accepts_any_department": false,
+        "departments": [
+          "bilgisayar mühendisliği",
+          "bilgisayar ve yazılım mühendisliği",
+          "bilgisayar sistemleri mühendisliği",
+          "bilişim sistemleri mühendisliği",
+          "elektronik mühendisliği",
+          "elektrik-elektronik mühendisliği",
+          "elektronik ve haberleşme mühendisliği"
+        ],
+        "osym_codes": [
+          "4531",
+          "4611"
+        ],
+        "score_type": "P3",
+        "min_kpss": 60,
+        "cert_codes": [],
+        "cert_notes": [
+          "En az 2 yıllık mesleki tecrübe ve belgesi gerekli"
+        ],
+        "yds_min_score": null,
+        "max_age": null,
+        "gender": null,
+        "special_notes": [
+          "Sözlü sınavda en az 70 puan alınması gerekir",
+          "2 yıllık tecrübe gereklidir"
+        ]
+      },
+      {
+        "sira": 5,
+        "unvan": "Sözleşmeli Mühendis (Bilgi Güvenliği Mühendisi)",
+        "adet": 1,
+        "education_level": "lisans",
+        "accepts_any_department": false,
+        "departments": [
+          "elektronik ve haberleşme mühendisliği"
+        ],
+        "osym_codes": [
+          "4611"
+        ],
+        "score_type": "P3",
+        "min_kpss": 60,
+        "cert_codes": [],
+        "cert_notes": [
+          "En az 1 yıllık mesleki tecrübe ve belgesi gerekli"
+        ],
+        "yds_min_score": null,
+        "max_age": null,
+        "gender": null,
+        "special_notes": [
+          "Sözlü sınavda en az 70 puan alınması gerekir",
+          "1 yıllık tecrübe gereklidir"
+        ]
+      },
+      {
+        "sira": 6,
+        "unvan": "Sözleşmeli Mühendis (Enerji Uzmanı)",
+        "adet": 1,
+        "education_level": "lisans",
+        "accepts_any_department": false,
+        "departments": [
+          "elektrik mühendisliği",
+          "elektrik-elektronik mühendisliği"
+        ],
+        "osym_codes": [
+          "4611"
+        ],
+        "score_type": "P3",
+        "min_kpss": 60,
+        "cert_codes": [],
+        "cert_notes": [
+          "En az 3 yıllık mesleki tecrübe ve belgesi gerekli"
+        ],
+        "yds_min_score": null,
+        "max_age": null,
+        "gender": null,
+        "special_notes": [
+          "Sözlü sınavda en az 70 puan alınması gerekir",
+          "3 yıllık tecrübe gereklidir"
+        ]
+      },
+      {
+        "sira": 7,
+        "unvan": "Sözleşmeli Mühendis (İş Analisti)",
+        "adet": 1,
+        "education_level": "lisans",
+        "accepts_any_department": false,
+        "departments": [
+          "bilgisayar mühendisliği",
+          "bilgisayar ve yazılım mühendisliği",
+          "bilgisayar sistemleri mühendisliği",
+          "bilişim sistemleri mühendisliği",
+          "elektrik mühendisliği",
+          "elektrik-elektronik mühendisliği",
+          "elektronik mühendisliği",
+          "elektronik ve haberleşme mühendisliği",
+          "endüstri mühendisliği",
+          "matematik mühendisliği",
+          "yazılım mühendisliği"
+        ],
+        "osym_codes": [
+          "4531",
+          "4611",
+          "4689",
+          "4409",
+          "4655"
+        ],
+        "score_type": "P3",
+        "min_kpss": 60,
+        "cert_codes": [],
+        "cert_notes": [
+          "İş analistliği konusunda en az 3 yıllık tecrübe ve belgesi gerekli"
+        ],
+        "yds_min_score": null,
+        "max_age": null,
+        "gender": null,
+        "special_notes": [
+          "Sözlü sınavda en az 70 puan alınması gerekir",
+          "3 yıllık tecrübe gereklidir"
+        ]
+      }
+    ]
+  },
+  "2047": {
+    "version": "4.0",
+    "job_id": 2047,
+    "text_sha256": "f18a51e03c2f7964108e7f15e5aa164138ba3df0150be047e89a4afdc763d0af",
+    "source_type": "ilan_gov_tr_api",
+    "pdf_local_path": null,
+    "extracted_at": "2026-12-16T02:25:46.797881+00:00",
+    "fetch_note": "igt_api:25820c",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "pdf_verified": true,
+    "is_academic_doc": false,
+    "is_non_recruitment_doc": false,
+    "summary_tr": "Adalet Bakanlığı Bilgi İşlem Genel Müdürlüğü'nde 18 sözleşmeli mühendis pozisyonu için KPSS P3 puan türünden en az 60 puan ile başvuru yapılacaktır.",
+    "positions": [
+      {
+        "sira": 1,
+        "unvan": "Sözleşmeli Mühendis (Yazılım Test Uzmanı)",
+        "adet": 1,
+        "education_level": "lisans",
+        "accepts_any_department": false,
+        "departments": [
+          "bilgisayar mühendisliği",
+          "bilgisayar ve yazılım mühendisliği",
+          "bilgisayar sistemleri mühendisliği",
+          "bilişim sistemleri mühendisliği",
+          "elektrik mühendisliği",
+          "elektrik-elektronik mühendisliği",
+          "elektronik mühendisliği",
+          "elektronik ve haberleşme mühendisliği",
+          "endüstri mühendisliği",
+          "matematik mühendisliği",
+          "yazılım mühendisliği"
+        ],
+        "osym_codes": [
+          "4531",
+          "4611",
+          "4689",
+          "4409",
+          "4655"
+        ],
+        "score_type": "P3",
+        "min_kpss": 60,
+        "cert_codes": [],
+        "cert_notes": [],
+        "yds_min_score": null,
+        "max_age": null,
+        "gender": null,
+        "special_notes": [
+          "En az 3 yıllık yazılım test uzmanlığı tecrübesi",
+          "ISTQB CTFL, ISTQB Advanced Level veya A4Q Selenium Foundation sertifikası tercih edilir"
+        ]
+      },
+      {
+        "sira": 2,
+        "unvan": "Sözleşmeli Mühendis (Java Yazılım Geliştirme Uzmanı)",
+        "adet": 1,
+        "education_level": "lisans",
+        "accepts_any_department": false,
+        "departments": [
+          "bilgisayar mühendisliği",
+          "bilgisayar ve yazılım mühendisliği",
+          "bilgisayar sistemleri mühendisliği",
+          "bilişim sistemleri mühendisliği",
+          "elektrik mühendisliği",
+          "elektrik-elektronik mühendisliği",
+          "elektronik mühendisliği",
+          "elektronik ve haberleşme mühendisliği",
+          "endüstri mühendisliği",
+          "matematik mühendisliği",
+          "yazılım mühendisliği"
+        ],
+        "osym_codes": [
+          "4531",
+          "4611",
+          "4689",
+          "4409",
+          "4655"
+        ],
+        "score_type": "P3",
+        "min_kpss": 60,
+        "cert_codes": [],
+        "cert_notes": [],
+        "yds_min_score": null,
+        "max_age": null,
+        "gender": null,
+        "special_notes": [
+          "En az 3 yıllık yazılım geliştirme uzmanlığı tecrübesi",
+          "Java EE/Jakarta EE veya Spring Framework deneyimi"
+        ]
+      },
+      {
+        "sira": 3,
+        "unvan": "Sözleşmeli Mühendis (Mobil Uygulama Geliştirme Uzmanı)",
+        "adet": 1,
+        "education_level": "lisans",
+        "accepts_any_department": false,
+        "departments": [
+          "bilgisayar mühendisliği",
+          "bilgisayar ve yazılım mühendisliği",
+          "bilgisayar sistemleri mühendisliği",
+          "bilişim sistemleri mühendisliği",
+          "elektrik mühendisliği",
+          "elektrik-elektronik mühendisliği",
+          "elektronik mühendisliği",
+          "elektronik ve haberleşme mühendisliği",
+          "endüstri mühendisliği",
+          "matematik mühendisliği",
+          "yazılım mühendisliği"
+        ],
+        "osym_codes": [
+          "4531",
+          "4611",
+          "4689",
+          "4409",
+          "4655"
+        ],
+        "score_type": "P3",
+        "min_kpss": 60,
+        "cert_codes": [],
+        "cert_notes": [],
+        "yds_min_score": null,
+        "max_age": null,
+        "gender": null,
+        "special_notes": [
+          "En az 3 yıl profesyonel mobil uygulama geliştirme deneyimi",
+          "Android Studio/Xcode ve Gradle/Instruments yetkinliği"
+        ]
+      },
+      {
+        "sira": 4,
+        "unvan": "Sözleşmeli Mühendis (Ağ ve Sistem Mühendisi)",
+        "adet": 1,
+        "education_level": "lisans",
+        "accepts_any_department": false,
+        "departments": [
+          "bilgisayar mühendisliği",
+          "bilgisayar ve yazılım mühendisliği",
+          "bilgisayar sistemleri mühendisliği",
+          "bilişim sistemleri mühendisliği",
+          "elektronik mühendisliği",
+          "elektrik-elektronik mühendisliği",
+          "elektronik ve haberleşme mühendisliği"
+        ],
+        "osym_codes": [
+          "4531",
+          "4611"
+        ],
+        "score_type": "P3",
+        "min_kpss": 60,
+        "cert_codes": [],
+        "cert_notes": [],
+        "yds_min_score": null,
+        "max_age": null,
+        "gender": null,
+        "special_notes": [
+          "En az 2 yıllık mesleki tecrübe",
+          "Ağ güvenliği, Linux/Unix, Windows Server, Azure, VMware/Hyper-V alanlarından en az biri"
+        ]
+      },
+      {
+        "sira": 5,
+        "unvan": "Sözleşmeli Mühendis (Bilgi Güvenliği Mühendisi)",
+        "adet": 1,
+        "education_level": "lisans",
+        "accepts_any_department": false,
+        "departments": [
+          "bilgisayar mühendisliği",
+          "bilgisayar ve yazılım mühendisliği",
+          "bilgisayar sistemleri mühendisliği",
+          "bilişim sistemleri mühendisliği",
+          "elektronik mühendisliği",
+          "elektrik-elektronik mühendisliği",
+          "elektronik ve haberleşme mühendisliği"
+        ],
+        "osym_codes": [
+          "4531",
+          "4611"
+        ],
+        "score_type": "P3",
+        "min_kpss": 60,
+        "cert_codes": [],
+        "cert_notes": [],
+        "yds_min_score": null,
+        "max_age": null,
+        "gender": null,
+        "special_notes": [
+          "En az 1 yıllık mesleki tecrübe",
+          "SIEM sistemleri ve veri tabanı güvenliği"
+        ]
+      },
+      {
+        "sira": 6,
+        "unvan": "Sözleşmeli Mühendis (Ses ve Görüntü Bilişim Sistemi (SEGBİS) – Ses ve Görüntü Sistemleri Uzmanı)",
+        "adet": 1,
+        "education_level": "lisans",
+        "accepts_any_department": false,
+        "departments": [
+          "bilgisayar mühendisliği",
+          "bilgisayar ve yazılım mühendisliği",
+          "bilgisayar sistemleri mühendisliği",
+          "bilişim sistemleri mühendisliği",
+          "elektronik mühendisliği",
+          "elektrik-elektronik mühendisliği",
+          "elektronik ve haberleşme mühendisliği"
+        ],
+        "osym_codes": [
+          "4531",
+          "4611"
+        ],
+        "score_type": "P3",
+        "min_kpss": 60,
+        "cert_codes": [],
+        "cert_notes": [],
+        "yds_min_score": null,
+        "max_age": null,
+        "gender": null,
+        "special_notes": [
+          "En az 1 yıllık Ses ve Görüntü (Video Konferans) sistemleri tecrübesi",
+          "CCNA, CCNP, CCNP Data Center, CCNP Routing and Switching, CCNP Collaboration, CCNP Security, CCNP Wireless, CCNP Service Provider, CCDP, CCNP Cloud sertifikalarından en az biri"
+        ]
+      },
+      {
+        "sira": 7,
+        "unvan": "Sözleşmeli Mühendis (Enerji Uzmanı)",
+        "adet": 1,
+        "education_level": "lisans",
+        "accepts_any_department": false,
+        "departments": [
+          "elektrik mühendisliği",
+          "elektrik-elektronik mühendisliği"
+        ],
+        "osym_codes": [
+          "4611"
+        ],
+        "score_type": "P3",
+        "min_kpss": 60,
+        "cert_codes": [],
+        "cert_notes": [],
+        "yds_min_score": null,
+        "max_age": null,
+        "gender": null,
+        "special_notes": [
+          "En az 3 yıllık mesleki tecrübe",
+          "Enerji yöneticisi sertifikası"
+        ]
+      },
+      {
+        "sira": 8,
+        "unvan": "Sözleşmeli Mühendis (İş Analisti)",
+        "adet": 1,
+        "education_level": "lisans",
+        "accepts_any_department": false,
+        "departments": [
+          "bilgisayar mühendisliği",
+          "bilgisayar ve yazılım mühendisliği",
+          "bilgisayar sistemleri mühendisliği",
+          "bilişim sistemleri mühendisliği",
+          "endüstri mühendisliği",
+          "matematik mühendisliği",
+          "yazılım mühendisliği",
+          "elektrik mühendisliği",
+          "elektrik-elektronik mühendisliği",
+          "elektronik mühendisliği",
+          "elektronik ve haberleşme mühendisliği",
+          "endüstri sistemleri mühendisliği",
+          "işletme mühendisliği"
+        ],
+        "osym_codes": [
+          "4531",
+          "4689",
+          "4409",
+          "4655",
+          "4611",
+          "4431"
+        ],
+        "score_type": "P3",
+        "min_kpss": 60,
+        "cert_codes": [],
+        "cert_notes": [],
+        "yds_min_score": null,
+        "max_age": null,
+        "gender": null,
+        "special_notes": [
+          "En az 3 yıllık iş analistliği tecrübesi",
+          "Sözlü sınav sonucuna göre alım"
+        ]
+      }
+    ]
+  },
+  "2046": {
+    "version": "4.0",
+    "job_id": 2046,
+    "text_sha256": "c11f50ca746245dc6708d37aaf831ba93ccffbc0eca95cad804abdcefdc604bc",
+    "source_type": "ilan_gov_tr_api",
+    "pdf_local_path": null,
+    "extracted_at": "2026-12-16T02:25:53.176968+00:00",
+    "fetch_note": "igt_api:11540c",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "pdf_verified": true,
+    "is_academic_doc": false,
+    "is_non_recruitment_doc": false,
+    "summary_tr": "Mardin Artuklu Üniversitesi Rektörlüğü, 4/B sözleşmeli personel olarak 2 pozisyon (Telkari Ustası 1, Destek Personeli/Tespihçi 1) alım yapıyor. KPSS P94 barajı 60, KPSS muaf ve uygulamalı sınav şartı bulunuyor.",
+    "positions": [
+      {
+        "sira": 1,
+        "unvan": "Telkari Ustası",
+        "adet": 1,
+        "education_level": "ortaogretim",
+        "accepts_any_department": true,
+        "departments": [],
+        "osym_codes": [
+          "2001"
+        ],
+        "score_type": "OZEL",
+        "min_kpss": null,
+        "cert_codes": [],
+        "cert_notes": [
+          "Altın-gümüş işlemeciliği konusunda en az 5 yıllık tecrübe barkodlu SGK Hizmet Dökümü veya Çalışma Belgesi ile belgelenecek",
+          "İlgili alanda Yükseköğretim Kurumlarında eğitmenlik yapmış olmalı"
+        ],
+        "yds_min_score": null,
+        "max_age": null,
+        "gender": null,
+        "special_notes": [
+          "Sadece mesleki uygulama sınavına tabii tutulacak",
+          "Sözleşmeli Personel Çalıştırılmasına İlişkin Esaslar Sınav Şartı Ek Madde 2 uyarınca sadece mesleki uygulama sınav sonucuna göre alınacak"
+        ]
+      },
+      {
+        "sira": 2,
+        "unvan": "Destek Personeli (Tespihçi)",
+        "adet": 1,
+        "education_level": "ortaogretim",
+        "accepts_any_department": true,
+        "departments": [],
+        "osym_codes": [
+          "2001"
+        ],
+        "score_type": "P94",
+        "min_kpss": 60,
+        "cert_codes": [
+          "6229"
+        ],
+        "cert_notes": [
+          "Tespihçilik Ustalık Yeterlilik Belgesine sahip olmak",
+          "Tespih imalatı ve işlenmesi alanında en az 3 yıl mesleki tecrübe barkodlu SGK Hizmet Dökümü veya Çalışma Belgesi ile belgelenecek",
+          "İlgili alanda Yükseköğretim Kurumlarında eğitmenlik yapmış olmalı"
+        ],
+        "yds_min_score": null,
+        "max_age": null,
+        "gender": null,
+        "special_notes": [
+          "Yazılı ve sözlü sınav yapılmaksızın doğrudan KPSS puan sıralamasına göre en yüksek puanlı adaydan başlayarak ilan edilen pozisyon sayısı kadar asıl ve 3 katı kadar yedek aday belirlenecek",
+          "Puan eşitliği durumunda mezuniyet tarihi önce olan, sonra doğum tarihi önce olan, son olarak kura usulü öncelik tanınacak"
+        ]
+      }
+    ]
+  },
+  "2044": {
+    "version": "4.0",
+    "job_id": 2044,
+    "text_sha256": "47c72bf3cbd8a8b732317e32f5454168d90eb2fa23ec40777ec170c0405065c1",
+    "source_type": "ilan_gov_tr_api",
+    "pdf_local_path": null,
+    "extracted_at": "2026-12-16T02:25:57.382161+00:00",
+    "fetch_note": "igt_api:4386c",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "pdf_verified": true,
+    "is_academic_doc": true,
+    "is_non_recruitment_doc": false,
+    "summary_tr": "Kapadokya Üniversitesi Rektörlüğü, Nevşehir'de 2 farklı kadro ünvanı için toplam 2 personel alım yapmaktadır. Arş. Gör. (Gastronomi ve Mutfak Sanatları) ve Öğr. Gör. (Hemşirelik) pozisyonları için ALES ve yabancı dil puan şartları aranmaktadır.",
+    "positions": [
+      {
+        "sira": 1,
+        "unvan": "Arş. Gör.",
+        "adet": 1,
+        "education_level": "yukseklisans",
+        "accepts_any_department": false,
+        "departments": [
+          "Gastronomi ve Mutfak Sanatları"
+        ],
+        "osym_codes": [],
+        "score_type": "ALES",
+        "min_kpss": null,
+        "cert_codes": [],
+        "cert_notes": [
+          "En az 3 yıllık mutfak/aşçılık deneyimine sahip olmak"
+        ],
+        "yds_min_score": 50,
+        "max_age": null,
+        "gender": null,
+        "special_notes": [
+          "Gastronomi ve Mutfak Sanatları lisans mezunu olmak",
+          "Yüksek lisans yapmış olmak",
+          "ALES 70/SÖZ"
+        ]
+      },
+      {
+        "sira": 2,
+        "unvan": "Öğr. Gör.",
+        "adet": 1,
+        "education_level": "yukseklisans",
+        "accepts_any_department": false,
+        "departments": [
+          "Hemşirelik"
+        ],
+        "osym_codes": [],
+        "score_type": "ALES",
+        "min_kpss": null,
+        "cert_codes": [],
+        "cert_notes": [
+          "Bir yükseköğretim kurumunda en az 1 yıl ders vermiş olmak"
+        ],
+        "yds_min_score": 50,
+        "max_age": null,
+        "gender": null,
+        "special_notes": [
+          "Hemşirelik lisans mezunu olmak",
+          "Cerrahi Hastalıkları Hemşireliği yüksek lisans yapmış olmak",
+          "ALES 70/SAY"
+        ]
+      }
+    ]
+  },
+  "2042": {
+    "version": "4.0",
+    "job_id": 2042,
+    "text_sha256": "1131f45735de085a8cc8c02a50ed8c60c35c1857387b10f4e50e1b6ecb2062b2",
+    "source_type": "ilan_gov_tr_api",
+    "pdf_local_path": null,
+    "extracted_at": "2026-12-16T02:26:08.941148+00:00",
+    "fetch_note": "igt_api:3850c",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "pdf_verified": true,
+    "is_academic_doc": true,
+    "is_non_recruitment_doc": false,
+    "summary_tr": "İstanbul Topkapı Üniversitesi Rektörlüğü, 2547 sayılı Yükseköğretim Kanunu ve ilgili yönetmelik uyarınca tam zamanlı Araştırma Görevlisi ve Öğretim Görevlisi alım ilanı açmıştır. Başvuru süresi 15.12.2026 - 29.12.2026 tarihleri arasında olup, ALES ve YDS puan şartları ile bölüm bazlı lisans mezuniyet gereklilikleri bulunmaktadır.",
+    "positions": [
+      {
+        "sira": 1,
+        "unvan": "Araştırma Görevlisi",
+        "adet": 1,
+        "education_level": "lisans",
+        "accepts_any_department": false,
+        "departments": [
+          "Dijital Oyun Tasarımı",
+          "Oyun Tasarımı",
+          "Grafik Tasarımı",
+          "Grafik Tasarım",
+          "Görsel İletişim Tasarımı",
+          "Çizgi Film ve Animasyon",
+          "Bilgisayar Mühendisliği",
+          "Yazılım Mühendisliği"
+        ],
+        "osym_codes": [
+          "4301",
+          "4531"
+        ],
+        "score_type": "OZEL",
+        "min_kpss": null,
+        "cert_codes": [],
+        "cert_notes": [
+          "Alanında tezli yüksek lisans veya doktora yapıyor olmak"
+        ],
+        "yds_min_score": 50,
+        "max_age": null,
+        "gender": null,
+        "special_notes": [
+          "ALES puanı: 70",
+          "657 sayılı Devlet Memurları Kanunu 48. maddesindeki genel şartlar",
+          "Başvuru süresi 15 gün"
+        ]
+      },
+      {
+        "sira": 2,
+        "unvan": "Araştırma Görevlisi",
+        "adet": 1,
+        "education_level": "lisans",
+        "accepts_any_department": false,
+        "departments": [
+          "Tekstil ve Moda Tasarımı"
+        ],
+        "osym_codes": [],
+        "score_type": "OZEL",
+        "min_kpss": null,
+        "cert_codes": [],
+        "cert_notes": [
+          "Alanında tezli yüksek lisans veya doktora yapıyor olmak"
+        ],
+        "yds_min_score": 50,
+        "max_age": null,
+        "gender": null,
+        "special_notes": [
+          "ALES puanı: 70",
+          "657 sayılı Devlet Memurları Kanunu 48. maddesindeki genel şartlar",
+          "Başvuru süresi 15 gün"
+        ]
+      },
+      {
+        "sira": 3,
+        "unvan": "Araştırma Görevlisi",
+        "adet": 1,
+        "education_level": "lisans",
+        "accepts_any_department": false,
+        "departments": [
+          "Ekonomi"
+        ],
+        "osym_codes": [
+          "4421"
+        ],
+        "score_type": "OZEL",
+        "min_kpss": null,
+        "cert_codes": [],
+        "cert_notes": [
+          "Alanında tezli yüksek lisans veya doktora yapıyor olmak"
+        ],
+        "yds_min_score": 85,
+        "max_age": null,
+        "gender": null,
+        "special_notes": [
+          "ALES puanı: 70",
+          "657 sayılı Devlet Memurları Kanunu 48. maddesindeki genel şartlar",
+          "Başvuru süresi 15 gün"
+        ]
+      }
+    ]
+  },
+  "2049": {
+    "version": "4.0",
+    "job_id": 2049,
+    "text_sha256": "45457d68768097e5bc8d1dc7b758a2e7346ddaecb527cfcf64b9ce753dd5c0b2",
+    "source_type": "db_raw_content",
+    "pdf_local_path": null,
+    "extracted_at": "2026-12-16T02:26:16.143166+00:00",
+    "fetch_note": "db_raw:424c",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "pdf_verified": false,
+    "is_academic_doc": false,
+    "is_non_recruitment_doc": false,
+    "summary_tr": "Hacettepe Üniversitesi Rektörlüğü tarafından sözleşmeli bilişim personeli alım ilanı yayınlanmıştır. Detaylı pozisyon, adet ve başvuru şartları belge metni içinde yer almamaktadır.",
+    "positions": []
+  },
+  "2048": {
+    "version": "4.0",
+    "job_id": 2048,
+    "text_sha256": "0d2bc2520fdc25aee792c7322ebbf47f64259477ca48b83ecab8acc5c8c7f5d7",
+    "source_type": "db_raw_content",
+    "pdf_local_path": null,
+    "extracted_at": "2026-12-16T02:26:16.368860+00:00",
+    "fetch_note": "db_raw:369c",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "pdf_verified": false,
+    "is_academic_doc": false,
+    "is_non_recruitment_doc": false,
+    "summary_tr": "Mardin Artuklu Üniversitesi Rektörlüğü'ne bağlı Kariyer Kapısı üzerinden 4B sözleşmeli personel alımı ilanı yayınlanmıştır. Belge metninde pozisyon, adet, eğitim, bölüm, puan türü, yaş, sertifika gibi detaylı kadro satırları yer almamaktadır.",
+    "positions": []
+  },
+  "2041": {
+    "version": "4.0",
+    "job_id": 2041,
+    "text_sha256": "161e8ef0402de3d14f40f99c17bf42f278f55903aea4713553ef89fcb67f5b11",
+    "source_type": "ilan_gov_tr_api",
+    "pdf_local_path": null,
+    "extracted_at": "2026-12-16T02:26:18.261767+00:00",
+    "fetch_note": "igt_api:66346c",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "pdf_verified": true,
+    "is_academic_doc": false,
+    "is_non_recruitment_doc": false,
+    "summary_tr": "Adalet Bakanlığı Bilgi İşlem Genel Müdürlüğü bünyesinde sözleşmeli olarak 22 bilişim personeli alınacaktır. Başvurular sözlü sınav sonucuna göre değerlendirilecektir.",
+    "positions": [
+      {
+        "sira": 1,
+        "unvan": "Kıdemli DevOps Mühendisi",
+        "adet": 1,
+        "education_level": "lisans",
+        "accepts_any_department": false,
+        "departments": [
+          "Bilgisayar Mühendisliği",
+          "Yazılım Mühendisliği",
+          "Elektrik Mühendisliği",
+          "Elektronik Mühendisliği",
+          "Elektrik ve Elektronik Mühendisliği",
+          "Endüstri Mühendisliği"
+        ],
+        "osym_codes": [
+          "4531",
+          "4611",
+          "4689"
+        ],
+        "score_type": "OZEL",
+        "min_kpss": null,
+        "cert_codes": [],
+        "cert_notes": [],
+        "yds_min_score": null,
+        "max_age": null,
+        "gender": null,
+        "special_notes": [
+          "En az 5 yıl UNIX/Linux ve Kubernetes tecrübesi",
+          "Sözlü sınav sonucuna göre değerlendirme"
+        ]
+      },
+      {
+        "sira": 2,
+        "unvan": "Kıdemli Java Yazılım Geliştirme Uzmanı",
+        "adet": 1,
+        "education_level": "lisans",
+        "accepts_any_department": false,
+        "departments": [
+          "Bilgisayar Mühendisliği",
+          "Yazılım Mühendisliği",
+          "Elektrik Mühendisliği",
+          "Elektronik Mühendisliği",
+          "Elektrik ve Elektronik Mühendisliği",
+          "Endüstri Mühendisliği"
+        ],
+        "osym_codes": [
+          "4531",
+          "4611",
+          "4689"
+        ],
+        "score_type": "OZEL",
+        "min_kpss": null,
+        "cert_codes": [],
+        "cert_notes": [],
+        "yds_min_score": null,
+        "max_age": null,
+        "gender": null,
+        "special_notes": [
+          "En az 7 yıl yazılım geliştirme tecrübesi",
+          "Sözlü sınav sonucuna göre değerlendirme"
+        ]
+      },
+      {
+        "sira": 3,
+        "unvan": "Kıdemli Oracle Veri Tabanı Uzmanı",
+        "adet": 1,
+        "education_level": "lisans",
+        "accepts_any_department": false,
+        "departments": [
+          "Bilgisayar Mühendisliği",
+          "Yazılım Mühendisliği",
+          "Elektrik Mühendisliği",
+          "Elektronik Mühendisliği",
+          "Elektrik ve Elektronik Mühendisliği",
+          "Endüstri Mühendisliği"
+        ],
+        "osym_codes": [
+          "4531",
+          "4611",
+          "4689"
+        ],
+        "score_type": "OZEL",
+        "min_kpss": null,
+        "cert_codes": [],
+        "cert_notes": [],
+        "yds_min_score": null,
+        "max_age": null,
+        "gender": null,
+        "special_notes": [
+          "En az 5 yıl Oracle DBA tecrübesi",
+          "Sözlü sınav sonucuna göre değerlendirme"
+        ]
+      },
+      {
+        "sira": 4,
+        "unvan": "Kıdemli PostgreSQL Veri Tabanı Uzmanı",
+        "adet": 1,
+        "education_level": "lisans",
+        "accepts_any_department": false,
+        "departments": [
+          "Bilgisayar Mühendisliği",
+          "Yazılım Mühendisliği",
+          "Elektrik Mühendisliği",
+          "Elektronik Mühendisliği",
+          "Elektrik ve Elektronik Mühendisliği",
+          "Endüstri Mühendisliği"
+        ],
+        "osym_codes": [
+          "4531",
+          "4611",
+          "4689"
+        ],
+        "score_type": "OZEL",
+        "min_kpss": null,
+        "cert_codes": [],
+        "cert_notes": [],
+        "yds_min_score": null,
+        "max_age": null,
+        "gender": null,
+        "special_notes": [
+          "En az 5 yıl veri tabanı yöneticisi tecrübesi",
+          "Sözlü sınav sonucuna göre değerlendirme"
+        ]
+      },
+      {
+        "sira": 5,
+        "unvan": "Java Yazılım Geliştirme Uzmanı",
+        "adet": 1,
+        "education_level": "lisans",
+        "accepts_any_department": false,
+        "departments": [
+          "Bilgisayar Mühendisliği",
+          "Yazılım Mühendisliği",
+          "Elektrik Mühendisliği",
+          "Elektronik Mühendisliği",
+          "Elektrik ve Elektronik Mühendisliği",
+          "Endüstri Mühendisliği"
+        ],
+        "osym_codes": [
+          "4531",
+          "4611",
+          "4689"
+        ],
+        "score_type": "OZEL",
+        "min_kpss": null,
+        "cert_codes": [],
+        "cert_notes": [],
+        "yds_min_score": null,
+        "max_age": null,
+        "gender": null,
+        "special_notes": [
+          "En az 5 yıl yazılım geliştirme tecrübesi",
+          "Sözlü sınav sonucuna göre değerlendirme"
+        ]
+      }
+    ]
+  },
+  "2039": {
+    "version": "4.0",
+    "job_id": 2039,
+    "text_sha256": "244b00e1909e1a969f2b27569c3ed8358fcbc3a93ac0dcb3c40c3aa9e239177c",
+    "source_type": "ilan_gov_tr_api",
+    "pdf_local_path": null,
+    "extracted_at": "2026-12-16T02:26:23.708086+00:00",
+    "fetch_note": "igt_api:3335c",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "pdf_verified": true,
+    "is_academic_doc": true,
+    "is_non_recruitment_doc": false,
+    "summary_tr": "İbn Haldun Üniversitesi Rektörlüğü tarafından 3 farklı pozisyon (Araştırma Görevlisi 2 adet, Öğretim Görevlisi 2 adet) için toplam 5 kadro ilan edilmiştir. Başvurular 15.12.2026 - 29.12.2026 tarihleri arasında şahsen yapılacaktır.",
+    "positions": [
+      {
+        "sira": 1,
+        "unvan": "Araştırma Görevlisi",
+        "adet": 1,
+        "education_level": "yukseklisans",
+        "accepts_any_department": false,
+        "departments": [
+          "Yeni Medya ve İletişim"
+        ],
+        "osym_codes": [],
+        "score_type": "OZEL",
+        "min_kpss": null,
+        "cert_codes": [],
+        "cert_notes": [
+          "Giriş sınavının dili İngilizce olacaktır"
+        ],
+        "yds_min_score": 85,
+        "max_age": null,
+        "gender": null,
+        "special_notes": [
+          "ALES: SÖZ Türünde en az 80 puan",
+          "YDS – YÖKDİL: En az 85 puan",
+          "Yeni Medya ve İletişim lisansına sahip olmak",
+          "Aynı alanda yüksek lisans yapıyor olmak"
+        ]
+      },
+      {
+        "sira": 2,
+        "unvan": "Araştırma Görevlisi",
+        "adet": 1,
+        "education_level": "doktora",
+        "accepts_any_department": false,
+        "departments": [
+          "Medeniyet Araştırmaları"
+        ],
+        "osym_codes": [],
+        "score_type": "OZEL",
+        "min_kpss": null,
+        "cert_codes": [],
+        "cert_notes": [],
+        "yds_min_score": 85,
+        "max_age": null,
+        "gender": null,
+        "special_notes": [
+          "ALES: SÖZ Türünde en az 80 puan",
+          "YDS – YÖKDİL: En az 85 puan",
+          "Medeniyet Araştırmaları programında doktora yapıyor olmak"
+        ]
+      },
+      {
+        "sira": 3,
+        "unvan": "Öğretim Görevlisi",
+        "adet": 2,
+        "education_level": "yukseklisans",
+        "accepts_any_department": false,
+        "departments": [
+          "Arapça Öğretmenliği",
+          "İlahiyat",
+          "İslami İlimler",
+          "Arap Dili ve Belagati",
+          "Arap Dili Eğitimi"
+        ],
+        "osym_codes": [],
+        "score_type": "OZEL",
+        "min_kpss": null,
+        "cert_codes": [],
+        "cert_notes": [],
+        "yds_min_score": 85,
+        "max_age": null,
+        "gender": null,
+        "special_notes": [
+          "ALES: SÖZ Türünde en az 70 puan",
+          "YDS – YÖKDİL: En az 85 puan",
+          "Arapça Öğretmenliği, İlahiyat, İslami İlimler veya eşdeğeri olan programlardan birinden lisans mezunu olmak",
+          "Arap Dili ve Belagati veya Arap Dili Eğitimi programlarından birinden yüksek lisans mezunu olmak",
+          "Yabancı Diller Yüksekokulu/Hazırlık okulunda en az 2 yıl ders vermiş olmak"
+        ]
+      }
+    ]
+  },
+  "2040": {
+    "version": "4.0",
+    "job_id": 2040,
+    "text_sha256": "736447e9955cd5bcf546b4fc173fce58b80eb51df68d8c7b3a60f8b8b6246cda",
+    "source_type": "ilan_gov_tr_api",
+    "pdf_local_path": null,
+    "extracted_at": "2026-12-16T02:26:24.421673+00:00",
+    "fetch_note": "igt_api:15726c",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "pdf_verified": true,
+    "is_academic_doc": false,
+    "is_non_recruitment_doc": false,
+    "summary_tr": "Hacettepe Üniversitesi Rektörlüğü Bilgi İşlem Dairesi Başkanlığı bünyesinde 3 pozisyon (Kıdemli Yazılım Geliştirme Uzmanı Java, Frontend Yazılım Geliştirme Uzmanı, Sistem Uzmanı) için sözleşmeli bilişim personeli alınacaktır. KPSS P3 ve YDS puanları ile sıralama yapılarak yazılı ve sözlü sınavlar gerçekleştirilecektir.",
+    "positions": [
+      {
+        "sira": 1,
+        "unvan": "Kıdemli Yazılım Geliştirme Uzmanı (Java)",
+        "adet": 1,
+        "education_level": "lisans",
+        "accepts_any_department": false,
+        "departments": [
+          "Bilgisayar Mühendisliği",
+          "Yazılım Mühendisliği",
+          "Elektrik Mühendisliği",
+          "Elektronik Mühendisliği",
+          "Elektrik ve Elektronik Mühendisliği",
+          "Endüstri Mühendisliği"
+        ],
+        "osym_codes": [
+          "4531",
+          "4611",
+          "4689"
+        ],
+        "score_type": "P3",
+        "min_kpss": 70,
+        "cert_codes": [],
+        "cert_notes": [],
+        "yds_min_score": null,
+        "max_age": null,
+        "gender": null,
+        "special_notes": [
+          "En az 5 yıl Spring Framework ve Spring Boot tecrübesi",
+          "Yazılı ve sözlü sınavda en az 70 puan zorunlu"
+        ]
+      },
+      {
+        "sira": 2,
+        "unvan": "Frontend Yazılım Geliştirme Uzmanı",
+        "adet": 1,
+        "education_level": "lisans",
+        "accepts_any_department": false,
+        "departments": [
+          "Bilgisayar Mühendisliği",
+          "Yazılım Mühendisliği",
+          "Elektrik Mühendisliği",
+          "Elektronik Mühendisliği",
+          "Elektrik ve Elektronik Mühendisliği",
+          "Endüstri Mühendisliği"
+        ],
+        "osym_codes": [
+          "4531",
+          "4611",
+          "4689"
+        ],
+        "score_type": "P3",
+        "min_kpss": 70,
+        "cert_codes": [],
+        "cert_notes": [],
+        "yds_min_score": null,
+        "max_age": null,
+        "gender": null,
+        "special_notes": [
+          "Angular, React veya Vue JS tecrübesi",
+          "Yazılı ve sözlü sınavda en az 70 puan zorunlu"
+        ]
+      },
+      {
+        "sira": 3,
+        "unvan": "Sistem Uzmanı",
+        "adet": 1,
+        "education_level": "lisans",
+        "accepts_any_department": false,
+        "departments": [
+          "Bilgisayar Mühendisliği",
+          "Yazılım Mühendisliği",
+          "Elektrik Mühendisliği",
+          "Elektronik Mühendisliği",
+          "Elektrik ve Elektronik Mühendisliği",
+          "Endüstri Mühendisliği"
+        ],
+        "osym_codes": [
+          "4531",
+          "4611",
+          "4689"
+        ],
+        "score_type": "P3",
+        "min_kpss": 70,
+        "cert_codes": [],
+        "cert_notes": [],
+        "yds_min_score": null,
+        "max_age": null,
+        "gender": null,
+        "special_notes": [
+          "En az 3 yıl ağ ve sistem projelerinde görev alma",
+          "Yazılı ve sözlü sınavda en az 70 puan zorunlu"
+        ]
+      }
+    ]
+  },
+  "2031": {
+    "version": "4.0",
+    "job_id": 2031,
+    "text_sha256": "c40a1956a721bcf7d2d9c353b6fcd140a9c0e3f812f4bd1e70ddbeacca48335d",
+    "source_type": "resmi_gazete_pdf",
+    "pdf_local_path": "data/documents/sbb_2031.pdf",
+    "extracted_at": "2026-12-16T02:26:28.017122+00:00",
+    "fetch_note": "resmi_gazete_pdf:149c",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "pdf_verified": true,
+    "is_academic_doc": false,
+    "is_non_recruitment_doc": true,
+    "summary_tr": "Bu belge bir alım ilanı değildir; Tarım ve Orman Bakanlığı Türkiye Şeker Fabrikaları A.Ş. Genel Müdürlüğü'ne ilişkin ihalelere katılma yasağı kararıdır.",
+    "positions": []
+  },
+  "2030": {
+    "version": "4.0",
+    "job_id": 2030,
+    "text_sha256": "d9ce2111980f7cd11e019ce94b7ef8b9a9dfe0a2d55042fbf8221a4927b76e03",
+    "source_type": "db_raw_content",
+    "pdf_local_path": "data/documents/sbb_2030.pdf",
+    "extracted_at": "2026-12-16T02:26:29.712912+00:00",
+    "fetch_note": "db_raw:274c",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "pdf_verified": true,
+    "is_academic_doc": false,
+    "is_non_recruitment_doc": true,
+    "summary_tr": "Belge sadece ilan başlığı, kurum, tarih ve bağlantı bilgilerini içerir; herhangi bir alım kadrosu, pozisyon veya şart bulunmamaktadır.",
+    "positions": []
+  },
+  "2032": {
+    "version": "4.0",
+    "job_id": 2032,
+    "text_sha256": "d7b3447c6cf35ba71e28fa5b0c52a4231cd8a1f651090efbe7caad1a9b682d93",
+    "source_type": "resmi_gazete_pdf",
+    "pdf_local_path": "data/documents/sbb_2032.pdf",
+    "extracted_at": "2026-12-16T02:26:30.140064+00:00",
+    "fetch_note": "resmi_gazete_pdf:2438c",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "pdf_verified": true,
+    "is_academic_doc": true,
+    "is_non_recruitment_doc": false,
+    "summary_tr": "İstanbul Rumeli Üniversitesi Rektörlüğü, Bilgisayar Mühendisliği Bölümü için 1 adet Profesör kadrosu ilan etmiştir. Başvuru süresi 15 gün olup, 16.12.2026 tarihinde başlayıp 30.12.2026 tarihinde sona erecektir.",
+    "positions": [
+      {
+        "sira": 1,
+        "unvan": "Profesör",
+        "adet": 1,
+        "education_level": "doktora",
+        "accepts_any_department": false,
+        "departments": [
+          "Bilgisayar Mühendisliği"
+        ],
+        "osym_codes": [],
+        "score_type": "OZEL",
+        "min_kpss": null,
+        "cert_codes": [
+          "6519"
+        ],
+        "cert_notes": [
+          "Bilgisayar Mühendisliği alanında Doktora ve Doçentlik almış olmak",
+          "Doçentliğini aldıktan sonra Yükseköğretim kurumlarının Bilgisayar Mühendisliği Bölümlerinde en az beş yıl ders vermiş olmak"
+        ],
+        "yds_min_score": null,
+        "max_age": null,
+        "gender": null,
+        "special_notes": [
+          "2547 sayılı Yükseköğretim Kanunu Öğretim Üyeliğine Yükseltilme ve Atanma Yönetmeliği'ne göre başvuru",
+          "Dilekçe, Kimlik Fotokopisi, YÖK Formatlı Özgeçmiş, askerlik belgesi, Adli Sicil Belgesi, Lisans/Yüksek Lisans/Doktora Diploması, Doçentlik Belgesi, Yabancı Dil Puanı/Belgesi, bilimsel dosya, 2 adet biyometrik fotoğraf ge",
+          "Müracaatlar şahsen yapılacaktır",
+          "İlan Özel Şartı: Bilgisayar Mühendisliği alanında Doktorasını ve Doçentliğini almış olmak. Doçentliğini aldıktan sonra Yükseköğretim kurumlarının Bilgisayar Mühendisliği Bölümlerinde en az beş yıl ders vermiş olmak."
+        ]
+      }
+    ]
+  },
+  "2029": {
+    "version": "4.0",
+    "job_id": 2029,
+    "text_sha256": "c995f051ae52fe073e531ec284b73b1f9a9b260c62405789adf9411ca2407726",
+    "source_type": "resmi_gazete_pdf",
+    "pdf_local_path": "data/documents/sbb_2029.pdf",
+    "extracted_at": "2026-12-16T02:26:31.200574+00:00",
+    "fetch_note": "resmi_gazete_pdf:148c",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "pdf_verified": true,
+    "is_academic_doc": false,
+    "is_non_recruitment_doc": true,
+    "summary_tr": "Enerji ve Tabii Kaynaklar Bakanlığı Eti Maden İşletmeleri Genel Müdürlüğü'ne ait 13024/1-1 numaralı ihalelere katılma yasağı kararıdır. Bu belge bir personel alım ilanı değildir.",
+    "positions": []
+  },
+  "2028": {
+    "version": "4.0",
+    "job_id": 2028,
+    "text_sha256": "f635b9c50b4380146a5cf78b82864b7fb5ddd28c23468d170c54b34fc2e217c7",
+    "source_type": "resmi_gazete_pdf",
+    "pdf_local_path": "data/documents/sbb_2028.pdf",
+    "extracted_at": "2026-12-16T02:26:31.654428+00:00",
+    "fetch_note": "resmi_gazete_pdf:530c",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "pdf_verified": true,
+    "is_academic_doc": false,
+    "is_non_recruitment_doc": true,
+    "summary_tr": "Bu belge bir alım ilanı değildir. Millî Eğitim Bakanlığı Destek Hizmetleri Genel Müdürlüğü'ne bağlı olarak, Başkent Zirve Spor Kulübü ve Kulüp Başkanı Erol Karadağlı hakkında verilen ihalelere katılmaktan yasaklama kararı iptal edilmiştir.",
+    "positions": []
+  },
+  "2033": {
+    "version": "4.0",
+    "job_id": 2033,
+    "text_sha256": "d5d706ccb6dc730a06ed55f21d2c669a6b38ebe4b676598ca6f3d2c0b0143b07",
+    "source_type": "resmi_gazete_pdf",
+    "pdf_local_path": "data/documents/sbb_2033.pdf",
+    "extracted_at": "2026-12-16T02:27:08.192158+00:00",
+    "fetch_note": "resmi_gazete_pdf:17027c",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "pdf_verified": true,
+    "is_academic_doc": true,
+    "is_non_recruitment_doc": false,
+    "summary_tr": "Bolu Abant İzzet Baysal Üniversitesi Rektörlüğü, 16.12.2026-30.12.2026 tarihleri arasında 114 farklı akademik kadro (Profesör, Doçent, Dr. Öğr. Üyesi) için öğretim üyesi alım ilanı yayımlamıştır.",
+    "positions": [
+      {
+        "sira": 1,
+        "unvan": "Profesör",
+        "adet": 21,
+        "education_level": "doktora",
+        "accepts_any_department": false,
+        "departments": [
+          "Eğitim Teknolojileri",
+          "Çok Engelliler Eğitimi",
+          "Türk Halk Edebiyatı",
+          "Eski Türk Edebiyatı",
+          "Fizik",
+          "Analitik Kimya",
+          "Anorganik Kimya",
+          "Uygulamalı Matematik",
+          "Ayakkabı Tasarım ve Üretimi",
+          "Uluslararası Ticaret ve Lojistik",
+          "Müzikoloji",
+          "Medeni Hukuk",
+          "Ticaret Hukuku",
+          "Sayısal Yöntemler",
+          "Maliye Teorisi",
+          "Mimarlık Bina Bilgisi",
+          "Halk Sağlığı Hemşireliği",
+          "Kadın Hastalıkları ve Doğum",
+          "Anatomi",
+          "Bahçe Bitkileri",
+          "Bitki Koruma"
+        ],
+        "osym_codes": [],
+        "score_type": "OZEL",
+        "min_kpss": null,
+        "cert_codes": [],
+        "cert_notes": [
+          "İlgili alanda doçentlik yapmış olmak",
+          "Belirtilen alt alanlarda çalışma/yayın şartı"
+        ],
+        "yds_min_score": null,
+        "max_age": null,
+        "gender": null,
+        "special_notes": [
+          "e-Devlet/UBYS üzerinden elektronik başvuru",
+          "Fiziki dosya ve USB teslimi zorunlu"
+        ]
+      },
+      {
+        "sira": 2,
+        "unvan": "Doçent",
+        "adet": 21,
+        "education_level": "doktora",
+        "accepts_any_department": false,
+        "departments": [
+          "Eğitimde Ölçme ve Değerlendirme",
+          "Rehberlik ve Psikolojik Danışmanlık",
+          "İşletme Yönetimi",
+          "Lojistik",
+          "Temel Sanat Eğitimi",
+          "Ceza ve Ceza Muhakemesi Hukuku",
+          "İktisat Tarihi",
+          "Hadıs",
+          "Mimarlık Bina Bilgisi",
+          "Hemşirelik Esasları"
+        ],
+        "osym_codes": [],
+        "score_type": "OZEL",
+        "min_kpss": null,
+        "cert_codes": [],
+        "cert_notes": [
+          "İlgili alanda doçentlik almış olmak",
+          "Belirtilen alt alanlarda çalışma/yayın şartı"
+        ],
+        "yds_min_score": null,
+        "max_age": null,
+        "gender": null,
+        "special_notes": [
+          "e-Devlet/UBYS üzerinden elektronik başvuru",
+          "Fiziki dosya ve USB teslimi zorunlu"
+        ]
+      },
+      {
+        "sira": 3,
+        "unvan": "Doktor Öğretim Üyesi",
+        "adet": 14,
+        "education_level": "doktora",
+        "accepts_any_department": false,
+        "departments": [
+          "Sosyal Bilgiler Eğitimi",
+          "Özel Eğitim",
+          "İngilizce Eğitimi",
+          "Mütercim-Tercümanlık",
+          "Uluslararası Ticaret ve Lojistik",
+          "Ticaret Hukuku",
+          "İslam Tarihi",
+          "Hadıs",
+          "Mimarlık Bina Bilgisi",
+          "Halk Sağlığı Hemşireliği",
+          "Hemşirelik Esasları",
+          "Anatomi",
+          "Bahçe Bitkileri",
+          "Bitki Koruma"
+        ],
+        "osym_codes": [],
+        "score_type": "OZEL",
+        "min_kpss": null,
+        "cert_codes": [],
+        "cert_notes": [
+          "İlgili alanda doktora yapmış olmak",
+          "Belirtilen alt alanlarda çalışma/yayın şartı"
+        ],
+        "yds_min_score": null,
+        "max_age": null,
+        "gender": null,
+        "special_notes": [
+          "e-Devlet/UBYS üzerinden elektronik başvuru",
+          "Fiziki dosya ve USB teslimi zorunlu"
         ]
       }
     ]
