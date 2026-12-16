@@ -1640,6 +1640,24 @@ function debounce(func, wait) {
   };
 }
 
+function _getAnonVisitorId() {
+  try {
+    let vid = localStorage.getItem('kpr_vid');
+    if (vid && /^v_[a-f0-9]{12,24}$/i.test(vid)) return vid;
+    const arr = new Uint8Array(8);
+    if (window.crypto && window.crypto.getRandomValues) {
+      window.crypto.getRandomValues(arr);
+    } else {
+      for (let i = 0; i < 8; i++) arr[i] = Math.floor(Math.random() * 256);
+    }
+    vid = 'v_' + Array.from(arr, b => b.toString(16).padStart(2, '0')).join('');
+    localStorage.setItem('kpr_vid', vid);
+    return vid;
+  } catch (e) {
+    return null;
+  }
+}
+
 function trackAnalytics(eventType, payload = {}) {
   try {
     const supabaseUrl = 'https://lxffirosgbrfptnbjvdg.supabase.co';
@@ -1663,6 +1681,7 @@ function trackAnalytics(eventType, payload = {}) {
       job_title: payload.jobTitle ? String(payload.jobTitle).slice(0, 240) : null,
       category: payload.category || null,
       referrer: ref,
+      ip_hash: _getAnonVisitorId(),
       user_agent: navigator.userAgent ? navigator.userAgent.slice(0, 240) : null,
       created_at: new Date().toISOString()
     };

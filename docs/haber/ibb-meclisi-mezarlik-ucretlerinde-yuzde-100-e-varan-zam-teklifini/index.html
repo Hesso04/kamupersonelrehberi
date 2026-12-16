@@ -279,6 +279,17 @@
       }
       // Hafif Canlı Analitik Takibi (Patron Paneli için Gerçek Sayfa İlgi Verisi)
       try {
+        var vid = null;
+        try {
+          vid = localStorage.getItem('kpr_vid');
+          if (!vid || !/^v_[a-f0-9]{12,24}$/i.test(vid)) {
+            var rnd = new Uint8Array(8);
+            if (window.crypto && window.crypto.getRandomValues) window.crypto.getRandomValues(rnd);
+            else for (var ri = 0; ri < 8; ri++) rnd[ri] = Math.floor(Math.random() * 256);
+            vid = 'v_' + Array.prototype.map.call(rnd, function(b){ return ('0' + b.toString(16)).slice(-2); }).join('');
+            localStorage.setItem('kpr_vid', vid);
+          }
+        } catch(_e){}
         var p = location.pathname || '/';
         var cat = p.indexOf('/haber') === 0 ? 'Kamu Haberleri' : (p.indexOf('/rehber') === 0 ? 'İstihdam Rehberi' : (p.indexOf('/ilan') === 0 ? 'İlan Detay' : (p.indexOf('/araclar') === 0 ? 'KPSS Aracı' : 'Kurumsal')));
         var ref = (document.referrer || '').toLowerCase();
@@ -297,6 +308,7 @@
             job_title: document.title.slice(0, 160),
             category: cat,
             referrer: refLbl,
+            ip_hash: vid,
             user_agent: (navigator.userAgent || '').slice(0, 240)
           }),
           keepalive: true
