@@ -1,0 +1,284 @@
+"""
+Reels Motion-Graphics Engine v2.0 — Birim ve Gerçek Uçtan Uca (Playwright + FFmpeg) Testleri.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+ROOT_DIR = Path(__file__).resolve().parent.parent
+if str(ROOT_DIR) not in sys.path:
+    sys.path.insert(0, str(ROOT_DIR))
+
+from graphics.html_studio.reels_motion_engine import (  # noqa: E402
+    REELS_STYLES,
+    build_proportional_word_timings,
+    build_reels_motion_html,
+    render_motion_reels_mp4,
+    resolve_reels_style,
+)
+from graphics.html_studio.reels_studio import (  # noqa: E402
+    _find_ffmpeg,
+    _find_ffprobe,
+    resolve_audio_track,
+)
+
+
+SAMPLE_PAYLOAD = {
+    "template_type": "ilan_vitrini",
+    "institution_title": "SAĞLIK BAKANLIĞI",
+    "subtitle": "Sözleşmeli Sağlık Personeli Alımı",
+    "top_badge": "RESMİ İLAN",
+    "eyebrow": "KAMU PERSONEL REHBERİ",
+    "date_text": "17 Aralık 2026",
+    "deadline_text": "31 Aralık 2026",
+    "kpss_text": "KPSS P3 / P93 / P94",
+    "education_text": "Lisans / Ön Lisans / Ortaöğretim",
+    "city_text": "81 İl Geneli",
+    "cta_site": "kamupersonelrehberiniz.me",
+    "cards": [
+        {"label": "BAŞVURU TARİHİ", "value": "17 – 31 Aralık 2026", "sub": "e-Devlet / Kariyer Kapısı"},
+        {"label": "KPSS & PUAN", "value": "KPSS P3 / P93 / P94", "sub": "Taban puan şartı kılavuzda"},
+        {"label": "ÖĞRENİM DÜZEYİ", "value": "Lisans, Ön Lisans, Lise", "sub": "Mezuniyet belgesi şartı"},
+        {"label": "BAŞVURU KANALI", "value": "isealimkariyerkapisi.cbiko.gov.tr", "sub": "Çevrim içi başvuru"},
+    ],
+}
+
+
+def test_style_resolution_and_word_timings() -> None:
+    assert resolve_reels_style("auto", is_news=False) == "kinetic_showcase"
+    assert resolve_reels_style("auto", is_news=True) == "breaking_news"
+    assert resolve_reels_style("auto", is_news=False, template_type="coklu_kadro") == "data_spotlight"
+    assert resolve_reels_style("minimal_editorial", is_news=True) == "minimal_editorial"
+
+    timings = build_proportional_word_timings(
+        "Dikkat! Sağlık Bakanlığı sözleşmeli personel alımı başvuruları başladı.",
+        speech_duration_sec=5.0,
+        start_offset=0.45,
+    )
+    assert len(timings) == 8
+    assert timings[0]["start"] == 0.45
+    assert timings[-1]["end"] > 5.3
+    for i in range(1, len(timings)):
+        assert timings[i]["start"] >= timings[i - 1]["start"]
+    print("[PASS] resolve_reels_style + build_proportional_word_timings")
+
+
+def test_html_generation_all_four_styles() -> None:
+    timings = build_proportional_word_timings(
+        "Dikkat! Sağlık Bakanlığı sözleşmeli personel alımı başvuruları başladı.",
+        speech_duration_sec=4.0,
+    )
+    for style_key in REELS_STYLES:
+        html_doc = build_reels_motion_html(
+            SAMPLE_PAYLOAD,
+            duration_sec=10.0,
+            is_news=(style_key == "breaking_news"),
+            reels_style=style_key,
+            word_timings=timings,
+            show_subtitles=True,
+        )
+        assert "window.__setReelsTime" in html_doc, f"{style_key}: missing __setReelsTime"
+        assert "1080px" in html_doc and "1920px" in html_doc, f"{style_key}: missing 1080x1920 viewport"
+        assert "@font-face" in html_doc, f"{style_key}: missing embedded font"
+        assert 'id="subtitle-pill"' in html_doc, f"{style_key}: missing subtitle pill"
+        assert 'id="svg-frame-rect"' in html_doc, f"{style_key}: missing SVG frame rect"
+        assert not re.search(r'<script[^>]+src=["\']https?://', html_doc, flags=re.IGNORECASE), (
+            f"{style_key}: unexpected external CDN script!"
+        )
+        assert not re.search(r'<link[^>]+href=["\']https?://', html_doc, flags=re.IGNORECASE), (
+            f"{style_key}: unexpected external CDN stylesheet!"
+        )
+    print(f"[PASS] build_reels_motion_html ({len(REELS_STYLES)} stil doğrulandı, harici CDN sıfır)")
+
+
+def test_playwright_no_js_errors_and_e2e_mp4_render() -> None:
+    ffmpeg_bin = _find_ffmpeg()
+    assert ffmpeg_bin, "ffmpeg bulunamadı — E2E Reels testi çalıştırılamıyor!"
+    ffprobe_bin = _find_ffprobe()
+
+    from playwright.sync_api import sync_playwright
+
+    timings = build_proportional_word_timings(
+        "Dikkat! Sağlık Bakanlığı sözleşmeli personel alımı başvuruları başladı.",
+        speech_duration_sec=3.0,
+    )
+
+    # 1. Tüm 4 stilin Chromium içinde sıfır JS hatasıyla çalıştığını doğrula
+    with sync_playwright() as p:
+        browser = p.chromium.launch(headless=True)
+        for style_key in REELS_STYLES:
+            page = browser.new_page(viewport={"width": 1080, "height": 1920}, device_scale_factor=1)
+            page_errors = []
+            page.on("pageerror", lambda err: page_errors.append(str(err)))
+            html_doc = build_reels_motion_html(
+                SAMPLE_PAYLOAD,
+                duration_sec=6.0,
+                is_news=(style_key == "breaking_news"),
+                reels_style=style_key,
+                word_timings=timings,
+                show_subtitles=True,
+            )
+            page.set_content(html_doc, wait_until="load")
+            for t in (0.0, 1.2, 3.0, 5.2):
+                page.evaluate("window.__setReelsTime", t)
+            assert not page_errors, f"{style_key} JS pageerror: {page_errors}"
+            page.close()
+        browser.close()
+    print("[PASS] Chromium runtime check (4 stil x 4 zaman noktası, 0 pageerror)")
+
+    # 2. Gerçek 4 saniyelik 1080×1920 MP4 üret ve ffprobe ile doğrula
+    with tempfile.TemporaryDirectory(prefix="kpr_reels_e2e_") as td:
+        tmp_dir = Path(td)
+        audio_path = resolve_audio_track(is_news=False, music_id="auto", temp_dir=tmp_dir)
+        assert audio_path.is_file(), f"Ses dosyası bulunamadı: {audio_path}"
+
+        out_mp4 = tmp_dir / "test_motion_reels.mp4"
+        res = render_motion_reels_mp4(
+            payload=SAMPLE_PAYLOAD,
+            output_mp4_path=out_mp4,
+            audio_path=audio_path,
+            voice_mp3_path=None,
+            word_timings=timings,
+            duration_sec=4,
+            is_news=False,
+            reels_style="kinetic_showcase",
+            show_subtitles=True,
+            ffmpeg_bin=ffmpeg_bin,
+            fps=30,
+        )
+        assert out_mp4.is_file(), "Çıktı MP4 oluşturulamadı!"
+        size_bytes = out_mp4.stat().st_size
+        assert size_bytes > 20_000, f"MP4 boyutu beklenenden küçük: {size_bytes} byte"
+        assert res["total_frames"] == 120
+        assert res["engine_mode"] == "motion_v2"
+
+        if ffprobe_bin:
+            probe = subprocess.run(
+                [
+                    ffprobe_bin, "-v", "error", "-print_format", "json",
+                    "-show_streams", "-show_format", str(out_mp4),
+                ],
+                capture_output=True,
+                text=True,
+                check=True,
+                timeout=20,
+            )
+            info = json.loads(probe.stdout)
+            v_streams = [s for s in info.get("streams", []) if s.get("codec_type") == "video"]
+            a_streams = [s for s in info.get("streams", []) if s.get("codec_type") == "audio"]
+            assert len(v_streams) == 1, f"Video stream bekleniyor: {v_streams}"
+            assert len(a_streams) == 1, f"Audio stream bekleniyor: {a_streams}"
+            vs = v_streams[0]
+            aus = a_streams[0]
+            assert vs.get("codec_name") == "h264", f"H.264 bekleniyor, gelen: {vs.get('codec_name')}"
+            assert int(vs.get("width", 0)) == 1080 and int(vs.get("height", 0)) == 1920, (
+                f"1080x1920 bekleniyor, gelen: {vs.get('width')}x{vs.get('height')}"
+            )
+            assert vs.get("pix_fmt") == "yuv420p", f"yuv420p bekleniyor, gelen: {vs.get('pix_fmt')}"
+            assert aus.get("codec_name") == "aac", f"AAC bekleniyor, gelen: {aus.get('codec_name')}"
+            dur_val = float(info.get("format", {}).get("duration", 0))
+            assert 3.5 <= dur_val <= 4.5, f"~4s süre bekleniyor, gelen: {dur_val}"
+            print(
+                f"[PASS] E2E MP4 ffprobe: {vs['width']}x{vs['height']} {vs['codec_name']}/{vs['pix_fmt']} "
+                f"+ {aus['codec_name']} | {dur_val:.2f}s | {size_bytes / 1024:.1f} KB"
+            )
+        else:
+            print(f"[PASS] E2E MP4 oluşturuldu (ffprobe yok): {size_bytes / 1024:.1f} KB")
+
+
+def test_frontend_reels_canvas_renderer() -> None:
+    """Frontend website/assets/js/reels_motion_canvas.js modülünü gerçek Chromium Canvas üzerinde doğrular."""
+    canvas_js_path = ROOT_DIR / "website" / "assets" / "js" / "reels_motion_canvas.js"
+    assert canvas_js_path.is_file(), "reels_motion_canvas.js bulunamadı!"
+    canvas_js = canvas_js_path.read_text(encoding="utf-8")
+
+    from playwright.sync_api import sync_playwright
+
+    with sync_playwright() as p:
+        browser = p.chromium.launch(headless=True)
+        page = browser.new_page(viewport={"width": 1080, "height": 1920})
+        page_errors = []
+        page.on("pageerror", lambda err: page_errors.append(str(err)))
+        page.set_content(
+            '<!DOCTYPE html><html><body style="margin:0;background:#000">'
+            '<canvas id="c" width="1080" height="1920"></canvas></body></html>',
+            wait_until="load",
+        )
+        page.add_script_tag(content=canvas_js)
+
+        result = page.evaluate(
+            """(styles) => {
+                const api = window.KPRReelsCanvas;
+                if (!api || typeof api.drawFrame !== 'function' || typeof api.exportVideo !== 'function') {
+                    throw new Error('KPRReelsCanvas API eksik!');
+                }
+                const canvas = document.getElementById('c');
+                const ctx = canvas.getContext('2d');
+                const phrases = api.buildWordPhrases(
+                    'Dikkat! Sağlık Bakanlığı sözleşmeli personel alımı başvuruları başladı.',
+                    6.0
+                );
+                if (!Array.isArray(phrases) || phrases.length === 0) {
+                    throw new Error('buildWordPhrases boş döndü!');
+                }
+                const baseForm = {
+                    template_type: 'ilan_vitrini',
+                    kurum_adi: 'SAĞLIK BAKANLIĞI',
+                    alt_baslik: 'Sözleşmeli Sağlık Personeli Alımı',
+                    ust_rozet: 'RESMİ İLAN',
+                    tarih: '17 Aralık 2026',
+                    son_basvuru: '31 Aralık 2026',
+                    kpss: 'KPSS P3 / P93',
+                    egitim: 'Lisans / Ön Lisans',
+                    sehir: '81 İl Geneli',
+                    cards: [
+                        { label: 'BAŞVURU', value: '17 - 31 Aralık 2026', sub: 'Kariyer Kapısı' },
+                        { label: 'KPSS', value: 'P3 / P93', sub: 'Kılavuzda' },
+                        { label: 'ÖĞRENİM', value: 'Lisans / Ön Lisans', sub: 'Mezuniyet' }
+                    ]
+                };
+                const checks = [];
+                for (const st of styles) {
+                    const form = Object.assign({}, baseForm, {
+                        template_type: st === 'breaking_news' ? 'son_dakika_bulten' : (st === 'data_spotlight' ? 'coklu_kadro' : 'ilan_vitrini')
+                    });
+                    const state = {
+                        form,
+                        style: st,
+                        durationSec: 12,
+                        showSubtitles: true,
+                        showSafeZone: true,
+                        phrases
+                    };
+                    for (const t of [0.8, 5.2, 10.6]) {
+                        api.drawFrame(ctx, state, t);
+                        const px = ctx.getImageData(540, 960, 1, 1).data;
+                        const corner = ctx.getImageData(120, 320, 1, 1).data;
+                        const energy = px[0] + px[1] + px[2] + corner[0] + corner[1] + corner[2];
+                        checks.push({ style: st, t, alpha: px[3], energy });
+                    }
+                }
+                return { stylesCount: Object.keys(api.STYLES || {}).length, phrasesCount: phrases.length, checks };
+            }""",
+            list(REELS_STYLES.keys()),
+        )
+        assert not page_errors, f"Frontend KPRReelsCanvas pageerror: {page_errors}"
+        assert result["stylesCount"] == 4, f"4 stil bekleniyor: {result}"
+        for chk in result["checks"]:
+            assert chk["alpha"] == 255 and chk["energy"] > 10, f"Boş/şeffaf canvas karesi: {chk}"
+        browser.close()
+    print(f"[PASS] Frontend KPRReelsCanvas (4 stil x 3 sahne = {len(result['checks'])} kare doğrulandı, 0 JS hatası)")
+
+
+if __name__ == "__main__":
+    test_style_resolution_and_word_timings()
+    test_html_generation_all_four_styles()
+    test_playwright_no_js_errors_and_e2e_mp4_render()
+    test_frontend_reels_canvas_renderer()
+    print("\nALL REELS MOTION ENGINE TESTS PASSED!")

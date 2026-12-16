@@ -102,6 +102,8 @@ def _get_social_config() -> Dict[str, Any]:
         "instagram_dm_cta": False,
         "instagram_reels_publish": False,
         "reels_duration_seconds": 12,
+        "reels_style": "auto",
+        "reels_subtitles": True,
         "reels_music_id": "auto",
         "reels_music_volume": 0.16,
         "reels_voice_enabled": True,
@@ -957,6 +959,12 @@ def publish_due_posts(queue_id: Optional[int] = None, force: bool = False) -> bo
                 )
                 eff_voice_id = str(rp.get("reels_voice_id") or cfg.get("reels_voice_id") or "tr-TR-AhmetNeural").strip()
                 eff_voice_custom = str(rp.get("reels_voice_text") or "").strip()
+                eff_reels_style = str(rp.get("reels_style") or cfg.get("reels_style") or "auto").strip()
+                eff_subtitles = (
+                    bool(rp.get("reels_subtitles"))
+                    if rp.get("reels_subtitles") is not None
+                    else bool(cfg.get("reels_subtitles", True))
+                )
 
                 is_news_item = stype in ("news", "raw_news")
                 is_upcoming_item = bool(rp.get("is_upcoming"))
@@ -997,6 +1005,9 @@ def publish_due_posts(queue_id: Optional[int] = None, force: bool = False) -> bo
                     voiceover_enabled=eff_voice_on,
                     voiceover_text=vo_script,
                     voiceover_voice=eff_voice_id,
+                    payload=rp,
+                    reels_style=eff_reels_style,
+                    show_subtitles=eff_subtitles,
                 )
                 actual_dur = int(render_info.get("duration_sec") or eff_dur)
                 reels_cdn_url, reels_host = MetaHelper.upload_media_multi_host(tmp_mp4)

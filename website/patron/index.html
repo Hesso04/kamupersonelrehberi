@@ -1701,7 +1701,10 @@
                 <div class="card-title" id="ss-preview-card-title">Canlı 4:5 (1080×1350) Önizleme</div>
                 <div class="card-sub" id="ss-preview-card-sub">Birebir Instagram / Facebook / Telegram çıktısı</div>
               </div>
-              <button class="btn-outline btn-sm" onclick="window.KPRSocialStudio?.downloadHD()">HD İndir (JPG)</button>
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                <button type="button" class="btn-outline btn-sm" id="ss-btn-dl-jpg" onclick="window.KPRSocialStudio?.downloadHD()">HD İndir (JPG)</button>
+                <button type="button" class="btn-white btn-sm" id="ss-btn-dl-reels" style="display:none;background:#F5B82E;color:#090D16;font-weight:700;" onclick="window.KPRSocialStudio?.downloadReelsVideo()">📥 Reels İndir</button>
+              </div>
             </div>
 
             <!-- Feed / Reels Mod Seçici + Tıkla-Düzenle Anahtarı -->
@@ -1731,19 +1734,42 @@
               <div id="ss-inline-presets" class="ss-inline-presets"></div>
             </div>
 
-            <!-- Reels Oynatma & Süre Çubuğu (Sadece Reels modunda görünür) -->
-            <div id="ss-reels-transport" class="ss-reels-bar">
-              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-                <button type="button" class="btn-white btn-sm" id="ss-reels-play-btn" onclick="window.KPRSocialStudio?.toggleReelsPreviewPlay()">▶ Reels Oynat (Sesli)</button>
-                <button type="button" class="btn-outline btn-sm" id="ss-reels-mute-btn" title="Sesi Aç / Kapat" onclick="window.KPRSocialStudio?.toggleReelsMute()">🔊</button>
+            <!-- Reels Pro Editör Oynatma, Zaman Çizelgesi & İndirme Çubuğu (Sadece Reels modunda görünür) -->
+            <div id="ss-reels-transport" class="ss-reels-bar" style="flex-direction:column;align-items:stretch;gap:8px;">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">
+                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                  <button type="button" class="btn-white btn-sm" id="ss-reels-play-btn" onclick="window.KPRSocialStudio?.toggleReelsPreviewPlay()">▶ Reels Oynat (Sesli)</button>
+                  <button type="button" class="btn-outline btn-sm" id="ss-reels-mute-btn" title="Sesi Aç / Kapat" onclick="window.KPRSocialStudio?.toggleReelsMute()">🔊</button>
+                  <button type="button" class="btn-white btn-sm" id="ss-reels-export-btn" style="background:#F5B82E;color:#090D16;font-weight:700;" onclick="window.KPRSocialStudio?.downloadReelsVideo()">📥 Reels İndir</button>
+                </div>
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <div class="ss-dur-group" role="group" aria-label="Reels Süresi">
+                    <button type="button" class="ss-dur-pill" data-ss-rdur="10" onclick="window.KPRSocialStudio?.setReelsPreviewDuration(10)">10 sn</button>
+                    <button type="button" class="ss-dur-pill active" data-ss-rdur="12" onclick="window.KPRSocialStudio?.setReelsPreviewDuration(12)">12 sn</button>
+                    <button type="button" class="ss-dur-pill" data-ss-rdur="15" onclick="window.KPRSocialStudio?.setReelsPreviewDuration(15)">15 sn</button>
+                  </div>
+                  <span class="mono" id="ss-reels-timer" style="font-size:11.5px;color:#F5B82E;font-weight:600;">00:00 / 00:12</span>
+                </div>
               </div>
               <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-                <div class="ss-dur-group" role="group" aria-label="Reels Süresi">
-                  <button type="button" class="ss-dur-pill" data-ss-rdur="10" onclick="window.KPRSocialStudio?.setReelsPreviewDuration(10)">10 sn</button>
-                  <button type="button" class="ss-dur-pill active" data-ss-rdur="12" onclick="window.KPRSocialStudio?.setReelsPreviewDuration(12)">12 sn</button>
-                  <button type="button" class="ss-dur-pill" data-ss-rdur="15" onclick="window.KPRSocialStudio?.setReelsPreviewDuration(15)">15 sn</button>
+                <input type="range" id="ss-reels-scrubber" min="0" max="1000" step="1" value="0" aria-label="Reels Zaman Çizelgesi" style="flex:1;min-width:140px;accent-color:#F5B82E;cursor:pointer;" oninput="window.KPRSocialStudio?.scrubReelsPreview(this.value)">
+                <div style="display:flex;align-items:center;gap:4px;">
+                  <button type="button" class="btn-outline btn-sm" style="font-size:10.5px;padding:2px 7px;" onclick="window.KPRSocialStudio?.jumpReelsScene(0)">S1 Kanca</button>
+                  <button type="button" class="btn-outline btn-sm" style="font-size:10.5px;padding:2px 7px;" onclick="window.KPRSocialStudio?.jumpReelsScene(1)">S2 Kartlar</button>
+                  <button type="button" class="btn-outline btn-sm" style="font-size:10.5px;padding:2px 7px;" onclick="window.KPRSocialStudio?.jumpReelsScene(2)">S3 Kapanış</button>
                 </div>
-                <span class="mono" id="ss-reels-timer" style="font-size:11.5px;color:#F5B82E;font-weight:600;">00:00 / 00:12</span>
+              </div>
+              <div id="ss-reels-export-bar" style="display:none;align-items:center;gap:8px;padding:7px 10px;border-radius:8px;background:rgba(245,184,46,0.12);border:1px solid rgba(245,184,46,0.4);">
+                <div style="flex:1;">
+                  <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:4px;">
+                    <span id="ss-reels-export-lbl" style="color:#FDE047;font-weight:600;">🎬 Reels dışa aktarılıyor...</span>
+                    <span id="ss-reels-export-pct" class="mono" style="color:#F5B82E;font-weight:700;">%0</span>
+                  </div>
+                  <div style="height:5px;border-radius:99px;background:rgba(255,255,255,0.14);overflow:hidden;">
+                    <div id="ss-reels-export-fill" style="height:100%;width:0%;background:#F5B82E;transition:width 100ms;"></div>
+                  </div>
+                </div>
+                <button type="button" class="btn-outline btn-sm" style="font-size:10.5px;padding:3px 8px;" onclick="window.KPRSocialStudio?.cancelReelsExport()">İptal</button>
               </div>
             </div>
 
@@ -1799,8 +1825,36 @@
               </div>
             </div>
 
-            <!-- Reels Müzik Kütüphanesi & Doğal Türkçe AI Spiker Stüdyosu (Sadece Reels modunda görünür, videonun dışında) -->
+            <!-- Reels Motion Editör, Müzik Kütüphanesi & Doğal Türkçe AI Spiker Stüdyosu -->
             <div id="ss-reels-audio-panel" style="display:none;padding:12px;border-radius:10px;background:var(--surface-2);border:1px solid var(--border);margin-bottom:12px;">
+              <div style="padding-bottom:10px;margin-bottom:10px;border-bottom:1px solid var(--border);">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+                  <span style="font-size:12px;font-weight:700;color:var(--text);">🎬 Kod Çizimli Reels Motion Editörü (v2)</span>
+                  <span style="font-size:10.5px;color:#F5B82E;font-weight:600;">3 Sahne • 1080×1920 @ 30fps</span>
+                </div>
+                <div class="ss-grid-2" style="align-items:center;">
+                  <div>
+                    <label for="ss-reels-style-sel" style="font-size:11px;display:block;margin-bottom:4px;color:var(--text-2);">Animasyon Teması</label>
+                    <select id="ss-reels-style-sel" class="select" style="padding:6px 8px;font-size:12px;" onchange="window.KPRSocialStudio?.onReelsStyleChange()">
+                      <option value="auto">✨ Otomatik (İçeriğe Göre)</option>
+                      <option value="kinetic_showcase">⚡ Kinetik İlan Vitrini</option>
+                      <option value="breaking_news">🚨 Son Dakika Haber Bülteni</option>
+                      <option value="minimal_editorial">🏛️ İsviçre Minimalist Editoryal</option>
+                      <option value="data_spotlight">📊 Çoklu Kadro &amp; Fırsat Akışı</option>
+                    </select>
+                  </div>
+                  <div style="display:flex;flex-direction:column;gap:6px;padding-top:14px;">
+                    <label style="display:inline-flex;align-items:center;gap:7px;font-size:11.5px;color:var(--text);cursor:pointer;margin:0;">
+                      <input type="checkbox" id="ss-reels-subtitles-chk" checked onchange="window.KPRSocialStudio?.onReelsStyleChange()">
+                      <span>💬 Kelime-Vurgulu Alt Yazı</span>
+                    </label>
+                    <label style="display:inline-flex;align-items:center;gap:7px;font-size:11.5px;color:var(--text-2);cursor:pointer;margin:0;">
+                      <input type="checkbox" id="ss-reels-safezone-chk" onchange="window.KPRSocialStudio?.onReelsStyleChange()">
+                      <span>📐 IG Güvenli Alan Kılavuzu</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
               <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
                 <span style="font-size:12px;font-weight:700;color:var(--text);">🎵 Reels Müzik &amp; Doğal Türkçe Seslendirme</span>
                 <button type="button" class="btn-outline btn-sm" style="font-size:11px;padding:3px 9px;" onclick="window.KPRSocialStudio?.toggleMusicUploadPanel()">+ Müzik Yükle (Telifsiz / Telifli)</button>
@@ -4065,6 +4119,7 @@
       } catch (_) {}
     }
   </script>
-  <script src="/assets/js/social_studio_ui.js?v=4.3.1"></script>
+  <script src="/assets/js/reels_motion_canvas.js?v=1.0.0"></script>
+  <script src="/assets/js/social_studio_ui.js?v=4.4.0"></script>
 </body>
 </html>

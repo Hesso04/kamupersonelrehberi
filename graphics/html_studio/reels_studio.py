@@ -226,18 +226,19 @@ def _probe_audio_duration(audio_path: Path) -> float:
         return 6.0
 
 
-def synthesize_turkish_voiceover(
+def synthesize_turkish_voiceover_with_timings(
     text_script: str,
     out_mp3_path: Path,
     voice: str = DEFAULT_VOICE,
-) -> Optional[Path]:
+    delay_offset_sec: float = 0.45,
+) -> Tuple[Optional[Path], List[Dict[str, Any]]]:
     """
-    Microsoft Azure Neural Türkçe ses motoru (edge-tts) ile robotik olmayan,
-    doğal haber spikeri seslendirmesi (MP3) üretir.
+    Microsoft Azure Neural Türkçe ses motoru (edge-tts) ile MP3 seslendirme VE
+    milisaniye hassasiyetinde WordBoundary kelime zaman damgalarını birlikte üretir.
     """
     clean_text = re.sub(r"\s+", " ", str(text_script or "")).strip()
     if not clean_text:
-        return None
+        return None, []
 
     voice_id = voice if voice in ALLOWED_VOICES else DEFAULT_VOICE
     rate = ALLOWED_VOICES[voice_id]["rate"]
@@ -247,28 +248,63 @@ def synthesize_turkish_voiceover(
         import edge_tts
     except Exception as e:
         print(f"⚠️ edge-tts modülü bulunamadı, seslendirme atlanıyor: {e}")
-        return None
+        return None, []
 
-    async def _run_once() -> None:
+    async def _run_stream() -> List[Dict[str, Any]]:
         comm = edge_tts.Communicate(clean_text, voice=voice_id, rate=rate)
-        await comm.save(str(out_mp3_path))
+        audio_chunks = bytearray()
+        timings: List[Dict[str, Any]] = []
+        async for chunk in comm.stream():
+            ctype = chunk.get("type")
+            if ctype == "audio":
+                audio_chunks.extend(chunk.get("data") or b"")
+            elif ctype == "WordBoundary":
+                w_txt = str(chunk.get("text") or "").strip()
+                if w_txt:
+                    st = (float(chunk.get("offset") or 0) / 10_000_000.0) + delay_offset_sec
+                    du = max(0.08, float(chunk.get("duration") or 0) / 10_000_000.0)
+                    timings.append({"text": w_txt, "start": round(st, 3), "end": round(st + du, 3)})
+        if audio_chunks:
+            out_mp3_path.write_bytes(bytes(audio_chunks))
+        return timings
 
-    def _run_sync() -> None:
+    def _run_sync() -> List[Dict[str, Any]]:
         try:
             asyncio.get_running_loop()
             with concurrent.futures.ThreadPoolExecutor(max_workers=1) as pool:
-                pool.submit(lambda: asyncio.run(_run_once())).result(timeout=40)
+                return pool.submit(lambda: asyncio.run(_run_stream())).result(timeout=45)
         except RuntimeError:
-            asyncio.run(_run_once())
+            return asyncio.run(_run_stream())
 
     for attempt in range(2):
         try:
-            _run_sync()
+            wb_timings = _run_sync()
             if out_mp3_path.exists() and out_mp3_path.stat().st_size > 1500:
-                return out_mp3_path
+                if not wb_timings:
+                    from graphics.html_studio.reels_motion_engine import build_proportional_word_timings
+                    est_dur = _probe_audio_duration(out_mp3_path)
+                    wb_timings = build_proportional_word_timings(clean_text, est_dur, start_offset=delay_offset_sec)
+                return out_mp3_path, wb_timings
         except Exception as e:
-            print(f"⚠️ Neural TTS deneme {attempt + 1} başarısız ({voice_id}): {str(e)[:120]}")
-    return None
+            print(f"⚠️ Neural TTS stream deneme {attempt + 1} başarısız ({voice_id}): {str(e)[:120]}")
+    return None, []
+
+
+def synthesize_turkish_voiceover(
+    text_script: str,
+    out_mp3_path: Path,
+    voice: str = DEFAULT_VOICE,
+) -> Optional[Path]:
+    """
+    Microsoft Azure Neural Türkçe ses motoru (edge-tts) ile robotik olmayan,
+    doğal haber spikeri seslendirmesi (MP3) üretir.
+    """
+    mp3_path, _ = synthesize_turkish_voiceover_with_timings(
+        text_script=text_script,
+        out_mp3_path=out_mp3_path,
+        voice=voice,
+    )
+    return mp3_path
 
 
 def _synthesize_fallback_wav(out_path: Path, duration_sec: float = 16.0, mode: str = "prestige") -> Path:
@@ -469,10 +505,17 @@ def render_reels_video(
     voiceover_enabled: bool = True,
     voiceover_text: str = "",
     voiceover_voice: str = DEFAULT_VOICE,
+    payload: Optional[Dict[str, Any]] = None,
+    reels_style: str = "auto",
+    show_subtitles: bool = True,
+    engine_mode: str = "motion",
 ) -> Dict[str, Any]:
     """
-    1080×1350 V1 Master görselinden 10–15 saniyelik, kısık fon müzikli ve doğal Türkçe
-    AI sesli anlatımlı (sidechain ducking) 1080×1920 Instagram Reels MP4 üretir.
+    1080×1920 Instagram Reels MP4 üretir.
+    - engine_mode="motion" (varsayılan, payload verildiğinde): Playwright + HTML/CSS/SVG
+      3 sahneli kod-çizimli motion-graphics + WordBoundary karaoke alt yazı + FFmpeg pipe.
+    - Playwright kullanılamazsa veya engine_mode="classic" ise güvenli biçimde Pillow + FFmpeg
+      Ken Burns motoruna geri düşer.
     """
     ffmpeg_bin = _find_ffmpeg()
     if not ffmpeg_bin:
@@ -484,10 +527,10 @@ def render_reels_video(
 
     voice_used = False
     voice_dur = 0.0
+    word_timings: List[Dict[str, Any]] = []
 
     with tempfile.TemporaryDirectory(prefix="kpr_reels_") as td_str:
         td = Path(td_str)
-        base_frame = _prepare_reels_9x16_canvas(cover_image_path, td / "reels_frame.jpg")
         audio_path = resolve_audio_track(
             is_news=is_news,
             music_id=music_id,
@@ -498,7 +541,7 @@ def render_reels_video(
 
         voice_mp3: Optional[Path] = None
         if voiceover_enabled and voiceover_text and voiceover_text.strip():
-            voice_mp3 = synthesize_turkish_voiceover(
+            voice_mp3, word_timings = synthesize_turkish_voiceover_with_timings(
                 text_script=voiceover_text,
                 out_mp3_path=td / "voiceover.mp3",
                 voice=voiceover_voice,
@@ -506,11 +549,49 @@ def render_reels_video(
             if voice_mp3 and voice_mp3.exists():
                 voice_used = True
                 voice_dur = _probe_audio_duration(voice_mp3)
-                # Spiker cümlesi asla kesilmesin: gerekirse süreyi en fazla 15s'ye kadar uzat
                 needed = int(math.ceil(voice_dur + 2.0))
                 if needed > dur:
                     dur = min(15, needed)
 
+        if engine_mode != "classic" and isinstance(payload, dict) and payload:
+            try:
+                from graphics.html_studio.reels_motion_engine import (
+                    build_proportional_word_timings,
+                    render_motion_reels_mp4,
+                )
+                eff_timings = word_timings
+                if not eff_timings and voiceover_text and show_subtitles:
+                    eff_timings = build_proportional_word_timings(voiceover_text, max(4.5, dur - 3.5), start_offset=0.45)
+                motion_meta = render_motion_reels_mp4(
+                    payload=payload,
+                    output_mp4_path=output_mp4_path,
+                    audio_path=audio_path,
+                    voice_mp3_path=voice_mp3 if voice_used else None,
+                    word_timings=eff_timings,
+                    duration_sec=dur,
+                    is_news=is_news,
+                    reels_style=reels_style,
+                    show_subtitles=show_subtitles,
+                    music_volume=vol,
+                    cover_image_path=cover_image_path,
+                    ffmpeg_bin=ffmpeg_bin,
+                    fps=30,
+                )
+                return {
+                    "path": output_mp4_path,
+                    "duration_sec": motion_meta["duration_sec"],
+                    "engine_mode": motion_meta["engine_mode"],
+                    "reels_style": motion_meta["reels_style"],
+                    "music_track": audio_path.name,
+                    "music_volume": vol,
+                    "voiceover_used": voice_used,
+                    "voiceover_voice": voiceover_voice if voice_used else "",
+                    "voiceover_duration_sec": round(voice_dur, 2),
+                }
+            except Exception as motion_err:
+                print(f"⚠️ Motion Reels v2 geri düşüşü (classic Ken Burns kullanılıyor): {str(motion_err)[:220]}")
+
+        base_frame = _prepare_reels_9x16_canvas(cover_image_path, td / "reels_frame.jpg")
         fps = 30
         total_frames = dur * fps
         fade_out_start = max(1.0, dur - 1.4)
@@ -576,6 +657,8 @@ def render_reels_video(
     return {
         "path": output_mp4_path,
         "duration_sec": dur,
+        "engine_mode": "classic",
+        "reels_style": "classic",
         "music_track": audio_path.name,
         "music_volume": vol,
         "voiceover_used": voice_used,

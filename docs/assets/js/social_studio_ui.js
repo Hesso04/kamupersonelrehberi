@@ -63,6 +63,12 @@
     reelsMuted: false,
     reelsDuration: 12,
     reelsElapsed: 0,
+    reelsStyle: "auto",
+    reelsSubtitles: true,
+    reelsSafeZone: false,
+    reelsExporting: false,
+    reelsExportAbort: null,
+    _reelsRenderState: null,
     reelsRafId: null,
     reelsStartTs: 0,
     reelsAudioEl: null,
@@ -118,6 +124,8 @@
       instagram_dm_cta: false,
       instagram_reels_publish: false,
       reels_duration_seconds: 12,
+      reels_style: "auto",
+      reels_subtitles: true,
       reels_music_id: "auto",
       reels_music_volume: 0.16,
       reels_voice_enabled: true,
@@ -578,6 +586,31 @@
       voTxt.value = SS.reelsVoiceText;
     } else if (voTxt && voTxt.value !== SS.reelsVoiceText) {
       voTxt.value = SS.reelsVoiceText || "";
+    }
+    const stSel = document.getElementById("ss-reels-style-sel");
+    if (stSel) stSel.value = SS.reelsStyle || "auto";
+    const subChk = document.getElementById("ss-reels-subtitles-chk");
+    if (subChk) subChk.checked = Boolean(SS.reelsSubtitles !== false);
+    const szChk = document.getElementById("ss-reels-safezone-chk");
+    if (szChk) szChk.checked = Boolean(SS.reelsSafeZone);
+  }
+
+  function onReelsStyleChange() {
+    const stSel = document.getElementById("ss-reels-style-sel");
+    if (stSel) SS.reelsStyle = stSel.value || "auto";
+    const subChk = document.getElementById("ss-reels-subtitles-chk");
+    if (subChk) SS.reelsSubtitles = Boolean(subChk.checked);
+    const szChk = document.getElementById("ss-reels-safezone-chk");
+    if (szChk) SS.reelsSafeZone = Boolean(szChk.checked);
+    SS.config.reels_style = SS.reelsStyle;
+    SS.config.reels_subtitles = SS.reelsSubtitles;
+    if (SS._reelsRenderState) {
+      SS._reelsRenderState.style = SS.reelsStyle;
+      SS._reelsRenderState.showSubtitles = SS.reelsSubtitles;
+      SS._reelsRenderState.showSafeZone = SS.reelsSafeZone;
+      _paintReelsCanvasAt(SS.reelsElapsed);
+    } else if (SS.previewMode === "reels") {
+      renderLivePreview();
     }
   }
 
@@ -2249,6 +2282,8 @@
     if (bar) bar.classList.toggle("visible", isReels);
     const audioPanel = document.getElementById("ss-reels-audio-panel");
     if (audioPanel) audioPanel.style.display = isReels ? "block" : "none";
+    const dlReelsBtn = document.getElementById("ss-btn-dl-reels");
+    if (dlReelsBtn) dlReelsBtn.style.display = isReels ? "inline-flex" : "none";
     const editToggle = document.getElementById("ss-studio-edit-toggle");
     if (editToggle) editToggle.style.display = isReels ? "none" : "inline-flex";
     const editHint = document.getElementById("ss-edit-hint-bar");
@@ -2390,6 +2425,137 @@
     }
   }
 
+  function _paintReelsCanvasAt(elapsedSec) {
+    const cv = document.getElementById("ss-reels-canvas");
+    if (!cv || !root.KPRReelsCanvas || !SS._reelsRenderState) return;
+    const ctx = cv.getContext("2d");
+    if (!ctx) return;
+    const dur = Math.max(10, Math.min(15, Number(SS.reelsDuration) || 12));
+    SS._reelsRenderState.durationSec = dur;
+    SS._reelsRenderState.style = SS.reelsStyle || "auto";
+    SS._reelsRenderState.showSubtitles = Boolean(SS.reelsSubtitles !== false);
+    SS._reelsRenderState.showSafeZone = Boolean(SS.reelsSafeZone);
+    root.KPRReelsCanvas.drawFrame(ctx, SS._reelsRenderState, elapsedSec);
+    const scr = document.getElementById("ss-reels-scrubber");
+    if (scr) scr.value = String(Math.round(Math.max(0, Math.min(1, elapsedSec / dur)) * 1000));
+    _updateReelsTimerUI(elapsedSec);
+  }
+
+  function scrubReelsPreview(sliderVal) {
+    if (SS.reelsPlaying) stopReelsPreview();
+    const dur = Math.max(10, Math.min(15, Number(SS.reelsDuration) || 12));
+    const ratio = Math.max(0, Math.min(1, (parseFloat(sliderVal) || 0) / 1000));
+    SS.reelsElapsed = ratio * dur;
+    const overlay = document.getElementById("ss-reels-play-overlay");
+    if (overlay) overlay.style.opacity = SS.reelsElapsed > 0.05 ? "0" : "1";
+    _paintReelsCanvasAt(SS.reelsElapsed);
+  }
+
+  function jumpReelsScene(sceneIdx) {
+    if (SS.previewMode !== "reels") setPreviewMode("reels");
+    if (SS.reelsPlaying) stopReelsPreview();
+    const dur = Math.max(10, Math.min(15, Number(SS.reelsDuration) || 12));
+    const targets = [dur * 0.14, dur * 0.52, dur * 0.88];
+    const t = targets[Math.max(0, Math.min(2, Number(sceneIdx) || 0))];
+    SS.reelsElapsed = t;
+    const overlay = document.getElementById("ss-reels-play-overlay");
+    if (overlay) overlay.style.opacity = "0";
+    _paintReelsCanvasAt(t);
+  }
+
+  function _resolveActiveLogoUrl() {
+    const slug = String(SS.form.institution_slug || "").trim();
+    const found = (SS.logos || []).find((x) => x && x.slug === slug);
+    if (found && found.url) return found.url;
+    return "/assets/img/kpr_brand_logo.png";
+  }
+
+  async function downloadReelsVideo() {
+    if (!root.KPRReelsCanvas || typeof root.KPRReelsCanvas.exportVideo !== "function") {
+      toast("Reels dışa aktarma motoru yüklenemedi. Sayfayı yenileyin.");
+      return;
+    }
+    if (SS.reelsExporting) {
+      toast("Reels dışa aktarımı zaten devam ediyor...");
+      return;
+    }
+    if (SS.previewMode !== "reels") setPreviewMode("reels");
+    if (SS.reelsPlaying) stopReelsPreview();
+
+    const dur = Math.max(10, Math.min(15, Number(SS.reelsDuration) || 12));
+    const isNews = (SS.form.template_type || "kurumsal_ilan") === "son_dakika_bulten";
+    const bgUrl = resolveStockPreviewSrc(SS.form.photo_url);
+    const logoUrl = _resolveActiveLogoUrl();
+    const musicUrl = SS.reelsMuted ? "" : _resolveActiveMusicUrl(isNews);
+    const voText = (SS.reelsVoiceText || _buildClientVoiceoverScript(SS.form) || "").trim();
+    const m = _resolveV1RenderModel(SS.form);
+    const exportForm = Object.assign({}, SS.form, {
+      meta_items: m.metaItems,
+      top_badge: SS.form.top_badge,
+      headline: SS.form.headline,
+      subheadline: SS.form.subheadline,
+      line3: SS.form.line3
+    });
+
+    SS.reelsExporting = true;
+    const controller = new AbortController();
+    SS.reelsExportAbort = controller;
+
+    const bar = document.getElementById("ss-reels-export-bar");
+    const lbl = document.getElementById("ss-reels-export-lbl");
+    const pctEl = document.getElementById("ss-reels-export-pct");
+    const fill = document.getElementById("ss-reels-export-fill");
+    const btn1 = document.getElementById("ss-reels-export-btn");
+    const btn2 = document.getElementById("ss-btn-dl-reels");
+    if (bar) bar.style.display = "flex";
+    if (btn1) btn1.disabled = true;
+    if (btn2) btn2.disabled = true;
+    if (lbl) lbl.textContent = `🎬 1080×1920 Reels işleniyor (${dur} sn)...`;
+    if (pctEl) pctEl.textContent = "%0";
+    if (fill) fill.style.width = "0%";
+
+    try {
+      const result = await root.KPRReelsCanvas.exportVideo({
+        form: exportForm,
+        durationSec: dur,
+        style: SS.reelsStyle || "auto",
+        showSubtitles: Boolean(SS.reelsSubtitles !== false),
+        bgUrl,
+        logoUrl,
+        musicUrl,
+        musicVolume: SS.reelsMusicVolume || 0.16,
+        voiceScript: voText,
+        slug: SS.form.institution_slug || SS.form.headline || "ilan",
+        signal: controller.signal,
+        onProgress: (pct, elapsed, total) => {
+          if (pctEl) pctEl.textContent = `%${pct}`;
+          if (fill) fill.style.width = `${pct}%`;
+          if (lbl) lbl.textContent = `🎬 Reels işleniyor (${elapsed.toFixed(1)}s / ${total}s)...`;
+        }
+      });
+      if (result && result.cancelled) {
+        toast("Reels dışa aktarımı iptal edildi.");
+      } else if (result && result.filename) {
+        const mb = (result.sizeBytes / (1024 * 1024)).toFixed(2);
+        toast(`🎬 Reels indirildi: ${result.filename} (${mb} MB) ✓`);
+      }
+    } catch (err) {
+      toast("❌ Reels indirme hatası: " + (err && err.message ? err.message : String(err)));
+    } finally {
+      SS.reelsExporting = false;
+      SS.reelsExportAbort = null;
+      if (bar) bar.style.display = "none";
+      if (btn1) btn1.disabled = false;
+      if (btn2) btn2.disabled = false;
+    }
+  }
+
+  function cancelReelsExport() {
+    if (SS.reelsExportAbort) {
+      try { SS.reelsExportAbort.abort(); } catch (_) {}
+    }
+  }
+
   function stopReelsPreview() {
     if (SS.reelsRafId) {
       cancelAnimationFrame(SS.reelsRafId);
@@ -2400,16 +2566,9 @@
     SS.reelsElapsed = 0;
     _syncReelsTransportUI();
 
-    const kb = document.getElementById("ss-reels-kb-layer");
-    if (kb) kb.style.transform = "scale(1) translateY(0px)";
-    const bg = document.getElementById("ss-reels-bg-img");
-    if (bg) bg.style.transform = "scale(1)";
-    const fill = document.getElementById("ss-reels-progress-fill");
-    if (fill) fill.style.width = "0%";
     const overlay = document.getElementById("ss-reels-play-overlay");
     if (overlay) overlay.style.opacity = "1";
-    const eq = document.getElementById("ss-reels-eq");
-    if (eq) eq.classList.remove("playing");
+    _paintReelsCanvasAt(0);
   }
 
   function startReelsPreview() {
@@ -2427,8 +2586,6 @@
 
     const overlay = document.getElementById("ss-reels-play-overlay");
     if (overlay) overlay.style.opacity = "0";
-    const eq = document.getElementById("ss-reels-eq");
-    if (eq) eq.classList.add("playing");
 
     _startReelsAudio(isNews, dur);
 
@@ -2437,22 +2594,7 @@
       const elapsedSec = Math.max(0, (nowTs - SS.reelsStartTs) / 1000);
       const progress = Math.min(1, elapsedSec / dur);
       SS.reelsElapsed = elapsedSec;
-
-      const kb = document.getElementById("ss-reels-kb-layer");
-      if (kb) {
-        const sc = 1 + 0.06 * progress;
-        const ty = -10 * progress;
-        kb.style.transform = `scale(${sc.toFixed(4)}) translateY(${ty.toFixed(2)}px)`;
-      }
-      const bg = document.getElementById("ss-reels-bg-img");
-      if (bg) {
-        bg.style.transform = `scale(${(1 + 0.045 * progress).toFixed(4)})`;
-      }
-      const fill = document.getElementById("ss-reels-progress-fill");
-      if (fill) {
-        fill.style.width = (progress * 100).toFixed(2) + "%";
-      }
-      _updateReelsTimerUI(elapsedSec);
+      _paintReelsCanvasAt(elapsedSec);
 
       if (progress >= 1) {
         stopReelsPreview();
@@ -2731,36 +2873,50 @@
     container.style.height = geom.targetH + "px";
 
     if (SS.previewMode === "reels") {
-      // Tertemiz, sıfır Instagram şablonlu saf 9:16 video önizleme (FFmpeg çıktısıyla birebir 1:1)
+      // Pro Kod-Çizimli 1080×1920 Motion-Graphics Canvas Önizleme (Dışa aktarma & backend v2 ile 1:1)
       container.innerHTML =
         `<div data-ss-scale-box="1" style="position:relative;width:${geom.targetW}px;height:${geom.targetH}px;margin:0 auto;overflow:hidden;border-radius:12px;cursor:pointer;" onclick="window.KPRSocialStudio?.toggleReelsPreviewPlay()">` +
-          `<div data-ss-scale-canvas="1" style="position:relative;width:1080px;height:1920px;transform:scale(${geom.scale});transform-origin:top left;background:#05070b;color:#fff;font-family:'Plus Jakarta Sans','Inter',sans-serif;overflow:hidden;">` +
-            // Full-bleed blurred dark cover backdrop (exact match to reels_studio.py)
-            `<img id="ss-reels-bg-img" src="${escHtml(bgUrl)}" alt="" style="position:absolute;inset:-44px;width:calc(100% + 88px);height:calc(100% + 88px);object-fit:cover;filter:blur(28px) brightness(0.28) contrast(1.12);transform-origin:center center;will-change:transform;">` +
-            `<div style="position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,rgba(6,8,12,0.08) 0%,rgba(5,7,11,0.58) 85%,rgba(5,7,11,0.82) 100%);"></div>` +
-
-            // Centered Gold-Bordered 1080x1350 V1 Master Frame (exact match: 1020x1275 at top 260px)
-            `<div style="position:absolute;top:260px;left:30px;width:1020px;height:1275px;overflow:hidden;border:3px solid #F5B82E;box-shadow:0 28px 80px rgba(0,0,0,0.78);background:#06080c;">` +
-              `<div style="width:1080px;height:1350px;transform:scale(0.944444);transform-origin:top left;overflow:hidden;">` +
-                `<div id="ss-reels-kb-layer" style="position:relative;width:1080px;height:1350px;transform-origin:center center;will-change:transform;">` +
-                  v1Inner +
-                `</div>` +
-              `</div>` +
-            `</div>` +
-
-            // Minimal Center Play Button (disappears completely while playing)
+          `<div data-ss-scale-canvas="1" style="position:relative;width:1080px;height:1920px;transform:scale(${geom.scale});transform-origin:top left;background:#05070b;overflow:hidden;">` +
+            `<canvas id="ss-reels-canvas" width="1080" height="1920" style="display:block;width:1080px;height:1920px;"></canvas>` +
             `<div id="ss-reels-play-overlay" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;transition:opacity 180ms;pointer-events:none;">` +
               `<div style="width:124px;height:124px;border-radius:50%;background:rgba(9,9,11,0.62);border:2.5px solid rgba(245,184,46,0.9);display:flex;align-items:center;justify-content:center;box-shadow:0 14px 42px rgba(0,0,0,0.65);">` +
                 `<svg width="48" height="48" viewBox="0 0 24 24" fill="#F5B82E"><polygon points="6,4 20,12 6,20"/></svg>` +
               `</div>` +
             `</div>` +
-
-            // Clean Sweeping 8px Gold Progress Bar at Bottom (exact match to FFmpeg drawbox)
-            `<div style="position:absolute;left:0;right:0;bottom:0;height:8px;background:rgba(255,255,255,0.12);">` +
-              `<div id="ss-reels-progress-fill" style="height:100%;width:0%;background:#F5B82E;"></div>` +
-            `</div>` +
           `</div>` +
         `</div>`;
+
+      const dur = Math.max(10, Math.min(15, Number(SS.reelsDuration) || 12));
+      const voText = (SS.reelsVoiceText || _buildClientVoiceoverScript(SS.form) || "").trim();
+      const m = _resolveV1RenderModel(SS.form);
+      const previewForm = Object.assign({}, SS.form, { meta_items: m.metaItems });
+      const logoUrl = _resolveActiveLogoUrl();
+      const renderToken = Date.now() + Math.random();
+      SS._reelsRenderToken = renderToken;
+
+      SS._reelsRenderState = {
+        form: previewForm,
+        durationSec: dur,
+        style: SS.reelsStyle || "auto",
+        showSubtitles: Boolean(SS.reelsSubtitles !== false),
+        showSafeZone: Boolean(SS.reelsSafeZone),
+        phrases: root.KPRReelsCanvas ? root.KPRReelsCanvas.buildWordPhrases(voText, dur) : [],
+        bgImg: null,
+        logoImg: null
+      };
+      _paintReelsCanvasAt(SS.reelsElapsed || 1.2);
+
+      if (root.KPRReelsCanvas) {
+        Promise.all([
+          root.KPRReelsCanvas.loadCorsImage(bgUrl),
+          root.KPRReelsCanvas.loadCorsImage(logoUrl)
+        ]).then(([bImg, lImg]) => {
+          if (SS._reelsRenderToken !== renderToken || !SS._reelsRenderState) return;
+          SS._reelsRenderState.bgImg = bImg;
+          SS._reelsRenderState.logoImg = lImg;
+          _paintReelsCanvasAt(SS.reelsElapsed || 1.2);
+        });
+      }
     } else {
       container.innerHTML =
         `<div data-ss-scale-box="1" style="position:relative;width:${geom.targetW}px;height:${geom.targetH}px;margin:0 auto;overflow:hidden;border-radius:10px;">` +
@@ -3130,6 +3286,8 @@
       photo_url: formObj.photo_url || "",
       photo_theme: formObj.photo_theme || "",
       reels_duration_seconds: Math.max(10, Math.min(15, Number(SS.reelsDuration) || 12)),
+      reels_style: SS.reelsStyle || "auto",
+      reels_subtitles: Boolean(SS.reelsSubtitles !== false),
       reels_music_id: SS.reelsMusicId || "auto",
       reels_music_volume: Math.max(0.04, Math.min(0.45, Number(SS.reelsMusicVolume) || 0.16)),
       reels_voice_enabled: Boolean(SS.reelsVoiceEnabled),
@@ -3649,6 +3807,8 @@
     const durVal = Math.max(10, Math.min(15, Number(SS.config.reels_duration_seconds) || 12));
     SS.reelsDuration = durVal;
     if (SS.config.reels_music_id) SS.reelsMusicId = SS.config.reels_music_id;
+    if (SS.config.reels_style) SS.reelsStyle = SS.config.reels_style;
+    if (SS.config.reels_subtitles !== undefined) SS.reelsSubtitles = Boolean(SS.config.reels_subtitles);
     if (SS.config.reels_music_volume !== undefined) {
       SS.reelsMusicVolume = Math.max(0.04, Math.min(0.45, Number(SS.config.reels_music_volume) || 0.16));
     }
@@ -3688,6 +3848,8 @@
       instagram_dm_cta: Boolean(document.getElementById("ss-cfg-ig-dm-cta")?.checked),
       instagram_reels_publish: Boolean(document.getElementById("ss-cfg-ig-reels")?.checked),
       reels_duration_seconds: Math.max(10, Math.min(15, parseInt(document.getElementById("ss-cfg-reels-dur")?.value || "12", 10) || 12)),
+      reels_style: SS.reelsStyle || "auto",
+      reels_subtitles: Boolean(SS.reelsSubtitles !== false),
       reels_music_id: SS.reelsMusicId || "auto",
       reels_music_volume: Math.max(0.04, Math.min(0.45, Number(SS.reelsMusicVolume) || 0.16)),
       reels_voice_enabled: Boolean(SS.reelsVoiceEnabled),
@@ -3923,6 +4085,8 @@
     closeInlineEditor(true);
 
     if (p.reels_music_id) SS.reelsMusicId = p.reels_music_id;
+    if (p.reels_style) SS.reelsStyle = p.reels_style;
+    if (p.reels_subtitles !== undefined) SS.reelsSubtitles = Boolean(p.reels_subtitles);
     if (p.reels_music_volume !== undefined) SS.reelsMusicVolume = Number(p.reels_music_volume) || 0.16;
     if (p.reels_voice_enabled !== undefined) SS.reelsVoiceEnabled = Boolean(p.reels_voice_enabled);
     if (p.reels_voice_id) SS.reelsVoiceId = p.reels_voice_id;
@@ -4467,6 +4631,11 @@
     stopReelsPreview,
     setReelsPreviewDuration,
     toggleReelsMute,
+    scrubReelsPreview,
+    jumpReelsScene,
+    onReelsStyleChange,
+    downloadReelsVideo,
+    cancelReelsExport,
     quickToggleReelsChannel,
     onReelsAudioSettingChange,
     onReelsVoiceTextInput,
