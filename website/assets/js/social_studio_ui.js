@@ -726,6 +726,11 @@
   function onReelsVoiceTextInput(val) {
     SS.reelsVoiceManual = true;
     SS.reelsVoiceText = String(val || "");
+    if (SS._reelsRenderState && root.KPRReelsCanvas && typeof root.KPRReelsCanvas.buildWordPhrases === "function") {
+      const dur = Math.max(10, Math.min(15, Number(SS.reelsDuration) || 12));
+      SS._reelsRenderState.phrases = root.KPRReelsCanvas.buildWordPhrases(SS.reelsVoiceText, dur);
+      _paintReelsCanvasAt(SS.reelsElapsed || 0);
+    }
   }
 
   function resetReelsVoiceScript() {
@@ -916,9 +921,11 @@
   }
 
   async function init() {
+    _loadReelsPrefsFromLocal();
     updateSocialAuthBar();
     _bindExplorerEvents();
     _bindPreviewResize();
+    _checkTtsBridgeHealth();
     if (SS.initialized) {
       renderPublishReadiness();
       requestAnimationFrame(() => renderLivePreview());
@@ -2413,6 +2420,39 @@
   /* =====================================================================
      GERÇEK MP3 MÜZİK KÜTÜPHANESİ + OTOMATİK DUCKING + SESLİ ANLATIM ÖNİZLEME
      ===================================================================== */
+  function _saveReelsPrefsToLocal() {
+    try {
+      localStorage.setItem("kpr_reels_studio_prefs", JSON.stringify({
+        reelsStyle: SS.reelsStyle || "auto",
+        reelsSubtitles: Boolean(SS.reelsSubtitles !== false),
+        reelsSafeZone: Boolean(SS.reelsSafeZone),
+        reelsDuration: Math.max(10, Math.min(15, Number(SS.reelsDuration) || 12)),
+        reelsMusicId: SS.reelsMusicId || "auto",
+        reelsMusicVolume: Math.max(0.04, Math.min(0.45, Number(SS.reelsMusicVolume) || 0.16)),
+        reelsVoiceEnabled: Boolean(SS.reelsVoiceEnabled),
+        reelsVoiceId: SS.reelsVoiceId || "tr-TR-EmelNeural"
+      }));
+    } catch (_) {}
+  }
+
+  function _loadReelsPrefsFromLocal() {
+    try {
+      const raw = localStorage.getItem("kpr_reels_studio_prefs");
+      if (!raw) return;
+      const p = JSON.parse(raw);
+      if (p && typeof p === "object") {
+        if (p.reelsStyle) SS.reelsStyle = p.reelsStyle;
+        if (p.reelsSubtitles !== undefined) SS.reelsSubtitles = Boolean(p.reelsSubtitles);
+        if (p.reelsSafeZone !== undefined) SS.reelsSafeZone = Boolean(p.reelsSafeZone);
+        if (p.reelsDuration) SS.reelsDuration = Math.max(10, Math.min(15, Number(p.reelsDuration) || 12));
+        if (p.reelsMusicId) SS.reelsMusicId = p.reelsMusicId;
+        if (p.reelsMusicVolume !== undefined) SS.reelsMusicVolume = Math.max(0.04, Math.min(0.45, Number(p.reelsMusicVolume) || 0.16));
+        if (p.reelsVoiceEnabled !== undefined) SS.reelsVoiceEnabled = Boolean(p.reelsVoiceEnabled);
+        if (p.reelsVoiceId) SS.reelsVoiceId = p.reelsVoiceId;
+      }
+    } catch (_) {}
+  }
+
   function _getTtsBridgeUrl() {
     const inp = document.getElementById("ss-tts-bridge-url");
     let v = inp ? String(inp.value || "").trim() : "";
@@ -2424,6 +2464,7 @@
 
   function onTtsBridgeUrlChange(val) {
     try { localStorage.setItem("kpr_tts_bridge_url", String(val || "").trim()); } catch (_) {}
+    _checkTtsBridgeHealth();
   }
 
   function _setTtsBridgeBadge(txt, isOk = false) {
@@ -2433,18 +2474,39 @@
     el.className = isOk ? "badge badge-ok" : "badge";
   }
 
-  async function _fetchBridgeNeuralTts(text, voiceId) {
+  async function _checkTtsBridgeHealth() {
+    const url = _getTtsBridgeUrl();
+    if (!url || !/^https?:\/\//i.test(url)) return false;
+    const healthUrl = url.replace(/\/api\/tts\/?$/, "/api/tts/health");
+    try {
+      const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+      const tmr = ctrl ? setTimeout(() => { try { ctrl.abort(); } catch (_) {} }, 1800) : null;
+      const r = await fetch(healthUrl, { signal: ctrl ? ctrl.signal : undefined });
+      if (tmr) clearTimeout(tmr);
+      if (r.ok) {
+        const d = await r.json();
+        if (d && d.ok) {
+          _setTtsBridgeBadge("🎙️ Doğal Neural AI Spiker Aktif (Köprü ✓)", true);
+          return true;
+        }
+      }
+    } catch (_) {}
+    _setTtsBridgeBadge("⚠️ Yerel TTS Köprüsü Kapalı (Tarayıcı Sesi Yedeği)", false);
+    return false;
+  }
+
+  async function _fetchBridgeNeuralTts(text, voiceId, forceFresh = false) {
     const clean = String(text || "").trim();
     if (!clean) return null;
     const voice = voiceId || SS.reelsVoiceId || "tr-TR-EmelNeural";
     const cacheKey = `${voice}::${clean}`;
-    if (SS._ttsCache && SS._ttsCache[cacheKey]) {
+    if (!forceFresh && SS._ttsCache && SS._ttsCache[cacheKey]) {
       return SS._ttsCache[cacheKey];
     }
     const url = _getTtsBridgeUrl();
     if (!url || !/^https?:\/\//i.test(url)) return null;
     const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
-    const timer = ctrl ? setTimeout(() => { try { ctrl.abort(); } catch (_) {} }, 4500) : null;
+    const timer = ctrl ? setTimeout(() => { try { ctrl.abort(); } catch (_) {} }, 7500) : null;
     try {
       const resp = await fetch(url, {
         method: "POST",
@@ -2468,9 +2530,10 @@
       };
       if (!SS._ttsCache) SS._ttsCache = {};
       SS._ttsCache[cacheKey] = entry;
-      _setTtsBridgeBadge(`🎙️ Neural TTS Bağlı (${voice.split("-")[2] || voice})`, true);
+      _setTtsBridgeBadge(`🎙️ Doğal Neural AI (${voice.split("-")[2] || voice}) ✓`, true);
       return entry;
     } catch (_) {
+      _setTtsBridgeBadge("⚠️ Yerel TTS Köprüsü Kapalı (Tarayıcı Sesi Yedeği)", false);
       return null;
     } finally {
       if (timer) clearTimeout(timer);
@@ -2570,7 +2633,29 @@
     }, 100);
   }
 
-  async function _startReelsAudio(isNews, durationSec) {
+  function _applyWordTimingsToState(wordTimings) {
+    if (!SS._reelsRenderState || !Array.isArray(wordTimings) || !wordTimings.length) return;
+    const out = [];
+    let buf = [], clen = 0;
+    wordTimings.forEach((w) => {
+      const wt = String(w.text || "").trim();
+      if (!wt) return;
+      if (buf.length && (buf.length >= 4 || clen + wt.length > 28)) {
+        out.push({ start: buf[0].start, end: buf[buf.length - 1].end, words: buf });
+        buf = []; clen = 0;
+      }
+      buf.push({ text: wt, start: Number(w.start) || 0, end: Number(w.end) || 0 });
+      clen += wt.length + 1;
+      if (/[.!?]$/.test(wt) && buf.length >= 2) {
+        out.push({ start: buf[0].start, end: buf[buf.length - 1].end, words: buf });
+        buf = []; clen = 0;
+      }
+    });
+    if (buf.length) out.push({ start: buf[0].start, end: buf[buf.length - 1].end, words: buf });
+    if (out.length) SS._reelsRenderState.phrases = out;
+  }
+
+  function _startReelsAudio(isNews, durationSec, preloadedBridge = null) {
     _stopReelsAudio();
     const baseVol = Math.max(0.04, Math.min(0.45, Number(SS.reelsMusicVolume) || 0.16));
     const musicUrl = _resolveActiveMusicUrl(isNews);
@@ -2586,36 +2671,17 @@
       console.debug("Audio init:", e);
     }
 
-    // 2) Doğal Türkçe sesli anlatım önizlemesi (önce Neural Köprüsü, yoksa tarayıcı sesi) + ducking
+    // 2) Doğal Türkçe sesli anlatım önizlemesi (kilitli zaman senkronlu Neural Köprü, yoksa tarayıcı yedeği) + ducking
     const voText = (SS.reelsVoiceText || _buildClientVoiceoverScript(SS.form) || "").trim();
     if (SS.reelsVoiceEnabled && !SS.reelsMuted && voText) {
-      const bridgeRes = await _fetchBridgeNeuralTts(voText, SS.reelsVoiceId);
-      if (!SS.reelsPlaying || SS.reelsMuted) return;
-
-      if (bridgeRes && bridgeRes.blobUrl) {
-        if (SS._reelsRenderState && bridgeRes.wordTimings && bridgeRes.wordTimings.length && root.KPRReelsCanvas) {
-          // Birebir WordBoundary alt yazı senkronizasyonu
-          const out = [];
-          let buf = [], clen = 0;
-          bridgeRes.wordTimings.forEach((w) => {
-            const wt = String(w.text || "").trim();
-            if (!wt) return;
-            if (buf.length && (buf.length >= 4 || clen + wt.length > 28)) {
-              out.push({ start: buf[0].start, end: buf[buf.length - 1].end, words: buf });
-              buf = []; clen = 0;
-            }
-            buf.push({ text: wt, start: Number(w.start) || 0, end: Number(w.end) || 0 });
-            clen += wt.length + 1;
-          });
-          if (buf.length) out.push({ start: buf[0].start, end: buf[buf.length - 1].end, words: buf });
-          if (out.length) SS._reelsRenderState.phrases = out;
-        }
+      if (preloadedBridge && preloadedBridge.blobUrl) {
+        _applyWordTimingsToState(preloadedBridge.wordTimings);
         SS.reelsVoiceTimer = setTimeout(() => {
           if (!SS.reelsPlaying || SS.reelsMuted) return;
           try {
-            const va = new Audio(bridgeRes.blobUrl);
+            const va = new Audio(preloadedBridge.blobUrl);
             SS.reelsVoiceAudioEl = va;
-            if (SS.reelsAudioEl && !SS.reelsMuted) SS.reelsAudioEl.volume = Math.max(0.03, baseVol * 0.35);
+            if (SS.reelsAudioEl && !SS.reelsMuted) SS.reelsAudioEl.volume = Math.max(0.03, baseVol * 0.34);
             va.onended = () => {
               if (SS.reelsAudioEl && !SS.reelsMuted) SS.reelsAudioEl.volume = baseVol;
             };
@@ -2626,7 +2692,7 @@
       }
 
       if ("speechSynthesis" in root) {
-        _setTtsBridgeBadge("🎙️ Bulut: Neural AI • Önizleme: Tarayıcı Sesi", false);
+        _setTtsBridgeBadge("⚠️ Yerel TTS Köprüsü Kapalı (Tarayıcı Sesi Yedeği)", false);
         SS.reelsVoiceTimer = setTimeout(() => {
           if (!SS.reelsPlaying || SS.reelsMuted) return;
           try {
@@ -2817,13 +2883,19 @@
     _paintReelsCanvasAt(0);
   }
 
-  function startReelsPreview() {
+  async function startReelsPreview(preloadedBridge = null) {
     if (SS.previewMode !== "reels") {
       setPreviewMode("reels");
     }
     stopReelsPreview();
     const dur = Math.max(10, Math.min(15, Number(SS.reelsDuration) || 12));
     const isNews = (SS.form.template_type || "kurumsal_ilan") === "son_dakika_bulten";
+    const voText = (SS.reelsVoiceText || _buildClientVoiceoverScript(SS.form) || "").trim();
+
+    let bridgeData = preloadedBridge;
+    if (!bridgeData && SS.reelsVoiceEnabled && !SS.reelsMuted && voText) {
+      bridgeData = await _fetchBridgeNeuralTts(voText, SS.reelsVoiceId, false);
+    }
 
     SS.reelsPlaying = true;
     SS.reelsElapsed = 0;
@@ -2833,7 +2905,7 @@
     const overlay = document.getElementById("ss-reels-play-overlay");
     if (overlay) overlay.style.opacity = "0";
 
-    _startReelsAudio(isNews, dur);
+    _startReelsAudio(isNews, dur, bridgeData);
 
     const tick = (nowTs) => {
       if (!SS.reelsPlaying) return;
@@ -2849,6 +2921,97 @@
       SS.reelsRafId = requestAnimationFrame(tick);
     };
     SS.reelsRafId = requestAnimationFrame(tick);
+  }
+
+  async function saveAndRebuildReels() {
+    stopReelsPreview();
+    SS._userTouchedStudio = true;
+    const g = (id) => document.getElementById(id)?.value ?? "";
+    const statusEl = document.getElementById("ss-reels-rebuild-status");
+    const btnMain = document.getElementById("ss-btn-rebuild-reels");
+    const btnQuick = document.getElementById("ss-reels-refresh-btn");
+
+    // 1. Tüm form ve Reels ayarlarını DOM'dan taze oku
+    SS.form.template_type = g("ss-tpl-sel") || SS.form.template_type || "kurumsal_ilan";
+    SS.form.institution_slug = g("ss-logo-sel") || SS.form.institution_slug || "tc_genel";
+    SS.form.top_badge = g("ss-badge-inp") || SS.form.top_badge;
+    SS.form.headline = g("ss-headline-inp") || SS.form.headline;
+    SS.form.subheadline = g("ss-sub-inp") || SS.form.subheadline;
+    SS.form.cta_text = g("ss-cta-inp") || SS.form.cta_text;
+    SS.form.caption = g("ss-caption-inp") || SS.form.caption;
+    const brand = (SS.logos || []).find((l) => l.slug === SS.form.institution_slug);
+    if (brand) SS.form.institution_chip = brand.short_name;
+
+    const stSel = document.getElementById("ss-reels-style-sel");
+    if (stSel) SS.reelsStyle = stSel.value || "auto";
+    const subChk = document.getElementById("ss-reels-subtitles-chk");
+    if (subChk) SS.reelsSubtitles = Boolean(subChk.checked);
+    const szChk = document.getElementById("ss-reels-safezone-chk");
+    if (szChk) SS.reelsSafeZone = Boolean(szChk.checked);
+    const mSel = document.getElementById("ss-reels-music-sel");
+    if (mSel) SS.reelsMusicId = mSel.value || "auto";
+    const vInp = document.getElementById("ss-reels-vol-inp");
+    if (vInp) SS.reelsMusicVolume = Math.max(0.04, Math.min(0.45, (parseInt(vInp.value, 10) || 16) / 100));
+    const voChk = document.getElementById("ss-reels-vo-enabled");
+    if (voChk) SS.reelsVoiceEnabled = Boolean(voChk.checked);
+    const voSel = document.getElementById("ss-reels-vo-voice");
+    if (voSel) SS.reelsVoiceId = voSel.value || "tr-TR-EmelNeural";
+    const voTxt = document.getElementById("ss-reels-vo-text");
+    if (voTxt && !SS.reelsVoiceManual) {
+      SS.reelsVoiceText = _buildClientVoiceoverScript(SS.form);
+      voTxt.value = SS.reelsVoiceText;
+    } else if (voTxt) {
+      SS.reelsVoiceText = String(voTxt.value || "").trim();
+    }
+
+    SS.config.reels_style = SS.reelsStyle;
+    SS.config.reels_subtitles = SS.reelsSubtitles;
+    SS.config.reels_duration_seconds = SS.reelsDuration;
+    SS.config.reels_music_id = SS.reelsMusicId;
+    SS.config.reels_music_volume = SS.reelsMusicVolume;
+    SS.config.reels_voice_enabled = SS.reelsVoiceEnabled;
+    SS.config.reels_voice_id = SS.reelsVoiceId;
+
+    // 2. Yerel tarayıcıya & varsa Supabase'e kaydet
+    _saveReelsPrefsToLocal();
+    if (root.KPRFirebase && root.KPRFirebase.getCurrentUser()) {
+      root.KPRFirebase.patronCallRpc("rpc_patron_social_config_set", { p_config: SS.config }).catch(() => {});
+    }
+
+    if (btnMain) btnMain.disabled = true;
+    if (btnQuick) btnQuick.disabled = true;
+    if (statusEl) statusEl.textContent = "🎙️ Değişiklikler işleniyor ve Reels yeniden oluşturuluyor...";
+
+    let bridgeData = null;
+    try {
+      const voText = (SS.reelsVoiceText || _buildClientVoiceoverScript(SS.form) || "").trim();
+      if (SS.reelsVoiceEnabled && voText) {
+        bridgeData = await _fetchBridgeNeuralTts(voText, SS.reelsVoiceId, true);
+      }
+
+      if (SS.previewMode !== "reels") {
+        setPreviewMode("reels");
+      } else {
+        renderLivePreview();
+      }
+      if (bridgeData && bridgeData.wordTimings) {
+        _applyWordTimingsToState(bridgeData.wordTimings);
+      }
+
+      const vName = (SS.reelsVoiceId || "Emel").split("-")[2] || SS.reelsVoiceId;
+      if (statusEl) {
+        statusEl.textContent = bridgeData
+          ? `✓ Kaydedildi • ${vName} (${(bridgeData.durationSec || 0).toFixed(1)}s, ${(bridgeData.wordTimings || []).length} kelime) ile Reels güncellendi`
+          : (SS.reelsVoiceEnabled
+              ? "✓ Ayarlar kaydedildi • Köprü kapalı olduğu için tarayıcı sesi kullanıldı"
+              : "✓ Ayarlar kaydedildi • Sessiz fon müziği ile Reels güncellendi");
+      }
+      toast("💾 Değişiklikler kaydedildi & Reels yeniden oluşturuldu ✓");
+      await startReelsPreview(bridgeData);
+    } finally {
+      if (btnMain) btnMain.disabled = false;
+      if (btnQuick) btnQuick.disabled = false;
+    }
   }
 
   function toggleReelsPreviewPlay() {
@@ -4894,6 +5057,7 @@
     resetReelsVoiceScript,
     testReelsVoice,
     onTtsBridgeUrlChange,
+    saveAndRebuildReels,
     toggleMusicUploadPanel,
     onMusicFileSelected,
     saveCustomMusicTrack,

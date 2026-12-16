@@ -13,11 +13,13 @@ Mevcut statik Fotoğraf Feed (1080×1350) sistemine dokunmadan tamamen ekstra ol
 import asyncio
 import base64
 import concurrent.futures
+import inspect
 import json
 import math
 import os
 import re
 import shutil
+import ssl
 import struct
 import subprocess
 import tempfile
@@ -425,24 +427,50 @@ def synthesize_turkish_voiceover_with_timings(
 
     async def _run_stream(v_id: str) -> List[Dict[str, Any]]:
         v_cfg = ALLOWED_VOICES.get(v_id, ALLOWED_VOICES[DEFAULT_VOICE])
-        comm = edge_tts.Communicate(
-            clean_text,
-            voice=v_id,
-            rate=v_cfg.get("rate", "+0%"),
-            pitch=v_cfg.get("pitch", "+0Hz"),
-        )
+        kwargs: Dict[str, Any] = {
+            "voice": v_id,
+            "rate": v_cfg.get("rate", "+0%"),
+            "pitch": v_cfg.get("pitch", "+0Hz"),
+        }
+        try:
+            sig = inspect.signature(edge_tts.Communicate.__init__)
+            params = sig.parameters
+        except Exception:
+            params = {}
+
+        if "boundary" in params:
+            kwargs["boundary"] = "WordBoundary"
+
+        connector = None
+        if "connector" in params:
+            try:
+                import aiohttp
+                ssl_ctx = ssl.create_default_context()
+                connector = aiohttp.TCPConnector(ssl=ssl_ctx)
+                kwargs["connector"] = connector
+            except Exception:
+                connector = None
+
         audio_chunks = bytearray()
         timings: List[Dict[str, Any]] = []
-        async for chunk in comm.stream():
-            ctype = chunk.get("type")
-            if ctype == "audio":
-                audio_chunks.extend(chunk.get("data") or b"")
-            elif ctype == "WordBoundary":
-                w_txt = str(chunk.get("text") or "").strip()
-                if w_txt:
-                    st = (float(chunk.get("offset") or 0) / 10_000_000.0) + delay_offset_sec
-                    du = max(0.08, float(chunk.get("duration") or 0) / 10_000_000.0)
-                    timings.append({"text": w_txt, "start": round(st, 3), "end": round(st + du, 3)})
+        try:
+            comm = edge_tts.Communicate(clean_text, **kwargs)
+            async for chunk in comm.stream():
+                ctype = chunk.get("type")
+                if ctype == "audio":
+                    audio_chunks.extend(chunk.get("data") or b"")
+                elif ctype == "WordBoundary":
+                    w_txt = str(chunk.get("text") or "").strip()
+                    if w_txt:
+                        st = (float(chunk.get("offset") or 0) / 10_000_000.0) + delay_offset_sec
+                        du = max(0.08, float(chunk.get("duration") or 0) / 10_000_000.0)
+                        timings.append({"text": w_txt, "start": round(st, 3), "end": round(st + du, 3)})
+        finally:
+            if connector is not None:
+                try:
+                    await connector.close()
+                except Exception:
+                    pass
         if audio_chunks:
             out_mp3_path.write_bytes(bytes(audio_chunks))
         return timings

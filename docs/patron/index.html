@@ -1843,6 +1843,7 @@
                 <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
                   <button type="button" class="btn-white btn-sm" id="ss-reels-play-btn" onclick="window.KPRSocialStudio?.toggleReelsPreviewPlay()">▶ Reels Oynat (Sesli)</button>
                   <button type="button" class="btn-outline btn-sm" id="ss-reels-mute-btn" title="Sesi Aç / Kapat" onclick="window.KPRSocialStudio?.toggleReelsMute()">🔊</button>
+                  <button type="button" class="btn-outline btn-sm" id="ss-reels-refresh-btn" title="Seçili ayarlarla Reels'i yeniden oluştur" style="border-color:rgba(245,184,46,0.55);color:#F5B82E;font-weight:600;" onclick="window.KPRSocialStudio?.saveAndRebuildReels()">🔄 Güncelle</button>
                   <button type="button" class="btn-white btn-sm" id="ss-reels-export-btn" style="background:#F5B82E;color:#090D16;font-weight:700;" onclick="window.KPRSocialStudio?.downloadReelsVideo()">📥 Reels İndir</button>
                 </div>
                 <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
@@ -2040,6 +2041,10 @@
                   <input type="text" id="ss-tts-bridge-url" class="input" style="max-width:255px;padding:3px 8px;font-size:10.5px;" value="http://127.0.0.1:8787/api/tts" placeholder="Neural TTS Köprü URL (opsiyonel)" oninput="window.KPRSocialStudio?.onTtsBridgeUrlChange(this.value)">
                 </div>
                 <div style="font-size:10.5px;color:var(--text-3);margin-top:5px;">✨ Otopilot yayınında ve yerel TTS köprüsü açıkken <strong>Microsoft Neural Türkçe + Broadcast EQ</strong> stüdyo sesi üretilir, indirdiğiniz Reels MP4/WebM videosuna da doğrudan gömülür.</div>
+                <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+                  <button type="button" class="btn-white btn-sm" id="ss-btn-rebuild-reels" style="background:#F5B82E;color:#090D16;font-weight:700;" onclick="window.KPRSocialStudio?.saveAndRebuildReels()">💾 Değişiklikleri Kaydet &amp; Reels'i Yeniden Oluştur</button>
+                  <span id="ss-reels-rebuild-status" style="font-size:11px;color:var(--text-2);">Seçili ayarları uygulamak için tıklayın</span>
+                </div>
               </div>
             </div>
 
@@ -4598,7 +4603,7 @@
       } catch (_) {}
     }
   </script>
-  <script src="/assets/js/reels_motion_canvas.js?v=2.0.0"></script>
-  <script src="/assets/js/social_studio_ui.js?v=4.5.0"></script>
+  <script src="/assets/js/reels_motion_canvas.js?v=2.0.1"></script>
+  <script src="/assets/js/social_studio_ui.js?v=4.6.0"></script>
 </body>
 </html>

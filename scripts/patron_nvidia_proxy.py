@@ -34,13 +34,18 @@ class BridgeHandler(http.server.BaseHTTPRequestHandler):
         self.send_header("Access-Control-Allow-Origin", "*")
         self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
         self.send_header("Access-Control-Allow-Headers", "Content-Type, Authorization")
+        self.send_header("Access-Control-Allow-Private-Network", "true")
 
     def _send_json(self, code: int, payload: dict):
         self.send_response(code)
         self._cors_headers()
         self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Cache-Control", "no-store")
         self.end_headers()
         self.wfile.write(json.dumps(payload, ensure_ascii=False).encode("utf-8"))
+
+    def log_message(self, format, *args):
+        return
 
     def do_OPTIONS(self):
         self.send_response(204)
@@ -97,10 +102,12 @@ class BridgeHandler(http.server.BaseHTTPRequestHandler):
                         return
                     audio_bytes = mp3_path.read_bytes()
                     dur_sec = _probe_audio_duration(mp3_path)
+                print(f"[TTS OK] voice={voice} | bytes={len(audio_bytes)} | words={len(timings)} | dur={dur_sec:.2f}s")
                 if body.get("format") == "mp3":
                     self.send_response(200)
                     self._cors_headers()
                     self.send_header("Content-Type", "audio/mpeg")
+                    self.send_header("Cache-Control", "no-store")
                     self.send_header("Content-Length", str(len(audio_bytes)))
                     self.end_headers()
                     self.wfile.write(audio_bytes)
@@ -147,4 +154,4 @@ if __name__ == "__main__":
     print("🚀 NVIDIA NIM + Doğal Türkçe TTS Yerel Köprüsü çalışıyor:")
     print("   • AI Sohbet : http://127.0.0.1:8787/v1/chat/completions")
     print("   • Neural TTS: http://127.0.0.1:8787/api/tts")
-    http.server.HTTPServer(("127.0.0.1", 8787), BridgeHandler).serve_forever()
+    http.server.ThreadingHTTPServer(("127.0.0.1", 8787), BridgeHandler).serve_forever()
