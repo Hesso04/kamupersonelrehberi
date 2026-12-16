@@ -3,22 +3,22 @@
     "portal_name": "Kamu Personel Rehberi",
     "tagline": "Türkiye Cumhuriyeti Resmi Kamu Personel Alım İlanları Portalı",
     "domain": "kamupersonelrehberiniz.me",
-    "generated_at": "2026-12-16T21:20:36.698643+00:00",
-    "total_active_jobs": 150,
-    "total_listed_jobs": 217,
-    "total_quotas": 662,
-    "total_listed_quotas": 2118,
-    "active_visitors": 9428,
+    "generated_at": "2026-12-16T23:49:38.979021+00:00",
+    "total_active_jobs": 149,
+    "total_listed_jobs": 220,
+    "total_quotas": 661,
+    "total_listed_quotas": 2166,
+    "active_visitors": 9311,
     "telegram_channel": "https://t.me/kamupersonelrehberi",
     "instagram_account": "https://instagram.com/kamupersonelrehberi",
     "categories": [
       {
         "name": "Akademik Kadrolar",
-        "count": 101
+        "count": 103
       },
       {
         "name": "Sözleşmeli Personel",
-        "count": 44
+        "count": 45
       },
       {
         "name": "Belediye Başkanlıkları",
@@ -128,7 +128,7 @@
       },
       {
         "name": "17 Aralık",
-        "count": 13,
+        "count": 12,
         "sort_key": 20261217
       },
       {
@@ -168,7 +168,7 @@
       },
       {
         "name": "9 Aralık",
-        "count": 3,
+        "count": 4,
         "sort_key": 20261209
       },
       {
@@ -182,13 +182,18 @@
         "sort_key": 20261204
       },
       {
+        "name": "2 Aralık",
+        "count": 1,
+        "sort_key": 20261202
+      },
+      {
         "name": "1 Aralık",
         "count": 1,
         "sort_key": 20261201
       },
       {
         "name": "30 Kasım",
-        "count": 2,
+        "count": 3,
         "sort_key": 20261130
       },
       {
@@ -203,7 +208,7 @@
       },
       {
         "name": "25 Kasım",
-        "count": 1,
+        "count": 2,
         "sort_key": 20261125
       },
       {
@@ -2329,74 +2334,511 @@
       "source_name": "ilan.gov.tr (BİK)",
       "has_pdf": false,
       "pdf_url": null,
-      "pdf_verified": false,
-      "pdf_summary": "",
-      "positions_count": 0,
+      "pdf_verified": true,
+      "pdf_summary": "TPAO Trakya Bölge Müdürlüğü'ne 9 ön lisans mezunu personel alınacak. Başvurular 15.12.2026-21.12.2026 tarihleri arasında İŞKUR Kırklareli İl/Şube Müdürlükleri ve web sitesi üzerinden yapılacak.",
+      "positions_count": 9,
       "source_url": "https://www.ilan.gov.tr/ilan/2327558/kamu-akademik-personel-kamu-personel-alim-ve-sinavlari-tpao-trakya-bolge-mudurlugunden-9-personel-alim-ilani",
       "is_featured": false,
       "req_v2": {
         "track": "KPSS_B_MERKEZI",
         "institution_sector": "devlet",
-        "confidence": "medium",
+        "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
         "is_pilot": false,
         "requires_military_completed": false,
         "employment_regime": "KIT_399",
         "application_channel": "kurum_web",
-        "special_conditions": [],
-        "market_role_key": "KPSS_B_MERKEZI_GENEL",
+        "special_conditions": [
+          "boy_kilo",
+          "mulakat"
+        ],
+        "market_role_key": "BELEDIYE_ITFAIYE",
         "education_allowed": [
-          "lisans",
           "onlisans"
         ],
         "score_by_edu": {
-          "lisans": {
-            "score_type": "P3",
-            "min_baraj": null
-          },
           "onlisans": {
             "score_type": "P93",
-            "min_baraj": null
+            "min_score": null,
+            "is_kpss_free": false
           }
         },
         "dept_by_edu": {
-          "lisans": [],
-          "onlisans": []
+          "onlisans": [
+            "3319",
+            "3293",
+            "3225",
+            "3179",
+            "3191",
+            "3331",
+            "3366",
+            "3389",
+            "3005",
+            "3249",
+            "3173"
+          ]
         },
-        "certs_required": [],
+        "certs_required": [
+          {
+            "code": "6519",
+            "optional_by_transcript": false,
+            "exempt_dept_codes": []
+          }
+        ],
         "yds": {
           "required": false,
           "min_level": null,
           "min_score": null
         },
         "age_rule": {
-          "max_age": null,
+          "max_age": 35,
           "min_age": null,
           "basis": "jan1"
         },
         "gender": null,
         "is_4b": false,
-        "has_interview": false,
+        "has_interview": true,
         "cities": [
           "kirklareli"
         ],
         "is_nationwide": false,
-        "pdf_verified": false,
-        "pdf_summary": "",
-        "positions": []
+        "pdf_verified": true,
+        "pdf_summary": "TPAO Trakya Bölge Müdürlüğü'ne 9 ön lisans mezunu personel alınacak. Başvurular 15.12.2026-21.12.2026 tarihleri arasında İŞKUR Kırklareli İl/Şube Müdürlükleri ve web sitesi üzerinden yapılacak.",
+        "positions": [
+          {
+            "sira": 1,
+            "unvan": "Ambarcı (Kod.202T)",
+            "adet": 1,
+            "education_level": "onlisans",
+            "accepts_any_department": false,
+            "departments": [
+              "Makine",
+              "Motor",
+              "İş Makineleri",
+              "Makine Metep",
+              "Makine Teknisyenliği",
+              "Makine Yağları ve Yağlama Teknolojisi",
+              "Talaşlı Üretim",
+              "Talaşsız Şekillendirme",
+              "Termik Santral Makineleri",
+              "Tesviye",
+              "Motor Otomotiv",
+              "Oto Elektrik-Elektronik",
+              "Oto Elektrik ve Elektroniği",
+              "Oto Motor Teknolojileri",
+              "Otobüs Tamir ve Bakım",
+              "Otomotiv",
+              "Otomotiv Endüstrisi",
+              "Otomotiv Metep",
+              "Otomotiv Satış Sonrası Hizmet",
+              "Otomotiv Tasarım ve İmalat",
+              "İşletme",
+              "İşletmecilik",
+              "İşletme Yönetimi",
+              "Genel İşletme Ön Lisans (MYO)"
+            ],
+            "osym_codes": [
+              "3319",
+              "3293",
+              "3225"
+            ],
+            "score_type": "P93",
+            "min_kpss": null,
+            "cert_codes": [
+              "6519"
+            ],
+            "cert_notes": [
+              "B sınıfı sürücü belgesine sahip olmak",
+              "Microsoft Office uygulamalarını iyi derecede kullanabilmek (Word, Excel, Outlook, vb.)"
+            ],
+            "yds_min_score": null,
+            "max_age": 35,
+            "gender": null,
+            "special_notes": [
+              "Seyahat engeli ve arazi çalışmasına mani hali bulunmamak",
+              "Erkek adaylar için askerlik ile ilişki bulunmamak",
+              "Sözlü sınav tarihi www.tpao.gov.tr internet adresinden duyurulacak"
+            ]
+          },
+          {
+            "sira": 2,
+            "unvan": "Bakım Onarımcı (Kod.205T)",
+            "adet": 1,
+            "education_level": "onlisans",
+            "accepts_any_department": false,
+            "departments": [
+              "Motor",
+              "Motor Otomotiv",
+              "Oto Elektrik-Elektronik",
+              "Oto Elektrik ve Elektroniği",
+              "Oto Motor Teknolojileri",
+              "Otobüs Tamir ve Bakım",
+              "Otomotiv",
+              "Otomotiv Endüstrisi",
+              "Otomotiv Metep",
+              "Otomotiv Satış Sonrası Hizmet",
+              "Otomotiv Tasarım ve İmalat",
+              "Makine",
+              "İş Makineleri",
+              "Makine Metep",
+              "Makine Teknisyenliği",
+              "Makine Yağları ve Yağlama Teknolojisi",
+              "Talaşlı Üretim",
+              "Talaşsız Şekillendirme",
+              "Termik Santral Makineleri",
+              "Tesviye Ön Lisans (MYO)"
+            ],
+            "osym_codes": [
+              "3293",
+              "3319"
+            ],
+            "score_type": "P93",
+            "min_kpss": null,
+            "cert_codes": [
+              "6519"
+            ],
+            "cert_notes": [
+              "B sınıfı sürücü belgesine sahip olmak",
+              "Microsoft Office uygulamalarını iyi derecede kullanabilmek (Word, Excel, Outlook, vb.)"
+            ],
+            "yds_min_score": null,
+            "max_age": 35,
+            "gender": null,
+            "special_notes": [
+              "Seyahat engeli ve arazi çalışmasına mani hali bulunmamak",
+              "Erkek adaylar için askerlik ile ilişki bulunmamak",
+              "Sözlü sınav tarihi www.tpao.gov.tr internet adresinden duyurulacak"
+            ]
+          },
+          {
+            "sira": 3,
+            "unvan": "Servis Görevlisi-B (Kod.206T)",
+            "adet": 1,
+            "education_level": "onlisans",
+            "accepts_any_department": false,
+            "departments": [
+              "Büro Yönetimi ve Yönetici Asistanlığı",
+              "Büro Hizmetleri ve Sekreterlik",
+              "Büro Hizmetleri ve Yönetici Asistanlığı",
+              "Büro Yönetimi",
+              "Büro Yönetimi ve Sekreterlik",
+              "Ofis Teknolojileri ve Yönetimi",
+              "Sekreterlik",
+              "Yönetici Asistanlığı ve Ofis Yönetimi",
+              "İnsan Kaynakları Yönetimi",
+              "İnsan Kaynakları",
+              "Personel Yönetimi",
+              "İşletme",
+              "İşletmecilik",
+              "İşletme Yönetimi",
+              "Genel İşletme",
+              "Endüstriyel Yönetim",
+              "Girişimcilik ve Proje Yönetim",
+              "Girişimcilik ve Proje Yönetim Asistanlığı",
+              "İş İdaresi",
+              "Sevk ve İdare",
+              "Ticaret ve Yönetim",
+              "Yöneticilik",
+              "Yönetim",
+              "Yönetim Bilimleri Ön Lisans (MYO)"
+            ],
+            "osym_codes": [
+              "3179",
+              "3191",
+              "3225"
+            ],
+            "score_type": "P93",
+            "min_kpss": null,
+            "cert_codes": [
+              "6519"
+            ],
+            "cert_notes": [
+              "B sınıfı sürücü belgesine sahip olmak",
+              "Microsoft Office uygulamalarını iyi derecede kullanabilmek (Word, Excel, Outlook, vb.)"
+            ],
+            "yds_min_score": null,
+            "max_age": 35,
+            "gender": null,
+            "special_notes": [
+              "Seyahat engeli ve arazi çalışmasına mani hali bulunmamak",
+              "Erkek adaylar için askerlik ile ilişki bulunmamak",
+              "Sözlü sınav tarihi www.tpao.gov.tr internet adresinden duyurulacak"
+            ]
+          },
+          {
+            "sira": 4,
+            "unvan": "İnşaat Teknisyeni-B (Kod.207T)",
+            "adet": 1,
+            "education_level": "onlisans",
+            "accepts_any_department": false,
+            "departments": [
+              "İnşaat Teknolojisi",
+              "Altyapı",
+              "İnşaat",
+              "İnşaat Teknikerliği",
+              "Yapı Tesisat Teknolojisi",
+              "Yapı Donatım Teknolojisi",
+              "Yapı Donatımı Teknolojisi",
+              "Yapı",
+              "Sıhhi Tesisat",
+              "Tesisat Teknolojisi",
+              "İnşaat Yapı",
+              "Yapı İnşaat Ön Lisans (MYO)"
+            ],
+            "osym_codes": [
+              "3331"
+            ],
+            "score_type": "P93",
+            "min_kpss": null,
+            "cert_codes": [
+              "6519"
+            ],
+            "cert_notes": [
+              "B sınıfı sürücü belgesine sahip olmak",
+              "Microsoft Office uygulamalarını iyi derecede kullanabilmek (Word, Excel, Outlook, vb.)"
+            ],
+            "yds_min_score": null,
+            "max_age": 35,
+            "gender": null,
+            "special_notes": [
+              "İnşaat Teknisyenliği alanında en az 2 Yıl meslek deneyim sahibi olmak ve bu deneyimi belgelendirmek",
+              "Seyahat engeli ve arazi çalışmasına mani hali bulunmamak",
+              "Erkek adaylar için askerlik ile ilişki bulunmamak",
+              "Sözlü sınav tarihi www.tpao.gov.tr internet adresinden duyurulacak"
+            ]
+          },
+          {
+            "sira": 5,
+            "unvan": "İş Güvenliği Teknisyeni-B (Kod.209T)",
+            "adet": 1,
+            "education_level": "onlisans",
+            "accepts_any_department": false,
+            "departments": [
+              "İş Sağlığı ve Güvenliği",
+              "İşçi Sağlığı ve Güvenliği Ön Lisans (MYO)"
+            ],
+            "osym_codes": [
+              "3366"
+            ],
+            "score_type": "P93",
+            "min_kpss": null,
+            "cert_codes": [
+              "6519"
+            ],
+            "cert_notes": [
+              "B sınıfı sürücü belgesine sahip olmak",
+              "Microsoft Office uygulamalarını iyi derecede kullanabilmek (Word, Excel, Outlook, vb.)"
+            ],
+            "yds_min_score": null,
+            "max_age": 35,
+            "gender": null,
+            "special_notes": [
+              "Seyahat engeli ve arazi çalışmasına mani hali bulunmamak",
+              "Erkek adaylar için askerlik ile ilişki bulunmamak",
+              "Sözlü sınav tarihi www.tpao.gov.tr internet adresinden duyurulacak"
+            ]
+          },
+          {
+            "sira": 6,
+            "unvan": "Denetim ve Kontrol Sorumlusu (Kod.211T)",
+            "adet": 1,
+            "education_level": "onlisans",
+            "accepts_any_department": false,
+            "departments": [
+              "Güvenlik",
+              "Güvenlik ve Koruma",
+              "Savunma ve Güvenlik",
+              "İstihbarat",
+              "Özel Güvenlik ve Koruma",
+              "Kamu Güvenliği ve Asayişin Sağlanması",
+              "İtfaiyecilik ve Yangın Güvenliği",
+              "İtfaiyecilik ve Sivil Savunma",
+              "Sivil Savunma",
+              "Sivil Savunma ve İtfaiyecilik Ön Lisans (MYO)"
+            ],
+            "osym_codes": [
+              "3389",
+              "3005"
+            ],
+            "score_type": "P93",
+            "min_kpss": null,
+            "cert_codes": [
+              "6519"
+            ],
+            "cert_notes": [
+              "B sınıfı sürücü belgesine sahip olmak",
+              "Microsoft Office uygulamalarını iyi derecede kullanabilmek (Word, Excel, Outlook, vb.)"
+            ],
+            "yds_min_score": null,
+            "max_age": 35,
+            "gender": null,
+            "special_notes": [
+              "Seyahat engeli ve arazi çalışmasına mani hali bulunmamak",
+              "Erkek adaylar için askerlik ile ilişki bulunmamak",
+              "Sözlü sınav tarihi www.tpao.gov.tr internet adresinden duyurulacak"
+            ]
+          },
+          {
+            "sira": 7,
+            "unvan": "Sistem Destekçisi (Bilgi/İletişim Sistemleri) (Kod.212T)",
+            "adet": 1,
+            "education_level": "onlisans",
+            "accepts_any_department": false,
+            "departments": [
+              "Bilgisayar Teknolojisi",
+              "Bilişim Sistemleri ve Teknolojileri",
+              "Bilgisayar Donanımı",
+              "Bilgisayar Teknolojileri",
+              "Bilgisayar Teknolojileri ve Bilişim Sistemleri",
+              "Bilgisayar Teknolojileri ve Yönetimi",
+              "Bilgisayar ve Enformasyon Sistemleri",
+              "Bilgisayar Teknolojisi ve Programlama",
+              "Bilgisayar Programcılığı Ön Lisans(MYO)"
+            ],
+            "osym_codes": [
+              "3249"
+            ],
+            "score_type": "P93",
+            "min_kpss": null,
+            "cert_codes": [
+              "6519"
+            ],
+            "cert_notes": [
+              "B sınıfı sürücü belgesine sahip olmak",
+              "Microsoft Office uygulamalarını iyi derecede kullanabilmek (Word, Excel, Outlook, vb.)"
+            ],
+            "yds_min_score": null,
+            "max_age": 35,
+            "gender": null,
+            "special_notes": [
+              "Seyahat engeli ve arazi çalışmasına mani hali bulunmamak",
+              "Erkek adaylar için askerlik ile ilişki bulunmamak",
+              "Sözlü sınav tarihi www.tpao.gov.tr internet adresinden duyurulacak"
+            ]
+          },
+          {
+            "sira": 8,
+            "unvan": "İK Servis Görevlisi-B (Kod.216T)",
+            "adet": 1,
+            "education_level": "onlisans",
+            "accepts_any_department": false,
+            "departments": [
+              "Büro Yönetimi ve Yönetici Asistanlığı",
+              "Büro Hizmetleri ve Sekreterlik",
+              "Büro Hizmetleri ve Yönetici Asistanlığı",
+              "Büro Yönetimi",
+              "Büro Yönetimi ve Sekreterlik",
+              "Ofis Teknolojileri ve Yönetimi",
+              "Sekreterlik",
+              "Yönetici Asistanlığı ve Ofis Yönetimi",
+              "İnsan Kaynakları Yönetimi",
+              "İnsan Kaynakları",
+              "Personel Yönetimi",
+              "İşletme",
+              "İşletmecilik",
+              "İşletme Yönetimi",
+              "Genel İşletme",
+              "Endüstriyel Yönetim",
+              "Girişimcilik ve Proje Yönetim",
+              "Girişimcilik ve Proje Yönetim Asistanlığı",
+              "İş İdaresi",
+              "Sevk ve İdare",
+              "Ticaret ve Yönetim",
+              "Yöneticilik",
+              "Yönetim",
+              "Yönetim Bilimleri Ön Lisans (MYO)"
+            ],
+            "osym_codes": [
+              "3179",
+              "3191",
+              "3225"
+            ],
+            "score_type": "P93",
+            "min_kpss": null,
+            "cert_codes": [
+              "6519"
+            ],
+            "cert_notes": [
+              "B sınıfı sürücü belgesine sahip olmak",
+              "Microsoft Office uygulamalarını iyi derecede kullanabilmek (Word, Excel, Outlook, vb.)"
+            ],
+            "yds_min_score": null,
+            "max_age": 35,
+            "gender": null,
+            "special_notes": [
+              "Seyahat engeli ve arazi çalışmasına mani hali bulunmamak",
+              "Erkek adaylar için askerlik ile ilişki bulunmamak",
+              "Sözlü sınav tarihi www.tpao.gov.tr internet adresinden duyurulacak"
+            ]
+          },
+          {
+            "sira": 9,
+            "unvan": "Muhasebe Servis Görevlisi-B (Kod.217T)",
+            "adet": 1,
+            "education_level": "onlisans",
+            "accepts_any_department": false,
+            "departments": [
+              "Muhasebe ve Vergi Uygulamaları",
+              "Bilgisayar Destekli Muhasebe",
+              "Bilgisayarlı Muhasebe",
+              "Bilgisayarlı Muhasebe ve Vergi Uygulamaları",
+              "İşletme Muhasebe",
+              "Muhasebe",
+              "Muhasebe ve Finans",
+              "Muhasebe ve Finansman",
+              "Muhasebe ve Uygulamaları Ön Lisans (MYO)"
+            ],
+            "osym_codes": [
+              "3173",
+              "3249",
+              "3225"
+            ],
+            "score_type": "P93",
+            "min_kpss": null,
+            "cert_codes": [
+              "6519"
+            ],
+            "cert_notes": [
+              "B sınıfı sürücü belgesine sahip olmak",
+              "Microsoft Office uygulamalarını iyi derecede kullanabilmek (Word, Excel, Outlook, vb.)"
+            ],
+            "yds_min_score": null,
+            "max_age": 35,
+            "gender": null,
+            "special_notes": [
+              "Seyahat engeli ve arazi çalışmasına mani hali bulunmamak",
+              "Erkek adaylar için askerlik ile ilişki bulunmamak",
+              "Sözlü sınav tarihi www.tpao.gov.tr internet adresinden duyurulacak"
+            ]
+          }
+        ]
       },
       "inferred_education": [
-        "lisans",
         "onlisans"
       ],
-      "inferred_score_type": "P3",
+      "inferred_score_type": "P93",
       "inferred_min_kpss": null,
-      "inferred_dept_codes": [],
-      "inferred_cert_codes": [],
-      "inferred_max_age": null,
+      "inferred_dept_codes": [
+        "3319",
+        "3293",
+        "3225",
+        "3179",
+        "3191",
+        "3331",
+        "3366",
+        "3389",
+        "3005",
+        "3249",
+        "3173"
+      ],
+      "inferred_cert_codes": [
+        "6519"
+      ],
+      "inferred_max_age": 35,
       "inferred_is_kpss_free": false,
-      "inferred_is_4b": false
+      "inferred_is_4b": false,
+      "detail_url": "/ilan/turkiye-petrolleri-anonim-ortakligi-genel-mudurlugu-tpao-trakya-bolge/"
     },
     {
       "id": 2049,
@@ -22643,9 +23085,9 @@
       "source_name": "Resmi Gazete",
       "has_pdf": true,
       "pdf_url": "documents/sbb_1800.pdf",
-      "pdf_verified": false,
-      "pdf_summary": "",
-      "positions_count": 0,
+      "pdf_verified": true,
+      "pdf_summary": "Çukurova Üniversitesi Rektörlüğü tarafından 11 öğretim görevlisi ve 25 öğretim üyesi (Profesör ve Doçent) pozisyonu için alım ilanı yayınlanmıştır.",
+      "positions_count": 3,
       "source_url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261202-4-17.pdf",
       "is_featured": false,
       "req_v2": {
@@ -22658,7 +23100,9 @@
         "requires_military_completed": false,
         "employment_regime": "AKADEMIK",
         "application_channel": "kurum_web",
-        "special_conditions": [],
+        "special_conditions": [
+          "mulakat"
+        ],
         "market_role_key": null,
         "education_allowed": [
           "lisans"
@@ -22671,18 +23115,23 @@
         },
         "dept_by_edu": {
           "lisans": [
+            "4133",
+            "4453",
             "4463",
+            "4535",
             "4605",
+            "4617",
             "4639",
             "4651",
+            "4677",
             "4845"
           ]
         },
         "certs_required": [],
         "yds": {
-          "required": false,
-          "min_level": null,
-          "min_score": null
+          "required": true,
+          "min_level": "E",
+          "min_score": 50
         },
         "age_rule": {
           "max_age": null,
@@ -22691,14 +23140,110 @@
         },
         "gender": "erkek",
         "is_4b": false,
-        "has_interview": false,
+        "has_interview": true,
         "cities": [
           "adana"
         ],
         "is_nationwide": false,
-        "pdf_verified": false,
-        "pdf_summary": "",
-        "positions": []
+        "pdf_verified": true,
+        "pdf_summary": "Çukurova Üniversitesi Rektörlüğü tarafından 11 öğretim görevlisi ve 25 öğretim üyesi (Profesör ve Doçent) pozisyonu için alım ilanı yayınlanmıştır.",
+        "positions": [
+          {
+            "sira": 1,
+            "unvan": "Öğretim Görevlisi (Ders Verecek)",
+            "adet": 11,
+            "education_level": "yukseklisans",
+            "accepts_any_department": false,
+            "departments": [
+              "Diş Protez Teknolojisi",
+              "Yaşlı Bakım",
+              "Makine Programı",
+              "Kaynak Teknolojisi",
+              "Üflemeli Vurmalı Ana Sanat Dalı Korno Sanat Dalı",
+              "Doğalgaz ve Tesisatı Teknolojisi",
+              "Bilgisayar Programcılığı",
+              "Ofis Teknolojileri ve Veri Yönetimi",
+              "Göğüs Cerrahisi",
+              "Yabancı Diller",
+              "Dış Ticaret"
+            ],
+            "osym_codes": [],
+            "score_type": "ALES",
+            "min_kpss": null,
+            "cert_codes": [],
+            "cert_notes": [],
+            "yds_min_score": 50,
+            "max_age": null,
+            "gender": null,
+            "special_notes": [
+              "En az tezli yüksek lisans derecesi",
+              "Sözlü ve uygulamalı sınav"
+            ]
+          },
+          {
+            "sira": 2,
+            "unvan": "Profesör",
+            "adet": 16,
+            "education_level": "doktora",
+            "accepts_any_department": false,
+            "departments": [
+              "Veterinerlik Doğum ve Jinekolojisi",
+              "Periodontoloji",
+              "Basın Yayın Tekniği",
+              "İslam Hukuku",
+              "Bilgisayar Donanımı",
+              "Spor Yönetim Bilimleri",
+              "Cerrahi Tıp Bilimleri",
+              "Tıbbi Patoloji",
+              "Acil Tıp",
+              "Çocuk Romatoloji",
+              "Kadın Hastalıkları ve Doğum",
+              "Toprak Bilimi ve Bitki Besleme"
+            ],
+            "osym_codes": [],
+            "score_type": "OZEL",
+            "min_kpss": null,
+            "cert_codes": [],
+            "cert_notes": [],
+            "yds_min_score": null,
+            "max_age": null,
+            "gender": null,
+            "special_notes": [
+              "Doçent ünvanı zorunludur",
+              "657 DMK 48. madde şartları"
+            ]
+          },
+          {
+            "sira": 3,
+            "unvan": "Doçent",
+            "adet": 9,
+            "education_level": "doktora",
+            "accepts_any_department": false,
+            "departments": [
+              "Zootekni",
+              "Moleküler Biyoloji",
+              "Sayısal Yöntemler",
+              "Maliye Teorisi",
+              "Endodonti",
+              "Rehberlik ve Psikolojik Danışmanlık",
+              "Genel Cerrahi",
+              "Çocuk ve Ergen Ruh Sağlığı ve Hastalıkları",
+              "Ortopedi ve Travmatoloji"
+            ],
+            "osym_codes": [],
+            "score_type": "OZEL",
+            "min_kpss": null,
+            "cert_codes": [],
+            "cert_notes": [],
+            "yds_min_score": null,
+            "max_age": null,
+            "gender": null,
+            "special_notes": [
+              "Doçent ünvanı zorunludur",
+              "657 DMK 48. madde şartları"
+            ]
+          }
+        ]
       },
       "inferred_education": [
         "lisans"
@@ -22706,10 +23251,15 @@
       "inferred_score_type": "ALES_YOK",
       "inferred_min_kpss": null,
       "inferred_dept_codes": [
+        "4133",
+        "4453",
         "4463",
+        "4535",
         "4605",
+        "4617",
         "4639",
         "4651",
+        "4677",
         "4845"
       ],
       "inferred_cert_codes": [],
@@ -27213,6 +27763,100 @@
       "inferred_is_4b": false
     },
     {
+      "id": 1734,
+      "institution": "ÖSYM Başkanlığı",
+      "title": "2026-TUS 2. Dönem Ek Yerleştirme Tercih İşlemleri: Tercih Yapan/Tercih Yapmak İsteyen Adayların Dikkatine",
+      "position": "Merkezi Yerleştirme / Tercih Kılavuzu",
+      "total_positions": 1,
+      "is_exact_quota": false,
+      "quota_display": "Resmi Kılavuzda",
+      "category": "Akademik Kadrolar",
+      "category_slug": "akademik",
+      "category_icon": "🎓",
+      "date_interval": "Son Başvuru: 09 Aralık 2026",
+      "pub_date_group": "9 Aralık",
+      "sort_key": 20261209,
+      "created_at": "2026-11-27T22:55:42.038282",
+      "created_date_str": "27 Kasım 2026",
+      "application_start_date": "",
+      "start_date_str": "",
+      "is_upcoming": false,
+      "application_end_date": "2026-12-09",
+      "sort_timestamp": "2026-11-27T22:55:42.038282",
+      "end_date_str": "09 Aralık 2026",
+      "is_cancellation": false,
+      "status": "SÜRESİ DOLDU",
+      "education_level": "Resmi Kılavuzda Belirtilmiştir",
+      "kpss_requirement": "Resmi İlanda Belirtilmiştir",
+      "city": "Türkiye Geneli / İlanda Belirtilen İller",
+      "source_name": "ÖSYM Merkezi Atama",
+      "has_pdf": false,
+      "pdf_url": null,
+      "pdf_verified": false,
+      "pdf_summary": "",
+      "positions_count": 0,
+      "source_url": "https://www.osym.gov.tr/2026-tus-2-donem-ek-yerlestirme-tercih-islemleri-tercih-yapantercih-yapmak-isteyen-adaylarin-dikkatine",
+      "is_featured": false,
+      "req_v2": {
+        "track": "AKADEMIK_YOK",
+        "institution_sector": "devlet",
+        "confidence": "high",
+        "is_non_recruitment": false,
+        "is_tus_dus": true,
+        "is_pilot": false,
+        "requires_military_completed": false,
+        "employment_regime": "AKADEMIK",
+        "application_channel": "osym_ais",
+        "special_conditions": [],
+        "market_role_key": null,
+        "education_allowed": [
+          "lisans"
+        ],
+        "score_by_edu": {
+          "lisans": {
+            "score_type": "TUS_DUS",
+            "min_baraj": null
+          }
+        },
+        "dept_by_edu": {
+          "lisans": [
+            "4729"
+          ]
+        },
+        "certs_required": [],
+        "yds": {
+          "required": false,
+          "min_level": null,
+          "min_score": null
+        },
+        "age_rule": {
+          "max_age": null,
+          "min_age": null,
+          "basis": "jan1"
+        },
+        "gender": null,
+        "is_4b": false,
+        "has_interview": false,
+        "cities": [],
+        "is_nationwide": true,
+        "pdf_verified": false,
+        "pdf_summary": "",
+        "positions": []
+      },
+      "inferred_education": [
+        "lisans"
+      ],
+      "inferred_score_type": "TUS_DUS",
+      "inferred_min_kpss": null,
+      "inferred_dept_codes": [
+        "4729"
+      ],
+      "inferred_cert_codes": [],
+      "inferred_max_age": null,
+      "inferred_is_kpss_free": true,
+      "inferred_is_4b": false
+    },
+    {
       "id": 1732,
       "institution": "Çevre, Şehircilik ve İklim Değişikliği Bakanlığı",
       "title": "Çevre ve Şehircilik Uzman Yardımcılığı Atama İşlemleri...",
@@ -27533,254 +28177,6 @@
         "6519"
       ],
       "inferred_max_age": null,
-      "inferred_is_kpss_free": false,
-      "inferred_is_4b": true
-    },
-    {
-      "id": 1719,
-      "institution": "GELİR İDARESİ BAŞKANLIĞI",
-      "title": "GELİR İDARESİ BAŞKANLIĞI - SÖZLEŞMELİ TEKNİKER GİRİŞ SINAVI",
-      "position": "SÖZLEŞMELİ TEKNİKER GİRİŞ SINAVI",
-      "total_positions": 1,
-      "is_exact_quota": false,
-      "quota_display": "Resmi Kılavuzda",
-      "category": "Sözleşmeli Personel",
-      "category_slug": "sozlesmeli",
-      "category_icon": "📑",
-      "date_interval": "Son Başvuru: 17 Aralık 2026",
-      "pub_date_group": "17 Aralık",
-      "sort_key": 20261217,
-      "created_at": "2026-11-27T22:55:25.157612",
-      "created_date_str": "27 Kasım 2026",
-      "application_start_date": "",
-      "start_date_str": "",
-      "is_upcoming": false,
-      "application_end_date": "2026-12-17",
-      "sort_timestamp": "2026-11-27T22:55:25.157612",
-      "end_date_str": "17 Aralık 2026",
-      "is_cancellation": false,
-      "status": "BAŞVURUYA AÇIK",
-      "education_level": "Resmi Kılavuzda Belirtilmiştir",
-      "kpss_requirement": "Resmi İlanda Belirtilmiştir",
-      "city": "Türkiye Geneli / İlanda Belirtilen İller",
-      "source_name": "Kariyer Kapısı (CBİKO)",
-      "has_pdf": false,
-      "pdf_url": null,
-      "pdf_verified": true,
-      "pdf_summary": "Gelir İdaresi Başkanlığı tarafından sözleşmeli Tekniker pozisyonu için toplam 23 personel alınacaktır. Başvuru şartları arasında KPSS P93 puan türünden en az 70 puan ve 35 yaş sınırı bulunmaktadır.",
-      "positions_count": 5,
-      "source_url": "https://kariyerkapisi.gov.tr/IlanDetay?i=fbe6dbe7-e178-4680-8509-e91d11d9e505",
-      "is_featured": true,
-      "req_v2": {
-        "track": "KPSS_B_4B",
-        "institution_sector": "devlet",
-        "confidence": "high",
-        "is_non_recruitment": false,
-        "is_tus_dus": false,
-        "is_pilot": false,
-        "requires_military_completed": false,
-        "employment_regime": "4B_SOZLESMELI",
-        "application_channel": "kariyer_kapisi",
-        "special_conditions": [
-          "mulakat"
-        ],
-        "market_role_key": "KPSS_B_MERKEZI_BRANS",
-        "education_allowed": [
-          "onlisans"
-        ],
-        "score_by_edu": {
-          "onlisans": {
-            "score_type": "P93",
-            "min_score": 70,
-            "is_kpss_free": false
-          }
-        },
-        "dept_by_edu": {
-          "onlisans": [
-            "3293",
-            "3303",
-            "3331",
-            "3319",
-            "3249"
-          ]
-        },
-        "certs_required": [],
-        "yds": {
-          "required": false,
-          "min_level": null,
-          "min_score": null
-        },
-        "age_rule": {
-          "max_age": 35,
-          "min_age": null,
-          "basis": "jan1"
-        },
-        "gender": null,
-        "is_4b": true,
-        "has_interview": true,
-        "cities": [],
-        "is_nationwide": true,
-        "pdf_verified": true,
-        "pdf_summary": "Gelir İdaresi Başkanlığı tarafından sözleşmeli Tekniker pozisyonu için toplam 23 personel alınacaktır. Başvuru şartları arasında KPSS P93 puan türünden en az 70 puan ve 35 yaş sınırı bulunmaktadır.",
-        "positions": [
-          {
-            "sira": 1,
-            "unvan": "Sözleşmeli Tekniker (Elektrik)",
-            "adet": 1,
-            "education_level": "onlisans",
-            "accepts_any_department": false,
-            "departments": [
-              "Elektrik",
-              "Elektrik-Elektronik Teknolojisi",
-              "Endüstriyel Otomasyon Teknolojileri",
-              "Endüstriyel Elektronik"
-            ],
-            "osym_codes": [
-              "3293",
-              "3303"
-            ],
-            "score_type": "P93",
-            "min_kpss": 70,
-            "cert_codes": [],
-            "cert_notes": [],
-            "yds_min_score": null,
-            "max_age": 35,
-            "gender": null,
-            "special_notes": [
-              "Sözlü sınav tek aşamalıdır",
-              "Sözlü sınavda en az 70 puan alınması gerekmektedir",
-              "T.C. kimlik numarası ve fotoğrafı bulunan belge zorunludur"
-            ]
-          },
-          {
-            "sira": 2,
-            "unvan": "Sözleşmeli Tekniker (İnşaat)",
-            "adet": 1,
-            "education_level": "onlisans",
-            "accepts_any_department": false,
-            "departments": [
-              "İnşaat",
-              "İnşaat Teknikerliği",
-              "İnşaat Teknolojisi"
-            ],
-            "osym_codes": [
-              "3331"
-            ],
-            "score_type": "P93",
-            "min_kpss": 70,
-            "cert_codes": [],
-            "cert_notes": [],
-            "yds_min_score": null,
-            "max_age": 35,
-            "gender": null,
-            "special_notes": [
-              "Sözlü sınav tek aşamalıdır",
-              "Sözlü sınavda en az 70 puan alınması gerekmektedir",
-              "T.C. kimlik numarası ve fotoğrafı bulunan belge zorunludur"
-            ]
-          },
-          {
-            "sira": 3,
-            "unvan": "Sözleşmeli Tekniker (İklimlendirme)",
-            "adet": 1,
-            "education_level": "onlisans",
-            "accepts_any_department": false,
-            "departments": [
-              "İklimlendirme-Soğutma",
-              "Soğutma Tesisatçılığı",
-              "Soğutma Tesisatı",
-              "Soğutma ve Havalandırma",
-              "İklimlendirme Teknolojisi",
-              "İklimlendirme ve Soğutma Teknolojisi"
-            ],
-            "osym_codes": [
-              "3319"
-            ],
-            "score_type": "P93",
-            "min_kpss": 70,
-            "cert_codes": [],
-            "cert_notes": [],
-            "yds_min_score": null,
-            "max_age": 35,
-            "gender": null,
-            "special_notes": [
-              "Sözlü sınav tek aşamalıdır",
-              "Sözlü sınavda en az 70 puan alınması gerekmektedir",
-              "T.C. kimlik numarası ve fotoğrafı bulunan belge zorunludur"
-            ]
-          },
-          {
-            "sira": 4,
-            "unvan": "Sözleşmeli Tekniker (Tesisat)",
-            "adet": 1,
-            "education_level": "onlisans",
-            "accepts_any_department": false,
-            "departments": [
-              "Doğalgaz, Isıtma ve Sıhhi Tesisat Teknolojisi",
-              "Sıhhi Tesisat",
-              "Sıhhi Tesisat ve Doğalgaz",
-              "Doğalgaz ve Isıtma",
-              "Tesisat Teknolojisi",
-              "Yapı Tesisat Teknolojisi"
-            ],
-            "osym_codes": [],
-            "score_type": "P93",
-            "min_kpss": 70,
-            "cert_codes": [],
-            "cert_notes": [],
-            "yds_min_score": null,
-            "max_age": 35,
-            "gender": null,
-            "special_notes": [
-              "Sözlü sınav tek aşamalıdır",
-              "Sözlü sınavda en az 70 puan alınması gerekmektedir",
-              "T.C. kimlik numarası ve fotoğrafı bulunan belge zorunludur"
-            ]
-          },
-          {
-            "sira": 5,
-            "unvan": "Sözleşmeli Tekniker (Bilgisayar)",
-            "adet": 1,
-            "education_level": "onlisans",
-            "accepts_any_department": false,
-            "departments": [
-              "Bilgisayar Programcılığı",
-              "Bilgisayar Teknolojisi",
-              "Bilgisayar Destekli Tasarım ve Animasyon",
-              "Bilgisayar Operatörlüğü"
-            ],
-            "osym_codes": [
-              "3249"
-            ],
-            "score_type": "P93",
-            "min_kpss": 70,
-            "cert_codes": [],
-            "cert_notes": [],
-            "yds_min_score": null,
-            "max_age": 35,
-            "gender": null,
-            "special_notes": [
-              "Sözlü sınav tek aşamalıdır",
-              "Sözlü sınavda en az 70 puan alınması gerekmektedir",
-              "T.C. kimlik numarası ve fotoğrafı bulunan belge zorunludur"
-            ]
-          }
-        ]
-      },
-      "inferred_education": [
-        "onlisans"
-      ],
-      "inferred_score_type": "P93",
-      "inferred_min_kpss": 70,
-      "inferred_dept_codes": [
-        "3293",
-        "3303",
-        "3331",
-        "3319",
-        "3249"
-      ],
-      "inferred_cert_codes": [],
-      "inferred_max_age": 35,
       "inferred_is_kpss_free": false,
       "inferred_is_4b": true
     },
@@ -28925,6 +29321,106 @@
         "4473",
         "4581",
         "4717"
+      ],
+      "inferred_cert_codes": [],
+      "inferred_max_age": null,
+      "inferred_is_kpss_free": true,
+      "inferred_is_4b": false
+    },
+    {
+      "id": 1676,
+      "institution": "MANİSA CELAL BAYAR ÜNİVERSİTESİ",
+      "title": "MANİSA CELAL BAYAR ÜNİVERSİTESİ - 22 ÖĞRETİM ELEMANI ALACAK",
+      "position": "ÖĞRETİM ELEMANI",
+      "total_positions": 22,
+      "is_exact_quota": true,
+      "quota_display": "22 Kişi",
+      "category": "Akademik Kadrolar",
+      "category_slug": "akademik",
+      "category_icon": "🎓",
+      "date_interval": "25 Kasım - 9 Aralık",
+      "pub_date_group": "25 Kasım",
+      "sort_key": 20261125,
+      "created_at": "2026-11-27T22:54:52.857408",
+      "created_date_str": "27 Kasım 2026",
+      "application_start_date": "2026-11-25",
+      "start_date_str": "25 Kasım 2026",
+      "is_upcoming": false,
+      "application_end_date": "2026-12-09",
+      "sort_timestamp": "2026-11-27T22:54:52.857408",
+      "end_date_str": "09 Aralık 2026",
+      "is_cancellation": false,
+      "status": "SÜRESİ DOLDU",
+      "education_level": "Resmi Kılavuzda Belirtilmiştir",
+      "kpss_requirement": "Resmi İlanda Belirtilmiştir",
+      "city": "Manisa",
+      "source_name": "SBB Kamu İlan",
+      "has_pdf": true,
+      "pdf_url": "documents/sbb_1676.pdf",
+      "pdf_verified": false,
+      "pdf_summary": "",
+      "positions_count": 0,
+      "source_url": "https://kamuilan.sbb.gov.tr/",
+      "is_featured": true,
+      "req_v2": {
+        "track": "AKADEMIK_YOK",
+        "institution_sector": "devlet",
+        "confidence": "high",
+        "is_non_recruitment": false,
+        "is_tus_dus": false,
+        "is_pilot": false,
+        "requires_military_completed": false,
+        "employment_regime": "AKADEMIK",
+        "application_channel": "kurum_web",
+        "special_conditions": [],
+        "market_role_key": null,
+        "education_allowed": [
+          "lisans"
+        ],
+        "score_by_edu": {
+          "lisans": {
+            "score_type": "ALES_YOK",
+            "min_baraj": null
+          }
+        },
+        "dept_by_edu": {
+          "lisans": [
+            "4639",
+            "4661",
+            "4729"
+          ]
+        },
+        "certs_required": [],
+        "yds": {
+          "required": false,
+          "min_level": null,
+          "min_score": null
+        },
+        "age_rule": {
+          "max_age": null,
+          "min_age": null,
+          "basis": "jan1"
+        },
+        "gender": null,
+        "is_4b": false,
+        "has_interview": false,
+        "cities": [
+          "manisa"
+        ],
+        "is_nationwide": false,
+        "pdf_verified": false,
+        "pdf_summary": "",
+        "positions": []
+      },
+      "inferred_education": [
+        "lisans"
+      ],
+      "inferred_score_type": "ALES_YOK",
+      "inferred_min_kpss": null,
+      "inferred_dept_codes": [
+        "4639",
+        "4661",
+        "4729"
       ],
       "inferred_cert_codes": [],
       "inferred_max_age": null,
@@ -31927,6 +32423,263 @@
       "inferred_max_age": null,
       "inferred_is_kpss_free": false,
       "inferred_is_4b": false
+    },
+    {
+      "id": 1652,
+      "institution": "GELİR İDARESİ BAŞKANLIĞI",
+      "title": "GELİR İDARESİ BAŞKANLIĞI - 23 SÖZLEŞMELİ TEKNİKER ALACAK",
+      "position": "SÖZLEŞMELİ TEKNİKER",
+      "total_positions": 23,
+      "is_exact_quota": true,
+      "quota_display": "23 Kişi",
+      "category": "Sözleşmeli Personel",
+      "category_slug": "sozlesmeli",
+      "category_icon": "📑",
+      "date_interval": "2 Aralık - 9 Aralık",
+      "pub_date_group": "2 Aralık",
+      "sort_key": 20261202,
+      "created_at": "2026-11-27T22:54:36.739414",
+      "created_date_str": "27 Kasım 2026",
+      "application_start_date": "2026-12-02",
+      "start_date_str": "02 Aralık 2026",
+      "is_upcoming": false,
+      "application_end_date": "2026-12-09",
+      "sort_timestamp": "2026-11-27T22:54:36.739414",
+      "end_date_str": "09 Aralık 2026",
+      "is_cancellation": false,
+      "status": "SÜRESİ DOLDU",
+      "education_level": "Resmi Kılavuzda Belirtilmiştir",
+      "kpss_requirement": "Resmi İlanda Belirtilmiştir",
+      "city": "Türkiye Geneli / İlanda Belirtilen İller",
+      "source_name": "SBB Kamu İlan",
+      "has_pdf": true,
+      "pdf_url": "documents/sbb_1652.pdf",
+      "pdf_verified": true,
+      "pdf_summary": "Gelir İdaresi Başkanlığı tarafından toplam 23 sözleşmeli Tekniker pozisyonu için ilan yapılmıştır. Başvuru şartları arasında KPSS P93 puan türünden en az 70 puan ve 35 yaş sınırı bulunmaktadır.",
+      "positions_count": 5,
+      "source_url": "https://kamuilan.sbb.gov.tr/",
+      "is_featured": true,
+      "req_v2": {
+        "track": "KPSS_B_4B",
+        "institution_sector": "devlet",
+        "confidence": "high",
+        "is_non_recruitment": false,
+        "is_tus_dus": false,
+        "is_pilot": false,
+        "requires_military_completed": false,
+        "employment_regime": "4B_SOZLESMELI",
+        "application_channel": "kariyer_kapisi",
+        "special_conditions": [
+          "mulakat"
+        ],
+        "market_role_key": "KPSS_B_MERKEZI_BRANS",
+        "education_allowed": [
+          "onlisans"
+        ],
+        "score_by_edu": {
+          "onlisans": {
+            "score_type": "P93",
+            "min_score": 70,
+            "is_kpss_free": false
+          }
+        },
+        "dept_by_edu": {
+          "onlisans": [
+            "3293",
+            "3303",
+            "3331",
+            "3319",
+            "3249"
+          ]
+        },
+        "certs_required": [
+          {
+            "code": "6519",
+            "optional_by_transcript": false,
+            "exempt_dept_codes": []
+          }
+        ],
+        "yds": {
+          "required": false,
+          "min_level": null,
+          "min_score": null
+        },
+        "age_rule": {
+          "max_age": 35,
+          "min_age": null,
+          "basis": "jan1"
+        },
+        "gender": null,
+        "is_4b": true,
+        "has_interview": true,
+        "cities": [],
+        "is_nationwide": true,
+        "pdf_verified": true,
+        "pdf_summary": "Gelir İdaresi Başkanlığı tarafından toplam 23 sözleşmeli Tekniker pozisyonu için ilan yapılmıştır. Başvuru şartları arasında KPSS P93 puan türünden en az 70 puan ve 35 yaş sınırı bulunmaktadır.",
+        "positions": [
+          {
+            "sira": 1,
+            "unvan": "Tekniker (Elektrik)",
+            "adet": 4,
+            "education_level": "onlisans",
+            "accepts_any_department": false,
+            "departments": [
+              "Elektrik",
+              "Elektrik-Elektronik Teknolojisi",
+              "Endüstriyel Otomasyon Teknolojileri",
+              "Endüstriyel Elektronik"
+            ],
+            "osym_codes": [
+              "3293",
+              "3303"
+            ],
+            "score_type": "P93",
+            "min_kpss": 70,
+            "cert_codes": [],
+            "cert_notes": [],
+            "yds_min_score": null,
+            "max_age": 35,
+            "gender": null,
+            "special_notes": [
+              "Sözlü sınav tek aşamalıdır",
+              "Sözlü sınavda en az 70 puan alınması gerekmektedir",
+              "T.C. kimlik numarası ve fotoğrafı bulunan belge zorunludur"
+            ]
+          },
+          {
+            "sira": 2,
+            "unvan": "Tekniker (İnşaat)",
+            "adet": 4,
+            "education_level": "onlisans",
+            "accepts_any_department": false,
+            "departments": [
+              "İnşaat",
+              "İnşaat Teknikerliği",
+              "İnşaat Teknolojisi"
+            ],
+            "osym_codes": [
+              "3331"
+            ],
+            "score_type": "P93",
+            "min_kpss": 70,
+            "cert_codes": [],
+            "cert_notes": [],
+            "yds_min_score": null,
+            "max_age": 35,
+            "gender": null,
+            "special_notes": [
+              "Sözlü sınav tek aşamalıdır",
+              "Sözlü sınavda en az 70 puan alınması gerekmektedir",
+              "T.C. kimlik numarası ve fotoğrafı bulunan belge zorunludur"
+            ]
+          },
+          {
+            "sira": 3,
+            "unvan": "Tekniker (İklimlendirme)",
+            "adet": 4,
+            "education_level": "onlisans",
+            "accepts_any_department": false,
+            "departments": [
+              "İklimlendirme-Soğutma",
+              "Soğutma Tesisatçılığı",
+              "Soğutma Tesisatı",
+              "Soğutma ve Havalandırma",
+              "İklimlendirme Teknolojisi",
+              "İklimlendirme ve Soğutma Teknolojisi"
+            ],
+            "osym_codes": [
+              "3319"
+            ],
+            "score_type": "P93",
+            "min_kpss": 70,
+            "cert_codes": [],
+            "cert_notes": [],
+            "yds_min_score": null,
+            "max_age": 35,
+            "gender": null,
+            "special_notes": [
+              "Sözlü sınav tek aşamalıdır",
+              "Sözlü sınavda en az 70 puan alınması gerekmektedir",
+              "T.C. kimlik numarası ve fotoğrafı bulunan belge zorunludur"
+            ]
+          },
+          {
+            "sira": 4,
+            "unvan": "Tekniker (Tesisat)",
+            "adet": 4,
+            "education_level": "onlisans",
+            "accepts_any_department": false,
+            "departments": [
+              "Doğalgaz",
+              "Isıtma ve Sıhhi Tesisat Teknolojisi",
+              "Sıhhi Tesisat",
+              "Sıhhi Tesisat ve Doğalgaz",
+              "Doğalgaz ve Isıtma",
+              "Tesisat Teknolojisi",
+              "Yapı Tesisat Teknolojisi"
+            ],
+            "osym_codes": [],
+            "score_type": "P93",
+            "min_kpss": 70,
+            "cert_codes": [],
+            "cert_notes": [],
+            "yds_min_score": null,
+            "max_age": 35,
+            "gender": null,
+            "special_notes": [
+              "Sözlü sınav tek aşamalıdır",
+              "Sözlü sınavda en az 70 puan alınması gerekmektedir",
+              "T.C. kimlik numarası ve fotoğrafı bulunan belge zorunludur"
+            ]
+          },
+          {
+            "sira": 5,
+            "unvan": "Tekniker (Bilgisayar)",
+            "adet": 7,
+            "education_level": "onlisans",
+            "accepts_any_department": false,
+            "departments": [
+              "Bilgisayar Programcılığı",
+              "Bilgisayar Teknolojisi",
+              "Bilgisayar Destekli Tasarım ve Animasyon",
+              "Bilgisayar Operatörlüğü"
+            ],
+            "osym_codes": [
+              "3249"
+            ],
+            "score_type": "P93",
+            "min_kpss": 70,
+            "cert_codes": [],
+            "cert_notes": [],
+            "yds_min_score": null,
+            "max_age": 35,
+            "gender": null,
+            "special_notes": [
+              "Sözlü sınav tek aşamalıdır",
+              "Sözlü sınavda en az 70 puan alınması gerekmektedir",
+              "T.C. kimlik numarası ve fotoğrafı bulunan belge zorunludur"
+            ]
+          }
+        ]
+      },
+      "inferred_education": [
+        "onlisans"
+      ],
+      "inferred_score_type": "P93",
+      "inferred_min_kpss": 70,
+      "inferred_dept_codes": [
+        "3293",
+        "3303",
+        "3331",
+        "3319",
+        "3249"
+      ],
+      "inferred_cert_codes": [
+        "6519"
+      ],
+      "inferred_max_age": 35,
+      "inferred_is_kpss_free": false,
+      "inferred_is_4b": true
     },
     {
       "id": 1647,
@@ -35002,8 +35755,7 @@
       ],
       "inferred_max_age": null,
       "inferred_is_kpss_free": false,
-      "inferred_is_4b": false,
-      "detail_url": "/ilan/antalya-akseki-belediyesi-antalya-akseki-belediyesi-memur-1374/"
+      "inferred_is_4b": false
     },
     {
       "id": 1289,
@@ -35859,6 +36611,158 @@
       "inferred_max_age": 30,
       "inferred_is_kpss_free": false,
       "inferred_is_4b": false
+    },
+    {
+      "id": 1188,
+      "institution": "ELAZIĞ İL ÖZEL İDARESİ",
+      "title": "ELAZIĞ İL ÖZEL İDARESİ 3 SÖZLEŞMELİ PERSONEL ALACAK",
+      "position": "ELAZIĞ İL ÖZEL İDARESİ 3 SÖZLEŞMELİ PERSONEL",
+      "total_positions": 3,
+      "is_exact_quota": true,
+      "quota_display": "3 Kişi",
+      "category": "Sözleşmeli Personel",
+      "category_slug": "sozlesmeli",
+      "category_icon": "📑",
+      "date_interval": "30 Kasım - 9 Aralık",
+      "pub_date_group": "30 Kasım",
+      "sort_key": 20261130,
+      "created_at": "2026-10-30T09:52:22.890078",
+      "created_date_str": "30 Ekim 2026",
+      "application_start_date": "2026-11-30",
+      "start_date_str": "30 Kasım 2026",
+      "is_upcoming": false,
+      "application_end_date": "2026-12-09",
+      "sort_timestamp": "2026-10-30T09:52:22.890078",
+      "end_date_str": "09 Aralık 2026",
+      "is_cancellation": false,
+      "status": "SÜRESİ DOLDU",
+      "education_level": "İlgili bölüm mezuniyeti",
+      "kpss_requirement": "Resmi ilanda belirtilen şartlar",
+      "city": "Elazığ",
+      "source_name": "SBB Kamu İlan",
+      "has_pdf": true,
+      "pdf_url": "documents/sbb_1188.pdf",
+      "pdf_verified": true,
+      "pdf_summary": "Elazığ İl Özel İdaresi tarafından 2 sözleşmeli personel (1 Psikolog, 1 Sosyal Çalışmacı) alınacaktır. KPSS P3 taban puanı 60, sözlü sınav 25/12/2026 tarihinde ilan edilecektir.",
+      "positions_count": 2,
+      "source_url": "https://kamuilan.sbb.gov.tr/",
+      "is_featured": false,
+      "req_v2": {
+        "track": "KPSS_B_4B",
+        "institution_sector": "devlet",
+        "confidence": "high",
+        "is_non_recruitment": false,
+        "is_tus_dus": false,
+        "is_pilot": false,
+        "requires_military_completed": false,
+        "employment_regime": "4B_SOZLESMELI",
+        "application_channel": "kurum_web",
+        "special_conditions": [
+          "mulakat"
+        ],
+        "market_role_key": "KPSS_B_MERKEZI_BRANS",
+        "education_allowed": [
+          "lisans"
+        ],
+        "score_by_edu": {
+          "lisans": {
+            "score_type": "P3",
+            "min_score": 60,
+            "is_kpss_free": false
+          }
+        },
+        "dept_by_edu": {
+          "lisans": [
+            "4133",
+            "4177"
+          ]
+        },
+        "certs_required": [],
+        "yds": {
+          "required": false,
+          "min_level": null,
+          "min_score": null
+        },
+        "age_rule": {
+          "max_age": null,
+          "min_age": null,
+          "basis": "jan1"
+        },
+        "gender": null,
+        "is_4b": true,
+        "has_interview": true,
+        "cities": [
+          "elazig"
+        ],
+        "is_nationwide": false,
+        "pdf_verified": true,
+        "pdf_summary": "Elazığ İl Özel İdaresi tarafından 2 sözleşmeli personel (1 Psikolog, 1 Sosyal Çalışmacı) alınacaktır. KPSS P3 taban puanı 60, sözlü sınav 25/12/2026 tarihinde ilan edilecektir.",
+        "positions": [
+          {
+            "sira": 1,
+            "unvan": "Psikolog",
+            "adet": 2,
+            "education_level": "lisans",
+            "accepts_any_department": false,
+            "departments": [
+              "Psikoloji"
+            ],
+            "osym_codes": [
+              "4133"
+            ],
+            "score_type": "P3",
+            "min_kpss": 60,
+            "cert_codes": [],
+            "cert_notes": [],
+            "yds_min_score": null,
+            "max_age": null,
+            "gender": null,
+            "special_notes": [
+              "Sözlü sınav",
+              "KPSS puanı ile sözlü sınav puanının aritmetik ortalaması alınacaktır",
+              "Sözlü sınavda başarılı olmak için en az 60 puan alınması gerekmektedir"
+            ]
+          },
+          {
+            "sira": 2,
+            "unvan": "Sosyal Çalışmacı",
+            "adet": 1,
+            "education_level": "lisans",
+            "accepts_any_department": false,
+            "departments": [
+              "Sosyal Hizmetler"
+            ],
+            "osym_codes": [
+              "4177"
+            ],
+            "score_type": "P3",
+            "min_kpss": 60,
+            "cert_codes": [],
+            "cert_notes": [],
+            "yds_min_score": null,
+            "max_age": null,
+            "gender": null,
+            "special_notes": [
+              "Sözlü sınav",
+              "KPSS puanı ile sözlü sınav puanının aritmetik ortalaması alınacaktır",
+              "Sözlü sınavda başarılı olmak için en az 60 puan alınması gerekmektedir"
+            ]
+          }
+        ]
+      },
+      "inferred_education": [
+        "lisans"
+      ],
+      "inferred_score_type": "P3",
+      "inferred_min_kpss": 60,
+      "inferred_dept_codes": [
+        "4133",
+        "4177"
+      ],
+      "inferred_cert_codes": [],
+      "inferred_max_age": null,
+      "inferred_is_kpss_free": false,
+      "inferred_is_4b": true
     },
     {
       "id": 1187,

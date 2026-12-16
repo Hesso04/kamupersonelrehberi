@@ -1,9 +1,25 @@
 {
   "meta": {
-    "generated_at": "2026-12-16T21:20:43.793460+00:00",
-    "total_news": 16
+    "generated_at": "2026-12-16T23:49:43.539833+00:00",
+    "total_news": 15
   },
   "news": [
+    {
+      "id": 658,
+      "title": "Kadroya geçen sözleşmeliye ikramiye son mezuniyetten ödenir 7433 sayılı Kanun'la kadroya geçen sözleşmeli personele emekli olduğunda ödenecek ikramiyede,",
+      "institution": "Sosyal Güvenlik Kurumu",
+      "category": "OZLUK_MAAS",
+      "category_label": "📊 Özlük & Mali Haklar",
+      "summary": "Kadroya geçen sözleşmeliye ikramiye son mezuniyetten ödenir 7433 sayılı Kanun'la kadroya geçen sözleşmeli personele emekli olduğunda ödenecek ikramiyede, sonradan bitirdiği yüksekokul mezuniyeti esas alınır.",
+      "content": "Kadroya geçen sözleşmeliye ikramiye son mezuniyetten ödenir 7433 sayılı Kanun'la kadroya geçen sözleşmeli personele emekli olduğunda ödenecek ikramiyede, sonradan bitirdiği yüksekokul mezuniyeti esas alınır.",
+      "source_name": "Kamu Personel Rehberi — Gündem Masası",
+      "source_url": "",
+      "source_hash": "514a69780b335e92",
+      "publish_date": "2026-12-16T23:37:17.444549",
+      "publish_date_formatted": "16 Aralık 2026",
+      "created_at": "2026-12-16T23:37:31.551426",
+      "is_verified": true
+    },
     {
       "id": 656,
       "title": "Sayıştay'dan, istifa eden işçiye kıdem tazminatı ödeyen komisyona tazmin kararı Sayıştay, istifa edip ertesi gün sözleşmeli olan işçilere arabuluculukla",
@@ -226,38 +242,6 @@
       "publish_date": "2026-12-14T00:00:00",
       "publish_date_formatted": "14 Aralık 2026",
       "created_at": "2026-12-15T01:45:14.329479",
-      "is_verified": true
-    },
-    {
-      "id": 643,
-      "title": "İki defa istifa eden memur yeniden atanabilir mi?",
-      "institution": "Kamu Gündemi",
-      "category": "ISCI_SOZLESMELI",
-      "category_label": "📢 Resmi Açıklama",
-      "summary": "İki defa istifa eden memur yeniden atanabilir mi? İki defa memurluktan çekilen kişi, bekleme süresini tamamlar ve kadro şartlarını taşırsa 657 sayılı Kanun'un 92. maddesiyle yeniden atanabilir.",
-      "content": "İki defa istifa eden memur yeniden atanabilir mi? İki defa memurluktan çekilen kişi, bekleme süresini tamamlar ve kadro şartlarını taşırsa 657 sayılı Kanun'un 92. maddesiyle yeniden atanabilir.",
-      "source_name": "Kamu Personel Rehberi — Gündem Masası",
-      "source_url": "",
-      "source_hash": "7cfcf96d85f71b35",
-      "publish_date": "2026-12-13T21:37:37.988344",
-      "publish_date_formatted": "13 Aralık 2026",
-      "created_at": "2026-12-13T21:37:55.017083",
-      "is_verified": true
-    },
-    {
-      "id": 642,
-      "title": "Asgari ücrette ikinci toplantı 15 Aralık'ta: İşte zam senaryoları",
-      "institution": "Kamu Gündemi",
-      "category": "OZLUK_MAAS",
-      "category_label": "📊 Özlük & Mali Haklar",
-      "summary": "Asgari ücrette ikinci toplantı 15 Aralık'ta: İşte zam senaryoları",
-      "content": "Asgari ücrette ikinci toplantı 15 Aralık'ta: İşte zam senaryoları",
-      "source_name": "Kamu Personel Rehberi — Gündem Masası",
-      "source_url": "",
-      "source_hash": "45b5aef9b2fdb708",
-      "publish_date": "2026-12-13T21:37:37.987157",
-      "publish_date_formatted": "13 Aralık 2026",
-      "created_at": "2026-12-13T21:37:52.453842",
       "is_verified": true
     }
   ]
