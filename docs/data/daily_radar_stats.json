@@ -1,22 +1,21 @@
 {
-  "generated_at": "2026-12-16T17:31:44.580121+00:00",
-  "total_open_jobs": 151,
-  "non_academic_open_jobs": 83,
-  "pdf_verified_open_jobs": 68,
-  "pdf_verified_coverage_pct": 81.9,
-  "total_open_quotas": 663,
+  "generated_at": "2026-12-16T21:20:37.197239+00:00",
+  "total_open_jobs": 150,
+  "non_academic_open_jobs": 82,
+  "pdf_verified_open_jobs": 69,
+  "pdf_verified_coverage_pct": 84.1,
+  "total_open_quotas": 662,
   "education_distribution": {
-    "lisans": 139,
-    "onlisans": 31,
-    "ortaogretim": 24,
-    "ilkogretim": 1
+    "lisans": 137,
+    "onlisans": 30,
+    "ortaogretim": 23
   },
   "score_band_distribution": {
-    "KPSS_SIZ": 72,
+    "KPSS_SIZ": 71,
     "60_69": 21,
-    "70_79": 25,
+    "70_79": 26,
     "80_PLUS": 11,
-    "BELIRTILMEMIS": 22
+    "BELIRTILMEMIS": 21
   },
   "top_dept_codes": [
     [
@@ -136,7 +135,7 @@
     }
   ],
   "member_aggregate": {
-    "total_members": 2,
-    "instant_match_subscribers": 1
+    "total_members": 3,
+    "instant_match_subscribers": 2
   }
 }

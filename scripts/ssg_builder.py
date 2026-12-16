@@ -772,7 +772,7 @@ def build_kpss_calculator_page(website_dir: Path, today: Optional[str] = None) -
             Toplam Net: <strong id="tot-net-out">75.50 / 120</strong>
           </div>
           <div style="font-size:0.78rem;color:var(--text-tertiary);">Son 3 sınav döneminin ÖSYM standart sapma ortalamalarına göre hesaplanan tahmini puandır.</div>
-          <div style="margin-top:16px;" data-career-robot-entry="1" style="display:none;">
+          <div style="margin-top:16px;display:none;" data-career-robot-entry="1">
             <a id="kpss-robot-cta" href="/kariyer-robotu/?edu=lisans&amp;score=81.45" class="btn-editorial-primary" style="display:inline-flex;align-items:center;justify-content:center;width:100%;text-align:center;">🎯 Bu Puanla Uygun İlanları Atama Robotunda Gör →</a>
           </div>
           <div style="margin-top:16px;" data-career-robot-fallback="1">
