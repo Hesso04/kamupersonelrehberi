@@ -550,14 +550,14 @@
     "job_id": 1843,
     "text_sha256": "fbc7d01ef48d5936598087124995a7e930d427cf414ad6b38b338c84bfad3b33",
     "source_type": "db_raw_content",
-    "pdf_local_path": null,
-    "extracted_at": "2026-12-16T02:30:54.385308+00:00",
+    "pdf_local_path": "data/documents/sbb_1843.pdf",
+    "extracted_at": "2026-12-16T17:27:25.613366+00:00",
     "fetch_note": "db_raw:257c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
-    "summary_tr": "Belge metni sadece ilan başlığı ve bağlantıyı içerir; kadro, pozisyon, adet, eğitim, bölüm, puan, yaş veya sertifika bilgisi bulunmamaktadır.",
+    "summary_tr": "Belge metni sadece ilan başlığı ve bağlantıyı içerir; kadro, pozisyon, adet, eğitim, bölüm, puan veya başvuru şartı bulunmamaktadır.",
     "positions": []
   },
   "1842": {
@@ -743,13 +743,13 @@
     "text_sha256": "595cc3fe0e9a4c422ded0686077b3bd931c5a138f88ff771a23b3639dfdab9ca",
     "source_type": "db_raw_content",
     "pdf_local_path": null,
-    "extracted_at": "2026-12-16T02:30:41.115507+00:00",
+    "extracted_at": "2026-12-16T17:27:30.000960+00:00",
     "fetch_note": "db_raw:318c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
-    "summary_tr": "Et ve Süt Kurumu Genel Müdürlüğü tarafından Ankara'da engelli personel alım ilanı yayınlanmıştır. İlan metni ve kadro tablosu belgede yer almamaktadır.",
+    "summary_tr": "Et ve Süt Kurumu Genel Müdürlüğü'ne bağlı engelli personel alım ilanı yayınlanmıştır. İlan metni ve kadro tablosu belgeye dahil edilmemiştir.",
     "positions": []
   },
   "1833": {
@@ -758,13 +758,13 @@
     "text_sha256": "c547980239559503870f9887d731c014039cc2b06ccfbca427d792a82514e7ad",
     "source_type": "db_raw_content",
     "pdf_local_path": null,
-    "extracted_at": "2026-12-16T02:30:42.804128+00:00",
+    "extracted_at": "2026-12-16T17:27:31.830664+00:00",
     "fetch_note": "db_raw:310c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
-    "summary_tr": "Et ve Süt Kurumu Genel Müdürlüğü'ne bağlı sürekli işçi alım ilanıdır. Belge metninde pozisyon, adet, eğitim, bölüm, puan türü, yaş, cinsiyet ve sertifika gibi detaylı alım şartları yer almamaktadır.",
+    "summary_tr": "Et ve Süt Kurumu Genel Müdürlüğü'ne bağlı sürekli işçi alım ilanı duyurulmuştur. İlan numarası DPB845631 olup, ilan metni ve kadro tablosu sağlanmamıştır.",
     "positions": []
   },
   "1854": {
@@ -5477,13 +5477,13 @@
     "text_sha256": "3b42488ed8bb246dffe6035afffa2caf6a3bde545aa123e2ca080b43dc4a50b8",
     "source_type": "local_pdf",
     "pdf_local_path": "data/documents/sbb_1412.pdf",
-    "extracted_at": "2026-12-16T02:32:47.099934+00:00",
+    "extracted_at": "2026-12-16T17:29:56.229897+00:00",
     "fetch_note": "local_pdf:149c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
-    "summary_tr": "Belge sadece ilan başlığı ve sayfa numarası içermektedir; pozisyon, adet, şart veya kadro tablosu bulunmamaktadır.",
+    "summary_tr": "Cumhurbaşkanlığı Savunma Sanayii Başkanlığı Proje Bazlı Sözleşmeli Personel Alımı Giriş Sınavı ilanı mevcuttur. Belge metni sadece başlık ve sayfa numarası içermektedir, pozisyon, adet, şartlar veya kadro tablosu bulunmamaktadır.",
     "positions": []
   },
   "1457": {
@@ -6391,13 +6391,13 @@
     "text_sha256": "e0b603078902ed054aab56e6e198e66c03177e47f049bd264e02ec8bbfa5a5c2",
     "source_type": "db_raw_content",
     "pdf_local_path": null,
-    "extracted_at": "2026-12-16T02:30:33.647472+00:00",
+    "extracted_at": "2026-12-16T17:27:11.005298+00:00",
     "fetch_note": "db_raw:346c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
-    "summary_tr": "Doğa Koruma ve Milli Parklar Genel Müdürlüğü'ne yönelik sözleşmeli personel alım ilanıdır. Belge metni sadece ilan başlığı, kurum, şehir, ilan numarası ve resmi bağlantıyı içermektedir; pozisyon, adet, eğitim, bölüm, puan türü, yaş, sertifika veya başvuru şartları gibi herhangi bir kadro satırı bulunmamaktadır.",
+    "summary_tr": "Doğa Koruma ve Milli Parklar Genel Müdürlüğü'ne yönelik sözleşmeli personel alım ilanıdır. Belge metninde pozisyon, adet, eğitim, bölüm, puan türü, yaş, cinsiyet ve sertifika gibi kadro detayları yer almamaktadır.",
     "positions": []
   },
   "1857": {
@@ -9093,13 +9093,13 @@
     "text_sha256": "12084d9117a02d23079b3ff6d7dd3fc08c383e203fce1309ab7a23b24fd3f50a",
     "source_type": "db_raw_content",
     "pdf_local_path": null,
-    "extracted_at": "2026-12-16T02:30:31.202681+00:00",
+    "extracted_at": "2026-12-16T17:27:05.488666+00:00",
     "fetch_note": "db_raw:408c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
-    "summary_tr": "Millî Savunma Bakanlığı Kara Kuvvetleri Komutanlığı tarafından 2026 yılı 3. dönem sözleşmeli er temin ilanı duyurulmuştur. Detaylı kadro ve şart bilgileri Kariyer Kapısı portalında yer almaktadır.",
+    "summary_tr": "Millî Savunma Bakanlığı Kara Kuvvetleri Komutanlığı tarafından 2026 yılı 3. dönem sözleşmeli er temin ilanı duyurulmuştur. Detaylı pozisyon ve şart bilgileri Kariyer Kapısı portalında yer almaktadır.",
     "positions": []
   },
   "1956": {
@@ -9108,13 +9108,13 @@
     "text_sha256": "d4ecae478e1adf97f30ca6772b7de6b2c2ead50c6ee5c0a1c4dcf07538abbfe5",
     "source_type": "db_raw_content",
     "pdf_local_path": null,
-    "extracted_at": "2026-12-16T02:30:22.888108+00:00",
+    "extracted_at": "2026-12-16T17:26:37.783135+00:00",
     "fetch_note": "db_raw:404c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
-    "summary_tr": "Millî Savunma Bakanlığı Kara Kuvvetleri Komutanlığı tarafından 2026 yılı 2026/5 dönem Uzman Erbaş temin ilanı duyurulmuştur. Detaylı kadro ve şart bilgileri Kariyer Kapısı portalında yer almaktadır.",
+    "summary_tr": "Millî Savunma Bakanlığı Kara Kuvvetleri Komutanlığı tarafından 2026 yılı 5. dönem Uzman Erbaş temin ilanı yayınlanmıştır. Belge metninde pozisyon, adet, eğitim, bölüm, puan türü, yaş, cinsiyet ve sertifika gibi kadro detayları yer almamaktadır.",
     "positions": []
   },
   "1948": {
@@ -9580,13 +9580,13 @@
     "text_sha256": "3c2d1308661bd8e055049167bc5b065a9f0d012b9ee082fca23bf11a7112126f",
     "source_type": "db_raw_content",
     "pdf_local_path": null,
-    "extracted_at": "2026-12-16T02:28:14.875468+00:00",
+    "extracted_at": "2026-12-16T17:25:03.818184+00:00",
     "fetch_note": "db_raw:470c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
-    "summary_tr": "TCDD Genel Müdürlüğü'ne 47 engelli ve 20 eski hükümlü/TMY işçi alımı yapılmıştır.",
+    "summary_tr": "TCDD Genel Müdürlüğü'ne ait 47 engelli ve 20 eski hükümlü/TMY alım ilanıdır. Belge metninde pozisyon, adet, eğitim, bölüm, puan türü, yaş ve sertifika gibi detaylı kadro bilgileri yer almamaktadır.",
     "positions": []
   },
   "1992": {
@@ -10181,13 +10181,13 @@
     "text_sha256": "a11dc84ae4147b6e17f55c744ad44ffe076a7d6021c25eb1951f9ab7b8718044",
     "source_type": "local_pdf",
     "pdf_local_path": "data/documents/sbb_1983.pdf",
-    "extracted_at": "2026-12-16T02:28:16.028507+00:00",
+    "extracted_at": "2026-12-16T17:25:06.179262+00:00",
     "fetch_note": "local_pdf:138c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
-    "summary_tr": "TİKA tarafından Sözleşmeli Alan Uzmanı alım ilanı yayınlanmıştır. Belge metni sadece başlık ve sayfa numarası içermektedir, detaylı pozisyon ve şart bilgileri bulunmamaktadır.",
+    "summary_tr": "TİKA tarafından 23.12.2026 tarihinde yayımlanan Sözleşmeli Alan Uzmanı alım ilanıdır. Belge metninde pozisyon, adet, eğitim, bölüm, puan türü, yaş, cinsiyet ve sertifika gibi kadro detayları yer almamaktadır.",
     "positions": []
   },
   "1982": {
@@ -10909,14 +10909,14 @@
     "job_id": 1960,
     "text_sha256": "7b5cdb6fc1f2f8a046bc0f446e87feff713d40f93fb490249c5a7c3db7e59baa",
     "source_type": "db_raw_content",
-    "pdf_local_path": null,
-    "extracted_at": "2026-12-16T02:29:16.802788+00:00",
+    "pdf_local_path": "data/documents/sbb_1960.pdf",
+    "extracted_at": "2026-12-16T17:25:31.888178+00:00",
     "fetch_note": "db_raw:278c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
-    "summary_tr": "Belge metni sadece ilan başlığı ve bağlantıyı içerir; kadro, pozisyon, adet, eğitim, bölüm, puan türü, yaş, cinsiyet veya sertifika bilgisi bulunmamaktadır.",
+    "summary_tr": "Belge metni sadece ilan başlığı, kurum, yayın tarihi ve bağlantı bilgilerini içerir; herhangi bir alım kadrosu, pozisyon veya başvuru şartı bulunmamaktadır.",
     "positions": []
   },
   "1959": {
@@ -10939,14 +10939,14 @@
     "job_id": 1958,
     "text_sha256": "201fb0765186692afc71f12daed76683fd9f127cc85f3552e3c338dfd3cca589",
     "source_type": "db_raw_content",
-    "pdf_local_path": null,
-    "extracted_at": "2026-12-16T02:29:25.811185+00:00",
+    "pdf_local_path": "data/documents/sbb_1958.pdf",
+    "extracted_at": "2026-12-16T17:25:33.354915+00:00",
     "fetch_note": "db_raw:262c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
-    "summary_tr": "Belge metni sadece ilan başlığı, kurum adı, yayın tarihi ve bağlantı bilgilerini içerir; herhangi bir kadro, pozisyon, adet, bölüm, puan veya başvuru şartı bulunmamaktadır.",
+    "summary_tr": "Belge metni sadece ilan başlığı ve bağlantıyı içerir; pozisyon, adet, şart veya kadro tablosu bulunmamaktadır.",
     "positions": []
   },
   "1952": {
@@ -14113,13 +14113,13 @@
     "text_sha256": "0911f7890b981d3716029af893a7df0d0e11f5db7d655a307b44cc7869a94bb9",
     "source_type": "local_pdf",
     "pdf_local_path": "data/documents/sbb_1881.pdf",
-    "extracted_at": "2026-12-16T02:30:24.670096+00:00",
+    "extracted_at": "2026-12-16T17:26:39.489179+00:00",
     "fetch_note": "local_pdf:354c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
-    "summary_tr": "Sivas Bilim ve Teknoloji Üniversitesi Rektörlüğü tarafından 657 Sayılı Kanun'un 4/B maddesi kapsamında sözleşmeli personel alım ilanı yayımlanmıştır. Belge metninde herhangi bir kadro pozisyon, adet, bölüm, puan türü veya başvuru şartı yer almamaktadır.",
+    "summary_tr": "Sivas Bilim ve Teknoloji Üniversitesi Rektörlüğü tarafından 657 Sayılı Kanun'un 4/B maddesi kapsamında sözleşmeli personel alım ilanı yayımlanmıştır. Belge metninde herhangi bir kadro pozisyonu, adet, bölüm veya başvuru şartı yer almamaktadır.",
     "positions": []
   },
   "1880": {
@@ -15743,13 +15743,13 @@
     "text_sha256": "bd7f4e0e1afaaa9fca9dd892f46df1f3a7576edc955ef7ea6b0c06aefc5f2365",
     "source_type": "db_raw_content",
     "pdf_local_path": "data/documents/sbb_1846.pdf",
-    "extracted_at": "2026-12-16T02:30:37.759773+00:00",
+    "extracted_at": "2026-12-16T17:27:21.622266+00:00",
     "fetch_note": "db_raw:253c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
-    "summary_tr": "Kuzey Anadolu Kalkınma Ajansı'nın Resmi Gazete'de (04.12.2026) yayımladığı ilan metni, kurum adı ve ilan başlığı dışında pozisyon, adet, şart veya tablo içermemektedir.",
+    "summary_tr": "Belge metni sadece ilan başlığı ve bağlantıyı içerir; pozisyon, adet, şart veya kadro tablosu bulunmamaktadır.",
     "positions": []
   },
   "1845": {
@@ -15758,13 +15758,13 @@
     "text_sha256": "5ca89e946392dd4eb2325f47f3b8cfe746d1461b4d45a2f33fe01c0eb92c6a9b",
     "source_type": "local_pdf",
     "pdf_local_path": "data/documents/sbb_1845.pdf",
-    "extracted_at": "2026-12-16T02:30:39.759887+00:00",
+    "extracted_at": "2026-12-16T17:27:23.480985+00:00",
     "fetch_note": "local_pdf:150c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
-    "summary_tr": "Tarım ve Orman Bakanlığı Doğa Koruma ve Millî Parklar Genel Müdürlüğü'ne bağlı sözleşmeli personel alım ilanı mevcuttur. Belge metninde pozisyon, adet, eğitim, bölüm, puan türü, yaş, cinsiyet ve sertifika gibi detaylı alım şartları yer almamaktadır.",
+    "summary_tr": "Tarım ve Orman Bakanlığı Doğa Koruma ve Millî Parklar Genel Müdürlüğü'ne bağlı sözleşmeli personel alım ilanıdır. Belge metninde pozisyon, adet, eğitim, bölüm, puan türü, yaş, cinsiyet, sertifika veya KPSS barajı gibi herhangi bir kadro satırı yer almamaktadır.",
     "positions": []
   },
   "1841": {
@@ -22897,13 +22897,13 @@
     "text_sha256": "be4e2850562a14e85384283fd4e7f1412a439be67939c13118f9367ddd4663cd",
     "source_type": "db_raw_content",
     "pdf_local_path": "data/documents/sbb_2026.pdf",
-    "extracted_at": "2026-12-16T02:26:45.652373+00:00",
+    "extracted_at": "2026-12-16T17:23:01.787923+00:00",
     "fetch_note": "db_raw:272c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
-    "summary_tr": "İpekyolu Kalkınma Ajansı personel alım ilanı 20.01.2027'de başvuru son tarihi 20.01.2027 18:00 olarak belirtilmiştir. Belge metninde pozisyon, adet, eğitim, bölüm, KPSS türü, puan barajı, sertifika, yaş, cinsiyet ve özel şartlar gibi kadro detayları yer almamaktadır.",
+    "summary_tr": "İpekyolu Kalkınma Ajansı personel alım ilanı 20.01.2027'de başvuru son tarihi 20.01.2027 18:00 olarak belirtilmiştir. Belge metninde pozisyon, adet, eğitim, bölüm, puan türü, yaş, cinsiyet ve sertifika gibi kadro detayları yer almamaktadır.",
     "positions": []
   },
   "2024": {
@@ -22912,13 +22912,13 @@
     "text_sha256": "81589a90a23229063b4827996815540b94526d0a46206988b99a9a9918931425",
     "source_type": "local_pdf",
     "pdf_local_path": "data/documents/sbb_2024.pdf",
-    "extracted_at": "2026-12-16T02:26:32.957200+00:00",
+    "extracted_at": "2026-12-16T17:23:03.409957+00:00",
     "fetch_note": "local_pdf:958c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
-    "summary_tr": "Cumhurbaşkanlığı Siber Güvenlik Başkanlığı'na yönelik 4/B sözleşmeli personel alım ilanıdır. Belge metninde pozisyon, adet, şart veya tablo bilgisi bulunmamaktadır.",
+    "summary_tr": "Belge 10 sayfa olup, her sayfada yalnızca tarih, sayfa numarası ve 'Çeştili İlanlar' başlığı bulunmaktadır. İçerikte hiçbir alım kadrosu, pozisyon, şart veya ilan metni yer almamaktadır.",
     "positions": []
   },
   "2027": {
@@ -24503,13 +24503,13 @@
     "text_sha256": "b1da15073f354eadcc5262aeb6b6970520d1e70e614edc50a43fe77600e72023",
     "source_type": "ilan_gov_tr_api",
     "pdf_local_path": null,
-    "extracted_at": "2026-12-16T02:26:34.607432+00:00",
+    "extracted_at": "2026-12-16T17:23:05.002444+00:00",
     "fetch_note": "igt_api:418c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
-    "summary_tr": "İçişleri Bakanlığı 4/B sözleşmeli personel alım ilanının başvuru süresi 18 Aralık 2026 saat 16.00'ye kadar uzatılmıştır.",
+    "summary_tr": "İçişleri Bakanlığı 4/B sözleşmeli personel alım ilanının başvuru süresi 18 Aralık 2026 saat 16.00'e kadar uzatılmıştır.",
     "positions": []
   },
   "2017": {
@@ -25770,13 +25770,13 @@
     "text_sha256": "d101384d1e376bfb65ce4c75f7b85c71a4b16a6867cdbacae1fb5cdfedd0316b",
     "source_type": "db_raw_content",
     "pdf_local_path": "data/documents/sbb_1993.pdf",
-    "extracted_at": "2026-12-16T02:27:10.722168+00:00",
+    "extracted_at": "2026-12-16T17:23:50.159105+00:00",
     "fetch_note": "db_raw:252c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
-    "summary_tr": "Dicle Üniversitesi Rektörlüğü ilan metni sadece başlık ve bağlantı içermektedir; herhangi bir kadro, pozisyon, adet, eğitim seviyesi, bölüm, puan türü veya başvuru şartı bulunmamaktadır.",
+    "summary_tr": "Dicle Üniversitesi Rektörlüğü'ne ait ilan metni, Resmi Gazete Yayım Tarihi 15.12.2026 olarak belirtilmiştir. Ancak ilan metni kısmında sadece 'Dicle Üniversitesi Rektörlüğünden' ibaresi yer almakta olup, herhangi bir alım kadrosu, pozisyon, unvan, adet, eğitim düzeyi, bölüm, KPSS puanı, yaş sınırı veya sertifika şartı bulunmamaktadır.",
     "positions": []
   },
   "1997": {
@@ -27769,13 +27769,13 @@
     "text_sha256": "45457d68768097e5bc8d1dc7b758a2e7346ddaecb527cfcf64b9ce753dd5c0b2",
     "source_type": "db_raw_content",
     "pdf_local_path": null,
-    "extracted_at": "2026-12-16T02:26:16.143166+00:00",
+    "extracted_at": "2026-12-16T17:22:39.241055+00:00",
     "fetch_note": "db_raw:424c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
-    "summary_tr": "Hacettepe Üniversitesi Rektörlüğü tarafından sözleşmeli bilişim personeli alım ilanı yayınlanmıştır. Detaylı pozisyon, adet ve başvuru şartları belge metni içinde yer almamaktadır.",
+    "summary_tr": "Hacettepe Üniversitesi Rektörlüğü tarafından sözleşmeli bilişim personeli alım ilanı yayınlanmıştır. Detaylı pozisyon, adet ve başvuru şartları metinde yer almamaktadır.",
     "positions": []
   },
   "2048": {
@@ -27784,13 +27784,13 @@
     "text_sha256": "0d2bc2520fdc25aee792c7322ebbf47f64259477ca48b83ecab8acc5c8c7f5d7",
     "source_type": "db_raw_content",
     "pdf_local_path": null,
-    "extracted_at": "2026-12-16T02:26:16.368860+00:00",
+    "extracted_at": "2026-12-16T17:23:43.321110+00:00",
     "fetch_note": "db_raw:369c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
-    "summary_tr": "Mardin Artuklu Üniversitesi Rektörlüğü'ne bağlı Kariyer Kapısı üzerinden 4B sözleşmeli personel alımı ilanı yayınlanmıştır. Belge metninde pozisyon, adet, eğitim, bölüm, puan türü, yaş, sertifika gibi detaylı kadro satırları yer almamaktadır.",
+    "summary_tr": "Mardin Artuklu Üniversitesi Rektörlüğü'ne bağlı 4B sözleşmeli personel alım ilanı. Belge metninde kurum, başlık, açıklama, kategori, bağlantı ve portal bilgileri yer almakta; pozisyon, adet, eğitim, bölüm, puan türü, yaş, sertifika gibi kadro detayları bulunmamaktadır.",
     "positions": []
   },
   "2041": {
@@ -28401,6 +28401,798 @@
         "special_notes": [
           "e-Devlet/UBYS üzerinden elektronik başvuru",
           "Fiziki dosya ve USB teslimi zorunlu"
+        ]
+      }
+    ]
+  },
+  "2063": {
+    "version": "4.0",
+    "job_id": 2063,
+    "text_sha256": "111542cf794e850859b49d6276f467a5e2efb6102a644edfff8e7965f804dcb5",
+    "source_type": "ilan_gov_tr_api",
+    "pdf_local_path": null,
+    "extracted_at": "2026-12-16T17:20:25.429784+00:00",
+    "fetch_note": "igt_api:4349c",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "pdf_verified": true,
+    "is_academic_doc": true,
+    "is_non_recruitment_doc": false,
+    "summary_tr": "Türkiye Uluslararası İslam, Bilim ve Teknoloji Üniversitesi Rektörlüğü, Rektörlük Ortak Dersler Bölümü Ortak Dersler Anabilim Dalı için 1 adet Öğr. Gör. (Ders Veren) kadrosu açmıştır. Başvuru tarihleri 16 Aralık 2026 - 30 Aralık 2026 arasında olup, ALES SAY puan türünden en az 70 puan ve tezli yüksek lisans mezuniyeti gerekmektedir.",
+    "positions": [
+      {
+        "sira": 1,
+        "unvan": "Öğr. Gör. (Ders Veren)",
+        "adet": 1,
+        "education_level": "yukseklisans",
+        "accepts_any_department": false,
+        "departments": [
+          "Bilgisayar Mühendisliği"
+        ],
+        "osym_codes": [
+          "4531"
+        ],
+        "score_type": "ALES",
+        "min_kpss": null,
+        "cert_codes": [],
+        "cert_notes": [
+          "Yükseköğretim Kurulu tarafından geçerliliği kabul edilen İngilizce dil sınavından en az 85 puana sahip olmak",
+          "Yükseköğretim Kurulu tarafından geçerliliği kabul edilen Arapça dil sınavından en az 70 puana sahip olmak"
+        ],
+        "yds_min_score": null,
+        "max_age": null,
+        "gender": null,
+        "special_notes": [
+          "Tezli Yüksek Lisans yapmış olmak",
+          "ALES'ten en az 70 puan almış olmak",
+          "657 sayılı Kanunun 48'inci maddesinde belirtilen şartları taşımak"
+        ]
+      }
+    ]
+  },
+  "2055": {
+    "version": "4.0",
+    "job_id": 2055,
+    "text_sha256": "613bb18e6f26029e23f0f5131510edc041379441aad2a61c2646e32909896379",
+    "source_type": "ilan_gov_tr_api",
+    "pdf_local_path": null,
+    "extracted_at": "2026-12-16T17:20:55.947544+00:00",
+    "fetch_note": "igt_api:9085c",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "pdf_verified": true,
+    "is_academic_doc": false,
+    "is_non_recruitment_doc": false,
+    "summary_tr": "TPAO Şırnak Bölge Müdürlüğü'ne 14 ön lisans mezunu personel alınacaktır. Başvurular 15.12.2026-21.12.2026 tarihleri arasında İŞKUR Şırnak İl/Şube Müdürlükleri ve www.iskur.gov.tr üzerinden yapılacaktır. Tüm adaylar KPSS P93 puan türünden ve en fazla 35 yaşında olmalıdır.",
+    "positions": [
+      {
+        "sira": 1,
+        "unvan": "Üretim Operatör Yardımcısı (Kod.200Ş)",
+        "adet": 8,
+        "education_level": "onlisans",
+        "accepts_any_department": false,
+        "departments": [
+          "Motor",
+          "Makine",
+          "Mekatronik",
+          "Sondajcılık",
+          "Sondaj Teknolojisi",
+          "Petrol Sondajı ve Üretimi",
+          "Proses/Rafineri Teknolojisi",
+          "Kimya/Kimya Teknolojisi",
+          "Rafineri ve Petrokimya Teknolojisi",
+          "Otomasyon",
+          "Metal İşleri",
+          "Elektrik",
+          "Elektrik Teknolojisi",
+          "Elektrik Makineleri Bakım ve Onarımı",
+          "Elektrik Makine Tamir ve Bakım",
+          "Endüstriyel Elektrik",
+          "Elektrik-Elektronik",
+          "Elektrik Enerjisi Üretim-İletim-Dağıtım",
+          "Gaz ve Tesisatı Teknolojisi",
+          "Doğalgaz ve Tesisatı Teknolojisi",
+          "Yapı Tesisat Teknolojisi"
+        ],
+        "osym_codes": [
+          "3319",
+          "3303",
+          "3279",
+          "3293",
+          "3307"
+        ],
+        "score_type": "P93",
+        "min_kpss": null,
+        "cert_codes": [
+          "6519"
+        ],
+        "cert_notes": [
+          "B sınıfı sürücü belgesine sahip olmak",
+          "Microsoft Office uygulamalarını iyi derecede kullanabilmek (Word, Excel, Outlook, vb.)"
+        ],
+        "yds_min_score": null,
+        "max_age": 35,
+        "gender": null,
+        "special_notes": [
+          "Seyahat engeli ve arazi çalışmasına mani hali bulunmamak",
+          "Erkek adaylar için askerlik ile ilişki bulunmamak",
+          "Sözlü sınav tarihi www.tpao.gov.tr üzerinden duyurulacak",
+          "İŞKUR tarafından bildirilen nihai listelerde yer alan adaylara evrak teslimi telefon/e-mail yoluyla yapılacaktır"
+        ]
+      },
+      {
+        "sira": 2,
+        "unvan": "Ambarcı (Kod.202Ş)",
+        "adet": 1,
+        "education_level": "onlisans",
+        "accepts_any_department": false,
+        "departments": [
+          "Makine",
+          "Motor",
+          "İş Makineleri",
+          "Makine Metep",
+          "Makine Teknisyenliği",
+          "Makine Yağları ve Yağlama Teknolojisi",
+          "Talaşlı Üretim",
+          "Talaşsız Şekillendirme",
+          "Termik Santral Makineleri",
+          "Tesviye",
+          "Motor Otomotiv",
+          "Oto Elektrik-Elektronik",
+          "Oto Elektrik ve Elektroniği",
+          "Oto Motor Teknolojileri",
+          "Otobüs Tamir ve Bakım",
+          "Otomotiv",
+          "Otomotiv Endüstrisi",
+          "Otomotiv Metep",
+          "Otomotiv Satış Sonrası Hizmet",
+          "Otomotiv Tasarım ve İmalat",
+          "İşletme",
+          "İşletmecilik",
+          "İşletme Yönetimi",
+          "Genel İşletme"
+        ],
+        "osym_codes": [
+          "3319",
+          "3293",
+          "3225"
+        ],
+        "score_type": "P93",
+        "min_kpss": null,
+        "cert_codes": [
+          "6519"
+        ],
+        "cert_notes": [
+          "B sınıfı sürücü belgesine sahip olmak",
+          "Microsoft Office uygulamalarını iyi derecede kullanabilmek (Word, Excel, Outlook, vb.)"
+        ],
+        "yds_min_score": null,
+        "max_age": 35,
+        "gender": null,
+        "special_notes": [
+          "Seyahat engeli ve arazi çalışmasına mani hali bulunmamak",
+          "Erkek adaylar için askerlik ile ilişki bulunmamak",
+          "Sözlü sınav tarihi www.tpao.gov.tr üzerinden duyurulacak",
+          "İŞKUR tarafından bildirilen nihai listelerde yer alan adaylara evrak teslimi telefon/e-mail yoluyla yapılacaktır"
+        ]
+      },
+      {
+        "sira": 3,
+        "unvan": "Harita Teknisyeni-B (Kod.204Ş)",
+        "adet": 2,
+        "education_level": "onlisans",
+        "accepts_any_department": false,
+        "departments": [
+          "Harita ve Kadastro",
+          "Harita Kadastro",
+          "Harita",
+          "Harita Teknikerliği",
+          "Harita ve Maden Ölçme"
+        ],
+        "osym_codes": [
+          "3327"
+        ],
+        "score_type": "P93",
+        "min_kpss": null,
+        "cert_codes": [
+          "6519"
+        ],
+        "cert_notes": [
+          "B sınıfı sürücü belgesine sahip olmak",
+          "Microsoft Office uygulamalarını iyi derecede kullanabilmek (Word, Excel, Outlook, vb.)"
+        ],
+        "yds_min_score": null,
+        "max_age": 35,
+        "gender": null,
+        "special_notes": [
+          "Seyahat engeli ve arazi çalışmasına mani hali bulunmamak",
+          "Erkek adaylar için askerlik ile ilişki bulunmamak",
+          "Sözlü sınav tarihi www.tpao.gov.tr üzerinden duyurulacak",
+          "İŞKUR tarafından bildirilen nihai listelerde yer alan adaylara evrak teslimi telefon/e-mail yoluyla yapılacaktır"
+        ]
+      },
+      {
+        "sira": 4,
+        "unvan": "Servis Görevlisi-B (Kod.206Ş)",
+        "adet": 1,
+        "education_level": "onlisans",
+        "accepts_any_department": false,
+        "departments": [
+          "Makine",
+          "Motor",
+          "İş Makineleri",
+          "Makine Metep",
+          "Makine Teknisyenliği",
+          "Makine Yağları ve Yağlama Teknolojisi",
+          "Talaşlı Üretim",
+          "Talaşsız Şekillendirme",
+          "Termik Santral Makineleri",
+          "Tesviye",
+          "Motor Otomotiv",
+          "Oto Elektrik-Elektronik",
+          "Oto Elektrik ve Elektroniği",
+          "Oto Motor Teknolojileri",
+          "Otobüs Tamir ve Bakım",
+          "Otomotiv",
+          "Otomotiv Endüstrisi",
+          "Otomotiv Metep",
+          "Otomotiv Satış Sonrası Hizmet",
+          "Otomotiv Tasarım ve İmalat",
+          "Elektrik",
+          "Elektrik Teknolojisi",
+          "Elektrik Makineleri Bakım ve Onarımı",
+          "Elektrik Makine Tamir ve Bakım",
+          "Endüstriyel Elektrik",
+          "Elektrik Enerjisi Üretim-İletim-Dağıtım",
+          "Elektronik Teknolojisi",
+          "Deniz Elektroniği",
+          "Elektrik ve Elektronik Teknolojisi",
+          "Elektrik-Elektronik",
+          "Elektrik-Elektronik Teknikerliği",
+          "Elektronik",
+          "Elektronik Yüksek Teknisyenliği",
+          "Endüstriyel Elektronik",
+          "Endüstriyel Elektronik Teknikerliği",
+          "Endüstriyel Elektronik Teknolojisi",
+          "Metalurji",
+          "Metalografi ve Malzeme Muayenesi",
+          "Metal İşleri",
+          "Metalurji ve Malzeme"
+        ],
+        "osym_codes": [
+          "3319",
+          "3293",
+          "3323"
+        ],
+        "score_type": "P93",
+        "min_kpss": null,
+        "cert_codes": [
+          "6519"
+        ],
+        "cert_notes": [
+          "B sınıfı sürücü belgesine sahip olmak",
+          "Microsoft Office uygulamalarını iyi derecede kullanabilmek (Word, Excel, Outlook, vb.)"
+        ],
+        "yds_min_score": null,
+        "max_age": 35,
+        "gender": null,
+        "special_notes": [
+          "Seyahat engeli ve arazi çalışmasına mani hali bulunmamak",
+          "Erkek adaylar için askerlik ile ilişki bulunmamak",
+          "Sözlü sınav tarihi www.tpao.gov.tr üzerinden duyurulacak",
+          "İŞKUR tarafından bildirilen nihai listelerde yer alan adaylara evrak teslimi telefon/e-mail yoluyla yapılacaktır"
+        ]
+      },
+      {
+        "sira": 5,
+        "unvan": "İnşaat Teknisyeni-B (Kod.207Ş)",
+        "adet": 1,
+        "education_level": "onlisans",
+        "accepts_any_department": false,
+        "departments": [
+          "İnşaat Teknolojisi",
+          "Altyapı",
+          "İnşaat",
+          "İnşaat Teknikerliği",
+          "Yapı Tesisat Teknolojisi",
+          "Yapı Donatım Teknolojisi",
+          "Yapı Donatımı Teknolojisi",
+          "Yapı",
+          "Sıhhi Tesisat",
+          "Tesisat Teknolojisi",
+          "İnşaat Yapı",
+          "Yapı İnşaat"
+        ],
+        "osym_codes": [
+          "3331"
+        ],
+        "score_type": "P93",
+        "min_kpss": null,
+        "cert_codes": [
+          "6519"
+        ],
+        "cert_notes": [
+          "B sınıfı sürücü belgesine sahip olmak",
+          "Microsoft Office uygulamalarını iyi derecede kullanabilmek (Word, Excel, Outlook, vb.)"
+        ],
+        "yds_min_score": null,
+        "max_age": 35,
+        "gender": null,
+        "special_notes": [
+          "Seyahat engeli ve arazi çalışmasına mani hali bulunmamak",
+          "Erkek adaylar için askerlik ile ilişki bulunmamak",
+          "Sözlü sınav tarihi www.tpao.gov.tr üzerinden duyurulacak",
+          "İŞKUR tarafından bildirilen nihai listelerde yer alan adaylara evrak teslimi telefon/e-mail yoluyla yapılacaktır"
+        ]
+      },
+      {
+        "sira": 6,
+        "unvan": "Sistem Destekçisi (Bilgi/İletişim Sistemleri) (Kod.212Ş)",
+        "adet": 1,
+        "education_level": "onlisans",
+        "accepts_any_department": false,
+        "departments": [
+          "Bilgisayar Teknolojisi",
+          "Bilişim Sistemleri ve Teknolojileri",
+          "Bilgisayar Donanımı",
+          "Bilgisayar Teknolojileri",
+          "Bilgisayar Teknolojileri ve Bilişim Sistemleri",
+          "Bilgisayar Teknolojileri ve Yönetimi",
+          "Bilgisayar ve Enformasyon Sistemleri",
+          "Bilgisayar Teknolojisi ve Programlama",
+          "Bilgisayar Programcılığı",
+          "Elektronik Haberleşme Teknolojisi",
+          "Elektronik Haberleşme",
+          "Elektronik Haberleşme Teknikerliği",
+          "Endüstriyel Haberleşme",
+          "Haberleşme",
+          "Haberleşme Teknolojisi",
+          "Telekomünikasyon",
+          "Elektronik ve Haberleşme",
+          "Elektronik ve Haberleşme Teknolojisi",
+          "Elektronik Teknolojisi",
+          "Deniz Elektroniği",
+          "Elektrik ve Elektronik Teknolojisi",
+          "Elektrik-Elektronik",
+          "Elektrik-Elektronik Teknikerliği",
+          "Elektronik",
+          "Elektronik Yüksek Teknisyenliği",
+          "Endüstriyel Elektronik",
+          "Endüstriyel Elektronik Teknikerliği",
+          "Endüstriyel Elektronik Teknolojisi",
+          "Gemi Elektroniği"
+        ],
+        "osym_codes": [
+          "3249",
+          "3293",
+          "3297"
+        ],
+        "score_type": "P93",
+        "min_kpss": null,
+        "cert_codes": [
+          "6519"
+        ],
+        "cert_notes": [
+          "Bilgisayar Programcılığı ve Elektronik Haberleşme Teknolojisi Bölümü mezunu olmak",
+          "B sınıfı sürücü belgesine sahip olmak",
+          "Microsoft Office uygulamalarını iyi derecede kullanabilmek (Word, Excel, Outlook, vb.)"
+        ],
+        "yds_min_score": null,
+        "max_age": 35,
+        "gender": null,
+        "special_notes": [
+          "Seyahat engeli ve arazi çalışmasına mani hali bulunmamak",
+          "Erkek adaylar için askerlik ile ilişki bulunmamak",
+          "Sözlü sınav tarihi www.tpao.gov.tr üzerinden duyurulacak",
+          "İŞKUR tarafından bildirilen nihai listelerde yer alan adaylara evrak teslimi telefon/e-mail yoluyla yapılacaktır"
+        ]
+      }
+    ]
+  },
+  "2054": {
+    "version": "4.0",
+    "job_id": 2054,
+    "text_sha256": "085bd0c36eac25aebb71457a6932c0c11b119e17d6e6f9440c49913a9c7a6356",
+    "source_type": "ilan_gov_tr_api",
+    "pdf_local_path": null,
+    "extracted_at": "2026-12-16T17:21:03.270347+00:00",
+    "fetch_note": "igt_api:3524c",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "pdf_verified": true,
+    "is_academic_doc": false,
+    "is_non_recruitment_doc": false,
+    "summary_tr": "TPAO Batman Bölge Müdürlüğü Diyarbakır Üretim Sahası'na 5 Ön Lisans mezun alım yapılacaktır. KPSS P93 puan türü ile Motor, Makine, Elektrik vb. 18 farklı Ön Lisans programından mezunlar başvurabilir. 35 yaş sınırı, B sınıfı sürücü belgesi ve Microsoft Office bilimi istenmektedir.",
+    "positions": [
+      {
+        "sira": 1,
+        "unvan": "Üretim Operatör Yardımcısı",
+        "adet": 5,
+        "education_level": "onlisans",
+        "accepts_any_department": false,
+        "departments": [
+          "Motor",
+          "Makine",
+          "Mekatronik",
+          "Sondajcılık",
+          "Sondaj Teknolojisi",
+          "Petrol Sondajı ve Üretimi",
+          "Proses/Rafineri Teknolojisi",
+          "Kimya/Kimya Teknolojisi",
+          "Rafineri ve Petrokimya Teknolojisi",
+          "Otomasyon",
+          "Metal İşleri",
+          "Elektrik",
+          "Elektrik Teknolojisi",
+          "Elektrik Makineleri Bakım ve Onarımı",
+          "Elektrik Makine Tamir ve Bakım",
+          "Endüstriyel Elektrik",
+          "Elektrik-Elektronik",
+          "Elektrik Enerjisi Üretim-İletim-Dağıtım",
+          "Gaz ve Tesisatı Teknolojisi",
+          "Doğalgaz ve Tesisatı Teknolojisi",
+          "Yapı Tesisat Teknolojisi"
+        ],
+        "osym_codes": [
+          "3319",
+          "3303",
+          "3279",
+          "3293",
+          "3307"
+        ],
+        "score_type": "P93",
+        "min_kpss": null,
+        "cert_codes": [
+          "6519"
+        ],
+        "cert_notes": [
+          "B sınıfı sürücü belgesine sahip olmak",
+          "Microsoft Office uygulamalarını iyi derecede kullanabilmek (Word, Excel, Outlook, vb.)"
+        ],
+        "yds_min_score": null,
+        "max_age": 35,
+        "gender": null,
+        "special_notes": [
+          "Seyahat engeli ve arazi çalışmasına mani hali bulunmamak",
+          "Erkek adaylar için askerlik ile ilişki bulunmamak",
+          "İŞKUR'da ilan edilen işgücü talebinde belirtilen son başvuru tarihi itibariyle adayların belirtilen okul bölüm/pragramlarından mezun olmaları gerekmektedir",
+          "İŞKUR tarafından bildirilen nihai listelerde yer alan adaylara evrak teslimi telefon/e-mail yoluyla, sözlü sınav tarihi ise www.tpao.gov.tr internet adresinden duyurulacak olup ayrıca tebligat yapılmayacaktır",
+          "Mülakat Tarihi adaylara bilahare bildirilecektir",
+          "Başvurular Diyarbakır İli Düzeyinde yapılacaktır"
+        ]
+      }
+    ]
+  },
+  "2053": {
+    "version": "4.0",
+    "job_id": 2053,
+    "text_sha256": "97d0d6d5473872bbd5192a35e361c3f98a7702eedc488c7b9a4ae3b0431edb75",
+    "source_type": "ilan_gov_tr_api",
+    "pdf_local_path": null,
+    "extracted_at": "2026-12-16T17:21:14.119537+00:00",
+    "fetch_note": "igt_api:5076c",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "pdf_verified": true,
+    "is_academic_doc": false,
+    "is_non_recruitment_doc": false,
+    "summary_tr": "TPAO Batman Bölge Müdürlüğü'ne 3 ön lisans mezunu personel alınacaktır. Harita Teknisyeni, İK Servis Görevlisi ve Muhasebe Servis Görevlisi pozisyonları için KPSS P93 puan türü ve 35 yaş sınırı geçerlidir.",
+    "positions": [
+      {
+        "sira": 1,
+        "unvan": "Harita Teknisyeni-B (Kod.204B)",
+        "adet": 1,
+        "education_level": "onlisans",
+        "accepts_any_department": false,
+        "departments": [
+          "Harita ve Kadastro",
+          "Harita Kadastro",
+          "Harita",
+          "Harita Teknikerliği",
+          "Harita ve Maden Ölçme Ön Lisans (MYO)"
+        ],
+        "osym_codes": [
+          "3327"
+        ],
+        "score_type": "P93",
+        "min_kpss": null,
+        "cert_codes": [
+          "6519"
+        ],
+        "cert_notes": [
+          "B sınıfı sürücü belgesine sahip olmak",
+          "Microsoft Office uygulamalarını iyi derecede kullanabilmek (Word, Excel, Outlook, vb.)"
+        ],
+        "yds_min_score": null,
+        "max_age": 35,
+        "gender": null,
+        "special_notes": [
+          "Harita Teknisyenliği alanında en az 2 Yıl meslek deneyim sahibi olmak ve bu deneyimi belgelendirmek",
+          "Seyahat engeli ve arazi çalışmasına mani hali bulunmamak",
+          "Erkek adaylar için askerlik ile ilişiği bulunmamak",
+          "Sözlü sınav tarihi www.tpao.gov.tr üzerinden duyurulacaktır"
+        ]
+      },
+      {
+        "sira": 2,
+        "unvan": "İK Servis Görevlisi-B (Kod.216B)",
+        "adet": 1,
+        "education_level": "onlisans",
+        "accepts_any_department": false,
+        "departments": [
+          "Büro Yönetimi ve Yönetici Asistanlığı",
+          "Büro Hizmetleri ve Sekreterlik",
+          "Büro Hizmetleri ve Yönetici Asistanlığı",
+          "Büro Yönetimi",
+          "Büro Yönetimi ve Sekreterlik",
+          "Ofis Teknolojileri ve Yönetimi",
+          "Sekreterlik",
+          "Yönetici Asistanlığı ve Ofis Yönetimi",
+          "İnsan Kaynakları Yönetimi",
+          "İnsan Kaynakları",
+          "Personel Yönetimi",
+          "İşletme",
+          "İşletmecilik",
+          "İşletme Yönetimi",
+          "Genel İşletme",
+          "Endüstriyel Yönetim",
+          "Girişimcilik ve Proje Yönetim",
+          "Girişimcilik ve Proje Yönetim Asistanlığı",
+          "İş İdaresi",
+          "Sevk ve İdare",
+          "Ticaret ve Yönetim",
+          "Yöneticilik",
+          "Yönetim",
+          "Yönetim Bilimleri Ön Lisans (MYO)"
+        ],
+        "osym_codes": [
+          "3179",
+          "3191",
+          "3225"
+        ],
+        "score_type": "P93",
+        "min_kpss": null,
+        "cert_codes": [
+          "6519"
+        ],
+        "cert_notes": [
+          "B sınıfı sürücü belgesine sahip olmak",
+          "Microsoft Office uygulamalarını iyi derecede kullanabilmek (Word, Excel, Outlook, vb.)"
+        ],
+        "yds_min_score": null,
+        "max_age": 35,
+        "gender": null,
+        "special_notes": [
+          "Seyahat engeli ve arazi çalışmasına mani hali bulunmamak",
+          "Erkek adaylar için askerlik ile ilişiği bulunmamak",
+          "Sözlü sınav tarihi www.tpao.gov.tr üzerinden duyurulacaktır"
+        ]
+      },
+      {
+        "sira": 3,
+        "unvan": "Muhasebe Servis Görevlisi-B (Kod.217B)",
+        "adet": 1,
+        "education_level": "onlisans",
+        "accepts_any_department": false,
+        "departments": [
+          "Muhasebe ve Vergi Uygulamaları",
+          "Bilgisayar Destekli Muhasebe",
+          "Bilgisayarlı Muhasebe",
+          "Bilgisayarlı Muhasebe ve Vergi Uygulamaları",
+          "İşletme Muhasebe",
+          "Muhasebe",
+          "Muhasebe ve Finans",
+          "Muhasebe ve Finansman",
+          "Muhasebe ve Uygulamaları Ön Lisans (MYO)"
+        ],
+        "osym_codes": [
+          "3173",
+          "3249",
+          "3225"
+        ],
+        "score_type": "P93",
+        "min_kpss": null,
+        "cert_codes": [
+          "6519"
+        ],
+        "cert_notes": [
+          "B sınıfı sürücü belgesine sahip olmak",
+          "Microsoft Office uygulamalarını iyi derecede kullanabilmek (Word, Excel, Outlook, vb.)"
+        ],
+        "yds_min_score": null,
+        "max_age": 35,
+        "gender": null,
+        "special_notes": [
+          "Seyahat engeli ve arazi çalışmasına mani hali bulunmamak",
+          "Erkek adaylar için askerlik ile ilişiği bulunmamak",
+          "Sözlü sınav tarihi www.tpao.gov.tr üzerinden duyurulacaktır"
+        ]
+      }
+    ]
+  },
+  "2065": {
+    "version": "4.0",
+    "job_id": 2065,
+    "text_sha256": "e0864c9222627da41eb5260846af98cbcc559641fc79189aa82029a5fbf0c9cd",
+    "source_type": "db_raw_content",
+    "pdf_local_path": null,
+    "extracted_at": "2026-12-16T17:21:22.892593+00:00",
+    "fetch_note": "db_raw:392c",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "pdf_verified": true,
+    "is_academic_doc": false,
+    "is_non_recruitment_doc": false,
+    "summary_tr": "Kuzey Anadolu Kalkınma Ajansı tarafından 4 uzman personel alımı ilan edilmiştir.",
+    "positions": [
+      {
+        "sira": 1,
+        "unvan": "Uzman Personel",
+        "adet": 4,
+        "education_level": "lisans",
+        "accepts_any_department": true,
+        "departments": [],
+        "osym_codes": [
+          "4001"
+        ],
+        "score_type": "P3",
+        "min_kpss": null,
+        "cert_codes": [],
+        "cert_notes": [],
+        "yds_min_score": null,
+        "max_age": null,
+        "gender": null,
+        "special_notes": []
+      }
+    ]
+  },
+  "2051": {
+    "version": "4.0",
+    "job_id": 2051,
+    "text_sha256": "a112a80ae2f5cc06982da7802d54c61628b4aa0cd4d75dd05404f2edeeee73cf",
+    "source_type": "ilan_gov_tr_api",
+    "pdf_local_path": null,
+    "extracted_at": "2026-12-16T17:21:34.641603+00:00",
+    "fetch_note": "igt_api:38851c",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "pdf_verified": true,
+    "is_academic_doc": false,
+    "is_non_recruitment_doc": false,
+    "summary_tr": "TPAO Merkez ve Taşra teşkilatlarına toplam 118 lisans mezunu personel alımı yapılacaktır. Başvurular 15.12.2026-21.12.2026 tarihleri arasında İŞKUR üzerinden yapılacak ve KPSS P3 puan türü baz alınacaktır.",
+    "positions": [
+      {
+        "sira": 1,
+        "unvan": "Petrol ve Doğal Gaz Mühendisi",
+        "adet": 40,
+        "education_level": "lisans",
+        "accepts_any_department": false,
+        "departments": [
+          "Petrol ve Doğal Gaz Mühendisliği"
+        ],
+        "osym_codes": [],
+        "score_type": "P3",
+        "min_kpss": null,
+        "cert_codes": [
+          "6519"
+        ],
+        "cert_notes": [
+          "B sınıfı sürücü belgesi tercih sebebidir"
+        ],
+        "yds_min_score": null,
+        "max_age": 35,
+        "gender": null,
+        "special_notes": [
+          "Seyahat engeli ve arazi çalışmasına engel bulunmamak",
+          "Erkek adaylar için askerlik ile ilişki bulunmamak"
+        ]
+      },
+      {
+        "sira": 2,
+        "unvan": "Jeoloji Mühendisi",
+        "adet": 16,
+        "education_level": "lisans",
+        "accepts_any_department": false,
+        "departments": [
+          "Jeoloji Mühendisliği"
+        ],
+        "osym_codes": [
+          "4587"
+        ],
+        "score_type": "P3",
+        "min_kpss": null,
+        "cert_codes": [
+          "6519"
+        ],
+        "cert_notes": [
+          "B sınıfı sürücü belgesi tercih sebebidir"
+        ],
+        "yds_min_score": null,
+        "max_age": 35,
+        "gender": null,
+        "special_notes": [
+          "Seyahat engeli ve arazi çalışmasına engel bulunmamak",
+          "Erkek adaylar için askerlik ile ilişki bulunmamak"
+        ]
+      },
+      {
+        "sira": 3,
+        "unvan": "Jeofizik Mühendisi",
+        "adet": 7,
+        "education_level": "lisans",
+        "accepts_any_department": false,
+        "departments": [
+          "Jeofizik Mühendisliği"
+        ],
+        "osym_codes": [
+          "4587",
+          "4655"
+        ],
+        "score_type": "P3",
+        "min_kpss": null,
+        "cert_codes": [
+          "6519"
+        ],
+        "cert_notes": [
+          "B sınıfı sürücü belgesi tercih sebebidir"
+        ],
+        "yds_min_score": null,
+        "max_age": 35,
+        "gender": null,
+        "special_notes": [
+          "Sıra 11'de en az 3 yıl mesleki deneyim ve sismik deneyim aranmaktadır",
+          "Seyahat engeli ve arazi çalışmasına engel bulunmamak"
+        ]
+      },
+      {
+        "sira": 4,
+        "unvan": "Makine Mühendisi",
+        "adet": 5,
+        "education_level": "lisans",
+        "accepts_any_department": false,
+        "departments": [
+          "Makine Mühendisliği"
+        ],
+        "osym_codes": [
+          "4639"
+        ],
+        "score_type": "P3",
+        "min_kpss": null,
+        "cert_codes": [
+          "6519"
+        ],
+        "cert_notes": [
+          "B sınıfı sürücü belgesi tercih sebebidir"
+        ],
+        "yds_min_score": null,
+        "max_age": 35,
+        "gender": null,
+        "special_notes": [
+          "Seyahat engeli ve arazi çalışmasına engel bulunmamak",
+          "Erkek adaylar için askerlik ile ilişki bulunmamak"
+        ]
+      },
+      {
+        "sira": 5,
+        "unvan": "Elektrik/Elektrik-Elektronik Mühendisi",
+        "adet": 2,
+        "education_level": "lisans",
+        "accepts_any_department": false,
+        "departments": [
+          "Elektrik-Elektronik Mühendisliği",
+          "Elektrik Mühendisliği"
+        ],
+        "osym_codes": [
+          "4611"
+        ],
+        "score_type": "P3",
+        "min_kpss": null,
+        "cert_codes": [
+          "6519"
+        ],
+        "cert_notes": [
+          "B sınıfı sürücü belgesi tercih sebebidir"
+        ],
+        "yds_min_score": null,
+        "max_age": 35,
+        "gender": null,
+        "special_notes": [
+          "Seyahat engeli ve arazi çalışmasına engel bulunmamak",
+          "Erkek adaylar için askerlik ile ilişki bulunmamak"
         ]
       }
     ]

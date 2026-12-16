@@ -3,22 +3,22 @@
     "portal_name": "Kamu Personel Rehberi",
     "tagline": "Türkiye Cumhuriyeti Resmi Kamu Personel Alım İlanları Portalı",
     "domain": "kamupersonelrehberiniz.me",
-    "generated_at": "2026-12-16T02:34:46.658722+00:00",
-    "total_active_jobs": 146,
-    "total_listed_jobs": 215,
-    "total_quotas": 647,
-    "total_listed_quotas": 2150,
-    "active_visitors": 5369,
+    "generated_at": "2026-12-16T17:31:44.134623+00:00",
+    "total_active_jobs": 151,
+    "total_listed_jobs": 220,
+    "total_quotas": 663,
+    "total_listed_quotas": 2166,
+    "active_visitors": 9779,
     "telegram_channel": "https://t.me/kamupersonelrehberi",
     "instagram_account": "https://instagram.com/kamupersonelrehberi",
     "categories": [
       {
         "name": "Akademik Kadrolar",
-        "count": 100
+        "count": 103
       },
       {
         "name": "Sözleşmeli Personel",
-        "count": 44
+        "count": 45
       },
       {
         "name": "Belediye Başkanlıkları",
@@ -30,7 +30,7 @@
       },
       {
         "name": "Kamu Personeli / Diğer",
-        "count": 15
+        "count": 16
       },
       {
         "name": "Bilişim & Teknik Kadrolar",
@@ -62,13 +62,8 @@
         "sort_key": 20270105
       },
       {
-        "name": "31 Aralık",
-        "count": 2,
-        "sort_key": 20261231
-      },
-      {
         "name": "30 Aralık",
-        "count": 4,
+        "count": 10,
         "sort_key": 20261230
       },
       {
@@ -103,7 +98,7 @@
       },
       {
         "name": "23 Aralık",
-        "count": 11,
+        "count": 12,
         "sort_key": 20261223
       },
       {
@@ -1703,6 +1698,712 @@
   },
   "jobs": [
     {
+      "id": 2065,
+      "institution": "KUZEY ANADOLU KALKINMA AJANSI",
+      "title": "KUZEY ANADOLU KALKINMA AJANSI - KUZEY ANADOLU KALKINMA AJANSI - 4 UZMAN PERSONEL ALIMI",
+      "position": "KUZEY ANADOLU KALKINMA AJANSI - 4 UZMAN PERSONEL ALIMI",
+      "total_positions": 4,
+      "is_exact_quota": true,
+      "quota_display": "4 Kişi",
+      "category": "Sözleşmeli Personel",
+      "category_slug": "sozlesmeli",
+      "category_icon": "📑",
+      "date_interval": "23 Aralık 2026 - 07 Ocak 2027",
+      "pub_date_group": "23 Aralık",
+      "sort_key": 20261223,
+      "created_at": "2026-12-16T17:16:30.499205",
+      "created_date_str": "16 Aralık 2026",
+      "application_start_date": "2026-12-23",
+      "start_date_str": "23 Aralık 2026",
+      "is_upcoming": true,
+      "application_end_date": "2027-01-07",
+      "sort_timestamp": "2026-12-16T17:16:30.499205",
+      "end_date_str": "07 Ocak 2027",
+      "is_cancellation": false,
+      "status": "YAKINDA BAŞLIYOR",
+      "education_level": "Resmi Kılavuzda Belirtilmiştir",
+      "kpss_requirement": "Resmi İlanda Belirtilmiştir",
+      "city": "Kastamonu",
+      "source_name": "Kariyer Kapısı (CBİKO)",
+      "has_pdf": false,
+      "pdf_url": null,
+      "pdf_verified": true,
+      "pdf_summary": "Kuzey Anadolu Kalkınma Ajansı tarafından 4 uzman personel alımı ilan edilmiştir.",
+      "positions_count": 1,
+      "source_url": "https://kariyerkapisi.gov.tr/IlanDetay?i=4090b0da-b407-421a-945e-53d9400f3571",
+      "is_featured": false,
+      "req_v2": {
+        "track": "KPSS_B_4B",
+        "institution_sector": "devlet",
+        "confidence": "high",
+        "is_non_recruitment": false,
+        "is_tus_dus": false,
+        "is_pilot": false,
+        "requires_military_completed": false,
+        "employment_regime": "4B_SOZLESMELI",
+        "application_channel": "kariyer_kapisi",
+        "special_conditions": [],
+        "market_role_key": "KPSS_B_4B_BURO",
+        "education_allowed": [
+          "lisans"
+        ],
+        "score_by_edu": {
+          "lisans": {
+            "score_type": "P3",
+            "min_score": null,
+            "is_kpss_free": false
+          }
+        },
+        "dept_by_edu": {
+          "lisans": []
+        },
+        "certs_required": [],
+        "yds": {
+          "required": false,
+          "min_level": null,
+          "min_score": null
+        },
+        "age_rule": {
+          "max_age": null,
+          "min_age": null,
+          "basis": "jan1"
+        },
+        "gender": null,
+        "is_4b": true,
+        "has_interview": false,
+        "cities": [
+          "kastamonu"
+        ],
+        "is_nationwide": false,
+        "pdf_verified": true,
+        "pdf_summary": "Kuzey Anadolu Kalkınma Ajansı tarafından 4 uzman personel alımı ilan edilmiştir.",
+        "positions": [
+          {
+            "sira": 1,
+            "unvan": "Uzman Personel",
+            "adet": 4,
+            "education_level": "lisans",
+            "accepts_any_department": true,
+            "departments": [],
+            "osym_codes": [
+              "4001"
+            ],
+            "score_type": "P3",
+            "min_kpss": null,
+            "cert_codes": [],
+            "cert_notes": [],
+            "yds_min_score": null,
+            "max_age": null,
+            "gender": null,
+            "special_notes": []
+          }
+        ]
+      },
+      "inferred_education": [
+        "lisans"
+      ],
+      "inferred_score_type": "P3",
+      "inferred_min_kpss": null,
+      "inferred_dept_codes": [],
+      "inferred_cert_codes": [],
+      "inferred_max_age": null,
+      "inferred_is_kpss_free": false,
+      "inferred_is_4b": true,
+      "detail_url": "/ilan/kuzey-anadolu-kalkinma-ajansi-kuzey-anadolu-kalkinma-ajansi-4-uzman-personel/"
+    },
+    {
+      "id": 2064,
+      "institution": "BOĞAZİÇİ ÜNİVERSİTESİ REKTÖRLÜĞÜ",
+      "title": "Boğaziçi Üniversitesi Rektörlüğü Öğretim Görevlisi Alım İlanı",
+      "position": "Boğaziçi Üniversitesi Rektörlüğü Öğretim Görevlisi Alım İlanı",
+      "total_positions": 1,
+      "is_exact_quota": false,
+      "quota_display": "Resmi Kılavuzda",
+      "category": "Akademik Kadrolar",
+      "category_slug": "akademik",
+      "category_icon": "🎓",
+      "date_interval": "Son Başvuru: 30 Aralık 2026",
+      "pub_date_group": "30 Aralık",
+      "sort_key": 20261230,
+      "created_at": "2026-12-16T17:16:22.106734",
+      "created_date_str": "16 Aralık 2026",
+      "application_start_date": "2026-12-15",
+      "start_date_str": "15 Aralık 2026",
+      "is_upcoming": false,
+      "application_end_date": "2026-12-30",
+      "sort_timestamp": "2026-12-16T17:16:22.106734",
+      "end_date_str": "30 Aralık 2026",
+      "is_cancellation": false,
+      "status": "BAŞVURUYA AÇIK",
+      "education_level": "Resmi Kılavuzda Belirtilmiştir",
+      "kpss_requirement": "Resmi İlanda Belirtilmiştir",
+      "city": "İstanbul",
+      "source_name": "ilan.gov.tr (BİK)",
+      "has_pdf": false,
+      "pdf_url": null,
+      "pdf_verified": false,
+      "pdf_summary": "",
+      "positions_count": 0,
+      "source_url": "https://www.ilan.gov.tr/ilan/2327458/kamu-akademik-personel-akademik-personel-alimlari-bogazici-universitesi-rektorlugu-ogretim-gorevlisi-alim-ilani",
+      "is_featured": false,
+      "req_v2": {
+        "track": "AKADEMIK_YOK",
+        "institution_sector": "devlet",
+        "confidence": "high",
+        "is_non_recruitment": false,
+        "is_tus_dus": false,
+        "is_pilot": false,
+        "requires_military_completed": false,
+        "employment_regime": "AKADEMIK",
+        "application_channel": "kurum_web",
+        "special_conditions": [],
+        "market_role_key": null,
+        "education_allowed": [
+          "lisans"
+        ],
+        "score_by_edu": {
+          "lisans": {
+            "score_type": "ALES_YOK",
+            "min_baraj": null
+          }
+        },
+        "dept_by_edu": {
+          "lisans": []
+        },
+        "certs_required": [],
+        "yds": {
+          "required": false,
+          "min_level": null,
+          "min_score": null
+        },
+        "age_rule": {
+          "max_age": null,
+          "min_age": null,
+          "basis": "jan1"
+        },
+        "gender": null,
+        "is_4b": false,
+        "has_interview": false,
+        "cities": [
+          "istanbul"
+        ],
+        "is_nationwide": false,
+        "pdf_verified": false,
+        "pdf_summary": "",
+        "positions": []
+      },
+      "inferred_education": [
+        "lisans"
+      ],
+      "inferred_score_type": "ALES_YOK",
+      "inferred_min_kpss": null,
+      "inferred_dept_codes": [],
+      "inferred_cert_codes": [],
+      "inferred_max_age": null,
+      "inferred_is_kpss_free": true,
+      "inferred_is_4b": false
+    },
+    {
+      "id": 2063,
+      "institution": "TÜRKİYE ULUSLARARASI İSLAM, BİLİM VE TEKNOLOJİ ÜNİVERSİTESİ",
+      "title": "Türkiye Uluslararası İslam, Bilim ve Teknoloji Üniversitesi Rektörlüğü Öğretim Elemanı Alım İlanı",
+      "position": "Türkiye Uluslararası İslam, Bilim ve Teknoloji Üniversitesi Rektörlüğü Öğretim Elemanı Alım İlanı",
+      "total_positions": 1,
+      "is_exact_quota": false,
+      "quota_display": "Resmi Kılavuzda",
+      "category": "Akademik Kadrolar",
+      "category_slug": "akademik",
+      "category_icon": "🎓",
+      "date_interval": "Son Başvuru: 30 Aralık 2026",
+      "pub_date_group": "30 Aralık",
+      "sort_key": 20261230,
+      "created_at": "2026-12-16T17:16:21.861227",
+      "created_date_str": "16 Aralık 2026",
+      "application_start_date": "2026-12-15",
+      "start_date_str": "15 Aralık 2026",
+      "is_upcoming": false,
+      "application_end_date": "2026-12-30",
+      "sort_timestamp": "2026-12-16T17:16:21.861227",
+      "end_date_str": "30 Aralık 2026",
+      "is_cancellation": false,
+      "status": "BAŞVURUYA AÇIK",
+      "education_level": "Resmi Kılavuzda Belirtilmiştir",
+      "kpss_requirement": "Resmi İlanda Belirtilmiştir",
+      "city": "İstanbul",
+      "source_name": "ilan.gov.tr (BİK)",
+      "has_pdf": false,
+      "pdf_url": null,
+      "pdf_verified": true,
+      "pdf_summary": "Türkiye Uluslararası İslam, Bilim ve Teknoloji Üniversitesi Rektörlüğü, Rektörlük Ortak Dersler Bölümü Ortak Dersler Anabilim Dalı için 1 adet Öğr. Gör. (Ders Veren) kadrosu açmıştır. Başvuru tarihleri 16 Aralık 2026 - 30 Aralık 2026 arasında olup, ALES SAY puan türünden en az 70 puan ve tezli yüksek lisans mezuniyeti gerekmektedir.",
+      "positions_count": 1,
+      "source_url": "https://www.ilan.gov.tr/ilan/2327459/kamu-akademik-personel-akademik-personel-alimlari-turkiye-uluslararasi-islam-bilim-ve-teknoloji-universitesi-rektorlugu-ogretim-elemani-alim-ilani",
+      "is_featured": false,
+      "req_v2": {
+        "track": "AKADEMIK_YOK",
+        "institution_sector": "devlet",
+        "confidence": "high",
+        "is_non_recruitment": false,
+        "is_tus_dus": false,
+        "is_pilot": false,
+        "requires_military_completed": false,
+        "employment_regime": "AKADEMIK",
+        "application_channel": "kurum_web",
+        "special_conditions": [],
+        "market_role_key": null,
+        "education_allowed": [
+          "lisans"
+        ],
+        "score_by_edu": {
+          "lisans": {
+            "score_type": "ALES_YOK",
+            "min_baraj": null
+          }
+        },
+        "dept_by_edu": {
+          "lisans": [
+            "4531"
+          ]
+        },
+        "certs_required": [],
+        "yds": {
+          "required": false,
+          "min_level": null,
+          "min_score": null
+        },
+        "age_rule": {
+          "max_age": null,
+          "min_age": null,
+          "basis": "jan1"
+        },
+        "gender": null,
+        "is_4b": false,
+        "has_interview": false,
+        "cities": [
+          "istanbul"
+        ],
+        "is_nationwide": false,
+        "pdf_verified": true,
+        "pdf_summary": "Türkiye Uluslararası İslam, Bilim ve Teknoloji Üniversitesi Rektörlüğü, Rektörlük Ortak Dersler Bölümü Ortak Dersler Anabilim Dalı için 1 adet Öğr. Gör. (Ders Veren) kadrosu açmıştır. Başvuru tarihleri 16 Aralık 2026 - 30 Aralık 2026 arasında olup, ALES SAY puan türünden en az 70 puan ve tezli yüksek lisans mezuniyeti gerekmektedir.",
+        "positions": [
+          {
+            "sira": 1,
+            "unvan": "Öğr. Gör. (Ders Veren)",
+            "adet": 1,
+            "education_level": "yukseklisans",
+            "accepts_any_department": false,
+            "departments": [
+              "Bilgisayar Mühendisliği"
+            ],
+            "osym_codes": [
+              "4531"
+            ],
+            "score_type": "ALES",
+            "min_kpss": null,
+            "cert_codes": [],
+            "cert_notes": [
+              "Yükseköğretim Kurulu tarafından geçerliliği kabul edilen İngilizce dil sınavından en az 85 puana sahip olmak",
+              "Yükseköğretim Kurulu tarafından geçerliliği kabul edilen Arapça dil sınavından en az 70 puana sahip olmak"
+            ],
+            "yds_min_score": null,
+            "max_age": null,
+            "gender": null,
+            "special_notes": [
+              "Tezli Yüksek Lisans yapmış olmak",
+              "ALES'ten en az 70 puan almış olmak",
+              "657 sayılı Kanunun 48'inci maddesinde belirtilen şartları taşımak"
+            ]
+          }
+        ]
+      },
+      "inferred_education": [
+        "lisans"
+      ],
+      "inferred_score_type": "ALES_YOK",
+      "inferred_min_kpss": null,
+      "inferred_dept_codes": [
+        "4531"
+      ],
+      "inferred_cert_codes": [],
+      "inferred_max_age": null,
+      "inferred_is_kpss_free": true,
+      "inferred_is_4b": false
+    },
+    {
+      "id": 2062,
+      "institution": "BOLU ABANT İZZET BAYSAL ÜNİVERSİTESİ REKTÖRLÜĞÜ",
+      "title": "Bolu Abant İzzet Baysal Üniversitesi Rektörlüğü Öğretim Üyesi Alım İlanı",
+      "position": "Bolu Abant İzzet Baysal Üniversitesi Rektörlüğü Öğretim Üyesi Alım İlanı",
+      "total_positions": 1,
+      "is_exact_quota": false,
+      "quota_display": "Resmi Kılavuzda",
+      "category": "Akademik Kadrolar",
+      "category_slug": "akademik",
+      "category_icon": "🎓",
+      "date_interval": "Son Başvuru: 30 Aralık 2026",
+      "pub_date_group": "30 Aralık",
+      "sort_key": 20261230,
+      "created_at": "2026-12-16T17:16:21.615512",
+      "created_date_str": "16 Aralık 2026",
+      "application_start_date": "2026-12-15",
+      "start_date_str": "15 Aralık 2026",
+      "is_upcoming": false,
+      "application_end_date": "2026-12-30",
+      "sort_timestamp": "2026-12-16T17:16:21.615512",
+      "end_date_str": "30 Aralık 2026",
+      "is_cancellation": false,
+      "status": "BAŞVURUYA AÇIK",
+      "education_level": "Resmi Kılavuzda Belirtilmiştir",
+      "kpss_requirement": "Resmi İlanda Belirtilmiştir",
+      "city": "Bolu",
+      "source_name": "ilan.gov.tr (BİK)",
+      "has_pdf": false,
+      "pdf_url": null,
+      "pdf_verified": false,
+      "pdf_summary": "",
+      "positions_count": 0,
+      "source_url": "https://www.ilan.gov.tr/ilan/2327465/kamu-akademik-personel-akademik-personel-alimlari-bolu-abant-izzet-baysal-universitesi-rektorlugu-ogretim-uyesi-alim-ilani",
+      "is_featured": false,
+      "req_v2": {
+        "track": "AKADEMIK_YOK",
+        "institution_sector": "devlet",
+        "confidence": "high",
+        "is_non_recruitment": false,
+        "is_tus_dus": false,
+        "is_pilot": false,
+        "requires_military_completed": false,
+        "employment_regime": "AKADEMIK",
+        "application_channel": "kurum_web",
+        "special_conditions": [],
+        "market_role_key": null,
+        "education_allowed": [
+          "lisans"
+        ],
+        "score_by_edu": {
+          "lisans": {
+            "score_type": "ALES_YOK",
+            "min_baraj": null
+          }
+        },
+        "dept_by_edu": {
+          "lisans": []
+        },
+        "certs_required": [],
+        "yds": {
+          "required": false,
+          "min_level": null,
+          "min_score": null
+        },
+        "age_rule": {
+          "max_age": null,
+          "min_age": null,
+          "basis": "jan1"
+        },
+        "gender": null,
+        "is_4b": false,
+        "has_interview": false,
+        "cities": [
+          "bolu"
+        ],
+        "is_nationwide": false,
+        "pdf_verified": false,
+        "pdf_summary": "",
+        "positions": []
+      },
+      "inferred_education": [
+        "lisans"
+      ],
+      "inferred_score_type": "ALES_YOK",
+      "inferred_min_kpss": null,
+      "inferred_dept_codes": [],
+      "inferred_cert_codes": [],
+      "inferred_max_age": null,
+      "inferred_is_kpss_free": true,
+      "inferred_is_4b": false
+    },
+    {
+      "id": 2059,
+      "institution": "İHSAN DOĞRAMACI BİLKENT ÜNİVERSİTESİ REKTÖRLÜĞÜ",
+      "title": "İhsan Doğramacı Bilkent Üniversitesi Rektörlüğünden Öğretim Görevlisi Alım İlanı",
+      "position": "İhsan Doğramacı Bilkent Üniversitesi Rektörlüğünden Öğretim Görevlisi Alım İlanı",
+      "total_positions": 1,
+      "is_exact_quota": false,
+      "quota_display": "Resmi Kılavuzda",
+      "category": "Akademik Kadrolar",
+      "category_slug": "akademik",
+      "category_icon": "🎓",
+      "date_interval": "Son Başvuru: 30 Aralık 2026",
+      "pub_date_group": "30 Aralık",
+      "sort_key": 20261230,
+      "created_at": "2026-12-16T17:16:20.879190",
+      "created_date_str": "16 Aralık 2026",
+      "application_start_date": "2026-12-15",
+      "start_date_str": "15 Aralık 2026",
+      "is_upcoming": false,
+      "application_end_date": "2026-12-30",
+      "sort_timestamp": "2026-12-16T17:16:20.879190",
+      "end_date_str": "30 Aralık 2026",
+      "is_cancellation": false,
+      "status": "BAŞVURUYA AÇIK",
+      "education_level": "Resmi Kılavuzda Belirtilmiştir",
+      "kpss_requirement": "Resmi İlanda Belirtilmiştir",
+      "city": "Ankara",
+      "source_name": "ilan.gov.tr (BİK)",
+      "has_pdf": false,
+      "pdf_url": null,
+      "pdf_verified": false,
+      "pdf_summary": "",
+      "positions_count": 0,
+      "source_url": "https://www.ilan.gov.tr/ilan/2327500/kamu-akademik-personel-akademik-personel-alimlari-ihsan-dogramaci-bilkent-universitesi-rektorlugunden-ogretim-gorevlisi-alim-ilani",
+      "is_featured": false,
+      "req_v2": {
+        "track": "AKADEMIK_YOK",
+        "institution_sector": "vakif_universitesi",
+        "confidence": "high",
+        "is_non_recruitment": false,
+        "is_tus_dus": false,
+        "is_pilot": false,
+        "requires_military_completed": false,
+        "employment_regime": "AKADEMIK",
+        "application_channel": "kurum_web",
+        "special_conditions": [],
+        "market_role_key": null,
+        "education_allowed": [
+          "lisans"
+        ],
+        "score_by_edu": {
+          "lisans": {
+            "score_type": "ALES_YOK",
+            "min_baraj": null
+          }
+        },
+        "dept_by_edu": {
+          "lisans": []
+        },
+        "certs_required": [],
+        "yds": {
+          "required": false,
+          "min_level": null,
+          "min_score": null
+        },
+        "age_rule": {
+          "max_age": null,
+          "min_age": null,
+          "basis": "jan1"
+        },
+        "gender": null,
+        "is_4b": false,
+        "has_interview": false,
+        "cities": [
+          "ankara"
+        ],
+        "is_nationwide": false,
+        "pdf_verified": false,
+        "pdf_summary": "",
+        "positions": []
+      },
+      "inferred_education": [
+        "lisans"
+      ],
+      "inferred_score_type": "ALES_YOK",
+      "inferred_min_kpss": null,
+      "inferred_dept_codes": [],
+      "inferred_cert_codes": [],
+      "inferred_max_age": null,
+      "inferred_is_kpss_free": true,
+      "inferred_is_4b": false
+    },
+    {
+      "id": 2058,
+      "institution": "İSTANBUL RUMELİ ÜNİVERSİTESİ REKTÖRLÜĞÜ",
+      "title": "İstanbul Rumeli Üniversitesi Rektörlüğünden Öğretim Üyesi Alım İlanı",
+      "position": "İstanbul Rumeli Üniversitesi Rektörlüğünden Öğretim Üyesi Alım İlanı",
+      "total_positions": 1,
+      "is_exact_quota": false,
+      "quota_display": "Resmi Kılavuzda",
+      "category": "Akademik Kadrolar",
+      "category_slug": "akademik",
+      "category_icon": "🎓",
+      "date_interval": "Son Başvuru: 30 Aralık 2026",
+      "pub_date_group": "30 Aralık",
+      "sort_key": 20261230,
+      "created_at": "2026-12-16T17:16:20.633427",
+      "created_date_str": "16 Aralık 2026",
+      "application_start_date": "2026-12-15",
+      "start_date_str": "15 Aralık 2026",
+      "is_upcoming": false,
+      "application_end_date": "2026-12-30",
+      "sort_timestamp": "2026-12-16T17:16:20.633427",
+      "end_date_str": "30 Aralık 2026",
+      "is_cancellation": false,
+      "status": "BAŞVURUYA AÇIK",
+      "education_level": "Resmi Kılavuzda Belirtilmiştir",
+      "kpss_requirement": "Resmi İlanda Belirtilmiştir",
+      "city": "İstanbul",
+      "source_name": "ilan.gov.tr (BİK)",
+      "has_pdf": false,
+      "pdf_url": null,
+      "pdf_verified": false,
+      "pdf_summary": "",
+      "positions_count": 0,
+      "source_url": "https://www.ilan.gov.tr/ilan/2327501/kamu-akademik-personel-akademik-personel-alimlari-istanbul-rumeli-universitesi-rektorlugunden-ogretim-uyesi-alim-ilani",
+      "is_featured": false,
+      "req_v2": {
+        "track": "AKADEMIK_YOK",
+        "institution_sector": "vakif_universitesi",
+        "confidence": "high",
+        "is_non_recruitment": false,
+        "is_tus_dus": false,
+        "is_pilot": false,
+        "requires_military_completed": false,
+        "employment_regime": "AKADEMIK",
+        "application_channel": "kurum_web",
+        "special_conditions": [],
+        "market_role_key": null,
+        "education_allowed": [
+          "lisans"
+        ],
+        "score_by_edu": {
+          "lisans": {
+            "score_type": "ALES_YOK",
+            "min_baraj": null
+          }
+        },
+        "dept_by_edu": {
+          "lisans": []
+        },
+        "certs_required": [],
+        "yds": {
+          "required": false,
+          "min_level": null,
+          "min_score": null
+        },
+        "age_rule": {
+          "max_age": null,
+          "min_age": null,
+          "basis": "jan1"
+        },
+        "gender": null,
+        "is_4b": false,
+        "has_interview": false,
+        "cities": [
+          "istanbul"
+        ],
+        "is_nationwide": false,
+        "pdf_verified": false,
+        "pdf_summary": "",
+        "positions": []
+      },
+      "inferred_education": [
+        "lisans"
+      ],
+      "inferred_score_type": "ALES_YOK",
+      "inferred_min_kpss": null,
+      "inferred_dept_codes": [],
+      "inferred_cert_codes": [],
+      "inferred_max_age": null,
+      "inferred_is_kpss_free": true,
+      "inferred_is_4b": false
+    },
+    {
+      "id": 2056,
+      "institution": "TÜRKİYE PETROLLERİ ANONİM ORTAKLIĞI GENEL MÜDÜRLÜĞÜ",
+      "title": "TPAO Trakya Bölge Müdürlüğünden 9 Personel Alım İlanı",
+      "position": "TPAO Trakya Bölge Müdürlüğünden 9 Personel Alım İlanı",
+      "total_positions": 9,
+      "is_exact_quota": true,
+      "quota_display": "9 Kişi",
+      "category": "Kamu Personeli / Diğer",
+      "category_slug": "diger",
+      "category_icon": "📋",
+      "date_interval": "Son Başvuru: 30 Aralık 2026",
+      "pub_date_group": "30 Aralık",
+      "sort_key": 20261230,
+      "created_at": "2026-12-16T17:16:19.899006",
+      "created_date_str": "16 Aralık 2026",
+      "application_start_date": "2026-12-15",
+      "start_date_str": "15 Aralık 2026",
+      "is_upcoming": false,
+      "application_end_date": "2026-12-30",
+      "sort_timestamp": "2026-12-16T17:16:19.899006",
+      "end_date_str": "30 Aralık 2026",
+      "is_cancellation": false,
+      "status": "BAŞVURUYA AÇIK",
+      "education_level": "Resmi Kılavuzda Belirtilmiştir",
+      "kpss_requirement": "Resmi İlanda Belirtilmiştir",
+      "city": "Kırklareli",
+      "source_name": "ilan.gov.tr (BİK)",
+      "has_pdf": false,
+      "pdf_url": null,
+      "pdf_verified": false,
+      "pdf_summary": "",
+      "positions_count": 0,
+      "source_url": "https://www.ilan.gov.tr/ilan/2327558/kamu-akademik-personel-kamu-personel-alim-ve-sinavlari-tpao-trakya-bolge-mudurlugunden-9-personel-alim-ilani",
+      "is_featured": false,
+      "req_v2": {
+        "track": "KPSS_B_MERKEZI",
+        "institution_sector": "devlet",
+        "confidence": "medium",
+        "is_non_recruitment": false,
+        "is_tus_dus": false,
+        "is_pilot": false,
+        "requires_military_completed": false,
+        "employment_regime": "KIT_399",
+        "application_channel": "kurum_web",
+        "special_conditions": [],
+        "market_role_key": "KPSS_B_MERKEZI_GENEL",
+        "education_allowed": [
+          "lisans",
+          "onlisans"
+        ],
+        "score_by_edu": {
+          "lisans": {
+            "score_type": "P3",
+            "min_baraj": null
+          },
+          "onlisans": {
+            "score_type": "P93",
+            "min_baraj": null
+          }
+        },
+        "dept_by_edu": {
+          "lisans": [],
+          "onlisans": []
+        },
+        "certs_required": [],
+        "yds": {
+          "required": false,
+          "min_level": null,
+          "min_score": null
+        },
+        "age_rule": {
+          "max_age": null,
+          "min_age": null,
+          "basis": "jan1"
+        },
+        "gender": null,
+        "is_4b": false,
+        "has_interview": false,
+        "cities": [
+          "kirklareli"
+        ],
+        "is_nationwide": false,
+        "pdf_verified": false,
+        "pdf_summary": "",
+        "positions": []
+      },
+      "inferred_education": [
+        "lisans",
+        "onlisans"
+      ],
+      "inferred_score_type": "P3",
+      "inferred_min_kpss": null,
+      "inferred_dept_codes": [],
+      "inferred_cert_codes": [],
+      "inferred_max_age": null,
+      "inferred_is_kpss_free": false,
+      "inferred_is_4b": false
+    },
+    {
       "id": 2049,
       "institution": "HACETTEPE ÜNİVERSİTESİ REKTÖRLÜĞÜ",
       "title": "HACETTEPE ÜNİVERSİTESİ REKTÖRLÜĞÜ - Hacettepe Üniversitesi - Sözleşmeli Bilişim Personeli Alım İlanı",
@@ -2978,370 +3679,6 @@
       "inferred_score_type": "ALES_YOK",
       "inferred_min_kpss": null,
       "inferred_dept_codes": [],
-      "inferred_cert_codes": [],
-      "inferred_max_age": null,
-      "inferred_is_kpss_free": true,
-      "inferred_is_4b": false
-    },
-    {
-      "id": 2033,
-      "institution": "Bolu Abant İzzet Baysal Üniversitesi Rektörlüğü",
-      "title": "Bolu Abant İzzet Baysal Üniversitesi Rektörlüğünden",
-      "position": "Bolu Abant İzzet Baysal Üniversitesi Rektörlüğünden",
-      "total_positions": 1,
-      "is_exact_quota": false,
-      "quota_display": "Resmi Kılavuzda",
-      "category": "Akademik Kadrolar",
-      "category_slug": "akademik",
-      "category_icon": "🎓",
-      "date_interval": "Son Başvuru: 31 Aralık 2026",
-      "pub_date_group": "31 Aralık",
-      "sort_key": 20261231,
-      "created_at": "2026-12-16T02:21:17.736184",
-      "created_date_str": "16 Aralık 2026",
-      "application_start_date": "2026-12-16",
-      "start_date_str": "16 Aralık 2026",
-      "is_upcoming": false,
-      "application_end_date": "2026-12-31",
-      "sort_timestamp": "2026-12-16T02:21:17.736184",
-      "end_date_str": "31 Aralık 2026",
-      "is_cancellation": false,
-      "status": "BAŞVURUYA AÇIK",
-      "education_level": "Resmi Kılavuzda Belirtilmiştir",
-      "kpss_requirement": "Resmi İlanda Belirtilmiştir",
-      "city": "Bolu",
-      "source_name": "Resmi Gazete",
-      "has_pdf": true,
-      "pdf_url": "documents/sbb_2033.pdf",
-      "pdf_verified": true,
-      "pdf_summary": "Bolu Abant İzzet Baysal Üniversitesi Rektörlüğü, 16.12.2026-30.12.2026 tarihleri arasında 114 farklı akademik kadro (Profesör, Doçent, Dr. Öğr. Üyesi) için öğretim üyesi alım ilanı yayımlamıştır.",
-      "positions_count": 3,
-      "source_url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261216-4-16.pdf",
-      "is_featured": false,
-      "req_v2": {
-        "track": "AKADEMIK_YOK",
-        "institution_sector": "devlet",
-        "confidence": "high",
-        "is_non_recruitment": false,
-        "is_tus_dus": false,
-        "is_pilot": false,
-        "requires_military_completed": false,
-        "employment_regime": "AKADEMIK",
-        "application_channel": "kurum_web",
-        "special_conditions": [],
-        "market_role_key": null,
-        "education_allowed": [
-          "lisans"
-        ],
-        "score_by_edu": {
-          "lisans": {
-            "score_type": "ALES_YOK",
-            "min_baraj": null
-          }
-        },
-        "dept_by_edu": {
-          "lisans": [
-            "4133",
-            "4155",
-            "4315",
-            "4409",
-            "4419",
-            "4421",
-            "4431",
-            "4439",
-            "4453",
-            "4503",
-            "4559",
-            "4605",
-            "4677"
-          ]
-        },
-        "certs_required": [],
-        "yds": {
-          "required": false,
-          "min_level": null,
-          "min_score": null
-        },
-        "age_rule": {
-          "max_age": null,
-          "min_age": null,
-          "basis": "jan1"
-        },
-        "gender": null,
-        "is_4b": false,
-        "has_interview": false,
-        "cities": [
-          "bolu"
-        ],
-        "is_nationwide": false,
-        "pdf_verified": true,
-        "pdf_summary": "Bolu Abant İzzet Baysal Üniversitesi Rektörlüğü, 16.12.2026-30.12.2026 tarihleri arasında 114 farklı akademik kadro (Profesör, Doçent, Dr. Öğr. Üyesi) için öğretim üyesi alım ilanı yayımlamıştır.",
-        "positions": [
-          {
-            "sira": 1,
-            "unvan": "Profesör",
-            "adet": 21,
-            "education_level": "doktora",
-            "accepts_any_department": false,
-            "departments": [
-              "Eğitim Teknolojileri",
-              "Çok Engelliler Eğitimi",
-              "Türk Halk Edebiyatı",
-              "Eski Türk Edebiyatı",
-              "Fizik",
-              "Analitik Kimya",
-              "Anorganik Kimya",
-              "Uygulamalı Matematik",
-              "Ayakkabı Tasarım ve Üretimi",
-              "Uluslararası Ticaret ve Lojistik",
-              "Müzikoloji",
-              "Medeni Hukuk",
-              "Ticaret Hukuku",
-              "Sayısal Yöntemler",
-              "Maliye Teorisi",
-              "Mimarlık Bina Bilgisi",
-              "Halk Sağlığı Hemşireliği",
-              "Kadın Hastalıkları ve Doğum",
-              "Anatomi",
-              "Bahçe Bitkileri",
-              "Bitki Koruma"
-            ],
-            "osym_codes": [],
-            "score_type": "OZEL",
-            "min_kpss": null,
-            "cert_codes": [],
-            "cert_notes": [
-              "İlgili alanda doçentlik yapmış olmak",
-              "Belirtilen alt alanlarda çalışma/yayın şartı"
-            ],
-            "yds_min_score": null,
-            "max_age": null,
-            "gender": null,
-            "special_notes": [
-              "e-Devlet/UBYS üzerinden elektronik başvuru",
-              "Fiziki dosya ve USB teslimi zorunlu"
-            ]
-          },
-          {
-            "sira": 2,
-            "unvan": "Doçent",
-            "adet": 21,
-            "education_level": "doktora",
-            "accepts_any_department": false,
-            "departments": [
-              "Eğitimde Ölçme ve Değerlendirme",
-              "Rehberlik ve Psikolojik Danışmanlık",
-              "İşletme Yönetimi",
-              "Lojistik",
-              "Temel Sanat Eğitimi",
-              "Ceza ve Ceza Muhakemesi Hukuku",
-              "İktisat Tarihi",
-              "Hadıs",
-              "Mimarlık Bina Bilgisi",
-              "Hemşirelik Esasları"
-            ],
-            "osym_codes": [],
-            "score_type": "OZEL",
-            "min_kpss": null,
-            "cert_codes": [],
-            "cert_notes": [
-              "İlgili alanda doçentlik almış olmak",
-              "Belirtilen alt alanlarda çalışma/yayın şartı"
-            ],
-            "yds_min_score": null,
-            "max_age": null,
-            "gender": null,
-            "special_notes": [
-              "e-Devlet/UBYS üzerinden elektronik başvuru",
-              "Fiziki dosya ve USB teslimi zorunlu"
-            ]
-          },
-          {
-            "sira": 3,
-            "unvan": "Doktor Öğretim Üyesi",
-            "adet": 14,
-            "education_level": "doktora",
-            "accepts_any_department": false,
-            "departments": [
-              "Sosyal Bilgiler Eğitimi",
-              "Özel Eğitim",
-              "İngilizce Eğitimi",
-              "Mütercim-Tercümanlık",
-              "Uluslararası Ticaret ve Lojistik",
-              "Ticaret Hukuku",
-              "İslam Tarihi",
-              "Hadıs",
-              "Mimarlık Bina Bilgisi",
-              "Halk Sağlığı Hemşireliği",
-              "Hemşirelik Esasları",
-              "Anatomi",
-              "Bahçe Bitkileri",
-              "Bitki Koruma"
-            ],
-            "osym_codes": [],
-            "score_type": "OZEL",
-            "min_kpss": null,
-            "cert_codes": [],
-            "cert_notes": [
-              "İlgili alanda doktora yapmış olmak",
-              "Belirtilen alt alanlarda çalışma/yayın şartı"
-            ],
-            "yds_min_score": null,
-            "max_age": null,
-            "gender": null,
-            "special_notes": [
-              "e-Devlet/UBYS üzerinden elektronik başvuru",
-              "Fiziki dosya ve USB teslimi zorunlu"
-            ]
-          }
-        ]
-      },
-      "inferred_education": [
-        "lisans"
-      ],
-      "inferred_score_type": "ALES_YOK",
-      "inferred_min_kpss": null,
-      "inferred_dept_codes": [
-        "4133",
-        "4155",
-        "4315",
-        "4409",
-        "4419",
-        "4421",
-        "4431",
-        "4439",
-        "4453",
-        "4503",
-        "4559",
-        "4605",
-        "4677"
-      ],
-      "inferred_cert_codes": [],
-      "inferred_max_age": null,
-      "inferred_is_kpss_free": true,
-      "inferred_is_4b": false
-    },
-    {
-      "id": 2032,
-      "institution": "İstanbul Rumeli Üniversitesi Rektörlüğü",
-      "title": "İstanbul Rumeli Üniversitesi Rektörlüğünden",
-      "position": "İstanbul Rumeli Üniversitesi Rektörlüğünden",
-      "total_positions": 1,
-      "is_exact_quota": false,
-      "quota_display": "Resmi Kılavuzda",
-      "category": "Akademik Kadrolar",
-      "category_slug": "akademik",
-      "category_icon": "🎓",
-      "date_interval": "Son Başvuru: 31 Aralık 2026",
-      "pub_date_group": "31 Aralık",
-      "sort_key": 20261231,
-      "created_at": "2026-12-16T02:21:16.475919",
-      "created_date_str": "16 Aralık 2026",
-      "application_start_date": "2026-12-16",
-      "start_date_str": "16 Aralık 2026",
-      "is_upcoming": false,
-      "application_end_date": "2026-12-31",
-      "sort_timestamp": "2026-12-16T02:21:16.475919",
-      "end_date_str": "31 Aralık 2026",
-      "is_cancellation": false,
-      "status": "BAŞVURUYA AÇIK",
-      "education_level": "Resmi Kılavuzda Belirtilmiştir",
-      "kpss_requirement": "Resmi İlanda Belirtilmiştir",
-      "city": "İstanbul",
-      "source_name": "Resmi Gazete",
-      "has_pdf": true,
-      "pdf_url": "documents/sbb_2032.pdf",
-      "pdf_verified": true,
-      "pdf_summary": "İstanbul Rumeli Üniversitesi Rektörlüğü, Bilgisayar Mühendisliği Bölümü için 1 adet Profesör kadrosu ilan etmiştir. Başvuru süresi 15 gün olup, 16.12.2026 tarihinde başlayıp 30.12.2026 tarihinde sona erecektir.",
-      "positions_count": 1,
-      "source_url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261216-4-10.pdf",
-      "is_featured": false,
-      "req_v2": {
-        "track": "AKADEMIK_YOK",
-        "institution_sector": "vakif_universitesi",
-        "confidence": "high",
-        "is_non_recruitment": false,
-        "is_tus_dus": false,
-        "is_pilot": false,
-        "requires_military_completed": false,
-        "employment_regime": "AKADEMIK",
-        "application_channel": "kurum_web",
-        "special_conditions": [],
-        "market_role_key": null,
-        "education_allowed": [
-          "lisans"
-        ],
-        "score_by_edu": {
-          "lisans": {
-            "score_type": "ALES_YOK",
-            "min_baraj": null
-          }
-        },
-        "dept_by_edu": {
-          "lisans": [
-            "4531"
-          ]
-        },
-        "certs_required": [],
-        "yds": {
-          "required": false,
-          "min_level": null,
-          "min_score": null
-        },
-        "age_rule": {
-          "max_age": null,
-          "min_age": null,
-          "basis": "jan1"
-        },
-        "gender": "erkek",
-        "is_4b": false,
-        "has_interview": false,
-        "cities": [
-          "istanbul"
-        ],
-        "is_nationwide": false,
-        "pdf_verified": true,
-        "pdf_summary": "İstanbul Rumeli Üniversitesi Rektörlüğü, Bilgisayar Mühendisliği Bölümü için 1 adet Profesör kadrosu ilan etmiştir. Başvuru süresi 15 gün olup, 16.12.2026 tarihinde başlayıp 30.12.2026 tarihinde sona erecektir.",
-        "positions": [
-          {
-            "sira": 1,
-            "unvan": "Profesör",
-            "adet": 1,
-            "education_level": "doktora",
-            "accepts_any_department": false,
-            "departments": [
-              "Bilgisayar Mühendisliği"
-            ],
-            "osym_codes": [],
-            "score_type": "OZEL",
-            "min_kpss": null,
-            "cert_codes": [
-              "6519"
-            ],
-            "cert_notes": [
-              "Bilgisayar Mühendisliği alanında Doktora ve Doçentlik almış olmak",
-              "Doçentliğini aldıktan sonra Yükseköğretim kurumlarının Bilgisayar Mühendisliği Bölümlerinde en az beş yıl ders vermiş olmak"
-            ],
-            "yds_min_score": null,
-            "max_age": null,
-            "gender": null,
-            "special_notes": [
-              "2547 sayılı Yükseköğretim Kanunu Öğretim Üyeliğine Yükseltilme ve Atanma Yönetmeliği'ne göre başvuru",
-              "Dilekçe, Kimlik Fotokopisi, YÖK Formatlı Özgeçmiş, askerlik belgesi, Adli Sicil Belgesi, Lisans/Yüksek Lisans/Doktora Diploması, Doçentlik Belgesi, Yabancı Dil Puanı/Belgesi, bilimsel dosya, 2 adet biyometrik fotoğraf ge",
-              "Müracaatlar şahsen yapılacaktır",
-              "İlan Özel Şartı: Bilgisayar Mühendisliği alanında Doktorasını ve Doçentliğini almış olmak. Doçentliğini aldıktan sonra Yükseköğretim kurumlarının Bilgisayar Mühendisliği Bölümlerinde en az beş yıl ders vermiş olmak."
-            ]
-          }
-        ]
-      },
-      "inferred_education": [
-        "lisans"
-      ],
-      "inferred_score_type": "ALES_YOK",
-      "inferred_min_kpss": null,
-      "inferred_dept_codes": [
-        "4531"
-      ],
       "inferred_cert_codes": [],
       "inferred_max_age": null,
       "inferred_is_kpss_free": true,
@@ -10198,8 +10535,7 @@
       ],
       "inferred_max_age": null,
       "inferred_is_kpss_free": false,
-      "inferred_is_4b": true,
-      "detail_url": "/ilan/safranbolu-belediye-baskanligi-karabuk-ili-safranbolu-belediye-baskanligindan/"
+      "inferred_is_4b": true
     },
     {
       "id": 1947,

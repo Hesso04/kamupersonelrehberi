@@ -151,6 +151,18 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://kamupersonelrehberiniz.me/haber/sayistay-dan-istifa-eden-isciye-kidem-tazminati-odeyen-komisyona-tazmin/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kamupersonelrehberiniz.me/haber/asgari-ucret-komisyonu-nda-ikinci-toplanti-rakamsiz-gecti/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://kamupersonelrehberiniz.me/haber/ibb-meclisi-mezarlik-ucretlerinde-yuzde-100-e-varan-zam-teklifini/</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
@@ -170,6 +182,24 @@
   </url>
   <url>
     <loc>https://kamupersonelrehberiniz.me/haber/osym-engelli-adaylar-icin-ais-kilavuzunu-yayinladi/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kamupersonelrehberiniz.me/haber/saglik-bakanligi-38-bin-personel-aliminda-kadro-dagilimini-acikladi/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kamupersonelrehberiniz.me/haber/toki-erzurum-pasinler-de-89-sosyal-konutu-teslim-etti/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kamupersonelrehberiniz.me/haber/osym-2027-kaymakamlik-on-basvuru-sonuclarini-acikladi-nihai-basvurular/</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -297,6 +327,12 @@
   <url>
     <loc>https://kamupersonelrehberiniz.me/ilan/kultur-ve-turizm-bakanligi-6-sozlesmeli-restorator-alimi-duyurusu-2023/</loc>
     <lastmod>2026-12-15</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://kamupersonelrehberiniz.me/ilan/kuzey-anadolu-kalkinma-ajansi-kuzey-anadolu-kalkinma-ajansi-4-uzman-personel/</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.75</priority>
   </url>
@@ -453,12 +489,6 @@
   <url>
     <loc>https://kamupersonelrehberiniz.me/ilan/antalya-akseki-belediyesi-antalya-akseki-belediyesi-memur-1374/</loc>
     <lastmod>2026-11-09</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://kamupersonelrehberiniz.me/ilan/safranbolu-belediye-baskanligi-karabuk-ili-safranbolu-belediye-baskanligindan/</loc>
-    <lastmod>2026-12-09</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.75</priority>
   </url>

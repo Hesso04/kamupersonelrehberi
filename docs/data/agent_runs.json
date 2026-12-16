@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-16T02:37:11.673117+00:00",
-  "generated_at_tr": "16.12.2026 05:37 TSİ",
+  "generated_at": "2026-12-16T17:35:41.859434+00:00",
+  "generated_at_tr": "16.12.2026 20:35 TSİ",
   "schedule": "Günde 3 kez otomatik (09:17 / 14:17 / 19:17 TSİ — GitHub Actions)",
   "agents": [
     {
@@ -9,10 +9,10 @@
       "module": "ArticleFetcherAgent",
       "role": "Resmi kurumlardan tam metin çekimi ve mükerrer kayıt eleme",
       "status": "active",
-      "last_run": "2026-12-16T02:34:51.348368+00:00",
+      "last_run": "2026-12-16T17:31:51.434200+00:00",
       "metrics": {
-        "Taranan Ham Bülten": 11,
-        "Benzersiz Kaynak": 11,
+        "Taranan Ham Bülten": 16,
+        "Benzersiz Kaynak": 16,
         "Elenen Mükerrer": 0
       }
     },
@@ -23,10 +23,10 @@
       "role": "NVIDIA Nemotron-3-Ultra-550B ile özgün Türkçe haber üretimi",
       "status": "active",
       "model": "nvidia/nemotron-3-ultra-550b-a55b",
-      "last_run": "2026-12-16T02:36:53.214526+00:00",
+      "last_run": "2026-12-16T17:35:12.869689+00:00",
       "metrics": {
-        "Üretilen Makale": 11,
-        "Ort. Kelime": 348,
+        "Üretilen Makale": 16,
+        "Ort. Kelime": 340,
         "Min / Max Kelime": "234 / 487"
       }
     },
@@ -36,9 +36,9 @@
       "module": "VisualCuratorAgent",
       "role": "Stok kütüphanesi + blur/karartma ile 1200x675 WebP dergi kapağı üretimi",
       "status": "active",
-      "last_run": "2026-12-16T02:36:53.214526+00:00",
+      "last_run": "2026-12-16T17:35:12.869689+00:00",
       "metrics": {
-        "WebP Kapak": 101,
+        "WebP Kapak": 106,
         "Stok Havuzu": 16,
         "Ort. Boyut": "39.4 KB"
       }
@@ -49,9 +49,9 @@
       "module": "QualityGateAgent",
       "role": "Kelime, kesik metin ([...]), encoding ve görsel yayın denetimi",
       "status": "active",
-      "last_run": "2026-12-16T02:36:53.214526+00:00",
+      "last_run": "2026-12-16T17:35:12.869689+00:00",
       "metrics": {
-        "Onaylanan": 11,
+        "Onaylanan": 16,
         "Reddedilen": 0,
         "Onay Oranı": "%100.0"
       }
@@ -62,15 +62,31 @@
       "module": "SSGBuilder + PatronAIBriefing",
       "role": "Statik HTML derleme, temiz sitemap ve NVIDIA yönetici brifingi",
       "status": "active",
-      "last_run": "2026-12-16T02:37:11.622404+00:00",
+      "last_run": "2026-12-16T17:35:41.810272+00:00",
       "metrics": {
-        "Statik Sayfa": 77,
-        "Aktif İlan": 146,
+        "Statik Sayfa": 82,
+        "Aktif İlan": 151,
         "Brifing": "Nemotron-550B"
       }
     }
   ],
   "recent_outputs": [
+    {
+      "headline": "Sayıştay'dan, istifa eden işçiye kıdem tazminatı ödeyen komisyona tazmin kararı Sayıştay, istifa edip",
+      "institution": "Kamu Gündemi",
+      "slug": "sayistay-dan-istifa-eden-isciye-kidem-tazminati-odeyen-komisyona-tazmin",
+      "word_count": 365,
+      "generated_by": "structured_source_agent",
+      "publish_date": "16 Aralık 2026"
+    },
+    {
+      "headline": "Asgari Ücret Komisyonu'nda İkinci Toplantı Rakamsız Geçti",
+      "institution": "Kamu Gündemi",
+      "slug": "asgari-ucret-komisyonu-nda-ikinci-toplanti-rakamsiz-gecti",
+      "word_count": 285,
+      "generated_by": "nvidia_nemotron_550b_agent",
+      "publish_date": "16 Aralık 2026"
+    },
     {
       "headline": "İBB Meclisi mezarlık ücretlerinde yüzde 100'e varan zam teklifini gündeme alıyor",
       "institution": "Kamu Gündemi",
@@ -100,6 +116,30 @@
       "institution": "T.C. Ölçme, Seçme ve Yerleştirme Merkezi (ÖSYM)",
       "slug": "osym-engelli-adaylar-icin-ais-kilavuzunu-yayinladi",
       "word_count": 234,
+      "generated_by": "nvidia_nemotron_550b_agent",
+      "publish_date": "16 Aralık 2026"
+    },
+    {
+      "headline": "Sağlık Bakanlığı 38 bin personel alımında kadro dağılımını açıkladı",
+      "institution": "Sağlık Bakanlığı",
+      "slug": "saglik-bakanligi-38-bin-personel-aliminda-kadro-dagilimini-acikladi",
+      "word_count": 383,
+      "generated_by": "nvidia_nemotron_550b_agent",
+      "publish_date": "16 Aralık 2026"
+    },
+    {
+      "headline": "TOKİ Erzurum Pasinler'de 89 Sosyal Konutu Teslim Etti",
+      "institution": "T.C. Çevre, Şehircilik ve İklim Değişikliği Bakanlığı (TOKİ)",
+      "slug": "toki-erzurum-pasinler-de-89-sosyal-konutu-teslim-etti",
+      "word_count": 278,
+      "generated_by": "nvidia_nemotron_550b_agent",
+      "publish_date": "16 Aralık 2026"
+    },
+    {
+      "headline": "ÖSYM 2027 Kaymakamlık Ön Başvuru Sonuçlarını Açıkladı Nihai Başvurular Başladı",
+      "institution": "T.C. Ölçme, Seçme ve Yerleştirme Merkezi (ÖSYM)",
+      "slug": "osym-2027-kaymakamlik-on-basvuru-sonuclarini-acikladi-nihai-basvurular",
+      "word_count": 280,
       "generated_by": "nvidia_nemotron_550b_agent",
       "publish_date": "16 Aralık 2026"
     },
@@ -147,7 +187,7 @@
       "headline": "İki defa istifa eden memur yeniden atanabilir mi?",
       "institution": "Kamu Gündemi",
       "slug": "iki-defa-istifa-eden-memur-yeniden-atanabilir-mi",
-      "word_count": 332,
+      "word_count": 347,
       "generated_by": "nvidia_nemotron_550b_agent",
       "publish_date": "13 Aralık 2026"
     },
