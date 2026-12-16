@@ -309,10 +309,190 @@ class MetaHelper:
             return None, str(e)[:120]
 
     @classmethod
+    def create_and_upload_ig_reels_resumable(
+        cls,
+        ig_account_id: str,
+        ig_token: str,
+        video_path: Path,
+        caption: str,
+        share_to_feed: bool = True,
+    ) -> Tuple[Optional[str], str]:
+        """
+        Instagram Graph API Native Resumable Upload (rupload.facebook.com):
+        3. parti dosya hostlarına (Catbox/Uguu/tmpfiles) hiç ihtiyaç duymadan
+        yerel MP4 baytlarını doğrudan Meta'nın kendi sunucusuna yükler ve container ID döndürür.
+        """
+        if not ig_account_id or not ig_token:
+            return None, "Instagram token veya hesap ID eksik"
+        if not video_path or not video_path.exists():
+            return None, "Reels MP4 dosyası yerel diskte bulunamadı"
+        file_size = video_path.stat().st_size
+        if file_size < 1024:
+            return None, f"Reels MP4 boyutu geçersiz ({file_size} byte)"
+
+        try:
+            # Aşama 1: Resumable Reels container başlat
+            init_url = f"{cls.BASE_URL}/{ig_account_id}/media"
+            init_res = requests.post(
+                init_url,
+                data={
+                    "media_type": "REELS",
+                    "upload_type": "resumable",
+                    "caption": caption,
+                    "share_to_feed": "true" if share_to_feed else "false",
+                    "access_token": ig_token,
+                },
+                timeout=30,
+            )
+            if init_res.status_code not in (200, 201):
+                return None, f"Resumable init HTTP {init_res.status_code}: {init_res.text[:160]}"
+            init_json = init_res.json()
+            container_id = str(init_json.get("id") or "").strip()
+            upload_uri = str(init_json.get("uri") or "").strip()
+            if not container_id:
+                return None, f"Resumable container_id alınamadı: {init_res.text[:140]}"
+            if not upload_uri:
+                upload_uri = f"https://rupload.facebook.com/ig-api-upload/{cls.API_VERSION}/{container_id}"
+
+            # Aşama 2: MP4 ikili akışını doğrudan Meta rupload sunucusuna gönder
+            with open(video_path, "rb") as vf:
+                up_res = requests.post(
+                    upload_uri,
+                    headers={
+                        "Authorization": f"OAuth {ig_token}",
+                        "offset": "0",
+                        "file_size": str(file_size),
+                        "Content-Type": "application/octet-stream",
+                    },
+                    data=vf,
+                    timeout=120,
+                )
+            if up_res.status_code not in (200, 201):
+                return None, f"rupload HTTP {up_res.status_code}: {up_res.text[:160]}"
+            try:
+                up_json = up_res.json()
+                if isinstance(up_json, dict) and up_json.get("success") is False:
+                    return None, f"rupload reddedildi: {up_res.text[:160]}"
+            except Exception:
+                pass
+
+            logger.info(f"[Reels Native rupload] Başarılı: container={container_id} ({file_size} byte)")
+            return container_id, "Meta rupload (Native Resumable)"
+        except Exception as exc:
+            logger.warning(f"[Reels Native rupload] Başarısız: {exc}")
+            return None, str(exc)[:160]
+
+    @classmethod
+    def upload_via_supabase_storage(
+        cls,
+        media_path: Path,
+        bucket: str = "reels-media",
+    ) -> Tuple[Optional[str], str, Optional[str]]:
+        """
+        Geçici medya dosyasını kendi Supabase Storage public bucket'ımıza yükleyip
+        Meta'nın sorunsuz indirebileceği yüksek hızlı HTTPS CDN bağlantısı döndürür.
+        Dönüş: (public_url, provider_label, object_path)
+        """
+        if not media_path or not media_path.exists():
+            return None, "Dosya bulunamadı", None
+
+        supa_url = (
+            os.getenv("SUPABASE_URL")
+            or settings.get_dynamic("SUPABASE_URL")
+            or "https://lxffirosgbrfptnbjvdg.supabase.co"
+        ).strip().rstrip("/")
+        service_key = (
+            os.getenv("SUPABASE_SECRET_KEY")
+            or os.getenv("SUPABASE_SERVICE_ROLE_KEY")
+            or settings.get_dynamic("SUPABASE_SECRET_KEY")
+            or settings.get_dynamic("SUPABASE_SERVICE_ROLE_KEY")
+            or ""
+        ).strip()
+        if not supa_url or not service_key:
+            return None, "Supabase service key tanımlı değil", None
+
+        ext = media_path.suffix.lower()
+        ct_map = {
+            ".mp4": "video/mp4",
+            ".mov": "video/quicktime",
+            ".jpg": "image/jpeg",
+            ".jpeg": "image/jpeg",
+            ".png": "image/png",
+            ".webp": "image/webp",
+        }
+        content_type = ct_map.get(ext, "application/octet-stream")
+        expect_prefix = "video/" if content_type.startswith("video/") else "image/"
+        headers = {
+            "apikey": service_key,
+            "Authorization": f"Bearer {service_key}",
+        }
+
+        try:
+            # Public bucket yoksa oluştur (varsa 409 görmezden gel)
+            b_res = requests.post(
+                f"{supa_url}/storage/v1/bucket",
+                headers={**headers, "Content-Type": "application/json"},
+                json={"id": bucket, "name": bucket, "public": True},
+                timeout=15,
+            )
+            if b_res.status_code not in (200, 201, 409) and "already exists" not in b_res.text.lower():
+                logger.debug(f"Supabase bucket uyarısı ({b_res.status_code}): {b_res.text[:120]}")
+
+            obj_name = f"tmp_{int(time.time())}_{os.getpid()}_{re.sub(r'[^a-zA-Z0-9_.-]+', '_', media_path.name)}"
+            up_url = f"{supa_url}/storage/v1/object/{bucket}/{obj_name}"
+            with open(media_path, "rb") as f:
+                up_res = requests.post(
+                    up_url,
+                    headers={**headers, "Content-Type": content_type, "x-upsert": "true"},
+                    data=f,
+                    timeout=90,
+                )
+            if up_res.status_code not in (200, 201):
+                return None, f"Supabase Storage HTTP {up_res.status_code}: {up_res.text[:120]}", None
+
+            public_url = f"{supa_url}/storage/v1/object/public/{bucket}/{obj_name}"
+            if cls.verify_public_media_url(public_url, expect_prefix=expect_prefix):
+                logger.info(f"[Medya Köprüsü 0B: Supabase Storage] Başarılı: {public_url}")
+                return public_url, "Supabase Storage CDN", obj_name
+            cls.delete_from_supabase_storage(obj_name, bucket=bucket)
+            return None, "Supabase Storage URL doğrulanamadı", None
+        except Exception as exc:
+            logger.warning(f"[Medya Köprüsü 0B: Supabase Storage] Başarısız: {exc}")
+            return None, str(exc)[:120], None
+
+    @classmethod
+    def delete_from_supabase_storage(cls, obj_name: str, bucket: str = "reels-media") -> None:
+        """Yayın tamamlandıktan sonra geçici Supabase Storage nesnesini temizler."""
+        if not obj_name:
+            return
+        supa_url = (
+            os.getenv("SUPABASE_URL")
+            or settings.get_dynamic("SUPABASE_URL")
+            or "https://lxffirosgbrfptnbjvdg.supabase.co"
+        ).strip().rstrip("/")
+        service_key = (
+            os.getenv("SUPABASE_SECRET_KEY")
+            or os.getenv("SUPABASE_SERVICE_ROLE_KEY")
+            or settings.get_dynamic("SUPABASE_SECRET_KEY")
+            or settings.get_dynamic("SUPABASE_SERVICE_ROLE_KEY")
+            or ""
+        ).strip()
+        if not supa_url or not service_key:
+            return
+        try:
+            requests.delete(
+                f"{supa_url}/storage/v1/object/{bucket}/{obj_name}",
+                headers={"apikey": service_key, "Authorization": f"Bearer {service_key}"},
+                timeout=15,
+            )
+        except Exception:
+            pass
+
+    @classmethod
     def upload_media_multi_host(cls, media_path: Path) -> Tuple[Optional[str], str]:
         """
         Instagram, Threads ve Reels için yerel görsel veya MP4 videoyu doğrulanmış çoklu
-        sağlayıcı (Meta fbcdn -> Catbox -> Litterbox -> tmpfiles -> Uguu -> ImgBB) zincirinden
+        sağlayıcı (Meta fbcdn -> Supabase Storage -> Catbox -> Litterbox -> tmpfiles -> Uguu -> ImgBB) zincirinden
         geçirerek Meta'nın anında indirebileceği direkt HTTPS URL'sine dönüştürür.
         Her dönen URL HTTP 200 + doğru Content-Type ile doğrulanır (HTML 404/502 engellenir).
         """
@@ -327,6 +507,11 @@ class MetaHelper:
             fb_url, fb_host = cls.upload_via_facebook_cdn(media_path)
             if fb_url and cls.verify_public_media_url(fb_url, expect_prefix="image/"):
                 return fb_url, fb_host
+
+        # Sağlayıcı 0B (Özellikle MP4 Video & yedek): Kendi Supabase Storage CDN'imiz
+        supa_url, supa_host, _ = cls.upload_via_supabase_storage(media_path)
+        if supa_url:
+            return supa_url, supa_host
 
         # Sağlayıcı 1: Catbox (Kalıcı - Hem Görsel Hem Video)
         try:

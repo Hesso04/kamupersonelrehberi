@@ -15,6 +15,7 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
+from unittest import mock  # noqa: E402
 from graphics.html_studio.reels_motion_engine import (  # noqa: E402
     REELS_STYLES,
     build_proportional_word_timings,
@@ -334,8 +335,79 @@ def test_frontend_reels_canvas_renderer() -> None:
     print(f"[PASS] Frontend KPRReelsCanvas (4 stil x 3 sahne = {len(result['checks'])} kare doğrulandı, 0 JS hatası)")
 
 
+def test_meta_reels_resumable_and_supabase_storage() -> None:
+    """
+    1) Meta Native Resumable Upload (rupload.facebook.com) 2 aşamalı protokolünü doğrular.
+    2) SUPABASE_SECRET_KEY varsa canlı Supabase Storage (reels-media bucket) yükleme + temizlemeyi doğrular.
+    """
+    from publishers.meta_helper import MetaHelper
+
+    with tempfile.TemporaryDirectory(prefix="kpr_rupload_") as td:
+        fake_mp4 = Path(td) / "clip.mp4"
+        fake_mp4.write_bytes(b"\x00\x00\x00\x18ftypmp42" + (b"\x11" * 2048))
+
+        calls = []
+
+        def _fake_post(url, data=None, headers=None, json=None, files=None, timeout=None):
+            body_len = len(data.read()) if hasattr(data, "read") else 0
+            calls.append((url, data if isinstance(data, dict) else None, headers or {}, body_len))
+            resp = mock.MagicMock()
+            resp.status_code = 200
+            if "rupload.facebook.com" in url:
+                resp.json.return_value = {"success": True}
+                resp.text = '{"success": true}'
+            else:
+                resp.json.return_value = {
+                    "id": "17900000000123",
+                    "uri": "https://rupload.facebook.com/ig-api-upload/v19.0/17900000000123",
+                }
+                resp.text = '{"id": "17900000000123"}'
+            return resp
+
+        with mock.patch("publishers.meta_helper.requests.post", side_effect=_fake_post):
+            cid, host = MetaHelper.create_and_upload_ig_reels_resumable(
+                ig_account_id="178414000000",
+                ig_token="EAAB_TEST_TOK",
+                video_path=fake_mp4,
+                caption="Test Reels Caption",
+                share_to_feed=True,
+            )
+
+        assert cid == "17900000000123" and "rupload" in host, (cid, host)
+        assert len(calls) == 2
+        init_url, init_data, _, _ = calls[0]
+        up_url, _, up_hdrs, up_len = calls[1]
+        assert "/178414000000/media" in init_url
+        assert init_data["media_type"] == "REELS" and init_data["upload_type"] == "resumable"
+        assert "rupload.facebook.com/ig-api-upload/" in up_url
+        assert up_hdrs.get("Authorization") == "OAuth EAAB_TEST_TOK"
+        assert up_hdrs.get("offset") == "0"
+        assert up_hdrs.get("file_size") == str(fake_mp4.stat().st_size)
+        assert up_len == fake_mp4.stat().st_size
+        print("[PASS] MetaHelper.create_and_upload_ig_reels_resumable (2-phase protocol OK)")
+
+        # Canlı Supabase Storage bucket smoke test (.env varsa)
+        try:
+            from dotenv import load_dotenv
+            load_dotenv(ROOT_DIR / ".env")
+        except Exception:
+            pass
+        import os
+        if os.getenv("SUPABASE_SECRET_KEY"):
+            pub_url, s_host, obj_name = MetaHelper.upload_via_supabase_storage(fake_mp4)
+            try:
+                assert pub_url and "/storage/v1/object/public/reels-media/" in pub_url, (pub_url, s_host)
+                assert s_host == "Supabase Storage CDN"
+                assert obj_name
+                print(f"[PASS] Canlı Supabase Storage CDN MP4 yükleme + doğrulama: {pub_url}")
+            finally:
+                if obj_name:
+                    MetaHelper.delete_from_supabase_storage(obj_name)
+
+
 if __name__ == "__main__":
     test_turkish_tts_normalization_and_truncation_guard()
+    test_meta_reels_resumable_and_supabase_storage()
     test_style_resolution_and_word_timings()
     test_html_generation_all_four_styles()
     test_playwright_no_js_errors_and_e2e_mp4_render()

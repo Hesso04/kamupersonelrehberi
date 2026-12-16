@@ -533,15 +533,16 @@ def _wait_ig_container(creation_id: str, ig_token: str, max_attempts: int = 15) 
         try:
             r = requests.get(
                 f"https://graph.facebook.com/v19.0/{creation_id}",
-                params={"fields": "status_code", "access_token": ig_token},
+                params={"fields": "status_code,status", "access_token": ig_token},
                 timeout=12,
             )
             if r.status_code == 200:
-                sc = r.json().get("status_code")
+                j = r.json()
+                sc = j.get("status_code")
                 if sc == "FINISHED":
                     return True, "FINISHED"
                 if sc == "ERROR":
-                    return False, f"Meta medya işleme hatası: {r.text[:160]}"
+                    return False, f"Meta medya işleme hatası: {j.get('status') or r.text[:160]}"
         except Exception:
             pass
     return True, "TIMEOUT_CONTINUE"
@@ -936,6 +937,7 @@ def publish_due_posts(queue_id: Optional[int] = None, force: bool = False) -> bo
             errors.append(err)
         else:
             tmp_mp4 = ROOT_DIR / "website" / "assets" / "img" / "social_queue" / f"_tmp_reels_q{qid}.mp4"
+            supa_obj_name: Optional[str] = None
             try:
                 from graphics.html_studio.reels_studio import (
                     build_reels_voiceover_script,
@@ -957,7 +959,7 @@ def publish_due_posts(queue_id: Optional[int] = None, force: bool = False) -> bo
                     if rp.get("reels_voice_enabled") is not None
                     else bool(cfg.get("reels_voice_enabled", True))
                 )
-                eff_voice_id = str(rp.get("reels_voice_id") or cfg.get("reels_voice_id") or "tr-TR-AhmetNeural").strip()
+                eff_voice_id = str(rp.get("reels_voice_id") or cfg.get("reels_voice_id") or "tr-TR-EmelNeural").strip()
                 eff_voice_custom = str(rp.get("reels_voice_text") or "").strip()
                 eff_reels_style = str(rp.get("reels_style") or cfg.get("reels_style") or "auto").strip()
                 eff_subtitles = (
@@ -1012,34 +1014,50 @@ def publish_due_posts(queue_id: Optional[int] = None, force: bool = False) -> bo
                     show_subtitles=eff_subtitles,
                 )
                 actual_dur = int(render_info.get("duration_sec") or eff_dur)
-                reels_cdn_url, reels_host = MetaHelper.upload_media_multi_host(tmp_mp4)
-                if not reels_cdn_url:
-                    raise RuntimeError(f"Reels video CDN yüklenemedi: {reels_host}")
+                reels_caption = caption_raw if want_ig_dm_cta else clean_caption
+
+                # Katman 1 (Birincil — 0 dış host): Meta Native Resumable Upload (rupload.facebook.com)
+                rcid, upload_host = MetaHelper.create_and_upload_ig_reels_resumable(
+                    ig_account_id=ig_acc,
+                    ig_token=ig_token,
+                    video_path=tmp_mp4,
+                    caption=reels_caption,
+                    share_to_feed=True,
+                )
+
+                # Katman 2 (Yedek): Kendi Supabase Storage -> Çoklu CDN üzerinden video_url
+                if not rcid:
+                    print(f"ℹ️ #{qid} Meta Native Resumable yedeğe düşüyor ({upload_host})")
+                    reels_cdn_url, reels_host, supa_obj_name = MetaHelper.upload_via_supabase_storage(tmp_mp4)
+                    if not reels_cdn_url:
+                        reels_cdn_url, reels_host = MetaHelper.upload_media_multi_host(tmp_mp4)
+                    if not reels_cdn_url:
+                        raise RuntimeError(f"Reels video yüklenemedi (rupload: {upload_host} | cdn: {reels_host})")
+                    upload_host = reels_host
+                    r_rc = requests.post(
+                        f"https://graph.facebook.com/v19.0/{ig_acc}/media",
+                        data={
+                            "media_type": "REELS",
+                            "video_url": reels_cdn_url,
+                            "caption": reels_caption,
+                            "share_to_feed": "true",
+                            "access_token": ig_token,
+                        },
+                        timeout=45,
+                    )
+                    if r_rc.status_code not in (200, 201):
+                        raise RuntimeError(f"Container HTTP {r_rc.status_code}: {r_rc.text[:140]}")
+                    rcid = r_rc.json().get("id")
+                    if not rcid:
+                        raise RuntimeError(f"Reels creation_id alınamadı: {r_rc.text[:120]}")
+
                 print(
                     f"🎬 #{qid} Reels MP4 ({actual_dur}s, müzik={render_info.get('music_track')}, "
                     f"spiker={'✓ ' + str(render_info.get('voiceover_voice')) if render_info.get('voiceover_used') else 'kapalı'}) "
-                    f"CDN'e yüklendi ({reels_host})"
+                    f"yüklendi ({upload_host})"
                 )
 
-                reels_caption = caption_raw if want_ig_dm_cta else clean_caption
-                r_rc = requests.post(
-                    f"https://graph.facebook.com/v19.0/{ig_acc}/media",
-                    data={
-                        "media_type": "REELS",
-                        "video_url": reels_cdn_url,
-                        "caption": reels_caption,
-                        "share_to_feed": "true",
-                        "access_token": ig_token,
-                    },
-                    timeout=45,
-                )
-                if r_rc.status_code not in (200, 201):
-                    raise RuntimeError(f"Container HTTP {r_rc.status_code}: {r_rc.text[:140]}")
-                rcid = r_rc.json().get("id")
-                if not rcid:
-                    raise RuntimeError(f"Reels creation_id alınamadı: {r_rc.text[:120]}")
-
-                ok_rw, rw_msg = _wait_ig_container(rcid, ig_token, max_attempts=30)
+                ok_rw, rw_msg = _wait_ig_container(rcid, ig_token, max_attempts=35)
                 if not ok_rw:
                     raise RuntimeError(rw_msg)
 
@@ -1073,6 +1091,7 @@ def publish_due_posts(queue_id: Optional[int] = None, force: bool = False) -> bo
                     "ok": True,
                     "id": reels_post_id,
                     "duration": actual_dur,
+                    "upload_host": upload_host,
                     "music_track": render_info.get("music_track"),
                     "voiceover_used": bool(render_info.get("voiceover_used")),
                     "voiceover_voice": render_info.get("voiceover_voice") or "",
@@ -1091,6 +1110,11 @@ def publish_due_posts(queue_id: Optional[int] = None, force: bool = False) -> bo
                         tmp_mp4.unlink()
                 except Exception:
                     pass
+                if supa_obj_name:
+                    try:
+                        MetaHelper.delete_from_supabase_storage(supa_obj_name)
+                    except Exception:
+                        pass
 
     # --- KANAL 2: FACEBOOK SAYFASI (EŞ ZAMANLI, DM İBARESİ YOK) ---
     if want_fb:
