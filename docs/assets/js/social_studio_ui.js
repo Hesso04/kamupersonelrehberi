@@ -664,8 +664,12 @@
     const bridgeInp = document.getElementById("ss-tts-bridge-url");
     if (bridgeInp) {
       try {
-        const savedB = localStorage.getItem("kpr_tts_bridge_url");
-        if (savedB !== null) bridgeInp.value = savedB;
+        let savedB = localStorage.getItem("kpr_tts_bridge_url");
+        if (!savedB || /^https?:\/\/(127\.0\.0\.1|localhost):8787/i.test(savedB)) {
+          savedB = DEFAULT_CLOUD_TTS_URL;
+          localStorage.setItem("kpr_tts_bridge_url", savedB);
+        }
+        bridgeInp.value = savedB;
       } catch (_) {}
     }
     const voTxt = document.getElementById("ss-reels-vo-text");
@@ -2453,13 +2457,20 @@
     } catch (_) {}
   }
 
+  const DEFAULT_CLOUD_TTS_URL = "https://kamupersonelrehberi.vercel.app/api/tts";
+
   function _getTtsBridgeUrl() {
     const inp = document.getElementById("ss-tts-bridge-url");
     let v = inp ? String(inp.value || "").trim() : "";
     if (!v) {
       try { v = String(localStorage.getItem("kpr_tts_bridge_url") || "").trim(); } catch (_) {}
     }
-    return v || "http://127.0.0.1:8787/api/tts";
+    if (!v || /^https?:\/\/(127\.0\.0\.1|localhost):8787/i.test(v)) {
+      v = DEFAULT_CLOUD_TTS_URL;
+      if (inp) inp.value = v;
+      try { localStorage.setItem("kpr_tts_bridge_url", v); } catch (_) {}
+    }
+    return v;
   }
 
   function onTtsBridgeUrlChange(val) {
@@ -2480,18 +2491,18 @@
     const healthUrl = url.replace(/\/api\/tts\/?$/, "/api/tts/health");
     try {
       const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
-      const tmr = ctrl ? setTimeout(() => { try { ctrl.abort(); } catch (_) {} }, 1800) : null;
+      const tmr = ctrl ? setTimeout(() => { try { ctrl.abort(); } catch (_) {} }, 4500) : null;
       const r = await fetch(healthUrl, { signal: ctrl ? ctrl.signal : undefined });
       if (tmr) clearTimeout(tmr);
       if (r.ok) {
         const d = await r.json();
         if (d && d.ok) {
-          _setTtsBridgeBadge("🎙️ Doğal Neural AI Spiker Aktif (Köprü ✓)", true);
+          _setTtsBridgeBadge("🎙️ 7/24 Bulut Neural AI Spiker Aktif ✓", true);
           return true;
         }
       }
     } catch (_) {}
-    _setTtsBridgeBadge("⚠️ Yerel TTS Köprüsü Kapalı (Tarayıcı Sesi Yedeği)", false);
+    _setTtsBridgeBadge("⚠️ Bulut TTS Yanıt Vermiyor (Tarayıcı Sesi Yedeği)", false);
     return false;
   }
 
@@ -2530,10 +2541,10 @@
       };
       if (!SS._ttsCache) SS._ttsCache = {};
       SS._ttsCache[cacheKey] = entry;
-      _setTtsBridgeBadge(`🎙️ Doğal Neural AI (${voice.split("-")[2] || voice}) ✓`, true);
+      _setTtsBridgeBadge(`🎙️ 7/24 Bulut Neural (${voice.split("-")[2] || voice}) ✓`, true);
       return entry;
     } catch (_) {
-      _setTtsBridgeBadge("⚠️ Yerel TTS Köprüsü Kapalı (Tarayıcı Sesi Yedeği)", false);
+      _setTtsBridgeBadge("⚠️ Bulut TTS Yanıt Vermiyor (Tarayıcı Sesi Yedeği)", false);
       return null;
     } finally {
       if (timer) clearTimeout(timer);
@@ -2550,11 +2561,11 @@
         const va = new Audio(res.blobUrl);
         SS.reelsVoiceAudioEl = va;
         await va.play();
-        toast("🔊 Doğal Neural Türkçe spiker sesi çalınıyor ✓");
+        toast("🔊 7/24 Bulut Doğal Neural Türkçe spiker sesi çalınıyor ✓");
         return;
       } catch (_) {}
     }
-    _setTtsBridgeBadge("🎙️ Bulut: Neural AI • Önizleme: Tarayıcı Sesi (Köprü kapalı)", false);
+    _setTtsBridgeBadge("⚠️ Bulut TTS Yanıt Vermiyor (Tarayıcı Sesi Yedeği)", false);
     if ("speechSynthesis" in root) {
       try {
         root.speechSynthesis.cancel();
@@ -2692,7 +2703,7 @@
       }
 
       if ("speechSynthesis" in root) {
-        _setTtsBridgeBadge("⚠️ Yerel TTS Köprüsü Kapalı (Tarayıcı Sesi Yedeği)", false);
+        _setTtsBridgeBadge("⚠️ Bulut TTS Yanıt Vermiyor (Tarayıcı Sesi Yedeği)", false);
         SS.reelsVoiceTimer = setTimeout(() => {
           if (!SS.reelsPlaying || SS.reelsMuted) return;
           try {

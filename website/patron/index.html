@@ -2037,10 +2037,10 @@
                 </div>
                 <textarea id="ss-reels-vo-text" class="textarea" rows="2" style="min-height:54px;font-size:12px;line-height:1.45;" oninput="window.KPRSocialStudio?.onReelsVoiceTextInput(this.value)" placeholder="Dikkat. Kurum personel alımı başvuruları başladı. Tüm detaylar açıklamada."></textarea>
                 <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:6px;">
-                  <span class="badge" id="ss-tts-bridge-badge" style="font-size:10.5px;">🎙️ Bulut: Neural AI • Önizleme: Hazır</span>
-                  <input type="text" id="ss-tts-bridge-url" class="input" style="max-width:255px;padding:3px 8px;font-size:10.5px;" value="http://127.0.0.1:8787/api/tts" placeholder="Neural TTS Köprü URL (opsiyonel)" oninput="window.KPRSocialStudio?.onTtsBridgeUrlChange(this.value)">
+                  <span class="badge" id="ss-tts-bridge-badge" style="font-size:10.5px;">🎙️ 7/24 Bulut Neural AI Spiker bağlanıyor...</span>
+                  <input type="text" id="ss-tts-bridge-url" class="input" style="max-width:295px;padding:3px 8px;font-size:10.5px;" value="https://kamupersonelrehberi.vercel.app/api/tts" placeholder="7/24 Neural TTS API URL" oninput="window.KPRSocialStudio?.onTtsBridgeUrlChange(this.value)">
                 </div>
-                <div style="font-size:10.5px;color:var(--text-3);margin-top:5px;">✨ Otopilot yayınında ve yerel TTS köprüsü açıkken <strong>Microsoft Neural Türkçe + Broadcast EQ</strong> stüdyo sesi üretilir, indirdiğiniz Reels MP4/WebM videosuna da doğrudan gömülür.</div>
+                <div style="font-size:10.5px;color:var(--text-3);margin-top:5px;">✨ Önizleme, indirme (<code>📥 Reels İndir</code>) ve otopilot yayınlarında <strong>7/24 Bulut Microsoft Neural Türkçe</strong> stüdyo sesi üretilir; yerel sunucu gerektirmez.</div>
                 <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
                   <button type="button" class="btn-white btn-sm" id="ss-btn-rebuild-reels" style="background:#F5B82E;color:#090D16;font-weight:700;" onclick="window.KPRSocialStudio?.saveAndRebuildReels()">💾 Değişiklikleri Kaydet &amp; Reels'i Yeniden Oluştur</button>
                   <span id="ss-reels-rebuild-status" style="font-size:11px;color:var(--text-2);">Seçili ayarları uygulamak için tıklayın</span>
@@ -4604,6 +4604,6 @@
     }
   </script>
   <script src="/assets/js/reels_motion_canvas.js?v=2.0.1"></script>
-  <script src="/assets/js/social_studio_ui.js?v=4.6.0"></script>
+  <script src="/assets/js/social_studio_ui.js?v=4.7.0"></script>
 </body>
 </html>
