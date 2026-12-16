@@ -33,6 +33,9 @@ FONT_BOLD = ROOT_DIR / "graphics" / "assets" / "fonts" / "font_bold.ttf"
 TR_UPPER_MAP = str.maketrans({"i": "İ", "ı": "I", "ğ": "Ğ", "ü": "Ü", "ş": "Ş", "ö": "Ö", "ç": "Ç"})
 TR_LOWER_MAP = str.maketrans({"İ": "i", "I": "ı", "Ğ": "ğ", "Ü": "ü", "Ş": "ş", "Ö": "ö", "Ç": "ç"})
 
+# Garantili kontenjan kaynağı bağlanana kadar sosyal kartlarda hatalı "1 Kişi / 1 Personel" gösterimini kapatır
+SHOW_QUOTA_IN_SOCIAL_CARDS = False
+
 TR_MONTHS = [
     "OCAK", "ŞUBAT", "MART", "NİSAN", "MAYIS", "HAZİRAN",
     "TEMMUZ", "AĞUSTOS", "EYLÜL", "EKİM", "KASIM", "ARALIK",
@@ -967,20 +970,61 @@ def _split_multi_positions(pos_text: str, inst_text: str = "") -> List[str]:
     return [p.strip(" .,-:;") for p in re.split(r"[,/;•|]+", txt) if len(p.strip()) >= 3]
 
 
+def _category_fallback_headline(category: str = "") -> str:
+    c = tr_lower(category)
+    if "sözleşmeli" in c:
+        return "Sözleşmeli Personel Alımı"
+    if "memur" in c:
+        return "Kadrolu Memur Alımı"
+    if "belediye" in c:
+        return "Belediye Personel Alımı"
+    if "işçi" in c:
+        return "Sürekli İşçi Alımı"
+    if "akademik" in c:
+        return "Akademik Kadro İlanı"
+    if "bilişim" in c:
+        return "Bilişim Personeli Alımı"
+    if "askeri" in c or "emniyet" in c:
+        return "Askeri / Emniyet Alımı"
+    return "Resmî Personel Alımı"
+
+
+def _clean_social_position_headline(pos: str, inst: str = "", category: str = "") -> str:
+    s = re.sub(r"\s+", " ", str(pos or "")).strip()
+    inst_s = re.sub(r"\s+", " ", str(inst or "")).strip()
+    if inst_s and tr_lower(s).startswith(tr_lower(inst_s)) and len(s) > len(inst_s) + 3:
+        s = s[len(inst_s):].strip(" -–—:,")
+    if not SHOW_QUOTA_IN_SOCIAL_CARDS:
+        s = re.sub(r"(?<!/)\b\d[\d\.]*\s*(?:kişilik|kişi|adet)\b", "", s, flags=re.IGNORECASE)
+        s = re.sub(
+            r"(?<!/)\b\d[\d\.]*(?=\s+(?:sözleşmeli|kadrolu|personel|memur|işçi|mühendis|uzman|müfettiş|hemşire|büro|destek|koruma)\b)",
+            "",
+            s,
+            flags=re.IGNORECASE,
+        )
+        s = re.sub(r"^\d[\d\.]*(?!/|\s*(?:KİT|KHK|SAYILI))\s*[-–—:]?\s*", "", s, flags=re.IGNORECASE)
+        s = re.sub(r"\(\s*[-–—,]?\s*\)", "", s)
+        s = re.sub(r"\s+", " ", s).strip(" -–—:,.")
+    if not s or tr_lower(s) in ("alım", "alımı", "alım ilanı", "ilan", "ilanı", "personel", "personel alım", "alacak"):
+        return _category_fallback_headline(category)
+    return s
+
+
 def _build_multi_rows(item: Dict[str, Any]) -> List[Dict[str, str]]:
     pos_text = str(item.get("position") or item.get("title") or "")
     parts = _split_multi_positions(pos_text, str(item.get("institution") or ""))
-    total_q = int(item.get("total_positions") or 0)
+    total_q = int(item.get("total_positions") or 0) if SHOW_QUOTA_IN_SOCIAL_CARDS else 0
     edu = _trunc(item.get("education_level") or "Resmi Kılavuz", 28)
     kpss = _extract_kpss_line(item)
     rows: List[Dict[str, str]] = []
     for idx, p in enumerate(parts[:5]):
-        quota_lbl = f"{total_q} Toplam" if (idx == 0 and total_q > 0 and len(parts) > 1) else "Kadrolu / 4B"
-        rows.append({"title": _trunc(p, 36), "meta": f"{edu} • {kpss}", "quota": quota_lbl})
+        clean_p = _clean_social_position_headline(p, "", item.get("category") or "")
+        quota_lbl = f"{total_q} Toplam" if (SHOW_QUOTA_IN_SOCIAL_CARDS and idx == 0 and total_q > 0 and len(parts) > 1) else ("Kadrolu / 4B" if SHOW_QUOTA_IN_SOCIAL_CARDS else "Resmî Kadro")
+        rows.append({"title": _trunc(clean_p, 36), "meta": f"{edu} • {kpss}", "quota": quota_lbl})
     if len(rows) < 3:
         city = _trunc(item.get("city") or "Türkiye Geneli", 24)
         deadline = _trunc(item.get("end_date_str") or "Resmi Kılavuzda", 22)
-        rows.append({"title": f"Görev Yeri: {city}", "meta": f"Son Başvuru: {deadline}", "quota": f"{total_q} Kişi" if total_q else "Aktif"})
+        rows.append({"title": f"Görev Yeri: {city}", "meta": f"Son Başvuru: {deadline}", "quota": f"{total_q} Kişi" if (SHOW_QUOTA_IN_SOCIAL_CARDS and total_q > 0) else "Aktif"})
         rows.append({"title": "Başvuru Kanalı & Şartlar", "meta": _trunc(item.get("source_name") or "Kariyer Kapısı / Resmi Portal", 36), "quota": "Detay"})
     return rows[:5]
 
@@ -1081,19 +1125,20 @@ def select_best_template_and_payload(item: Dict[str, Any], item_type: str = "job
     start_state = resolve_job_start_state(item)
     is_upcoming = start_state["is_upcoming"]
 
-    quota = int(item.get("total_positions") or 0)
+    quota = int(item.get("total_positions") or 0) if SHOW_QUOTA_IN_SOCIAL_CARDS else 0
     quota_num_fmt = f"{quota:,}".replace(",", ".") if quota > 0 else ""
     line1 = _trunc(tr_upper(_clean_inst_short(inst, brand)), 26)
-    if quota > 0:
+    clean_pos_headline = _clean_social_position_headline(pos, inst, cat)
+    if SHOW_QUOTA_IN_SOCIAL_CARDS and quota > 0:
         line2 = f"{quota_num_fmt} PERSONEL ALIMI"
     else:
-        pos_clean = re.sub(r"\s+", " ", str(pos)).strip()
-        if tr_lower(pos_clean).startswith(tr_lower(inst)):
-            pos_clean = pos_clean[len(inst):].strip(" -–—:")
-        line2 = _trunc(tr_upper(pos_clean or "PERSONEL ALIMI"), 25)
+        line2 = _trunc(tr_upper(clean_pos_headline), 28)
     line3 = start_state["line3_upcoming"] if is_upcoming else "BAŞVURULARI BAŞLADI"
 
-    quota_str = str(item.get("quota_display") or "").strip() or (f"{quota_num_fmt} Personel" if quota > 0 else "Sözleşmeli / Kadrolu Alım")
+    if SHOW_QUOTA_IN_SOCIAL_CARDS:
+        quota_str = str(item.get("quota_display") or "").strip() or (f"{quota_num_fmt} Personel" if quota > 0 else _category_fallback_headline(cat))
+    else:
+        quota_str = _category_fallback_headline(cat)
     raw_deadline = re.sub(r"\s+", " ", str(item.get("end_date_str") or "")).strip()
     deadline = _trunc(raw_deadline, 30) if (raw_deadline and "belirtil" not in tr_lower(raw_deadline)) else "Resmi Kılavuzda"
     raw_edu = re.sub(r"\s+", " ", str(item.get("education_level") or "")).strip()
@@ -1105,8 +1150,13 @@ def select_best_template_and_payload(item: Dict[str, Any], item_type: str = "job
     use_multi = len(multi_parts) >= 3
     tpl = "coklu_kadro" if use_multi else "kurumsal_ilan"
 
+    row1 = (
+        {"label": "Kontenjan", "value": f"{quota_num_fmt} Kişi (Resmi Kılavuz)"}
+        if (SHOW_QUOTA_IN_SOCIAL_CARDS and quota > 0)
+        else {"label": "Kadro / Pozisyon", "value": _trunc(clean_pos_headline, 46)}
+    )
     rows = [
-        {"label": "Kontenjan", "value": f"{quota_num_fmt} Kişi (Resmi Kılavuz)" if quota > 0 else _trunc(pos, 46)},
+        row1,
         {"label": "KPSS Şartı", "value": kpss},
         {"label": "Son Başvuru", "value": deadline},
         {"label": "Öğrenim Düzeyi", "value": edu},
@@ -1175,9 +1225,10 @@ def select_best_template_and_payload(item: Dict[str, Any], item_type: str = "job
         if (is_upcoming and start_state["start_full_tr"])
         else ""
     )
+    cap_pos = _trunc(pos, 110) if SHOW_QUOTA_IN_SOCIAL_CARDS else _trunc(clean_pos_headline, 110)
     caption = (
         f"📢 {inst} — {quota_str}\n\n"
-        f"📌 Kadro / Pozisyon: {_trunc(pos, 110)}\n"
+        f"📌 Kadro / Pozisyon: {cap_pos}\n"
         f"🎓 Öğrenim: {edu}\n"
         f"📊 KPSS Şartı: {kpss}\n"
         f"📍 Şehir: {city}\n"

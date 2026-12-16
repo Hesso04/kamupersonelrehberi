@@ -45,6 +45,7 @@ except Exception:
 
 from core.database import engine, get_system_setting
 from graphics.html_studio.renderer import (
+    SHOW_QUOTA_IN_SOCIAL_CARDS,
     match_stock_theme,
     select_best_template_and_payload,
     tr_lower,
@@ -337,6 +338,11 @@ def _format_kpss_badge(job: Dict[str, Any]) -> str:
 
 
 def _format_quota_label(job: Dict[str, Any]) -> str:
+    if not SHOW_QUOTA_IN_SOCIAL_CARDS:
+        cat = str(job.get("category") or "").strip()
+        if cat:
+            return cat[:28]
+        return "Resmî Personel Alımı"
     q = int(job.get("total_positions") or 0)
     if q > 0:
         return f"{q:,}".replace(",", ".") + " Kişi"
@@ -395,8 +401,8 @@ def _load_top_job_candidates(limit: int = 5) -> List[Dict[str, Any]]:
         if ("job", jid_str) in seen_ids:
             continue
         inst_norm = re.sub(r"[^a-z0-9çğıöşü]", "", tr_lower(j.get("institution") or ""))[:40]
-        quota_n = int(j.get("total_positions") or 0)
-        sub_cand = f"{quota_n} personel alımı" if quota_n > 0 else str(j.get("position") or j.get("title") or "")
+        quota_n = int(j.get("total_positions") or 0) if SHOW_QUOTA_IN_SOCIAL_CARDS else 0
+        sub_cand = f"{quota_n} personel alımı" if (SHOW_QUOTA_IN_SOCIAL_CARDS and quota_n > 0) else str(j.get("position") or j.get("title") or "")
         sub_norm = re.sub(r"[^a-z0-9çğıöşü]", "", tr_lower(sub_cand))[:32]
         if inst_norm and sub_norm and ("job", inst_norm, sub_norm) in seen_fingerprints:
             continue

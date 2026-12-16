@@ -157,6 +157,17 @@ def build_reels_voiceover_script(
     if _tr_lower(sub_core).startswith(_tr_lower(inst)):
         sub_core = sub_core[len(inst):].strip(" -–—:,") or "personel alımı"
 
+    try:
+        from graphics.html_studio.renderer import SHOW_QUOTA_IN_SOCIAL_CARDS
+    except Exception:
+        SHOW_QUOTA_IN_SOCIAL_CARDS = False
+
+    if not SHOW_QUOTA_IN_SOCIAL_CARDS:
+        sub_core = re.sub(r"^\d[\d\.]*\s*(?:kişilik|kişi|adet)\s*", "", sub_core, flags=re.IGNORECASE).strip(" -–—:,")
+        sub_core = re.sub(r"^\d[\d\.]*\s+(?=personel|memur|işçi|kadro|sözleşmeli)", "", sub_core, flags=re.IGNORECASE).strip(" -–—:,")
+        if not sub_core or _tr_lower(sub_core) in ("alım", "alımı"):
+            sub_core = "personel alımı"
+
     kpss_note = "KPSS şartsız alım. " if kpss_free else ""
 
     if is_upcoming:

@@ -7,6 +7,40 @@
   "use strict";
 
   const GH_REPO = "Hesso04/kamupersonelrehberi";
+  // Garantili kontenjan kaynağı bağlanana kadar sosyal kartlarda hatalı "1 Kişi / 1 Personel" gösterimini kapatır
+  const SHOW_QUOTA_IN_SOCIAL_CARDS = false;
+
+  function _categoryFallbackLabel(cat) {
+    const c = String(cat || "").toLocaleLowerCase("tr-TR");
+    if (c.includes("sözleşmeli")) return "Sözleşmeli Personel Alımı";
+    if (c.includes("memur")) return "Kadrolu Memur Alımı";
+    if (c.includes("belediye")) return "Belediye Personel Alımı";
+    if (c.includes("işçi")) return "Sürekli İşçi Alımı";
+    if (c.includes("akademik")) return "Akademik Kadro İlanı";
+    if (c.includes("bilişim")) return "Bilişim Personeli Alımı";
+    if (c.includes("askeri") || c.includes("emniyet")) return "Askeri / Emniyet Alımı";
+    return "Resmî Personel Alımı";
+  }
+
+  function _cleanSocialPosLabel(pos, inst, cat) {
+    let s = String(pos || "").replace(/\s+/g, " ").trim();
+    const instS = String(inst || "").replace(/\s+/g, " ").trim();
+    if (instS && s.toLocaleLowerCase("tr-TR").startsWith(instS.toLocaleLowerCase("tr-TR")) && s.length > instS.length + 3) {
+      s = s.slice(instS.length).replace(/^[\s\-–—:,]+/, "");
+    }
+    if (!SHOW_QUOTA_IN_SOCIAL_CARDS) {
+      s = s.replace(/\b\d[\d.]*\s*(?:kişilik|kişi|adet)\b/gi, "");
+      s = s.replace(/\b\d[\d.]*(?=\s+(?:sözleşmeli|kadrolu|personel|memur|işçi|mühendis|uzman|müfettiş|hemşire|büro|destek|koruma)\b)/gi, "");
+      s = s.replace(/^\d[\d.]*(?!\/|\s*(?:KİT|KHK|SAYILI))\s*[\-–—:]?\s*/i, "");
+      s = s.replace(/\(\s*[\-–—,]?\s*\)/g, "");
+      s = s.replace(/\s+/g, " ").replace(/^[\s\-–—:,.]+|[\s\-–—:,.]+$/g, "");
+    }
+    const low = s.toLocaleLowerCase("tr-TR");
+    if (!s || ["alım", "alımı", "alım ilanı", "ilan", "ilanı", "personel", "personel alım", "alacak"].includes(low)) {
+      return _categoryFallbackLabel(cat);
+    }
+    return s;
+  }
   const TR_MONTHS = {
     ocak: 0, subat: 1, "şubat": 1, mart: 2, nisan: 3, mayis: 4, "mayıs": 4,
     haziran: 5, temmuz: 6, agustos: 7, "ağustos": 7, eylul: 8, "eylül": 8,
@@ -125,7 +159,7 @@
       cta_text: "Tüm başvuru şartları ve resmi kılavuz bağlantısı açıklamada ↓",
       photo_url: "",
       rows: [
-        { label: "Kontenjan", value: "Resmi Kılavuzda" },
+        { label: SHOW_QUOTA_IN_SOCIAL_CARDS ? "Kontenjan" : "Kadro / Pozisyon", value: "Resmi Kılavuzda" },
         { label: "KPSS Şartı", value: "Resmi Kılavuzda" },
         { label: "Son Başvuru", value: "Resmi Kılavuzda" },
         { label: "Öğrenim Düzeyi", value: "Lisans / Ön Lisans / Lise" },
@@ -1384,7 +1418,7 @@
         if (!key || seenJobs.has(key) || seenJobs.size >= 80) return;
         seenJobs.add(key);
         const tag = _shortDateTag(j, "job");
-        const q = Number(j.total_positions) || 0;
+        const q = SHOW_QUOTA_IN_SOCIAL_CARDS ? (Number(j.total_positions) || 0) : 0;
         const qTxt = q > 0 ? ` (${q.toLocaleString("tr-TR")} Kişi)` : "";
         const stInfo = blockInfo.jobStatusMap.get(key);
         const stPrefix = stInfo
@@ -1452,9 +1486,12 @@
     const pos = String(j.position || j.title || "");
     const parts = pos.split(/[,/;]+|\bve\b/i).map((x) => x.trim()).filter((x) => x.length >= 3);
     const isMulti = parts.length >= 3;
-    const quota = Number(j.total_positions) || 0;
+    const quota = SHOW_QUOTA_IN_SOCIAL_CARDS ? (Number(j.total_positions) || 0) : 0;
     const quotaFmt = quota > 0 ? quota.toLocaleString("tr-TR") : "";
-    const quotaStr = j.quota_display || (quota > 0 ? `${quotaFmt} Personel Alımı` : "Sözleşmeli / Kadrolu Alım");
+    const cleanPosLabel = _cleanSocialPosLabel(pos, j.institution, j.category);
+    const quotaStr = SHOW_QUOTA_IN_SOCIAL_CARDS
+      ? (j.quota_display || (quota > 0 ? `${quotaFmt} Personel Alımı` : _categoryFallbackLabel(j.category)))
+      : _categoryFallbackLabel(j.category);
 
     const kpss = j.kpss_requirement || (j.inferred_is_kpss_free ? "KPSS Şartsız" : (j.inferred_min_kpss ? `En Az ${j.inferred_min_kpss} Puan` : "KPSS / Kılavuz"));
     const edu = j.education_level || "Resmi Kılavuzda";
@@ -1463,11 +1500,13 @@
 
     const rows = isMulti
       ? parts.slice(0, 5).map((p, idx) => ({
-          label: p.slice(0, 34),
-          value: idx === 0 && quota > 0 ? `${quotaFmt} Toplam` : "Kadrolu / 4B"
+          label: _cleanSocialPosLabel(p, "", j.category).slice(0, 34),
+          value: (SHOW_QUOTA_IN_SOCIAL_CARDS && idx === 0 && quota > 0) ? `${quotaFmt} Toplam` : (SHOW_QUOTA_IN_SOCIAL_CARDS ? "Kadrolu / 4B" : "Resmî Kadro")
         }))
       : [
-          { label: "Kontenjan", value: quota > 0 ? `${quotaFmt} Kişi (${quotaStr})`.slice(0, 38) : pos.slice(0, 38) },
+          (SHOW_QUOTA_IN_SOCIAL_CARDS && quota > 0)
+            ? { label: "Kontenjan", value: `${quotaFmt} Kişi (${quotaStr})`.slice(0, 38) }
+            : { label: "Kadro / Pozisyon", value: cleanPosLabel.slice(0, 38) },
           { label: "KPSS Şartı", value: String(kpss).slice(0, 40) },
           startSt.isUpcoming && startSt.startFullTr
             ? { label: "Başvuru Başlangıcı", value: `${startSt.startFullTr} (Son: ${dl})`.slice(0, 38) }
@@ -1483,9 +1522,10 @@
     const startCaptionLine = startSt.isUpcoming && startSt.startFullTr
       ? `🕒 Başvuru Başlangıcı: ${startSt.startFullTr} (Henüz başlamadı)\n`
       : ``;
+    const capPos = (SHOW_QUOTA_IN_SOCIAL_CARDS ? pos : cleanPosLabel).slice(0, 110);
     const caption =
       `📢 ${j.institution} — ${quotaStr}\n\n` +
-      `📌 Kadro / Pozisyon: ${pos.slice(0, 110)}\n` +
+      `📌 Kadro / Pozisyon: ${capPos}\n` +
       `🎓 Öğrenim: ${edu}\n` +
       `📊 KPSS Şartı: ${kpss}\n` +
       `📍 Şehir: ${city}\n` +
@@ -1496,7 +1536,7 @@
       `#KamuPersoneli #MemurAlımı #KPSS #Yeniİlan #İşİlanları #${(brand?.abbr || "KAMU").replace(/\W+/g, "")}`;
 
     const autoBg = matchStockThemeClient(j.institution, j.title, pos, j.category, "job");
-    const coreSub = trUpper(quota > 0 ? `${quotaFmt} PERSONEL ALIMI` : pos).slice(0, 50);
+    const coreSub = trUpper((SHOW_QUOTA_IN_SOCIAL_CARDS && quota > 0) ? `${quotaFmt} PERSONEL ALIMI` : cleanPosLabel).slice(0, 50);
     return Object.assign(_defaultStudioOverrides(), {
       source_type: "job",
       source_id: String(j.id || ""),
@@ -3408,10 +3448,10 @@
 
         let col3Html = "";
         if (isJob) {
-          const q = Number(item.total_positions) || 0;
+          const q = SHOW_QUOTA_IN_SOCIAL_CARDS ? (Number(item.total_positions) || 0) : 0;
           col3Html = q > 0
             ? `<span class="badge badge-ok">${q.toLocaleString("tr-TR")} Kişi</span>`
-            : `<span class="badge">${escHtml((item.quota_display || item.category || "İlan").slice(0, 26))}</span>`;
+            : `<span class="badge">${escHtml((item.category || "Kamu İlanı").slice(0, 26))}</span>`;
         } else {
           col3Html = `<span class="badge">${escHtml((item.category_label || item.category || "Haber").slice(0, 26))}</span>`;
         }
