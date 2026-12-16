@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    { "source": "/api/tts/health", "destination": "/api/tts?health=1" },
+    { "source": "/", "destination": "/api/tts?health=1" }
+  ],
+  "functions": {
+    "api/tts.py": {
+      "maxDuration": 30,
+      "excludeFiles": "{docs/**,website/**,graphics/**,tests/**,data/**,scrapers/**,modules/**,publishers/**,scripts/**,supabase/**,ai/**,config/**,core/**,ui/**}"
+    }
+  }
+}
