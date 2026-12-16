@@ -250,7 +250,7 @@ def build_reels_motion_html(
         else ""
     )
 
-    eq_bars_html = "".join(f'<div class="eq-bar" data-eq="{i}"></div>' for i in range(14))
+    eq_bars_html = "".join(f'<div class="eq-bar" data-eq="{i}"></div>' for i in range(24))
     cta_site = "kamupersonelrehberiniz.me/haberler" if is_news else "kamupersonelrehberiniz.me"
 
     font_faces = ""
@@ -286,13 +286,66 @@ html, body {{
 #bg-scrim {{
   position: absolute; inset: 0;
   background:
-    radial-gradient(circle at 50% 24%, rgba(245,184,46,0.12) 0%, transparent 55%),
-    linear-gradient(180deg, rgba(5,7,12,0.72) 0%, {bg_tint} 45%, rgba(4,6,11,0.95) 100%);
+    radial-gradient(circle at 50% 24%, rgba(245,184,46,0.14) 0%, transparent 55%),
+    linear-gradient(180deg, rgba(5,7,12,0.72) 0%, {bg_tint} 45%, rgba(4,6,11,0.96) 100%);
 }}
+#bg-grid {{
+  position: absolute; inset: 0; pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.032) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.032) 1px, transparent 1px);
+  background-size: 90px 90px;
+  mask-image: radial-gradient(circle at 50% 45%, rgba(0,0,0,0.85) 20%, transparent 82%);
+  -webkit-mask-image: radial-gradient(circle at 50% 45%, rgba(0,0,0,0.85) 20%, transparent 82%);
+}}
+#bg-vignette {{
+  position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(circle at 50% 50%, transparent 48%, rgba(2,4,9,0.72) 100%);
+}}
+.ambient-orb {{
+  position: absolute; border-radius: 50%; pointer-events: none;
+  filter: blur(28px); will-change: transform, opacity;
+}}
+#orb-0 {{ width: 280px; height: 280px; background: rgba(245,184,46,0.16); left: 120px; top: 340px; }}
+#orb-1 {{ width: 340px; height: 340px; background: rgba(56,189,248,0.12); right: 80px; top: 680px; }}
+#orb-2 {{ width: 240px; height: 240px; background: rgba(99,102,241,0.14); left: 180px; top: 1120px; }}
+#orb-3 {{ width: 200px; height: 200px; background: rgba(16,185,129,0.11); right: 160px; top: 260px; }}
+#orb-4 {{ width: 300px; height: 300px; background: rgba(245,184,46,0.10); left: 390px; top: 1360px; }}
 #light-sweep {{
   position: absolute; top: -200px; left: -500px; width: 420px; height: 2400px;
-  background: linear-gradient(90deg, transparent, rgba(245,184,46,0.13), transparent);
+  background: linear-gradient(90deg, transparent, rgba(245,184,46,0.15), transparent);
   transform: rotate(18deg); pointer-events: none;
+}}
+#scene-wipe {{
+  position: absolute; top: -260px; left: -700px; width: 560px; height: 2500px;
+  background: linear-gradient(90deg, transparent, rgba(245,184,46,0.28), rgba(255,255,255,0.22), transparent);
+  transform: rotate(16deg); pointer-events: none; opacity: 0; z-index: 26;
+}}
+.hero-line-clip {{
+  overflow: hidden; max-width: 960px; padding: 2px 10px;
+}}
+.logo-halo {{
+  position: relative; display: flex; align-items: center; justify-content: center; margin-bottom: 36px;
+}}
+#logo-pulse {{
+  position: absolute; width: 224px; height: 224px; border-radius: 50%;
+  border: 2.5px solid {accent_gold}; opacity: 0.45; pointer-events: none;
+}}
+.logo-halo .logo-ring {{ margin-bottom: 0; }}
+.info-card {{
+  position: relative;
+  transition: none;
+}}
+.info-card.is-focus {{
+  border-color: {accent_gold};
+  background: rgba(18, 27, 48, 0.94);
+  box-shadow: 0 22px 54px rgba(0,0,0,0.62), 0 0 28px rgba(245,184,46,0.22);
+}}
+.phone-btn-wrap {{ position: relative; }}
+#phone-tap-ripple {{
+  position: absolute; right: 44px; top: 50%; width: 54px; height: 54px; margin-top: -27px;
+  border-radius: 50%; border: 3px solid #FFFFFF; background: rgba(255,255,255,0.25);
+  pointer-events: none; opacity: 0;
 }}
 #svg-decor {{
   position: absolute; inset: 0; width: 1080px; height: 1920px; pointer-events: none;
@@ -492,21 +545,23 @@ html, body {{
   opacity: 0;
 }}
 .sub-word {{
-  display: inline-block; margin: 0 6px;
+  display: inline-block; margin: 0 5px; padding: 2px 6px; border-radius: 10px;
   font-family: 'KPRDisplay', sans-serif; font-size: 40px; font-weight: 800; color: #F1F5F9;
 }}
 .sub-word.active {{
-  color: {accent_gold}; transform: scale(1.09);
+  color: {accent_gold}; background: rgba(245, 184, 46, 0.22);
+  border: 1px solid rgba(245, 184, 46, 0.68);
+  transform: scale(1.07);
   text-shadow: 0 0 22px rgba(245,184,46,0.55);
 }}
 #eq-wrap {{
   position: absolute; left: 68px; bottom: 176px;
-  display: flex; align-items: flex-end; gap: 7px; height: 42px; z-index: 28;
+  display: flex; align-items: flex-end; gap: 5px; height: 44px; z-index: 28;
 }}
 .eq-bar {{
-  width: 8px; height: 10px; border-radius: 99px;
+  width: 6px; height: 10px; border-radius: 99px;
   background: linear-gradient(180deg, {accent_gold}, {accent});
-  opacity: 0.86;
+  opacity: 0.9;
 }}
 .footer-brand {{
   position: absolute; right: 68px; bottom: 176px; z-index: 28;
@@ -526,15 +581,27 @@ html, body {{
 <div id="stage">
   {bg_img_html}
   <div id="bg-scrim"></div>
+  <div id="bg-grid"></div>
+  <div id="bg-vignette"></div>
+  <div class="ambient-orb" id="orb-0"></div>
+  <div class="ambient-orb" id="orb-1"></div>
+  <div class="ambient-orb" id="orb-2"></div>
+  <div class="ambient-orb" id="orb-3"></div>
+  <div class="ambient-orb" id="orb-4"></div>
   <div id="light-sweep"></div>
+  <div id="scene-wipe"></div>
 
   <svg id="svg-decor" viewBox="0 0 1080 1920" fill="none" xmlns="http://www.w3.org/2000/svg">
     <rect id="svg-frame-rect" x="34" y="34" width="1012" height="1852" rx="34"
           stroke="{accent}" stroke-width="{'3' if style == 'minimal_editorial' else '2'}"
           stroke-opacity="{'0.72' if style == 'minimal_editorial' else '0.32'}"
           stroke-dasharray="5760" stroke-dashoffset="5760"/>
-    <circle id="svg-radar-1" cx="540" cy="640" r="240" stroke="{accent}" stroke-opacity="0.22" stroke-width="2" stroke-dasharray="1508" stroke-dashoffset="1508"/>
-    <circle id="svg-radar-2" cx="540" cy="640" r="360" stroke="{accent_gold}" stroke-opacity="0.14" stroke-width="1.5" stroke-dasharray="14 14"/>
+    <path id="hud-tl" d="M 54 114 L 54 54 L 114 54" stroke="{accent_gold}" stroke-width="4" stroke-linecap="round" stroke-dasharray="120" stroke-dashoffset="120"/>
+    <path id="hud-tr" d="M 966 54 L 1026 54 L 1026 114" stroke="{accent_gold}" stroke-width="4" stroke-linecap="round" stroke-dasharray="120" stroke-dashoffset="120"/>
+    <path id="hud-bl" d="M 54 1806 L 54 1866 L 114 1866" stroke="{accent_gold}" stroke-width="4" stroke-linecap="round" stroke-dasharray="120" stroke-dashoffset="120"/>
+    <path id="hud-br" d="M 966 1866 L 1026 1866 L 1026 1806" stroke="{accent_gold}" stroke-width="4" stroke-linecap="round" stroke-dasharray="120" stroke-dashoffset="120"/>
+    <circle id="svg-radar-1" cx="540" cy="640" r="240" stroke="{accent}" stroke-opacity="0.24" stroke-width="2" stroke-dasharray="1508" stroke-dashoffset="1508"/>
+    <circle id="svg-radar-2" cx="540" cy="640" r="360" stroke="{accent_gold}" stroke-opacity="0.16" stroke-width="1.5" stroke-dasharray="14 14"/>
   </svg>
 
   <div class="top-segments">
@@ -552,12 +619,12 @@ html, body {{
 
   <!-- SAHNE 1 -->
   <section class="scene" id="scene-1">
-    {logo_block}
+    <div class="logo-halo"><div id="logo-pulse"></div>{logo_block}</div>
     <div class="hero-badge" id="hero-badge">{top_badge}</div>
     <div class="hero-eyebrow" id="hero-eyebrow">{eyebrow}</div>
-    <div class="hero-line" id="hero-l1">{line1}</div>
-    <div class="hero-line" id="hero-l2">{line2}</div>
-    <div class="hero-line" id="hero-l3">{line3}</div>
+    <div class="hero-line-clip"><div class="hero-line" id="hero-l1">{line1}</div></div>
+    <div class="hero-line-clip"><div class="hero-line" id="hero-l2">{line2}</div></div>
+    <div class="hero-line-clip"><div class="hero-line" id="hero-l3">{line3}</div></div>
     <div class="hero-divider" id="hero-divider"></div>
     <div class="meta-row">{meta_pills_html}</div>
   </section>
@@ -587,7 +654,7 @@ html, body {{
         <div class="phone-badge">✓ DOĞRULANMIŞ KAMU DUYURUSU</div>
         <div class="phone-inst">{inst_chip}</div>
         <div class="phone-sub">{line2}</div>
-        <div class="phone-btn">BAŞVURU ŞARTLARI &amp; KILAVUZ →</div>
+        <div class="phone-btn-wrap"><div class="phone-btn">BAŞVURU ŞARTLARI &amp; KILAVUZ →</div><div id="phone-tap-ripple"></div></div>
       </div>
     </div>
     <div class="cta-title" id="cta-title">TÜM DETAYLAR SİTEMİZDE</div>
@@ -618,9 +685,14 @@ html, body {{
 
   const elBg = document.getElementById("bg-photo");
   const elSweep = document.getElementById("light-sweep");
+  const elWipe = document.getElementById("scene-wipe");
   const elFrame = document.getElementById("svg-frame-rect");
+  const elHudBrackets = ["hud-tl", "hud-tr", "hud-bl", "hud-br"].map((id) => document.getElementById(id));
+  const elOrbs = [0, 1, 2, 3, 4].map((i) => document.getElementById("orb-" + i));
   const elRadar1 = document.getElementById("svg-radar-1");
   const elRadar2 = document.getElementById("svg-radar-2");
+  const elLogoPulse = document.getElementById("logo-pulse");
+  const elTapRipple = document.getElementById("phone-tap-ripple");
   const elS1 = document.getElementById("scene-1");
   const elS2 = document.getElementById("scene-2");
   const elS3 = document.getElementById("scene-3");
@@ -653,20 +725,47 @@ html, body {{
     const t = Math.max(0, Math.min(DURATION, Number(tRaw) || 0));
     const pAll = clamp01(t / DURATION);
 
-    // 1. Arka plan & ışık süpürmesi + SVG çizim animasyonu
-    const bgScale = 1.02 + 0.08 * pAll;
-    const bgBlur = t >= s1End && t <= s2End ? 6 * easeOutCubic(prog(t, s1End, s1End + 0.5)) : 2;
-    elBg.style.transform = "scale(" + bgScale.toFixed(4) + ") translateY(" + (-18 * pAll).toFixed(1) + "px)";
-    elBg.style.filter = "brightness(" + (t >= s1End && t <= s2End ? 0.26 : 0.36) + ") contrast(1.12) blur(" + bgBlur.toFixed(1) + "px)";
+    // 1. Arka plan, ortam bokeh küreleri & SVG köşe HUD çizimi
+    const bgScale = 1.02 + 0.09 * pAll;
+    const bgBlur = t >= s1End && t <= s2End ? 6.5 * easeOutCubic(prog(t, s1End, s1End + 0.5)) : 2;
+    elBg.style.transform = "scale(" + bgScale.toFixed(4) + ") translateY(" + (-22 * pAll).toFixed(1) + "px)";
+    elBg.style.filter = "brightness(" + (t >= s1End && t <= s2End ? 0.25 : 0.36) + ") contrast(1.14) blur(" + bgBlur.toFixed(1) + "px)";
+
+    elOrbs.forEach((orb, idx) => {{
+      if (!orb) return;
+      const dx = Math.sin(t * (0.45 + idx * 0.12) + idx * 1.4) * (28 + idx * 6);
+      const dy = Math.cos(t * (0.38 + idx * 0.10) + idx * 1.1) * (24 + idx * 5);
+      const op = 0.55 + 0.4 * Math.sin(t * 1.3 + idx);
+      orb.style.transform = "translate(" + dx.toFixed(1) + "px, " + dy.toFixed(1) + "px)";
+      orb.style.opacity = op.toFixed(2);
+    }});
 
     const sweepX = -520 + 2100 * ((t * 0.22) % 1);
     elSweep.style.left = sweepX.toFixed(1) + "px";
 
+    // Diyagonal sahne geçiş süpürmesi (s1End ve s2End etrafında)
+    let wipeOp = 0, wipeX = -700;
+    const w1 = prog(t, s1End - 0.26, s1End + 0.22);
+    const w2 = prog(t, s2End - 0.26, s2End + 0.22);
+    if (w1 > 0 && w1 < 1) {{
+      wipeOp = Math.sin(w1 * Math.PI) * 0.92;
+      wipeX = -650 + 2100 * easeOutCubic(w1);
+    }} else if (w2 > 0 && w2 < 1) {{
+      wipeOp = Math.sin(w2 * Math.PI) * 0.92;
+      wipeX = -650 + 2100 * easeOutCubic(w2);
+    }}
+    if (elWipe) {{
+      elWipe.style.opacity = wipeOp.toFixed(3);
+      elWipe.style.left = wipeX.toFixed(1) + "px";
+    }}
+
     const frameDraw = easeOutCubic(prog(t, 0.05, 1.8));
     elFrame.setAttribute("stroke-dashoffset", String((5760 * (1 - frameDraw)).toFixed(1)));
+    const hudDraw = easeOutCubic(prog(t, 0.05, 0.75));
+    elHudBrackets.forEach((b) => {{ if (b) b.setAttribute("stroke-dashoffset", String((120 * (1 - hudDraw)).toFixed(1))); }});
     const radarDraw = easeOutCubic(prog(t, 0.1, 1.4));
     elRadar1.setAttribute("stroke-dashoffset", String((1508 * (1 - radarDraw)).toFixed(1)));
-    elRadar2.setAttribute("transform", "rotate(" + (t * 14).toFixed(1) + " 540 640)");
+    elRadar2.setAttribute("transform", "rotate(" + (t * 16).toFixed(1) + " 540 640)");
 
     if (elLiveDot) {{
       const pulse = 0.65 + 0.35 * Math.sin(t * 6.5);
@@ -682,15 +781,22 @@ html, body {{
     elSegs[2].style.width = (prog(t, s2End, DURATION) * 100).toFixed(2) + "%";
     elBotFill.style.width = (pAll * 100).toFixed(2) + "%";
 
-    // 2. SAHNE 1 (0 -> s1End)
+    // 2. SAHNE 1 (0 -> s1End): Derinlik Zoom-Through & Kinetik Mask Reveal
     const s1In = easeOutCubic(prog(t, 0.0, 0.35));
-    const s1Out = 1 - easeOutCubic(prog(t, s1End - 0.35, s1End));
+    const s1ExitP = easeOutCubic(prog(t, s1End - 0.35, s1End));
+    const s1Out = 1 - s1ExitP;
     const s1Op = s1In * s1Out;
     elS1.style.opacity = s1Op.toFixed(3);
+    elS1.style.transform = "scale(" + (0.96 + 0.04 * s1In + 0.06 * s1ExitP).toFixed(4) + ")";
     if (s1Op > 0.005) {{
       const pLogo = easeOutBack(prog(t, 0.05, 0.65));
       heroLogo.style.transform = "scale(" + (0.45 + 0.55 * pLogo).toFixed(3) + ")";
       heroLogo.style.opacity = clamp01(prog(t, 0.05, 0.35)).toFixed(3);
+      if (elLogoPulse) {{
+        const lp = (t * 0.85) % 1;
+        elLogoPulse.style.transform = "scale(" + (1 + 0.28 * lp).toFixed(3) + ")";
+        elLogoPulse.style.opacity = ((1 - lp) * 0.55).toFixed(3);
+      }}
 
       const pB = easeOutCubic(prog(t, 0.2, 0.6));
       heroBadge.style.transform = "translateY(" + (34 * (1 - pB)).toFixed(1) + "px)";
@@ -700,60 +806,74 @@ html, body {{
       heroEyebrow.style.opacity = pE.toFixed(3);
 
       [heroL1, heroL2, heroL3].forEach((el, idx) => {{
-        const pL = easeOutBack(prog(t, 0.42 + idx * 0.16, 0.92 + idx * 0.16));
-        el.style.transform = "translateY(" + (46 * (1 - pL)).toFixed(1) + "px)";
-        el.style.opacity = clamp01(prog(t, 0.42 + idx * 0.16, 0.72 + idx * 0.16)).toFixed(3);
+        const pL = easeOutBack(prog(t, 0.38 + idx * 0.14, 0.86 + idx * 0.14));
+        el.style.transform = "translateY(" + (96 * (1 - pL)).toFixed(1) + "px)";
+        el.style.opacity = clamp01(prog(t, 0.38 + idx * 0.14, 0.66 + idx * 0.14)).toFixed(3);
       }});
 
-      const pD = easeOutCubic(prog(t, 0.9, 1.45));
+      const pD = easeOutCubic(prog(t, 0.88, 1.42));
       heroDiv.style.transform = "scaleX(" + pD.toFixed(3) + ")";
       heroDiv.style.opacity = pD.toFixed(3);
 
       metaPills.forEach((pill, i) => {{
-        const pm = easeOutCubic(prog(t, 1.05 + i * 0.14, 1.48 + i * 0.14));
-        pill.style.transform = "translateY(" + (24 * (1 - pm)).toFixed(1) + "px)";
+        const pm = easeOutCubic(prog(t, 1.02 + i * 0.13, 1.45 + i * 0.13));
+        pill.style.transform = "translateY(" + (26 * (1 - pm)).toFixed(1) + "px)";
         pill.style.opacity = pm.toFixed(3);
       }});
     }}
 
-    // 3. SAHNE 2 (s1End -> s2End)
-    const s2In = easeOutCubic(prog(t, s1End - 0.15, s1End + 0.35));
-    const s2Out = 1 - easeOutCubic(prog(t, s2End - 0.35, s2End));
+    // 3. SAHNE 2 (s1End -> s2End): Kademeli Kart Girişi + Aktif Odak Taraması
+    const s2In = easeOutCubic(prog(t, s1End - 0.16, s1End + 0.36));
+    const s2ExitP = easeOutCubic(prog(t, s2End - 0.35, s2End));
+    const s2Out = 1 - s2ExitP;
     const s2Op = s2In * s2Out;
     elS2.style.opacity = s2Op.toFixed(3);
+    elS2.style.transform = "scale(" + (0.95 + 0.05 * s2In + 0.05 * s2ExitP).toFixed(4) + ")";
     if (s2Op > 0.005) {{
       const ph = easeOutCubic(prog(t, s1End, s1End + 0.48));
       s2Header.style.transform = "translateY(" + (-30 * (1 - ph)).toFixed(1) + "px)";
       s2Header.style.opacity = ph.toFixed(3);
 
+      const s2Span = Math.max(1.2, (s2End - s1End) - 0.9);
+      const focusIdx = infoCards.length ? Math.min(infoCards.length - 1, Math.floor(((t - (s1End + 0.45)) / s2Span) * infoCards.length)) : -1;
+
       infoCards.forEach((card, idx) => {{
-        const tStart = s1End + 0.22 + idx * 0.26;
-        const pc = easeOutBack(prog(t, tStart, tStart + 0.52));
+        const tStart = s1End + 0.18 + idx * 0.24;
+        const pc = easeOutBack(prog(t, tStart, tStart + 0.50));
         const dir = (STYLE === "data_spotlight" && idx % 2 === 1) ? 1 : -1;
         const shiftX = STYLE === "data_spotlight" ? dir * 70 * (1 - pc) : 0;
-        const shiftY = STYLE === "data_spotlight" ? 0 : 42 * (1 - pc);
-        card.style.transform = "translate(" + shiftX.toFixed(1) + "px, " + shiftY.toFixed(1) + "px)";
-        card.style.opacity = clamp01(prog(t, tStart, tStart + 0.28)).toFixed(3);
+        const shiftY = STYLE === "data_spotlight" ? 0 : 44 * (1 - pc);
+        const isFocus = (idx === focusIdx && t >= s1End + 0.45);
+        const focusScale = isFocus ? 1.022 : 1.0;
+        card.classList.toggle("is-focus", isFocus);
+        card.style.transform = "translate(" + shiftX.toFixed(1) + "px, " + shiftY.toFixed(1) + "px) scale(" + focusScale.toFixed(3) + ")";
+        card.style.opacity = clamp01(prog(t, tStart, tStart + 0.26)).toFixed(3);
       }});
     }}
 
-    // 4. SAHNE 3 (s2End -> DURATION)
-    const s3In = easeOutCubic(prog(t, s2End - 0.15, s2End + 0.42));
+    // 4. SAHNE 3 (s2End -> DURATION): Süzülen Telefon & CTA Tap-Ripple Halkası
+    const s3In = easeOutCubic(prog(t, s2End - 0.16, s2End + 0.42));
     elS3.style.opacity = s3In.toFixed(3);
     if (s3In > 0.005) {{
       const pp = easeOutBack(prog(t, s2End, s2End + 0.65));
-      phoneMock.style.transform = "translateY(" + (90 * (1 - pp)).toFixed(1) + "px) scale(" + (0.9 + 0.1 * pp).toFixed(3) + ")";
-      const pt = easeOutCubic(prog(t, s2End + 0.28, s2End + 0.72));
+      const floatY = Math.sin((t - s2End) * 2.8) * 7 * clamp01(pp);
+      phoneMock.style.transform = "translateY(" + (90 * (1 - pp) + floatY).toFixed(1) + "px) scale(" + (0.9 + 0.1 * pp).toFixed(3) + ")";
+      if (elTapRipple) {{
+        const rp = ((t - s2End) * 1.15) % 1;
+        elTapRipple.style.transform = "scale(" + (0.6 + 1.25 * rp).toFixed(2) + ")";
+        elTapRipple.style.opacity = (Math.max(0, 1 - rp) * 0.72 * clamp01(pp)).toFixed(3);
+      }}
+      const pt = easeOutCubic(prog(t, s2End + 0.26, s2End + 0.70));
       ctaTitle.style.opacity = pt.toFixed(3);
       ctaTitle.style.transform = "translateY(" + (24 * (1 - pt)).toFixed(1) + "px)";
-      const ps = easeOutCubic(prog(t, s2End + 0.45, s2End + 0.9));
+      const ps = easeOutCubic(prog(t, s2End + 0.42, s2End + 0.88));
       ctaSub.style.opacity = ps.toFixed(3);
-      const pc = easeOutBack(prog(t, s2End + 0.58, s2End + 1.05));
+      const pc = easeOutBack(prog(t, s2End + 0.56, s2End + 1.02));
       ctaPill.style.opacity = clamp01(pc).toFixed(3);
       ctaPill.style.transform = "scale(" + (0.85 + 0.15 * pc).toFixed(3) + ")";
     }}
 
-    // 5. Karaoke Alt Yazı & Canlı Ses Dalgası
+    // 5. Karaoke Alt Yazı & 24 Çubuklu Simetrik Ses Dalgası
     let isSpeaking = false;
     let activePhrase = null;
     for (let i = 0; i < PHRASES.length; i++) {{
@@ -774,10 +894,13 @@ html, body {{
       elSub.style.opacity = "0";
     }}
 
+    const halfEq = eqBars.length / 2;
     eqBars.forEach((bar, idx) => {{
+      const dist = Math.abs(idx - halfEq + 0.5) / halfEq;
+      const env = 1.0 - 0.52 * dist;
       const wave = isSpeaking
-        ? 12 + 28 * Math.abs(Math.sin(t * 10.5 + idx * 0.72)) * (0.6 + 0.4 * Math.cos(t * 4.3 + idx))
-        : 8 + 10 * Math.abs(Math.sin(t * 3.8 + idx * 0.6));
+        ? (10 + 32 * env * Math.abs(Math.sin(t * 11.2 + idx * 0.58)) * (0.65 + 0.35 * Math.cos(t * 4.7 + idx)))
+        : (6 + 10 * env * Math.abs(Math.sin(t * 3.8 + idx * 0.45)));
       bar.style.height = wave.toFixed(1) + "px";
     }});
   }};
@@ -842,10 +965,14 @@ def render_motion_reels_mp4(
         filter_complex = (
             f"[0:v]{vf_broadcast}[vout];"
             f"[2:a]aformat=sample_rates=44100:channel_layouts=stereo,"
-            f"highpass=f=85,adelay=450|450,loudnorm=I=-14:TP=-1.5:LRA=7,asplit=2[vo_mix][vo_sc];"
+            f"highpass=f=80,"
+            f"equalizer=f=185:width_type=o:width=1.2:g=2.4,"
+            f"equalizer=f=3200:width_type=o:width=1.1:g=1.6,"
+            f"acompressor=threshold=-18dB:ratio=2.8:attack=12:release=140:makeup=2,"
+            f"adelay=450|450,alimiter=limit=0.92,asplit=2[vo_mix][vo_sc];"
             f"[1:a]aformat=sample_rates=44100:channel_layouts=stereo,"
             f"volume={vol:.3f},afade=t=in:st=0:d=0.6,afade=t=out:st={fade_out_start:.2f}:d=1.3[bg_base];"
-            f"[bg_base][vo_sc]sidechaincompress=threshold=0.025:ratio=6:attack=40:release=380:makeup=1[bg_ducked];"
+            f"[bg_base][vo_sc]sidechaincompress=threshold=0.022:ratio=5.5:attack=35:release=420:makeup=1[bg_ducked];"
             f"[bg_ducked][vo_mix]amix=inputs=2:duration=first:dropout_transition=0:normalize=0,"
             f"alimiter=limit=0.95[aout]"
         )

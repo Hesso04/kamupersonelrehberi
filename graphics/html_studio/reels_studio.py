@@ -15,6 +15,7 @@ import base64
 import concurrent.futures
 import json
 import math
+import os
 import re
 import shutil
 import struct
@@ -31,15 +32,36 @@ ROOT_DIR = Path(__file__).resolve().parent.parent.parent
 AUDIO_DIR = ROOT_DIR / "graphics" / "assets" / "audio"
 LIBRARY_DIR = ROOT_DIR / "website" / "assets" / "audio" / "library"
 MUSIC_MANIFEST_PATH = ROOT_DIR / "website" / "data" / "music_library_manifest.json"
+DEFAULT_PIPER_MODEL = ROOT_DIR / "graphics" / "assets" / "tts" / "tr_TR-dfki-medium.onnx"
 
-DEFAULT_VOICE = "tr-TR-AhmetNeural"
+DEFAULT_VOICE = "tr-TR-EmelNeural"
 ALLOWED_VOICES = {
-    "tr-TR-AhmetNeural": {"label": "Ahmet — Haber Spikeri (Erkek)", "rate": "+4%"},
-    "tr-TR-EmelNeural": {"label": "Emel — Haber Spikeri (Kadın)", "rate": "+3%"},
+    "tr-TR-EmelNeural": {"label": "Emel — Doğal Haber Spikeri (Kadın)", "rate": "+0%", "pitch": "-1Hz"},
+    "tr-TR-AhmetNeural": {"label": "Ahmet — Tok Haber Spikeri (Erkek)", "rate": "+0%", "pitch": "-2Hz"},
+    "en-US-AvaMultilingualNeural": {"label": "Ava HD — Doğal Türkçe Podcast (Kadın)", "rate": "+0%", "pitch": "+0Hz"},
+    "en-US-AndrewMultilingualNeural": {"label": "Andrew HD — Doğal Türkçe Podcast (Erkek)", "rate": "+0%", "pitch": "-1Hz"},
 }
 
 _TR_LOWER_MAP = str.maketrans({"İ": "i", "I": "ı", "Ğ": "ğ", "Ü": "ü", "Ş": "ş", "Ö": "ö", "Ç": "ç"})
 _TR_UPPER_MAP = str.maketrans({"i": "İ", "ı": "I", "ğ": "Ğ", "ü": "Ü", "ş": "Ş", "ö": "Ö", "ç": "Ç"})
+
+_TR_MONTHS = {
+    "01": "Ocak", "02": "Şubat", "03": "Mart", "04": "Nisan",
+    "05": "Mayıs", "06": "Haziran", "07": "Temmuz", "08": "Ağustos",
+    "09": "Eylül", "10": "Ekim", "11": "Kasım", "12": "Aralık",
+}
+
+_ROMAN_ORDINAL_MAP = {
+    "II": "ikinci",
+    "III": "üçüncü",
+    "IV": "dördüncü",
+    "V": "beşinci",
+}
+
+_DANGLING_TAIL_WORDS = {
+    "ve", "ile", "için", "veya", "ya", "da", "de", "kadar",
+    "üzere", "gibi", "olan", "olarak", "bir", "bu", "şu", "o",
+}
 
 _PRESERVE_ACRONYMS = {
     "KPSS", "ÖSYM", "AFAD", "SGK", "TOKİ", "MEB", "HSK", "MSB", "TCDD", "TÜBİTAK",
@@ -47,6 +69,8 @@ _PRESERVE_ACRONYMS = {
     "RTÜK", "KVKK", "TÜİK", "TİKA", "YTB", "YÖK", "KGM", "DHMİ", "BOTAŞ", "EÜAŞ",
     "TEİAŞ", "TÜRASAŞ", "İBB", "ABB", "İSKİ", "EGO", "İETT", "PTT", "TRT", "TSK",
     "JGK", "PA", "POMEM", "PMYO", "DGS", "YDS", "EKPSS", "MEYS", "ÇSGB", "HMB",
+    "KHK", "MYO", "İİBF", "TBMM", "AİLE", "TÜRKŞEKER", "MKE", "TİGEM", "TMO",
+    "ÇAYKUR", "BİK", "TÜSEB", "TİTCK", "YÖKAK", "ÖİB", "EPDK",
 }
 
 
@@ -70,44 +94,139 @@ def _tr_title_word(word: str) -> str:
     return _tr_upper(low[0]) + low[1:]
 
 
+def _trim_turkish_sentence_safe(text: str, max_chars: int = 160) -> str:
+    """
+    Metni asla kelime ortasından kesmez; cümle/virgül/kelime sınırına göre kısaltır,
+    üç nokta ve sarkan bağlaçları ('ve', 'ile', 'için'...) temizler.
+    """
+    s = re.sub(r"(?:\.\.\.|…)+\s*$", "", str(text or "").strip())
+    s = re.sub(r"\s+", " ", s).strip(" -–—:;/,")
+    if not s:
+        return ""
+    if len(s) > max_chars:
+        cand = s[:max_chars]
+        # 1. Tam cümle sonu varsa
+        sent_end = max(cand.rfind("."), cand.rfind("!"), cand.rfind("?"))
+        if sent_end >= int(max_chars * 0.45):
+            s = cand[: sent_end + 1].strip()
+        else:
+            # 2. Virgül / noktalı virgül sınırı
+            comma_end = max(cand.rfind(","), cand.rfind(";"))
+            if comma_end >= int(max_chars * 0.55):
+                s = cand[:comma_end].strip()
+            else:
+                # 3. Kelime sınırı
+                sp = cand.rfind(" ")
+                s = (cand[:sp] if sp > 12 else cand).strip()
+    # Sonda sarkan yarım bağlaç kalmışsa temizle
+    words = s.split(" ")
+    while len(words) > 2 and _tr_lower(words[-1].strip(".,!?:;")) in _DANGLING_TAIL_WORDS:
+        words.pop()
+    s = " ".join(words).strip(" -–—:;/,")
+    return s
+
+
+def _expand_kpss_slash_codes(match: re.Match) -> str:
+    parts = [p.strip() for p in match.group(0).split("/") if p.strip()]
+    spoken = [f"P {p[1:]}" if len(p) > 1 and p[0].upper() == "P" else p for p in parts]
+    if len(spoken) <= 1:
+        return spoken[0] if spoken else ""
+    if len(spoken) == 2:
+        return f"{spoken[0]} ve {spoken[1]}"
+    return ", ".join(spoken[:-1]) + f" ve {spoken[-1]}"
+
+
 def naturalize_turkish_for_tts(text_in: str) -> str:
     """
-    Büyük harfli kurum/başlık metinlerini ve kısaltmaları Neural TTS'in doğal, akıcı
-    Türkçe diksiyonla okuyabileceği biçime dönüştürür.
+    8 adımlı Türkçe TTS normalizasyonu:
+      1) URL, #hashtag, @mention, emoji ve kesilme ('...') kalıntılarını temizler
+      2) Parantez içi bürokratik dosya/sayı kodlarını sadeleştirir
+      3) Tarih ve tarih aralıklarını doğal konuşma diline açar (17-31 Aralık -> 17 ile 31 Aralık arası)
+      4) Kurum/unvan kısaltmaları (4/B, 657/4-B, P3/P93, Öğr. Gör., %100, II. Dönem) açılır
+      5) Korunacak kısaltma sözlüğüyle güvenli Türkçe Title/Sentence Case uygulanır
     """
     s = re.sub(r"\s+", " ", str(text_in or "")).strip()
     if not s:
         return ""
-    # Emoji ve süsleme sembollerini kaldır
+
+    # 1) URL, hashtag, mention, emoji ve kesilme kalıntıları
+    s = re.sub(r"https?://\S+|www\.\S+", " ", s, flags=re.IGNORECASE)
+    s = re.sub(r"(?:^|\s)[#@][\wçğıöşüÇĞİÖŞÜ-]+", " ", s)
     s = re.sub(r"[📢🚨📌🎓📊📍🗓👉💬🔗🕒🟢🟡🔴⚡✨🎬🎵🎙️•↓↗✓✕]", " ", s)
-    # Kısaltmaları doğal telaffuza aç
+    s = re.sub(r"(?:\.\.\.|…)+", " ", s)
+    s = re.sub(r"\bkamupersonelrehberiniz\.me(?:/\S*)?", "kamu personel rehberiniz nokta me", s, flags=re.IGNORECASE)
+
+    # 2) Bürokratik parantez kodları (ör. (2026/4 Sayılı ...), (İlan No: ...))
+    s = re.sub(r"\(\s*(?:ilan\s*no|sayı|ek|20\d{2}/\d+)[^)]{0,60}\)", " ", s, flags=re.IGNORECASE)
+    s = re.sub(r"\(\s*\)", " ", s)
+
+    # Binlik ayraçlı sayıları (1.170 -> 1170) ve tarih/saatleri dönüştür
+    s = re.sub(r"\b(\d{1,3})\.(\d{3})\b", r"\1\2", s)
+
+    # 3) Tarihler, Roma rakamları & sayı formatı (case dönüşümünden önce)
+    s = re.sub(
+        r"\b(II|III|IV|V)\.\s+(?=[A-Za-zÇĞİÖŞÜçğıöşü]{2,})",
+        lambda m: f"{_ROMAN_ORDINAL_MAP.get(m.group(1).upper(), m.group(1))} ",
+        s,
+    )
+    s = re.sub(
+        r"\b(0?[1-9]|[12]\d|3[01])[./](0?[1-9]|1[0-2])[./](20\d{2})\b",
+        lambda m: f"{int(m.group(1))} {_TR_MONTHS.get(m.group(2).zfill(2), m.group(2))} {m.group(3)}",
+        s,
+    )
+    s = re.sub(
+        r"\b(20\d{2})[-/](0?[1-9]|1[0-2])[-/](0?[1-9]|[12]\d|3[01])\b",
+        lambda m: f"{int(m.group(3))} {_TR_MONTHS.get(m.group(2).zfill(2), m.group(2))} {m.group(1)}",
+        s,
+    )
+
+    # 4) Eğer metin çoğunlukla BÜYÜK HARF ise doğal Türkçe Title/Sentence Case yap (açılımlardan önce)
+    letters = [ch for ch in s if ch.isalpha()]
+    upper_ratio = (sum(1 for ch in letters if ch.isupper()) / max(1, len(letters)))
+    if upper_ratio > 0.62:
+        words = s.split(" ")
+        s = " ".join(_tr_title_word(w) for w in words if w)
+
+    s = re.sub(
+        r"\b(\d{1,2})\s*[-–—]\s*(\d{1,2})\s+(Ocak|Şubat|Mart|Nisan|Mayıs|Haziran|Temmuz|Ağustos|Eylül|Ekim|Kasım|Aralık)\b",
+        r"\1 ile \2 \3 arası",
+        s,
+        flags=re.IGNORECASE,
+    )
+
+    # 5) Kamu kısaltmaları, kanun kodları & yüzde (nokta kalıntılarını da yut)
+    s = re.sub(r"\b657\s*/\s*4\s*[-]?\s*B\b", "657 sayılı kanun 4 B", s, flags=re.IGNORECASE)
+    s = re.sub(r"\b4\s*/\s*B\b", "4 B", s, flags=re.IGNORECASE)
+    s = re.sub(r"\b4\s*/\s*D\b", "4 D", s, flags=re.IGNORECASE)
+    s = re.sub(r"\b(?:P\d{1,3}\s*/\s*)+P\d{1,3}\b", _expand_kpss_slash_codes, s, flags=re.IGNORECASE)
+    s = re.sub(r"%\s*(\d+(?:[.,]\d+)?)", r"yüzde \1", s)
+
     replacements = [
-        (r"\bÜNV\.?\b", "Üniversitesi"),
-        (r"\bÜNİ\.?\b", "Üniversitesi"),
-        (r"\bBŞK\.?\b", "Başkanlığı"),
-        (r"\bMD\.?\b", "Müdürlüğü"),
-        (r"\bMÜD\.?\b", "Müdürlüğü"),
-        (r"\bBAK\.?\b", "Bakanlığı"),
-        (r"\bBEL\.?\b", "Belediyesi"),
-        (r"\bGEN\.?\s*MÜD\.?\b", "Genel Müdürlüğü"),
+        (r"\bÖğr\.?\s*Gör\b\.?", "Öğretim Görevlisi"),
+        (r"\bArş\.?\s*Gör\b\.?", "Araştırma Görevlisi"),
+        (r"\bDoç\.\s*Dr\b\.?", "Doçent Doktor"),
+        (r"\bProf\.\s*Dr\b\.?", "Profesör Doktor"),
+        (r"\bDr\b\.?(?=\s+[A-Za-zÇĞİÖŞÜçğıöşü])", "Doktor"),
+        (r"\bGen\.?\s*Müd\b\.?", "Genel Müdürlüğü"),
+        (r"\bMüh\b\.?", "Mühendis"),
+        (r"\bUzm\b\.?", "Uzman"),
+        (r"\bYrd\b\.?", "Yardımcısı"),
+        (r"\bÜnv\b\.?", "Üniversitesi"),
+        (r"\bÜni\b\.?", "Üniversitesi"),
+        (r"\bBşk\b\.?", "Başkanlığı"),
+        (r"\bMd\b\.?", "Müdürlüğü"),
+        (r"\bMüd\b\.?", "Müdürlüğü"),
+        (r"\bBak\b\.?", "Bakanlığı"),
+        (r"\bBel\b\.?", "Belediyesi"),
+        (r"\bA\.Ş\b\.?", "Anonim Şirketi"),
+        (r"\bvb\b\.?", "ve benzeri"),
         (r"\bT\.C\.?\s*", ""),
-        (r"\b4/B\b", "4 B"),
-        (r"\b4/D\b", "4 D"),
+        (r"\b(20\d{2})/(\d{1,2})\b", r"\1 taksim \2"),
     ]
     for pat, rep in replacements:
         s = re.sub(pat, rep, s, flags=re.IGNORECASE)
 
-    # Binlik ayraçlı sayıları (1.170 -> 1170) doğal okunacak forma getir
-    s = re.sub(r"\b(\d{1,3})\.(\d{3})\b", r"\1\2", s)
-
-    # Eğer metin çoğunlukla BÜYÜK HARF ise doğal Türkçe Title/Sentence Case yap
-    letters = [ch for ch in s if ch.isalpha()]
-    upper_ratio = (sum(1 for ch in letters if ch.isupper()) / max(1, len(letters)))
-    if upper_ratio > 0.65:
-        words = s.split(" ")
-        s = " ".join(_tr_title_word(w) for w in words if w)
-
-    s = re.sub(r"\s+", " ", s).strip(" -–—:,")
+    s = re.sub(r"\s+", " ", s).strip(" -–—:,;/")
     return s
 
 
@@ -119,29 +238,31 @@ def build_reels_voiceover_script(
     start_short_tr: str = "",
     kpss_free: bool = False,
     custom_text: str = "",
+    raw_title: str = "",
+    raw_subtitle: str = "",
 ) -> str:
     """
     İlan veya haber için 6–9 saniyelik, doğal haber spikeri tonunda Türkçe seslendirme metni üretir.
-    Başvurusu henüz başlamamış ilanlarda asla 'başladı' demez; başlangıç tarihini doğru okur.
+    Varsa kesilmemiş `raw_title`/`raw_subtitle` alanlarını önceliklendirir; asla kelime ortasından kesmez.
     """
     if custom_text and custom_text.strip():
-        return re.sub(r"\s+", " ", custom_text.strip())[:240]
+        return _trim_turkish_sentence_safe(naturalize_turkish_for_tts(custom_text), max_chars=240)
 
-    clean_title = naturalize_turkish_for_tts(title)
-    clean_sub = naturalize_turkish_for_tts(subtitle)
+    eff_title = raw_title if (raw_title and raw_title.strip()) else title
+    eff_sub = raw_subtitle if (raw_subtitle and raw_subtitle.strip()) else subtitle
+
+    clean_title = naturalize_turkish_for_tts(eff_title)
+    clean_sub = naturalize_turkish_for_tts(eff_sub)
 
     if is_news:
         headline_read = clean_title or clean_sub or "Önemli kamu gündemi gelişmesi"
-        headline_read = headline_read.rstrip(".!?")
-        if len(headline_read) > 125:
-            headline_read = headline_read[:122].rsplit(" ", 1)[0]
-        return f"Son dakika! {headline_read}. Tüm detaylar açıklamada."
+        headline_read = _trim_turkish_sentence_safe(headline_read.rstrip(".!?"), max_chars=125)
+        return f"Son dakika. {headline_read}. Tüm detaylar açıklamada."
 
-    # İlan modu: kurum + kontenjan/kadro
+    # İlan modu: kurum + kadro (ekleri konuşma diline çek)
     inst = re.sub(r"\b(Rektörlüğü|Rektörlüğünden|Başkanlığından|Bakanlığından|Müdürlüğünden)$", "", clean_title, flags=re.IGNORECASE).strip()
     inst = inst or clean_title or "Kamu kurumu"
 
-    # Alt başlıktaki tekrar eden "Başladı / Yakında / Başvuruları" sözcüklerini temizle
     sub_core = re.sub(
         r"\b(başvuruları\s+başladı|başladı|yakında|başlıyor|resmen\s+açıldı)\b!?",
         "",
@@ -153,9 +274,14 @@ def build_reels_voiceover_script(
     elif "alım" not in _tr_lower(sub_core) and "ilan" not in _tr_lower(sub_core):
         sub_core = f"{sub_core} alımı"
 
-    # Alt başlık kurum adıyla başlıyorsa tekrarı sil
+    # Türkçe İ/I uzunluk kaymasını önlemek için token bazlı kurum önek temizliği
     if _tr_lower(sub_core).startswith(_tr_lower(inst)):
-        sub_core = sub_core[len(inst):].strip(" -–—:,") or "personel alımı"
+        sub_core = re.sub(
+            r"^" + re.escape(inst) + r"[\s\-–—:,]*",
+            "",
+            sub_core,
+            flags=re.IGNORECASE,
+        ).strip(" -–—:,") or "personel alımı"
 
     try:
         from graphics.html_studio.renderer import SHOW_QUOTA_IN_SOCIAL_CARDS
@@ -168,15 +294,16 @@ def build_reels_voiceover_script(
         if not sub_core or _tr_lower(sub_core) in ("alım", "alımı"):
             sub_core = "personel alımı"
 
+    sub_core = _trim_turkish_sentence_safe(sub_core, max_chars=96) or "personel alımı"
     kpss_note = "KPSS şartsız alım. " if kpss_free else ""
 
     if is_upcoming:
         st = naturalize_turkish_for_tts(start_short_tr)
         if st:
-            return f"Dikkat! {inst}, {sub_core} başvuruları {st} tarihinde başlıyor. {kpss_note}Tüm başvuru şartları açıklamada."
-        return f"Dikkat! {inst}, {sub_core} başvuru takvimi açıklandı. {kpss_note}Tüm detaylar açıklamada."
+            return f"Dikkat. {inst}, {sub_core} başvuruları {st} tarihinde başlıyor. {kpss_note}Tüm başvuru şartları açıklamada."
+        return f"Dikkat. {inst}, {sub_core} başvuru takvimi açıklandı. {kpss_note}Tüm detaylar açıklamada."
 
-    return f"Dikkat! {inst}, {sub_core} başvuruları başladı. {kpss_note}Tüm detaylar açıklamada."
+    return f"Dikkat. {inst}, {sub_core} başvuruları başladı. {kpss_note}Tüm detaylar açıklamada."
 
 
 def _find_ffmpeg() -> Optional[str]:
@@ -226,6 +353,47 @@ def _probe_audio_duration(audio_path: Path) -> float:
         return 6.0
 
 
+def _synthesize_piper_fallback(clean_text: str, out_mp3_path: Path) -> Optional[Path]:
+    """
+    edge-tts erişilemezse varsa lokal Piper TTS + ONNX Türkçe modeliyle tamamen çevrimdışı ses üretir.
+    """
+    piper_bin = shutil.which("piper")
+    model_env = os.getenv("PIPER_MODEL_PATH", "").strip()
+    model_path = Path(model_env) if model_env else DEFAULT_PIPER_MODEL
+    if not piper_bin or not model_path.is_file():
+        return None
+    ffmpeg_bin = _find_ffmpeg()
+    try:
+        wav_tmp = out_mp3_path.with_suffix(".piper.wav")
+        proc = subprocess.run(
+            [piper_bin, "--model", str(model_path), "--output_file", str(wav_tmp)],
+            input=clean_text,
+            text=True,
+            capture_output=True,
+            timeout=35,
+        )
+        if proc.returncode != 0 or not wav_tmp.is_file():
+            return None
+        if ffmpeg_bin:
+            conv = subprocess.run(
+                [ffmpeg_bin, "-y", "-nostats", "-loglevel", "error", "-i", str(wav_tmp), "-c:a", "libmp3lame", "-b:a", "128k", str(out_mp3_path)],
+                capture_output=True,
+                timeout=20,
+            )
+            try:
+                wav_tmp.unlink(missing_ok=True)
+            except Exception:
+                pass
+            if conv.returncode == 0 and out_mp3_path.is_file() and out_mp3_path.stat().st_size > 1200:
+                return out_mp3_path
+        else:
+            wav_tmp.rename(out_mp3_path)
+            return out_mp3_path
+    except Exception as exc:
+        print(f"⚠️ Piper offline TTS yedeği başarısız: {str(exc)[:100]}")
+    return None
+
+
 def synthesize_turkish_voiceover_with_timings(
     text_script: str,
     out_mp3_path: Path,
@@ -233,25 +401,36 @@ def synthesize_turkish_voiceover_with_timings(
     delay_offset_sec: float = 0.45,
 ) -> Tuple[Optional[Path], List[Dict[str, Any]]]:
     """
-    Microsoft Azure Neural Türkçe ses motoru (edge-tts) ile MP3 seslendirme VE
-    milisaniye hassasiyetinde WordBoundary kelime zaman damgalarını birlikte üretir.
+    Microsoft Azure Neural Türkçe ses motoru (edge-tts, rate + pitch prosodisi) ile MP3 seslendirme
+    VE milisaniye hassasiyetinde WordBoundary kelime zaman damgalarını üretir.
+    İlk ses başarısız olursa otomatik ikinci Neural sese, ardından varsa offline Piper ONNX yedeğine geçer.
     """
     clean_text = re.sub(r"\s+", " ", str(text_script or "")).strip()
     if not clean_text:
         return None, []
 
-    voice_id = voice if voice in ALLOWED_VOICES else DEFAULT_VOICE
-    rate = ALLOWED_VOICES[voice_id]["rate"]
+    primary_voice = voice if voice in ALLOWED_VOICES else DEFAULT_VOICE
+    backup_voice = "tr-TR-EmelNeural" if primary_voice != "tr-TR-EmelNeural" else "tr-TR-AhmetNeural"
     out_mp3_path.parent.mkdir(parents=True, exist_ok=True)
 
     try:
         import edge_tts
     except Exception as e:
-        print(f"⚠️ edge-tts modülü bulunamadı, seslendirme atlanıyor: {e}")
+        print(f"⚠️ edge-tts modülü bulunamadı, lokal Piper yedeği kontrol ediliyor: {e}")
+        p_out = _synthesize_piper_fallback(clean_text, out_mp3_path)
+        if p_out:
+            from graphics.html_studio.reels_motion_engine import build_proportional_word_timings
+            return p_out, build_proportional_word_timings(clean_text, _probe_audio_duration(p_out), start_offset=delay_offset_sec)
         return None, []
 
-    async def _run_stream() -> List[Dict[str, Any]]:
-        comm = edge_tts.Communicate(clean_text, voice=voice_id, rate=rate)
+    async def _run_stream(v_id: str) -> List[Dict[str, Any]]:
+        v_cfg = ALLOWED_VOICES.get(v_id, ALLOWED_VOICES[DEFAULT_VOICE])
+        comm = edge_tts.Communicate(
+            clean_text,
+            voice=v_id,
+            rate=v_cfg.get("rate", "+0%"),
+            pitch=v_cfg.get("pitch", "+0Hz"),
+        )
         audio_chunks = bytearray()
         timings: List[Dict[str, Any]] = []
         async for chunk in comm.stream():
@@ -268,17 +447,17 @@ def synthesize_turkish_voiceover_with_timings(
             out_mp3_path.write_bytes(bytes(audio_chunks))
         return timings
 
-    def _run_sync() -> List[Dict[str, Any]]:
+    def _run_sync(v_id: str) -> List[Dict[str, Any]]:
         try:
             asyncio.get_running_loop()
             with concurrent.futures.ThreadPoolExecutor(max_workers=1) as pool:
-                return pool.submit(lambda: asyncio.run(_run_stream())).result(timeout=45)
+                return pool.submit(lambda: asyncio.run(_run_stream(v_id))).result(timeout=45)
         except RuntimeError:
-            return asyncio.run(_run_stream())
+            return asyncio.run(_run_stream(v_id))
 
-    for attempt in range(2):
+    for attempt, v_try in enumerate((primary_voice, backup_voice)):
         try:
-            wb_timings = _run_sync()
+            wb_timings = _run_sync(v_try)
             if out_mp3_path.exists() and out_mp3_path.stat().st_size > 1500:
                 if not wb_timings:
                     from graphics.html_studio.reels_motion_engine import build_proportional_word_timings
@@ -286,7 +465,12 @@ def synthesize_turkish_voiceover_with_timings(
                     wb_timings = build_proportional_word_timings(clean_text, est_dur, start_offset=delay_offset_sec)
                 return out_mp3_path, wb_timings
         except Exception as e:
-            print(f"⚠️ Neural TTS stream deneme {attempt + 1} başarısız ({voice_id}): {str(e)[:120]}")
+            print(f"⚠️ Neural TTS stream deneme {attempt + 1} başarısız ({v_try}): {str(e)[:120]}")
+
+    p_out = _synthesize_piper_fallback(clean_text, out_mp3_path)
+    if p_out:
+        from graphics.html_studio.reels_motion_engine import build_proportional_word_timings
+        return p_out, build_proportional_word_timings(clean_text, _probe_audio_duration(p_out), start_offset=delay_offset_sec)
     return None, []
 
 
@@ -605,13 +789,17 @@ def render_reels_video(
         )
 
         if voice_used and voice_mp3 is not None:
-            # Broadcast Audio Ducking: Kısık fon müziği spiker konuşurken sidechain ile yumuşakça daha da kısılır
+            # Broadcast Warmth EQ + Sidechain Ducking: radyo sıcaklığı ve net diksiyon
             filter_complex = (
                 f"[2:a]aformat=sample_rates=44100:channel_layouts=stereo,"
-                f"highpass=f=85,adelay=450|450,loudnorm=I=-14:TP=-1.5:LRA=7,asplit=2[vo_mix][vo_sc];"
+                f"highpass=f=80,"
+                f"equalizer=f=185:width_type=o:width=1.2:g=2.4,"
+                f"equalizer=f=3200:width_type=o:width=1.1:g=1.6,"
+                f"acompressor=threshold=-18dB:ratio=2.8:attack=12:release=140:makeup=2,"
+                f"adelay=450|450,alimiter=limit=0.92,asplit=2[vo_mix][vo_sc];"
                 f"[1:a]aformat=sample_rates=44100:channel_layouts=stereo,"
                 f"volume={vol:.3f},afade=t=in:st=0:d=0.6,afade=t=out:st={fade_out_start:.2f}:d=1.4[bg_base];"
-                f"[bg_base][vo_sc]sidechaincompress=threshold=0.025:ratio=6:attack=40:release=380:makeup=1[bg_ducked];"
+                f"[bg_base][vo_sc]sidechaincompress=threshold=0.022:ratio=5.5:attack=35:release=420:makeup=1[bg_ducked];"
                 f"[bg_ducked][vo_mix]amix=inputs=2:duration=first:dropout_transition=0:normalize=0,"
                 f"alimiter=limit=0.95[aout]"
             )

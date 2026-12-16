@@ -991,6 +991,8 @@ def publish_due_posts(queue_id: Optional[int] = None, force: bool = False) -> bo
                     start_short_tr=start_short_tr,
                     kpss_free=kpss_free_item,
                     custom_text=eff_voice_custom,
+                    raw_title=str(rp.get("raw_institution") or rp.get("raw_headline") or rp.get("headline") or row_dict.get("title") or ""),
+                    raw_subtitle=str(rp.get("raw_position") or rp.get("line2") or rp.get("subheadline") or row_dict.get("subtitle") or ""),
                 )
 
                 render_info = render_reels_video(

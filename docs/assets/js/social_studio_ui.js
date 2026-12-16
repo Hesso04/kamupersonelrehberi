@@ -72,11 +72,13 @@
     reelsRafId: null,
     reelsStartTs: 0,
     reelsAudioEl: null,
+    reelsVoiceAudioEl: null,
     reelsVoiceTimer: null,
+    _ttsCache: {},
     reelsMusicId: "auto",
     reelsMusicVolume: 0.16,
     reelsVoiceEnabled: true,
-    reelsVoiceId: "tr-TR-AhmetNeural",
+    reelsVoiceId: "tr-TR-EmelNeural",
     reelsVoiceText: "",
     reelsVoiceManual: false,
     baseMusicTracks: [],
@@ -129,7 +131,7 @@
       reels_music_id: "auto",
       reels_music_volume: 0.16,
       reels_voice_enabled: true,
-      reels_voice_id: "tr-TR-AhmetNeural",
+      reels_voice_id: "tr-TR-EmelNeural",
       facebook_publish: false,
       threads_publish: false,
       telegram_channel_publish: true,
@@ -146,6 +148,9 @@
       institution_chip: "T.C. Resmi Kamu Kurumu",
       headline: "T.C. RESMİ KAMU İLANI",
       subheadline: "GÜNCEL PERSONEL ALIMI",
+      raw_institution: "",
+      raw_headline: "",
+      raw_position: "",
       line1_manual: "",
       line2_manual: "",
       line3: "",
@@ -274,29 +279,70 @@
     "KPSS", "ÖSYM", "AFAD", "SGK", "TOKİ", "MEB", "HSK", "MSB", "TCDD", "TÜBİTAK",
     "YKS", "ALES", "YDTS", "E-YDTS", "İŞKUR", "DSİ", "OGM", "BDDK", "SPK", "BTK",
     "RTÜK", "KVKK", "TÜİK", "TİKA", "YTB", "YÖK", "KGM", "DHMİ", "BOTAŞ", "EÜAŞ",
-    "TEİAŞ", "TÜRASAŞ", "İBB", "ABB", "İSKİ", "EGO", "İETT", "PTT", "TRT", "TSK"
+    "TEİAŞ", "TÜRASAŞ", "İBB", "ABB", "İSKİ", "EGO", "İETT", "PTT", "TRT", "TSK",
+    "KHK", "MYO", "İİBF", "TBMM", "AİLE", "TÜRKŞEKER", "MKE", "TİGEM", "TMO",
+    "ÇAYKUR", "BİK", "TÜSEB", "TİTCK", "YÖKAK", "ÖİB", "EPDK", "DGS", "YDS", "EKPSS"
   ]);
+
+  const _TR_MONTHS_MAP = {
+    "01": "Ocak", "02": "Şubat", "03": "Mart", "04": "Nisan",
+    "05": "Mayıs", "06": "Haziran", "07": "Temmuz", "08": "Ağustos",
+    "09": "Eylül", "10": "Ekim", "11": "Kasım", "12": "Aralık"
+  };
+
+  const _DANGLING_TAIL_WORDS = new Set([
+    "ve", "ile", "için", "veya", "ya", "da", "de", "kadar",
+    "üzere", "gibi", "olan", "olarak", "bir", "bu", "şu", "o"
+  ]);
+
+  function _trimTurkishSentenceSafe(text, maxChars = 160) {
+    let s = String(text || "").trim().replace(/(?:\.\.\.|…)+\s*$/, "");
+    s = s.replace(/\s+/g, " ").replace(/^[\s\-–—:;/,]+|[\s\-–—:;/,]+$/g, "");
+    if (!s) return "";
+    if (s.length > maxChars) {
+      const cand = s.slice(0, maxChars);
+      const sentEnd = Math.max(cand.lastIndexOf("."), cand.lastIndexOf("!"), cand.lastIndexOf("?"));
+      if (sentEnd >= Math.floor(maxChars * 0.45)) {
+        s = cand.slice(0, sentEnd + 1).trim();
+      } else {
+        const commaEnd = Math.max(cand.lastIndexOf(","), cand.lastIndexOf(";"));
+        if (commaEnd >= Math.floor(maxChars * 0.55)) {
+          s = cand.slice(0, commaEnd).trim();
+        } else {
+          const sp = cand.lastIndexOf(" ");
+          s = (sp > 12 ? cand.slice(0, sp) : cand).trim();
+        }
+      }
+    }
+    const words = s.split(" ").filter(Boolean);
+    while (words.length > 2 && _DANGLING_TAIL_WORDS.has(trLower(words[words.length - 1].replace(/[.,!?:;]+$/, "")))) {
+      words.pop();
+    }
+    return words.join(" ").replace(/^[\s\-–—:;/,]+|[\s\-–—:;/,]+$/g, "");
+  }
 
   function _naturalizeTurkishForTtsClient(textIn) {
     let s = String(textIn || "").replace(/\s+/g, " ").trim();
     if (!s) return "";
-    s = s.replace(/[📢🚨📌🎓📊📍🗓👉💬🔗🕒🟢🟡🔴⚡✨🎬🎵🎙️•↓↗✓✕]/g, " ");
     s = s
-      .replace(/\bÜNV\.?\b/gi, "Üniversitesi")
-      .replace(/\bÜNİ\.?\b/gi, "Üniversitesi")
-      .replace(/\bBŞK\.?\b/gi, "Başkanlığı")
-      .replace(/\bMD\.?\b/gi, "Müdürlüğü")
-      .replace(/\bMÜD\.?\b/gi, "Müdürlüğü")
-      .replace(/\bBAK\.?\b/gi, "Bakanlığı")
-      .replace(/\bBEL\.?\b/gi, "Belediyesi")
-      .replace(/\bT\.C\.?\s*/gi, "")
-      .replace(/\b4\/B\b/gi, "4 B")
-      .replace(/\b4\/D\b/gi, "4 D")
-      .replace(/\b(\d{1,3})\.(\d{3})\b/g, "$1$2");
+      .replace(/https?:\/\/\S+|www\.\S+/gi, " ")
+      .replace(/(?:^|\s)[#@][\wçğıöşüÇĞİÖŞÜ-]+/g, " ")
+      .replace(/[📢🚨📌🎓📊📍🗓👉💬🔗🕒🟢🟡🔴⚡✨🎬🎵🎙️•↓↗✓✕]/g, " ")
+      .replace(/(?:\.\.\.|…)+/g, " ")
+      .replace(/\bkamupersonelrehberiniz\.me(?:\/\S*)?/gi, "kamu personel rehberiniz nokta me")
+      .replace(/\(\s*(?:ilan\s*no|sayı|ek|20\d{2}\/\d+)[^)]{0,60}\)/gi, " ")
+      .replace(/\(\s*\)/g, " ");
+
+    // Tarihler, Roma rakamları & binlik sayı ayırıcı (Title Case öncesi)
+    s = s
+      .replace(/\b(II|III|IV|V)\.\s+(?=[A-Za-zÇĞİÖŞÜçğıöşü]{2,})/g, (_, r) => ({ II: "ikinci ", III: "üçüncü ", IV: "dördüncü ", V: "beşinci " }[r.toUpperCase()] || r + " "))
+      .replace(/\b(\d{1,3})\.(\d{3})\b/g, "$1$2")
+      .replace(/\b(0?[1-9]|[12]\d|3[01])[./](0?[1-9]|1[0-2])[./](20\d{2})\b/g, (_, d, m, y) => `${parseInt(d, 10)} ${_TR_MONTHS_MAP[m.padStart(2, "0")] || m} ${y}`)
+      .replace(/\b(20\d{2})[-/](0?[1-9]|1[0-2])[-/](0?[1-9]|[12]\d|3[01])\b/g, (_, y, m, d) => `${parseInt(d, 10)} ${_TR_MONTHS_MAP[m.padStart(2, "0")] || m} ${y}`);
 
     const letters = s.match(/[A-Za-zÇĞİÖŞÜçğıöşü]/g) || [];
     const upperCnt = letters.filter((c) => c === trUpper(c) && c !== trLower(c)).length;
-    if (letters.length && upperCnt / letters.length > 0.65) {
+    if (letters.length && upperCnt / letters.length > 0.62) {
       s = s
         .split(" ")
         .filter(Boolean)
@@ -309,18 +355,51 @@
         })
         .join(" ");
     }
-    return s.replace(/\s+/g, " ").replace(/^[\s\-–—:,]+|[\s\-–—:,]+$/g, "");
+
+    s = s
+      .replace(/\b(\d{1,2})\s*[-–—]\s*(\d{1,2})\s+(Ocak|Şubat|Mart|Nisan|Mayıs|Haziran|Temmuz|Ağustos|Eylül|Ekim|Kasım|Aralık)\b/gi, "$1 ile $2 $3 arası")
+      .replace(/\b657\s*\/\s*4\s*[-]?\s*B\b/gi, "657 sayılı kanun 4 B")
+      .replace(/\b4\s*\/\s*B\b/gi, "4 B")
+      .replace(/\b4\s*\/\s*D\b/gi, "4 D")
+      .replace(/\b(?:P\d{1,3}\s*\/\s*)+P\d{1,3}\b/gi, (m) => {
+        const ps = m.split("/").map((x) => x.trim()).filter(Boolean).map((x) => /^P\d/i.test(x) ? `P ${x.slice(1)}` : x);
+        return ps.length > 1 ? `${ps.slice(0, -1).join(", ")} ve ${ps[ps.length - 1]}` : (ps[0] || "");
+      })
+      .replace(/%\s*(\d+(?:[.,]\d+)?)/g, "yüzde $1")
+      .replace(/\bÖğr\.?\s*Gör\b\.?/gi, "Öğretim Görevlisi")
+      .replace(/\bArş\.?\s*Gör\b\.?/gi, "Araştırma Görevlisi")
+      .replace(/\bDoç\.\s*Dr\b\.?/gi, "Doçent Doktor")
+      .replace(/\bProf\.\s*Dr\b\.?/gi, "Profesör Doktor")
+      .replace(/\bDr\b\.?(?=\s+[A-Za-zÇĞİÖŞÜçğıöşü])/gi, "Doktor")
+      .replace(/\bGen\.?\s*Müd\b\.?/gi, "Genel Müdürlüğü")
+      .replace(/\bMüh\b\.?/gi, "Mühendis")
+      .replace(/\bUzm\b\.?/gi, "Uzman")
+      .replace(/\bYrd\b\.?/gi, "Yardımcısı")
+      .replace(/\bÜnv\b\.?/gi, "Üniversitesi")
+      .replace(/\bÜni\b\.?/gi, "Üniversitesi")
+      .replace(/\bBşk\b\.?/gi, "Başkanlığı")
+      .replace(/\bMd\b\.?/gi, "Müdürlüğü")
+      .replace(/\bMüd\b\.?/gi, "Müdürlüğü")
+      .replace(/\bBak\b\.?/gi, "Bakanlığı")
+      .replace(/\bBel\b\.?/gi, "Belediyesi")
+      .replace(/\bA\.Ş\b\.?/gi, "Anonim Şirketi")
+      .replace(/\bvb\b\.?/gi, "ve benzeri")
+      .replace(/\bT\.C\.?\s*/gi, "")
+      .replace(/\b(20\d{2})\/(\d{1,2})\b/g, "$1 taksim $2");
+
+    return s.replace(/\s+/g, " ").replace(/^[\s\-–—:,;/]+|[\s\-–—:,;/]+$/g, "");
   }
 
   function _buildClientVoiceoverScript(formObj = SS.form) {
     const isNews = (formObj?.template_type || "kurumsal_ilan") === "son_dakika_bulten";
-    const cleanTitle = _naturalizeTurkishForTtsClient(formObj?.headline || "");
-    const cleanSub = _naturalizeTurkishForTtsClient(formObj?.subheadline || "");
+    const effTitle = (isNews ? (formObj?.raw_headline || formObj?.headline) : (formObj?.raw_institution || formObj?.headline)) || "";
+    const effSub = (isNews ? (formObj?.subheadline) : (formObj?.raw_position || formObj?.subheadline)) || "";
+    const cleanTitle = _naturalizeTurkishForTtsClient(effTitle);
+    const cleanSub = _naturalizeTurkishForTtsClient(effSub);
 
     if (isNews) {
-      let head = (cleanTitle || cleanSub || "Önemli kamu gündemi gelişmesi").replace(/[.!?]+$/, "");
-      if (head.length > 120) head = head.slice(0, 118).replace(/\s+\S*$/, "");
-      return `Son dakika! ${head}. Tüm detaylar açıklamada.`;
+      const head = _trimTurkishSentenceSafe((cleanTitle || cleanSub || "Önemli kamu gündemi gelişmesi").replace(/[.!?]+$/, ""), 125);
+      return `Son dakika. ${head}. Tüm detaylar açıklamada.`;
     }
 
     let inst = cleanTitle.replace(/\b(Rektörlüğü|Rektörlüğünden|Başkanlığından|Bakanlığından|Müdürlüğünden)$/i, "").trim();
@@ -331,17 +410,19 @@
     if (!subCore || trLower(subCore) === trLower(inst)) subCore = "personel alımı";
     else if (!/alım|ilan/i.test(subCore)) subCore = `${subCore} alımı`;
     if (trLower(subCore).startsWith(trLower(inst))) {
-      subCore = subCore.slice(inst.length).replace(/^[\s\-–—:,]+/, "") || "personel alımı";
+      const escInst = inst.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      subCore = subCore.replace(new RegExp("^" + escInst + "[\\s\\-–—:,]*", "i"), "").trim() || "personel alımı";
     }
+    subCore = _trimTurkishSentenceSafe(subCore, 96) || "personel alımı";
 
     if (formObj?.is_upcoming) {
       const st = _naturalizeTurkishForTtsClient(formObj?.start_short_tr || formObj?.start_date_str || "");
       if (st) {
-        return `Dikkat! ${inst}, ${subCore} başvuruları ${st} tarihinde başlıyor. Tüm başvuru şartları açıklamada.`;
+        return `Dikkat. ${inst}, ${subCore} başvuruları ${st} tarihinde başlıyor. Tüm başvuru şartları açıklamada.`;
       }
-      return `Dikkat! ${inst}, ${subCore} başvuru takvimi açıklandı. Tüm detaylar açıklamada.`;
+      return `Dikkat. ${inst}, ${subCore} başvuru takvimi açıklandı. Tüm detaylar açıklamada.`;
     }
-    return `Dikkat! ${inst}, ${subCore} başvuruları başladı. Tüm detaylar açıklamada.`;
+    return `Dikkat. ${inst}, ${subCore} başvuruları başladı. Tüm detaylar açıklamada.`;
   }
 
   /* =====================================================================
@@ -579,7 +660,14 @@
     const voChk = document.getElementById("ss-reels-vo-enabled");
     if (voChk) voChk.checked = Boolean(SS.reelsVoiceEnabled);
     const voSel = document.getElementById("ss-reels-vo-voice");
-    if (voSel) voSel.value = SS.reelsVoiceId || "tr-TR-AhmetNeural";
+    if (voSel) voSel.value = SS.reelsVoiceId || "tr-TR-EmelNeural";
+    const bridgeInp = document.getElementById("ss-tts-bridge-url");
+    if (bridgeInp) {
+      try {
+        const savedB = localStorage.getItem("kpr_tts_bridge_url");
+        if (savedB !== null) bridgeInp.value = savedB;
+      } catch (_) {}
+    }
     const voTxt = document.getElementById("ss-reels-vo-text");
     if (voTxt && !SS.reelsVoiceManual) {
       SS.reelsVoiceText = _buildClientVoiceoverScript(SS.form);
@@ -622,7 +710,7 @@
     const voChk = document.getElementById("ss-reels-vo-enabled");
     if (voChk) SS.reelsVoiceEnabled = Boolean(voChk.checked);
     const voSel = document.getElementById("ss-reels-vo-voice");
-    if (voSel) SS.reelsVoiceId = voSel.value || "tr-TR-AhmetNeural";
+    if (voSel) SS.reelsVoiceId = voSel.value || "tr-TR-EmelNeural";
 
     SS.config.reels_music_id = SS.reelsMusicId;
     SS.config.reels_music_volume = SS.reelsMusicVolume;
@@ -1580,6 +1668,9 @@
       institution_chip: brand ? brand.short_name : (j.institution || "T.C. Kamu Kurumu"),
       headline: trUpper(j.institution || "KAMU KURUMU").slice(0, 48),
       subheadline: startSt.isUpcoming ? `${coreSub} YAKINDA`.slice(0, 56) : coreSub,
+      raw_institution: String(j.institution || ""),
+      raw_headline: String(j.title || j.institution || ""),
+      raw_position: String(cleanPosLabel || pos || ""),
       line3: startSt.isUpcoming ? startSt.line3Upcoming : "BAŞVURULARI BAŞLADI",
       is_upcoming: startSt.isUpcoming,
       application_start_date: startSt.startIso,
@@ -1631,6 +1722,9 @@
       institution_chip: brand ? brand.short_name : inst,
       headline: trUpper(headlineTxt).slice(0, 62),
       subheadline: trUpper(excerptTxt || inst || "RESMİ DUYURU ÖZETİ").slice(0, 58),
+      raw_institution: String(inst || ""),
+      raw_headline: String(headlineTxt || ""),
+      raw_position: String(excerptTxt || ""),
       cta_text: "Resmi duyuru metni ve tüm detaylar açıklamada ↓",
       photo_url: autoBg.url,
       photo_theme: autoBg.theme,
@@ -2319,12 +2413,106 @@
   /* =====================================================================
      GERÇEK MP3 MÜZİK KÜTÜPHANESİ + OTOMATİK DUCKING + SESLİ ANLATIM ÖNİZLEME
      ===================================================================== */
+  function _getTtsBridgeUrl() {
+    const inp = document.getElementById("ss-tts-bridge-url");
+    let v = inp ? String(inp.value || "").trim() : "";
+    if (!v) {
+      try { v = String(localStorage.getItem("kpr_tts_bridge_url") || "").trim(); } catch (_) {}
+    }
+    return v || "http://127.0.0.1:8787/api/tts";
+  }
+
+  function onTtsBridgeUrlChange(val) {
+    try { localStorage.setItem("kpr_tts_bridge_url", String(val || "").trim()); } catch (_) {}
+  }
+
+  function _setTtsBridgeBadge(txt, isOk = false) {
+    const el = document.getElementById("ss-tts-bridge-badge");
+    if (!el) return;
+    el.textContent = txt;
+    el.className = isOk ? "badge badge-ok" : "badge";
+  }
+
+  async function _fetchBridgeNeuralTts(text, voiceId) {
+    const clean = String(text || "").trim();
+    if (!clean) return null;
+    const voice = voiceId || SS.reelsVoiceId || "tr-TR-EmelNeural";
+    const cacheKey = `${voice}::${clean}`;
+    if (SS._ttsCache && SS._ttsCache[cacheKey]) {
+      return SS._ttsCache[cacheKey];
+    }
+    const url = _getTtsBridgeUrl();
+    if (!url || !/^https?:\/\//i.test(url)) return null;
+    const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+    const timer = ctrl ? setTimeout(() => { try { ctrl.abort(); } catch (_) {} }, 4500) : null;
+    try {
+      const resp = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text: clean, voice, normalize: false }),
+        signal: ctrl ? ctrl.signal : undefined
+      });
+      if (!resp.ok) throw new Error("HTTP " + resp.status);
+      const data = await resp.json();
+      if (!data || !data.audio_base64) throw new Error("Boş TTS yanıtı");
+      const binStr = atob(data.audio_base64);
+      const bytes = new Uint8Array(binStr.length);
+      for (let i = 0; i < binStr.length; i++) bytes[i] = binStr.charCodeAt(i);
+      const blob = new Blob([bytes], { type: data.mime || "audio/mpeg" });
+      const blobUrl = URL.createObjectURL(blob);
+      const entry = {
+        blobUrl,
+        wordTimings: Array.isArray(data.word_timings) ? data.word_timings : [],
+        durationSec: Number(data.duration_sec) || 0,
+        voice
+      };
+      if (!SS._ttsCache) SS._ttsCache = {};
+      SS._ttsCache[cacheKey] = entry;
+      _setTtsBridgeBadge(`🎙️ Neural TTS Bağlı (${voice.split("-")[2] || voice})`, true);
+      return entry;
+    } catch (_) {
+      return null;
+    } finally {
+      if (timer) clearTimeout(timer);
+    }
+  }
+
+  async function testReelsVoice() {
+    const voText = (SS.reelsVoiceText || _buildClientVoiceoverScript(SS.form) || "").trim();
+    if (!voText) { toast("Seslendirilecek metin boş."); return; }
+    _stopReelsAudio();
+    const res = await _fetchBridgeNeuralTts(voText, SS.reelsVoiceId);
+    if (res && res.blobUrl) {
+      try {
+        const va = new Audio(res.blobUrl);
+        SS.reelsVoiceAudioEl = va;
+        await va.play();
+        toast("🔊 Doğal Neural Türkçe spiker sesi çalınıyor ✓");
+        return;
+      } catch (_) {}
+    }
+    _setTtsBridgeBadge("🎙️ Bulut: Neural AI • Önizleme: Tarayıcı Sesi (Köprü kapalı)", false);
+    if ("speechSynthesis" in root) {
+      try {
+        root.speechSynthesis.cancel();
+        const utt = new SpeechSynthesisUtterance(voText);
+        utt.lang = "tr-TR";
+        utt.rate = 0.98;
+        utt.pitch = 1.0;
+        const bestV = _pickBestTurkishBrowserVoice(SS.reelsVoiceId);
+        if (bestV) utt.voice = bestV;
+        root.speechSynthesis.speak(utt);
+        toast("🔊 Tarayıcı önizleme sesi çalınıyor (yayınlarda Neural AI kullanılır)");
+      } catch (_) {}
+    }
+  }
+
   function _pickBestTurkishBrowserVoice(preferredVoiceId) {
     if (!("speechSynthesis" in root)) return null;
     const voices = root.speechSynthesis.getVoices() || [];
     const trVoices = voices.filter((v) => /^tr(-|_|$)/i.test(v.lang || ""));
     if (!trVoices.length) return null;
-    const wantFemale = String(preferredVoiceId || "").toLowerCase().includes("emel");
+    const wantFemale = String(preferredVoiceId || "").toLowerCase().includes("emel") || String(preferredVoiceId || "").toLowerCase().includes("ava");
     const wantMale = !wantFemale;
     const scoreVoice = (v) => {
       const n = String(v.name || "").toLowerCase();
@@ -2342,6 +2530,13 @@
     if (SS.reelsVoiceTimer) {
       clearTimeout(SS.reelsVoiceTimer);
       SS.reelsVoiceTimer = null;
+    }
+    if (SS.reelsVoiceAudioEl) {
+      try {
+        SS.reelsVoiceAudioEl.pause();
+        SS.reelsVoiceAudioEl.currentTime = 0;
+      } catch (_) {}
+      SS.reelsVoiceAudioEl = null;
     }
     if ("speechSynthesis" in root) {
       try { root.speechSynthesis.cancel(); } catch (_) {}
@@ -2375,7 +2570,7 @@
     }, 100);
   }
 
-  function _startReelsAudio(isNews, durationSec) {
+  async function _startReelsAudio(isNews, durationSec) {
     _stopReelsAudio();
     const baseVol = Math.max(0.04, Math.min(0.45, Number(SS.reelsMusicVolume) || 0.16));
     const musicUrl = _resolveActiveMusicUrl(isNews);
@@ -2391,37 +2586,76 @@
       console.debug("Audio init:", e);
     }
 
-    // 2) Doğal Türkçe sesli anlatım önizlemesi + konuşma sırasında müziği daha da kıs (ducking)
+    // 2) Doğal Türkçe sesli anlatım önizlemesi (önce Neural Köprüsü, yoksa tarayıcı sesi) + ducking
     const voText = (SS.reelsVoiceText || _buildClientVoiceoverScript(SS.form) || "").trim();
-    if (SS.reelsVoiceEnabled && !SS.reelsMuted && voText && ("speechSynthesis" in root)) {
-      SS.reelsVoiceTimer = setTimeout(() => {
-        if (!SS.reelsPlaying || SS.reelsMuted) return;
-        try {
-          root.speechSynthesis.cancel();
-          const utt = new SpeechSynthesisUtterance(voText);
-          utt.lang = "tr-TR";
-          utt.rate = 1.03;
-          utt.pitch = 1.0;
-          const bestV = _pickBestTurkishBrowserVoice(SS.reelsVoiceId);
-          if (bestV) utt.voice = bestV;
-          utt.onstart = () => {
-            if (SS.reelsAudioEl && !SS.reelsMuted) {
-              SS.reelsAudioEl.volume = Math.max(0.03, baseVol * 0.45);
+    if (SS.reelsVoiceEnabled && !SS.reelsMuted && voText) {
+      const bridgeRes = await _fetchBridgeNeuralTts(voText, SS.reelsVoiceId);
+      if (!SS.reelsPlaying || SS.reelsMuted) return;
+
+      if (bridgeRes && bridgeRes.blobUrl) {
+        if (SS._reelsRenderState && bridgeRes.wordTimings && bridgeRes.wordTimings.length && root.KPRReelsCanvas) {
+          // Birebir WordBoundary alt yazı senkronizasyonu
+          const out = [];
+          let buf = [], clen = 0;
+          bridgeRes.wordTimings.forEach((w) => {
+            const wt = String(w.text || "").trim();
+            if (!wt) return;
+            if (buf.length && (buf.length >= 4 || clen + wt.length > 28)) {
+              out.push({ start: buf[0].start, end: buf[buf.length - 1].end, words: buf });
+              buf = []; clen = 0;
             }
-          };
-          utt.onend = () => {
-            if (SS.reelsAudioEl && !SS.reelsMuted) {
-              SS.reelsAudioEl.volume = baseVol;
-            }
-          };
-          utt.onerror = () => {
-            if (SS.reelsAudioEl && !SS.reelsMuted) {
-              SS.reelsAudioEl.volume = baseVol;
-            }
-          };
-          root.speechSynthesis.speak(utt);
-        } catch (_) {}
-      }, 420);
+            buf.push({ text: wt, start: Number(w.start) || 0, end: Number(w.end) || 0 });
+            clen += wt.length + 1;
+          });
+          if (buf.length) out.push({ start: buf[0].start, end: buf[buf.length - 1].end, words: buf });
+          if (out.length) SS._reelsRenderState.phrases = out;
+        }
+        SS.reelsVoiceTimer = setTimeout(() => {
+          if (!SS.reelsPlaying || SS.reelsMuted) return;
+          try {
+            const va = new Audio(bridgeRes.blobUrl);
+            SS.reelsVoiceAudioEl = va;
+            if (SS.reelsAudioEl && !SS.reelsMuted) SS.reelsAudioEl.volume = Math.max(0.03, baseVol * 0.35);
+            va.onended = () => {
+              if (SS.reelsAudioEl && !SS.reelsMuted) SS.reelsAudioEl.volume = baseVol;
+            };
+            va.play().catch(() => {});
+          } catch (_) {}
+        }, 420);
+        return;
+      }
+
+      if ("speechSynthesis" in root) {
+        _setTtsBridgeBadge("🎙️ Bulut: Neural AI • Önizleme: Tarayıcı Sesi", false);
+        SS.reelsVoiceTimer = setTimeout(() => {
+          if (!SS.reelsPlaying || SS.reelsMuted) return;
+          try {
+            root.speechSynthesis.cancel();
+            const utt = new SpeechSynthesisUtterance(voText);
+            utt.lang = "tr-TR";
+            utt.rate = 0.98;
+            utt.pitch = 1.0;
+            const bestV = _pickBestTurkishBrowserVoice(SS.reelsVoiceId);
+            if (bestV) utt.voice = bestV;
+            utt.onstart = () => {
+              if (SS.reelsAudioEl && !SS.reelsMuted) {
+                SS.reelsAudioEl.volume = Math.max(0.03, baseVol * 0.42);
+              }
+            };
+            utt.onend = () => {
+              if (SS.reelsAudioEl && !SS.reelsMuted) {
+                SS.reelsAudioEl.volume = baseVol;
+              }
+            };
+            utt.onerror = () => {
+              if (SS.reelsAudioEl && !SS.reelsMuted) {
+                SS.reelsAudioEl.volume = baseVol;
+              }
+            };
+            root.speechSynthesis.speak(utt);
+          } catch (_) {}
+        }, 420);
+      }
     }
   }
 
@@ -2515,6 +2749,16 @@
     if (fill) fill.style.width = "0%";
 
     try {
+      let voiceAudioUrl = "";
+      let wordTimings = null;
+      if (SS.reelsVoiceEnabled && !SS.reelsMuted && voText) {
+        if (lbl) lbl.textContent = "🎙️ Doğal Türkçe spiker sesi hazırlanıyor...";
+        const vRes = await _fetchBridgeNeuralTts(voText, SS.reelsVoiceId);
+        if (vRes && vRes.blobUrl) {
+          voiceAudioUrl = vRes.blobUrl;
+          wordTimings = vRes.wordTimings || null;
+        }
+      }
       const result = await root.KPRReelsCanvas.exportVideo({
         form: exportForm,
         durationSec: dur,
@@ -2525,6 +2769,8 @@
         musicUrl,
         musicVolume: SS.reelsMusicVolume || 0.16,
         voiceScript: voText,
+        voiceAudioUrl,
+        wordTimings,
         slug: SS.form.institution_slug || SS.form.headline || "ilan",
         signal: controller.signal,
         onProgress: (pct, elapsed, total) => {
@@ -2630,6 +2876,9 @@
     SS.reelsMuted = !SS.reelsMuted;
     if (SS.reelsAudioEl) {
       SS.reelsAudioEl.volume = SS.reelsMuted ? 0 : Math.max(0.04, Math.min(0.45, Number(SS.reelsMusicVolume) || 0.16));
+    }
+    if (SS.reelsMuted && SS.reelsVoiceAudioEl) {
+      try { SS.reelsVoiceAudioEl.pause(); } catch (_) {}
     }
     if (SS.reelsMuted && ("speechSynthesis" in root)) {
       try { root.speechSynthesis.cancel(); } catch (_) {}
@@ -3268,6 +3517,9 @@
       line1: m.l1,
       line2: m.l2,
       line3: m.l3,
+      raw_institution: formObj.raw_institution || "",
+      raw_headline: formObj.raw_headline || "",
+      raw_position: formObj.raw_position || "",
       line3_manual: Boolean(formObj.line3_manual),
       is_upcoming: Boolean(formObj.is_upcoming),
       application_start_date: formObj.application_start_date || "",
@@ -3291,7 +3543,7 @@
       reels_music_id: SS.reelsMusicId || "auto",
       reels_music_volume: Math.max(0.04, Math.min(0.45, Number(SS.reelsMusicVolume) || 0.16)),
       reels_voice_enabled: Boolean(SS.reelsVoiceEnabled),
-      reels_voice_id: SS.reelsVoiceId || "tr-TR-AhmetNeural",
+      reels_voice_id: SS.reelsVoiceId || "tr-TR-EmelNeural",
       reels_voice_text: (SS.reelsVoiceText || _buildClientVoiceoverScript(formObj) || "").trim()
     };
     if (formObj.portal_link) payloadJson.portal_link = formObj.portal_link;
@@ -3853,7 +4105,7 @@
       reels_music_id: SS.reelsMusicId || "auto",
       reels_music_volume: Math.max(0.04, Math.min(0.45, Number(SS.reelsMusicVolume) || 0.16)),
       reels_voice_enabled: Boolean(SS.reelsVoiceEnabled),
-      reels_voice_id: SS.reelsVoiceId || "tr-TR-AhmetNeural",
+      reels_voice_id: SS.reelsVoiceId || "tr-TR-EmelNeural",
       facebook_publish: Boolean(document.getElementById("ss-cfg-fb")?.checked),
       threads_publish: Boolean(document.getElementById("ss-cfg-threads")?.checked),
       telegram_channel_publish: Boolean(document.getElementById("ss-cfg-tg-channel")?.checked),
@@ -4640,6 +4892,8 @@
     onReelsAudioSettingChange,
     onReelsVoiceTextInput,
     resetReelsVoiceScript,
+    testReelsVoice,
+    onTtsBridgeUrlChange,
     toggleMusicUploadPanel,
     onMusicFileSelected,
     saveCustomMusicTrack,

@@ -189,20 +189,81 @@
     ctx.fillStyle = scrim;
     ctx.fillRect(0, 0, W, H);
 
-    // Altın ışık süpürmesi
+    // 1b. Mimari Micro-Grid & Sinematik Vinyet
+    ctx.save();
+    ctx.strokeStyle = "rgba(255,255,255,0.032)";
+    ctx.lineWidth = 1;
+    for (let gx = 90; gx < W; gx += 90) {
+      ctx.beginPath();
+      ctx.moveTo(gx, 0);
+      ctx.lineTo(gx, H);
+      ctx.stroke();
+    }
+    for (let gy = 90; gy < H; gy += 90) {
+      ctx.beginPath();
+      ctx.moveTo(0, gy);
+      ctx.lineTo(W, gy);
+      ctx.stroke();
+    }
+    const vig = ctx.createRadialGradient(W / 2, H / 2, W * 0.25, W / 2, H / 2, H * 0.65);
+    vig.addColorStop(0, "rgba(0,0,0,0)");
+    vig.addColorStop(1, "rgba(2,4,9,0.68)");
+    ctx.fillStyle = vig;
+    ctx.fillRect(0, 0, W, H);
+
+    // 1c. 5 Yüzen Bokeh Işık Küresi
+    const orbs = [
+      { x: 240, y: 460, r: 170, c: "rgba(245,184,46,0.14)" },
+      { x: 860, y: 780, r: 210, c: "rgba(56,189,248,0.11)" },
+      { x: 290, y: 1180, r: 160, c: "rgba(99,102,241,0.13)" },
+      { x: 820, y: 340, r: 140, c: "rgba(16,185,129,0.10)" },
+      { x: 540, y: 1440, r: 190, c: "rgba(245,184,46,0.09)" }
+    ];
+    orbs.forEach((o, idx) => {
+      const ox = o.x + Math.sin(t * (0.45 + idx * 0.12) + idx * 1.4) * (28 + idx * 6);
+      const oy = o.y + Math.cos(t * (0.38 + idx * 0.1) + idx * 1.1) * (24 + idx * 5);
+      const og = ctx.createRadialGradient(ox, oy, 10, ox, oy, o.r);
+      og.addColorStop(0, o.c);
+      og.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = og;
+      ctx.beginPath();
+      ctx.arc(ox, oy, o.r, 0, Math.PI * 2);
+      ctx.fill();
+    });
+    ctx.restore();
+
+    // Altın ışık süpürmesi + Sahne geçiş flaş süpürmesi
     ctx.save();
     const sweepX = -460 + 2040 * ((t * 0.22) % 1);
     ctx.translate(sweepX, H * 0.5);
     ctx.rotate(0.3);
     const swGrad = ctx.createLinearGradient(-200, 0, 200, 0);
     swGrad.addColorStop(0, "rgba(245,184,46,0)");
-    swGrad.addColorStop(0.5, "rgba(245,184,46,0.12)");
+    swGrad.addColorStop(0.5, "rgba(245,184,46,0.14)");
     swGrad.addColorStop(1, "rgba(245,184,46,0)");
     ctx.fillStyle = swGrad;
     ctx.fillRect(-200, -1400, 400, 2800);
     ctx.restore();
 
-    // 2. Kod Çizimli SVG-Benzeri Çerçeve & Radar Halkaları
+    const w1 = prog(t, s1End - 0.26, s1End + 0.22);
+    const w2 = prog(t, s2End - 0.26, s2End + 0.22);
+    const activeWipe = (w1 > 0 && w1 < 1) ? w1 : ((w2 > 0 && w2 < 1) ? w2 : 0);
+    if (activeWipe > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.sin(activeWipe * Math.PI) * 0.9;
+      ctx.translate(-650 + 2100 * easeOutCubic(activeWipe), H * 0.5);
+      ctx.rotate(0.28);
+      const wg = ctx.createLinearGradient(-260, 0, 260, 0);
+      wg.addColorStop(0, "rgba(245,184,46,0)");
+      wg.addColorStop(0.45, "rgba(245,184,46,0.28)");
+      wg.addColorStop(0.55, "rgba(255,255,255,0.24)");
+      wg.addColorStop(1, "rgba(245,184,46,0)");
+      ctx.fillStyle = wg;
+      ctx.fillRect(-260, -1400, 520, 2800);
+      ctx.restore();
+    }
+
+    // 2. Kod Çizimli SVG-Benzeri Çerçeve, 4 Köşe HUD Parantezi & Radar Halkaları
     ctx.save();
     const frameDraw = easeOutCubic(prog(t, 0.05, 1.8));
     roundRectPath(ctx, 34, 34, 1012, 1852, 34);
@@ -213,6 +274,28 @@
     ctx.lineDashOffset = 5760 * (1 - frameDraw);
     ctx.stroke();
     ctx.setLineDash([]);
+
+    // 4 Köşe HUD Bracket
+    const hudP = easeOutCubic(prog(t, 0.05, 0.75));
+    if (hudP > 0.02) {
+      const arm = 60 * hudP;
+      ctx.strokeStyle = gold;
+      ctx.globalAlpha = 0.85 * hudP;
+      ctx.lineWidth = 4;
+      ctx.lineCap = "round";
+      [
+        [54, 54 + arm, 54, 54, 54 + arm, 54],
+        [W - 54 - arm, 54, W - 54, 54, W - 54, 54 + arm],
+        [54, H - 54 - arm, 54, H - 54, 54 + arm, H - 54],
+        [W - 54 - arm, H - 54, W - 54, H - 54, W - 54, H - 54 - arm]
+      ].forEach(([x1, y1, x2, y2, x3, y3]) => {
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x2, y2);
+        ctx.lineTo(x3, y3);
+        ctx.stroke();
+      });
+    }
 
     // Radar halkası
     const rDraw = easeOutCubic(prog(t, 0.1, 1.4));
@@ -313,17 +396,31 @@
     const line3 = String(form.line3 || (isNews ? "DETAYLAR AÇIKLAMADA" : "BAŞVURULARI BAŞLADI")).toUpperCase();
     const instChip = String(form.institution_chip || form.headline || "Kamu Kurumu").slice(0, 34);
 
-    // 4. SAHNE 1 (0 -> s1End): Kanca & Kurum Vurgusu
-    const s1Op = easeOutCubic(prog(t, 0, 0.32)) * (1 - easeOutCubic(prog(t, s1End - 0.32, s1End)));
+    // 4. SAHNE 1 (0 -> s1End): Kanca, Nabız Halkalı Logo & Kinetik Maskeli Tipografi
+    const s1In = easeOutCubic(prog(t, 0, 0.32));
+    const s1ExitP = easeOutCubic(prog(t, s1End - 0.32, s1End));
+    const s1Op = s1In * (1 - s1ExitP);
     if (s1Op > 0.01) {
       ctx.save();
       ctx.globalAlpha = s1Op;
+      const s1Scale = 0.96 + 0.04 * s1In + 0.055 * s1ExitP;
+      ctx.translate(W / 2, H / 2);
+      ctx.scale(s1Scale, s1Scale);
+      ctx.translate(-W / 2, -H / 2);
 
-      // Kurum logosu çemberi
+      // Kurum logosu çemberi + enerji nabzı
       const pLogo = easeOutBack(prog(t, 0.05, 0.65));
       const logoR = 96 * (0.45 + 0.55 * pLogo);
+      const lp = (t * 0.85) % 1;
       ctx.save();
       ctx.translate(W / 2, 525);
+      ctx.beginPath();
+      ctx.arc(0, 0, logoR * (1.06 + 0.28 * lp), 0, Math.PI * 2);
+      ctx.strokeStyle = gold;
+      ctx.globalAlpha = s1Op * (1 - lp) * 0.52;
+      ctx.lineWidth = 3;
+      ctx.stroke();
+      ctx.globalAlpha = s1Op;
       ctx.beginPath();
       ctx.arc(0, 0, logoR, 0, Math.PI * 2);
       ctx.fillStyle = state.logoImg ? "#FFFFFF" : "#1E293B";
@@ -434,11 +531,17 @@
       ctx.restore();
     }
 
-    // 5. SAHNE 2 (s1End -> s2End): Cam Detay Kartları
-    const s2Op = easeOutCubic(prog(t, s1End - 0.15, s1End + 0.35)) * (1 - easeOutCubic(prog(t, s2End - 0.35, s2End)));
+    // 5. SAHNE 2 (s1End -> s2End): Cam Detay Kartları & Aktif Odak Taraması
+    const s2In = easeOutCubic(prog(t, s1End - 0.15, s1End + 0.35));
+    const s2ExitP = easeOutCubic(prog(t, s2End - 0.35, s2End));
+    const s2Op = s2In * (1 - s2ExitP);
     if (s2Op > 0.01) {
       ctx.save();
       ctx.globalAlpha = s2Op;
+      const s2Scale = 0.95 + 0.05 * s2In + 0.05 * s2ExitP;
+      ctx.translate(W / 2, H / 2);
+      ctx.scale(s2Scale, s2Scale);
+      ctx.translate(-W / 2, -H / 2);
 
       const ph = easeOutCubic(prog(t, s1End, s1End + 0.45));
       const hy = 236 - 26 * (1 - ph);
@@ -483,10 +586,12 @@
       ctx.font = "900 38px 'Barlow Condensed','Plus Jakarta Sans',sans-serif";
       ctx.fillText(instChip.toUpperCase().slice(0, 30), 192, hy + 60);
 
-      // Kartlar
+      // Kartlar + sırayla aktif odak parlama vurgusu
       const cards = extractCards(form, isNews);
+      const s2Span = Math.max(1.2, (s2End - s1End) - 0.9);
+      const focusIdx = cards.length ? Math.min(cards.length - 1, Math.floor(((t - (s1End + 0.45)) / s2Span) * cards.length)) : -1;
       cards.forEach((c, idx) => {
-        const t0 = s1End + 0.2 + idx * 0.24;
+        const t0 = s1End + 0.18 + idx * 0.24;
         const pc = easeOutBack(prog(t, t0, t0 + 0.5));
         const opC = clamp01(prog(t, t0, t0 + 0.26));
         if (opC <= 0.01) return;
@@ -494,14 +599,20 @@
         const sx = styleKey === "data_spotlight" ? dir * 70 * (1 - pc) : 0;
         const sy = styleKey === "data_spotlight" ? 0 : 40 * (1 - pc);
         const cy = 398 + idx * 144 + sy;
+        const isFocus = idx === focusIdx && t >= s1End + 0.45;
 
         ctx.save();
         ctx.globalAlpha = s2Op * opC;
+        if (isFocus) {
+          ctx.translate(W / 2, cy + 62);
+          ctx.scale(1.022, 1.022);
+          ctx.translate(-W / 2, -(cy + 62));
+        }
         roundRectPath(ctx, 68 + sx, cy, W - 136, 124, 22);
-        ctx.fillStyle = "rgba(13,19,34,0.88)";
+        ctx.fillStyle = isFocus ? "rgba(18,27,48,0.94)" : "rgba(13,19,34,0.88)";
         ctx.fill();
-        ctx.strokeStyle = "rgba(255,255,255,0.14)";
-        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = isFocus ? gold : "rgba(255,255,255,0.14)";
+        ctx.lineWidth = isFocus ? 2.5 : 1.5;
         ctx.stroke();
 
         roundRectPath(ctx, 68 + sx, cy, 12, 124, 6);
@@ -524,14 +635,15 @@
       ctx.restore();
     }
 
-    // 6. SAHNE 3 (s2End -> dur): Mobil Site Önizleme & CTA
+    // 6. SAHNE 3 (s2End -> dur): Süzülen Telefon Maketi & CTA Tap-Ripple Halkası
     const s3Op = easeOutCubic(prog(t, s2End - 0.15, s2End + 0.42));
     if (s3Op > 0.01) {
       ctx.save();
       ctx.globalAlpha = s3Op;
 
       const pp = easeOutBack(prog(t, s2End, s2End + 0.65));
-      const py = 410 + 90 * (1 - pp);
+      const floatY = Math.sin((t - s2End) * 2.8) * 7 * clamp01(pp);
+      const py = 410 + 90 * (1 - pp) + floatY;
       const pw = 760;
       const px = (W - pw) / 2;
 
@@ -592,6 +704,22 @@
       ctx.textBaseline = "middle";
       ctx.fillText("BAŞVURU ŞARTLARI & KILAVUZ →", W / 2, py + 414);
 
+      // Buton üzerinde tap-ripple dokunuş halkası
+      const rp = ((t - s2End) * 1.15) % 1;
+      const tapOp = Math.max(0, 1 - rp) * 0.72 * clamp01(pp);
+      if (tapOp > 0.02) {
+        ctx.save();
+        ctx.globalAlpha = s3Op * tapOp;
+        ctx.beginPath();
+        ctx.arc(px + pw - 115, py + 414, 18 + 32 * rp, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(255,255,255,0.22)";
+        ctx.fill();
+        ctx.strokeStyle = "#FFFFFF";
+        ctx.lineWidth = 3;
+        ctx.stroke();
+        ctx.restore();
+      }
+
       // Kapanış Başlık & Yorum Hapı
       const pt = easeOutCubic(prog(t, s2End + 0.25, s2End + 0.72));
       ctx.globalAlpha = s3Op * pt;
@@ -647,6 +775,14 @@
       ctx.textBaseline = "middle";
       activePhrase.words.forEach((w, i) => {
         const isOn = t >= w.start - 0.04 && t <= w.end + 0.08;
+        if (isOn) {
+          roundRectPath(ctx, wx - 8, boxY + 20, widths[i] + 16, 50, 12);
+          ctx.fillStyle = "rgba(245,184,46,0.22)";
+          ctx.fill();
+          ctx.strokeStyle = "rgba(245,184,46,0.68)";
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+        }
         ctx.fillStyle = isOn ? gold : "#F1F5F9";
         ctx.fillText(w.text, wx, boxY + 46);
         wx += widths[i] + gap;
@@ -654,15 +790,18 @@
       ctx.restore();
     }
 
-    // 8. Canlı Ses Dalgası & Marka Alt Satırı
+    // 8. 24 Çubuklu Merkezden Simetrik Ses Dalgası & Marka Alt Satırı
     ctx.save();
-    for (let i = 0; i < 14; i++) {
+    const totalBars = 24;
+    const halfB = totalBars / 2;
+    for (let i = 0; i < totalBars; i++) {
+      const env = 1.0 - 0.52 * (Math.abs(i - halfB + 0.5) / halfB);
       const bh = isSpeaking
-        ? 12 + 28 * Math.abs(Math.sin(t * 10.5 + i * 0.72)) * (0.6 + 0.4 * Math.cos(t * 4.3 + i))
-        : 8 + 10 * Math.abs(Math.sin(t * 3.8 + i * 0.6));
-      roundRectPath(ctx, 68 + i * 15, 1744 - bh, 8, bh, 4);
+        ? (10 + 32 * env * Math.abs(Math.sin(t * 11.2 + i * 0.58)) * (0.65 + 0.35 * Math.cos(t * 4.7 + i)))
+        : (6 + 10 * env * Math.abs(Math.sin(t * 3.8 + i * 0.45)));
+      roundRectPath(ctx, 68 + i * 11, 1744 - bh, 6, bh, 3);
       ctx.fillStyle = i % 2 === 0 ? gold : accent;
-      ctx.globalAlpha = 0.88;
+      ctx.globalAlpha = 0.9;
       ctx.fill();
     }
     ctx.globalAlpha = 0.76;
@@ -736,13 +875,39 @@
       loadCorsImage(opts.logoUrl || "")
     ]);
 
+    const phrases = Array.isArray(opts.wordTimings) && opts.wordTimings.length
+      ? (function() {
+          const out = [];
+          let buf = [];
+          let clen = 0;
+          opts.wordTimings.forEach((w) => {
+            const wt = String(w.text || "").trim();
+            if (!wt) return;
+            if (buf.length && (buf.length >= 4 || clen + wt.length > 28)) {
+              out.push({ start: buf[0].start, end: buf[buf.length - 1].end, words: buf });
+              buf = [];
+              clen = 0;
+            }
+            buf.push({ text: wt, start: Number(w.start) || 0, end: Number(w.end) || 0 });
+            clen += wt.length + 1;
+            if (/[.!?]$/.test(wt) && buf.length >= 2) {
+              out.push({ start: buf[0].start, end: buf[buf.length - 1].end, words: buf });
+              buf = [];
+              clen = 0;
+            }
+          });
+          if (buf.length) out.push({ start: buf[0].start, end: buf[buf.length - 1].end, words: buf });
+          return out;
+        })()
+      : buildWordPhrases(opts.voiceScript || "", dur);
+
     const renderState = {
       form: opts.form || {},
       durationSec: dur,
       style: opts.style || "auto",
       showSubtitles: Boolean(opts.showSubtitles !== false),
       showSafeZone: false,
-      phrases: buildWordPhrases(opts.voiceScript || "", dur),
+      phrases,
       bgImg,
       logoImg
     };
@@ -750,31 +915,74 @@
     const videoStream = canvas.captureStream(fps);
     let audioCtx = null;
     let audioSrc = null;
+    let voiceSrc = null;
     let combinedStream = videoStream;
 
-    if (opts.musicUrl) {
+    const hasMusic = Boolean(opts.musicUrl);
+    const hasVoiceUrl = Boolean(opts.voiceAudioUrl);
+    if (hasMusic || hasVoiceUrl) {
       try {
-        const resp = await fetch(opts.musicUrl);
-        if (resp.ok) {
-          const arrBuf = await resp.arrayBuffer();
-          const AC = root.AudioContext || root.webkitAudioContext;
-          if (AC) {
-            audioCtx = new AC();
-            const decoded = await audioCtx.decodeAudioData(arrBuf.slice(0));
-            const dest = audioCtx.createMediaStreamDestination();
-            const gain = audioCtx.createGain();
-            const baseVol = Math.max(0.06, Math.min(0.55, Number(opts.musicVolume) || 0.2));
-            const now = audioCtx.currentTime;
-            gain.gain.setValueAtTime(0.001, now);
-            gain.gain.linearRampToValueAtTime(baseVol, now + 0.55);
-            gain.gain.setValueAtTime(baseVol, now + Math.max(1.2, dur - 1.3));
-            gain.gain.linearRampToValueAtTime(0.001, now + dur);
+        const AC = root.AudioContext || root.webkitAudioContext;
+        if (AC) {
+          audioCtx = new AC();
+          const dest = audioCtx.createMediaStreamDestination();
+          let attachedAny = false;
+          let voiceDurationSec = 0;
 
-            audioSrc = audioCtx.createBufferSource();
-            audioSrc.buffer = decoded;
-            audioSrc.loop = true;
-            audioSrc.connect(gain);
-            gain.connect(dest);
+          if (hasVoiceUrl) {
+            try {
+              const vResp = await fetch(opts.voiceAudioUrl);
+              if (vResp.ok) {
+                const vBuf = await vResp.arrayBuffer();
+                const vDecoded = await audioCtx.decodeAudioData(vBuf.slice(0));
+                voiceDurationSec = vDecoded.duration || 0;
+                const vGain = audioCtx.createGain();
+                vGain.gain.setValueAtTime(1.0, audioCtx.currentTime);
+                voiceSrc = audioCtx.createBufferSource();
+                voiceSrc.buffer = vDecoded;
+                voiceSrc.connect(vGain);
+                vGain.connect(dest);
+                attachedAny = true;
+              }
+            } catch (vErr) {
+              console.debug("Reels export spiker sesi eklenemedi:", vErr);
+            }
+          }
+
+          if (hasMusic) {
+            try {
+              const resp = await fetch(opts.musicUrl);
+              if (resp.ok) {
+                const arrBuf = await resp.arrayBuffer();
+                const decoded = await audioCtx.decodeAudioData(arrBuf.slice(0));
+                const gain = audioCtx.createGain();
+                const baseVol = Math.max(0.06, Math.min(0.55, Number(opts.musicVolume) || 0.2));
+                const duckVol = Math.max(0.03, baseVol * 0.34);
+                const now = audioCtx.currentTime;
+                gain.gain.setValueAtTime(0.001, now);
+                gain.gain.linearRampToValueAtTime(baseVol, now + 0.4);
+                if (voiceDurationSec > 0.2) {
+                  gain.gain.linearRampToValueAtTime(duckVol, now + 0.45);
+                  const duckEnd = Math.min(dur - 0.8, 0.5 + voiceDurationSec);
+                  gain.gain.setValueAtTime(duckVol, now + Math.max(0.5, duckEnd));
+                  gain.gain.linearRampToValueAtTime(baseVol, now + Math.min(dur - 0.2, duckEnd + 0.45));
+                }
+                gain.gain.setValueAtTime(baseVol, now + Math.max(1.2, dur - 1.3));
+                gain.gain.linearRampToValueAtTime(0.001, now + dur);
+
+                audioSrc = audioCtx.createBufferSource();
+                audioSrc.buffer = decoded;
+                audioSrc.loop = true;
+                audioSrc.connect(gain);
+                gain.connect(dest);
+                attachedAny = true;
+              }
+            } catch (mErr) {
+              console.debug("Reels export fon müziği eklenemedi:", mErr);
+            }
+          }
+
+          if (attachedAny) {
             combinedStream = new MediaStream([
               ...videoStream.getVideoTracks(),
               ...dest.stream.getAudioTracks()
@@ -803,10 +1011,12 @@
 
     drawFrame(ctx, renderState, 0);
     recorder.start(250);
-    if (audioSrc && audioCtx) {
+    if (audioCtx) {
       try {
         if (audioCtx.state === "suspended") await audioCtx.resume();
-        audioSrc.start(0);
+        const t0 = audioCtx.currentTime;
+        if (audioSrc) audioSrc.start(t0);
+        if (voiceSrc) voiceSrc.start(t0 + 0.45);
       } catch (_) {}
     }
 
@@ -836,6 +1046,7 @@
     });
 
     try { if (audioSrc) audioSrc.stop(); } catch (_) {}
+    try { if (voiceSrc) voiceSrc.stop(); } catch (_) {}
     try { if (audioCtx) await audioCtx.close(); } catch (_) {}
     try { if (recorder.state !== "inactive") recorder.stop(); } catch (_) {}
 

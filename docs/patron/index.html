@@ -2021,16 +2021,25 @@
                     <span>🎙️ Sesli Başlık Anlatımı (Doğal Türkçe AI Spiker)</span>
                   </label>
                   <select id="ss-reels-vo-voice" class="select" style="padding:4px 8px;font-size:11.5px;width:auto;" onchange="window.KPRSocialStudio?.onReelsAudioSettingChange()">
-                    <option value="tr-TR-AhmetNeural">Ahmet — Haber Spikeri (Erkek)</option>
-                    <option value="tr-TR-EmelNeural">Emel — Haber Spikeri (Kadın)</option>
+                    <option value="tr-TR-EmelNeural">Emel — Doğal Haber Spikeri (Kadın)</option>
+                    <option value="tr-TR-AhmetNeural">Ahmet — Tok Haber Spikeri (Erkek)</option>
+                    <option value="en-US-AvaMultilingualNeural">Ava HD — Doğal Türkçe Podcast (Kadın)</option>
+                    <option value="en-US-AndrewMultilingualNeural">Andrew HD — Doğal Türkçe Podcast (Erkek)</option>
                   </select>
                 </div>
-                <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px;">
-                  <label for="ss-reels-vo-text" style="font-size:11px;color:var(--text-3);">Spiker Okuma Metni (İlan başlangıç tarihine göre otomatik uyarlanır)</label>
-                  <button type="button" class="btn-outline btn-sm" style="font-size:10.5px;padding:2px 8px;" onclick="window.KPRSocialStudio?.resetReelsVoiceScript()">↻ Otomatik Metin</button>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:4px;">
+                  <label for="ss-reels-vo-text" style="font-size:11px;color:var(--text-3);">Spiker Okuma Metni (Kesilmez tam metin normalizasyonu)</label>
+                  <div style="display:flex;gap:5px;flex-wrap:wrap;">
+                    <button type="button" class="btn-outline btn-sm" style="font-size:10.5px;padding:2px 8px;" onclick="window.KPRSocialStudio?.testReelsVoice()">🔊 Sesi Dinle</button>
+                    <button type="button" class="btn-outline btn-sm" style="font-size:10.5px;padding:2px 8px;" onclick="window.KPRSocialStudio?.resetReelsVoiceScript()">↻ Otomatik Metin</button>
+                  </div>
                 </div>
-                <textarea id="ss-reels-vo-text" class="textarea" rows="2" style="min-height:54px;font-size:12px;line-height:1.45;" oninput="window.KPRSocialStudio?.onReelsVoiceTextInput(this.value)" placeholder="Dikkat! Kurum personel alımı başvuruları başladı. Tüm detaylar açıklamada."></textarea>
-                <div style="font-size:10.5px;color:var(--text-3);margin-top:5px;">✨ Yayın sırasında <strong>Microsoft Neural Türkçe (Ahmet/Emel)</strong> stüdyo sesiyle üretilir ve spiker konuşurken fon müziği otomatik kısılır (ducking).</div>
+                <textarea id="ss-reels-vo-text" class="textarea" rows="2" style="min-height:54px;font-size:12px;line-height:1.45;" oninput="window.KPRSocialStudio?.onReelsVoiceTextInput(this.value)" placeholder="Dikkat. Kurum personel alımı başvuruları başladı. Tüm detaylar açıklamada."></textarea>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:6px;">
+                  <span class="badge" id="ss-tts-bridge-badge" style="font-size:10.5px;">🎙️ Bulut: Neural AI • Önizleme: Hazır</span>
+                  <input type="text" id="ss-tts-bridge-url" class="input" style="max-width:255px;padding:3px 8px;font-size:10.5px;" value="http://127.0.0.1:8787/api/tts" placeholder="Neural TTS Köprü URL (opsiyonel)" oninput="window.KPRSocialStudio?.onTtsBridgeUrlChange(this.value)">
+                </div>
+                <div style="font-size:10.5px;color:var(--text-3);margin-top:5px;">✨ Otopilot yayınında ve yerel TTS köprüsü açıkken <strong>Microsoft Neural Türkçe + Broadcast EQ</strong> stüdyo sesi üretilir, indirdiğiniz Reels MP4/WebM videosuna da doğrudan gömülür.</div>
               </div>
             </div>
 
@@ -4589,7 +4598,7 @@
       } catch (_) {}
     }
   </script>
-  <script src="/assets/js/reels_motion_canvas.js?v=1.0.0"></script>
-  <script src="/assets/js/social_studio_ui.js?v=4.4.0"></script>
+  <script src="/assets/js/reels_motion_canvas.js?v=2.0.0"></script>
+  <script src="/assets/js/social_studio_ui.js?v=4.5.0"></script>
 </body>
 </html>

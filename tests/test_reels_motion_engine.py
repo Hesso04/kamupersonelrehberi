@@ -22,9 +22,13 @@ from graphics.html_studio.reels_motion_engine import (  # noqa: E402
     render_motion_reels_mp4,
     resolve_reels_style,
 )
-from graphics.html_studio.reels_studio import (  # noqa: E402
+from graphics.html_studio.reels_studio import (  # noqa: E2E
+    ALLOWED_VOICES,
+    DEFAULT_VOICE,
     _find_ffmpeg,
     _find_ffprobe,
+    build_reels_voiceover_script,
+    naturalize_turkish_for_tts,
     resolve_audio_track,
 )
 
@@ -48,6 +52,46 @@ SAMPLE_PAYLOAD = {
         {"label": "BAŞVURU KANALI", "value": "isealimkariyerkapisi.cbiko.gov.tr", "sub": "Çevrim içi başvuru"},
     ],
 }
+
+
+def test_turkish_tts_normalization_and_truncation_guard() -> None:
+    assert DEFAULT_VOICE in ALLOWED_VOICES and len(ALLOWED_VOICES) >= 4
+    # 1) Tarih aralıkları, kısaltmalar, yüzde, KPSS P-kodları, Roma rakamı ve URL/hashtag temizliği
+    raw_sample = (
+        "T.C. ANKARA ÜNV. REKTÖRLÜĞÜ (2026/4 Sayılı İlan) 4/B VE 657/4-B ÖĞR. GÖR. "
+        "17-31 Aralık %100 KPSS P3/P93/P94 14.12.2026 II. DÖNEM ... #KPSS https://example.com"
+    )
+    norm = naturalize_turkish_for_tts(raw_sample)
+    assert "Ankara Üniversitesi" in norm, norm
+    assert "4 B" in norm and "657 sayılı kanun 4 B" in norm, norm
+    assert "Öğretim Görevlisi" in norm, norm
+    assert "17 ile 31 Aralık arası" in norm, norm
+    assert "yüzde 100" in norm, norm
+    assert "P 3, P 93 ve P 94" in norm, norm
+    assert "14 Aralık 2026" in norm, norm
+    assert "İkinci Dönem" in norm, norm
+    assert "https://" not in norm and "#KPSS" not in norm and "..." not in norm, norm
+
+    # 2) Kesilmiş kart başlıkları yerine raw_title/raw_subtitle kullanımı (kelime ortası kesme sıfır)
+    script = build_reels_voiceover_script(
+        title="İSTANBUL MEDENİYET ÜNİVERSİTESİ REKTÖRLÜĞÜ S...",
+        subtitle="1 KİŞİLİK SÖZLEŞMELİ BÜRO PERS...",
+        raw_title="İSTANBUL MEDENİYET ÜNİVERSİTESİ REKTÖRLÜĞÜ",
+        raw_subtitle="Sözleşmeli Büro Personeli ve Destek Personeli",
+        is_upcoming=False,
+    )
+    assert "..." not in script
+    assert "Üniversitesi" in script
+    assert "pers..." not in script.lower()
+    assert script.startswith("Dikkat.") and script.endswith("açıklamada.")
+
+    # 3) Uzun haber başlığında kelime/bağlaç ortasından kesilmemeli
+    news_script = build_reels_voiceover_script(
+        title="SAĞLIK BAKANLIĞI TARAFINDAN 2026 YILI SÖZLEŞMELİ PERSONEL ATAMALARINA İLİŞKİN YENİ KILAVUZ VE",
+        is_news=True,
+    )
+    assert not news_script.endswith("ve. Tüm detaylar açıklamada.")
+    print("[PASS] 8 adımlı Türkçe TTS normalizasyonu + kesilme önleme koruması doğrulandı")
 
 
 def test_style_resolution_and_word_timings() -> None:
@@ -139,11 +183,24 @@ def test_playwright_no_js_errors_and_e2e_mp4_render() -> None:
         assert audio_path.is_file(), f"Ses dosyası bulunamadı: {audio_path}"
 
         out_mp4 = tmp_dir / "test_motion_reels.mp4"
+        # Broadcast Warmth EQ + Sidechain Ducking zincirini test etmek için sentetik 2.5s konuşma MP3 üret
+        test_vo_mp3 = tmp_dir / "test_voiceover.mp3"
+        vo_gen = subprocess.run(
+            [
+                ffmpeg_bin, "-y", "-nostats", "-loglevel", "error",
+                "-f", "lavfi", "-i", "sine=frequency=210:duration=2.5",
+                "-c:a", "libmp3lame", "-b:a", "96k", str(test_vo_mp3),
+            ],
+            capture_output=True,
+            timeout=20,
+        )
+        assert vo_gen.returncode == 0 and test_vo_mp3.is_file()
+
         res = render_motion_reels_mp4(
             payload=SAMPLE_PAYLOAD,
             output_mp4_path=out_mp4,
             audio_path=audio_path,
-            voice_mp3_path=None,
+            voice_mp3_path=test_vo_mp3,
             word_timings=timings,
             duration_sec=4,
             is_news=False,
@@ -157,6 +214,7 @@ def test_playwright_no_js_errors_and_e2e_mp4_render() -> None:
         assert size_bytes > 20_000, f"MP4 boyutu beklenenden küçük: {size_bytes} byte"
         assert res["total_frames"] == 120
         assert res["engine_mode"] == "motion_v2"
+        assert res["voiceover_used"] is True, "Broadcast Warmth EQ voiceover miksajı aktif olmalı"
 
         if ffprobe_bin:
             probe = subprocess.run(
@@ -277,6 +335,7 @@ def test_frontend_reels_canvas_renderer() -> None:
 
 
 if __name__ == "__main__":
+    test_turkish_tts_normalization_and_truncation_guard()
     test_style_resolution_and_word_timings()
     test_html_generation_all_four_styles()
     test_playwright_no_js_errors_and_e2e_mp4_render()
