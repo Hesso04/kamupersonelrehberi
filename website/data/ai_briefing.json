@@ -1,52 +1,52 @@
 {
-  "generated_at": "2026-12-17T13:31:12.256423+00:00",
-  "generated_at_tr": "17.12.2026 16:31 TSİ",
+  "generated_at": "2026-12-17T20:55:01.883588+00:00",
+  "generated_at_tr": "17.12.2026 23:55 TSİ",
   "model": "nvidia/nemotron-3-ultra-550b-a55b",
   "briefing": {
-    "executive_summary": "Son 24 saatte 1.000 etkinlikle yoğun trafik yakalandı; bu trafiğin %51,7'si (549) sayfa görüntüleme, %28,3'ü (283) ilan detay görüntüleme ve %15,5'i (155) başvuru tıklamasıdır. Başvuru tıklama / ilan görüntüleme oranı %54,8 ile sektör üstü yüksek bir dönüşüm gösteriyor; ancak PDF indirme (13) neredeyse yok denecek kadar düşük. Toplam 168 aktif ilan ve 718 kontenjan ile içerik havuzu zengin, 20 onaylı haber ile editöryel takviye mevcut.",
-    "traffic_insight": "Trafiğin %75'i (753/1000) Instagram (378) ve Doğrudan (375) kanallarından geliyor; organik arama (Google 150) sadece %15 payına sahip. Cihaz dağılımı %93,7 mobil (Instagram uygulama içi 414 + Android 323 + iOS 190), masaüstü sadece %6,3 (63); bu da içeriğin ve CTA'ların mobil-öncelikli optimize edilmesini zorunlu kılıyor.",
-    "content_insight": "En popüler içerik '2026 Güncel Memur Alımları' ana sayfası (387 görüntüleme) ve 'Akademik Kadrolar' kategorisi (272); üniversite öğretim üyesi ilanları (Kırklareli, Balıkesir, Süleyman Demirel) ilgi listesini domine ediyor. Arama verisi boş gelmiş; bu ya da arama kullanımı düşük ya da loglanmıyor — her iki durumda da arama analitiği açığı var.",
+    "executive_summary": "Son 24 saatte 449 sayfa görüntülenmesi ve 111 başvuru tıklaması ile site yüksek bir ilgi görüyor; başvuru tıklama oranı (APPLY_CLICK/JOB_VIEW) %44.6 seviyesinde çok güçlü bir dönüşüm gösteriyor. Toplam 170 aktif ilan ve 720 kontenjan ile içerik havuzu zengin, ancak PDF indirme sayısı (17) nispeten düşük kalıyor.",
+    "traffic_insight": "Trafiğin %52'si doğrudan (Direct) ve %27'si Instagram'dan geliyor; mobil kaynaklı trafik (Android + iOS + Instagram Uygulama İçi) toplam trafiğin %85'ini oluşturuyor. Google Arama payı %14 ile organik büyüme potansiyeli hâlâ yüksek.",
+    "content_insight": "En çok görüntülenen içerik '2026 Memur Alımları' ana sayfası (395 görüntüleme) ve 'Akademik Kadrolar' kategorisi (164 görüntüleme) ile akademik/öğretim üyesi ilanlarına yoğun talep var. Arama verisi boş geldiği için site içi arama davranışı izlenemiyor.",
     "action_items": [
-      "Instagram referans trafiği için 'Swipe-up / Link in Bio' kampanyalarını artır; UTM parametreleriyle hangi post/story'nin ne kadar APPLY_CLICK getirdiğini ölç.",
-      "Masaüstü deneyimini hızlı test et (sadece 63 ziyaretçi ama dönüşüm kaybı olabilir); mobil-first tasarımda 'Başvur' butonu parmak ucuna, yapışkan (sticky) header'a al.",
-      "Arama modülünü etkinleştir/logla; kullanıcı ne arıyorsa (ör. 'KPSS şartsız', 'üniversite akademik') o terimleri öne çıkarılan ilanlarda ve meta etiketlerde kullan."
+      "Instagram'da 'Swipe Up' / 'Link in Bio' stratejisini güçlendirip hikaye/Reels ile ilan detay sayfalarına doğrudan trafik çekin.",
+      "Mobil kullanıcı deneyimini (özellikle Instagram uygulama içi tarayıcı) test edip başvuru butonlarının tek tıkla erişilebilir olduğundan emin olun.",
+      "Google Search Console'dan performanslı sorguları çekip 'Akademik Kadro' ve 'Sözleşmeli Personel' anahtar kelimeleri için SEO içerik stratejisi (şablon sayfalar, FAQ) hazırlayın."
     ],
     "model": "nvidia/nemotron-3-ultra-550b-a55b"
   },
   "snapshot": {
     "total_events_analyzed": 1000,
     "event_counts": {
-      "APPLY_CLICK": 155,
-      "JOB_VIEW": 283,
       "PAGEVIEW": 549,
-      "PDF_DOWNLOAD": 13
+      "JOB_VIEW": 298,
+      "PDF_DOWNLOAD": 17,
+      "APPLY_CLICK": 136
     },
     "last_24h_counts": {
-      "APPLY_CLICK": 155,
-      "JOB_VIEW": 283,
-      "PAGEVIEW": 549,
-      "PDF_DOWNLOAD": 13
+      "PAGEVIEW": 449,
+      "JOB_VIEW": 249,
+      "PDF_DOWNLOAD": 17,
+      "APPLY_CLICK": 111
     },
     "top_referrers": [
       [
-        "Instagram",
-        378
+        "Doğrudan (Direct)",
+        520
       ],
       [
-        "Doğrudan (Direct)",
-        375
+        "Instagram",
+        272
       ],
       [
         "Google Arama",
-        150
-      ],
-      [
-        "l.threads.com",
-        74
+        142
       ],
       [
         "Facebook",
-        20
+        32
+      ],
+      [
+        "l.threads.com",
+        31
       ],
       [
         "www.facebook.com",
@@ -55,96 +55,96 @@
     ],
     "device_breakdown": [
       [
-        "Instagram Uygulama İçi",
-        414
+        "Mobil (Android)",
+        317
       ],
       [
-        "Mobil (Android)",
-        323
+        "Instagram Uygulama İçi",
+        299
       ],
       [
         "Mobil (iOS)",
-        190
+        233
       ],
       [
         "Masaüstü",
-        63
+        143
       ],
       [
         "Diğer",
-        10
+        8
       ]
     ],
     "top_jobs": [
       [
         "Kamu Personel Rehberi — 2026 Güncel Memur Alımları, KPSS'siz İlanlar ve Atamalar",
-        387
+        395
       ],
       [
-        "Kırklareli Üniversitesi Rektörlüğü Öğretim Üyesi Alım İlanı",
-        71
-      ],
-      [
-        "Balıkesir Üniversitesi Rektörlüğünden Öğretim Üyesi Alım İlanı",
-        57
-      ],
-      [
-        "Süleyman Demirel Üniversitesi Rektörlüğünden Öğretim Üyesi Alım İlanı",
+        "ET VE SÜT KURUMU GENEL MÜDÜRLÜĞÜ - ÖSYM MERKEZİ YERLEŞTİRME DUYURUSU",
         44
       ],
       [
-        "TPAO Trakya Bölge Müdürlüğünden 9 Personel Alım İlanı",
-        36
+        "Kırklareli Üniversitesi Rektörlüğü Öğretim Üyesi Alım İlanı",
+        38
       ],
       [
-        "Kırklareli Üniversitesi Rektörlüğü Öğretim Elemanı Alım İlanı",
-        28
+        "TPAO Trakya Bölge Müdürlüğünden 9 Personel Alım İlanı",
+        38
       ],
       [
         "Cumhurbaşkanlığı Siber Güvenlik Başkanlığı Sözleşmeli Personel Alım İlanı 25.12.2026",
-        24
+        37
+      ],
+      [
+        "Süleyman Demirel Üniversitesi Rektörlüğünden Öğretim Üyesi Alım İlanı",
+        29
+      ],
+      [
+        "Kırklareli Üniversitesi Rektörlüğü Öğretim Elemanı Alım İlanı",
+        25
       ],
       [
         "KUZEY ANADOLU KALKINMA AJANSI - KUZEY ANADOLU KALKINMA AJANSI - 4 UZMAN PERSONEL ALIMI",
-        21
+        23
       ]
     ],
     "top_categories": [
       [
         "Ana Sayfa",
-        387
+        395
       ],
       [
         "Akademik Kadrolar",
-        272
-      ],
-      [
-        "İlan Detay",
-        95
-      ],
-      [
-        "Sözleşmeli Personel",
-        64
+        164
       ],
       [
         "Kamu Personeli / Diğer",
-        50
+        104
+      ],
+      [
+        "Sözleşmeli Personel",
+        83
+      ],
+      [
+        "İlan Detay",
+        73
       ],
       [
         "Kamu Haberleri",
-        39
+        47
       ]
     ],
     "top_searches": [],
     "jobs_meta": {
-      "total_jobs": 168,
-      "total_archive_jobs": 235,
-      "total_quota": 718,
-      "generated_at": "2026-12-17T13:25:48.207230+00:00"
+      "total_jobs": 170,
+      "total_archive_jobs": 237,
+      "total_quota": 720,
+      "generated_at": "2026-12-17T20:53:10.124436+00:00"
     },
     "news_meta": {
-      "total_approved_news": 20,
-      "generated_at": "2026-12-17T13:30:25.600328+00:00"
+      "total_approved_news": 21,
+      "generated_at": "2026-12-17T20:54:44.467015+00:00"
     }
   }
 }
