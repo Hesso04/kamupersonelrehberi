@@ -3,38 +3,38 @@
     "portal_name": "Kamu Personel Rehberi",
     "tagline": "Türkiye Cumhuriyeti Resmi Kamu Personel Alım İlanları Portalı",
     "domain": "kamupersonelrehberiniz.me",
-    "generated_at": "2026-12-16T23:49:38.979021+00:00",
-    "total_active_jobs": 149,
-    "total_listed_jobs": 220,
-    "total_quotas": 661,
-    "total_listed_quotas": 2166,
-    "active_visitors": 9311,
+    "generated_at": "2026-12-17T13:25:48.207230+00:00",
+    "total_active_jobs": 168,
+    "total_listed_jobs": 235,
+    "total_quotas": 718,
+    "total_listed_quotas": 2174,
+    "active_visitors": 5318,
     "telegram_channel": "https://t.me/kamupersonelrehberi",
     "instagram_account": "https://instagram.com/kamupersonelrehberi",
     "categories": [
       {
         "name": "Akademik Kadrolar",
-        "count": 103
+        "count": 105
       },
       {
         "name": "Sözleşmeli Personel",
-        "count": 45
+        "count": 48
+      },
+      {
+        "name": "Memur & Genel İdari Kadrolar",
+        "count": 23
       },
       {
         "name": "Belediye Başkanlıkları",
         "count": 22
       },
       {
-        "name": "Memur & Genel İdari Kadrolar",
-        "count": 21
-      },
-      {
         "name": "Kamu Personeli / Diğer",
-        "count": 16
+        "count": 20
       },
       {
         "name": "Bilişim & Teknik Kadrolar",
-        "count": 5
+        "count": 9
       },
       {
         "name": "Askeri & Emniyet Personeli",
@@ -46,6 +46,11 @@
       }
     ],
     "date_groups": [
+      {
+        "name": "1 Mart",
+        "count": 1,
+        "sort_key": 20270301
+      },
       {
         "name": "20 Ocak",
         "count": 2,
@@ -62,13 +67,23 @@
         "sort_key": 20270105
       },
       {
+        "name": "1 Ocak",
+        "count": 8,
+        "sort_key": 20270101
+      },
+      {
+        "name": "31 Aralık",
+        "count": 7,
+        "sort_key": 20261231
+      },
+      {
         "name": "30 Aralık",
         "count": 10,
         "sort_key": 20261230
       },
       {
         "name": "29 Aralık",
-        "count": 17,
+        "count": 18,
         "sort_key": 20261229
       },
       {
@@ -78,7 +93,7 @@
       },
       {
         "name": "27 Aralık",
-        "count": 1,
+        "count": 2,
         "sort_key": 20261227
       },
       {
@@ -128,7 +143,7 @@
       },
       {
         "name": "17 Aralık",
-        "count": 12,
+        "count": 13,
         "sort_key": 20261217
       },
       {
@@ -168,7 +183,7 @@
       },
       {
         "name": "9 Aralık",
-        "count": 4,
+        "count": 3,
         "sort_key": 20261209
       },
       {
@@ -182,18 +197,13 @@
         "sort_key": 20261204
       },
       {
-        "name": "2 Aralık",
-        "count": 1,
-        "sort_key": 20261202
-      },
-      {
         "name": "1 Aralık",
         "count": 1,
         "sort_key": 20261201
       },
       {
         "name": "30 Kasım",
-        "count": 3,
+        "count": 2,
         "sort_key": 20261130
       },
       {
@@ -208,7 +218,7 @@
       },
       {
         "name": "25 Kasım",
-        "count": 2,
+        "count": 1,
         "sort_key": 20261125
       },
       {
@@ -219,66 +229,72 @@
     ],
     "featured_jobs": [
       {
-        "id": 2023,
-        "institution": "KÜLTÜR VE TURİZM BAKANLIĞI",
-        "title": "KÜLTÜR VE TURİZM BAKANLIĞI - 6 SÖZLEŞMELİ RESTORATÖR ALIMI DUYURUSU",
-        "position": "6 SÖZLEŞMELİ RESTORATÖR ALIMI DUYURUSU",
-        "total_positions": 6,
+        "id": 2090,
+        "institution": "Doğa ve Milli Parklar Genel Müdürlüğü",
+        "title": "Doğa ve Milli Parklar Genel Müdürlüğü Sözleşmeli Bilişim Personeli Alım İlanı 27.12.2026",
+        "position": "Doğa ve Milli Parklar Genel Müdürlüğü Sözleşmeli Bilişim Personeli Alım İlanı 27.12.2026",
+        "total_positions": 39,
         "is_exact_quota": true,
-        "quota_display": "6 Kişi",
-        "category": "Sözleşmeli Personel",
-        "category_slug": "sozlesmeli",
-        "category_icon": "📑",
-        "date_interval": "Son Başvuru: 30 Aralık 2026",
-        "pub_date_group": "30 Aralık",
-        "sort_key": 20261230,
-        "created_at": "2026-12-15T01:45:54.058043",
-        "created_date_str": "15 Aralık 2026",
-        "application_start_date": "2026-12-15",
-        "start_date_str": "15 Aralık 2026",
+        "quota_display": "39 Kişi",
+        "category": "Bilişim & Teknik Kadrolar",
+        "category_slug": "bilisim",
+        "category_icon": "💻",
+        "date_interval": "Son Başvuru: 27 Aralık 2026",
+        "pub_date_group": "27 Aralık",
+        "sort_key": 20261227,
+        "created_at": "2026-12-17T13:08:03.364332",
+        "created_date_str": "17 Aralık 2026",
+        "application_start_date": "2026-12-17",
+        "start_date_str": "17 Aralık 2026",
         "is_upcoming": false,
-        "application_end_date": "2026-12-30",
-        "sort_timestamp": "2026-12-15T01:45:54.058043",
-        "end_date_str": "30 Aralık 2026",
+        "application_end_date": "2026-12-27",
+        "sort_timestamp": "2026-12-17T13:08:03.364332",
+        "end_date_str": "27 Aralık 2026",
         "is_cancellation": false,
         "status": "BAŞVURUYA AÇIK",
         "education_level": "Resmi Kılavuzda Belirtilmiştir",
         "kpss_requirement": "Resmi İlanda Belirtilmiştir",
-        "city": "Türkiye Geneli / İlanda Belirtilen İller",
-        "source_name": "Kariyer Kapısı (CBİKO)",
-        "has_pdf": false,
-        "pdf_url": null,
-        "pdf_verified": true,
-        "pdf_summary": "Kültür ve Turizm Bakanlığı tarafından 6 sözleşmeli restoratör alımı için duyuru yapılmıştır. Restoratör-1 pozisyonu için Muğla'da 3, Restoratör-2 pozisyonu için Ankara'da 3 adet kontenjan bulunmaktadır.",
-        "positions_count": 2,
-        "source_url": "https://kariyerkapisi.gov.tr/IlanDetay?i=45383e1b-0989-4dd0-9af9-f32cec0b63b5",
+        "city": "Ankara",
+        "source_name": "İŞKUR Kamu",
+        "has_pdf": true,
+        "pdf_url": "documents/sbb_2090.pdf",
+        "pdf_verified": false,
+        "pdf_summary": "",
+        "positions_count": 0,
+        "source_url": "https://www.iskur.gov.tr/medya/mjhdlau5/doğa-ve-milli-parklar-genel-mueduerlueğue-soezleşmeli-bilişim-personeli-alım-ilanı-27122026.pdf",
         "is_featured": true,
         "req_v2": {
-          "track": "KPSS_B_4B",
+          "track": "BILISIM_375",
           "institution_sector": "devlet",
           "confidence": "high",
           "is_non_recruitment": false,
           "is_tus_dus": false,
           "is_pilot": false,
           "requires_military_completed": false,
-          "employment_regime": "4B_SOZLESMELI",
-          "application_channel": "kariyer_kapisi",
+          "employment_regime": "375_BILISIM",
+          "application_channel": "iskur",
           "special_conditions": [
+            "tecrube",
             "mulakat"
           ],
-          "market_role_key": "KPSS_B_4B_SAGLIK",
+          "market_role_key": "BILISIM_375",
           "education_allowed": [
             "lisans"
           ],
           "score_by_edu": {
             "lisans": {
               "score_type": "P3",
-              "min_baraj": 60.0
+              "min_baraj": 70.0
             }
           },
           "dept_by_edu": {
             "lisans": [
-              "4141"
+              "4531",
+              "4502",
+              "4529",
+              "4409",
+              "4611",
+              "4689"
             ]
           },
           "certs_required": [],
@@ -293,525 +309,148 @@
             "basis": "jan1"
           },
           "gender": null,
-          "is_4b": true,
+          "is_4b": false,
           "has_interview": true,
-          "cities": [],
-          "is_nationwide": true,
-          "pdf_verified": true,
-          "pdf_summary": "Kültür ve Turizm Bakanlığı tarafından 6 sözleşmeli restoratör alımı için duyuru yapılmıştır. Restoratör-1 pozisyonu için Muğla'da 3, Restoratör-2 pozisyonu için Ankara'da 3 adet kontenjan bulunmaktadır.",
-          "positions": [
-            {
-              "sira": 1,
-              "unvan": "RESTORATÖR-1",
-              "adet": 3,
-              "education_level": "karma",
-              "accepts_any_department": false,
-              "departments": [
-                "Kültür Varlıklarını Koruma ve Onarım",
-                "Restorasyon ve Konservasyon",
-                "Taşınabilir Kültür Varlıklarını Koruma ve Onarım",
-                "Sanat Eserleri Konservasyonu ve Restorasyonu",
-                "Rölöve-Restorasyon",
-                "Eser Koruma ile Mimari Restorasyon"
-              ],
-              "osym_codes": [],
-              "score_type": "OZEL",
-              "min_kpss": null,
-              "cert_codes": [],
-              "cert_notes": [
-                "Koruma ve onarım alanında uygulama deneyimi belgesi (SGK işe giriş bildirgesi, hizmet dökümü veya çalışma belgesi) veya en az iki arkeolojik kazı çalışmasında toplamda en az 120 gün restoratör olarak çalışma belgesi"
-              ],
-              "yds_min_score": null,
-              "max_age": null,
-              "gender": null,
-              "special_notes": [
-                "Mesleki Uygulamalı Sınav (100 puan üzerinden en az 60 puan)",
-                "Sağlık Kurulu raporu"
-              ]
-            },
-            {
-              "sira": 2,
-              "unvan": "RESTORATÖR-2",
-              "adet": 3,
-              "education_level": "karma",
-              "accepts_any_department": false,
-              "departments": [
-                "Kültür Varlıklarını Koruma ve Onarım",
-                "Restorasyon ve Konservasyon",
-                "Taşınabilir Kültür Varlıklarını Koruma ve Onarım",
-                "Rölöve-Restorasyon",
-                "Eser Koruma ile Mimari Restorasyon"
-              ],
-              "osym_codes": [],
-              "score_type": "OZEL",
-              "min_kpss": null,
-              "cert_codes": [],
-              "cert_notes": [
-                "Kağıt koruma ve onarım alanında deneyim belgesi, staj belgesi, lisansüstü tez belgesi, restorasyon uygulama belgesi veya ciltçilik kursu başarı belgesi"
-              ],
-              "yds_min_score": null,
-              "max_age": null,
-              "gender": null,
-              "special_notes": [
-                "Mesleki Uygulamalı Sınav (100 puan üzerinden en az 60 puan)",
-                "Sağlık Kurulu raporu"
-              ]
-            }
-          ]
+          "cities": [
+            "ankara"
+          ],
+          "is_nationwide": false,
+          "pdf_verified": false,
+          "pdf_summary": "",
+          "positions": []
         },
         "inferred_education": [
           "lisans"
         ],
         "inferred_score_type": "P3",
-        "inferred_min_kpss": 60.0,
+        "inferred_min_kpss": 70.0,
         "inferred_dept_codes": [
-          "4141"
+          "4531",
+          "4502",
+          "4529",
+          "4409",
+          "4611",
+          "4689"
         ],
         "inferred_cert_codes": [],
         "inferred_max_age": null,
         "inferred_is_kpss_free": false,
-        "inferred_is_4b": true
+        "inferred_is_4b": false
       },
       {
-        "id": 2022,
-        "institution": "ADALET BAKANLIĞI",
-        "title": "ADALET BAKANLIĞI - 18 SÖZLEŞMELİ MÜHENDİS ALIMI İLANI",
-        "position": "18 SÖZLEŞMELİ MÜHENDİS ALIMI İLANI",
-        "total_positions": 18,
-        "is_exact_quota": true,
-        "quota_display": "18 Kişi",
-        "category": "Sözleşmeli Personel",
-        "category_slug": "sozlesmeli",
-        "category_icon": "📑",
-        "date_interval": "Son Başvuru: 29 Aralık 2026",
-        "pub_date_group": "29 Aralık",
-        "sort_key": 20261229,
-        "created_at": "2026-12-15T01:45:53.769454",
-        "created_date_str": "15 Aralık 2026",
-        "application_start_date": "2026-12-14",
-        "start_date_str": "14 Aralık 2026",
-        "is_upcoming": false,
-        "application_end_date": "2026-12-29",
-        "sort_timestamp": "2026-12-15T01:45:53.769454",
-        "end_date_str": "29 Aralık 2026",
+        "id": 2089,
+        "institution": "HAZİNE VE MALİYE BAKANLIĞI",
+        "title": "HAZİNE VE MALİYE BAKANLIĞI - VERGİ DENETİM KURULU BAŞKANLIĞI VERGİ MÜFETTİŞ YARDIMCILIĞI GİRİŞ SINAV DUYURUSU",
+        "position": "VERGİ DENETİM KURULU BAŞKANLIĞI VERGİ MÜFETTİŞ YARDIMCILIĞI GİRİŞ SINAV DUYURUSU",
+        "total_positions": 1,
+        "is_exact_quota": false,
+        "quota_display": "Resmi Kılavuzda",
+        "category": "Memur & Genel İdari Kadrolar",
+        "category_slug": "memur",
+        "category_icon": "👔",
+        "date_interval": "01 Mart 2027 - 16 Mart 2027",
+        "pub_date_group": "1 Mart",
+        "sort_key": 20270301,
+        "created_at": "2026-12-17T13:06:18.399984",
+        "created_date_str": "17 Aralık 2026",
+        "application_start_date": "2027-03-01",
+        "start_date_str": "01 Mart 2027",
+        "is_upcoming": true,
+        "application_end_date": "2027-03-16",
+        "sort_timestamp": "2026-12-17T13:06:18.399984",
+        "end_date_str": "16 Mart 2027",
         "is_cancellation": false,
-        "status": "BAŞVURUYA AÇIK",
+        "status": "YAKINDA BAŞLIYOR",
         "education_level": "Resmi Kılavuzda Belirtilmiştir",
         "kpss_requirement": "Resmi İlanda Belirtilmiştir",
         "city": "Türkiye Geneli / İlanda Belirtilen İller",
         "source_name": "Kariyer Kapısı (CBİKO)",
         "has_pdf": false,
         "pdf_url": null,
-        "pdf_verified": true,
-        "pdf_summary": "Adalet Bakanlığı Bilgi İşlem Genel Müdürlüğü'nde 18 sözleşmeli mühendis pozisyonu için KPSS P3 puan türünden 60 ve üzeri puan alan adaylardan sözlü sınav sonucuna göre personel alınacaktır.",
-        "positions_count": 8,
-        "source_url": "https://kariyerkapisi.gov.tr/IlanDetay?i=53df86f7-69bf-484f-819f-3ae498355b41",
+        "pdf_verified": false,
+        "pdf_summary": "",
+        "positions_count": 0,
+        "source_url": "https://kariyerkapisi.gov.tr/IlanDetay?i=45d71c25-ba9a-4c3c-ba52-f008548990c9",
         "is_featured": true,
         "req_v2": {
-          "track": "KPSS_B_4B",
+          "track": "KPSS_A_KARIYER",
           "institution_sector": "devlet",
           "confidence": "high",
           "is_non_recruitment": false,
           "is_tus_dus": false,
           "is_pilot": false,
           "requires_military_completed": false,
-          "employment_regime": "4B_SOZLESMELI",
+          "employment_regime": "KPSS_A",
           "application_channel": "kariyer_kapisi",
           "special_conditions": [
-            "tecrube",
             "mulakat"
           ],
-          "market_role_key": "KPSS_B_MERKEZI_BRANS",
+          "market_role_key": "KPSS_A_KARIYER",
           "education_allowed": [
             "lisans"
           ],
           "score_by_edu": {
             "lisans": {
-              "score_type": "P3",
-              "min_score": 60,
-              "is_kpss_free": false
+              "score_type": "KPSS_A",
+              "min_baraj": 70.0
             }
           },
           "dept_by_edu": {
-            "lisans": [
-              "4531",
-              "4611",
-              "4689",
-              "4409",
-              "4655",
-              "4431"
-            ]
+            "lisans": []
           },
-          "certs_required": [
-            {
-              "code": "6519",
-              "optional_by_transcript": false,
-              "exempt_dept_codes": []
-            }
-          ],
+          "certs_required": [],
           "yds": {
             "required": false,
             "min_level": null,
             "min_score": null
           },
           "age_rule": {
-            "max_age": null,
+            "max_age": 35,
             "min_age": null,
             "basis": "jan1"
           },
           "gender": null,
-          "is_4b": true,
+          "is_4b": false,
           "has_interview": true,
           "cities": [],
           "is_nationwide": true,
-          "pdf_verified": true,
-          "pdf_summary": "Adalet Bakanlığı Bilgi İşlem Genel Müdürlüğü'nde 18 sözleşmeli mühendis pozisyonu için KPSS P3 puan türünden 60 ve üzeri puan alan adaylardan sözlü sınav sonucuna göre personel alınacaktır.",
-          "positions": [
-            {
-              "sira": 1,
-              "unvan": "Sözleşmeli Mühendis (Yazılım Test Uzmanı)",
-              "adet": 1,
-              "education_level": "lisans",
-              "accepts_any_department": false,
-              "departments": [
-                "bilgisayar mühendisliği",
-                "bilgisayar ve yazılım mühendisliği",
-                "bilgisayar sistemleri mühendisliği",
-                "bilişim sistemleri mühendisliği",
-                "elektrik mühendisliği",
-                "elektrik-elektronik mühendisliği",
-                "elektronik mühendisliği",
-                "elektronik ve haberleşme mühendisliği",
-                "endüstri mühendisliği",
-                "matematik mühendisliği",
-                "yazılım mühendisliği"
-              ],
-              "osym_codes": [
-                "4531",
-                "4611",
-                "4689",
-                "4409",
-                "4655"
-              ],
-              "score_type": "P3",
-              "min_kpss": 60,
-              "cert_codes": [],
-              "cert_notes": [
-                "En az 3 yıllık yazılım test uzmanlığı tecrübesi",
-                "Tercihen ISTQB CTFL, ISTQB Advanced Level veya A4Q Selenium Foundation sertifikası"
-              ],
-              "yds_min_score": null,
-              "max_age": null,
-              "gender": null,
-              "special_notes": [
-                "Sözlü sınav sonucuna göre alım",
-                "Askerlik şartı"
-              ]
-            },
-            {
-              "sira": 2,
-              "unvan": "Sözleşmeli Mühendis (Java Yazılım Geliştirme Uzmanı)",
-              "adet": 1,
-              "education_level": "lisans",
-              "accepts_any_department": false,
-              "departments": [
-                "bilgisayar mühendisliği",
-                "bilgisayar ve yazılım mühendisliği",
-                "bilgisayar sistemleri mühendisliği",
-                "bilişim sistemleri mühendisliği",
-                "elektrik mühendisliği",
-                "elektrik-elektronik mühendisliği",
-                "elektronik mühendisliği",
-                "elektronik ve haberleşme mühendisliği",
-                "endüstri mühendisliği",
-                "matematik mühendisliği",
-                "yazılım mühendisliği"
-              ],
-              "osym_codes": [
-                "4531",
-                "4611",
-                "4689",
-                "4409",
-                "4655"
-              ],
-              "score_type": "P3",
-              "min_kpss": 60,
-              "cert_codes": [],
-              "cert_notes": [
-                "En az 3 yıllık yazılım geliştirme uzmanlığı tecrübesi",
-                "Java EE/Jakarta EE veya Spring Framework mimarisinde en az 2 yıl deneyim"
-              ],
-              "yds_min_score": null,
-              "max_age": null,
-              "gender": null,
-              "special_notes": [
-                "Sözlü sınav sonucuna göre alım",
-                "Askerlik şartı"
-              ]
-            },
-            {
-              "sira": 3,
-              "unvan": "Sözleşmeli Mühendis (Mobil Uygulama Geliştirme Uzmanı)",
-              "adet": 1,
-              "education_level": "lisans",
-              "accepts_any_department": false,
-              "departments": [
-                "bilgisayar mühendisliği",
-                "bilgisayar ve yazılım mühendisliği",
-                "bilgisayar sistemleri mühendisliği",
-                "bilişim sistemleri mühendisliği",
-                "elektrik mühendisliği",
-                "elektrik-elektronik mühendisliği",
-                "elektronik mühendisliği",
-                "elektronik ve haberleşme mühendisliği",
-                "endüstri mühendisliği",
-                "matematik mühendisliği",
-                "yazılım mühendisliği"
-              ],
-              "osym_codes": [
-                "4531",
-                "4611",
-                "4689",
-                "4409",
-                "4655"
-              ],
-              "score_type": "P3",
-              "min_kpss": 60,
-              "cert_codes": [],
-              "cert_notes": [
-                "En az 3 yıl profesyonel mobil uygulama geliştirme deneyimi",
-                "Android Kotlin/Jetpack Compose, iOS Swift/SwiftUI veya Flutter deneyimi"
-              ],
-              "yds_min_score": null,
-              "max_age": null,
-              "gender": null,
-              "special_notes": [
-                "Sözlü sınav sonucuna göre alım",
-                "Askerlik şartı"
-              ]
-            },
-            {
-              "sira": 4,
-              "unvan": "Sözleşmeli Mühendis (Ağ ve Sistem Mühendisi)",
-              "adet": 1,
-              "education_level": "lisans",
-              "accepts_any_department": false,
-              "departments": [
-                "bilgisayar mühendisliği",
-                "bilgisayar ve yazılım mühendisliği",
-                "bilgisayar sistemleri mühendisliği",
-                "bilişim sistemleri mühendisliği",
-                "elektronik mühendisliği",
-                "elektrik-elektronik mühendisliği",
-                "elektronik ve haberleşme mühendisliği"
-              ],
-              "osym_codes": [
-                "4531",
-                "4611"
-              ],
-              "score_type": "P3",
-              "min_kpss": 60,
-              "cert_codes": [
-                "6519"
-              ],
-              "cert_notes": [
-                "En az 2 yıllık mesleki tecrübe",
-                "Ağ teknolojileri, ağ güvenliği, Linux/Unix, veri depolama, Windows Server/Azure veya sanallaştırma alanlarından en az birinde eğitim veya sertifika"
-              ],
-              "yds_min_score": null,
-              "max_age": null,
-              "gender": null,
-              "special_notes": [
-                "Sözlü sınav sonucuna göre alım",
-                "Askerlik şartı"
-              ]
-            },
-            {
-              "sira": 5,
-              "unvan": "Sözleşmeli Mühendis (Bilgi Güvenliği Mühendisi)",
-              "adet": 1,
-              "education_level": "lisans",
-              "accepts_any_department": false,
-              "departments": [
-                "bilgisayar mühendisliği",
-                "bilgisayar ve yazılım mühendisliği",
-                "bilgisayar sistemleri mühendisliği",
-                "bilişim sistemleri mühendisliği",
-                "elektronik mühendisliği",
-                "elektrik-elektronik mühendisliği",
-                "elektronik ve haberleşme mühendisliği"
-              ],
-              "osym_codes": [
-                "4531",
-                "4611"
-              ],
-              "score_type": "P3",
-              "min_kpss": 60,
-              "cert_codes": [],
-              "cert_notes": [
-                "En az 1 yıllık mesleki tecrübe",
-                "SIEM korelasyon kuralları veya veri tabanı güvenliği bilgi"
-              ],
-              "yds_min_score": null,
-              "max_age": null,
-              "gender": null,
-              "special_notes": [
-                "Sözlü sınav sonucuna göre alım",
-                "Askerlik şartı"
-              ]
-            },
-            {
-              "sira": 6,
-              "unvan": "Sözleşmeli Mühendis (Ses ve Görüntü Bilişim Sistemi (SEGBİS) – Ses ve Görüntü Sistemleri Uzmanı)",
-              "adet": 1,
-              "education_level": "lisans",
-              "accepts_any_department": false,
-              "departments": [
-                "bilgisayar mühendisliği",
-                "bilgisayar ve yazılım mühendisliği",
-                "bilgisayar sistemleri mühendisliği",
-                "bilişim sistemleri mühendisliği",
-                "elektronik mühendisliği",
-                "elektrik-elektronik mühendisliği",
-                "elektronik ve haberleşme mühendisliği"
-              ],
-              "osym_codes": [
-                "4531",
-                "4611"
-              ],
-              "score_type": "P3",
-              "min_kpss": 60,
-              "cert_codes": [
-                "6519"
-              ],
-              "cert_notes": [
-                "En az 1 yıllık ses ve görüntü sistemleri tecrübesi",
-                "CCNA, CCNP, CCNP Data Center, CCNP Routing and Switching, CCNP Collaboration, CCNP Security, CCNP Wireless, CCNP Service Provider, CCDP, CCNP Cloud eğitimlerinden en az biri"
-              ],
-              "yds_min_score": null,
-              "max_age": null,
-              "gender": null,
-              "special_notes": [
-                "Sözlü sınav sonucuna göre alım",
-                "Askerlik şartı"
-              ]
-            },
-            {
-              "sira": 7,
-              "unvan": "Sözleşmeli Mühendis (Enerji Uzmanı)",
-              "adet": 1,
-              "education_level": "lisans",
-              "accepts_any_department": false,
-              "departments": [
-                "elektrik mühendisliği",
-                "elektrik-elektronik mühendisliği"
-              ],
-              "osym_codes": [
-                "4611"
-              ],
-              "score_type": "P3",
-              "min_kpss": 60,
-              "cert_codes": [],
-              "cert_notes": [
-                "En az 3 yıllık mesleki tecrübe",
-                "Enerji yöneticisi sertifikası"
-              ],
-              "yds_min_score": null,
-              "max_age": null,
-              "gender": null,
-              "special_notes": [
-                "Sözlü sınav sonucuna göre alım",
-                "Askerlik şartı"
-              ]
-            },
-            {
-              "sira": 8,
-              "unvan": "Sözleşmeli Mühendis (İş Analisti)",
-              "adet": 1,
-              "education_level": "lisans",
-              "accepts_any_department": false,
-              "departments": [
-                "bilgisayar mühendisliği",
-                "bilgisayar ve yazılım mühendisliği",
-                "bilgisayar sistemleri mühendisliği",
-                "bilişim sistemleri mühendisliği",
-                "endüstri mühendisliği",
-                "matematik mühendisliği",
-                "yazılım mühendisliği",
-                "elektrik mühendisliği",
-                "elektrik-elektronik mühendisliği",
-                "elektronik mühendisliği",
-                "elektronik ve haberleşme mühendisliği",
-                "endüstri sistemleri mühendisliği",
-                "işletme mühendisliği"
-              ],
-              "osym_codes": [
-                "4531",
-                "4689",
-                "4409",
-                "4655",
-                "4611",
-                "4431"
-              ],
-              "score_type": "P3",
-              "min_kpss": 60,
-              "cert_codes": [],
-              "cert_notes": [
-                "En az 3 yıllık iş analistliği tecrübesi",
-                "Gereksinim toplama, analizi ve yönetiminde en az 2 yıl deneyim"
-              ],
-              "yds_min_score": null,
-              "max_age": null,
-              "gender": null,
-              "special_notes": [
-                "Sözlü sınav sonucuna göre alım",
-                "Askerlik şartı"
-              ]
-            }
-          ]
+          "pdf_verified": false,
+          "pdf_summary": "",
+          "positions": []
         },
         "inferred_education": [
           "lisans"
         ],
-        "inferred_score_type": "P3",
-        "inferred_min_kpss": 60,
-        "inferred_dept_codes": [
-          "4531",
-          "4611",
-          "4689",
-          "4409",
-          "4655",
-          "4431"
-        ],
-        "inferred_cert_codes": [
-          "6519"
-        ],
-        "inferred_max_age": null,
+        "inferred_score_type": "KPSS_A",
+        "inferred_min_kpss": 70.0,
+        "inferred_dept_codes": [],
+        "inferred_cert_codes": [],
+        "inferred_max_age": 35,
         "inferred_is_kpss_free": false,
-        "inferred_is_4b": true
+        "inferred_is_4b": false
       },
       {
-        "id": 2021,
-        "institution": "ADALET BAKANLIĞI",
-        "title": "ADALET BAKANLIĞI - 22 SÖZLEŞMELİ BİLİŞİM PERSONELİ ALIMI İLANI",
-        "position": "22 SÖZLEŞMELİ BİLİŞİM PERSONELİ ALIMI İLANI",
-        "total_positions": 22,
-        "is_exact_quota": true,
-        "quota_display": "22 Kişi",
+        "id": 2088,
+        "institution": "SAĞLIK BAKANLIĞI",
+        "title": "SAĞLIK BAKANLIĞI - SAĞLIK BİLGİ SİSTEMLERİ GENEL MÜDÜRLÜĞÜ SÖZLEŞMELİ BİLİŞİM PERSONELİ ALIM İLANI 2026/2027",
+        "position": "SAĞLIK BİLGİ SİSTEMLERİ GENEL MÜDÜRLÜĞÜ SÖZLEŞMELİ BİLİŞİM PERSONELİ ALIM İLANI 2026/2027",
+        "total_positions": 1,
+        "is_exact_quota": false,
+        "quota_display": "Resmi Kılavuzda",
         "category": "Bilişim & Teknik Kadrolar",
         "category_slug": "bilisim",
         "category_icon": "💻",
-        "date_interval": "Son Başvuru: 29 Aralık 2026",
-        "pub_date_group": "29 Aralık",
-        "sort_key": 20261229,
-        "created_at": "2026-12-15T01:45:53.480521",
-        "created_date_str": "15 Aralık 2026",
-        "application_start_date": "2026-12-14",
-        "start_date_str": "14 Aralık 2026",
+        "date_interval": "Son Başvuru: 01 Ocak 2027",
+        "pub_date_group": "1 Ocak",
+        "sort_key": 20270101,
+        "created_at": "2026-12-17T13:06:17.830062",
+        "created_date_str": "17 Aralık 2026",
+        "application_start_date": "2026-12-17",
+        "start_date_str": "17 Aralık 2026",
         "is_upcoming": false,
-        "application_end_date": "2026-12-29",
-        "sort_timestamp": "2026-12-15T01:45:53.480521",
-        "end_date_str": "29 Aralık 2026",
+        "application_end_date": "2027-01-01",
+        "sort_timestamp": "2026-12-17T13:06:17.830062",
+        "end_date_str": "01 Ocak 2027",
         "is_cancellation": false,
         "status": "BAŞVURUYA AÇIK",
         "education_level": "Resmi Kılavuzda Belirtilmiştir",
@@ -820,10 +459,10 @@
         "source_name": "Kariyer Kapısı (CBİKO)",
         "has_pdf": false,
         "pdf_url": null,
-        "pdf_verified": true,
-        "pdf_summary": "Adalet Bakanlığı Bilgi İşlem Genel Müdürlüğü bünyesinde 22 sözleşmeli bilişim personeli alınacaktır. Pozisyonlar Grup B1 ve C1 altında DevOps, Java Yazılım Geliştirme Uzmanı ve Veri Tabanı Uzmanı (Oracle, PostgreSQL) olarak listelenmiştir.",
-        "positions_count": 5,
-        "source_url": "https://kariyerkapisi.gov.tr/IlanDetay?i=362da3b6-7f28-42d7-abb0-fd8c9d7ceee2",
+        "pdf_verified": false,
+        "pdf_summary": "",
+        "positions_count": 0,
+        "source_url": "https://kariyerkapisi.gov.tr/IlanDetay?i=cf61ced7-43f8-45d4-ba72-ba73e2a2327e",
         "is_featured": true,
         "req_v2": {
           "track": "BILISIM_375",
@@ -846,16 +485,17 @@
           "score_by_edu": {
             "lisans": {
               "score_type": "P3",
-              "min_score": null,
-              "is_kpss_free": false
+              "min_baraj": 70.0
             }
           },
           "dept_by_edu": {
             "lisans": [
               "4531",
+              "4502",
+              "4529",
+              "4409",
               "4611",
-              "4689",
-              "4409"
+              "4689"
             ]
           },
           "certs_required": [],
@@ -874,222 +514,22 @@
           "has_interview": true,
           "cities": [],
           "is_nationwide": true,
-          "pdf_verified": true,
-          "pdf_summary": "Adalet Bakanlığı Bilgi İşlem Genel Müdürlüğü bünyesinde 22 sözleşmeli bilişim personeli alınacaktır. Pozisyonlar Grup B1 ve C1 altında DevOps, Java Yazılım Geliştirme Uzmanı ve Veri Tabanı Uzmanı (Oracle, PostgreSQL) olarak listelenmiştir.",
-          "positions": [
-            {
-              "sira": 1,
-              "unvan": "Kıdemli DevOps Mühendisi",
-              "adet": 1,
-              "education_level": "lisans",
-              "accepts_any_department": false,
-              "departments": [
-                "Bilgisayar Mühendisliği",
-                "Yazılım Mühendisliği",
-                "Elektrik Mühendisliği",
-                "Elektronik Mühendisliği",
-                "Elektrik ve Elektronik Mühendisliği",
-                "Endüstri Mühendisliği",
-                "Diğer dört yıllık mühendislik bölümleri",
-                "Fen-Edebiyat Fakültesi",
-                "Eğitim ve Eğitim Bilimleri Fakültesi",
-                "Bilgisayar ve Teknoloji Üzerine Eğitim Veren Bölümler",
-                "İstatistik",
-                "Matematik",
-                "Fizik"
-              ],
-              "osym_codes": [
-                "4531",
-                "4611",
-                "4689",
-                "4409"
-              ],
-              "score_type": "OZEL",
-              "min_kpss": null,
-              "cert_codes": [],
-              "cert_notes": [
-                "Tercihen Certified Kubernetes Administrator (CKA), Red Hat Certified Specialist in OpenShift Administration, Red Hat Certified Engineer (RHCE) veya eşdeğeri sertifikalardan birine sahip olmak"
-              ],
-              "yds_min_score": null,
-              "max_age": null,
-              "gender": null,
-              "special_notes": [
-                "UNIX/Linux ve Kubernetes yönetiminde toplam en az 5 yıl (en az 3 yıl Kubernetes) tecrübe",
-                "Sözlü sınav sonucuna göre alım"
-              ]
-            },
-            {
-              "sira": 2,
-              "unvan": "Kıdemli Java Yazılım Geliştirme Uzmanı",
-              "adet": 1,
-              "education_level": "lisans",
-              "accepts_any_department": false,
-              "departments": [
-                "Bilgisayar Mühendisliği",
-                "Yazılım Mühendisliği",
-                "Elektrik Mühendisliği",
-                "Elektronik Mühendisliği",
-                "Elektrik ve Elektronik Mühendisliği",
-                "Endüstri Mühendisliği",
-                "Diğer dört yıllık mühendislik bölümleri",
-                "Fen-Edebiyat Fakültesi",
-                "Eğitim ve Eğitim Bilimleri Fakültesi",
-                "Bilgisayar ve Teknoloji Üzerine Eğitim Veren Bölümler",
-                "İstatistik",
-                "Matematik",
-                "Fizik"
-              ],
-              "osym_codes": [
-                "4531",
-                "4611",
-                "4689",
-                "4409"
-              ],
-              "score_type": "OZEL",
-              "min_kpss": null,
-              "cert_codes": [],
-              "cert_notes": [],
-              "yds_min_score": null,
-              "max_age": null,
-              "gender": null,
-              "special_notes": [
-                "Yazılım geliştirmede en az 7 yıllık tecrübe (fiilen en az 5 yıl Java EE/Jakarta EE veya Spring Framework)",
-                "Sözlü sınav sonucuna göre alım"
-              ]
-            },
-            {
-              "sira": 3,
-              "unvan": "Kıdemli Oracle Veri Tabanı Uzmanı",
-              "adet": 1,
-              "education_level": "lisans",
-              "accepts_any_department": false,
-              "departments": [
-                "Bilgisayar Mühendisliği",
-                "Yazılım Mühendisliği",
-                "Elektrik Mühendisliği",
-                "Elektronik Mühendisliği",
-                "Elektrik ve Elektronik Mühendisliği",
-                "Endüstri Mühendisliği",
-                "Diğer dört yıllık mühendislik bölümleri",
-                "Fen-Edebiyat Fakültesi",
-                "Eğitim ve Eğitim Bilimleri Fakültesi",
-                "Bilgisayar ve Teknoloji Üzerine Eğitim Veren Bölümler",
-                "İstatistik",
-                "Matematik",
-                "Fizik"
-              ],
-              "osym_codes": [
-                "4531",
-                "4611",
-                "4689",
-                "4409"
-              ],
-              "score_type": "OZEL",
-              "min_kpss": null,
-              "cert_codes": [],
-              "cert_notes": [
-                "Tercihen Oracle Database Administration Professional (OCP) veya Oracle Database 23ai Administration Professional sertifikaları"
-              ],
-              "yds_min_score": null,
-              "max_age": null,
-              "gender": null,
-              "special_notes": [
-                "Oracle DBA olarak en az 5 yıllık tecrübe (en az 3 yıl Oracle 19c/23ai/26ai)",
-                "Sözlü sınav sonucuna göre alım"
-              ]
-            },
-            {
-              "sira": 4,
-              "unvan": "Kıdemli PostgreSQL Veri Tabanı Uzmanı",
-              "adet": 1,
-              "education_level": "lisans",
-              "accepts_any_department": false,
-              "departments": [
-                "Bilgisayar Mühendisliği",
-                "Yazılım Mühendisliği",
-                "Elektrik Mühendisliği",
-                "Elektronik Mühendisliği",
-                "Elektrik ve Elektronik Mühendisliği",
-                "Endüstri Mühendisliği",
-                "Diğer dört yıllık mühendislik bölümleri",
-                "Fen-Edebiyat Fakültesi",
-                "Eğitim ve Eğitim Bilimleri Fakültesi",
-                "Bilgisayar ve Teknoloji Üzerine Eğitim Veren Bölümler",
-                "İstatistik",
-                "Matematik",
-                "Fizik"
-              ],
-              "osym_codes": [
-                "4531",
-                "4611",
-                "4689",
-                "4409"
-              ],
-              "score_type": "OZEL",
-              "min_kpss": null,
-              "cert_codes": [],
-              "cert_notes": [
-                "Tercihen EDB Postgres AI (Essentials/Advanced) sertifikaları veya Oracle OCA/OCP/OCM"
-              ],
-              "yds_min_score": null,
-              "max_age": null,
-              "gender": null,
-              "special_notes": [
-                "Veri tabanı yöneticisi olarak en az 5 yıllık tecrübe (en az 3 yıl PostgreSQL)",
-                "Sözlü sınav sonucuna göre alım"
-              ]
-            },
-            {
-              "sira": 5,
-              "unvan": "Java Yazılım Geliştirme Uzmanı",
-              "adet": 1,
-              "education_level": "lisans",
-              "accepts_any_department": false,
-              "departments": [
-                "Bilgisayar Mühendisliği",
-                "Yazılım Mühendisliği",
-                "Elektrik Mühendisliği",
-                "Elektronik Mühendisliği",
-                "Elektrik ve Elektronik Mühendisliği",
-                "Endüstri Mühendisliği",
-                "Diğer dört yıllık mühendislik bölümleri",
-                "Fen-Edebiyat Fakültesi",
-                "Eğitim ve Eğitim Bilimleri Fakültesi",
-                "Bilgisayar ve Teknoloji Üzerine Eğitim Veren Bölümler",
-                "İstatistik",
-                "Matematik",
-                "Fizik"
-              ],
-              "osym_codes": [
-                "4531",
-                "4611",
-                "4689",
-                "4409"
-              ],
-              "score_type": "OZEL",
-              "min_kpss": null,
-              "cert_codes": [],
-              "cert_notes": [],
-              "yds_min_score": null,
-              "max_age": null,
-              "gender": null,
-              "special_notes": [
-                "Yazılım geliştirmede en az 5 yıllık tecrübe (fiilen en az 3 yıl Java EE/Jakarta EE veya Spring Framework)",
-                "Sözlü sınav sonucuna göre alım"
-              ]
-            }
-          ]
+          "pdf_verified": false,
+          "pdf_summary": "",
+          "positions": []
         },
         "inferred_education": [
           "lisans"
         ],
         "inferred_score_type": "P3",
-        "inferred_min_kpss": null,
+        "inferred_min_kpss": 70.0,
         "inferred_dept_codes": [
           "4531",
+          "4502",
+          "4529",
+          "4409",
           "4611",
-          "4689",
-          "4409"
+          "4689"
         ],
         "inferred_cert_codes": [],
         "inferred_max_age": null,
@@ -1097,94 +537,277 @@
         "inferred_is_4b": false
       },
       {
-        "id": 2020,
-        "institution": "GAZİ ÜNİVERSİTESİ REKTÖRLÜĞÜ",
-        "title": "GAZİ ÜNİVERSİTESİ REKTÖRLÜĞÜ - 20 ADET SÖZLEŞMELİ PERSONEL ALIM İLANI (14.12.2026)",
-        "position": "20 ADET SÖZLEŞMELİ PERSONEL ALIM İLANI (14.12.2026)",
-        "total_positions": 20,
-        "is_exact_quota": true,
-        "quota_display": "20 Kişi",
-        "category": "Sözleşmeli Personel",
-        "category_slug": "sozlesmeli",
-        "category_icon": "📑",
+        "id": 2087,
+        "institution": "TARIM VE ORMAN BAKANLIĞI",
+        "title": "TARIM VE ORMAN BAKANLIĞI - DOĞA KORUMA VE MİLLİ PARKLAR GENEL MÜDÜRLÜĞÜ SÖZLEŞMELİ BİLİŞİM PERSONELİ ALIM İLANI",
+        "position": "DOĞA KORUMA VE MİLLİ PARKLAR GENEL MÜDÜRLÜĞÜ SÖZLEŞMELİ BİLİŞİM PERSONELİ ALIM İLANI",
+        "total_positions": 1,
+        "is_exact_quota": false,
+        "quota_display": "Resmi Kılavuzda",
+        "category": "Bilişim & Teknik Kadrolar",
+        "category_slug": "bilisim",
+        "category_icon": "💻",
         "date_interval": "Son Başvuru: 29 Aralık 2026",
         "pub_date_group": "29 Aralık",
         "sort_key": 20261229,
-        "created_at": "2026-12-15T01:45:52.908032",
-        "created_date_str": "15 Aralık 2026",
+        "created_at": "2026-12-17T13:06:16.228608",
+        "created_date_str": "17 Aralık 2026",
         "application_start_date": "2026-12-14",
         "start_date_str": "14 Aralık 2026",
         "is_upcoming": false,
         "application_end_date": "2026-12-29",
-        "sort_timestamp": "2026-12-15T01:45:52.908032",
+        "sort_timestamp": "2026-12-17T13:06:16.228608",
         "end_date_str": "29 Aralık 2026",
         "is_cancellation": false,
         "status": "BAŞVURUYA AÇIK",
         "education_level": "Resmi Kılavuzda Belirtilmiştir",
         "kpss_requirement": "Resmi İlanda Belirtilmiştir",
-        "city": "Ankara",
+        "city": "Türkiye Geneli / İlanda Belirtilen İller",
         "source_name": "Kariyer Kapısı (CBİKO)",
         "has_pdf": false,
         "pdf_url": null,
-        "pdf_verified": true,
-        "pdf_summary": "Gazi Üniversitesi Rektörlüğü tarafından 20 adet sözleşmeli personel alınacaktır. Pozisyonlar ortaöğretim, önlisans ve lisans düzeyinde olup KPSS P94, P3 ve P93 puan türleriyle değerlendirilecektir.",
-        "positions_count": 7,
-        "source_url": "https://kariyerkapisi.gov.tr/IlanDetay?i=445bafe2-59af-4147-8dc8-0c895c85c746",
+        "pdf_verified": false,
+        "pdf_summary": "",
+        "positions_count": 0,
+        "source_url": "https://kariyerkapisi.gov.tr/IlanDetay?i=5136b022-b233-438f-bba7-6bcfa2c22b13",
         "is_featured": true,
         "req_v2": {
-          "track": "KPSS_B_4B",
+          "track": "BILISIM_375",
           "institution_sector": "devlet",
           "confidence": "high",
           "is_non_recruitment": false,
           "is_tus_dus": false,
           "is_pilot": false,
           "requires_military_completed": false,
-          "employment_regime": "4B_SOZLESMELI",
+          "employment_regime": "375_BILISIM",
           "application_channel": "kariyer_kapisi",
           "special_conditions": [
-            "boy_kilo"
+            "tecrube",
+            "mulakat"
           ],
-          "market_role_key": "KPSS_B_4B_SAGLIK",
+          "market_role_key": "BILISIM_375",
           "education_allowed": [
-            "ortaogretim",
-            "onlisans",
             "lisans"
           ],
           "score_by_edu": {
-            "ortaogretim": {
-              "score_type": "P94",
-              "min_score": 60,
-              "is_kpss_free": false
+            "lisans": {
+              "score_type": "P3",
+              "min_baraj": 70.0
+            }
+          },
+          "dept_by_edu": {
+            "lisans": [
+              "4531",
+              "4502",
+              "4529",
+              "4409",
+              "4611",
+              "4689"
+            ]
+          },
+          "certs_required": [],
+          "yds": {
+            "required": false,
+            "min_level": null,
+            "min_score": null
+          },
+          "age_rule": {
+            "max_age": null,
+            "min_age": null,
+            "basis": "jan1"
+          },
+          "gender": null,
+          "is_4b": false,
+          "has_interview": true,
+          "cities": [],
+          "is_nationwide": true,
+          "pdf_verified": false,
+          "pdf_summary": "",
+          "positions": []
+        },
+        "inferred_education": [
+          "lisans"
+        ],
+        "inferred_score_type": "P3",
+        "inferred_min_kpss": 70.0,
+        "inferred_dept_codes": [
+          "4531",
+          "4502",
+          "4529",
+          "4409",
+          "4611",
+          "4689"
+        ],
+        "inferred_cert_codes": [],
+        "inferred_max_age": null,
+        "inferred_is_kpss_free": false,
+        "inferred_is_4b": false
+      },
+      {
+        "id": 2086,
+        "institution": "SAĞLIK BAKANLIĞI",
+        "title": "SAĞLIK BAKANLIĞI - SAĞLIK BAKANLIĞI - TÜRKİYE HUDUT VE SAHİLLER SAĞLIK GENEL MÜDÜRLÜĞÜ 2026/2 ÖSYM MERKEZİ YERLEŞTİRME DUYURUSU",
+        "position": "SAĞLIK BAKANLIĞI - TÜRKİYE HUDUT VE SAHİLLER SAĞLIK GENEL MÜDÜRLÜĞÜ 2026/2 ÖSYM MERKEZİ YERLEŞTİRME DUYURUSU",
+        "total_positions": 1,
+        "is_exact_quota": false,
+        "quota_display": "Resmi Kılavuzda",
+        "category": "Kamu Personeli / Diğer",
+        "category_slug": "diger",
+        "category_icon": "📋",
+        "date_interval": "Son Başvuru: 01 Ocak 2027",
+        "pub_date_group": "1 Ocak",
+        "sort_key": 20270101,
+        "created_at": "2026-12-17T13:06:15.658470",
+        "created_date_str": "17 Aralık 2026",
+        "application_start_date": "2026-12-17",
+        "start_date_str": "17 Aralık 2026",
+        "is_upcoming": false,
+        "application_end_date": "2027-01-01",
+        "sort_timestamp": "2026-12-17T13:06:15.658470",
+        "end_date_str": "01 Ocak 2027",
+        "is_cancellation": false,
+        "status": "BAŞVURUYA AÇIK",
+        "education_level": "Resmi Kılavuzda Belirtilmiştir",
+        "kpss_requirement": "Resmi İlanda Belirtilmiştir",
+        "city": "Türkiye Geneli / İlanda Belirtilen İller",
+        "source_name": "Kariyer Kapısı (CBİKO)",
+        "has_pdf": false,
+        "pdf_url": null,
+        "pdf_verified": false,
+        "pdf_summary": "",
+        "positions_count": 0,
+        "source_url": "https://kariyerkapisi.gov.tr/IlanDetay?i=e90603ef-c6ca-40df-b139-392a9868c134",
+        "is_featured": true,
+        "req_v2": {
+          "track": "KPSS_B_MERKEZI",
+          "institution_sector": "devlet",
+          "confidence": "medium",
+          "is_non_recruitment": false,
+          "is_tus_dus": false,
+          "is_pilot": false,
+          "requires_military_completed": false,
+          "employment_regime": "4A_MEMUR",
+          "application_channel": "kariyer_kapisi",
+          "special_conditions": [],
+          "market_role_key": "KPSS_B_4B_SAGLIK",
+          "education_allowed": [
+            "lisans",
+            "onlisans"
+          ],
+          "score_by_edu": {
+            "lisans": {
+              "score_type": "P3",
+              "min_baraj": null
             },
             "onlisans": {
               "score_type": "P93",
-              "min_score": 60,
-              "is_kpss_free": false
-            },
+              "min_baraj": null
+            }
+          },
+          "dept_by_edu": {
+            "lisans": [],
+            "onlisans": []
+          },
+          "certs_required": [],
+          "yds": {
+            "required": false,
+            "min_level": null,
+            "min_score": null
+          },
+          "age_rule": {
+            "max_age": null,
+            "min_age": null,
+            "basis": "jan1"
+          },
+          "gender": null,
+          "is_4b": false,
+          "has_interview": false,
+          "cities": [],
+          "is_nationwide": true,
+          "pdf_verified": false,
+          "pdf_summary": "",
+          "positions": []
+        },
+        "inferred_education": [
+          "lisans",
+          "onlisans"
+        ],
+        "inferred_score_type": "P3",
+        "inferred_min_kpss": null,
+        "inferred_dept_codes": [],
+        "inferred_cert_codes": [],
+        "inferred_max_age": null,
+        "inferred_is_kpss_free": false,
+        "inferred_is_4b": false
+      },
+      {
+        "id": 2073,
+        "institution": "SAĞLIK BAKANLIĞI SAĞLIK BİLGİ SİSTEMLERİ GENEL MÜDÜRLÜĞÜ",
+        "title": "Sağlık Bakanlığı Sağlık Bilgi Sistemleri Sözleşmeli Bilişim Personeli Alım İlanı",
+        "position": "Sağlık Bakanlığı Sağlık Bilgi Sistemleri Sözleşmeli Bilişim Personeli Alım İlanı",
+        "total_positions": 1,
+        "is_exact_quota": false,
+        "quota_display": "Resmi Kılavuzda",
+        "category": "Bilişim & Teknik Kadrolar",
+        "category_slug": "bilisim",
+        "category_icon": "💻",
+        "date_interval": "Son Başvuru: 31 Aralık 2026",
+        "pub_date_group": "31 Aralık",
+        "sort_key": 20261231,
+        "created_at": "2026-12-17T13:06:08.094226",
+        "created_date_str": "17 Aralık 2026",
+        "application_start_date": "2026-12-16",
+        "start_date_str": "16 Aralık 2026",
+        "is_upcoming": false,
+        "application_end_date": "2026-12-31",
+        "sort_timestamp": "2026-12-17T13:06:08.094226",
+        "end_date_str": "31 Aralık 2026",
+        "is_cancellation": false,
+        "status": "BAŞVURUYA AÇIK",
+        "education_level": "Resmi Kılavuzda Belirtilmiştir",
+        "kpss_requirement": "Resmi İlanda Belirtilmiştir",
+        "city": "Ankara",
+        "source_name": "ilan.gov.tr (BİK)",
+        "has_pdf": false,
+        "pdf_url": null,
+        "pdf_verified": true,
+        "pdf_summary": "Sağlık Bakanlığı Sağlık Bilgi Sistemleri Genel Müdürlüğü tarafından 9 sözleşmeli bilişim personeli alınacaktır. KPSSP3 (%70) ve YDS (%30) puanları ile sözlü ve uygulamalı mülakata göre sıralama yapılacak ve en yüksek puanlı adaylar pozisyonun 5 katı kadar mülakata çağrılacaktır.",
+        "positions_count": 5,
+        "source_url": "https://www.ilan.gov.tr/ilan/2329288/kamu-akademik-personel-kamu-personel-alim-ve-sinavlari-saglik-bakanligi-saglik-bilgi-sistemleri-sozlesmeli-bilisim-personeli-alim-ilani",
+        "is_featured": true,
+        "req_v2": {
+          "track": "BILISIM_375",
+          "institution_sector": "devlet",
+          "confidence": "high",
+          "is_non_recruitment": false,
+          "is_tus_dus": false,
+          "is_pilot": false,
+          "requires_military_completed": false,
+          "employment_regime": "375_BILISIM",
+          "application_channel": "kurum_web",
+          "special_conditions": [
+            "tecrube",
+            "mulakat"
+          ],
+          "market_role_key": "BILISIM_375",
+          "education_allowed": [
+            "lisans"
+          ],
+          "score_by_edu": {
             "lisans": {
               "score_type": "P3",
-              "min_score": 60,
+              "min_score": 70,
               "is_kpss_free": false
             }
           },
           "dept_by_edu": {
-            "ortaogretim": [],
-            "onlisans": [
-              "3389",
-              "3331",
-              "3011"
-            ],
             "lisans": [
-              "4791",
-              "4531"
+              "4531",
+              "4611",
+              "4689"
             ]
           },
           "certs_required": [
-            {
-              "code": "6218",
-              "optional_by_transcript": false,
-              "exempt_dept_codes": []
-            },
             {
               "code": "6519",
               "optional_by_transcript": false,
@@ -1201,484 +824,173 @@
             "min_age": null,
             "basis": "jan1"
           },
-          "gender": "erkek",
-          "is_4b": true,
-          "has_interview": false,
+          "gender": null,
+          "is_4b": false,
+          "has_interview": true,
           "cities": [
             "ankara"
           ],
           "is_nationwide": false,
           "pdf_verified": true,
-          "pdf_summary": "Gazi Üniversitesi Rektörlüğü tarafından 20 adet sözleşmeli personel alınacaktır. Pozisyonlar ortaöğretim, önlisans ve lisans düzeyinde olup KPSS P94, P3 ve P93 puan türleriyle değerlendirilecektir.",
+          "pdf_summary": "Sağlık Bakanlığı Sağlık Bilgi Sistemleri Genel Müdürlüğü tarafından 9 sözleşmeli bilişim personeli alınacaktır. KPSSP3 (%70) ve YDS (%30) puanları ile sözlü ve uygulamalı mülakata göre sıralama yapılacak ve en yüksek puanlı adaylar pozisyonun 5 katı kadar mülakata çağrılacaktır.",
           "positions": [
             {
               "sira": 1,
-              "unvan": "Destek Personeli (Hastane Temizlik Hizmetleri - Erkek)",
-              "adet": 1,
-              "education_level": "ortaogretim",
-              "accepts_any_department": true,
-              "departments": [],
-              "osym_codes": [
-                "2001"
-              ],
-              "score_type": "P94",
-              "min_kpss": 60,
-              "cert_codes": [],
-              "cert_notes": [],
-              "yds_min_score": null,
-              "max_age": null,
-              "gender": "erkek",
-              "special_notes": [
-                "01.01.1991 ve sonrasında doğmuş olmak",
-                "Yükseköğretim Kurumlarında aktif örgün eğitim öğrencisi olarak kaydı bulunmamak",
-                "Vardiyalı sistemde çalışmaya engel bir durum bulunmamak",
-                "Hizmetli kadrosuna ait görevlerin tamamını yürütecektir"
-              ]
-            },
-            {
-              "sira": 2,
-              "unvan": "Destek Personeli (Temizlik Hizmetleri - Erkek)",
-              "adet": 1,
-              "education_level": "ortaogretim",
-              "accepts_any_department": true,
-              "departments": [],
-              "osym_codes": [
-                "2001"
-              ],
-              "score_type": "P94",
-              "min_kpss": 60,
-              "cert_codes": [],
-              "cert_notes": [],
-              "yds_min_score": null,
-              "max_age": null,
-              "gender": "erkek",
-              "special_notes": [
-                "Vardiyalı sistemde çalışmaya engel bir durum bulunmamak",
-                "Hizmetli kadrosuna ait görevlerin tamamını yürütecektir"
-              ]
-            },
-            {
-              "sira": 3,
-              "unvan": "Perfüzyon",
-              "adet": 1,
+              "unvan": "Kıdemli Yazılım Uzmanı",
+              "adet": 4,
               "education_level": "lisans",
               "accepts_any_department": false,
               "departments": [
-                "Perfüzyon"
+                "Bilgisayar Mühendisliği",
+                "Yazılım Mühendisliği",
+                "Elektrik Mühendisliği",
+                "Elektronik Mühendisliği",
+                "Elektrik ve Elektronik Mühendisliği",
+                "Endüstri Mühendisliği"
               ],
               "osym_codes": [
-                "4791"
+                "4531",
+                "4611",
+                "4689"
               ],
               "score_type": "P3",
-              "min_kpss": 60,
+              "min_kpss": 70,
               "cert_codes": [],
               "cert_notes": [],
               "yds_min_score": null,
               "max_age": null,
               "gender": null,
               "special_notes": [
-                "Perfüzyon lisans programından mezun olmak"
+                "En az 5 yıl mesleki tecrübe gerekli",
+                "Sözlü ve uygulamalı mülakat"
               ]
             },
             {
-              "sira": 4,
-              "unvan": "Bilgisayar Mühendisliği / İlgili Bilgisayar Branşları",
+              "sira": 2,
+              "unvan": "Kıdemli Yapay Zekâ Uzmanı",
               "adet": 1,
               "education_level": "lisans",
               "accepts_any_department": false,
               "departments": [
                 "Bilgisayar Mühendisliği",
-                "Bilgisayar Bilimleri Mühendisliği",
-                "Bilgisayar Bilimi ve Mühendisliği",
-                "Bilişim Sistemleri Mühendisliği",
-                "Bilgisayar ve Enformatik Mühendisliği",
-                "Kontrol ve Bilgisayar Mühendisliği",
                 "Yazılım Mühendisliği",
-                "Bilgisayar ve Yazılım Mühendisliği",
-                "Yapay Zekâ Mühendisliği"
+                "Elektrik Mühendisliği",
+                "Elektronik Mühendisliği",
+                "Elektrik ve Elektronik Mühendisliği",
+                "Endüstri Mühendisliği"
               ],
               "osym_codes": [
-                "4531"
+                "4531",
+                "4611",
+                "4689"
               ],
-              "score_type": "OZEL",
-              "min_kpss": null,
+              "score_type": "P3",
+              "min_kpss": 70,
               "cert_codes": [],
               "cert_notes": [],
               "yds_min_score": null,
               "max_age": null,
               "gender": null,
               "special_notes": [
-                "Belirtilen lisans programlarından birinden mezun olmak"
+                "Sözlü ve uygulamalı mülakat",
+                "YDS puanı zorunlu"
+              ]
+            },
+            {
+              "sira": 3,
+              "unvan": "Kıdemli Sızma Testi Uzmanı",
+              "adet": 1,
+              "education_level": "lisans",
+              "accepts_any_department": false,
+              "departments": [
+                "Bilgisayar Mühendisliği",
+                "Yazılım Mühendisliği",
+                "Elektrik Mühendisliği",
+                "Elektronik Mühendisliği",
+                "Elektrik ve Elektronik Mühendisliği",
+                "Endüstri Mühendisliği"
+              ],
+              "osym_codes": [
+                "4531",
+                "4611",
+                "4689"
+              ],
+              "score_type": "P3",
+              "min_kpss": 70,
+              "cert_codes": [],
+              "cert_notes": [],
+              "yds_min_score": null,
+              "max_age": null,
+              "gender": null,
+              "special_notes": [
+                "Siber güvenlikte en az 5 yıl tecrübe",
+                "Sözlü ve uygulamalı mülakat"
+              ]
+            },
+            {
+              "sira": 4,
+              "unvan": "Windows Sistem Yöneticisi",
+              "adet": 1,
+              "education_level": "lisans",
+              "accepts_any_department": false,
+              "departments": [
+                "Bilgisayar Mühendisliği",
+                "Yazılım Mühendisliği",
+                "Elektrik Mühendisliği",
+                "Elektronik Mühendisliği",
+                "Elektrik ve Elektronik Mühendisliği",
+                "Endüstri Mühendisliği"
+              ],
+              "osym_codes": [
+                "4531",
+                "4611",
+                "4689"
+              ],
+              "score_type": "P3",
+              "min_kpss": 70,
+              "cert_codes": [
+                "6519"
+              ],
+              "cert_notes": [
+                "ISO 27001, PCI DSS, COBIT, KVKK, GDPR, HIPAA sertifikalarından en az biri"
+              ],
+              "yds_min_score": null,
+              "max_age": null,
+              "gender": null,
+              "special_notes": [
+                "Sözlü ve uygulamalı mülakat",
+                "Sertifika zorunluluğu var"
               ]
             },
             {
               "sira": 5,
-              "unvan": "Koruma ve Güvenlik Görevlisi (Erkek)",
-              "adet": 1,
-              "education_level": "onlisans",
-              "accepts_any_department": false,
-              "departments": [
-                "Özel Güvenlik ve Koruma",
-                "Savunma ve Güvenlik",
-                "Güvenlik",
-                "Kamu Güvenlik ve Asayişin Sağlanması",
-                "Güvenlik ve Koruma"
-              ],
-              "osym_codes": [
-                "3389"
-              ],
-              "score_type": "P93",
-              "min_kpss": 60,
-              "cert_codes": [
-                "6218",
-                "6519"
-              ],
-              "cert_notes": [
-                "Geçerlilik süresi dolmamış silahlı/silahsız özel güvenlik görevlisi kimlik kartına sahip olmak",
-                "Özel güvenlik temel eğitimini başarıyla tamamlamış olmak"
-              ],
-              "yds_min_score": null,
-              "max_age": null,
-              "gender": "erkek",
-              "special_notes": [
-                "Boy 175 cm'den kısa olmaması",
-                "Kilo/boy oranı şartı (örnek: 180 cm boyunda 93 kg'dan fazla, 63 kg'dan az olmaması)",
-                "5188 sayılı Özel Güvenlik Hizmetlerine Dair Kanunun 10. maddesindeki şartları taşımak"
-              ]
-            },
-            {
-              "sira": 6,
-              "unvan": "İnşaat / İnşaat Teknikerliği / İnşaat Teknolojisi",
-              "adet": 1,
-              "education_level": "onlisans",
-              "accepts_any_department": false,
-              "departments": [
-                "İnşaat",
-                "İnşaat Teknikerliği",
-                "İnşaat Teknolojisi"
-              ],
-              "osym_codes": [
-                "3331"
-              ],
-              "score_type": "OZEL",
-              "min_kpss": null,
-              "cert_codes": [],
-              "cert_notes": [],
-              "yds_min_score": null,
-              "max_age": null,
-              "gender": null,
-              "special_notes": [
-                "Belirtilen önlisans programlarından birinden mezun olmak"
-              ]
-            },
-            {
-              "sira": 7,
-              "unvan": "Acil Bakım / Acil Yardım / Paramedik",
-              "adet": 1,
-              "education_level": "onlisans",
-              "accepts_any_department": false,
-              "departments": [
-                "Acil Bakım Teknikerliği",
-                "Acil Yardım Teknikerliği",
-                "Ambulans ve Acil Bakım Teknikerliği",
-                "Paramedik",
-                "Acil Yardım",
-                "Ambulans ve Acil Bakım",
-                "İlk ve Acil Yardım"
-              ],
-              "osym_codes": [
-                "3011"
-              ],
-              "score_type": "OZEL",
-              "min_kpss": null,
-              "cert_codes": [],
-              "cert_notes": [],
-              "yds_min_score": null,
-              "max_age": null,
-              "gender": null,
-              "special_notes": [
-                "Belirtilen önlisans programlarından birinden mezun olmak"
-              ]
-            }
-          ]
-        },
-        "inferred_education": [
-          "ortaogretim",
-          "onlisans",
-          "lisans"
-        ],
-        "inferred_score_type": "P94",
-        "inferred_min_kpss": 60,
-        "inferred_dept_codes": [
-          "3389",
-          "3331",
-          "3011",
-          "4791",
-          "4531"
-        ],
-        "inferred_cert_codes": [
-          "6218",
-          "6519"
-        ],
-        "inferred_max_age": null,
-        "inferred_is_kpss_free": false,
-        "inferred_is_4b": true
-      },
-      {
-        "id": 2019,
-        "institution": "ORMAN GENEL MÜDÜRLÜĞÜ",
-        "title": "ORMAN GENEL MÜDÜRLÜĞÜ - 2026 YILI 76 ADET SÖZLEŞMELİ KORUMA VE GÜVENLİK GÖREVLİSİ (SİLAHLI) ALIM İLANI",
-        "position": "2026 YILI 76 ADET SÖZLEŞMELİ KORUMA VE GÜVENLİK GÖREVLİSİ (SİLAHLI) ALIM İLANI",
-        "total_positions": 76,
-        "is_exact_quota": true,
-        "quota_display": "76 Kişi",
-        "category": "Sözleşmeli Personel",
-        "category_slug": "sozlesmeli",
-        "category_icon": "📑",
-        "date_interval": "Son Başvuru: 28 Aralık 2026",
-        "pub_date_group": "28 Aralık",
-        "sort_key": 20261228,
-        "created_at": "2026-12-15T01:45:52.619379",
-        "created_date_str": "15 Aralık 2026",
-        "application_start_date": "2026-12-13",
-        "start_date_str": "13 Aralık 2026",
-        "is_upcoming": false,
-        "application_end_date": "2026-12-28",
-        "sort_timestamp": "2026-12-15T01:45:52.619379",
-        "end_date_str": "28 Aralık 2026",
-        "is_cancellation": false,
-        "status": "BAŞVURUYA AÇIK",
-        "education_level": "Resmi Kılavuzda Belirtilmiştir",
-        "kpss_requirement": "Resmi İlanda Belirtilmiştir",
-        "city": "Türkiye Geneli / İlanda Belirtilen İller",
-        "source_name": "Kariyer Kapısı (CBİKO)",
-        "has_pdf": false,
-        "pdf_url": null,
-        "pdf_verified": true,
-        "pdf_summary": "Orman Genel Müdürlüğü, Ankara ilinde toplam 76 adet sözleşmeli Koruma ve Güvenlik Görevlisi (Silahli) alım yapmaktadır. Erkek için 70, kadın için 6 kontenjan bulunmaktadır. KPSSP94 puan türünden en az 70 puan ve geçerli Silahlı Özel Güvenlik Görevlisi Kimlik Kartı şartı aranmaktadır.",
-        "positions_count": 2,
-        "source_url": "https://kariyerkapisi.gov.tr/IlanDetay?i=324b137e-63a5-49ac-a384-3205bdc9ce21",
-        "is_featured": true,
-        "req_v2": {
-          "track": "KPSS_B_4B",
-          "institution_sector": "devlet",
-          "confidence": "high",
-          "is_non_recruitment": false,
-          "is_tus_dus": false,
-          "is_pilot": false,
-          "requires_military_completed": false,
-          "employment_regime": "4B_SOZLESMELI",
-          "application_channel": "kariyer_kapisi",
-          "special_conditions": [
-            "boy_kilo"
-          ],
-          "market_role_key": "KPSS_B_4B_GUVENLIK",
-          "education_allowed": [
-            "ortaogretim"
-          ],
-          "score_by_edu": {
-            "ortaogretim": {
-              "score_type": "P94",
-              "min_score": 70,
-              "is_kpss_free": false
-            }
-          },
-          "dept_by_edu": {
-            "ortaogretim": []
-          },
-          "certs_required": [
-            {
-              "code": "6218",
-              "optional_by_transcript": false,
-              "exempt_dept_codes": []
-            }
-          ],
-          "yds": {
-            "required": false,
-            "min_level": null,
-            "min_score": null
-          },
-          "age_rule": {
-            "max_age": null,
-            "min_age": null,
-            "basis": "jan1"
-          },
-          "gender": null,
-          "is_4b": true,
-          "has_interview": false,
-          "cities": [],
-          "is_nationwide": true,
-          "pdf_verified": true,
-          "pdf_summary": "Orman Genel Müdürlüğü, Ankara ilinde toplam 76 adet sözleşmeli Koruma ve Güvenlik Görevlisi (Silahli) alım yapmaktadır. Erkek için 70, kadın için 6 kontenjan bulunmaktadır. KPSSP94 puan türünden en az 70 puan ve geçerli Silahlı Özel Güvenlik Görevlisi Kimlik Kartı şartı aranmaktadır.",
-          "positions": [
-            {
-              "sira": 1,
-              "unvan": "Koruma ve Güvenlik Görevlisi (Silahli) - Erkek",
-              "adet": 70,
-              "education_level": "ortaogretim",
-              "accepts_any_department": true,
-              "departments": [],
-              "osym_codes": [
-                "2001"
-              ],
-              "score_type": "P94",
-              "min_kpss": 70,
-              "cert_codes": [
-                "6218"
-              ],
-              "cert_notes": [
-                "Geçerli Silahlı Özel Güvenlik Görevlisi Kimlik Kartı"
-              ],
-              "yds_min_score": null,
-              "max_age": null,
-              "gender": "erkek",
-              "special_notes": [
-                "Boy en az 170 cm, kilo boyun son iki rakamından ±20 kg",
-                "29/12/1991 ve sonrası doğumlu olmak"
-              ]
-            },
-            {
-              "sira": 2,
-              "unvan": "Koruma ve Güvenlik Görevlisi (Silahli) - Kadın",
-              "adet": 6,
-              "education_level": "ortaogretim",
-              "accepts_any_department": true,
-              "departments": [],
-              "osym_codes": [
-                "2001"
-              ],
-              "score_type": "P94",
-              "min_kpss": 70,
-              "cert_codes": [
-                "6218"
-              ],
-              "cert_notes": [
-                "Geçerli Silahlı Özel Güvenlik Görevlisi Kimlik Kartı"
-              ],
-              "yds_min_score": null,
-              "max_age": null,
-              "gender": "kadin",
-              "special_notes": [
-                "Boy en az 160 cm, kilo boyun son iki rakamından ±20 kg",
-                "29/12/1991 ve sonrası doğumlu olmak"
-              ]
-            }
-          ]
-        },
-        "inferred_education": [
-          "ortaogretim"
-        ],
-        "inferred_score_type": "P94",
-        "inferred_min_kpss": 70,
-        "inferred_dept_codes": [],
-        "inferred_cert_codes": [
-          "6218"
-        ],
-        "inferred_max_age": null,
-        "inferred_is_kpss_free": false,
-        "inferred_is_4b": true
-      },
-      {
-        "id": 2018,
-        "institution": "MİLLİ SAVUNMA BAKANLIĞI",
-        "title": "MİLLİ SAVUNMA BAKANLIĞI - HAVA KUVVETLERİ KOMUTANLIĞINA EN AZ DÖRT YIL SÜRELİ FAKÜLTE VEYA YÜKSEKOKUL MEZUNLARINDAN 2026 YILI PİLOT SINIFI MUVAZZAF SUBAY ADAYI TEMİNİ",
-        "position": "HAVA KUVVETLERİ KOMUTANLIĞINA EN AZ DÖRT YIL SÜRELİ FAKÜLTE VEYA YÜKSEKOKUL MEZUNLARINDAN 2026 YILI PİLOT SINIFI MUVAZZAF SUBAY ADAYI TEMİNİ",
-        "total_positions": 1,
-        "is_exact_quota": false,
-        "quota_display": "Resmi Kılavuzda",
-        "category": "Askeri & Emniyet Personeli",
-        "category_slug": "askeri",
-        "category_icon": "🛡",
-        "date_interval": "Son Başvuru: 29 Aralık 2026",
-        "pub_date_group": "29 Aralık",
-        "sort_key": 20261229,
-        "created_at": "2026-12-15T01:45:52.330100",
-        "created_date_str": "15 Aralık 2026",
-        "application_start_date": "2026-12-14",
-        "start_date_str": "14 Aralık 2026",
-        "is_upcoming": false,
-        "application_end_date": "2026-12-29",
-        "sort_timestamp": "2026-12-15T01:45:52.330100",
-        "end_date_str": "29 Aralık 2026",
-        "is_cancellation": false,
-        "status": "BAŞVURUYA AÇIK",
-        "education_level": "Resmi Kılavuzda Belirtilmiştir",
-        "kpss_requirement": "Resmi İlanda Belirtilmiştir",
-        "city": "Türkiye Geneli / İlanda Belirtilen İller",
-        "source_name": "Kariyer Kapısı (CBİKO)",
-        "has_pdf": false,
-        "pdf_url": null,
-        "pdf_verified": true,
-        "pdf_summary": "Millî Savunma Bakanlığı, Hava Kuvvetleri Komutanlığı'na en az dört yıllık fakülte veya yüksekokul mezunlarından 2026 yılı pilot sınıfı muvazzaf subay adayı temin edecektir.",
-        "positions_count": 1,
-        "source_url": "https://kariyerkapisi.gov.tr/IlanDetay?i=e6e1b388-fcb5-4bfc-9adf-412e0da757d3",
-        "is_featured": true,
-        "req_v2": {
-          "track": "ASKERI_EMNIYET",
-          "institution_sector": "devlet",
-          "confidence": "high",
-          "is_non_recruitment": false,
-          "is_tus_dus": false,
-          "is_pilot": false,
-          "requires_military_completed": false,
-          "employment_regime": "ASKERI",
-          "application_channel": "kariyer_kapisi",
-          "special_conditions": [
-            "mulakat"
-          ],
-          "market_role_key": null,
-          "education_allowed": [
-            "lisans"
-          ],
-          "score_by_edu": {
-            "lisans": {
-              "score_type": "P3",
-              "min_score": null,
-              "is_kpss_free": false
-            }
-          },
-          "dept_by_edu": {
-            "lisans": []
-          },
-          "certs_required": [],
-          "yds": {
-            "required": false,
-            "min_level": null,
-            "min_score": null
-          },
-          "age_rule": {
-            "max_age": null,
-            "min_age": null,
-            "basis": "jan1"
-          },
-          "gender": null,
-          "is_4b": false,
-          "has_interview": true,
-          "cities": [],
-          "is_nationwide": true,
-          "pdf_verified": true,
-          "pdf_summary": "Millî Savunma Bakanlığı, Hava Kuvvetleri Komutanlığı'na en az dört yıllık fakülte veya yüksekokul mezunlarından 2026 yılı pilot sınıfı muvazzaf subay adayı temin edecektir.",
-          "positions": [
-            {
-              "sira": 1,
-              "unvan": "Muvazzaf Subay Adayı (Pilot Sınıfı)",
+              "unvan": "Linux Sistem Yöneticisi",
               "adet": 1,
               "education_level": "lisans",
-              "accepts_any_department": true,
-              "departments": [],
-              "osym_codes": [
-                "4001"
+              "accepts_any_department": false,
+              "departments": [
+                "Bilgisayar Mühendisliği",
+                "Yazılım Mühendisliği",
+                "Elektrik Mühendisliği",
+                "Elektronik Mühendisliği",
+                "Elektrik ve Elektronik Mühendisliği",
+                "Endüstri Mühendisliği"
               ],
-              "score_type": "OZEL",
-              "min_kpss": null,
+              "osym_codes": [
+                "4531",
+                "4611",
+                "4689"
+              ],
+              "score_type": "P3",
+              "min_kpss": 70,
               "cert_codes": [],
               "cert_notes": [],
               "yds_min_score": null,
               "max_age": null,
               "gender": null,
               "special_notes": [
-                "En az dört yıl süreli fakülte veya yüksekokul mezunu olmak",
-                "2026 yılı pilot sınıfı"
+                "Linux tecrübesi en az 3 yıl",
+                "Sözlü ve uygulamalı mülakat"
               ]
             }
           ]
@@ -1687,9 +999,15 @@
           "lisans"
         ],
         "inferred_score_type": "P3",
-        "inferred_min_kpss": null,
-        "inferred_dept_codes": [],
-        "inferred_cert_codes": [],
+        "inferred_min_kpss": 70,
+        "inferred_dept_codes": [
+          "4531",
+          "4611",
+          "4689"
+        ],
+        "inferred_cert_codes": [
+          "6519"
+        ],
         "inferred_max_age": null,
         "inferred_is_kpss_free": false,
         "inferred_is_4b": false
@@ -1697,6 +1015,2094 @@
     ]
   },
   "jobs": [
+    {
+      "id": 2090,
+      "institution": "Doğa ve Milli Parklar Genel Müdürlüğü",
+      "title": "Doğa ve Milli Parklar Genel Müdürlüğü Sözleşmeli Bilişim Personeli Alım İlanı 27.12.2026",
+      "position": "Doğa ve Milli Parklar Genel Müdürlüğü Sözleşmeli Bilişim Personeli Alım İlanı 27.12.2026",
+      "total_positions": 39,
+      "is_exact_quota": true,
+      "quota_display": "39 Kişi",
+      "category": "Bilişim & Teknik Kadrolar",
+      "category_slug": "bilisim",
+      "category_icon": "💻",
+      "date_interval": "Son Başvuru: 27 Aralık 2026",
+      "pub_date_group": "27 Aralık",
+      "sort_key": 20261227,
+      "created_at": "2026-12-17T13:08:03.364332",
+      "created_date_str": "17 Aralık 2026",
+      "application_start_date": "2026-12-17",
+      "start_date_str": "17 Aralık 2026",
+      "is_upcoming": false,
+      "application_end_date": "2026-12-27",
+      "sort_timestamp": "2026-12-17T13:08:03.364332",
+      "end_date_str": "27 Aralık 2026",
+      "is_cancellation": false,
+      "status": "BAŞVURUYA AÇIK",
+      "education_level": "Resmi Kılavuzda Belirtilmiştir",
+      "kpss_requirement": "Resmi İlanda Belirtilmiştir",
+      "city": "Ankara",
+      "source_name": "İŞKUR Kamu",
+      "has_pdf": true,
+      "pdf_url": "documents/sbb_2090.pdf",
+      "pdf_verified": false,
+      "pdf_summary": "",
+      "positions_count": 0,
+      "source_url": "https://www.iskur.gov.tr/medya/mjhdlau5/doğa-ve-milli-parklar-genel-mueduerlueğue-soezleşmeli-bilişim-personeli-alım-ilanı-27122026.pdf",
+      "is_featured": true,
+      "req_v2": {
+        "track": "BILISIM_375",
+        "institution_sector": "devlet",
+        "confidence": "high",
+        "is_non_recruitment": false,
+        "is_tus_dus": false,
+        "is_pilot": false,
+        "requires_military_completed": false,
+        "employment_regime": "375_BILISIM",
+        "application_channel": "iskur",
+        "special_conditions": [
+          "tecrube",
+          "mulakat"
+        ],
+        "market_role_key": "BILISIM_375",
+        "education_allowed": [
+          "lisans"
+        ],
+        "score_by_edu": {
+          "lisans": {
+            "score_type": "P3",
+            "min_baraj": 70.0
+          }
+        },
+        "dept_by_edu": {
+          "lisans": [
+            "4531",
+            "4502",
+            "4529",
+            "4409",
+            "4611",
+            "4689"
+          ]
+        },
+        "certs_required": [],
+        "yds": {
+          "required": false,
+          "min_level": null,
+          "min_score": null
+        },
+        "age_rule": {
+          "max_age": null,
+          "min_age": null,
+          "basis": "jan1"
+        },
+        "gender": null,
+        "is_4b": false,
+        "has_interview": true,
+        "cities": [
+          "ankara"
+        ],
+        "is_nationwide": false,
+        "pdf_verified": false,
+        "pdf_summary": "",
+        "positions": []
+      },
+      "inferred_education": [
+        "lisans"
+      ],
+      "inferred_score_type": "P3",
+      "inferred_min_kpss": 70.0,
+      "inferred_dept_codes": [
+        "4531",
+        "4502",
+        "4529",
+        "4409",
+        "4611",
+        "4689"
+      ],
+      "inferred_cert_codes": [],
+      "inferred_max_age": null,
+      "inferred_is_kpss_free": false,
+      "inferred_is_4b": false
+    },
+    {
+      "id": 2089,
+      "institution": "HAZİNE VE MALİYE BAKANLIĞI",
+      "title": "HAZİNE VE MALİYE BAKANLIĞI - VERGİ DENETİM KURULU BAŞKANLIĞI VERGİ MÜFETTİŞ YARDIMCILIĞI GİRİŞ SINAV DUYURUSU",
+      "position": "VERGİ DENETİM KURULU BAŞKANLIĞI VERGİ MÜFETTİŞ YARDIMCILIĞI GİRİŞ SINAV DUYURUSU",
+      "total_positions": 1,
+      "is_exact_quota": false,
+      "quota_display": "Resmi Kılavuzda",
+      "category": "Memur & Genel İdari Kadrolar",
+      "category_slug": "memur",
+      "category_icon": "👔",
+      "date_interval": "01 Mart 2027 - 16 Mart 2027",
+      "pub_date_group": "1 Mart",
+      "sort_key": 20270301,
+      "created_at": "2026-12-17T13:06:18.399984",
+      "created_date_str": "17 Aralık 2026",
+      "application_start_date": "2027-03-01",
+      "start_date_str": "01 Mart 2027",
+      "is_upcoming": true,
+      "application_end_date": "2027-03-16",
+      "sort_timestamp": "2026-12-17T13:06:18.399984",
+      "end_date_str": "16 Mart 2027",
+      "is_cancellation": false,
+      "status": "YAKINDA BAŞLIYOR",
+      "education_level": "Resmi Kılavuzda Belirtilmiştir",
+      "kpss_requirement": "Resmi İlanda Belirtilmiştir",
+      "city": "Türkiye Geneli / İlanda Belirtilen İller",
+      "source_name": "Kariyer Kapısı (CBİKO)",
+      "has_pdf": false,
+      "pdf_url": null,
+      "pdf_verified": false,
+      "pdf_summary": "",
+      "positions_count": 0,
+      "source_url": "https://kariyerkapisi.gov.tr/IlanDetay?i=45d71c25-ba9a-4c3c-ba52-f008548990c9",
+      "is_featured": true,
+      "req_v2": {
+        "track": "KPSS_A_KARIYER",
+        "institution_sector": "devlet",
+        "confidence": "high",
+        "is_non_recruitment": false,
+        "is_tus_dus": false,
+        "is_pilot": false,
+        "requires_military_completed": false,
+        "employment_regime": "KPSS_A",
+        "application_channel": "kariyer_kapisi",
+        "special_conditions": [
+          "mulakat"
+        ],
+        "market_role_key": "KPSS_A_KARIYER",
+        "education_allowed": [
+          "lisans"
+        ],
+        "score_by_edu": {
+          "lisans": {
+            "score_type": "KPSS_A",
+            "min_baraj": 70.0
+          }
+        },
+        "dept_by_edu": {
+          "lisans": []
+        },
+        "certs_required": [],
+        "yds": {
+          "required": false,
+          "min_level": null,
+          "min_score": null
+        },
+        "age_rule": {
+          "max_age": 35,
+          "min_age": null,
+          "basis": "jan1"
+        },
+        "gender": null,
+        "is_4b": false,
+        "has_interview": true,
+        "cities": [],
+        "is_nationwide": true,
+        "pdf_verified": false,
+        "pdf_summary": "",
+        "positions": []
+      },
+      "inferred_education": [
+        "lisans"
+      ],
+      "inferred_score_type": "KPSS_A",
+      "inferred_min_kpss": 70.0,
+      "inferred_dept_codes": [],
+      "inferred_cert_codes": [],
+      "inferred_max_age": 35,
+      "inferred_is_kpss_free": false,
+      "inferred_is_4b": false
+    },
+    {
+      "id": 2088,
+      "institution": "SAĞLIK BAKANLIĞI",
+      "title": "SAĞLIK BAKANLIĞI - SAĞLIK BİLGİ SİSTEMLERİ GENEL MÜDÜRLÜĞÜ SÖZLEŞMELİ BİLİŞİM PERSONELİ ALIM İLANI 2026/2027",
+      "position": "SAĞLIK BİLGİ SİSTEMLERİ GENEL MÜDÜRLÜĞÜ SÖZLEŞMELİ BİLİŞİM PERSONELİ ALIM İLANI 2026/2027",
+      "total_positions": 1,
+      "is_exact_quota": false,
+      "quota_display": "Resmi Kılavuzda",
+      "category": "Bilişim & Teknik Kadrolar",
+      "category_slug": "bilisim",
+      "category_icon": "💻",
+      "date_interval": "Son Başvuru: 01 Ocak 2027",
+      "pub_date_group": "1 Ocak",
+      "sort_key": 20270101,
+      "created_at": "2026-12-17T13:06:17.830062",
+      "created_date_str": "17 Aralık 2026",
+      "application_start_date": "2026-12-17",
+      "start_date_str": "17 Aralık 2026",
+      "is_upcoming": false,
+      "application_end_date": "2027-01-01",
+      "sort_timestamp": "2026-12-17T13:06:17.830062",
+      "end_date_str": "01 Ocak 2027",
+      "is_cancellation": false,
+      "status": "BAŞVURUYA AÇIK",
+      "education_level": "Resmi Kılavuzda Belirtilmiştir",
+      "kpss_requirement": "Resmi İlanda Belirtilmiştir",
+      "city": "Türkiye Geneli / İlanda Belirtilen İller",
+      "source_name": "Kariyer Kapısı (CBİKO)",
+      "has_pdf": false,
+      "pdf_url": null,
+      "pdf_verified": false,
+      "pdf_summary": "",
+      "positions_count": 0,
+      "source_url": "https://kariyerkapisi.gov.tr/IlanDetay?i=cf61ced7-43f8-45d4-ba72-ba73e2a2327e",
+      "is_featured": true,
+      "req_v2": {
+        "track": "BILISIM_375",
+        "institution_sector": "devlet",
+        "confidence": "high",
+        "is_non_recruitment": false,
+        "is_tus_dus": false,
+        "is_pilot": false,
+        "requires_military_completed": false,
+        "employment_regime": "375_BILISIM",
+        "application_channel": "kariyer_kapisi",
+        "special_conditions": [
+          "tecrube",
+          "mulakat"
+        ],
+        "market_role_key": "BILISIM_375",
+        "education_allowed": [
+          "lisans"
+        ],
+        "score_by_edu": {
+          "lisans": {
+            "score_type": "P3",
+            "min_baraj": 70.0
+          }
+        },
+        "dept_by_edu": {
+          "lisans": [
+            "4531",
+            "4502",
+            "4529",
+            "4409",
+            "4611",
+            "4689"
+          ]
+        },
+        "certs_required": [],
+        "yds": {
+          "required": false,
+          "min_level": null,
+          "min_score": null
+        },
+        "age_rule": {
+          "max_age": null,
+          "min_age": null,
+          "basis": "jan1"
+        },
+        "gender": null,
+        "is_4b": false,
+        "has_interview": true,
+        "cities": [],
+        "is_nationwide": true,
+        "pdf_verified": false,
+        "pdf_summary": "",
+        "positions": []
+      },
+      "inferred_education": [
+        "lisans"
+      ],
+      "inferred_score_type": "P3",
+      "inferred_min_kpss": 70.0,
+      "inferred_dept_codes": [
+        "4531",
+        "4502",
+        "4529",
+        "4409",
+        "4611",
+        "4689"
+      ],
+      "inferred_cert_codes": [],
+      "inferred_max_age": null,
+      "inferred_is_kpss_free": false,
+      "inferred_is_4b": false
+    },
+    {
+      "id": 2087,
+      "institution": "TARIM VE ORMAN BAKANLIĞI",
+      "title": "TARIM VE ORMAN BAKANLIĞI - DOĞA KORUMA VE MİLLİ PARKLAR GENEL MÜDÜRLÜĞÜ SÖZLEŞMELİ BİLİŞİM PERSONELİ ALIM İLANI",
+      "position": "DOĞA KORUMA VE MİLLİ PARKLAR GENEL MÜDÜRLÜĞÜ SÖZLEŞMELİ BİLİŞİM PERSONELİ ALIM İLANI",
+      "total_positions": 1,
+      "is_exact_quota": false,
+      "quota_display": "Resmi Kılavuzda",
+      "category": "Bilişim & Teknik Kadrolar",
+      "category_slug": "bilisim",
+      "category_icon": "💻",
+      "date_interval": "Son Başvuru: 29 Aralık 2026",
+      "pub_date_group": "29 Aralık",
+      "sort_key": 20261229,
+      "created_at": "2026-12-17T13:06:16.228608",
+      "created_date_str": "17 Aralık 2026",
+      "application_start_date": "2026-12-14",
+      "start_date_str": "14 Aralık 2026",
+      "is_upcoming": false,
+      "application_end_date": "2026-12-29",
+      "sort_timestamp": "2026-12-17T13:06:16.228608",
+      "end_date_str": "29 Aralık 2026",
+      "is_cancellation": false,
+      "status": "BAŞVURUYA AÇIK",
+      "education_level": "Resmi Kılavuzda Belirtilmiştir",
+      "kpss_requirement": "Resmi İlanda Belirtilmiştir",
+      "city": "Türkiye Geneli / İlanda Belirtilen İller",
+      "source_name": "Kariyer Kapısı (CBİKO)",
+      "has_pdf": false,
+      "pdf_url": null,
+      "pdf_verified": false,
+      "pdf_summary": "",
+      "positions_count": 0,
+      "source_url": "https://kariyerkapisi.gov.tr/IlanDetay?i=5136b022-b233-438f-bba7-6bcfa2c22b13",
+      "is_featured": true,
+      "req_v2": {
+        "track": "BILISIM_375",
+        "institution_sector": "devlet",
+        "confidence": "high",
+        "is_non_recruitment": false,
+        "is_tus_dus": false,
+        "is_pilot": false,
+        "requires_military_completed": false,
+        "employment_regime": "375_BILISIM",
+        "application_channel": "kariyer_kapisi",
+        "special_conditions": [
+          "tecrube",
+          "mulakat"
+        ],
+        "market_role_key": "BILISIM_375",
+        "education_allowed": [
+          "lisans"
+        ],
+        "score_by_edu": {
+          "lisans": {
+            "score_type": "P3",
+            "min_baraj": 70.0
+          }
+        },
+        "dept_by_edu": {
+          "lisans": [
+            "4531",
+            "4502",
+            "4529",
+            "4409",
+            "4611",
+            "4689"
+          ]
+        },
+        "certs_required": [],
+        "yds": {
+          "required": false,
+          "min_level": null,
+          "min_score": null
+        },
+        "age_rule": {
+          "max_age": null,
+          "min_age": null,
+          "basis": "jan1"
+        },
+        "gender": null,
+        "is_4b": false,
+        "has_interview": true,
+        "cities": [],
+        "is_nationwide": true,
+        "pdf_verified": false,
+        "pdf_summary": "",
+        "positions": []
+      },
+      "inferred_education": [
+        "lisans"
+      ],
+      "inferred_score_type": "P3",
+      "inferred_min_kpss": 70.0,
+      "inferred_dept_codes": [
+        "4531",
+        "4502",
+        "4529",
+        "4409",
+        "4611",
+        "4689"
+      ],
+      "inferred_cert_codes": [],
+      "inferred_max_age": null,
+      "inferred_is_kpss_free": false,
+      "inferred_is_4b": false
+    },
+    {
+      "id": 2086,
+      "institution": "SAĞLIK BAKANLIĞI",
+      "title": "SAĞLIK BAKANLIĞI - SAĞLIK BAKANLIĞI - TÜRKİYE HUDUT VE SAHİLLER SAĞLIK GENEL MÜDÜRLÜĞÜ 2026/2 ÖSYM MERKEZİ YERLEŞTİRME DUYURUSU",
+      "position": "SAĞLIK BAKANLIĞI - TÜRKİYE HUDUT VE SAHİLLER SAĞLIK GENEL MÜDÜRLÜĞÜ 2026/2 ÖSYM MERKEZİ YERLEŞTİRME DUYURUSU",
+      "total_positions": 1,
+      "is_exact_quota": false,
+      "quota_display": "Resmi Kılavuzda",
+      "category": "Kamu Personeli / Diğer",
+      "category_slug": "diger",
+      "category_icon": "📋",
+      "date_interval": "Son Başvuru: 01 Ocak 2027",
+      "pub_date_group": "1 Ocak",
+      "sort_key": 20270101,
+      "created_at": "2026-12-17T13:06:15.658470",
+      "created_date_str": "17 Aralık 2026",
+      "application_start_date": "2026-12-17",
+      "start_date_str": "17 Aralık 2026",
+      "is_upcoming": false,
+      "application_end_date": "2027-01-01",
+      "sort_timestamp": "2026-12-17T13:06:15.658470",
+      "end_date_str": "01 Ocak 2027",
+      "is_cancellation": false,
+      "status": "BAŞVURUYA AÇIK",
+      "education_level": "Resmi Kılavuzda Belirtilmiştir",
+      "kpss_requirement": "Resmi İlanda Belirtilmiştir",
+      "city": "Türkiye Geneli / İlanda Belirtilen İller",
+      "source_name": "Kariyer Kapısı (CBİKO)",
+      "has_pdf": false,
+      "pdf_url": null,
+      "pdf_verified": false,
+      "pdf_summary": "",
+      "positions_count": 0,
+      "source_url": "https://kariyerkapisi.gov.tr/IlanDetay?i=e90603ef-c6ca-40df-b139-392a9868c134",
+      "is_featured": true,
+      "req_v2": {
+        "track": "KPSS_B_MERKEZI",
+        "institution_sector": "devlet",
+        "confidence": "medium",
+        "is_non_recruitment": false,
+        "is_tus_dus": false,
+        "is_pilot": false,
+        "requires_military_completed": false,
+        "employment_regime": "4A_MEMUR",
+        "application_channel": "kariyer_kapisi",
+        "special_conditions": [],
+        "market_role_key": "KPSS_B_4B_SAGLIK",
+        "education_allowed": [
+          "lisans",
+          "onlisans"
+        ],
+        "score_by_edu": {
+          "lisans": {
+            "score_type": "P3",
+            "min_baraj": null
+          },
+          "onlisans": {
+            "score_type": "P93",
+            "min_baraj": null
+          }
+        },
+        "dept_by_edu": {
+          "lisans": [],
+          "onlisans": []
+        },
+        "certs_required": [],
+        "yds": {
+          "required": false,
+          "min_level": null,
+          "min_score": null
+        },
+        "age_rule": {
+          "max_age": null,
+          "min_age": null,
+          "basis": "jan1"
+        },
+        "gender": null,
+        "is_4b": false,
+        "has_interview": false,
+        "cities": [],
+        "is_nationwide": true,
+        "pdf_verified": false,
+        "pdf_summary": "",
+        "positions": []
+      },
+      "inferred_education": [
+        "lisans",
+        "onlisans"
+      ],
+      "inferred_score_type": "P3",
+      "inferred_min_kpss": null,
+      "inferred_dept_codes": [],
+      "inferred_cert_codes": [],
+      "inferred_max_age": null,
+      "inferred_is_kpss_free": false,
+      "inferred_is_4b": false
+    },
+    {
+      "id": 2085,
+      "institution": "KIRŞEHİR AHİ EVRAN ÜNİVERSİTESİ REKTÖRLÜĞÜ",
+      "title": "KIRŞEHİR AHİ EVRAN ÜNİVERSİTESİ REKTÖRLÜĞÜ - ÖSYM MERKEZİ YERLEŞTİRME DUYURUSU (SÖZLEŞMELİ PERSONEL ALIMI )",
+      "position": "ÖSYM MERKEZİ YERLEŞTİRME DUYURUSU (SÖZLEŞMELİ PERSONEL ALIMI )",
+      "total_positions": 1,
+      "is_exact_quota": false,
+      "quota_display": "Resmi Kılavuzda",
+      "category": "Sözleşmeli Personel",
+      "category_slug": "sozlesmeli",
+      "category_icon": "📑",
+      "date_interval": "Son Başvuru: 01 Ocak 2027",
+      "pub_date_group": "1 Ocak",
+      "sort_key": 20270101,
+      "created_at": "2026-12-17T13:06:15.464021",
+      "created_date_str": "17 Aralık 2026",
+      "application_start_date": "2026-12-17",
+      "start_date_str": "17 Aralık 2026",
+      "is_upcoming": false,
+      "application_end_date": "2027-01-01",
+      "sort_timestamp": "2026-12-17T13:06:15.464021",
+      "end_date_str": "01 Ocak 2027",
+      "is_cancellation": false,
+      "status": "BAŞVURUYA AÇIK",
+      "education_level": "Resmi Kılavuzda Belirtilmiştir",
+      "kpss_requirement": "Resmi İlanda Belirtilmiştir",
+      "city": "Kırşehir",
+      "source_name": "Kariyer Kapısı (CBİKO)",
+      "has_pdf": false,
+      "pdf_url": null,
+      "pdf_verified": false,
+      "pdf_summary": "",
+      "positions_count": 0,
+      "source_url": "https://kariyerkapisi.gov.tr/IlanDetay?i=dd1fa202-73fb-44d1-a821-be81544f05a9",
+      "is_featured": false,
+      "req_v2": {
+        "track": "KPSS_B_4B",
+        "institution_sector": "devlet",
+        "confidence": "medium",
+        "is_non_recruitment": false,
+        "is_tus_dus": false,
+        "is_pilot": false,
+        "requires_military_completed": false,
+        "employment_regime": "4B_SOZLESMELI",
+        "application_channel": "kariyer_kapisi",
+        "special_conditions": [],
+        "market_role_key": "KPSS_B_4B_BURO",
+        "education_allowed": [
+          "lisans",
+          "onlisans",
+          "ortaogretim"
+        ],
+        "score_by_edu": {
+          "lisans": {
+            "score_type": "P3",
+            "min_baraj": null
+          },
+          "onlisans": {
+            "score_type": "P93",
+            "min_baraj": null
+          },
+          "ortaogretim": {
+            "score_type": "P94",
+            "min_baraj": null
+          }
+        },
+        "dept_by_edu": {
+          "lisans": [],
+          "onlisans": [],
+          "ortaogretim": []
+        },
+        "certs_required": [],
+        "yds": {
+          "required": false,
+          "min_level": null,
+          "min_score": null
+        },
+        "age_rule": {
+          "max_age": null,
+          "min_age": null,
+          "basis": "jan1"
+        },
+        "gender": null,
+        "is_4b": true,
+        "has_interview": false,
+        "cities": [
+          "kirsehir"
+        ],
+        "is_nationwide": false,
+        "pdf_verified": false,
+        "pdf_summary": "",
+        "positions": []
+      },
+      "inferred_education": [
+        "lisans",
+        "onlisans",
+        "ortaogretim"
+      ],
+      "inferred_score_type": "P3",
+      "inferred_min_kpss": null,
+      "inferred_dept_codes": [],
+      "inferred_cert_codes": [],
+      "inferred_max_age": null,
+      "inferred_is_kpss_free": false,
+      "inferred_is_4b": true
+    },
+    {
+      "id": 2084,
+      "institution": "AĞRI İBRAHİM ÇEÇEN ÜNİVERSİTESİ REKTÖRLÜĞÜ",
+      "title": "AĞRI İBRAHİM ÇEÇEN ÜNİVERSİTESİ REKTÖRLÜĞÜ - ÖSYM MERKEZİ YERLEŞTİRME DUYURUSU ÖSYM MERKEZİ YERLEŞTİRME DUYURUSU",
+      "position": "ÖSYM MERKEZİ YERLEŞTİRME DUYURUSU ÖSYM MERKEZİ YERLEŞTİRME DUYURUSU",
+      "total_positions": 1,
+      "is_exact_quota": false,
+      "quota_display": "Resmi Kılavuzda",
+      "category": "Sözleşmeli Personel",
+      "category_slug": "sozlesmeli",
+      "category_icon": "📑",
+      "date_interval": "Son Başvuru: 01 Ocak 2027",
+      "pub_date_group": "1 Ocak",
+      "sort_key": 20270101,
+      "created_at": "2026-12-17T13:06:15.269694",
+      "created_date_str": "17 Aralık 2026",
+      "application_start_date": "2026-12-17",
+      "start_date_str": "17 Aralık 2026",
+      "is_upcoming": false,
+      "application_end_date": "2027-01-01",
+      "sort_timestamp": "2026-12-17T13:06:15.269694",
+      "end_date_str": "01 Ocak 2027",
+      "is_cancellation": false,
+      "status": "BAŞVURUYA AÇIK",
+      "education_level": "Resmi Kılavuzda Belirtilmiştir",
+      "kpss_requirement": "Resmi İlanda Belirtilmiştir",
+      "city": "Ağrı",
+      "source_name": "Kariyer Kapısı (CBİKO)",
+      "has_pdf": false,
+      "pdf_url": null,
+      "pdf_verified": false,
+      "pdf_summary": "",
+      "positions_count": 0,
+      "source_url": "https://kariyerkapisi.gov.tr/IlanDetay?i=a67b7a23-97ed-4db8-bba5-0b9924869e60",
+      "is_featured": false,
+      "req_v2": {
+        "track": "KPSS_B_4B",
+        "institution_sector": "devlet",
+        "confidence": "medium",
+        "is_non_recruitment": false,
+        "is_tus_dus": false,
+        "is_pilot": false,
+        "requires_military_completed": false,
+        "employment_regime": "4B_SOZLESMELI",
+        "application_channel": "kariyer_kapisi",
+        "special_conditions": [],
+        "market_role_key": "KPSS_B_4B_BURO",
+        "education_allowed": [
+          "lisans",
+          "onlisans",
+          "ortaogretim"
+        ],
+        "score_by_edu": {
+          "lisans": {
+            "score_type": "P3",
+            "min_baraj": null
+          },
+          "onlisans": {
+            "score_type": "P93",
+            "min_baraj": null
+          },
+          "ortaogretim": {
+            "score_type": "P94",
+            "min_baraj": null
+          }
+        },
+        "dept_by_edu": {
+          "lisans": [],
+          "onlisans": [],
+          "ortaogretim": []
+        },
+        "certs_required": [],
+        "yds": {
+          "required": false,
+          "min_level": null,
+          "min_score": null
+        },
+        "age_rule": {
+          "max_age": null,
+          "min_age": null,
+          "basis": "jan1"
+        },
+        "gender": null,
+        "is_4b": true,
+        "has_interview": false,
+        "cities": [
+          "agri"
+        ],
+        "is_nationwide": false,
+        "pdf_verified": false,
+        "pdf_summary": "",
+        "positions": []
+      },
+      "inferred_education": [
+        "lisans",
+        "onlisans",
+        "ortaogretim"
+      ],
+      "inferred_score_type": "P3",
+      "inferred_min_kpss": null,
+      "inferred_dept_codes": [],
+      "inferred_cert_codes": [],
+      "inferred_max_age": null,
+      "inferred_is_kpss_free": false,
+      "inferred_is_4b": true
+    },
+    {
+      "id": 2083,
+      "institution": "DEVLET HAVA MEYDANLARI İŞLETMESİ GENEL MÜDÜRLÜĞÜ",
+      "title": "DEVLET HAVA MEYDANLARI İŞLETMESİ GENEL MÜDÜRLÜĞÜ - ÖSYM MERKEZİ YERLEŞTİRME DUYURUSU (KPSS-2026/2)",
+      "position": "ÖSYM MERKEZİ YERLEŞTİRME DUYURUSU (KPSS-2026/2)",
+      "total_positions": 1,
+      "is_exact_quota": false,
+      "quota_display": "Resmi Kılavuzda",
+      "category": "Sözleşmeli Personel",
+      "category_slug": "sozlesmeli",
+      "category_icon": "📑",
+      "date_interval": "Son Başvuru: 01 Ocak 2027",
+      "pub_date_group": "1 Ocak",
+      "sort_key": 20270101,
+      "created_at": "2026-12-17T13:06:15.074470",
+      "created_date_str": "17 Aralık 2026",
+      "application_start_date": "2026-12-17",
+      "start_date_str": "17 Aralık 2026",
+      "is_upcoming": false,
+      "application_end_date": "2027-01-01",
+      "sort_timestamp": "2026-12-17T13:06:15.074470",
+      "end_date_str": "01 Ocak 2027",
+      "is_cancellation": false,
+      "status": "BAŞVURUYA AÇIK",
+      "education_level": "Resmi Kılavuzda Belirtilmiştir",
+      "kpss_requirement": "Resmi İlanda Belirtilmiştir",
+      "city": "Türkiye Geneli / İlanda Belirtilen İller",
+      "source_name": "Kariyer Kapısı (CBİKO)",
+      "has_pdf": false,
+      "pdf_url": null,
+      "pdf_verified": false,
+      "pdf_summary": "",
+      "positions_count": 0,
+      "source_url": "https://kariyerkapisi.gov.tr/IlanDetay?i=97f45197-86c1-4dad-9c4a-b6a11663a76a",
+      "is_featured": false,
+      "req_v2": {
+        "track": "KPSS_B_4B",
+        "institution_sector": "devlet",
+        "confidence": "medium",
+        "is_non_recruitment": false,
+        "is_tus_dus": false,
+        "is_pilot": false,
+        "requires_military_completed": false,
+        "employment_regime": "KIT_399",
+        "application_channel": "kariyer_kapisi",
+        "special_conditions": [],
+        "market_role_key": "KPSS_B_4B_BURO",
+        "education_allowed": [
+          "lisans",
+          "onlisans",
+          "ortaogretim"
+        ],
+        "score_by_edu": {
+          "lisans": {
+            "score_type": "P3",
+            "min_baraj": null
+          },
+          "onlisans": {
+            "score_type": "P93",
+            "min_baraj": null
+          },
+          "ortaogretim": {
+            "score_type": "P94",
+            "min_baraj": null
+          }
+        },
+        "dept_by_edu": {
+          "lisans": [],
+          "onlisans": [],
+          "ortaogretim": []
+        },
+        "certs_required": [],
+        "yds": {
+          "required": false,
+          "min_level": null,
+          "min_score": null
+        },
+        "age_rule": {
+          "max_age": null,
+          "min_age": null,
+          "basis": "jan1"
+        },
+        "gender": null,
+        "is_4b": true,
+        "has_interview": false,
+        "cities": [],
+        "is_nationwide": true,
+        "pdf_verified": false,
+        "pdf_summary": "",
+        "positions": []
+      },
+      "inferred_education": [
+        "lisans",
+        "onlisans",
+        "ortaogretim"
+      ],
+      "inferred_score_type": "P3",
+      "inferred_min_kpss": null,
+      "inferred_dept_codes": [],
+      "inferred_cert_codes": [],
+      "inferred_max_age": null,
+      "inferred_is_kpss_free": false,
+      "inferred_is_4b": true
+    },
+    {
+      "id": 2082,
+      "institution": "GÜMÜŞHANE ÜNİVERSİTESİ REKTÖRLÜĞÜ",
+      "title": "GÜMÜŞHANE ÜNİVERSİTESİ REKTÖRLÜĞÜ - ÖSYM MERKEZİ YERLEŞTİRME DUYURUSU (SÖZLEŞMELİ PERSONEL ALIMI )",
+      "position": "ÖSYM MERKEZİ YERLEŞTİRME DUYURUSU (SÖZLEŞMELİ PERSONEL ALIMI )",
+      "total_positions": 1,
+      "is_exact_quota": false,
+      "quota_display": "Resmi Kılavuzda",
+      "category": "Sözleşmeli Personel",
+      "category_slug": "sozlesmeli",
+      "category_icon": "📑",
+      "date_interval": "Son Başvuru: 01 Ocak 2027",
+      "pub_date_group": "1 Ocak",
+      "sort_key": 20270101,
+      "created_at": "2026-12-17T13:06:14.879712",
+      "created_date_str": "17 Aralık 2026",
+      "application_start_date": "2026-12-17",
+      "start_date_str": "17 Aralık 2026",
+      "is_upcoming": false,
+      "application_end_date": "2027-01-01",
+      "sort_timestamp": "2026-12-17T13:06:14.879712",
+      "end_date_str": "01 Ocak 2027",
+      "is_cancellation": false,
+      "status": "BAŞVURUYA AÇIK",
+      "education_level": "Resmi Kılavuzda Belirtilmiştir",
+      "kpss_requirement": "Resmi İlanda Belirtilmiştir",
+      "city": "Gümüşhane",
+      "source_name": "Kariyer Kapısı (CBİKO)",
+      "has_pdf": false,
+      "pdf_url": null,
+      "pdf_verified": false,
+      "pdf_summary": "",
+      "positions_count": 0,
+      "source_url": "https://kariyerkapisi.gov.tr/IlanDetay?i=8949b5ba-6f26-4db5-add9-926544b07209",
+      "is_featured": false,
+      "req_v2": {
+        "track": "KPSS_B_4B",
+        "institution_sector": "devlet",
+        "confidence": "medium",
+        "is_non_recruitment": false,
+        "is_tus_dus": false,
+        "is_pilot": false,
+        "requires_military_completed": false,
+        "employment_regime": "4B_SOZLESMELI",
+        "application_channel": "kariyer_kapisi",
+        "special_conditions": [],
+        "market_role_key": "KPSS_B_4B_BURO",
+        "education_allowed": [
+          "lisans",
+          "onlisans",
+          "ortaogretim"
+        ],
+        "score_by_edu": {
+          "lisans": {
+            "score_type": "P3",
+            "min_baraj": null
+          },
+          "onlisans": {
+            "score_type": "P93",
+            "min_baraj": null
+          },
+          "ortaogretim": {
+            "score_type": "P94",
+            "min_baraj": null
+          }
+        },
+        "dept_by_edu": {
+          "lisans": [],
+          "onlisans": [],
+          "ortaogretim": []
+        },
+        "certs_required": [],
+        "yds": {
+          "required": false,
+          "min_level": null,
+          "min_score": null
+        },
+        "age_rule": {
+          "max_age": null,
+          "min_age": null,
+          "basis": "jan1"
+        },
+        "gender": null,
+        "is_4b": true,
+        "has_interview": false,
+        "cities": [
+          "gumushane"
+        ],
+        "is_nationwide": false,
+        "pdf_verified": false,
+        "pdf_summary": "",
+        "positions": []
+      },
+      "inferred_education": [
+        "lisans",
+        "onlisans",
+        "ortaogretim"
+      ],
+      "inferred_score_type": "P3",
+      "inferred_min_kpss": null,
+      "inferred_dept_codes": [],
+      "inferred_cert_codes": [],
+      "inferred_max_age": null,
+      "inferred_is_kpss_free": false,
+      "inferred_is_4b": true
+    },
+    {
+      "id": 2081,
+      "institution": "ET VE SÜT KURUMU GENEL MÜDÜRLÜĞÜ",
+      "title": "ET VE SÜT KURUMU GENEL MÜDÜRLÜĞÜ - ÖSYM MERKEZİ YERLEŞTİRME DUYURUSU",
+      "position": "ÖSYM MERKEZİ YERLEŞTİRME DUYURUSU",
+      "total_positions": 1,
+      "is_exact_quota": false,
+      "quota_display": "Resmi Kılavuzda",
+      "category": "Kamu Personeli / Diğer",
+      "category_slug": "diger",
+      "category_icon": "📋",
+      "date_interval": "Son Başvuru: 01 Ocak 2027",
+      "pub_date_group": "1 Ocak",
+      "sort_key": 20270101,
+      "created_at": "2026-12-17T13:06:14.685082",
+      "created_date_str": "17 Aralık 2026",
+      "application_start_date": "2026-12-17",
+      "start_date_str": "17 Aralık 2026",
+      "is_upcoming": false,
+      "application_end_date": "2027-01-01",
+      "sort_timestamp": "2026-12-17T13:06:14.685082",
+      "end_date_str": "01 Ocak 2027",
+      "is_cancellation": false,
+      "status": "BAŞVURUYA AÇIK",
+      "education_level": "Resmi Kılavuzda Belirtilmiştir",
+      "kpss_requirement": "Resmi İlanda Belirtilmiştir",
+      "city": "Türkiye Geneli / İlanda Belirtilen İller",
+      "source_name": "Kariyer Kapısı (CBİKO)",
+      "has_pdf": false,
+      "pdf_url": null,
+      "pdf_verified": false,
+      "pdf_summary": "",
+      "positions_count": 0,
+      "source_url": "https://kariyerkapisi.gov.tr/IlanDetay?i=792f9c98-5650-4999-aa3d-b6505ed2e8b5",
+      "is_featured": false,
+      "req_v2": {
+        "track": "KPSS_B_MERKEZI",
+        "institution_sector": "devlet",
+        "confidence": "medium",
+        "is_non_recruitment": false,
+        "is_tus_dus": false,
+        "is_pilot": false,
+        "requires_military_completed": false,
+        "employment_regime": "KIT_399",
+        "application_channel": "kariyer_kapisi",
+        "special_conditions": [],
+        "market_role_key": "KPSS_B_MERKEZI_GENEL",
+        "education_allowed": [
+          "lisans",
+          "onlisans"
+        ],
+        "score_by_edu": {
+          "lisans": {
+            "score_type": "P3",
+            "min_baraj": null
+          },
+          "onlisans": {
+            "score_type": "P93",
+            "min_baraj": null
+          }
+        },
+        "dept_by_edu": {
+          "lisans": [],
+          "onlisans": []
+        },
+        "certs_required": [],
+        "yds": {
+          "required": false,
+          "min_level": null,
+          "min_score": null
+        },
+        "age_rule": {
+          "max_age": null,
+          "min_age": null,
+          "basis": "jan1"
+        },
+        "gender": null,
+        "is_4b": false,
+        "has_interview": false,
+        "cities": [],
+        "is_nationwide": true,
+        "pdf_verified": false,
+        "pdf_summary": "",
+        "positions": []
+      },
+      "inferred_education": [
+        "lisans",
+        "onlisans"
+      ],
+      "inferred_score_type": "P3",
+      "inferred_min_kpss": null,
+      "inferred_dept_codes": [],
+      "inferred_cert_codes": [],
+      "inferred_max_age": null,
+      "inferred_is_kpss_free": false,
+      "inferred_is_4b": false
+    },
+    {
+      "id": 2080,
+      "institution": "TÜRKİYE İSTATİSTİK KURUMU",
+      "title": "TÜRKİYE İSTATİSTİK KURUMU (TÜİK) - TÜRKİYE İSTATİSTİK KURUMU BAŞKANLIĞI – ÖSYM MERKEZİ YERLEŞTİRME DUYURUSU",
+      "position": "TÜRKİYE İSTATİSTİK KURUMU BAŞKANLIĞI – ÖSYM MERKEZİ YERLEŞTİRME DUYURUSU",
+      "total_positions": 1,
+      "is_exact_quota": false,
+      "quota_display": "Resmi Kılavuzda",
+      "category": "Kamu Personeli / Diğer",
+      "category_slug": "diger",
+      "category_icon": "📋",
+      "date_interval": "Son Başvuru: 01 Ocak 2027",
+      "pub_date_group": "1 Ocak",
+      "sort_key": 20270101,
+      "created_at": "2026-12-17T13:06:14.490162",
+      "created_date_str": "17 Aralık 2026",
+      "application_start_date": "2026-12-17",
+      "start_date_str": "17 Aralık 2026",
+      "is_upcoming": false,
+      "application_end_date": "2027-01-01",
+      "sort_timestamp": "2026-12-17T13:06:14.490162",
+      "end_date_str": "01 Ocak 2027",
+      "is_cancellation": false,
+      "status": "BAŞVURUYA AÇIK",
+      "education_level": "Resmi Kılavuzda Belirtilmiştir",
+      "kpss_requirement": "Resmi İlanda Belirtilmiştir",
+      "city": "Türkiye Geneli / İlanda Belirtilen İller",
+      "source_name": "Kariyer Kapısı (CBİKO)",
+      "has_pdf": false,
+      "pdf_url": null,
+      "pdf_verified": false,
+      "pdf_summary": "",
+      "positions_count": 0,
+      "source_url": "https://kariyerkapisi.gov.tr/IlanDetay?i=6fd982a6-5939-4288-890d-804a87695cba",
+      "is_featured": false,
+      "req_v2": {
+        "track": "KPSS_B_MERKEZI",
+        "institution_sector": "devlet",
+        "confidence": "high",
+        "is_non_recruitment": false,
+        "is_tus_dus": false,
+        "is_pilot": false,
+        "requires_military_completed": false,
+        "employment_regime": "4A_MEMUR",
+        "application_channel": "kariyer_kapisi",
+        "special_conditions": [],
+        "market_role_key": "KPSS_B_MERKEZI_BRANS",
+        "education_allowed": [
+          "lisans",
+          "onlisans"
+        ],
+        "score_by_edu": {
+          "lisans": {
+            "score_type": "P3",
+            "min_baraj": null
+          },
+          "onlisans": {
+            "score_type": "P93",
+            "min_baraj": null
+          }
+        },
+        "dept_by_edu": {
+          "lisans": [
+            "4409"
+          ],
+          "onlisans": []
+        },
+        "certs_required": [],
+        "yds": {
+          "required": false,
+          "min_level": null,
+          "min_score": null
+        },
+        "age_rule": {
+          "max_age": null,
+          "min_age": null,
+          "basis": "jan1"
+        },
+        "gender": null,
+        "is_4b": false,
+        "has_interview": false,
+        "cities": [],
+        "is_nationwide": true,
+        "pdf_verified": false,
+        "pdf_summary": "",
+        "positions": []
+      },
+      "inferred_education": [
+        "lisans",
+        "onlisans"
+      ],
+      "inferred_score_type": "P3",
+      "inferred_min_kpss": null,
+      "inferred_dept_codes": [
+        "4409"
+      ],
+      "inferred_cert_codes": [],
+      "inferred_max_age": null,
+      "inferred_is_kpss_free": false,
+      "inferred_is_4b": false
+    },
+    {
+      "id": 2079,
+      "institution": "BEYKOZ ÜNİVERSİTESİ REKTÖRLÜĞÜ",
+      "title": "Beykoz Üniversitesi Rektörlüğü Akademik Personel Alım İlanı",
+      "position": "Beykoz Üniversitesi Rektörlüğü Akademik Personel Alım İlanı",
+      "total_positions": 1,
+      "is_exact_quota": false,
+      "quota_display": "Resmi Kılavuzda",
+      "category": "Akademik Kadrolar",
+      "category_slug": "akademik",
+      "category_icon": "🎓",
+      "date_interval": "Son Başvuru: 31 Aralık 2026",
+      "pub_date_group": "31 Aralık",
+      "sort_key": 20261231,
+      "created_at": "2026-12-17T13:06:09.454075",
+      "created_date_str": "17 Aralık 2026",
+      "application_start_date": "2026-12-16",
+      "start_date_str": "16 Aralık 2026",
+      "is_upcoming": false,
+      "application_end_date": "2026-12-31",
+      "sort_timestamp": "2026-12-17T13:06:09.454075",
+      "end_date_str": "31 Aralık 2026",
+      "is_cancellation": false,
+      "status": "BAŞVURUYA AÇIK",
+      "education_level": "Resmi Kılavuzda Belirtilmiştir",
+      "kpss_requirement": "Resmi İlanda Belirtilmiştir",
+      "city": "İstanbul",
+      "source_name": "ilan.gov.tr (BİK)",
+      "has_pdf": false,
+      "pdf_url": null,
+      "pdf_verified": false,
+      "pdf_summary": "",
+      "positions_count": 0,
+      "source_url": "https://www.ilan.gov.tr/ilan/2329035/kamu-akademik-personel-akademik-personel-alimlari-beykoz-universitesi-rektorlugu-akademik-personel-alim-ilani",
+      "is_featured": false,
+      "req_v2": {
+        "track": "AKADEMIK_YOK",
+        "institution_sector": "vakif_universitesi",
+        "confidence": "high",
+        "is_non_recruitment": false,
+        "is_tus_dus": false,
+        "is_pilot": false,
+        "requires_military_completed": false,
+        "employment_regime": "AKADEMIK",
+        "application_channel": "kurum_web",
+        "special_conditions": [],
+        "market_role_key": null,
+        "education_allowed": [
+          "lisans"
+        ],
+        "score_by_edu": {
+          "lisans": {
+            "score_type": "ALES_YOK",
+            "min_baraj": null
+          }
+        },
+        "dept_by_edu": {
+          "lisans": []
+        },
+        "certs_required": [],
+        "yds": {
+          "required": false,
+          "min_level": null,
+          "min_score": null
+        },
+        "age_rule": {
+          "max_age": null,
+          "min_age": null,
+          "basis": "jan1"
+        },
+        "gender": null,
+        "is_4b": false,
+        "has_interview": false,
+        "cities": [
+          "istanbul"
+        ],
+        "is_nationwide": false,
+        "pdf_verified": false,
+        "pdf_summary": "",
+        "positions": []
+      },
+      "inferred_education": [
+        "lisans"
+      ],
+      "inferred_score_type": "ALES_YOK",
+      "inferred_min_kpss": null,
+      "inferred_dept_codes": [],
+      "inferred_cert_codes": [],
+      "inferred_max_age": null,
+      "inferred_is_kpss_free": true,
+      "inferred_is_4b": false
+    },
+    {
+      "id": 2078,
+      "institution": "T.C. CUMHURBAŞKANLIĞI DİYANET İŞLERİ BAŞKANLIĞI",
+      "title": "Cumhurbaşkanlığı Diyanet İşleri başkanlığı Personel Alım İlanı",
+      "position": "Cumhurbaşkanlığı Diyanet İşleri başkanlığı Personel Alım İlanı",
+      "total_positions": 1,
+      "is_exact_quota": false,
+      "quota_display": "Resmi Kılavuzda",
+      "category": "Kamu Personeli / Diğer",
+      "category_slug": "diger",
+      "category_icon": "📋",
+      "date_interval": "Son Başvuru: 31 Aralık 2026",
+      "pub_date_group": "31 Aralık",
+      "sort_key": 20261231,
+      "created_at": "2026-12-17T13:06:09.259714",
+      "created_date_str": "17 Aralık 2026",
+      "application_start_date": "2026-12-16",
+      "start_date_str": "16 Aralık 2026",
+      "is_upcoming": false,
+      "application_end_date": "2026-12-31",
+      "sort_timestamp": "2026-12-17T13:06:09.259714",
+      "end_date_str": "31 Aralık 2026",
+      "is_cancellation": false,
+      "status": "BAŞVURUYA AÇIK",
+      "education_level": "Resmi Kılavuzda Belirtilmiştir",
+      "kpss_requirement": "Resmi İlanda Belirtilmiştir",
+      "city": "Ankara",
+      "source_name": "ilan.gov.tr (BİK)",
+      "has_pdf": false,
+      "pdf_url": null,
+      "pdf_verified": true,
+      "pdf_summary": "Diyanet İşleri Başkanlığı Döner Sermaye İşletme Müdürlüğü'nde 3 adet Muhasebeci kadrosu için KPSS P3 puan türü ve en az 60 puan barajı ile açık alım yapılır. Sözlü sınav başarı sırasına göre atama yapılacak olup, başvurular 18.12.2026-28.12.2026 tarihleri arasında sinav.diyanet.gov.tr üzerinden yapılacaktır.",
+      "positions_count": 1,
+      "source_url": "https://www.ilan.gov.tr/ilan/2329050/kamu-akademik-personel-kamu-personel-alim-ve-sinavlari-cumhurbaskanligi-diyanet-isleri-baskanligi-personel-alim-ilani",
+      "is_featured": false,
+      "req_v2": {
+        "track": "KPSS_B_MERKEZI",
+        "institution_sector": "devlet",
+        "confidence": "high",
+        "is_non_recruitment": false,
+        "is_tus_dus": false,
+        "is_pilot": false,
+        "requires_military_completed": false,
+        "employment_regime": "4A_MEMUR",
+        "application_channel": "kurum_web",
+        "special_conditions": [
+          "mulakat"
+        ],
+        "market_role_key": "KPSS_B_4B_SAGLIK",
+        "education_allowed": [
+          "lisans"
+        ],
+        "score_by_edu": {
+          "lisans": {
+            "score_type": "P3",
+            "min_score": 60,
+            "is_kpss_free": false
+          }
+        },
+        "dept_by_edu": {
+          "lisans": [
+            "4431",
+            "4453"
+          ]
+        },
+        "certs_required": [],
+        "yds": {
+          "required": false,
+          "min_level": null,
+          "min_score": null
+        },
+        "age_rule": {
+          "max_age": null,
+          "min_age": null,
+          "basis": "jan1"
+        },
+        "gender": null,
+        "is_4b": false,
+        "has_interview": true,
+        "cities": [
+          "ankara"
+        ],
+        "is_nationwide": false,
+        "pdf_verified": true,
+        "pdf_summary": "Diyanet İşleri Başkanlığı Döner Sermaye İşletme Müdürlüğü'nde 3 adet Muhasebeci kadrosu için KPSS P3 puan türü ve en az 60 puan barajı ile açık alım yapılır. Sözlü sınav başarı sırasına göre atama yapılacak olup, başvurular 18.12.2026-28.12.2026 tarihleri arasında sinav.diyanet.gov.tr üzerinden yapılacaktır.",
+        "positions": [
+          {
+            "sira": 1,
+            "unvan": "Muhasebeci",
+            "adet": 3,
+            "education_level": "lisans",
+            "accepts_any_department": false,
+            "departments": [
+              "Muhasebe ve Finans Yönetimi",
+              "Maliye"
+            ],
+            "osym_codes": [
+              "4431",
+              "4453"
+            ],
+            "score_type": "P3",
+            "min_kpss": 60,
+            "cert_codes": [],
+            "cert_notes": [],
+            "yds_min_score": null,
+            "max_age": null,
+            "gender": null,
+            "special_notes": [
+              "Sözlü sınav (Ankara)",
+              "Sınavda başarılı olmak için en az 70 puan alınması gerekmektedir",
+              "Arşiv araştırması/güvenlik soruşturması sonucu olumlu olma şartı"
+            ]
+          }
+        ]
+      },
+      "inferred_education": [
+        "lisans"
+      ],
+      "inferred_score_type": "P3",
+      "inferred_min_kpss": 60,
+      "inferred_dept_codes": [
+        "4431",
+        "4453"
+      ],
+      "inferred_cert_codes": [],
+      "inferred_max_age": null,
+      "inferred_is_kpss_free": false,
+      "inferred_is_4b": false,
+      "detail_url": "/ilan/t-c-cumhurbaskanligi-diyanet-isleri-baskanligi-cumhurbaskanligi-diyanet/"
+    },
+    {
+      "id": 2077,
+      "institution": "T.C. CUMHURBAŞKANLIĞI DİYANET İŞLERİ BAŞKANLIĞI",
+      "title": "Cumhurbaşkanlığı Diyanet İşleri Başkanlığı Din İşleri Yüksek Kurulu Uzman Yardımcısı Alım İlanı",
+      "position": "Cumhurbaşkanlığı Diyanet İşleri Başkanlığı Din İşleri Yüksek Kurulu Uzman Yardımcısı Alım İlanı",
+      "total_positions": 1,
+      "is_exact_quota": false,
+      "quota_display": "Resmi Kılavuzda",
+      "category": "Memur & Genel İdari Kadrolar",
+      "category_slug": "memur",
+      "category_icon": "👔",
+      "date_interval": "Son Başvuru: 31 Aralık 2026",
+      "pub_date_group": "31 Aralık",
+      "sort_key": 20261231,
+      "created_at": "2026-12-17T13:06:09.065295",
+      "created_date_str": "17 Aralık 2026",
+      "application_start_date": "2026-12-16",
+      "start_date_str": "16 Aralık 2026",
+      "is_upcoming": false,
+      "application_end_date": "2026-12-31",
+      "sort_timestamp": "2026-12-17T13:06:09.065295",
+      "end_date_str": "31 Aralık 2026",
+      "is_cancellation": false,
+      "status": "BAŞVURUYA AÇIK",
+      "education_level": "Resmi Kılavuzda Belirtilmiştir",
+      "kpss_requirement": "Resmi İlanda Belirtilmiştir",
+      "city": "Ankara",
+      "source_name": "ilan.gov.tr (BİK)",
+      "has_pdf": false,
+      "pdf_url": null,
+      "pdf_verified": true,
+      "pdf_summary": "Diyanet İşleri Başkanlığı Merkez Teşkilatında 7 adet Din İşleri Yüksek Kurulu Uzman Yardımcısı kadrosu için KPSS P3 puan türü ile açık atama sınavı açılmıştır. Başvurular 18.12.2026-28.12.2026 tarihleri arasında sinav.diyanet.gov.tr üzerinden yapılacaktır.",
+      "positions_count": 1,
+      "source_url": "https://www.ilan.gov.tr/ilan/2329053/kamu-akademik-personel-kamu-personel-alim-ve-sinavlari-cumhurbaskanligi-diyanet-isleri-baskanligi-din-isleri-yuksek-kurulu-uzman-yardimcisi-alim-ilani",
+      "is_featured": false,
+      "req_v2": {
+        "track": "KPSS_A_KARIYER",
+        "institution_sector": "devlet",
+        "confidence": "high",
+        "is_non_recruitment": false,
+        "is_tus_dus": false,
+        "is_pilot": false,
+        "requires_military_completed": false,
+        "employment_regime": "KPSS_A",
+        "application_channel": "kurum_web",
+        "special_conditions": [
+          "mulakat"
+        ],
+        "market_role_key": "KPSS_A_KARIYER",
+        "education_allowed": [
+          "lisans"
+        ],
+        "score_by_edu": {
+          "lisans": {
+            "score_type": "KPSS_A",
+            "min_score": 70,
+            "is_kpss_free": false
+          }
+        },
+        "dept_by_edu": {
+          "lisans": []
+        },
+        "certs_required": [],
+        "yds": {
+          "required": false,
+          "min_level": null,
+          "min_score": null
+        },
+        "age_rule": {
+          "max_age": 35,
+          "min_age": null,
+          "basis": "jan1"
+        },
+        "gender": null,
+        "is_4b": false,
+        "has_interview": true,
+        "cities": [
+          "ankara"
+        ],
+        "is_nationwide": false,
+        "pdf_verified": true,
+        "pdf_summary": "Diyanet İşleri Başkanlığı Merkez Teşkilatında 7 adet Din İşleri Yüksek Kurulu Uzman Yardımcısı kadrosu için KPSS P3 puan türü ile açık atama sınavı açılmıştır. Başvurular 18.12.2026-28.12.2026 tarihleri arasında sinav.diyanet.gov.tr üzerinden yapılacaktır.",
+        "positions": [
+          {
+            "sira": 1,
+            "unvan": "Din İşleri Yüksek Kurulu Uzman Yardımcısı",
+            "adet": 7,
+            "education_level": "lisans",
+            "accepts_any_department": false,
+            "departments": [
+              "Dini Yükseköğrenim"
+            ],
+            "osym_codes": [],
+            "score_type": "P3",
+            "min_kpss": 70,
+            "cert_codes": [],
+            "cert_notes": [],
+            "yds_min_score": null,
+            "max_age": 35,
+            "gender": null,
+            "special_notes": [
+              "657 sayılı Devlet Memurları Kanunu 48. madde (A) bendindeki genel şartları taşımak",
+              "Diyanet İşleri Başkanlığı Atama ve Yer Değiştirme Yönetmeliği 5. madde (B) bendinde belirtilen Ortak Nitelik şartını taşımak",
+              "En az dört yıllık dini yükseköğrenim mezunu olmak",
+              "Sınavın yapılacağı yılın ilk günü itibariyle 35 yaşını doldurmamış olmak (01.01.1992 tarihi ve sonrasında doğmuş olmak)",
+              "2025 veya 2026 yıllarında yapılan KPSS P3 puan türünden en az 70 puan almış olmak",
+              "Daha önce yapılmış Din İşleri Yüksek Kurulu uzman yardımcılığı yarışma sınavlarında iki defa başarısız olmamak",
+              "Yazılı ve sözlü sınavın her birinden en az 70 puan almak gerekmektedir",
+              "7315 sayılı Güvenlik Soruşturması ve Arşiv Araştırması Kanunu gereğince arşiv araştırması/güvenlik soruşturması sonucu olumlu olmak",
+              "Sınav ücreti 750 TL",
+              "Yazılı sınav 20.03.2027 tarihinde Ankara’da yapılacaktır"
+            ]
+          }
+        ]
+      },
+      "inferred_education": [
+        "lisans"
+      ],
+      "inferred_score_type": "KPSS_A",
+      "inferred_min_kpss": 70,
+      "inferred_dept_codes": [],
+      "inferred_cert_codes": [],
+      "inferred_max_age": 35,
+      "inferred_is_kpss_free": false,
+      "inferred_is_4b": false
+    },
+    {
+      "id": 2074,
+      "institution": "İSTANBUL GELİŞİM ÜNİVERSİTESİ REKTÖRLÜĞÜ",
+      "title": "İstanbul Gelişim Üniversitesi Akademik Personel Alım İlanı",
+      "position": "İstanbul Gelişim Üniversitesi Akademik Personel Alım İlanı",
+      "total_positions": 1,
+      "is_exact_quota": false,
+      "quota_display": "Resmi Kılavuzda",
+      "category": "Akademik Kadrolar",
+      "category_slug": "akademik",
+      "category_icon": "🎓",
+      "date_interval": "Son Başvuru: 31 Aralık 2026",
+      "pub_date_group": "31 Aralık",
+      "sort_key": 20261231,
+      "created_at": "2026-12-17T13:06:08.288317",
+      "created_date_str": "17 Aralık 2026",
+      "application_start_date": "2026-12-16",
+      "start_date_str": "16 Aralık 2026",
+      "is_upcoming": false,
+      "application_end_date": "2026-12-31",
+      "sort_timestamp": "2026-12-17T13:06:08.288317",
+      "end_date_str": "31 Aralık 2026",
+      "is_cancellation": false,
+      "status": "BAŞVURUYA AÇIK",
+      "education_level": "Resmi Kılavuzda Belirtilmiştir",
+      "kpss_requirement": "Resmi İlanda Belirtilmiştir",
+      "city": "İstanbul",
+      "source_name": "ilan.gov.tr (BİK)",
+      "has_pdf": false,
+      "pdf_url": null,
+      "pdf_verified": false,
+      "pdf_summary": "",
+      "positions_count": 0,
+      "source_url": "https://www.ilan.gov.tr/ilan/2329141/kamu-akademik-personel-akademik-personel-alimlari-istanbul-gelisim-universitesi-akademik-personel-alim-ilani",
+      "is_featured": false,
+      "req_v2": {
+        "track": "AKADEMIK_YOK",
+        "institution_sector": "vakif_universitesi",
+        "confidence": "high",
+        "is_non_recruitment": false,
+        "is_tus_dus": false,
+        "is_pilot": false,
+        "requires_military_completed": false,
+        "employment_regime": "AKADEMIK",
+        "application_channel": "kurum_web",
+        "special_conditions": [],
+        "market_role_key": null,
+        "education_allowed": [
+          "lisans"
+        ],
+        "score_by_edu": {
+          "lisans": {
+            "score_type": "ALES_YOK",
+            "min_baraj": null
+          }
+        },
+        "dept_by_edu": {
+          "lisans": []
+        },
+        "certs_required": [],
+        "yds": {
+          "required": false,
+          "min_level": null,
+          "min_score": null
+        },
+        "age_rule": {
+          "max_age": null,
+          "min_age": null,
+          "basis": "jan1"
+        },
+        "gender": null,
+        "is_4b": false,
+        "has_interview": false,
+        "cities": [
+          "istanbul"
+        ],
+        "is_nationwide": false,
+        "pdf_verified": false,
+        "pdf_summary": "",
+        "positions": []
+      },
+      "inferred_education": [
+        "lisans"
+      ],
+      "inferred_score_type": "ALES_YOK",
+      "inferred_min_kpss": null,
+      "inferred_dept_codes": [],
+      "inferred_cert_codes": [],
+      "inferred_max_age": null,
+      "inferred_is_kpss_free": true,
+      "inferred_is_4b": false
+    },
+    {
+      "id": 2073,
+      "institution": "SAĞLIK BAKANLIĞI SAĞLIK BİLGİ SİSTEMLERİ GENEL MÜDÜRLÜĞÜ",
+      "title": "Sağlık Bakanlığı Sağlık Bilgi Sistemleri Sözleşmeli Bilişim Personeli Alım İlanı",
+      "position": "Sağlık Bakanlığı Sağlık Bilgi Sistemleri Sözleşmeli Bilişim Personeli Alım İlanı",
+      "total_positions": 1,
+      "is_exact_quota": false,
+      "quota_display": "Resmi Kılavuzda",
+      "category": "Bilişim & Teknik Kadrolar",
+      "category_slug": "bilisim",
+      "category_icon": "💻",
+      "date_interval": "Son Başvuru: 31 Aralık 2026",
+      "pub_date_group": "31 Aralık",
+      "sort_key": 20261231,
+      "created_at": "2026-12-17T13:06:08.094226",
+      "created_date_str": "17 Aralık 2026",
+      "application_start_date": "2026-12-16",
+      "start_date_str": "16 Aralık 2026",
+      "is_upcoming": false,
+      "application_end_date": "2026-12-31",
+      "sort_timestamp": "2026-12-17T13:06:08.094226",
+      "end_date_str": "31 Aralık 2026",
+      "is_cancellation": false,
+      "status": "BAŞVURUYA AÇIK",
+      "education_level": "Resmi Kılavuzda Belirtilmiştir",
+      "kpss_requirement": "Resmi İlanda Belirtilmiştir",
+      "city": "Ankara",
+      "source_name": "ilan.gov.tr (BİK)",
+      "has_pdf": false,
+      "pdf_url": null,
+      "pdf_verified": true,
+      "pdf_summary": "Sağlık Bakanlığı Sağlık Bilgi Sistemleri Genel Müdürlüğü tarafından 9 sözleşmeli bilişim personeli alınacaktır. KPSSP3 (%70) ve YDS (%30) puanları ile sözlü ve uygulamalı mülakata göre sıralama yapılacak ve en yüksek puanlı adaylar pozisyonun 5 katı kadar mülakata çağrılacaktır.",
+      "positions_count": 5,
+      "source_url": "https://www.ilan.gov.tr/ilan/2329288/kamu-akademik-personel-kamu-personel-alim-ve-sinavlari-saglik-bakanligi-saglik-bilgi-sistemleri-sozlesmeli-bilisim-personeli-alim-ilani",
+      "is_featured": true,
+      "req_v2": {
+        "track": "BILISIM_375",
+        "institution_sector": "devlet",
+        "confidence": "high",
+        "is_non_recruitment": false,
+        "is_tus_dus": false,
+        "is_pilot": false,
+        "requires_military_completed": false,
+        "employment_regime": "375_BILISIM",
+        "application_channel": "kurum_web",
+        "special_conditions": [
+          "tecrube",
+          "mulakat"
+        ],
+        "market_role_key": "BILISIM_375",
+        "education_allowed": [
+          "lisans"
+        ],
+        "score_by_edu": {
+          "lisans": {
+            "score_type": "P3",
+            "min_score": 70,
+            "is_kpss_free": false
+          }
+        },
+        "dept_by_edu": {
+          "lisans": [
+            "4531",
+            "4611",
+            "4689"
+          ]
+        },
+        "certs_required": [
+          {
+            "code": "6519",
+            "optional_by_transcript": false,
+            "exempt_dept_codes": []
+          }
+        ],
+        "yds": {
+          "required": false,
+          "min_level": null,
+          "min_score": null
+        },
+        "age_rule": {
+          "max_age": null,
+          "min_age": null,
+          "basis": "jan1"
+        },
+        "gender": null,
+        "is_4b": false,
+        "has_interview": true,
+        "cities": [
+          "ankara"
+        ],
+        "is_nationwide": false,
+        "pdf_verified": true,
+        "pdf_summary": "Sağlık Bakanlığı Sağlık Bilgi Sistemleri Genel Müdürlüğü tarafından 9 sözleşmeli bilişim personeli alınacaktır. KPSSP3 (%70) ve YDS (%30) puanları ile sözlü ve uygulamalı mülakata göre sıralama yapılacak ve en yüksek puanlı adaylar pozisyonun 5 katı kadar mülakata çağrılacaktır.",
+        "positions": [
+          {
+            "sira": 1,
+            "unvan": "Kıdemli Yazılım Uzmanı",
+            "adet": 4,
+            "education_level": "lisans",
+            "accepts_any_department": false,
+            "departments": [
+              "Bilgisayar Mühendisliği",
+              "Yazılım Mühendisliği",
+              "Elektrik Mühendisliği",
+              "Elektronik Mühendisliği",
+              "Elektrik ve Elektronik Mühendisliği",
+              "Endüstri Mühendisliği"
+            ],
+            "osym_codes": [
+              "4531",
+              "4611",
+              "4689"
+            ],
+            "score_type": "P3",
+            "min_kpss": 70,
+            "cert_codes": [],
+            "cert_notes": [],
+            "yds_min_score": null,
+            "max_age": null,
+            "gender": null,
+            "special_notes": [
+              "En az 5 yıl mesleki tecrübe gerekli",
+              "Sözlü ve uygulamalı mülakat"
+            ]
+          },
+          {
+            "sira": 2,
+            "unvan": "Kıdemli Yapay Zekâ Uzmanı",
+            "adet": 1,
+            "education_level": "lisans",
+            "accepts_any_department": false,
+            "departments": [
+              "Bilgisayar Mühendisliği",
+              "Yazılım Mühendisliği",
+              "Elektrik Mühendisliği",
+              "Elektronik Mühendisliği",
+              "Elektrik ve Elektronik Mühendisliği",
+              "Endüstri Mühendisliği"
+            ],
+            "osym_codes": [
+              "4531",
+              "4611",
+              "4689"
+            ],
+            "score_type": "P3",
+            "min_kpss": 70,
+            "cert_codes": [],
+            "cert_notes": [],
+            "yds_min_score": null,
+            "max_age": null,
+            "gender": null,
+            "special_notes": [
+              "Sözlü ve uygulamalı mülakat",
+              "YDS puanı zorunlu"
+            ]
+          },
+          {
+            "sira": 3,
+            "unvan": "Kıdemli Sızma Testi Uzmanı",
+            "adet": 1,
+            "education_level": "lisans",
+            "accepts_any_department": false,
+            "departments": [
+              "Bilgisayar Mühendisliği",
+              "Yazılım Mühendisliği",
+              "Elektrik Mühendisliği",
+              "Elektronik Mühendisliği",
+              "Elektrik ve Elektronik Mühendisliği",
+              "Endüstri Mühendisliği"
+            ],
+            "osym_codes": [
+              "4531",
+              "4611",
+              "4689"
+            ],
+            "score_type": "P3",
+            "min_kpss": 70,
+            "cert_codes": [],
+            "cert_notes": [],
+            "yds_min_score": null,
+            "max_age": null,
+            "gender": null,
+            "special_notes": [
+              "Siber güvenlikte en az 5 yıl tecrübe",
+              "Sözlü ve uygulamalı mülakat"
+            ]
+          },
+          {
+            "sira": 4,
+            "unvan": "Windows Sistem Yöneticisi",
+            "adet": 1,
+            "education_level": "lisans",
+            "accepts_any_department": false,
+            "departments": [
+              "Bilgisayar Mühendisliği",
+              "Yazılım Mühendisliği",
+              "Elektrik Mühendisliği",
+              "Elektronik Mühendisliği",
+              "Elektrik ve Elektronik Mühendisliği",
+              "Endüstri Mühendisliği"
+            ],
+            "osym_codes": [
+              "4531",
+              "4611",
+              "4689"
+            ],
+            "score_type": "P3",
+            "min_kpss": 70,
+            "cert_codes": [
+              "6519"
+            ],
+            "cert_notes": [
+              "ISO 27001, PCI DSS, COBIT, KVKK, GDPR, HIPAA sertifikalarından en az biri"
+            ],
+            "yds_min_score": null,
+            "max_age": null,
+            "gender": null,
+            "special_notes": [
+              "Sözlü ve uygulamalı mülakat",
+              "Sertifika zorunluluğu var"
+            ]
+          },
+          {
+            "sira": 5,
+            "unvan": "Linux Sistem Yöneticisi",
+            "adet": 1,
+            "education_level": "lisans",
+            "accepts_any_department": false,
+            "departments": [
+              "Bilgisayar Mühendisliği",
+              "Yazılım Mühendisliği",
+              "Elektrik Mühendisliği",
+              "Elektronik Mühendisliği",
+              "Elektrik ve Elektronik Mühendisliği",
+              "Endüstri Mühendisliği"
+            ],
+            "osym_codes": [
+              "4531",
+              "4611",
+              "4689"
+            ],
+            "score_type": "P3",
+            "min_kpss": 70,
+            "cert_codes": [],
+            "cert_notes": [],
+            "yds_min_score": null,
+            "max_age": null,
+            "gender": null,
+            "special_notes": [
+              "Linux tecrübesi en az 3 yıl",
+              "Sözlü ve uygulamalı mülakat"
+            ]
+          }
+        ]
+      },
+      "inferred_education": [
+        "lisans"
+      ],
+      "inferred_score_type": "P3",
+      "inferred_min_kpss": 70,
+      "inferred_dept_codes": [
+        "4531",
+        "4611",
+        "4689"
+      ],
+      "inferred_cert_codes": [
+        "6519"
+      ],
+      "inferred_max_age": null,
+      "inferred_is_kpss_free": false,
+      "inferred_is_4b": false,
+      "detail_url": "/ilan/saglik-bakanligi-saglik-bilgi-sistemleri-genel-mudurlugu-saglik-bakanligi/"
+    },
+    {
+      "id": 2072,
+      "institution": "SAMSUN ÜNİVERSİTESİ REKTÖRLÜĞÜ",
+      "title": "Samsun Üniversitesi Öğretim Üyesi Alım İlanı",
+      "position": "Samsun Üniversitesi Öğretim Üyesi Alım İlanı",
+      "total_positions": 1,
+      "is_exact_quota": false,
+      "quota_display": "Resmi Kılavuzda",
+      "category": "Akademik Kadrolar",
+      "category_slug": "akademik",
+      "category_icon": "🎓",
+      "date_interval": "Son Başvuru: 31 Aralık 2026",
+      "pub_date_group": "31 Aralık",
+      "sort_key": 20261231,
+      "created_at": "2026-12-17T13:06:07.900254",
+      "created_date_str": "17 Aralık 2026",
+      "application_start_date": "2026-12-16",
+      "start_date_str": "16 Aralık 2026",
+      "is_upcoming": false,
+      "application_end_date": "2026-12-31",
+      "sort_timestamp": "2026-12-17T13:06:07.900254",
+      "end_date_str": "31 Aralık 2026",
+      "is_cancellation": false,
+      "status": "BAŞVURUYA AÇIK",
+      "education_level": "Resmi Kılavuzda Belirtilmiştir",
+      "kpss_requirement": "Resmi İlanda Belirtilmiştir",
+      "city": "Samsun",
+      "source_name": "ilan.gov.tr (BİK)",
+      "has_pdf": false,
+      "pdf_url": null,
+      "pdf_verified": false,
+      "pdf_summary": "",
+      "positions_count": 0,
+      "source_url": "https://www.ilan.gov.tr/ilan/2329458/kamu-akademik-personel-akademik-personel-alimlari-samsun-universitesi-ogretim-uyesi-alim-ilani",
+      "is_featured": false,
+      "req_v2": {
+        "track": "AKADEMIK_YOK",
+        "institution_sector": "devlet",
+        "confidence": "high",
+        "is_non_recruitment": false,
+        "is_tus_dus": false,
+        "is_pilot": false,
+        "requires_military_completed": false,
+        "employment_regime": "AKADEMIK",
+        "application_channel": "kurum_web",
+        "special_conditions": [],
+        "market_role_key": null,
+        "education_allowed": [
+          "lisans"
+        ],
+        "score_by_edu": {
+          "lisans": {
+            "score_type": "ALES_YOK",
+            "min_baraj": null
+          }
+        },
+        "dept_by_edu": {
+          "lisans": []
+        },
+        "certs_required": [],
+        "yds": {
+          "required": false,
+          "min_level": null,
+          "min_score": null
+        },
+        "age_rule": {
+          "max_age": null,
+          "min_age": null,
+          "basis": "jan1"
+        },
+        "gender": null,
+        "is_4b": false,
+        "has_interview": false,
+        "cities": [
+          "samsun"
+        ],
+        "is_nationwide": false,
+        "pdf_verified": false,
+        "pdf_summary": "",
+        "positions": []
+      },
+      "inferred_education": [
+        "lisans"
+      ],
+      "inferred_score_type": "ALES_YOK",
+      "inferred_min_kpss": null,
+      "inferred_dept_codes": [],
+      "inferred_cert_codes": [],
+      "inferred_max_age": null,
+      "inferred_is_kpss_free": true,
+      "inferred_is_4b": false
+    },
+    {
+      "id": 2071,
+      "institution": "SAMSUN ÜNİVERSİTESİ REKTÖRLÜĞÜ",
+      "title": "Samsun Üniversitesi Öğretim Elemanı Alım İlanı",
+      "position": "Samsun Üniversitesi Öğretim Elemanı Alım İlanı",
+      "total_positions": 1,
+      "is_exact_quota": false,
+      "quota_display": "Resmi Kılavuzda",
+      "category": "Akademik Kadrolar",
+      "category_slug": "akademik",
+      "category_icon": "🎓",
+      "date_interval": "Son Başvuru: 31 Aralık 2026",
+      "pub_date_group": "31 Aralık",
+      "sort_key": 20261231,
+      "created_at": "2026-12-17T13:06:07.706348",
+      "created_date_str": "17 Aralık 2026",
+      "application_start_date": "2026-12-16",
+      "start_date_str": "16 Aralık 2026",
+      "is_upcoming": false,
+      "application_end_date": "2026-12-31",
+      "sort_timestamp": "2026-12-17T13:06:07.706348",
+      "end_date_str": "31 Aralık 2026",
+      "is_cancellation": false,
+      "status": "BAŞVURUYA AÇIK",
+      "education_level": "Resmi Kılavuzda Belirtilmiştir",
+      "kpss_requirement": "Resmi İlanda Belirtilmiştir",
+      "city": "Samsun",
+      "source_name": "ilan.gov.tr (BİK)",
+      "has_pdf": false,
+      "pdf_url": null,
+      "pdf_verified": true,
+      "pdf_summary": "Samsun Üniversitesi Rektörlüğü tarafından 2 adet Araştırma Görevlisi kadrosu ilan edilmiştir. Başvuru tarihleri 17.12.2026 ile 31.12.2026 arasında olup, ALES en az 70 ve YDS en az 50 puan şartı aranmaktadır.",
+      "positions_count": 2,
+      "source_url": "https://www.ilan.gov.tr/ilan/2329463/kamu-akademik-personel-akademik-personel-alimlari-samsun-universitesi-ogretim-elemani-alim-ilani",
+      "is_featured": false,
+      "req_v2": {
+        "track": "AKADEMIK_YOK",
+        "institution_sector": "devlet",
+        "confidence": "high",
+        "is_non_recruitment": false,
+        "is_tus_dus": false,
+        "is_pilot": false,
+        "requires_military_completed": false,
+        "employment_regime": "AKADEMIK",
+        "application_channel": "kurum_web",
+        "special_conditions": [],
+        "market_role_key": null,
+        "education_allowed": [
+          "lisans"
+        ],
+        "score_by_edu": {
+          "lisans": {
+            "score_type": "ALES_YOK",
+            "min_baraj": null
+          }
+        },
+        "dept_by_edu": {
+          "lisans": [
+            "4503"
+          ]
+        },
+        "certs_required": [],
+        "yds": {
+          "required": true,
+          "min_level": "E",
+          "min_score": 50
+        },
+        "age_rule": {
+          "max_age": null,
+          "min_age": null,
+          "basis": "jan1"
+        },
+        "gender": null,
+        "is_4b": false,
+        "has_interview": false,
+        "cities": [
+          "samsun"
+        ],
+        "is_nationwide": false,
+        "pdf_verified": true,
+        "pdf_summary": "Samsun Üniversitesi Rektörlüğü tarafından 2 adet Araştırma Görevlisi kadrosu ilan edilmiştir. Başvuru tarihleri 17.12.2026 ile 31.12.2026 arasında olup, ALES en az 70 ve YDS en az 50 puan şartı aranmaktadır.",
+        "positions": [
+          {
+            "sira": 1,
+            "unvan": "Araştırma Görevlisi",
+            "adet": 1,
+            "education_level": "lisans",
+            "accepts_any_department": false,
+            "departments": [
+              "Mimarlık"
+            ],
+            "osym_codes": [
+              "4503"
+            ],
+            "score_type": "OZEL",
+            "min_kpss": null,
+            "cert_codes": [],
+            "cert_notes": [
+              "Mimarlık alanında yüksek lisans yapıyor olmak"
+            ],
+            "yds_min_score": 50,
+            "max_age": null,
+            "gender": null,
+            "special_notes": [
+              "ALES en az 70 puan",
+              "Yükseköğretim Kurulu tarafından kabul edilen merkezi yabancı dil sınavından en az 50 puan",
+              "Lisans mezunu olmak"
+            ]
+          },
+          {
+            "sira": 2,
+            "unvan": "Araştırma Görevlisi",
+            "adet": 1,
+            "education_level": "lisans",
+            "accepts_any_department": false,
+            "departments": [
+              "Mimarlık"
+            ],
+            "osym_codes": [
+              "4503"
+            ],
+            "score_type": "OZEL",
+            "min_kpss": null,
+            "cert_codes": [],
+            "cert_notes": [
+              "Mimarlık alanında yüksek lisans yapıyor olmak"
+            ],
+            "yds_min_score": 50,
+            "max_age": null,
+            "gender": null,
+            "special_notes": [
+              "ALES en az 70 puan",
+              "Yükseköğretim Kurulu tarafından kabul edilen merkezi yabancı dil sınavından en az 50 puan",
+              "Lisans mezunu olmak"
+            ]
+          }
+        ]
+      },
+      "inferred_education": [
+        "lisans"
+      ],
+      "inferred_score_type": "ALES_YOK",
+      "inferred_min_kpss": null,
+      "inferred_dept_codes": [
+        "4503"
+      ],
+      "inferred_cert_codes": [],
+      "inferred_max_age": null,
+      "inferred_is_kpss_free": true,
+      "inferred_is_4b": false
+    },
     {
       "id": 2065,
       "institution": "KUZEY ANADOLU KALKINMA AJANSI",
@@ -12053,8 +13459,7 @@
       ],
       "inferred_max_age": 30,
       "inferred_is_kpss_free": false,
-      "inferred_is_4b": false,
-      "detail_url": "/ilan/nigde-ili-bozkoy-belediye-baskanligi-zabita-memuru-1938/"
+      "inferred_is_4b": false
     },
     {
       "id": 1937,
@@ -12191,8 +13596,7 @@
       ],
       "inferred_max_age": null,
       "inferred_is_kpss_free": false,
-      "inferred_is_4b": true,
-      "detail_url": "/ilan/karabuk-ili-safranbolu-belediye-baskanligi-sehir-plancisi-1937/"
+      "inferred_is_4b": true
     },
     {
       "id": 1930,
@@ -13965,8 +15369,7 @@
       "inferred_cert_codes": [],
       "inferred_max_age": null,
       "inferred_is_kpss_free": false,
-      "inferred_is_4b": true,
-      "detail_url": "/ilan/ankara-kalkinma-ajansi-personel-alimi-1909/"
+      "inferred_is_4b": true
     },
     {
       "id": 1908,
@@ -27763,100 +29166,6 @@
       "inferred_is_4b": false
     },
     {
-      "id": 1734,
-      "institution": "ÖSYM Başkanlığı",
-      "title": "2026-TUS 2. Dönem Ek Yerleştirme Tercih İşlemleri: Tercih Yapan/Tercih Yapmak İsteyen Adayların Dikkatine",
-      "position": "Merkezi Yerleştirme / Tercih Kılavuzu",
-      "total_positions": 1,
-      "is_exact_quota": false,
-      "quota_display": "Resmi Kılavuzda",
-      "category": "Akademik Kadrolar",
-      "category_slug": "akademik",
-      "category_icon": "🎓",
-      "date_interval": "Son Başvuru: 09 Aralık 2026",
-      "pub_date_group": "9 Aralık",
-      "sort_key": 20261209,
-      "created_at": "2026-11-27T22:55:42.038282",
-      "created_date_str": "27 Kasım 2026",
-      "application_start_date": "",
-      "start_date_str": "",
-      "is_upcoming": false,
-      "application_end_date": "2026-12-09",
-      "sort_timestamp": "2026-11-27T22:55:42.038282",
-      "end_date_str": "09 Aralık 2026",
-      "is_cancellation": false,
-      "status": "SÜRESİ DOLDU",
-      "education_level": "Resmi Kılavuzda Belirtilmiştir",
-      "kpss_requirement": "Resmi İlanda Belirtilmiştir",
-      "city": "Türkiye Geneli / İlanda Belirtilen İller",
-      "source_name": "ÖSYM Merkezi Atama",
-      "has_pdf": false,
-      "pdf_url": null,
-      "pdf_verified": false,
-      "pdf_summary": "",
-      "positions_count": 0,
-      "source_url": "https://www.osym.gov.tr/2026-tus-2-donem-ek-yerlestirme-tercih-islemleri-tercih-yapantercih-yapmak-isteyen-adaylarin-dikkatine",
-      "is_featured": false,
-      "req_v2": {
-        "track": "AKADEMIK_YOK",
-        "institution_sector": "devlet",
-        "confidence": "high",
-        "is_non_recruitment": false,
-        "is_tus_dus": true,
-        "is_pilot": false,
-        "requires_military_completed": false,
-        "employment_regime": "AKADEMIK",
-        "application_channel": "osym_ais",
-        "special_conditions": [],
-        "market_role_key": null,
-        "education_allowed": [
-          "lisans"
-        ],
-        "score_by_edu": {
-          "lisans": {
-            "score_type": "TUS_DUS",
-            "min_baraj": null
-          }
-        },
-        "dept_by_edu": {
-          "lisans": [
-            "4729"
-          ]
-        },
-        "certs_required": [],
-        "yds": {
-          "required": false,
-          "min_level": null,
-          "min_score": null
-        },
-        "age_rule": {
-          "max_age": null,
-          "min_age": null,
-          "basis": "jan1"
-        },
-        "gender": null,
-        "is_4b": false,
-        "has_interview": false,
-        "cities": [],
-        "is_nationwide": true,
-        "pdf_verified": false,
-        "pdf_summary": "",
-        "positions": []
-      },
-      "inferred_education": [
-        "lisans"
-      ],
-      "inferred_score_type": "TUS_DUS",
-      "inferred_min_kpss": null,
-      "inferred_dept_codes": [
-        "4729"
-      ],
-      "inferred_cert_codes": [],
-      "inferred_max_age": null,
-      "inferred_is_kpss_free": true,
-      "inferred_is_4b": false
-    },
-    {
       "id": 1732,
       "institution": "Çevre, Şehircilik ve İklim Değişikliği Bakanlığı",
       "title": "Çevre ve Şehircilik Uzman Yardımcılığı Atama İşlemleri...",
@@ -28177,6 +29486,254 @@
         "6519"
       ],
       "inferred_max_age": null,
+      "inferred_is_kpss_free": false,
+      "inferred_is_4b": true
+    },
+    {
+      "id": 1719,
+      "institution": "GELİR İDARESİ BAŞKANLIĞI",
+      "title": "GELİR İDARESİ BAŞKANLIĞI - SÖZLEŞMELİ TEKNİKER GİRİŞ SINAVI",
+      "position": "SÖZLEŞMELİ TEKNİKER GİRİŞ SINAVI",
+      "total_positions": 1,
+      "is_exact_quota": false,
+      "quota_display": "Resmi Kılavuzda",
+      "category": "Sözleşmeli Personel",
+      "category_slug": "sozlesmeli",
+      "category_icon": "📑",
+      "date_interval": "Son Başvuru: 17 Aralık 2026",
+      "pub_date_group": "17 Aralık",
+      "sort_key": 20261217,
+      "created_at": "2026-11-27T22:55:25.157612",
+      "created_date_str": "27 Kasım 2026",
+      "application_start_date": "",
+      "start_date_str": "",
+      "is_upcoming": false,
+      "application_end_date": "2026-12-17",
+      "sort_timestamp": "2026-11-27T22:55:25.157612",
+      "end_date_str": "17 Aralık 2026",
+      "is_cancellation": false,
+      "status": "BAŞVURUYA AÇIK",
+      "education_level": "Resmi Kılavuzda Belirtilmiştir",
+      "kpss_requirement": "Resmi İlanda Belirtilmiştir",
+      "city": "Türkiye Geneli / İlanda Belirtilen İller",
+      "source_name": "Kariyer Kapısı (CBİKO)",
+      "has_pdf": false,
+      "pdf_url": null,
+      "pdf_verified": true,
+      "pdf_summary": "Gelir İdaresi Başkanlığı tarafından sözleşmeli Tekniker pozisyonu için toplam 23 personel alınacaktır. Başvuru şartları arasında KPSS P93 puan türünden en az 70 puan ve 35 yaş sınırı bulunmaktadır.",
+      "positions_count": 5,
+      "source_url": "https://kariyerkapisi.gov.tr/IlanDetay?i=fbe6dbe7-e178-4680-8509-e91d11d9e505",
+      "is_featured": true,
+      "req_v2": {
+        "track": "KPSS_B_4B",
+        "institution_sector": "devlet",
+        "confidence": "high",
+        "is_non_recruitment": false,
+        "is_tus_dus": false,
+        "is_pilot": false,
+        "requires_military_completed": false,
+        "employment_regime": "4B_SOZLESMELI",
+        "application_channel": "kariyer_kapisi",
+        "special_conditions": [
+          "mulakat"
+        ],
+        "market_role_key": "KPSS_B_MERKEZI_BRANS",
+        "education_allowed": [
+          "onlisans"
+        ],
+        "score_by_edu": {
+          "onlisans": {
+            "score_type": "P93",
+            "min_score": 70,
+            "is_kpss_free": false
+          }
+        },
+        "dept_by_edu": {
+          "onlisans": [
+            "3293",
+            "3303",
+            "3331",
+            "3319",
+            "3249"
+          ]
+        },
+        "certs_required": [],
+        "yds": {
+          "required": false,
+          "min_level": null,
+          "min_score": null
+        },
+        "age_rule": {
+          "max_age": 35,
+          "min_age": null,
+          "basis": "jan1"
+        },
+        "gender": null,
+        "is_4b": true,
+        "has_interview": true,
+        "cities": [],
+        "is_nationwide": true,
+        "pdf_verified": true,
+        "pdf_summary": "Gelir İdaresi Başkanlığı tarafından sözleşmeli Tekniker pozisyonu için toplam 23 personel alınacaktır. Başvuru şartları arasında KPSS P93 puan türünden en az 70 puan ve 35 yaş sınırı bulunmaktadır.",
+        "positions": [
+          {
+            "sira": 1,
+            "unvan": "Sözleşmeli Tekniker (Elektrik)",
+            "adet": 1,
+            "education_level": "onlisans",
+            "accepts_any_department": false,
+            "departments": [
+              "Elektrik",
+              "Elektrik-Elektronik Teknolojisi",
+              "Endüstriyel Otomasyon Teknolojileri",
+              "Endüstriyel Elektronik"
+            ],
+            "osym_codes": [
+              "3293",
+              "3303"
+            ],
+            "score_type": "P93",
+            "min_kpss": 70,
+            "cert_codes": [],
+            "cert_notes": [],
+            "yds_min_score": null,
+            "max_age": 35,
+            "gender": null,
+            "special_notes": [
+              "Sözlü sınav tek aşamalıdır",
+              "Sözlü sınavda en az 70 puan alınması gerekmektedir",
+              "T.C. kimlik numarası ve fotoğrafı bulunan belge zorunludur"
+            ]
+          },
+          {
+            "sira": 2,
+            "unvan": "Sözleşmeli Tekniker (İnşaat)",
+            "adet": 1,
+            "education_level": "onlisans",
+            "accepts_any_department": false,
+            "departments": [
+              "İnşaat",
+              "İnşaat Teknikerliği",
+              "İnşaat Teknolojisi"
+            ],
+            "osym_codes": [
+              "3331"
+            ],
+            "score_type": "P93",
+            "min_kpss": 70,
+            "cert_codes": [],
+            "cert_notes": [],
+            "yds_min_score": null,
+            "max_age": 35,
+            "gender": null,
+            "special_notes": [
+              "Sözlü sınav tek aşamalıdır",
+              "Sözlü sınavda en az 70 puan alınması gerekmektedir",
+              "T.C. kimlik numarası ve fotoğrafı bulunan belge zorunludur"
+            ]
+          },
+          {
+            "sira": 3,
+            "unvan": "Sözleşmeli Tekniker (İklimlendirme)",
+            "adet": 1,
+            "education_level": "onlisans",
+            "accepts_any_department": false,
+            "departments": [
+              "İklimlendirme-Soğutma",
+              "Soğutma Tesisatçılığı",
+              "Soğutma Tesisatı",
+              "Soğutma ve Havalandırma",
+              "İklimlendirme Teknolojisi",
+              "İklimlendirme ve Soğutma Teknolojisi"
+            ],
+            "osym_codes": [
+              "3319"
+            ],
+            "score_type": "P93",
+            "min_kpss": 70,
+            "cert_codes": [],
+            "cert_notes": [],
+            "yds_min_score": null,
+            "max_age": 35,
+            "gender": null,
+            "special_notes": [
+              "Sözlü sınav tek aşamalıdır",
+              "Sözlü sınavda en az 70 puan alınması gerekmektedir",
+              "T.C. kimlik numarası ve fotoğrafı bulunan belge zorunludur"
+            ]
+          },
+          {
+            "sira": 4,
+            "unvan": "Sözleşmeli Tekniker (Tesisat)",
+            "adet": 1,
+            "education_level": "onlisans",
+            "accepts_any_department": false,
+            "departments": [
+              "Doğalgaz, Isıtma ve Sıhhi Tesisat Teknolojisi",
+              "Sıhhi Tesisat",
+              "Sıhhi Tesisat ve Doğalgaz",
+              "Doğalgaz ve Isıtma",
+              "Tesisat Teknolojisi",
+              "Yapı Tesisat Teknolojisi"
+            ],
+            "osym_codes": [],
+            "score_type": "P93",
+            "min_kpss": 70,
+            "cert_codes": [],
+            "cert_notes": [],
+            "yds_min_score": null,
+            "max_age": 35,
+            "gender": null,
+            "special_notes": [
+              "Sözlü sınav tek aşamalıdır",
+              "Sözlü sınavda en az 70 puan alınması gerekmektedir",
+              "T.C. kimlik numarası ve fotoğrafı bulunan belge zorunludur"
+            ]
+          },
+          {
+            "sira": 5,
+            "unvan": "Sözleşmeli Tekniker (Bilgisayar)",
+            "adet": 1,
+            "education_level": "onlisans",
+            "accepts_any_department": false,
+            "departments": [
+              "Bilgisayar Programcılığı",
+              "Bilgisayar Teknolojisi",
+              "Bilgisayar Destekli Tasarım ve Animasyon",
+              "Bilgisayar Operatörlüğü"
+            ],
+            "osym_codes": [
+              "3249"
+            ],
+            "score_type": "P93",
+            "min_kpss": 70,
+            "cert_codes": [],
+            "cert_notes": [],
+            "yds_min_score": null,
+            "max_age": 35,
+            "gender": null,
+            "special_notes": [
+              "Sözlü sınav tek aşamalıdır",
+              "Sözlü sınavda en az 70 puan alınması gerekmektedir",
+              "T.C. kimlik numarası ve fotoğrafı bulunan belge zorunludur"
+            ]
+          }
+        ]
+      },
+      "inferred_education": [
+        "onlisans"
+      ],
+      "inferred_score_type": "P93",
+      "inferred_min_kpss": 70,
+      "inferred_dept_codes": [
+        "3293",
+        "3303",
+        "3331",
+        "3319",
+        "3249"
+      ],
+      "inferred_cert_codes": [],
+      "inferred_max_age": 35,
       "inferred_is_kpss_free": false,
       "inferred_is_4b": true
     },
@@ -29321,106 +30878,6 @@
         "4473",
         "4581",
         "4717"
-      ],
-      "inferred_cert_codes": [],
-      "inferred_max_age": null,
-      "inferred_is_kpss_free": true,
-      "inferred_is_4b": false
-    },
-    {
-      "id": 1676,
-      "institution": "MANİSA CELAL BAYAR ÜNİVERSİTESİ",
-      "title": "MANİSA CELAL BAYAR ÜNİVERSİTESİ - 22 ÖĞRETİM ELEMANI ALACAK",
-      "position": "ÖĞRETİM ELEMANI",
-      "total_positions": 22,
-      "is_exact_quota": true,
-      "quota_display": "22 Kişi",
-      "category": "Akademik Kadrolar",
-      "category_slug": "akademik",
-      "category_icon": "🎓",
-      "date_interval": "25 Kasım - 9 Aralık",
-      "pub_date_group": "25 Kasım",
-      "sort_key": 20261125,
-      "created_at": "2026-11-27T22:54:52.857408",
-      "created_date_str": "27 Kasım 2026",
-      "application_start_date": "2026-11-25",
-      "start_date_str": "25 Kasım 2026",
-      "is_upcoming": false,
-      "application_end_date": "2026-12-09",
-      "sort_timestamp": "2026-11-27T22:54:52.857408",
-      "end_date_str": "09 Aralık 2026",
-      "is_cancellation": false,
-      "status": "SÜRESİ DOLDU",
-      "education_level": "Resmi Kılavuzda Belirtilmiştir",
-      "kpss_requirement": "Resmi İlanda Belirtilmiştir",
-      "city": "Manisa",
-      "source_name": "SBB Kamu İlan",
-      "has_pdf": true,
-      "pdf_url": "documents/sbb_1676.pdf",
-      "pdf_verified": false,
-      "pdf_summary": "",
-      "positions_count": 0,
-      "source_url": "https://kamuilan.sbb.gov.tr/",
-      "is_featured": true,
-      "req_v2": {
-        "track": "AKADEMIK_YOK",
-        "institution_sector": "devlet",
-        "confidence": "high",
-        "is_non_recruitment": false,
-        "is_tus_dus": false,
-        "is_pilot": false,
-        "requires_military_completed": false,
-        "employment_regime": "AKADEMIK",
-        "application_channel": "kurum_web",
-        "special_conditions": [],
-        "market_role_key": null,
-        "education_allowed": [
-          "lisans"
-        ],
-        "score_by_edu": {
-          "lisans": {
-            "score_type": "ALES_YOK",
-            "min_baraj": null
-          }
-        },
-        "dept_by_edu": {
-          "lisans": [
-            "4639",
-            "4661",
-            "4729"
-          ]
-        },
-        "certs_required": [],
-        "yds": {
-          "required": false,
-          "min_level": null,
-          "min_score": null
-        },
-        "age_rule": {
-          "max_age": null,
-          "min_age": null,
-          "basis": "jan1"
-        },
-        "gender": null,
-        "is_4b": false,
-        "has_interview": false,
-        "cities": [
-          "manisa"
-        ],
-        "is_nationwide": false,
-        "pdf_verified": false,
-        "pdf_summary": "",
-        "positions": []
-      },
-      "inferred_education": [
-        "lisans"
-      ],
-      "inferred_score_type": "ALES_YOK",
-      "inferred_min_kpss": null,
-      "inferred_dept_codes": [
-        "4639",
-        "4661",
-        "4729"
       ],
       "inferred_cert_codes": [],
       "inferred_max_age": null,
@@ -32423,263 +33880,6 @@
       "inferred_max_age": null,
       "inferred_is_kpss_free": false,
       "inferred_is_4b": false
-    },
-    {
-      "id": 1652,
-      "institution": "GELİR İDARESİ BAŞKANLIĞI",
-      "title": "GELİR İDARESİ BAŞKANLIĞI - 23 SÖZLEŞMELİ TEKNİKER ALACAK",
-      "position": "SÖZLEŞMELİ TEKNİKER",
-      "total_positions": 23,
-      "is_exact_quota": true,
-      "quota_display": "23 Kişi",
-      "category": "Sözleşmeli Personel",
-      "category_slug": "sozlesmeli",
-      "category_icon": "📑",
-      "date_interval": "2 Aralık - 9 Aralık",
-      "pub_date_group": "2 Aralık",
-      "sort_key": 20261202,
-      "created_at": "2026-11-27T22:54:36.739414",
-      "created_date_str": "27 Kasım 2026",
-      "application_start_date": "2026-12-02",
-      "start_date_str": "02 Aralık 2026",
-      "is_upcoming": false,
-      "application_end_date": "2026-12-09",
-      "sort_timestamp": "2026-11-27T22:54:36.739414",
-      "end_date_str": "09 Aralık 2026",
-      "is_cancellation": false,
-      "status": "SÜRESİ DOLDU",
-      "education_level": "Resmi Kılavuzda Belirtilmiştir",
-      "kpss_requirement": "Resmi İlanda Belirtilmiştir",
-      "city": "Türkiye Geneli / İlanda Belirtilen İller",
-      "source_name": "SBB Kamu İlan",
-      "has_pdf": true,
-      "pdf_url": "documents/sbb_1652.pdf",
-      "pdf_verified": true,
-      "pdf_summary": "Gelir İdaresi Başkanlığı tarafından toplam 23 sözleşmeli Tekniker pozisyonu için ilan yapılmıştır. Başvuru şartları arasında KPSS P93 puan türünden en az 70 puan ve 35 yaş sınırı bulunmaktadır.",
-      "positions_count": 5,
-      "source_url": "https://kamuilan.sbb.gov.tr/",
-      "is_featured": true,
-      "req_v2": {
-        "track": "KPSS_B_4B",
-        "institution_sector": "devlet",
-        "confidence": "high",
-        "is_non_recruitment": false,
-        "is_tus_dus": false,
-        "is_pilot": false,
-        "requires_military_completed": false,
-        "employment_regime": "4B_SOZLESMELI",
-        "application_channel": "kariyer_kapisi",
-        "special_conditions": [
-          "mulakat"
-        ],
-        "market_role_key": "KPSS_B_MERKEZI_BRANS",
-        "education_allowed": [
-          "onlisans"
-        ],
-        "score_by_edu": {
-          "onlisans": {
-            "score_type": "P93",
-            "min_score": 70,
-            "is_kpss_free": false
-          }
-        },
-        "dept_by_edu": {
-          "onlisans": [
-            "3293",
-            "3303",
-            "3331",
-            "3319",
-            "3249"
-          ]
-        },
-        "certs_required": [
-          {
-            "code": "6519",
-            "optional_by_transcript": false,
-            "exempt_dept_codes": []
-          }
-        ],
-        "yds": {
-          "required": false,
-          "min_level": null,
-          "min_score": null
-        },
-        "age_rule": {
-          "max_age": 35,
-          "min_age": null,
-          "basis": "jan1"
-        },
-        "gender": null,
-        "is_4b": true,
-        "has_interview": true,
-        "cities": [],
-        "is_nationwide": true,
-        "pdf_verified": true,
-        "pdf_summary": "Gelir İdaresi Başkanlığı tarafından toplam 23 sözleşmeli Tekniker pozisyonu için ilan yapılmıştır. Başvuru şartları arasında KPSS P93 puan türünden en az 70 puan ve 35 yaş sınırı bulunmaktadır.",
-        "positions": [
-          {
-            "sira": 1,
-            "unvan": "Tekniker (Elektrik)",
-            "adet": 4,
-            "education_level": "onlisans",
-            "accepts_any_department": false,
-            "departments": [
-              "Elektrik",
-              "Elektrik-Elektronik Teknolojisi",
-              "Endüstriyel Otomasyon Teknolojileri",
-              "Endüstriyel Elektronik"
-            ],
-            "osym_codes": [
-              "3293",
-              "3303"
-            ],
-            "score_type": "P93",
-            "min_kpss": 70,
-            "cert_codes": [],
-            "cert_notes": [],
-            "yds_min_score": null,
-            "max_age": 35,
-            "gender": null,
-            "special_notes": [
-              "Sözlü sınav tek aşamalıdır",
-              "Sözlü sınavda en az 70 puan alınması gerekmektedir",
-              "T.C. kimlik numarası ve fotoğrafı bulunan belge zorunludur"
-            ]
-          },
-          {
-            "sira": 2,
-            "unvan": "Tekniker (İnşaat)",
-            "adet": 4,
-            "education_level": "onlisans",
-            "accepts_any_department": false,
-            "departments": [
-              "İnşaat",
-              "İnşaat Teknikerliği",
-              "İnşaat Teknolojisi"
-            ],
-            "osym_codes": [
-              "3331"
-            ],
-            "score_type": "P93",
-            "min_kpss": 70,
-            "cert_codes": [],
-            "cert_notes": [],
-            "yds_min_score": null,
-            "max_age": 35,
-            "gender": null,
-            "special_notes": [
-              "Sözlü sınav tek aşamalıdır",
-              "Sözlü sınavda en az 70 puan alınması gerekmektedir",
-              "T.C. kimlik numarası ve fotoğrafı bulunan belge zorunludur"
-            ]
-          },
-          {
-            "sira": 3,
-            "unvan": "Tekniker (İklimlendirme)",
-            "adet": 4,
-            "education_level": "onlisans",
-            "accepts_any_department": false,
-            "departments": [
-              "İklimlendirme-Soğutma",
-              "Soğutma Tesisatçılığı",
-              "Soğutma Tesisatı",
-              "Soğutma ve Havalandırma",
-              "İklimlendirme Teknolojisi",
-              "İklimlendirme ve Soğutma Teknolojisi"
-            ],
-            "osym_codes": [
-              "3319"
-            ],
-            "score_type": "P93",
-            "min_kpss": 70,
-            "cert_codes": [],
-            "cert_notes": [],
-            "yds_min_score": null,
-            "max_age": 35,
-            "gender": null,
-            "special_notes": [
-              "Sözlü sınav tek aşamalıdır",
-              "Sözlü sınavda en az 70 puan alınması gerekmektedir",
-              "T.C. kimlik numarası ve fotoğrafı bulunan belge zorunludur"
-            ]
-          },
-          {
-            "sira": 4,
-            "unvan": "Tekniker (Tesisat)",
-            "adet": 4,
-            "education_level": "onlisans",
-            "accepts_any_department": false,
-            "departments": [
-              "Doğalgaz",
-              "Isıtma ve Sıhhi Tesisat Teknolojisi",
-              "Sıhhi Tesisat",
-              "Sıhhi Tesisat ve Doğalgaz",
-              "Doğalgaz ve Isıtma",
-              "Tesisat Teknolojisi",
-              "Yapı Tesisat Teknolojisi"
-            ],
-            "osym_codes": [],
-            "score_type": "P93",
-            "min_kpss": 70,
-            "cert_codes": [],
-            "cert_notes": [],
-            "yds_min_score": null,
-            "max_age": 35,
-            "gender": null,
-            "special_notes": [
-              "Sözlü sınav tek aşamalıdır",
-              "Sözlü sınavda en az 70 puan alınması gerekmektedir",
-              "T.C. kimlik numarası ve fotoğrafı bulunan belge zorunludur"
-            ]
-          },
-          {
-            "sira": 5,
-            "unvan": "Tekniker (Bilgisayar)",
-            "adet": 7,
-            "education_level": "onlisans",
-            "accepts_any_department": false,
-            "departments": [
-              "Bilgisayar Programcılığı",
-              "Bilgisayar Teknolojisi",
-              "Bilgisayar Destekli Tasarım ve Animasyon",
-              "Bilgisayar Operatörlüğü"
-            ],
-            "osym_codes": [
-              "3249"
-            ],
-            "score_type": "P93",
-            "min_kpss": 70,
-            "cert_codes": [],
-            "cert_notes": [],
-            "yds_min_score": null,
-            "max_age": 35,
-            "gender": null,
-            "special_notes": [
-              "Sözlü sınav tek aşamalıdır",
-              "Sözlü sınavda en az 70 puan alınması gerekmektedir",
-              "T.C. kimlik numarası ve fotoğrafı bulunan belge zorunludur"
-            ]
-          }
-        ]
-      },
-      "inferred_education": [
-        "onlisans"
-      ],
-      "inferred_score_type": "P93",
-      "inferred_min_kpss": 70,
-      "inferred_dept_codes": [
-        "3293",
-        "3303",
-        "3331",
-        "3319",
-        "3249"
-      ],
-      "inferred_cert_codes": [
-        "6519"
-      ],
-      "inferred_max_age": 35,
-      "inferred_is_kpss_free": false,
-      "inferred_is_4b": true
     },
     {
       "id": 1647,
@@ -36611,158 +37811,6 @@
       "inferred_max_age": 30,
       "inferred_is_kpss_free": false,
       "inferred_is_4b": false
-    },
-    {
-      "id": 1188,
-      "institution": "ELAZIĞ İL ÖZEL İDARESİ",
-      "title": "ELAZIĞ İL ÖZEL İDARESİ 3 SÖZLEŞMELİ PERSONEL ALACAK",
-      "position": "ELAZIĞ İL ÖZEL İDARESİ 3 SÖZLEŞMELİ PERSONEL",
-      "total_positions": 3,
-      "is_exact_quota": true,
-      "quota_display": "3 Kişi",
-      "category": "Sözleşmeli Personel",
-      "category_slug": "sozlesmeli",
-      "category_icon": "📑",
-      "date_interval": "30 Kasım - 9 Aralık",
-      "pub_date_group": "30 Kasım",
-      "sort_key": 20261130,
-      "created_at": "2026-10-30T09:52:22.890078",
-      "created_date_str": "30 Ekim 2026",
-      "application_start_date": "2026-11-30",
-      "start_date_str": "30 Kasım 2026",
-      "is_upcoming": false,
-      "application_end_date": "2026-12-09",
-      "sort_timestamp": "2026-10-30T09:52:22.890078",
-      "end_date_str": "09 Aralık 2026",
-      "is_cancellation": false,
-      "status": "SÜRESİ DOLDU",
-      "education_level": "İlgili bölüm mezuniyeti",
-      "kpss_requirement": "Resmi ilanda belirtilen şartlar",
-      "city": "Elazığ",
-      "source_name": "SBB Kamu İlan",
-      "has_pdf": true,
-      "pdf_url": "documents/sbb_1188.pdf",
-      "pdf_verified": true,
-      "pdf_summary": "Elazığ İl Özel İdaresi tarafından 2 sözleşmeli personel (1 Psikolog, 1 Sosyal Çalışmacı) alınacaktır. KPSS P3 taban puanı 60, sözlü sınav 25/12/2026 tarihinde ilan edilecektir.",
-      "positions_count": 2,
-      "source_url": "https://kamuilan.sbb.gov.tr/",
-      "is_featured": false,
-      "req_v2": {
-        "track": "KPSS_B_4B",
-        "institution_sector": "devlet",
-        "confidence": "high",
-        "is_non_recruitment": false,
-        "is_tus_dus": false,
-        "is_pilot": false,
-        "requires_military_completed": false,
-        "employment_regime": "4B_SOZLESMELI",
-        "application_channel": "kurum_web",
-        "special_conditions": [
-          "mulakat"
-        ],
-        "market_role_key": "KPSS_B_MERKEZI_BRANS",
-        "education_allowed": [
-          "lisans"
-        ],
-        "score_by_edu": {
-          "lisans": {
-            "score_type": "P3",
-            "min_score": 60,
-            "is_kpss_free": false
-          }
-        },
-        "dept_by_edu": {
-          "lisans": [
-            "4133",
-            "4177"
-          ]
-        },
-        "certs_required": [],
-        "yds": {
-          "required": false,
-          "min_level": null,
-          "min_score": null
-        },
-        "age_rule": {
-          "max_age": null,
-          "min_age": null,
-          "basis": "jan1"
-        },
-        "gender": null,
-        "is_4b": true,
-        "has_interview": true,
-        "cities": [
-          "elazig"
-        ],
-        "is_nationwide": false,
-        "pdf_verified": true,
-        "pdf_summary": "Elazığ İl Özel İdaresi tarafından 2 sözleşmeli personel (1 Psikolog, 1 Sosyal Çalışmacı) alınacaktır. KPSS P3 taban puanı 60, sözlü sınav 25/12/2026 tarihinde ilan edilecektir.",
-        "positions": [
-          {
-            "sira": 1,
-            "unvan": "Psikolog",
-            "adet": 2,
-            "education_level": "lisans",
-            "accepts_any_department": false,
-            "departments": [
-              "Psikoloji"
-            ],
-            "osym_codes": [
-              "4133"
-            ],
-            "score_type": "P3",
-            "min_kpss": 60,
-            "cert_codes": [],
-            "cert_notes": [],
-            "yds_min_score": null,
-            "max_age": null,
-            "gender": null,
-            "special_notes": [
-              "Sözlü sınav",
-              "KPSS puanı ile sözlü sınav puanının aritmetik ortalaması alınacaktır",
-              "Sözlü sınavda başarılı olmak için en az 60 puan alınması gerekmektedir"
-            ]
-          },
-          {
-            "sira": 2,
-            "unvan": "Sosyal Çalışmacı",
-            "adet": 1,
-            "education_level": "lisans",
-            "accepts_any_department": false,
-            "departments": [
-              "Sosyal Hizmetler"
-            ],
-            "osym_codes": [
-              "4177"
-            ],
-            "score_type": "P3",
-            "min_kpss": 60,
-            "cert_codes": [],
-            "cert_notes": [],
-            "yds_min_score": null,
-            "max_age": null,
-            "gender": null,
-            "special_notes": [
-              "Sözlü sınav",
-              "KPSS puanı ile sözlü sınav puanının aritmetik ortalaması alınacaktır",
-              "Sözlü sınavda başarılı olmak için en az 60 puan alınması gerekmektedir"
-            ]
-          }
-        ]
-      },
-      "inferred_education": [
-        "lisans"
-      ],
-      "inferred_score_type": "P3",
-      "inferred_min_kpss": 60,
-      "inferred_dept_codes": [
-        "4133",
-        "4177"
-      ],
-      "inferred_cert_codes": [],
-      "inferred_max_age": null,
-      "inferred_is_kpss_free": false,
-      "inferred_is_4b": true
     },
     {
       "id": 1187,
