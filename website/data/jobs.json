@@ -3,12 +3,12 @@
     "portal_name": "Kamu Personel Rehberi",
     "tagline": "Türkiye Cumhuriyeti Resmi Kamu Personel Alım İlanları Portalı",
     "domain": "kamupersonelrehberiniz.me",
-    "generated_at": "2026-12-18T13:07:02.128933+00:00",
+    "generated_at": "2026-12-18T20:53:18.271040+00:00",
     "total_active_jobs": 168,
     "total_listed_jobs": 239,
-    "total_quotas": 843,
-    "total_listed_quotas": 2231,
-    "active_visitors": 4457,
+    "total_quotas": 716,
+    "total_listed_quotas": 2104,
+    "active_visitors": 5414,
     "telegram_channel": "https://t.me/kamupersonelrehberi",
     "instagram_account": "https://instagram.com/kamupersonelrehberi",
     "categories": [
@@ -98,7 +98,7 @@
       },
       {
         "name": "28 Aralık",
-        "count": 15,
+        "count": 14,
         "sort_key": 20261228
       },
       {
@@ -138,7 +138,7 @@
       },
       {
         "name": "20 Aralık",
-        "count": 4,
+        "count": 5,
         "sort_key": 20261220
       },
       {
@@ -233,6 +233,128 @@
       }
     ],
     "featured_jobs": [
+      {
+        "id": 2120,
+        "institution": "TARIM VE ORMAN BAKANLIĞI",
+        "title": "TARIM VE ORMAN BAKANLIĞI - TARIM VE ORMAN BAKANLIĞI - 4/B SÖZLEŞMELİ GEMİ ADAMI ALIM İLANI",
+        "position": "TARIM VE ORMAN BAKANLIĞI - 4/B SÖZLEŞMELİ GEMİ ADAMI ALIM İLANI",
+        "total_positions": 1,
+        "is_exact_quota": false,
+        "quota_display": "Resmi Kılavuzda",
+        "category": "Sözleşmeli Personel",
+        "category_slug": "sozlesmeli",
+        "category_icon": "📑",
+        "date_interval": "20 Aralık 2026 - 04 Ocak 2027",
+        "pub_date_group": "20 Aralık",
+        "sort_key": 20261220,
+        "created_at": "2026-12-18T20:33:40.592581",
+        "created_date_str": "18 Aralık 2026",
+        "application_start_date": "2026-12-20",
+        "start_date_str": "20 Aralık 2026",
+        "is_upcoming": true,
+        "application_end_date": "2027-01-04",
+        "sort_timestamp": "2026-12-18T20:33:40.592581",
+        "end_date_str": "04 Ocak 2027",
+        "is_cancellation": false,
+        "status": "YAKINDA BAŞLIYOR",
+        "education_level": "Resmi Kılavuzda Belirtilmiştir",
+        "kpss_requirement": "Resmi İlanda Belirtilmiştir",
+        "city": "Türkiye Geneli / İlanda Belirtilen İller",
+        "source_name": "Kariyer Kapısı (CBİKO)",
+        "has_pdf": false,
+        "pdf_url": null,
+        "pdf_verified": true,
+        "pdf_summary": "Tarım ve Orman Bakanlığı'na 4/B sözleşmeli gemi adamı alımı yapılmaktadır.",
+        "positions_count": 1,
+        "source_url": "https://kariyerkapisi.gov.tr/IlanDetay?i=94601122-d801-4b92-903d-5af34ac94338",
+        "is_featured": true,
+        "req_v2": {
+          "track": "KPSS_B_4B",
+          "institution_sector": "devlet",
+          "confidence": "high",
+          "is_non_recruitment": false,
+          "is_tus_dus": false,
+          "is_pilot": false,
+          "requires_military_completed": false,
+          "employment_regime": "4B_SOZLESMELI",
+          "application_channel": "kariyer_kapisi",
+          "special_conditions": [],
+          "market_role_key": "KPSS_B_4B_BURO",
+          "education_allowed": [
+            "lisans",
+            "onlisans",
+            "ortaogretim"
+          ],
+          "score_by_edu": {
+            "lisans": {
+              "score_type": "P3",
+              "min_baraj": null
+            },
+            "onlisans": {
+              "score_type": "P93",
+              "min_baraj": null
+            },
+            "ortaogretim": {
+              "score_type": "P94",
+              "min_baraj": null
+            }
+          },
+          "dept_by_edu": {
+            "lisans": [],
+            "onlisans": [],
+            "ortaogretim": []
+          },
+          "certs_required": [],
+          "yds": {
+            "required": false,
+            "min_level": null,
+            "min_score": null
+          },
+          "age_rule": {
+            "max_age": null,
+            "min_age": null,
+            "basis": "jan1"
+          },
+          "gender": null,
+          "is_4b": true,
+          "has_interview": false,
+          "cities": [],
+          "is_nationwide": true,
+          "pdf_verified": true,
+          "pdf_summary": "Tarım ve Orman Bakanlığı'na 4/B sözleşmeli gemi adamı alımı yapılmaktadır.",
+          "positions": [
+            {
+              "sira": 1,
+              "unvan": "Sözleşmeli Gema Adamı",
+              "adet": 1,
+              "education_level": "karma",
+              "accepts_any_department": false,
+              "departments": [],
+              "osym_codes": [],
+              "score_type": "OZEL",
+              "min_kpss": null,
+              "cert_codes": [],
+              "cert_notes": [],
+              "yds_min_score": null,
+              "max_age": null,
+              "gender": null,
+              "special_notes": []
+            }
+          ]
+        },
+        "inferred_education": [
+          "lisans",
+          "onlisans",
+          "ortaogretim"
+        ],
+        "inferred_score_type": "P3",
+        "inferred_min_kpss": null,
+        "inferred_dept_codes": [],
+        "inferred_cert_codes": [],
+        "inferred_max_age": null,
+        "inferred_is_kpss_free": false,
+        "inferred_is_4b": true
+      },
       {
         "id": 2117,
         "institution": "HAZİNE VE MALİYE BAKANLIĞI",
@@ -872,117 +994,132 @@
         "inferred_max_age": 35,
         "inferred_is_kpss_free": false,
         "inferred_is_4b": false
-      },
-      {
-        "id": 2088,
-        "institution": "SAĞLIK BAKANLIĞI",
-        "title": "SAĞLIK BAKANLIĞI - SAĞLIK BİLGİ SİSTEMLERİ GENEL MÜDÜRLÜĞÜ SÖZLEŞMELİ BİLİŞİM PERSONELİ ALIM İLANI 2026/2027",
-        "position": "SAĞLIK BİLGİ SİSTEMLERİ GENEL MÜDÜRLÜĞÜ SÖZLEŞMELİ BİLİŞİM PERSONELİ ALIM İLANI 2026/2027",
-        "total_positions": 1,
-        "is_exact_quota": false,
-        "quota_display": "Resmi Kılavuzda",
-        "category": "Bilişim & Teknik Kadrolar",
-        "category_slug": "bilisim",
-        "category_icon": "💻",
-        "date_interval": "Son Başvuru: 01 Ocak 2027",
-        "pub_date_group": "1 Ocak",
-        "sort_key": 20270101,
-        "created_at": "2026-12-17T13:06:17.830062",
-        "created_date_str": "17 Aralık 2026",
-        "application_start_date": "2026-12-17",
-        "start_date_str": "17 Aralık 2026",
-        "is_upcoming": false,
-        "application_end_date": "2027-01-01",
-        "sort_timestamp": "2026-12-17T13:06:17.830062",
-        "end_date_str": "01 Ocak 2027",
-        "is_cancellation": false,
-        "status": "BAŞVURUYA AÇIK",
-        "education_level": "Resmi Kılavuzda Belirtilmiştir",
-        "kpss_requirement": "Resmi İlanda Belirtilmiştir",
-        "city": "Türkiye Geneli / İlanda Belirtilen İller",
-        "source_name": "Kariyer Kapısı (CBİKO)",
-        "has_pdf": false,
-        "pdf_url": null,
-        "pdf_verified": false,
-        "pdf_summary": "",
-        "positions_count": 0,
-        "source_url": "https://kariyerkapisi.gov.tr/IlanDetay?i=cf61ced7-43f8-45d4-ba72-ba73e2a2327e",
-        "is_featured": true,
-        "req_v2": {
-          "track": "BILISIM_375",
-          "institution_sector": "devlet",
-          "confidence": "high",
-          "is_non_recruitment": false,
-          "is_tus_dus": false,
-          "is_pilot": false,
-          "requires_military_completed": false,
-          "employment_regime": "375_BILISIM",
-          "application_channel": "kariyer_kapisi",
-          "special_conditions": [
-            "tecrube",
-            "mulakat"
-          ],
-          "market_role_key": "BILISIM_375",
-          "education_allowed": [
-            "lisans"
-          ],
-          "score_by_edu": {
-            "lisans": {
-              "score_type": "P3",
-              "min_baraj": 70.0
-            }
-          },
-          "dept_by_edu": {
-            "lisans": [
-              "4531",
-              "4502",
-              "4529",
-              "4409",
-              "4611",
-              "4689"
-            ]
-          },
-          "certs_required": [],
-          "yds": {
-            "required": false,
-            "min_level": null,
-            "min_score": null
-          },
-          "age_rule": {
-            "max_age": null,
-            "min_age": null,
-            "basis": "jan1"
-          },
-          "gender": null,
-          "is_4b": false,
-          "has_interview": true,
-          "cities": [],
-          "is_nationwide": true,
-          "pdf_verified": false,
-          "pdf_summary": "",
-          "positions": []
-        },
-        "inferred_education": [
-          "lisans"
-        ],
-        "inferred_score_type": "P3",
-        "inferred_min_kpss": 70.0,
-        "inferred_dept_codes": [
-          "4531",
-          "4502",
-          "4529",
-          "4409",
-          "4611",
-          "4689"
-        ],
-        "inferred_cert_codes": [],
-        "inferred_max_age": null,
-        "inferred_is_kpss_free": false,
-        "inferred_is_4b": false
       }
     ]
   },
   "jobs": [
+    {
+      "id": 2120,
+      "institution": "TARIM VE ORMAN BAKANLIĞI",
+      "title": "TARIM VE ORMAN BAKANLIĞI - TARIM VE ORMAN BAKANLIĞI - 4/B SÖZLEŞMELİ GEMİ ADAMI ALIM İLANI",
+      "position": "TARIM VE ORMAN BAKANLIĞI - 4/B SÖZLEŞMELİ GEMİ ADAMI ALIM İLANI",
+      "total_positions": 1,
+      "is_exact_quota": false,
+      "quota_display": "Resmi Kılavuzda",
+      "category": "Sözleşmeli Personel",
+      "category_slug": "sozlesmeli",
+      "category_icon": "📑",
+      "date_interval": "20 Aralık 2026 - 04 Ocak 2027",
+      "pub_date_group": "20 Aralık",
+      "sort_key": 20261220,
+      "created_at": "2026-12-18T20:33:40.592581",
+      "created_date_str": "18 Aralık 2026",
+      "application_start_date": "2026-12-20",
+      "start_date_str": "20 Aralık 2026",
+      "is_upcoming": true,
+      "application_end_date": "2027-01-04",
+      "sort_timestamp": "2026-12-18T20:33:40.592581",
+      "end_date_str": "04 Ocak 2027",
+      "is_cancellation": false,
+      "status": "YAKINDA BAŞLIYOR",
+      "education_level": "Resmi Kılavuzda Belirtilmiştir",
+      "kpss_requirement": "Resmi İlanda Belirtilmiştir",
+      "city": "Türkiye Geneli / İlanda Belirtilen İller",
+      "source_name": "Kariyer Kapısı (CBİKO)",
+      "has_pdf": false,
+      "pdf_url": null,
+      "pdf_verified": true,
+      "pdf_summary": "Tarım ve Orman Bakanlığı'na 4/B sözleşmeli gemi adamı alımı yapılmaktadır.",
+      "positions_count": 1,
+      "source_url": "https://kariyerkapisi.gov.tr/IlanDetay?i=94601122-d801-4b92-903d-5af34ac94338",
+      "is_featured": true,
+      "req_v2": {
+        "track": "KPSS_B_4B",
+        "institution_sector": "devlet",
+        "confidence": "high",
+        "is_non_recruitment": false,
+        "is_tus_dus": false,
+        "is_pilot": false,
+        "requires_military_completed": false,
+        "employment_regime": "4B_SOZLESMELI",
+        "application_channel": "kariyer_kapisi",
+        "special_conditions": [],
+        "market_role_key": "KPSS_B_4B_BURO",
+        "education_allowed": [
+          "lisans",
+          "onlisans",
+          "ortaogretim"
+        ],
+        "score_by_edu": {
+          "lisans": {
+            "score_type": "P3",
+            "min_baraj": null
+          },
+          "onlisans": {
+            "score_type": "P93",
+            "min_baraj": null
+          },
+          "ortaogretim": {
+            "score_type": "P94",
+            "min_baraj": null
+          }
+        },
+        "dept_by_edu": {
+          "lisans": [],
+          "onlisans": [],
+          "ortaogretim": []
+        },
+        "certs_required": [],
+        "yds": {
+          "required": false,
+          "min_level": null,
+          "min_score": null
+        },
+        "age_rule": {
+          "max_age": null,
+          "min_age": null,
+          "basis": "jan1"
+        },
+        "gender": null,
+        "is_4b": true,
+        "has_interview": false,
+        "cities": [],
+        "is_nationwide": true,
+        "pdf_verified": true,
+        "pdf_summary": "Tarım ve Orman Bakanlığı'na 4/B sözleşmeli gemi adamı alımı yapılmaktadır.",
+        "positions": [
+          {
+            "sira": 1,
+            "unvan": "Sözleşmeli Gema Adamı",
+            "adet": 1,
+            "education_level": "karma",
+            "accepts_any_department": false,
+            "departments": [],
+            "osym_codes": [],
+            "score_type": "OZEL",
+            "min_kpss": null,
+            "cert_codes": [],
+            "cert_notes": [],
+            "yds_min_score": null,
+            "max_age": null,
+            "gender": null,
+            "special_notes": []
+          }
+        ]
+      },
+      "inferred_education": [
+        "lisans",
+        "onlisans",
+        "ortaogretim"
+      ],
+      "inferred_score_type": "P3",
+      "inferred_min_kpss": null,
+      "inferred_dept_codes": [],
+      "inferred_cert_codes": [],
+      "inferred_max_age": null,
+      "inferred_is_kpss_free": false,
+      "inferred_is_4b": true
+    },
     {
       "id": 2118,
       "institution": "İPEKYOLU KALKINMA AJANSI",
@@ -12039,187 +12176,6 @@
       "detail_url": "/ilan/canakkale-onsekiz-mart-universitesi-rektorlugu-canakkale-onsekiz-mart/"
     },
     {
-      "id": 1978,
-      "institution": "TARIM VE ORMAN BAKANLIĞI",
-      "title": "TARIM VE ORMAN BAKANLIĞI - 128 SÖZLEŞMELİ PERSONEL ALIM İLANI",
-      "position": "128 SÖZLEŞMELİ PERSONEL ALIM İLANI",
-      "total_positions": 128,
-      "is_exact_quota": true,
-      "quota_display": "128 Kişi",
-      "category": "Sözleşmeli Personel",
-      "category_slug": "sozlesmeli",
-      "category_icon": "📑",
-      "date_interval": "Son Başvuru: 28 Aralık 2026",
-      "pub_date_group": "28 Aralık",
-      "sort_key": 20261228,
-      "created_at": "2026-12-11T14:59:19.147601",
-      "created_date_str": "11 Aralık 2026",
-      "application_start_date": "2026-12-13",
-      "start_date_str": "13 Aralık 2026",
-      "is_upcoming": false,
-      "application_end_date": "2026-12-28",
-      "sort_timestamp": "2026-12-11T14:59:19.147601",
-      "end_date_str": "28 Aralık 2026",
-      "is_cancellation": false,
-      "status": "BAŞVURUYA AÇIK",
-      "education_level": "Resmi Kılavuzda Belirtilmiştir",
-      "kpss_requirement": "Resmi İlanda Belirtilmiştir",
-      "city": "Türkiye Geneli / İlanda Belirtilen İller",
-      "source_name": "Kariyer Kapısı (CBİKO)",
-      "has_pdf": false,
-      "pdf_url": null,
-      "pdf_verified": true,
-      "pdf_summary": "Tarım ve Orman Bakanlığı tarafından 128 sözleşmeli personel pozisyonu ilan edilmiştir. KPSSP3 puan türünden asgari 50 puan ve ilgili lisans bölümlerinden mezuniyet gerekmektedir.",
-      "positions_count": 1,
-      "source_url": "https://kariyerkapisi.gov.tr/IlanDetay?i=43ffacf3-c573-4469-8108-08b63a69ae6d",
-      "is_featured": true,
-      "req_v2": {
-        "track": "KPSS_B_4B",
-        "institution_sector": "devlet",
-        "confidence": "high",
-        "is_non_recruitment": false,
-        "is_tus_dus": false,
-        "is_pilot": false,
-        "requires_military_completed": false,
-        "employment_regime": "4B_SOZLESMELI",
-        "application_channel": "kariyer_kapisi",
-        "special_conditions": [],
-        "market_role_key": "KPSS_B_MERKEZI_BRANS",
-        "education_allowed": [
-          "lisans"
-        ],
-        "score_by_edu": {
-          "lisans": {
-            "score_type": "P3",
-            "min_score": 50,
-            "is_kpss_free": false
-          }
-        },
-        "dept_by_edu": {
-          "lisans": [
-            "4677",
-            "4689",
-            "4535",
-            "4581",
-            "4685",
-            "4507",
-            "4617",
-            "4533"
-          ]
-        },
-        "certs_required": [],
-        "yds": {
-          "required": false,
-          "min_level": null,
-          "min_score": null
-        },
-        "age_rule": {
-          "max_age": null,
-          "min_age": null,
-          "basis": "jan1"
-        },
-        "gender": null,
-        "is_4b": true,
-        "has_interview": false,
-        "cities": [],
-        "is_nationwide": true,
-        "pdf_verified": true,
-        "pdf_summary": "Tarım ve Orman Bakanlığı tarafından 128 sözleşmeli personel pozisyonu ilan edilmiştir. KPSSP3 puan türünden asgari 50 puan ve ilgili lisans bölümlerinden mezuniyet gerekmektedir.",
-        "positions": [
-          {
-            "sira": 1,
-            "unvan": "Ziraat Mühendisliği",
-            "adet": 128,
-            "education_level": "lisans",
-            "accepts_any_department": false,
-            "departments": [
-              "Ziraat Mühendisliği",
-              "Hayvansal Üretim",
-              "Hayvansal Üretim ve Teknolojileri",
-              "Zootekni/Zooteknik",
-              "Süt Teknolojisi",
-              "Bitkisel Üretim",
-              "Bahçe Bitkileri",
-              "Bahçe Bitkileri Üretimi ve Pazarlaması",
-              "Bahçe ve Tarla Bitkileri",
-              "Tarla Bitkileri",
-              "Bitki Koruma",
-              "Toprak",
-              "Toprak Bilimi ve Bitki Besleme",
-              "Toprak Bilimi ve Tarım Kimyası",
-              "Bitkisel Üretim ve Teknolojileri",
-              "Bahçe Koruma",
-              "Biyosistem Mühendisliği",
-              "Tarımsal Genetik Mühendisliği",
-              "Tarım Teknolojisi",
-              "Tarım Makineleri",
-              "Tarım Makineleri ve Teknolojileri Mühendisliği",
-              "Tarımsal Mekanizasyon",
-              "Tarımsal Yapılar ve Sulama",
-              "Kültür teknik",
-              "Tarımsal Biyoteknoloji",
-              "Tarım Ekonomisi",
-              "Gıda Mühendisliği",
-              "Gıda İşleme Mühendisliği",
-              "Su Ürünleri",
-              "Su Ürünleri Mühendisliği",
-              "Balıkçılık Teknolojisi Mühendisliği",
-              "Jeodezi ve Fotogrametri Mühendisliği",
-              "Jeodezi ve Haritacılık Mühendisliği",
-              "Harita Mühendisliği",
-              "Geomatik Mühendisliği",
-              "Veteriner",
-              "Biyoloji",
-              "Tıbbi Biyolojik Bilimler",
-              "Biyoloji Bilimleri ve Biyomühendislik",
-              "Moleküler Biyoloji"
-            ],
-            "osym_codes": [
-              "4677",
-              "4689",
-              "4535",
-              "4581",
-              "4685",
-              "4507",
-              "4617",
-              "4533"
-            ],
-            "score_type": "P3",
-            "min_kpss": 50,
-            "cert_codes": [],
-            "cert_notes": [],
-            "yds_min_score": null,
-            "max_age": null,
-            "gender": null,
-            "special_notes": [
-              "Kariyer Kapısı üzerinden başvuru",
-              "Güvenlik soruşturması yapılacaktır"
-            ]
-          }
-        ]
-      },
-      "inferred_education": [
-        "lisans"
-      ],
-      "inferred_score_type": "P3",
-      "inferred_min_kpss": 50,
-      "inferred_dept_codes": [
-        "4677",
-        "4689",
-        "4535",
-        "4581",
-        "4685",
-        "4507",
-        "4617",
-        "4533"
-      ],
-      "inferred_cert_codes": [],
-      "inferred_max_age": null,
-      "inferred_is_kpss_free": false,
-      "inferred_is_4b": true,
-      "detail_url": "/ilan/tarim-ve-orman-bakanligi-128-sozlesmeli-personel-alim-ilani-1978/"
-    },
-    {
       "id": 1977,
       "institution": "T.C. ANTALYA BELEK ÜNİVERSİTESİ",
       "title": "Antalya Belek Üniversitesi Rektörlüğü Öğretim Üyesi Alım İlanı",
@@ -12538,7 +12494,8 @@
       "inferred_cert_codes": [],
       "inferred_max_age": 35,
       "inferred_is_kpss_free": false,
-      "inferred_is_4b": false
+      "inferred_is_4b": false,
+      "detail_url": "/ilan/ankara-maliye-bakanligi-muhasebat-genel-mudurlugu-hazine-ve-maliye-bakanligi/"
     },
     {
       "id": 1971,

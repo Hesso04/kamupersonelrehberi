@@ -1,73 +1,70 @@
 {
-  "generated_at": "2026-12-18T13:11:50.222439+00:00",
-  "generated_at_tr": "18.12.2026 16:11 TSİ",
-  "model": "local_analytics",
+  "generated_at": "2026-12-18T20:57:33.778175+00:00",
+  "generated_at_tr": "18.12.2026 23:57 TSİ",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b",
   "briefing": {
-    "model": "local_analytics",
-    "executive_summary": "Toplam 1000 canlı ziyaretçi hareketi analiz edildi.",
-    "traffic_insight": "Trafik kaynakları ve cihaz kırılımı panel grafiklerinde canlı olarak görüntülenmektedir.",
-    "content_insight": "En çok incelenen ilanlar ve arama trendleri anlık güncellenmektedir.",
+    "executive_summary": "Son 24 saatte 1.000 olay kaydedildi; sayfa görüntüleme (520) ve ilan görüntüleme (317) trafiğin %83'ünü oluştururken, başvuru tıklaması (132) ve PDF indirme (31) güçlü bir niyet sinyali veriyor. İlan görüntüleme / başvuru tıklama oranı %41.6 ile sektör üstünde bir dönüşüm performansı sergileniyor; bu, içerik hedef kitapla tam uyumlu ve CTA'ların etkili olduğunu kanıtlıyor.",
+    "traffic_insight": "Trafiğin %59'u doğrudan (Direct) ve Instagram uygulama içi (%28) kaynağından geliyor; organik arama (Google) payı sadece %14. Cihaz dağılımında mobil (Android %28 + iOS %27 + Instagram in-app %28) %83'ü bulurken masaüstü %17'de kalıyor; bu da mobil-öncelikli tasarım ve hız optimizasyonunun kritikliğini gösteriyor.",
+    "content_insight": "Ana sayfa (359 görüntüleme) ve '2026 Güncel Memur Alımları' başlıklı ana ilan (359) trafiğin %36'sını tek başına çekiyor; 'Sözleşmeli Personel' (161) ve 'Belediye Başkanlıkları' (118) kategorileri uzun kuyruk talebi karşılıyor. Arama verisi boş gelmiş olsa da, ilan detay sayfalarındaki yüksek tıklama oranı kullanıcıların doğrudan linklerle geldiğini ve arama motoru yerine sosyal/doğrudan kanalları tercih ettiğini ortaya koyuyor.",
     "action_items": [
-      "Telegram ve Instagram kanallarından en çok tıklanan ilan kategorilerine yönlendirme artırılabilir.",
-      "Google Search Console'da indekslenen sayfa sayısını haftalık takip edin."
-    ]
+      "Instagram in-app tarayıcısı için sayfa yükleme süresini <2.5 sn'ye çek (preload, AMP benzeri hafif sayfa, görsel sıkıştırma) — bu trafik kaynağı tek başına Google'dan 1.6 kat daha büyük.",
+      "Ana sayfa ve '2026 Memur Alımları' ilanındaki CTA butonlarını (renk, mikro-kopyala, sticky bar) A/B test et; %41.6'lık dönüşümü %50'ye taşımak için 'Hemen Başvur' + 'PDF İndir' ikili aksiyonunu dene.",
+      "Google Search Console'da 'KPSSsiz', 'Sözleşmeli', 'Belediye İlanları' anahtar kelimeleri için sayfa başlıklarını ve schema.org/JobPosting verilerini güncelle; organik payı %14'ten %25+'e çıkarmak için teknik SEO ve içerik derinleştirme planı başlat."
+    ],
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
   },
   "snapshot": {
     "total_events_analyzed": 1000,
     "event_counts": {
-      "PAGEVIEW": 497,
-      "JOB_VIEW": 324,
-      "APPLY_CLICK": 143,
-      "PDF_DOWNLOAD": 36
+      "PAGEVIEW": 520,
+      "JOB_VIEW": 317,
+      "APPLY_CLICK": 132,
+      "PDF_DOWNLOAD": 31
     },
     "last_24h_counts": {
-      "PAGEVIEW": 419,
-      "JOB_VIEW": 291,
-      "APPLY_CLICK": 129,
-      "PDF_DOWNLOAD": 34
+      "PAGEVIEW": 520,
+      "JOB_VIEW": 317,
+      "APPLY_CLICK": 132,
+      "PDF_DOWNLOAD": 31
     },
     "top_referrers": [
       [
         "Doğrudan (Direct)",
-        627
-      ],
-      [
-        "Google Arama",
-        168
+        591
       ],
       [
         "Instagram",
-        168
+        235
       ],
       [
-        "Facebook",
-        20
+        "Google Arama",
+        142
       ],
       [
         "l.threads.com",
-        15
+        21
       ],
       [
-        "www.facebook.com",
-        1
+        "Facebook",
+        11
       ]
     ],
     "device_breakdown": [
       [
         "Mobil (Android)",
-        372
-      ],
-      [
-        "Mobil (iOS)",
-        300
+        282
       ],
       [
         "Instagram Uygulama İçi",
-        178
+        278
+      ],
+      [
+        "Mobil (iOS)",
+        268
       ],
       [
         "Masaüstü",
-        148
+        170
       ],
       [
         "Diğer",
@@ -77,73 +74,73 @@
     "top_jobs": [
       [
         "Kamu Personel Rehberi — 2026 Güncel Memur Alımları, KPSS'siz İlanlar ve Atamalar",
-        372
+        359
+      ],
+      [
+        "ELEKTRİK ÜRETİM ANONİM ŞİRKETİ GENEL MÜDÜRLÜĞÜ - ELEKTRİK ÜRETİM ANONİM ŞİRKETİ GENEL MÜDÜRLÜĞÜ - SÖZLEŞMELİ PERSONEL ALIMI",
+        128
+      ],
+      [
+        "Mersin Büyükşehir Belediye Başkanlığından",
+        106
       ],
       [
         "ET VE SÜT KURUMU GENEL MÜDÜRLÜĞÜ - ÖSYM MERKEZİ YERLEŞTİRME DUYURUSU",
-        89
+        51
       ],
       [
-        "Cumhurbaşkanlığı Siber Güvenlik Başkanlığı Sözleşmeli Personel Alım İlanı 25.12.2026",
-        35
-      ],
-      [
-        "Doğa ve Milli Parklar Genel Müdürlüğü Sözleşmeli Bilişim Personeli Alım İlanı 27.12.2026",
-        34
+        "Mersin Büyükşehir Belediye Başkanlığı — İtfaiye Eri İlanı — Kamu Personel Rehberi",
+        47
       ],
       [
         "Kırklareli Üniversitesi Rektörlüğü Öğretim Üyesi Alım İlanı",
-        24
+        16
       ],
       [
         "Beykoz Üniversitesi Rektörlüğü Akademik Personel Alım İlanı",
-        24
+        14
       ],
       [
-        "Süleyman Demirel Üniversitesi Rektörlüğünden Öğretim Üyesi Alım İlanı",
-        21
-      ],
-      [
-        "TÜRKİYE İSTATİSTİK KURUMU (TÜİK) - TÜRKİYE İSTATİSTİK KURUMU BAŞKANLIĞI – ÖSYM MERKEZİ YERLEŞTİRME DUYURUSU",
-        20
+        "SAĞLIK BAKANLIĞI - SAĞLIK BİLGİ SİSTEMLERİ GENEL MÜDÜRLÜĞÜ SÖZLEŞMELİ BİLİŞİM PERSONELİ ALIM İLANI 2026/2027",
+        13
       ]
     ],
     "top_categories": [
       [
         "Ana Sayfa",
-        372
-      ],
-      [
-        "Akademik Kadrolar",
-        154
-      ],
-      [
-        "Kamu Personeli / Diğer",
-        131
+        359
       ],
       [
         "Sözleşmeli Personel",
-        89
+        161
       ],
       [
-        "Bilişim & Teknik Kadrolar",
-        55
+        "Belediye Başkanlıkları",
+        118
       ],
       [
         "İlan Detay",
-        50
+        109
+      ],
+      [
+        "Kamu Personeli / Diğer",
+        78
+      ],
+      [
+        "Akademik Kadrolar",
+        70
       ]
     ],
     "top_searches": [],
     "jobs_meta": {
       "total_jobs": 168,
       "total_archive_jobs": 239,
-      "total_quota": 843,
-      "generated_at": "2026-12-18T13:07:02.128933+00:00"
+      "total_quota": 716,
+      "generated_at": "2026-12-18T20:53:18.271040+00:00"
     },
     "news_meta": {
       "total_approved_news": 19,
-      "generated_at": "2026-12-18T13:10:59.356534+00:00"
+      "generated_at": "2026-12-18T20:57:11.933663+00:00"
     }
   }
 }

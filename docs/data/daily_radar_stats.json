@@ -1,21 +1,21 @@
 {
-  "generated_at": "2026-12-18T13:07:02.454224+00:00",
+  "generated_at": "2026-12-18T20:53:18.782168+00:00",
   "total_open_jobs": 168,
   "non_academic_open_jobs": 101,
   "pdf_verified_open_jobs": 72,
   "pdf_verified_coverage_pct": 71.3,
-  "total_open_quotas": 843,
+  "total_open_quotas": 716,
   "education_distribution": {
     "lisans": 153,
-    "onlisans": 42,
-    "ortaogretim": 30
+    "onlisans": 43,
+    "ortaogretim": 31
   },
   "score_band_distribution": {
     "KPSS_SIZ": 70,
-    "60_69": 25,
+    "60_69": 24,
     "70_79": 31,
     "80_PLUS": 10,
-    "BELIRTILMEMIS": 32
+    "BELIRTILMEMIS": 33
   },
   "top_dept_codes": [
     [
@@ -39,12 +39,12 @@
       17
     ],
     [
-      "4689",
+      "4611",
       17
     ],
     [
-      "4611",
-      17
+      "4689",
+      16
     ],
     [
       "4453",
@@ -99,13 +99,6 @@
   ],
   "top_quota_open_jobs": [
     {
-      "id": 1978,
-      "institution": "TARIM VE ORMAN BAKANLIĞI",
-      "title": "TARIM VE ORMAN BAKANLIĞI - 128 SÖZLEŞMELİ PERSONEL ALIM İLANI",
-      "quota_display": "128 Kişi",
-      "end_date_str": "28 Aralık 2026"
-    },
-    {
       "id": 2114,
       "institution": "T.C. HAZİNE VE MALİYE BAKANLIĞI",
       "title": "Vergi Denetim Kurulu Başkanlığı 100 Vergi Müfettiş Yardımcısı Alacak",
@@ -132,6 +125,13 @@
       "title": "SOSYAL GÜVENLİK KURUMU BAŞKANLIĞI - 50 MÜFETTİŞ YARDIMCISI ALACAK",
       "quota_display": "50 Kişi",
       "end_date_str": "18 Aralık 2026"
+    },
+    {
+      "id": 1990,
+      "institution": "TÜRKİYE CUMHURİYETİ DEVLET DEMİRYOLLARI İŞLETMESİ GENEL MÜDÜRLÜĞÜ",
+      "title": "TÜRKİYE CUMHURİYETİ DEVLET DEMİRYOLLARI İŞLETMESİ GENEL MÜDÜRLÜĞÜ - 47 ENGELLİ - 20 ESKİ HÜKÜMLÜ/TMY ALIMI",
+      "quota_display": "47 Kişi",
+      "end_date_str": "28 Aralık 2026"
     }
   ],
   "member_aggregate": {
