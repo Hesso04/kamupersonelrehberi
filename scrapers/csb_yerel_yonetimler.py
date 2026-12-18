@@ -37,6 +37,7 @@ class CSBYerelYonetimlerScraper(BaseScraper):
             try:
                 r = self.session.get(target_url, timeout=self.timeout, verify=False)
                 if r.status_code != 200:
+                    logger.warning(f"CSB yanıt vermedi ({target_url}): HTTP {r.status_code}")
                     continue
 
                 soup = BeautifulSoup(r.text, "html.parser")

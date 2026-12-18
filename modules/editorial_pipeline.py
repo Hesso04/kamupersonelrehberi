@@ -403,7 +403,7 @@ class EditorialWriterAgent:
         )
         if self.has_llm and len(raw_title) >= 12:
             prompt = f"""
-Aşağıdaki resmi kamu duyurusundan Türkiye'deki kamu personeli ve memur adayları için 420-620 kelimelik %100 özgün, akıcı ve bilgilendirici bir Türkçe haber makalesi yaz.
+Aşağıdaki resmi kamu duyurusundan Türkiye'deki kamu personeli ve memur adayları için EN AZ 380, ideal olarak 450-650 kelimelik %100 özgün, akıcı ve bilgilendirici bir Türkçe haber makalesi yaz.
 
 Format Kuralları:
 1. İlk satıra mutlaka şu yorumu ekle: <!-- HEADLINE: 6-13 kelimelik, kesiksiz, tam ve profesyonel Türkçe haber başlığı -->
@@ -422,7 +422,7 @@ Kaynak Metin:
 {source_context[:3500]}
 """
             llm_html = self._call_llm(prompt)
-            if llm_html and len(BeautifulSoup(llm_html, "html.parser").get_text().split()) >= 220:
+            if llm_html and len(BeautifulSoup(llm_html, "html.parser").get_text().split()) >= 280:
                 clean_title, clean_body = self._extract_headline_and_clean(raw_title, llm_html)
                 clean_title = scrub_competitor_mentions(clean_title)
                 clean_body = scrub_competitor_mentions(clean_body)
@@ -760,7 +760,13 @@ class QualityGateAgent:
         hl_raw = clean_whitespace(article.get("headline") or "")
         if not hl_raw or len(hl_raw) > 115:
             return False, f"Başlık boş veya aşırı uzun ({len(hl_raw)})", word_count
-        if hl_raw.endswith("…") or hl_raw.endswith("...") or "Açladı" in hl_raw or "açladı" in hl_raw:
+        if (
+            hl_raw.endswith("…")
+            or hl_raw.endswith("...")
+            or "Açladı" in hl_raw
+            or "açladı" in hl_raw
+            or "Sonuçlarını Açıklandı" in hl_raw
+        ):
             return False, f"Kusurlu/kesik başlık tespit edildi: {hl_raw}", word_count
 
         for bad in self.BAD_MARKERS:
