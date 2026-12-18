@@ -1,19 +1,19 @@
 {
-  "generated_at": "2026-12-17T20:35:01.370375Z",
+  "generated_at": "2026-12-18T12:46:23.747834Z",
   "total_sources": 12,
   "sources": [
     {
       "source_name": "ÖSYM Duyuruları",
-      "status": "empty",
-      "found": 0,
-      "saved": 0,
+      "status": "ok",
+      "found": 7,
+      "saved": 2,
       "error": ""
     },
     {
       "source_name": "TOKİ Haber Portalı",
       "status": "ok",
       "found": 8,
-      "saved": 1,
+      "saved": 0,
       "error": ""
     },
     {

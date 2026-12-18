@@ -1,76 +1,80 @@
 {
-  "generated_at": "2026-12-17T20:53:10.446964+00:00",
-  "total_open_jobs": 170,
-  "non_academic_open_jobs": 98,
-  "pdf_verified_open_jobs": 73,
-  "pdf_verified_coverage_pct": 74.5,
-  "total_open_quotas": 720,
+  "generated_at": "2026-12-18T13:07:02.454224+00:00",
+  "total_open_jobs": 168,
+  "non_academic_open_jobs": 101,
+  "pdf_verified_open_jobs": 72,
+  "pdf_verified_coverage_pct": 71.3,
+  "total_open_quotas": 843,
   "education_distribution": {
-    "lisans": 156,
-    "onlisans": 39,
-    "ortaogretim": 27
+    "lisans": 153,
+    "onlisans": 42,
+    "ortaogretim": 30
   },
   "score_band_distribution": {
-    "KPSS_SIZ": 75,
-    "60_69": 22,
-    "70_79": 32,
-    "80_PLUS": 11,
-    "BELIRTILMEMIS": 30
+    "KPSS_SIZ": 70,
+    "60_69": 25,
+    "70_79": 31,
+    "80_PLUS": 10,
+    "BELIRTILMEMIS": 32
   },
   "top_dept_codes": [
     [
       "4431",
-      30
+      27
     ],
     [
       "4421",
-      28
-    ],
-    [
-      "4531",
       26
     ],
     [
+      "4531",
+      25
+    ],
+    [
       "4409",
-      22
+      21
     ],
     [
       "4419",
-      20
-    ],
-    [
-      "4611",
-      18
+      17
     ],
     [
       "4689",
-      16
+      17
+    ],
+    [
+      "4611",
+      17
     ],
     [
       "4453",
-      15
+      14
     ],
     [
       "4639",
-      15
+      13
     ],
     [
       "4459",
-      12
+      11
     ]
   ],
   "top_cert_codes": [
     [
       "6519",
-      26
+      25
     ],
     [
       "6551",
-      4
+      6
+    ],
+    [
+      "6552",
+      3
     ],
     [
       "6225",
-      4
+      3
     ],
     [
       "6218",
@@ -79,10 +83,6 @@
     [
       "6506",
       2
-    ],
-    [
-      "6552",
-      1
     ],
     [
       "6514",
@@ -106,6 +106,13 @@
       "end_date_str": "28 Aralık 2026"
     },
     {
+      "id": 2114,
+      "institution": "T.C. HAZİNE VE MALİYE BAKANLIĞI",
+      "title": "Vergi Denetim Kurulu Başkanlığı 100 Vergi Müfettiş Yardımcısı Alacak",
+      "quota_display": "100 Kişi",
+      "end_date_str": "31 Aralık 2026"
+    },
+    {
       "id": 2019,
       "institution": "ORMAN GENEL MÜDÜRLÜĞÜ",
       "title": "ORMAN GENEL MÜDÜRLÜĞÜ - 2026 YILI 76 ADET SÖZLEŞMELİ KORUMA VE GÜVENLİK GÖREVLİSİ (SİLAHLI) ALIM İLANI",
@@ -125,13 +132,6 @@
       "title": "SOSYAL GÜVENLİK KURUMU BAŞKANLIĞI - 50 MÜFETTİŞ YARDIMCISI ALACAK",
       "quota_display": "50 Kişi",
       "end_date_str": "18 Aralık 2026"
-    },
-    {
-      "id": 1990,
-      "institution": "TÜRKİYE CUMHURİYETİ DEVLET DEMİRYOLLARI İŞLETMESİ GENEL MÜDÜRLÜĞÜ",
-      "title": "TÜRKİYE CUMHURİYETİ DEVLET DEMİRYOLLARI İŞLETMESİ GENEL MÜDÜRLÜĞÜ - 47 ENGELLİ - 20 ESKİ HÜKÜMLÜ/TMY ALIMI",
-      "quota_display": "47 Kişi",
-      "end_date_str": "28 Aralık 2026"
     }
   ],
   "member_aggregate": {

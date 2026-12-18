@@ -1,150 +1,149 @@
 {
-  "generated_at": "2026-12-17T20:55:01.883588+00:00",
-  "generated_at_tr": "17.12.2026 23:55 TSİ",
-  "model": "nvidia/nemotron-3-ultra-550b-a55b",
+  "generated_at": "2026-12-18T13:11:50.222439+00:00",
+  "generated_at_tr": "18.12.2026 16:11 TSİ",
+  "model": "local_analytics",
   "briefing": {
-    "executive_summary": "Son 24 saatte 449 sayfa görüntülenmesi ve 111 başvuru tıklaması ile site yüksek bir ilgi görüyor; başvuru tıklama oranı (APPLY_CLICK/JOB_VIEW) %44.6 seviyesinde çok güçlü bir dönüşüm gösteriyor. Toplam 170 aktif ilan ve 720 kontenjan ile içerik havuzu zengin, ancak PDF indirme sayısı (17) nispeten düşük kalıyor.",
-    "traffic_insight": "Trafiğin %52'si doğrudan (Direct) ve %27'si Instagram'dan geliyor; mobil kaynaklı trafik (Android + iOS + Instagram Uygulama İçi) toplam trafiğin %85'ini oluşturuyor. Google Arama payı %14 ile organik büyüme potansiyeli hâlâ yüksek.",
-    "content_insight": "En çok görüntülenen içerik '2026 Memur Alımları' ana sayfası (395 görüntüleme) ve 'Akademik Kadrolar' kategorisi (164 görüntüleme) ile akademik/öğretim üyesi ilanlarına yoğun talep var. Arama verisi boş geldiği için site içi arama davranışı izlenemiyor.",
+    "model": "local_analytics",
+    "executive_summary": "Toplam 1000 canlı ziyaretçi hareketi analiz edildi.",
+    "traffic_insight": "Trafik kaynakları ve cihaz kırılımı panel grafiklerinde canlı olarak görüntülenmektedir.",
+    "content_insight": "En çok incelenen ilanlar ve arama trendleri anlık güncellenmektedir.",
     "action_items": [
-      "Instagram'da 'Swipe Up' / 'Link in Bio' stratejisini güçlendirip hikaye/Reels ile ilan detay sayfalarına doğrudan trafik çekin.",
-      "Mobil kullanıcı deneyimini (özellikle Instagram uygulama içi tarayıcı) test edip başvuru butonlarının tek tıkla erişilebilir olduğundan emin olun.",
-      "Google Search Console'dan performanslı sorguları çekip 'Akademik Kadro' ve 'Sözleşmeli Personel' anahtar kelimeleri için SEO içerik stratejisi (şablon sayfalar, FAQ) hazırlayın."
-    ],
-    "model": "nvidia/nemotron-3-ultra-550b-a55b"
+      "Telegram ve Instagram kanallarından en çok tıklanan ilan kategorilerine yönlendirme artırılabilir.",
+      "Google Search Console'da indekslenen sayfa sayısını haftalık takip edin."
+    ]
   },
   "snapshot": {
     "total_events_analyzed": 1000,
     "event_counts": {
-      "PAGEVIEW": 549,
-      "JOB_VIEW": 298,
-      "PDF_DOWNLOAD": 17,
-      "APPLY_CLICK": 136
+      "PAGEVIEW": 497,
+      "JOB_VIEW": 324,
+      "APPLY_CLICK": 143,
+      "PDF_DOWNLOAD": 36
     },
     "last_24h_counts": {
-      "PAGEVIEW": 449,
-      "JOB_VIEW": 249,
-      "PDF_DOWNLOAD": 17,
-      "APPLY_CLICK": 111
+      "PAGEVIEW": 419,
+      "JOB_VIEW": 291,
+      "APPLY_CLICK": 129,
+      "PDF_DOWNLOAD": 34
     },
     "top_referrers": [
       [
         "Doğrudan (Direct)",
-        520
-      ],
-      [
-        "Instagram",
-        272
+        627
       ],
       [
         "Google Arama",
-        142
+        168
+      ],
+      [
+        "Instagram",
+        168
       ],
       [
         "Facebook",
-        32
+        20
       ],
       [
         "l.threads.com",
-        31
+        15
       ],
       [
         "www.facebook.com",
-        2
+        1
       ]
     ],
     "device_breakdown": [
       [
         "Mobil (Android)",
-        317
-      ],
-      [
-        "Instagram Uygulama İçi",
-        299
+        372
       ],
       [
         "Mobil (iOS)",
-        233
+        300
+      ],
+      [
+        "Instagram Uygulama İçi",
+        178
       ],
       [
         "Masaüstü",
-        143
+        148
       ],
       [
         "Diğer",
-        8
+        2
       ]
     ],
     "top_jobs": [
       [
         "Kamu Personel Rehberi — 2026 Güncel Memur Alımları, KPSS'siz İlanlar ve Atamalar",
-        395
+        372
       ],
       [
         "ET VE SÜT KURUMU GENEL MÜDÜRLÜĞÜ - ÖSYM MERKEZİ YERLEŞTİRME DUYURUSU",
-        44
-      ],
-      [
-        "Kırklareli Üniversitesi Rektörlüğü Öğretim Üyesi Alım İlanı",
-        38
-      ],
-      [
-        "TPAO Trakya Bölge Müdürlüğünden 9 Personel Alım İlanı",
-        38
+        89
       ],
       [
         "Cumhurbaşkanlığı Siber Güvenlik Başkanlığı Sözleşmeli Personel Alım İlanı 25.12.2026",
-        37
+        35
+      ],
+      [
+        "Doğa ve Milli Parklar Genel Müdürlüğü Sözleşmeli Bilişim Personeli Alım İlanı 27.12.2026",
+        34
+      ],
+      [
+        "Kırklareli Üniversitesi Rektörlüğü Öğretim Üyesi Alım İlanı",
+        24
+      ],
+      [
+        "Beykoz Üniversitesi Rektörlüğü Akademik Personel Alım İlanı",
+        24
       ],
       [
         "Süleyman Demirel Üniversitesi Rektörlüğünden Öğretim Üyesi Alım İlanı",
-        29
+        21
       ],
       [
-        "Kırklareli Üniversitesi Rektörlüğü Öğretim Elemanı Alım İlanı",
-        25
-      ],
-      [
-        "KUZEY ANADOLU KALKINMA AJANSI - KUZEY ANADOLU KALKINMA AJANSI - 4 UZMAN PERSONEL ALIMI",
-        23
+        "TÜRKİYE İSTATİSTİK KURUMU (TÜİK) - TÜRKİYE İSTATİSTİK KURUMU BAŞKANLIĞI – ÖSYM MERKEZİ YERLEŞTİRME DUYURUSU",
+        20
       ]
     ],
     "top_categories": [
       [
         "Ana Sayfa",
-        395
+        372
       ],
       [
         "Akademik Kadrolar",
-        164
+        154
       ],
       [
         "Kamu Personeli / Diğer",
-        104
+        131
       ],
       [
         "Sözleşmeli Personel",
-        83
+        89
+      ],
+      [
+        "Bilişim & Teknik Kadrolar",
+        55
       ],
       [
         "İlan Detay",
-        73
-      ],
-      [
-        "Kamu Haberleri",
-        47
+        50
       ]
     ],
     "top_searches": [],
     "jobs_meta": {
-      "total_jobs": 170,
-      "total_archive_jobs": 237,
-      "total_quota": 720,
-      "generated_at": "2026-12-17T20:53:10.124436+00:00"
+      "total_jobs": 168,
+      "total_archive_jobs": 239,
+      "total_quota": 843,
+      "generated_at": "2026-12-18T13:07:02.128933+00:00"
     },
     "news_meta": {
-      "total_approved_news": 21,
-      "generated_at": "2026-12-17T20:54:44.467015+00:00"
+      "total_approved_news": 19,
+      "generated_at": "2026-12-18T13:10:59.356534+00:00"
     }
   }
 }
