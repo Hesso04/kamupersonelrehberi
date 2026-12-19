@@ -422,7 +422,24 @@ Kaynak Metin:
 {source_context[:3500]}
 """
             llm_html = self._call_llm(prompt)
-            if llm_html and len(BeautifulSoup(llm_html, "html.parser").get_text().split()) >= 280:
+            wc = len(BeautifulSoup(llm_html, "html.parser").get_text().split()) if llm_html else 0
+            if llm_html and 120 <= wc < 280:
+                expand_prompt = f"""
+Aşağıdaki Türkçe haber taslağı {wc} kelime ile kısa kaldı. Kaynak metindeki hiçbir gerçeği değiştirmeden ve yeni tarih, saat, puan, kontenjan veya kişi adı uydurmadan metni EN AZ 380-480 kelimeye genişlet.
+Mevcut <!-- HEADLINE: ... --> yorumunu koru ve yalnızca saf HTML gövdesini (<h2>, <h3>, <p>, <ul>, <li>, <strong>) döndür.
+Adayların dikkat etmesi gereken resmi süreç detaylarını, pratik özet maddelerini ve bağlamı derinleştir.
+
+Mevcut Taslak:
+{llm_html}
+
+Resmi Kaynak Metin:
+{source_context[:2500]}
+"""
+                expanded_html = self._call_llm(expand_prompt)
+                if expanded_html and len(BeautifulSoup(expanded_html, "html.parser").get_text().split()) > wc:
+                    llm_html = expanded_html
+                    wc = len(BeautifulSoup(llm_html, "html.parser").get_text().split())
+            if llm_html and wc >= 280:
                 clean_title, clean_body = self._extract_headline_and_clean(raw_title, llm_html)
                 clean_title = scrub_competitor_mentions(clean_title)
                 clean_body = scrub_competitor_mentions(clean_body)
