@@ -1,68 +1,68 @@
 {
-  "generated_at": "2026-12-18T20:53:18.782168+00:00",
-  "total_open_jobs": 168,
-  "non_academic_open_jobs": 101,
-  "pdf_verified_open_jobs": 72,
-  "pdf_verified_coverage_pct": 71.3,
-  "total_open_quotas": 716,
+  "generated_at": "2026-12-19T12:28:36.451191+00:00",
+  "total_open_jobs": 154,
+  "non_academic_open_jobs": 95,
+  "pdf_verified_open_jobs": 65,
+  "pdf_verified_coverage_pct": 68.4,
+  "total_open_quotas": 613,
   "education_distribution": {
-    "lisans": 153,
-    "onlisans": 43,
-    "ortaogretim": 31
+    "lisans": 142,
+    "onlisans": 40,
+    "ortaogretim": 30
   },
   "score_band_distribution": {
-    "KPSS_SIZ": 70,
-    "60_69": 24,
+    "KPSS_SIZ": 62,
+    "60_69": 20,
     "70_79": 31,
-    "80_PLUS": 10,
-    "BELIRTILMEMIS": 33
+    "80_PLUS": 7,
+    "BELIRTILMEMIS": 34
   },
   "top_dept_codes": [
     [
+      "4531",
+      22
+    ],
+    [
       "4431",
-      27
+      22
     ],
     [
       "4421",
-      26
-    ],
-    [
-      "4531",
-      25
-    ],
-    [
-      "4409",
       21
     ],
     [
-      "4419",
-      17
-    ],
-    [
-      "4611",
-      17
-    ],
-    [
-      "4689",
+      "4409",
       16
     ],
     [
-      "4453",
+      "4611",
+      15
+    ],
+    [
+      "4419",
       14
     ],
     [
+      "4453",
+      12
+    ],
+    [
+      "4689",
+      12
+    ],
+    [
       "4639",
-      13
+      11
     ],
     [
       "4459",
-      11
+      9
     ]
   ],
   "top_cert_codes": [
     [
       "6519",
-      25
+      22
     ],
     [
       "6551",
@@ -73,15 +73,11 @@
       3
     ],
     [
-      "6225",
-      3
-    ],
-    [
       "6218",
       2
     ],
     [
-      "6506",
+      "6225",
       2
     ],
     [
@@ -94,6 +90,10 @@
     ],
     [
       "6229",
+      1
+    ],
+    [
+      "6506",
       1
     ]
   ],
@@ -120,18 +120,18 @@
       "end_date_str": "21 Aralık 2026"
     },
     {
-      "id": 1581,
-      "institution": "SOSYAL GÜVENLİK KURUMU BAŞKANLIĞI",
-      "title": "SOSYAL GÜVENLİK KURUMU BAŞKANLIĞI - 50 MÜFETTİŞ YARDIMCISI ALACAK",
-      "quota_display": "50 Kişi",
-      "end_date_str": "18 Aralık 2026"
-    },
-    {
       "id": 1990,
       "institution": "TÜRKİYE CUMHURİYETİ DEVLET DEMİRYOLLARI İŞLETMESİ GENEL MÜDÜRLÜĞÜ",
       "title": "TÜRKİYE CUMHURİYETİ DEVLET DEMİRYOLLARI İŞLETMESİ GENEL MÜDÜRLÜĞÜ - 47 ENGELLİ - 20 ESKİ HÜKÜMLÜ/TMY ALIMI",
       "quota_display": "47 Kişi",
       "end_date_str": "28 Aralık 2026"
+    },
+    {
+      "id": 2110,
+      "institution": "MERSİN BÜYÜKŞEHİR BELEDİYE BAŞKANLIĞI",
+      "title": "Mersin Büyükşehir Belediye Başkanlığı 40 Zabıta Memuru Alım İlanı",
+      "quota_display": "40 Kişi",
+      "end_date_str": "01 Ocak 2027"
     }
   ],
   "member_aggregate": {

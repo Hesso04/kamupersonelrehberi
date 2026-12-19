@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T20:37:22.884695Z",
+  "generated_at": "2026-12-19T12:12:31.420823Z",
   "total_sources": 8,
   "sources": [
     {
@@ -13,9 +13,9 @@
     {
       "source_name": "Resmi Gazete",
       "status": "ok",
-      "found": 16,
-      "added": 0,
-      "duplicates": 16,
+      "found": 13,
+      "added": 7,
+      "duplicates": 6,
       "error": ""
     },
     {
@@ -29,17 +29,17 @@
     {
       "source_name": "Kariyer Kapısı (CBİKO)",
       "status": "ok",
-      "found": 58,
-      "added": 1,
-      "duplicates": 53,
+      "found": 53,
+      "added": 0,
+      "duplicates": 49,
       "error": ""
     },
     {
       "source_name": "İŞKUR Kamu",
       "status": "ok",
-      "found": 29,
+      "found": 26,
       "added": 0,
-      "duplicates": 29,
+      "duplicates": 26,
       "error": ""
     },
     {
@@ -61,9 +61,9 @@
     {
       "source_name": "ÖSYM Merkezi Atama",
       "status": "ok",
-      "found": 3,
+      "found": 6,
       "added": 0,
-      "duplicates": 3,
+      "duplicates": 6,
       "error": ""
     }
   ]

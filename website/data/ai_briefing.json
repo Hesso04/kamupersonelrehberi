@@ -1,146 +1,150 @@
 {
-  "generated_at": "2026-12-18T20:57:33.778175+00:00",
-  "generated_at_tr": "18.12.2026 23:57 TSİ",
+  "generated_at": "2026-12-19T12:32:43.541788+00:00",
+  "generated_at_tr": "19.12.2026 15:32 TSİ",
   "model": "nvidia/nemotron-3-ultra-550b-a55b",
   "briefing": {
-    "executive_summary": "Son 24 saatte 1.000 olay kaydedildi; sayfa görüntüleme (520) ve ilan görüntüleme (317) trafiğin %83'ünü oluştururken, başvuru tıklaması (132) ve PDF indirme (31) güçlü bir niyet sinyali veriyor. İlan görüntüleme / başvuru tıklama oranı %41.6 ile sektör üstünde bir dönüşüm performansı sergileniyor; bu, içerik hedef kitapla tam uyumlu ve CTA'ların etkili olduğunu kanıtlıyor.",
-    "traffic_insight": "Trafiğin %59'u doğrudan (Direct) ve Instagram uygulama içi (%28) kaynağından geliyor; organik arama (Google) payı sadece %14. Cihaz dağılımında mobil (Android %28 + iOS %27 + Instagram in-app %28) %83'ü bulurken masaüstü %17'de kalıyor; bu da mobil-öncelikli tasarım ve hız optimizasyonunun kritikliğini gösteriyor.",
-    "content_insight": "Ana sayfa (359 görüntüleme) ve '2026 Güncel Memur Alımları' başlıklı ana ilan (359) trafiğin %36'sını tek başına çekiyor; 'Sözleşmeli Personel' (161) ve 'Belediye Başkanlıkları' (118) kategorileri uzun kuyruk talebi karşılıyor. Arama verisi boş gelmiş olsa da, ilan detay sayfalarındaki yüksek tıklama oranı kullanıcıların doğrudan linklerle geldiğini ve arama motoru yerine sosyal/doğrudan kanalları tercih ettiğini ortaya koyuyor.",
+    "executive_summary": "Son 24 saatte 1.000 etkinlik kaydedildi; sayfa görüntüleme (506) ve iş ilanı detay görüntüleme (315) trafiğin %82'sini oluşturuyor. Başvuru tıklama oranı (APPLY_CLICK/JOB_VIEW) %52,7 ile sektör üstü seviyede; bu, ilan içeriklerinin ve CTA yerleşiminin çok etkili olduğunu kanıtlıyor. PDF indirme (13) ve arama kullanımı (0) nispeten düşük, içerik tüketiminin 'keşif' odaklı olduğunu gösteriyor.",
+    "traffic_insight": "Trafiğin %48,5'i Instagram (Uygulama İçi 521 + l.threads.com 10) kaynağından geliyor; mobil cihaz payı %93,9 (Android %27,1, iOS %14,2, Instagram In-App %52,1). Doğrudan giriş %34,6 ile güçlü marka hatırlaması ve/veya paylaşılan linklerin doğrudan açılması baskın; organik arama (Google) sadece %15,7 payda sahip.",
+    "content_insight": "En popüler içerik '2026 Güncel Memur Alımları/KPSS'siz İlanlar' özet sayfası (365 görüntüleme) ve 'Sözleşmeli Personel' kategorisi (315). Belediye başkanlıkları (Mersin 3 ilan = 148 görüntüleme) ve Elektrik Üretim A.Ş. (297) ilgi odağı. Arama sorgusu sıfır olması, kullanıcıların menü/kategori navigasyonuna güvenip arama kutusunu kullanmadığını ortaya koyuyor.",
     "action_items": [
-      "Instagram in-app tarayıcısı için sayfa yükleme süresini <2.5 sn'ye çek (preload, AMP benzeri hafif sayfa, görsel sıkıştırma) — bu trafik kaynağı tek başına Google'dan 1.6 kat daha büyük.",
-      "Ana sayfa ve '2026 Memur Alımları' ilanındaki CTA butonlarını (renk, mikro-kopyala, sticky bar) A/B test et; %41.6'lık dönüşümü %50'ye taşımak için 'Hemen Başvur' + 'PDF İndir' ikili aksiyonunu dene.",
-      "Google Search Console'da 'KPSSsiz', 'Sözleşmeli', 'Belediye İlanları' anahtar kelimeleri için sayfa başlıklarını ve schema.org/JobPosting verilerini güncelle; organik payı %14'ten %25+'e çıkarmak için teknik SEO ve içerik derinleştirme planı başlat."
+      "Instagram In-App tarayıcısı için sayfa yüklenme hızı ve CTA buton boyutlarını optimize et (AMP/PWA öncelikli).",
+      "'Sözleşmeli Personel' ve 'Belediye İlanları' kategorilerine haftalık 'Yeni Eklenenler' push bildirimi/Instagram Story şablonu ekle.",
+      "Arama kutusuna 'KPSS'siz', 'Belediye', 'Sözleşmeli' gibi popüler etiketleri placeholder/öneri olarak yerleştirerek arama kullanımını tetikle."
     ],
     "model": "nvidia/nemotron-3-ultra-550b-a55b"
   },
   "snapshot": {
     "total_events_analyzed": 1000,
     "event_counts": {
-      "PAGEVIEW": 520,
-      "JOB_VIEW": 317,
-      "APPLY_CLICK": 132,
-      "PDF_DOWNLOAD": 31
+      "JOB_VIEW": 315,
+      "PAGEVIEW": 506,
+      "APPLY_CLICK": 166,
+      "PDF_DOWNLOAD": 13
     },
     "last_24h_counts": {
-      "PAGEVIEW": 520,
-      "JOB_VIEW": 317,
-      "APPLY_CLICK": 132,
-      "PDF_DOWNLOAD": 31
+      "JOB_VIEW": 315,
+      "PAGEVIEW": 506,
+      "APPLY_CLICK": 166,
+      "PDF_DOWNLOAD": 13
     },
     "top_referrers": [
       [
-        "Doğrudan (Direct)",
-        591
+        "Instagram",
+        485
       ],
       [
-        "Instagram",
-        235
+        "Doğrudan (Direct)",
+        346
       ],
       [
         "Google Arama",
-        142
+        157
       ],
       [
         "l.threads.com",
-        21
+        10
       ],
       [
-        "Facebook",
-        11
+        "www.facebook.com",
+        1
+      ],
+      [
+        "m.facebook.com",
+        1
       ]
     ],
     "device_breakdown": [
       [
-        "Mobil (Android)",
-        282
+        "Instagram Uygulama İçi",
+        521
       ],
       [
-        "Instagram Uygulama İçi",
-        278
+        "Mobil (Android)",
+        271
       ],
       [
         "Mobil (iOS)",
-        268
+        142
       ],
       [
         "Masaüstü",
-        170
+        61
       ],
       [
         "Diğer",
-        2
+        5
       ]
     ],
     "top_jobs": [
       [
         "Kamu Personel Rehberi — 2026 Güncel Memur Alımları, KPSS'siz İlanlar ve Atamalar",
-        359
+        365
       ],
       [
         "ELEKTRİK ÜRETİM ANONİM ŞİRKETİ GENEL MÜDÜRLÜĞÜ - ELEKTRİK ÜRETİM ANONİM ŞİRKETİ GENEL MÜDÜRLÜĞÜ - SÖZLEŞMELİ PERSONEL ALIMI",
-        128
+        297
       ],
       [
         "Mersin Büyükşehir Belediye Başkanlığından",
-        106
-      ],
-      [
-        "ET VE SÜT KURUMU GENEL MÜDÜRLÜĞÜ - ÖSYM MERKEZİ YERLEŞTİRME DUYURUSU",
-        51
+        82
       ],
       [
         "Mersin Büyükşehir Belediye Başkanlığı — İtfaiye Eri İlanı — Kamu Personel Rehberi",
-        47
+        40
       ],
       [
-        "Kırklareli Üniversitesi Rektörlüğü Öğretim Üyesi Alım İlanı",
-        16
-      ],
-      [
-        "Beykoz Üniversitesi Rektörlüğü Akademik Personel Alım İlanı",
-        14
+        "Mersin Büyükşehir Belediye Başkanlığı 40 Zabıta Memuru Alım İlanı — Kamu Personel Rehberi",
+        26
       ],
       [
         "SAĞLIK BAKANLIĞI - SAĞLIK BİLGİ SİSTEMLERİ GENEL MÜDÜRLÜĞÜ SÖZLEŞMELİ BİLİŞİM PERSONELİ ALIM İLANI 2026/2027",
-        13
+        9
+      ],
+      [
+        "İpekyolu Kalkınma Ajansı Personel Alım İlanı 20.01.2027",
+        7
+      ],
+      [
+        "ET VE SÜT KURUMU GENEL MÜDÜRLÜĞÜ - ÖSYM MERKEZİ YERLEŞTİRME DUYURUSU",
+        7
       ]
     ],
     "top_categories": [
       [
         "Ana Sayfa",
-        359
+        365
       ],
       [
         "Sözleşmeli Personel",
-        161
-      ],
-      [
-        "Belediye Başkanlıkları",
-        118
+        315
       ],
       [
         "İlan Detay",
-        109
+        103
       ],
       [
-        "Kamu Personeli / Diğer",
-        78
+        "Belediye Başkanlıkları",
+        98
       ],
       [
         "Akademik Kadrolar",
-        70
+        46
+      ],
+      [
+        "Kamu Haberleri",
+        21
       ]
     ],
     "top_searches": [],
     "jobs_meta": {
-      "total_jobs": 168,
-      "total_archive_jobs": 239,
-      "total_quota": 716,
-      "generated_at": "2026-12-18T20:53:18.271040+00:00"
+      "total_jobs": 154,
+      "total_archive_jobs": 233,
+      "total_quota": 613,
+      "generated_at": "2026-12-19T12:28:36.129719+00:00"
     },
     "news_meta": {
-      "total_approved_news": 19,
-      "generated_at": "2026-12-18T20:57:11.933663+00:00"
+      "total_approved_news": 13,
+      "generated_at": "2026-12-19T12:32:01.209598+00:00"
     }
   }
 }

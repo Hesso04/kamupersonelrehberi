@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-18T20:33:16.929656Z",
+  "generated_at": "2026-12-19T12:08:47.884482Z",
   "total_sources": 12,
   "sources": [
     {
       "source_name": "ÖSYM Duyuruları",
       "status": "ok",
       "found": 7,
-      "saved": 1,
+      "saved": 2,
       "error": ""
     },
     {
@@ -69,7 +69,7 @@
       "source_name": "Kamu Gündem Akışı",
       "status": "ok",
       "found": 15,
-      "saved": 0,
+      "saved": 1,
       "error": ""
     },
     {
