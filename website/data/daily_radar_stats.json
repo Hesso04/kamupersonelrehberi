@@ -1,83 +1,84 @@
 {
-  "generated_at": "2026-12-19T12:28:36.451191+00:00",
-  "total_open_jobs": 154,
-  "non_academic_open_jobs": 95,
-  "pdf_verified_open_jobs": 65,
-  "pdf_verified_coverage_pct": 68.4,
-  "total_open_quotas": 613,
+  "generated_at": "2026-12-19T19:50:59.888788+00:00",
+  "total_open_jobs": 183,
+  "non_academic_open_jobs": 120,
+  "pdf_verified_open_jobs": 47,
+  "pdf_verified_coverage_pct": 39.2,
+  "total_open_quotas": 1734,
   "education_distribution": {
-    "lisans": 142,
-    "onlisans": 40,
-    "ortaogretim": 30
+    "lisans": 168,
+    "onlisans": 50,
+    "ortaogretim": 39,
+    "ilkogretim": 1
   },
   "score_band_distribution": {
-    "KPSS_SIZ": 62,
-    "60_69": 20,
-    "70_79": 31,
-    "80_PLUS": 7,
-    "BELIRTILMEMIS": 34
+    "KPSS_SIZ": 68,
+    "60_69": 28,
+    "70_79": 39,
+    "80_PLUS": 10,
+    "BELIRTILMEMIS": 38
   },
   "top_dept_codes": [
     [
+      "4421",
+      26
+    ],
+    [
       "4531",
-      22
+      24
     ],
     [
       "4431",
       22
     ],
     [
-      "4421",
-      21
-    ],
-    [
-      "4409",
-      16
+      "4419",
+      19
     ],
     [
       "4611",
-      15
-    ],
-    [
-      "4419",
-      14
-    ],
-    [
-      "4453",
-      12
+      19
     ],
     [
       "4689",
-      12
+      18
     ],
     [
-      "4639",
-      11
+      "4409",
+      18
     ],
     [
       "4459",
-      9
+      15
+    ],
+    [
+      "4125",
+      15
+    ],
+    [
+      "4639",
+      13
     ]
   ],
   "top_cert_codes": [
     [
       "6519",
-      22
+      32
     ],
     [
       "6551",
-      6
-    ],
-    [
-      "6552",
-      3
-    ],
-    [
-      "6218",
-      2
+      7
     ],
     [
       "6225",
+      3
+    ],
+    [
+      "6217",
+      3
+    ],
+    [
+      "6552",
       2
     ],
     [
@@ -85,11 +86,7 @@
       1
     ],
     [
-      "6341",
-      1
-    ],
-    [
-      "6229",
+      "6218",
       1
     ],
     [
@@ -99,11 +96,25 @@
   ],
   "top_quota_open_jobs": [
     {
-      "id": 2114,
-      "institution": "T.C. HAZİNE VE MALİYE BAKANLIĞI",
-      "title": "Vergi Denetim Kurulu Başkanlığı 100 Vergi Müfettiş Yardımcısı Alacak",
+      "id": 2131,
+      "institution": "EGE ÜNİVERSİTESİ",
+      "title": "EGE ÜNİVERSİTESİ - 273 SÖZLEŞMELİ PERSONEL ALACAK",
+      "quota_display": "273 Kişi",
+      "end_date_str": "24 Aralık 2026"
+    },
+    {
+      "id": 2180,
+      "institution": "KONYA BÜYÜKŞEHİR BELEDİYE BAŞKANLIĞI",
+      "title": "KONYA BÜYÜKŞEHİR BELEDİYE BAŞKANLIĞI - 100 İTFAİYE ERİ ALACAK",
       "quota_display": "100 Kişi",
-      "end_date_str": "31 Aralık 2026"
+      "end_date_str": "29 Ocak 2027"
+    },
+    {
+      "id": 2213,
+      "institution": "BURSA BÜYÜKŞEHİR BELEDİYE BAŞKANLIĞI",
+      "title": "BURSA BÜYÜKŞEHİR BELEDİYE BAŞKANLIĞI - 90 MEMUR ALACAK",
+      "quota_display": "90 Kişi",
+      "end_date_str": "08 Ocak 2027"
     },
     {
       "id": 2019,
@@ -113,25 +124,11 @@
       "end_date_str": "28 Aralık 2026"
     },
     {
-      "id": 1656,
-      "institution": "REKABET KURUMU BAŞKANLIĞI",
-      "title": "REKABET KURUMU BAŞKANLIĞI - 55 REKABET UZMAN YARDIMCISI ALACAK",
-      "quota_display": "55 Kişi",
-      "end_date_str": "21 Aralık 2026"
-    },
-    {
-      "id": 1990,
-      "institution": "TÜRKİYE CUMHURİYETİ DEVLET DEMİRYOLLARI İŞLETMESİ GENEL MÜDÜRLÜĞÜ",
-      "title": "TÜRKİYE CUMHURİYETİ DEVLET DEMİRYOLLARI İŞLETMESİ GENEL MÜDÜRLÜĞÜ - 47 ENGELLİ - 20 ESKİ HÜKÜMLÜ/TMY ALIMI",
-      "quota_display": "47 Kişi",
-      "end_date_str": "28 Aralık 2026"
-    },
-    {
-      "id": 2110,
-      "institution": "MERSİN BÜYÜKŞEHİR BELEDİYE BAŞKANLIĞI",
-      "title": "Mersin Büyükşehir Belediye Başkanlığı 40 Zabıta Memuru Alım İlanı",
-      "quota_display": "40 Kişi",
-      "end_date_str": "01 Ocak 2027"
+      "id": 2177,
+      "institution": "BOLU ABANT İZZET BAYSAL ÜNİVERSİTESİ",
+      "title": "BOLU ABANT İZZET BAYSAL ÜNİVERSİTESİ - 64 ÖĞRETİM ÜYESİ ALACAK",
+      "quota_display": "64 Kişi",
+      "end_date_str": "30 Aralık 2026"
     }
   ],
   "member_aggregate": {
