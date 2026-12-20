@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-20T12:40:54.459611+00:00",
-  "generated_at_tr": "20.12.2026 15:40 TSİ",
+  "generated_at": "2026-12-20T20:24:09.038495+00:00",
+  "generated_at_tr": "20.12.2026 23:24 TSİ",
   "schedule": "Günde 3 kez otomatik (09:17 / 14:17 / 19:17 TSİ — GitHub Actions)",
   "agents": [
     {
@@ -9,7 +9,7 @@
       "module": "ArticleFetcherAgent",
       "role": "Resmi kurumlardan tam metin çekimi ve mükerrer kayıt eleme",
       "status": "active",
-      "last_run": "2026-12-20T12:40:30.104690+00:00",
+      "last_run": "2026-12-20T20:23:46.791056+00:00",
       "metrics": {
         "Taranan Ham Bülten": 14,
         "Benzersiz Kaynak": 14,
@@ -23,10 +23,10 @@
       "role": "NVIDIA Nemotron-3-Ultra-550B ile özgün Türkçe haber üretimi",
       "status": "active",
       "model": "nvidia/nemotron-3-ultra-550b-a55b",
-      "last_run": "2026-12-20T12:40:46.698464+00:00",
+      "last_run": "2026-12-20T20:24:02.801746+00:00",
       "metrics": {
-        "Üretilen Makale": 9,
-        "Ort. Kelime": 350,
+        "Üretilen Makale": 7,
+        "Ort. Kelime": 360,
         "Min / Max Kelime": "301 / 439"
       }
     },
@@ -36,9 +36,9 @@
       "module": "VisualCuratorAgent",
       "role": "Stok kütüphanesi + blur/karartma ile 1200x675 WebP dergi kapağı üretimi",
       "status": "active",
-      "last_run": "2026-12-20T12:40:46.698464+00:00",
+      "last_run": "2026-12-20T20:24:02.801746+00:00",
       "metrics": {
-        "WebP Kapak": 135,
+        "WebP Kapak": 137,
         "Stok Havuzu": 16,
         "Ort. Boyut": "39.7 KB"
       }
@@ -49,11 +49,11 @@
       "module": "QualityGateAgent",
       "role": "Kelime, kesik metin ([...]), encoding ve görsel yayın denetimi",
       "status": "active",
-      "last_run": "2026-12-20T12:40:46.698464+00:00",
+      "last_run": "2026-12-20T20:24:02.801746+00:00",
       "metrics": {
-        "Onaylanan": 9,
-        "Reddedilen": 5,
-        "Onay Oranı": "%64.3"
+        "Onaylanan": 7,
+        "Reddedilen": 7,
+        "Onay Oranı": "%50.0"
       }
     },
     {
@@ -62,15 +62,31 @@
       "module": "SSGBuilder + PatronAIBriefing",
       "role": "Statik HTML derleme, temiz sitemap ve NVIDIA yönetici brifingi",
       "status": "active",
-      "last_run": "2026-12-20T12:40:54.396915+00:00",
+      "last_run": "2026-12-20T20:24:08.986640+00:00",
       "metrics": {
-        "Statik Sayfa": 75,
+        "Statik Sayfa": 73,
         "Aktif İlan": 181,
         "Brifing": "Yerel Analitik"
       }
     }
   ],
   "recent_outputs": [
+    {
+      "headline": "AYM sendikal iş bırakmada maaş kesintisini ölçülü buldu",
+      "institution": "Kamu Sendikaları & Özlük Hakları",
+      "slug": "aym-sendikal-is-birakmada-maas-kesintisini-olculu-buldu",
+      "word_count": 371,
+      "generated_by": "nvidia_nemotron_550b_agent",
+      "publish_date": "17 Aralık 2026"
+    },
+    {
+      "headline": "Görevden Uzaklaştırma Maaş Kesintisine Faiz Ödenmesi Mahkeme Kararına Bağlı",
+      "institution": "Kamu Gündemi",
+      "slug": "gorevden-uzaklastirma-maas-kesintisine-faiz-odenmesi-mahkeme-kararina",
+      "word_count": 367,
+      "generated_by": "nvidia_nemotron_550b_agent",
+      "publish_date": "17 Aralık 2026"
+    },
     {
       "headline": "2027 asgari ücret: Bütçedeki yüzde 33,7 zam oranı mı?",
       "institution": "Kamu Gündemi",
@@ -110,38 +126,6 @@
       "word_count": 439,
       "generated_by": "nvidia_nemotron_550b_agent",
       "publish_date": "18 Aralık 2026"
-    },
-    {
-      "headline": "KPSS-2026/2 ile 3 Bin 778 Personel Alımı İçin Tercihler Başladı",
-      "institution": "ÖSYM",
-      "slug": "kpss-2026-2-ile-3-bin-778-personel-alimi-icin-tercihler-basladi",
-      "word_count": 303,
-      "generated_by": "nvidia_nemotron_550b_agent",
-      "publish_date": "17 Aralık 2026"
-    },
-    {
-      "headline": "AYM sendikal iş bırakmada maaş kesintisini ölçülü buldu",
-      "institution": "Kamu Sendikaları & Özlük Hakları",
-      "slug": "aym-sendikal-is-birakmada-maas-kesintisini-olculu-buldu",
-      "word_count": 371,
-      "generated_by": "nvidia_nemotron_550b_agent",
-      "publish_date": "17 Aralık 2026"
-    },
-    {
-      "headline": "Görevden Uzaklaştırma Maaş Kesintisine Faiz Ödenmesi Mahkeme Kararına Bağlı",
-      "institution": "Kamu Gündemi",
-      "slug": "gorevden-uzaklastirma-maas-kesintisine-faiz-odenmesi-mahkeme-kararina",
-      "word_count": 367,
-      "generated_by": "nvidia_nemotron_550b_agent",
-      "publish_date": "17 Aralık 2026"
-    },
-    {
-      "headline": "KPSS 2026/2 Tercih Süreci Başladı 3 Bin 778 Kadro İçin 24 Aralık'a Kadar Başvuru",
-      "institution": "ÖSYM",
-      "slug": "kpss-2026-2-tercih-sureci-basladi-3-bin-778-kadro-icin-24-aralik-a",
-      "word_count": 327,
-      "generated_by": "nvidia_nemotron_550b_agent",
-      "publish_date": "17 Aralık 2026"
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T12:18:03.264850Z",
+  "generated_at": "2026-12-20T20:06:30.318094Z",
   "total_sources": 12,
   "sources": [
     {
@@ -69,7 +69,7 @@
       "source_name": "Kamu Gündem Akışı",
       "status": "ok",
       "found": 15,
-      "saved": 3,
+      "saved": 4,
       "error": ""
     },
     {

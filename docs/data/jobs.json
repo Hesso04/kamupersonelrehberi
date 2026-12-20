@@ -3,12 +3,12 @@
     "portal_name": "Kamu Personel Rehberi",
     "tagline": "Türkiye Cumhuriyeti Resmi Kamu Personel Alım İlanları Portalı",
     "domain": "kamupersonelrehberiniz.me",
-    "generated_at": "2026-12-20T12:40:23.416854+00:00",
+    "generated_at": "2026-12-20T20:23:41.193404+00:00",
     "total_active_jobs": 181,
     "total_listed_jobs": 256,
     "total_quotas": 1729,
     "total_listed_quotas": 1992,
-    "active_visitors": 7454,
+    "active_visitors": 8864,
     "telegram_channel": "https://t.me/kamupersonelrehberi",
     "instagram_account": "https://instagram.com/kamupersonelrehberi",
     "categories": [
@@ -6591,9 +6591,9 @@
       "source_name": "SBB Kamu İlan",
       "has_pdf": true,
       "pdf_url": "documents/sbb_2190.pdf",
-      "pdf_verified": false,
-      "pdf_summary": "",
-      "positions_count": 0,
+      "pdf_verified": true,
+      "pdf_summary": "Süleyman Demirel Üniversitesi, 7 farklı kadro için toplam 7 öğretim elemanı alım ilanı yayınladı. Kadrolar Grafik Tasarım, Hat Sanatı, Tıbbi Farmakoloji, Nükleer Tıp, Mimarlık, Uluslararası Ticaret ve Lojistik ve Mantık alanlarında yer almaktadır.",
+      "positions_count": 7,
       "source_url": "https://kamuilan.sbb.gov.tr/",
       "is_featured": false,
       "req_v2": {
@@ -6606,7 +6606,9 @@
         "requires_military_completed": false,
         "employment_regime": "AKADEMIK",
         "application_channel": "kurum_web",
-        "special_conditions": [],
+        "special_conditions": [
+          "tecrube"
+        ],
         "market_role_key": null,
         "education_allowed": [
           "lisans"
@@ -6619,20 +6621,23 @@
         },
         "dept_by_edu": {
           "lisans": [
+            "4617",
+            "4655",
+            "4439",
+            "4131",
             "4445",
             "4301",
             "4315",
+            "4355",
             "4503",
-            "4617",
-            "4655",
             "4729"
           ]
         },
         "certs_required": [],
         "yds": {
-          "required": false,
-          "min_level": null,
-          "min_score": null
+          "required": true,
+          "min_level": "E",
+          "min_score": 50
         },
         "age_rule": {
           "max_age": null,
@@ -6646,9 +6651,189 @@
           "isparta"
         ],
         "is_nationwide": false,
-        "pdf_verified": false,
-        "pdf_summary": "",
-        "positions": []
+        "pdf_verified": true,
+        "pdf_summary": "Süleyman Demirel Üniversitesi, 7 farklı kadro için toplam 7 öğretim elemanı alım ilanı yayınladı. Kadrolar Grafik Tasarım, Hat Sanatı, Tıbbi Farmakoloji, Nükleer Tıp, Mimarlık, Uluslararası Ticaret ve Lojistik ve Mantık alanlarında yer almaktadır.",
+        "positions": [
+          {
+            "sira": 1,
+            "unvan": "Grafik Tasarım Öğretim Görevlisi (Ders Vermekle Görevli)",
+            "adet": 1,
+            "education_level": "yukseklisans",
+            "accepts_any_department": false,
+            "departments": [
+              "Grafik Tasarım",
+              "Grafik",
+              "Sanat ve Tasarım"
+            ],
+            "osym_codes": [],
+            "score_type": "OZEL",
+            "min_kpss": null,
+            "cert_codes": [],
+            "cert_notes": [
+              "Lisans sonrası yükseköğretim kurumlarında grafik tasarım alanında en az 5 yıl ders verme deneyimi"
+            ],
+            "yds_min_score": 50,
+            "max_age": null,
+            "gender": null,
+            "special_notes": [
+              "Grafik Tasarım Anasanat Dalında tezli yüksek lisans yapmış olmak",
+              "Grafik, Grafik Tasarım veya Sanat ve Tasarım Anasanat Dallarının birinde doktora veya sanatta yeterlik yapmış olmak"
+            ]
+          },
+          {
+            "sira": 2,
+            "unvan": "Geleneksel Türk Sanatları Hat Sanatı Öğretim Görevlisi (Ders Vermekle Görevli)",
+            "adet": 1,
+            "education_level": "yukseklisans",
+            "accepts_any_department": false,
+            "departments": [
+              "Geleneksel Türk Sanatları"
+            ],
+            "osym_codes": [],
+            "score_type": "OZEL",
+            "min_kpss": null,
+            "cert_codes": [],
+            "cert_notes": [
+              "Ebru branşında Kültür ve Turizm Bakanlığı Sanatçı Tanıtma Kartı sahibi olmak"
+            ],
+            "yds_min_score": 50,
+            "max_age": null,
+            "gender": null,
+            "special_notes": [
+              "Geleneksel Türk Sanatları Anasanat Dalında tezli yüksek lisans yapmış olmak",
+              "Yüksek lisans mezuniyeti sonrasında Ebru alanında Yükseköğretim Kurumunda 2 yıl ders verme deneyimine sahip olmak",
+              "Ebru alanında akademik ve sanatsal çalışmalar yapmış olmak"
+            ]
+          },
+          {
+            "sira": 3,
+            "unvan": "Tıbbi Farmakoloji Öğretim Görevlisi (Uygulamalı Birim)",
+            "adet": 1,
+            "education_level": "lisans",
+            "accepts_any_department": false,
+            "departments": [
+              "Veteriner Hekimlik"
+            ],
+            "osym_codes": [
+              "4617"
+            ],
+            "score_type": "OZEL",
+            "min_kpss": null,
+            "cert_codes": [],
+            "cert_notes": [
+              "Deney hayvanları kullanım sertifikasına sahip olmak"
+            ],
+            "yds_min_score": 50,
+            "max_age": null,
+            "gender": null,
+            "special_notes": [
+              "Veteriner Fakültesi mezunu olmak",
+              "En az 10 yıl veteriner hekimlik deneyimine sahip olmak",
+              "Toksikoloji alanında deneysel çalışmalar yapmış olmak"
+            ]
+          },
+          {
+            "sira": 4,
+            "unvan": "Nükleer Tıp Öğretim Görevlisi (Uygulamalı Birim)",
+            "adet": 1,
+            "education_level": "lisans",
+            "accepts_any_department": false,
+            "departments": [
+              "Fizik",
+              "Fizik Mühendisliği",
+              "Nükleer Enerji Mühendisliği"
+            ],
+            "osym_codes": [
+              "4655"
+            ],
+            "score_type": "OZEL",
+            "min_kpss": null,
+            "cert_codes": [],
+            "cert_notes": [],
+            "yds_min_score": 50,
+            "max_age": null,
+            "gender": null,
+            "special_notes": [
+              "Radyoterapi Fiziği, Diagnostik Radyoloji Fiziği veya Nükleer Tıp Fiziği alanlarından birinde lisansüstü eğitim yapmış olmak",
+              "Sağlık Bakanlığı tarafından Sağlık Fizikçisi olarak tescil edilmiş olmak"
+            ]
+          },
+          {
+            "sira": 5,
+            "unvan": "Öğretim Görevlisi (Uygulamalı Birim)",
+            "adet": 1,
+            "education_level": "doktora",
+            "accepts_any_department": false,
+            "departments": [
+              "Mimarlık"
+            ],
+            "osym_codes": [],
+            "score_type": "OZEL",
+            "min_kpss": null,
+            "cert_codes": [],
+            "cert_notes": [
+              "Proje Tasarımı ve Uygulama",
+              "Proje Yönetimi"
+            ],
+            "yds_min_score": 85,
+            "max_age": null,
+            "gender": null,
+            "special_notes": [
+              "Mimarlık bölümü lisans mezunu olmak",
+              "Mimarlık alanında tezli yüksek lisans ve doktora yapmış olmak",
+              "Alanında lisans sonrası en az 3 yıl deneyim sahibi olmak",
+              "Belgelendirmek kaydıyla projelerde görev almış olmak"
+            ]
+          },
+          {
+            "sira": 6,
+            "unvan": "Uluslararası Ticaret ve Lojistik Araştırma Görevlisi",
+            "adet": 1,
+            "education_level": "lisans",
+            "accepts_any_department": false,
+            "departments": [
+              "Uluslararası Ticaret ve Lojistik"
+            ],
+            "osym_codes": [
+              "4439"
+            ],
+            "score_type": "OZEL",
+            "min_kpss": null,
+            "cert_codes": [],
+            "cert_notes": [],
+            "yds_min_score": 50,
+            "max_age": null,
+            "gender": null,
+            "special_notes": [
+              "Uluslararası Ticaret ve Lojistik Bölümü lisans mezunu olmak",
+              "Uluslararası Ticaret ve Lojistik Anabilim Dalında tezli yüksek lisans veya doktora yapıyor olmak"
+            ]
+          },
+          {
+            "sira": 7,
+            "unvan": "Mantık Araştırma Görevlisi",
+            "adet": 1,
+            "education_level": "lisans",
+            "accepts_any_department": false,
+            "departments": [
+              "Felsefe ve Din Bilimleri"
+            ],
+            "osym_codes": [
+              "4131"
+            ],
+            "score_type": "OZEL",
+            "min_kpss": null,
+            "cert_codes": [],
+            "cert_notes": [],
+            "yds_min_score": 70,
+            "max_age": null,
+            "gender": null,
+            "special_notes": [
+              "İlahiyat Fakültesi lisans mezunu olmak",
+              "Felsefe ve Din Bilimleri (Mantık) alanında doktora yapıyor olmak"
+            ]
+          }
+        ]
       },
       "inferred_education": [
         "lisans"
@@ -6656,12 +6841,15 @@
       "inferred_score_type": "ALES_YOK",
       "inferred_min_kpss": null,
       "inferred_dept_codes": [
+        "4617",
+        "4655",
+        "4439",
+        "4131",
         "4445",
         "4301",
         "4315",
+        "4355",
         "4503",
-        "4617",
-        "4655",
         "4729"
       ],
       "inferred_cert_codes": [],
@@ -7444,8 +7632,7 @@
       ],
       "inferred_max_age": 30,
       "inferred_is_kpss_free": false,
-      "inferred_is_4b": true,
-      "detail_url": "/ilan/emirdag-belediye-baskanligi-sozlesmeli-personel-2182/"
+      "inferred_is_4b": true
     },
     {
       "id": 2181,
@@ -9324,9 +9511,9 @@
       "source_name": "SBB Kamu İlan",
       "has_pdf": true,
       "pdf_url": "documents/sbb_2166.pdf",
-      "pdf_verified": false,
-      "pdf_summary": "",
-      "positions_count": 0,
+      "pdf_verified": true,
+      "pdf_summary": "Gelir İdaresi Başkanlığı tarafından 40 Devlet Gelir Uzman Yardımcısı alınacak. KPSS (A) puan türü ile 70 ve üzeri puan şartı, 35 yaş sınırı ve lisans mezuniyeti gerekmektedir.",
+      "positions_count": 1,
       "source_url": "https://kamuilan.sbb.gov.tr/",
       "is_featured": true,
       "req_v2": {
@@ -9349,7 +9536,8 @@
         "score_by_edu": {
           "lisans": {
             "score_type": "KPSS_A",
-            "min_baraj": 70.0
+            "min_score": 70,
+            "is_kpss_free": false
           }
         },
         "dept_by_edu": {
@@ -9375,15 +9563,46 @@
         "has_interview": true,
         "cities": [],
         "is_nationwide": true,
-        "pdf_verified": false,
-        "pdf_summary": "",
-        "positions": []
+        "pdf_verified": true,
+        "pdf_summary": "Gelir İdaresi Başkanlığı tarafından 40 Devlet Gelir Uzman Yardımcısı alınacak. KPSS (A) puan türü ile 70 ve üzeri puan şartı, 35 yaş sınırı ve lisans mezuniyeti gerekmektedir.",
+        "positions": [
+          {
+            "sira": 1,
+            "unvan": "Devlet Gelir Uzman Yardımcısı",
+            "adet": 40,
+            "education_level": "lisans",
+            "accepts_any_department": false,
+            "departments": [
+              "Hukuk",
+              "Siyasal Bilgiler",
+              "İktisat",
+              "İşletme",
+              "İktisadi ve İdari Bilimler"
+            ],
+            "osym_codes": [
+              "4419",
+              "4421",
+              "4431"
+            ],
+            "score_type": "KPSS_A",
+            "min_kpss": 70,
+            "cert_codes": [],
+            "cert_notes": [],
+            "yds_min_score": null,
+            "max_age": 35,
+            "gender": null,
+            "special_notes": [
+              "Yazılı ve sözlü iki aşamalı sınav",
+              "Sözlü sınavda en az 70 puan şartı"
+            ]
+          }
+        ]
       },
       "inferred_education": [
         "lisans"
       ],
       "inferred_score_type": "KPSS_A",
-      "inferred_min_kpss": 70.0,
+      "inferred_min_kpss": 70,
       "inferred_dept_codes": [
         "4419",
         "4421",
@@ -9392,7 +9611,8 @@
       "inferred_cert_codes": [],
       "inferred_max_age": 35,
       "inferred_is_kpss_free": false,
-      "inferred_is_4b": false
+      "inferred_is_4b": false,
+      "detail_url": "/ilan/gelir-idaresi-baskanligi-devlet-gelir-uzman-yardimcisi-2166/"
     },
     {
       "id": 2165,
@@ -10199,8 +10419,7 @@
       "inferred_cert_codes": [],
       "inferred_max_age": null,
       "inferred_is_kpss_free": true,
-      "inferred_is_4b": false,
-      "detail_url": "/ilan/ankara-kalkinma-ajansi-surekli-isci-2162/"
+      "inferred_is_4b": false
     },
     {
       "id": 2161,
@@ -12512,9 +12731,9 @@
       "source_name": "SBB Kamu İlan",
       "has_pdf": true,
       "pdf_url": "documents/sbb_2149.pdf",
-      "pdf_verified": false,
-      "pdf_summary": "",
-      "positions_count": 0,
+      "pdf_verified": true,
+      "pdf_summary": "İpekyolu Kalkınma Ajansı'na 1 Uzman ve 1 Büro Görevlisi olmak üzere toplam 2 sözleşmeli personel alınacak. Uzman için KPSS P1/P2/P3/P12/P13/P14/P19/P24/P25/P26/P29/P34/P39 türlerinden en az 80, Büro Görevlisi için KPSS P1/P2/P3/P14/P15/P16/P19/P20/P21/P24/P25/P26/P29/P30/P31 türlerinden en az 70 puan gerekli.",
+      "positions_count": 2,
       "source_url": "https://kamuilan.sbb.gov.tr/",
       "is_featured": false,
       "req_v2": {
@@ -12532,28 +12751,37 @@
         ],
         "market_role_key": "KPSS_B_4B_DESTEK",
         "education_allowed": [
-          "lisans",
-          "ortaogretim"
+          "lisans"
         ],
         "score_by_edu": {
           "lisans": {
             "score_type": "P3",
-            "min_baraj": 80.0
-          },
-          "ortaogretim": {
-            "score_type": "P94",
-            "min_baraj": 80.0
+            "min_score": 70,
+            "is_kpss_free": false
           }
         },
         "dept_by_edu": {
           "lisans": [
+            "4431",
+            "4421",
+            "4409",
+            "4425",
+            "4429",
+            "4419",
             "4453",
             "4459",
-            "4463"
-          ],
-          "ortaogretim": []
+            "4463",
+            "4502",
+            "4689"
+          ]
         },
-        "certs_required": [],
+        "certs_required": [
+          {
+            "code": "6551",
+            "optional_by_transcript": false,
+            "exempt_dept_codes": []
+          }
+        ],
         "yds": {
           "required": true,
           "min_level": "C",
@@ -12564,29 +12792,121 @@
           "min_age": null,
           "basis": "jan1"
         },
-        "gender": "erkek",
+        "gender": null,
         "is_4b": true,
         "has_interview": true,
         "cities": [
           "gaziantep"
         ],
         "is_nationwide": false,
-        "pdf_verified": false,
-        "pdf_summary": "",
-        "positions": []
+        "pdf_verified": true,
+        "pdf_summary": "İpekyolu Kalkınma Ajansı'na 1 Uzman ve 1 Büro Görevlisi olmak üzere toplam 2 sözleşmeli personel alınacak. Uzman için KPSS P1/P2/P3/P12/P13/P14/P19/P24/P25/P26/P29/P34/P39 türlerinden en az 80, Büro Görevlisi için KPSS P1/P2/P3/P14/P15/P16/P19/P20/P21/P24/P25/P26/P29/P30/P31 türlerinden en az 70 puan gerekli.",
+        "positions": [
+          {
+            "sira": 1,
+            "unvan": "Uzman Personel",
+            "adet": 1,
+            "education_level": "lisans",
+            "accepts_any_department": false,
+            "departments": [
+              "Mühendislik Bölümleri",
+              "İşletme",
+              "İktisat",
+              "İstatistik",
+              "Ekonometri",
+              "Çalışma Ekonomisi ve Endüstri İlişkileri",
+              "Hukuk",
+              "Maliye",
+              "Kamu Yönetimi",
+              "Siyaset Bilimi ve Kamu Yönetimi",
+              "Uluslararası İlişkiler",
+              "Siyaset Bilimi ve Uluslararası İlişkiler"
+            ],
+            "osym_codes": [
+              "4431",
+              "4421",
+              "4409",
+              "4425",
+              "4429",
+              "4419",
+              "4453",
+              "4459",
+              "4463",
+              "4502",
+              "4689"
+            ],
+            "score_type": "P3",
+            "min_kpss": 80,
+            "cert_codes": [
+              "6551"
+            ],
+            "cert_notes": [
+              "YDS/E-YDS (C) düzeyinde yabancı dil belgesi gerekli"
+            ],
+            "yds_min_score": null,
+            "max_age": null,
+            "gender": null,
+            "special_notes": [
+              "Sözlü sınav (en az 70 puan)",
+              "Askerlik şartı (erkekler için)"
+            ]
+          },
+          {
+            "sira": 2,
+            "unvan": "Destek Personeli (Büro Görevlisi)",
+            "adet": 1,
+            "education_level": "lisans",
+            "accepts_any_department": false,
+            "departments": [
+              "İşletme",
+              "İktisat",
+              "Ekonometri",
+              "Maliye",
+              "Kamu Yönetimi",
+              "Siyaset Bilimi ve Kamu Yönetimi"
+            ],
+            "osym_codes": [
+              "4431",
+              "4421",
+              "4425",
+              "4453",
+              "4459"
+            ],
+            "score_type": "P3",
+            "min_kpss": 70,
+            "cert_codes": [],
+            "cert_notes": [],
+            "yds_min_score": null,
+            "max_age": null,
+            "gender": null,
+            "special_notes": [
+              "Sözlü sınav (en az 70 puan)",
+              "Askerlik şartı (erkekler için)"
+            ]
+          }
+        ]
       },
       "inferred_education": [
-        "lisans",
-        "ortaogretim"
+        "lisans"
       ],
       "inferred_score_type": "P3",
-      "inferred_min_kpss": 80.0,
+      "inferred_min_kpss": 70,
       "inferred_dept_codes": [
+        "4431",
+        "4421",
+        "4409",
+        "4425",
+        "4429",
+        "4419",
         "4453",
         "4459",
-        "4463"
+        "4463",
+        "4502",
+        "4689"
       ],
-      "inferred_cert_codes": [],
+      "inferred_cert_codes": [
+        "6551"
+      ],
       "inferred_max_age": null,
       "inferred_is_kpss_free": false,
       "inferred_is_4b": true
@@ -13653,9 +13973,9 @@
       "source_name": "SBB Kamu İlan",
       "has_pdf": true,
       "pdf_url": "documents/sbb_2143.pdf",
-      "pdf_verified": false,
-      "pdf_summary": "",
-      "positions_count": 0,
+      "pdf_verified": true,
+      "pdf_summary": "TPAO Trakya Bölge Müdürlüğü'ne 9 ön lisans mezunu personel alınacak. Başvurular 15.12.2026-21.12.2026 tarihleri arasında Kırklareli İŞKUR ile yapılacak. KPSS P93 puan türü ve 35 yaş sınırı geçerli.",
+      "positions_count": 9,
       "source_url": "https://kamuilan.sbb.gov.tr/",
       "is_featured": false,
       "req_v2": {
@@ -13674,42 +13994,33 @@
         ],
         "market_role_key": "BELEDIYE_ITFAIYE",
         "education_allowed": [
-          "onlisans",
-          "ortaogretim"
+          "onlisans"
         ],
         "score_by_edu": {
           "onlisans": {
             "score_type": "P93",
-            "min_baraj": 60.0
-          },
-          "ortaogretim": {
-            "score_type": "P94",
-            "min_baraj": 60.0
+            "min_score": null,
+            "is_kpss_free": false
           }
         },
         "dept_by_edu": {
           "onlisans": [
-            "3005",
-            "3173",
-            "3225",
-            "3249",
             "3319",
+            "3293",
+            "3225",
+            "3179",
+            "3191",
             "3331",
-            "3366"
-          ],
-          "ortaogretim": [
-            "2005",
-            "2045",
-            "2047",
-            "2055",
-            "2061",
-            "2071",
-            "2077"
+            "3366",
+            "3389",
+            "3005",
+            "3249",
+            "3173"
           ]
         },
         "certs_required": [
           {
-            "code": "6551",
+            "code": "6519",
             "optional_by_transcript": false,
             "exempt_dept_codes": []
           }
@@ -13724,43 +14035,447 @@
           "min_age": null,
           "basis": "jan1"
         },
-        "gender": "erkek",
+        "gender": null,
         "is_4b": false,
         "has_interview": true,
         "cities": [],
         "is_nationwide": true,
-        "pdf_verified": false,
-        "pdf_summary": "",
-        "positions": []
+        "pdf_verified": true,
+        "pdf_summary": "TPAO Trakya Bölge Müdürlüğü'ne 9 ön lisans mezunu personel alınacak. Başvurular 15.12.2026-21.12.2026 tarihleri arasında Kırklareli İŞKUR ile yapılacak. KPSS P93 puan türü ve 35 yaş sınırı geçerli.",
+        "positions": [
+          {
+            "sira": 1,
+            "unvan": "Ambarcı (Kod.202T)",
+            "adet": 1,
+            "education_level": "onlisans",
+            "accepts_any_department": false,
+            "departments": [
+              "Makine",
+              "Motor",
+              "İş Makineleri",
+              "Makine Metep",
+              "Makine Teknisyenliği",
+              "Makine Yağları ve Yağlama Teknolojisi",
+              "Talaşlı Üretim",
+              "Talaşsız Şekillendirme",
+              "Termik Santral Makineleri",
+              "Tesviye",
+              "Motor Otomotiv",
+              "Oto Elektrik-Elektronik",
+              "Oto Elektrik ve Elektroniği",
+              "Oto Motor Teknolojileri",
+              "Otobüs Tamir ve Bakım",
+              "Otomotiv",
+              "Otomotiv Endüstrisi",
+              "Otomotiv Metep",
+              "Otomotiv Satış Sonrası Hizmet",
+              "Otomotiv Tasarım ve İmalat",
+              "İşletme",
+              "İşletmecilik",
+              "İşletme Yönetimi",
+              "Genel İşletme"
+            ],
+            "osym_codes": [
+              "3319",
+              "3293",
+              "3225"
+            ],
+            "score_type": "P93",
+            "min_kpss": null,
+            "cert_codes": [
+              "6519"
+            ],
+            "cert_notes": [
+              "B sınıfı sürücü belgesine sahip olmak",
+              "Microsoft Office uygulamalarını iyi derecede kullanabilmek (Word, Excel, Outlook, vb.)"
+            ],
+            "yds_min_score": null,
+            "max_age": 35,
+            "gender": null,
+            "special_notes": [
+              "Seyahat engeli ve arazi çalışmasına mani hali bulunmamak",
+              "Erkek adaylar için askerlik ile ilişki bulunmamak",
+              "Sözlü sınav"
+            ]
+          },
+          {
+            "sira": 2,
+            "unvan": "Bakım Onarımcı (Kod.205T)",
+            "adet": 1,
+            "education_level": "onlisans",
+            "accepts_any_department": false,
+            "departments": [
+              "Motor",
+              "Motor Otomotiv",
+              "Oto Elektrik-Elektronik",
+              "Oto Elektrik ve Elektroniği",
+              "Oto Motor Teknolojileri",
+              "Otobüs Tamir ve Bakım",
+              "Otomotiv",
+              "Otomotiv Endüstrisi",
+              "Otomotiv Metep",
+              "Otomotiv Satış Sonrası Hizmet",
+              "Otomotiv Tasarım ve İmalat",
+              "Makine",
+              "İş Makineleri",
+              "Makine Metep",
+              "Makine Teknisyenliği",
+              "Makine Yağları ve Yağlama Teknolojisi",
+              "Talaşlı Üretim",
+              "Talaşsız Şekillendirme",
+              "Termik Santral Makineleri",
+              "Tesviye"
+            ],
+            "osym_codes": [
+              "3293",
+              "3319"
+            ],
+            "score_type": "P93",
+            "min_kpss": null,
+            "cert_codes": [
+              "6519"
+            ],
+            "cert_notes": [
+              "B sınıfı sürücü belgesine sahip olmak",
+              "Microsoft Office uygulamalarını iyi derecede kullanabilmek (Word, Excel, Outlook, vb.)"
+            ],
+            "yds_min_score": null,
+            "max_age": 35,
+            "gender": null,
+            "special_notes": [
+              "Seyahat engeli ve arazi çalışmasına mani hali bulunmamak",
+              "Erkek adaylar için askerlik ile ilişki bulunmamak",
+              "Sözlü sınav"
+            ]
+          },
+          {
+            "sira": 3,
+            "unvan": "Servis Görevlisi-B (Kod.206T)",
+            "adet": 1,
+            "education_level": "onlisans",
+            "accepts_any_department": false,
+            "departments": [
+              "Büro Yönetimi ve Yönetici Asistanlığı",
+              "Büro Hizmetleri ve Sekreterlik",
+              "Büro Hizmetleri ve Yönetici Asistanlığı",
+              "Büro Yönetimi",
+              "Büro Yönetimi ve Sekreterlik",
+              "Ofis Teknolojileri ve Yönetimi",
+              "Sekreterlik",
+              "Yönetici Asistanlığı ve Ofis Yönetimi",
+              "İnsan Kaynakları Yönetimi",
+              "İnsan Kaynakları",
+              "Personel Yönetimi",
+              "İşletme",
+              "İşletmecilik",
+              "İşletme Yönetimi",
+              "Genel İşletme",
+              "Endüstriyel Yönetim",
+              "Girişimcilik ve Proje Yönetim",
+              "Girişimcilik ve Proje Yönetim Asistanlığı",
+              "İş İdaresi",
+              "Sevk ve İdare",
+              "Ticaret ve Yönetim",
+              "Yöneticilik",
+              "Yönetim",
+              "Yönetim Bilimleri"
+            ],
+            "osym_codes": [
+              "3179",
+              "3191",
+              "3225"
+            ],
+            "score_type": "P93",
+            "min_kpss": null,
+            "cert_codes": [
+              "6519"
+            ],
+            "cert_notes": [
+              "B sınıfı sürücü belgesine sahip olmak",
+              "Microsoft Office uygulamalarını iyi derecede kullanabilmek (Word, Excel, Outlook, vb.)"
+            ],
+            "yds_min_score": null,
+            "max_age": 35,
+            "gender": null,
+            "special_notes": [
+              "Seyahat engeli ve arazi çalışmasına mani hali bulunmamak",
+              "Erkek adaylar için askerlik ile ilişki bulunmamak",
+              "Sözlü sınav"
+            ]
+          },
+          {
+            "sira": 4,
+            "unvan": "İnşaat Teknisyeni-B (Kod.207T)",
+            "adet": 1,
+            "education_level": "onlisans",
+            "accepts_any_department": false,
+            "departments": [
+              "İnşaat Teknolojisi",
+              "Altyapı",
+              "İnşaat",
+              "İnşaat Teknikerliği",
+              "Yapı Tesisat Teknolojisi",
+              "Yapı Donatım Teknolojisi",
+              "Yapı Donatımı Teknolojisi",
+              "Yapı",
+              "Sıhhi Tesisat",
+              "Tesisat Teknolojisi",
+              "İnşaat Yapı",
+              "Yapı İnşaat"
+            ],
+            "osym_codes": [
+              "3331"
+            ],
+            "score_type": "P93",
+            "min_kpss": null,
+            "cert_codes": [
+              "6519"
+            ],
+            "cert_notes": [
+              "B sınıfı sürücü belgesine sahip olmak",
+              "Microsoft Office uygulamalarını iyi derecede kullanabilmek (Word, Excel, Outlook, vb.)"
+            ],
+            "yds_min_score": null,
+            "max_age": 35,
+            "gender": null,
+            "special_notes": [
+              "İnşaat Teknisyenliği alanında en az 2 Yıl meslek deneyim sahibi olmak ve bu deneyimi belgelendirmek",
+              "Seyahat engeli ve arazi çalışmasına mani hali bulunmamak",
+              "Erkek adaylar için askerlik ile ilişki bulunmamak",
+              "Sözlü sınav"
+            ]
+          },
+          {
+            "sira": 5,
+            "unvan": "İş Güvenliği Teknisyeni-B (Kod.209T)",
+            "adet": 1,
+            "education_level": "onlisans",
+            "accepts_any_department": false,
+            "departments": [
+              "İş Sağlığı ve Güvenliği",
+              "İşçi Sağlığı ve Güvenliği"
+            ],
+            "osym_codes": [
+              "3366"
+            ],
+            "score_type": "P93",
+            "min_kpss": null,
+            "cert_codes": [
+              "6519"
+            ],
+            "cert_notes": [
+              "B sınıfı sürücü belgesine sahip olmak",
+              "Microsoft Office uygulamalarını iyi derecede kullanabilmek (Word, Excel, Outlook, vb.)"
+            ],
+            "yds_min_score": null,
+            "max_age": 35,
+            "gender": null,
+            "special_notes": [
+              "Seyahat engeli ve arazi çalışmasına mani hali bulunmamak",
+              "Erkek adaylar için askerlik ile ilişki bulunmamak",
+              "Sözlü sınav"
+            ]
+          },
+          {
+            "sira": 6,
+            "unvan": "Denetim ve Kontrol Sorumlusu (Kod.211T)",
+            "adet": 1,
+            "education_level": "onlisans",
+            "accepts_any_department": false,
+            "departments": [
+              "Güvenlik",
+              "Güvenlik ve Koruma",
+              "Savunma ve Güvenlik",
+              "İstihbarat",
+              "Özel Güvenlik ve Koruma",
+              "Kamu Güvenliği ve Asayişin Sağlanması",
+              "İtfaiyecilik ve Yangın Güvenliği",
+              "İtfaiyecilik ve Sivil Savunma",
+              "Sivil Savunma",
+              "Sivil Savunma ve İtfaiyecilik"
+            ],
+            "osym_codes": [
+              "3389",
+              "3005"
+            ],
+            "score_type": "P93",
+            "min_kpss": null,
+            "cert_codes": [
+              "6519"
+            ],
+            "cert_notes": [
+              "B sınıfı sürücü belgesine sahip olmak",
+              "Microsoft Office uygulamalarını iyi derecede kullanabilmek (Word, Excel, Outlook, vb.)"
+            ],
+            "yds_min_score": null,
+            "max_age": 35,
+            "gender": null,
+            "special_notes": [
+              "Seyahat engeli ve arazi çalışmasına mani hali bulunmamak",
+              "Erkek adaylar için askerlik ile ilişki bulunmamak",
+              "Sözlü sınav"
+            ]
+          },
+          {
+            "sira": 7,
+            "unvan": "Sistem Destekçisi (Bilgi/İletişim Sistemleri) (Kod.212T)",
+            "adet": 1,
+            "education_level": "onlisans",
+            "accepts_any_department": false,
+            "departments": [
+              "Bilgisayar Teknolojisi",
+              "Bilişim Sistemleri ve Teknolojileri",
+              "Bilgisayar Donanımı",
+              "Bilgisayar Teknolojileri",
+              "Bilgisayar Teknolojileri ve Bilişim Sistemleri",
+              "Bilgisayar Teknolojileri ve Yönetimi",
+              "Bilgisayar ve Enformasyon Sistemleri",
+              "Bilgisayar Teknolojisi ve Programlama",
+              "Bilgisayar Programcılığı"
+            ],
+            "osym_codes": [
+              "3249"
+            ],
+            "score_type": "P93",
+            "min_kpss": null,
+            "cert_codes": [
+              "6519"
+            ],
+            "cert_notes": [
+              "B sınıfı sürücü belgesine sahip olmak",
+              "Microsoft Office uygulamalarını iyi derecede kullanabilmek (Word, Excel, Outlook, vb.)"
+            ],
+            "yds_min_score": null,
+            "max_age": 35,
+            "gender": null,
+            "special_notes": [
+              "Seyahat engeli ve arazi çalışmasına mani hali bulunmamak",
+              "Erkek adaylar için askerlik ile ilişki bulunmamak",
+              "Sözlü sınav"
+            ]
+          },
+          {
+            "sira": 8,
+            "unvan": "İK Servis Görevlisi-B (Kod.216T)",
+            "adet": 1,
+            "education_level": "onlisans",
+            "accepts_any_department": false,
+            "departments": [
+              "Büro Yönetimi ve Yönetici Asistanlığı",
+              "Büro Hizmetleri ve Sekreterlik",
+              "Büro Hizmetleri ve Yönetici Asistanlığı",
+              "Büro Yönetimi",
+              "Büro Yönetimi ve Sekreterlik",
+              "Ofis Teknolojileri ve Yönetimi",
+              "Sekreterlik",
+              "Yönetici Asistanlığı ve Ofis Yönetimi",
+              "İnsan Kaynakları Yönetimi",
+              "İnsan Kaynakları",
+              "Personel Yönetimi",
+              "İşletme",
+              "İşletmecilik",
+              "İşletme Yönetimi",
+              "Genel İşletme",
+              "Endüstriyel Yönetim",
+              "Girişimcilik ve Proje Yönetim",
+              "Girişimcilik ve Proje Yönetim Asistanlığı",
+              "İş İdaresi",
+              "Sevk ve İdare",
+              "Ticaret ve Yönetim",
+              "Yöneticilik",
+              "Yönetim",
+              "Yönetim Bilimleri"
+            ],
+            "osym_codes": [
+              "3179",
+              "3191",
+              "3225"
+            ],
+            "score_type": "P93",
+            "min_kpss": null,
+            "cert_codes": [
+              "6519"
+            ],
+            "cert_notes": [
+              "B sınıfı sürücü belgesine sahip olmak",
+              "Microsoft Office uygulamalarını iyi derecede kullanabilmek (Word, Excel, Outlook, vb.)"
+            ],
+            "yds_min_score": null,
+            "max_age": 35,
+            "gender": null,
+            "special_notes": [
+              "Seyahat engeli ve arazi çalışmasına mani hali bulunmamak",
+              "Erkek adaylar için askerlik ile ilişki bulunmamak",
+              "Sözlü sınav"
+            ]
+          },
+          {
+            "sira": 9,
+            "unvan": "Muhasebe Servis Görevlisi-B (Kod.217T)",
+            "adet": 1,
+            "education_level": "onlisans",
+            "accepts_any_department": false,
+            "departments": [
+              "Muhasebe ve Vergi Uygulamaları",
+              "Bilgisayar Destekli Muhasebe",
+              "Bilgisayarlı Muhasebe",
+              "Bilgisayarlı Muhasebe ve Vergi Uygulamaları",
+              "İşletme Muhasebe",
+              "Muhasebe",
+              "Muhasebe ve Finans",
+              "Muhasebe ve Finansman",
+              "Muhasebe ve Uygulamaları"
+            ],
+            "osym_codes": [
+              "3173",
+              "3249",
+              "3225"
+            ],
+            "score_type": "P93",
+            "min_kpss": null,
+            "cert_codes": [
+              "6519"
+            ],
+            "cert_notes": [
+              "B sınıfı sürücü belgesine sahip olmak",
+              "Microsoft Office uygulamalarını iyi derecede kullanabilmek (Word, Excel, Outlook, vb.)"
+            ],
+            "yds_min_score": null,
+            "max_age": 35,
+            "gender": null,
+            "special_notes": [
+              "Seyahat engeli ve arazi çalışmasına mani hali bulunmamak",
+              "Erkek adaylar için askerlik ile ilişki bulunmamak",
+              "Sözlü sınav"
+            ]
+          }
+        ]
       },
       "inferred_education": [
-        "onlisans",
-        "ortaogretim"
+        "onlisans"
       ],
       "inferred_score_type": "P93",
-      "inferred_min_kpss": 60.0,
+      "inferred_min_kpss": null,
       "inferred_dept_codes": [
-        "3005",
-        "3173",
-        "3225",
-        "3249",
         "3319",
+        "3293",
+        "3225",
+        "3179",
+        "3191",
         "3331",
         "3366",
-        "2005",
-        "2045",
-        "2047",
-        "2055",
-        "2061",
-        "2071",
-        "2077"
+        "3389",
+        "3005",
+        "3249",
+        "3173"
       ],
       "inferred_cert_codes": [
-        "6551"
+        "6519"
       ],
       "inferred_max_age": 35,
       "inferred_is_kpss_free": false,
-      "inferred_is_4b": false
+      "inferred_is_4b": false,
+      "detail_url": "/ilan/turkiye-petrolleri-anonim-ortakligi-kisilik-onlisans-mezunu-personel-2143/"
     },
     {
       "id": 2137,
