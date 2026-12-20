@@ -1,21 +1,21 @@
 {
-  "generated_at": "2026-12-19T12:12:31.420823Z",
+  "generated_at": "2026-12-20T12:21:59.248703Z",
   "total_sources": 8,
   "sources": [
     {
       "source_name": "SBB Kamu İlan",
-      "status": "ok",
-      "found": 164,
-      "added": 89,
-      "duplicates": 70,
-      "error": ""
+      "status": "empty",
+      "found": 0,
+      "added": 0,
+      "duplicates": 0,
+      "error": "Kaynak 0 ilan döndürdü (IP kısıtı veya boş liste)"
     },
     {
       "source_name": "Resmi Gazete",
       "status": "ok",
-      "found": 13,
-      "added": 7,
-      "duplicates": 6,
+      "found": 4,
+      "added": 3,
+      "duplicates": 1,
       "error": ""
     },
     {
@@ -31,7 +31,7 @@
       "status": "ok",
       "found": 53,
       "added": 0,
-      "duplicates": 49,
+      "duplicates": 48,
       "error": ""
     },
     {
@@ -44,11 +44,11 @@
     },
     {
       "source_name": "Yerel Yönetimler & ÇSB",
-      "status": "ok",
-      "found": 9,
-      "added": 2,
-      "duplicates": 7,
-      "error": ""
+      "status": "empty",
+      "found": 0,
+      "added": 0,
+      "duplicates": 0,
+      "error": "Kaynak 0 ilan döndürdü (IP kısıtı veya boş liste)"
     },
     {
       "source_name": "Bakanlık Personel Portalları",
@@ -61,9 +61,9 @@
     {
       "source_name": "ÖSYM Merkezi Atama",
       "status": "ok",
-      "found": 6,
+      "found": 3,
       "added": 0,
-      "duplicates": 6,
+      "duplicates": 3,
       "error": ""
     }
   ]

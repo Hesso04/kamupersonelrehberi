@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-19T12:32:43.600760+00:00",
-  "generated_at_tr": "19.12.2026 15:32 TSİ",
+  "generated_at": "2026-12-20T12:40:54.459611+00:00",
+  "generated_at_tr": "20.12.2026 15:40 TSİ",
   "schedule": "Günde 3 kez otomatik (09:17 / 14:17 / 19:17 TSİ — GitHub Actions)",
   "agents": [
     {
@@ -9,10 +9,10 @@
       "module": "ArticleFetcherAgent",
       "role": "Resmi kurumlardan tam metin çekimi ve mükerrer kayıt eleme",
       "status": "active",
-      "last_run": "2026-12-19T12:28:40.965981+00:00",
+      "last_run": "2026-12-20T12:40:30.104690+00:00",
       "metrics": {
-        "Taranan Ham Bülten": 17,
-        "Benzersiz Kaynak": 17,
+        "Taranan Ham Bülten": 14,
+        "Benzersiz Kaynak": 14,
         "Elenen Mükerrer": 0
       }
     },
@@ -23,11 +23,11 @@
       "role": "NVIDIA Nemotron-3-Ultra-550B ile özgün Türkçe haber üretimi",
       "status": "active",
       "model": "nvidia/nemotron-3-ultra-550b-a55b",
-      "last_run": "2026-12-19T12:32:01.209598+00:00",
+      "last_run": "2026-12-20T12:40:46.698464+00:00",
       "metrics": {
-        "Üretilen Makale": 13,
-        "Ort. Kelime": 342,
-        "Min / Max Kelime": "284 / 439"
+        "Üretilen Makale": 9,
+        "Ort. Kelime": 350,
+        "Min / Max Kelime": "301 / 439"
       }
     },
     {
@@ -36,11 +36,11 @@
       "module": "VisualCuratorAgent",
       "role": "Stok kütüphanesi + blur/karartma ile 1200x675 WebP dergi kapağı üretimi",
       "status": "active",
-      "last_run": "2026-12-19T12:32:01.209598+00:00",
+      "last_run": "2026-12-20T12:40:46.698464+00:00",
       "metrics": {
-        "WebP Kapak": 131,
+        "WebP Kapak": 135,
         "Stok Havuzu": 16,
-        "Ort. Boyut": "39.6 KB"
+        "Ort. Boyut": "39.7 KB"
       }
     },
     {
@@ -49,11 +49,11 @@
       "module": "QualityGateAgent",
       "role": "Kelime, kesik metin ([...]), encoding ve görsel yayın denetimi",
       "status": "active",
-      "last_run": "2026-12-19T12:32:01.209598+00:00",
+      "last_run": "2026-12-20T12:40:46.698464+00:00",
       "metrics": {
-        "Onaylanan": 13,
-        "Reddedilen": 4,
-        "Onay Oranı": "%76.5"
+        "Onaylanan": 9,
+        "Reddedilen": 5,
+        "Onay Oranı": "%64.3"
       }
     },
     {
@@ -62,15 +62,31 @@
       "module": "SSGBuilder + PatronAIBriefing",
       "role": "Statik HTML derleme, temiz sitemap ve NVIDIA yönetici brifingi",
       "status": "active",
-      "last_run": "2026-12-19T12:32:43.541788+00:00",
+      "last_run": "2026-12-20T12:40:54.396915+00:00",
       "metrics": {
-        "Statik Sayfa": 78,
-        "Aktif İlan": 154,
-        "Brifing": "Nemotron-550B"
+        "Statik Sayfa": 75,
+        "Aktif İlan": 181,
+        "Brifing": "Yerel Analitik"
       }
     }
   ],
   "recent_outputs": [
+    {
+      "headline": "2027 asgari ücret: Bütçedeki yüzde 33,7 zam oranı mı?",
+      "institution": "Kamu Gündemi",
+      "slug": "2027-asgari-ucret-butcedeki-yuzde-33-7-zam-orani-mi",
+      "word_count": 337,
+      "generated_by": "structured_source_agent",
+      "publish_date": "20 Aralık 2026"
+    },
+    {
+      "headline": "Kabine toplanıyor: Asgari ücret ve emekliye ek zam masada",
+      "institution": "Kamu Sendikaları & Özlük Hakları",
+      "slug": "kabine-toplaniyor-asgari-ucret-ve-emekliye-ek-zam-masada",
+      "word_count": 301,
+      "generated_by": "structured_source_agent",
+      "publish_date": "20 Aralık 2026"
+    },
     {
       "headline": "Adalet Bakanı Gürlek terfi ve atamalarda hedef süre şartını duyurdu",
       "institution": "Kamu Gündemi",
@@ -126,54 +142,6 @@
       "word_count": 327,
       "generated_by": "nvidia_nemotron_550b_agent",
       "publish_date": "17 Aralık 2026"
-    },
-    {
-      "headline": "ÖSYM 2026-ALES/3 Sınav Sonuçlarını Açıkladı Kılavuz Yayımlandı",
-      "institution": "T.C. Ölçme, Seçme ve Yerleştirme Merkezi (ÖSYM)",
-      "slug": "osym-2026-ales-3-sinav-sonuclarini-acikladi-kilavuz-yayimlandi",
-      "word_count": 284,
-      "generated_by": "nvidia_nemotron_550b_agent",
-      "publish_date": "17 Aralık 2026"
-    },
-    {
-      "headline": "ÖSYM KPSS-2026/2 için tercih alma kılavuzunu açıkladı",
-      "institution": "T.C. Ölçme, Seçme ve Yerleştirme Merkezi (ÖSYM)",
-      "slug": "osym-kpss-2026-2-icin-tercih-alma-kilavuzunu-acikladi",
-      "word_count": 285,
-      "generated_by": "nvidia_nemotron_550b_agent",
-      "publish_date": "17 Aralık 2026"
-    },
-    {
-      "headline": "TOKİ konut deneyimini uluslararası platformda paylaştı",
-      "institution": "T.C. Çevre, Şehircilik ve İklim Değişikliği Bakanlığı (TOKİ)",
-      "slug": "toki-konut-deneyimini-uluslararasi-platformda-paylasti",
-      "word_count": 382,
-      "generated_by": "nvidia_nemotron_550b_agent",
-      "publish_date": "17 Aralık 2026"
-    },
-    {
-      "headline": "7433 Sayılı Kanunla Kadroya Geçenlerde İkramiye Hesaplaması Açıklandı",
-      "institution": "Sosyal Güvenlik Kurumu",
-      "slug": "7433-sayili-kanunla-kadroya-gecenlerde-ikramiye-hesaplamasi-aciklandi",
-      "word_count": 305,
-      "generated_by": "nvidia_nemotron_550b_agent",
-      "publish_date": "16 Aralık 2026"
-    },
-    {
-      "headline": "Sayıştay'dan, istifa eden işçiye kıdem tazminatı ödeyen komisyona tazmin kararı Sayıştay, istifa edip",
-      "institution": "Kamu Gündemi",
-      "slug": "sayistay-dan-istifa-eden-isciye-kidem-tazminati-odeyen-komisyona-tazmin",
-      "word_count": 365,
-      "generated_by": "structured_source_agent",
-      "publish_date": "16 Aralık 2026"
-    },
-    {
-      "headline": "Asgari ücrette 2. toplantıdan rakam çıkmadı: Masadaki 6 zam senaryosu",
-      "institution": "Kamu Gündemi",
-      "slug": "asgari-ucrette-2-toplantidan-rakam-cikmadi-masadaki-6-zam-senaryosu",
-      "word_count": 305,
-      "generated_by": "structured_source_agent",
-      "publish_date": "16 Aralık 2026"
     }
   ]
 }

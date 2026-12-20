@@ -1,74 +1,69 @@
 {
-  "generated_at": "2026-12-19T12:32:43.541788+00:00",
-  "generated_at_tr": "19.12.2026 15:32 TSİ",
-  "model": "nvidia/nemotron-3-ultra-550b-a55b",
+  "generated_at": "2026-12-20T12:40:54.396915+00:00",
+  "generated_at_tr": "20.12.2026 15:40 TSİ",
+  "model": "local_analytics",
   "briefing": {
-    "executive_summary": "Son 24 saatte 1.000 etkinlik kaydedildi; sayfa görüntüleme (506) ve iş ilanı detay görüntüleme (315) trafiğin %82'sini oluşturuyor. Başvuru tıklama oranı (APPLY_CLICK/JOB_VIEW) %52,7 ile sektör üstü seviyede; bu, ilan içeriklerinin ve CTA yerleşiminin çok etkili olduğunu kanıtlıyor. PDF indirme (13) ve arama kullanımı (0) nispeten düşük, içerik tüketiminin 'keşif' odaklı olduğunu gösteriyor.",
-    "traffic_insight": "Trafiğin %48,5'i Instagram (Uygulama İçi 521 + l.threads.com 10) kaynağından geliyor; mobil cihaz payı %93,9 (Android %27,1, iOS %14,2, Instagram In-App %52,1). Doğrudan giriş %34,6 ile güçlü marka hatırlaması ve/veya paylaşılan linklerin doğrudan açılması baskın; organik arama (Google) sadece %15,7 payda sahip.",
-    "content_insight": "En popüler içerik '2026 Güncel Memur Alımları/KPSS'siz İlanlar' özet sayfası (365 görüntüleme) ve 'Sözleşmeli Personel' kategorisi (315). Belediye başkanlıkları (Mersin 3 ilan = 148 görüntüleme) ve Elektrik Üretim A.Ş. (297) ilgi odağı. Arama sorgusu sıfır olması, kullanıcıların menü/kategori navigasyonuna güvenip arama kutusunu kullanmadığını ortaya koyuyor.",
+    "model": "local_analytics",
+    "executive_summary": "Toplam 1000 canlı ziyaretçi hareketi analiz edildi.",
+    "traffic_insight": "Trafik kaynakları ve cihaz kırılımı panel grafiklerinde canlı olarak görüntülenmektedir.",
+    "content_insight": "En çok incelenen ilanlar ve arama trendleri anlık güncellenmektedir.",
     "action_items": [
-      "Instagram In-App tarayıcısı için sayfa yüklenme hızı ve CTA buton boyutlarını optimize et (AMP/PWA öncelikli).",
-      "'Sözleşmeli Personel' ve 'Belediye İlanları' kategorilerine haftalık 'Yeni Eklenenler' push bildirimi/Instagram Story şablonu ekle.",
-      "Arama kutusuna 'KPSS'siz', 'Belediye', 'Sözleşmeli' gibi popüler etiketleri placeholder/öneri olarak yerleştirerek arama kullanımını tetikle."
-    ],
-    "model": "nvidia/nemotron-3-ultra-550b-a55b"
+      "Telegram ve Instagram kanallarından en çok tıklanan ilan kategorilerine yönlendirme artırılabilir.",
+      "Google Search Console'da indekslenen sayfa sayısını haftalık takip edin."
+    ]
   },
   "snapshot": {
     "total_events_analyzed": 1000,
     "event_counts": {
-      "JOB_VIEW": 315,
-      "PAGEVIEW": 506,
-      "APPLY_CLICK": 166,
-      "PDF_DOWNLOAD": 13
+      "PDF_DOWNLOAD": 166,
+      "JOB_VIEW": 368,
+      "PAGEVIEW": 382,
+      "APPLY_CLICK": 84
     },
     "last_24h_counts": {
-      "JOB_VIEW": 315,
-      "PAGEVIEW": 506,
-      "APPLY_CLICK": 166,
-      "PDF_DOWNLOAD": 13
+      "PDF_DOWNLOAD": 166,
+      "JOB_VIEW": 368,
+      "PAGEVIEW": 382,
+      "APPLY_CLICK": 84
     },
     "top_referrers": [
       [
         "Instagram",
-        485
+        595
       ],
       [
         "Doğrudan (Direct)",
-        346
+        240
       ],
       [
         "Google Arama",
-        157
+        155
       ],
       [
         "l.threads.com",
-        10
+        6
       ],
       [
-        "www.facebook.com",
-        1
-      ],
-      [
-        "m.facebook.com",
-        1
+        "Facebook",
+        4
       ]
     ],
     "device_breakdown": [
       [
         "Instagram Uygulama İçi",
-        521
+        624
       ],
       [
         "Mobil (Android)",
-        271
+        235
       ],
       [
         "Mobil (iOS)",
-        142
+        78
       ],
       [
         "Masaüstü",
-        61
+        58
       ],
       [
         "Diğer",
@@ -78,73 +73,73 @@
     "top_jobs": [
       [
         "Kamu Personel Rehberi — 2026 Güncel Memur Alımları, KPSS'siz İlanlar ve Atamalar",
-        365
+        305
+      ],
+      [
+        "Konya Büyükşehir Belediye Başkanlığından",
+        226
+      ],
+      [
+        "Afyonkarahisar İli Emirdağ Belediye Başkanlığından",
+        75
+      ],
+      [
+        "Necmettin Erbakan Üniversitesi Rektörlüğünden",
+        57
+      ],
+      [
+        "KONYA BÜYÜKŞEHİR BELEDİYE BAŞKANLIĞI - 100 İTFAİYE ERİ ALACAK",
+        53
       ],
       [
         "ELEKTRİK ÜRETİM ANONİM ŞİRKETİ GENEL MÜDÜRLÜĞÜ - ELEKTRİK ÜRETİM ANONİM ŞİRKETİ GENEL MÜDÜRLÜĞÜ - SÖZLEŞMELİ PERSONEL ALIMI",
-        297
+        23
       ],
       [
-        "Mersin Büyükşehir Belediye Başkanlığından",
-        82
+        "Afyonkarahisar İli Emirdağ Belediye Başkanlığı — Mühendis İlanı — Kamu Personel Rehberi",
+        19
       ],
       [
-        "Mersin Büyükşehir Belediye Başkanlığı — İtfaiye Eri İlanı — Kamu Personel Rehberi",
-        40
-      ],
-      [
-        "Mersin Büyükşehir Belediye Başkanlığı 40 Zabıta Memuru Alım İlanı — Kamu Personel Rehberi",
-        26
-      ],
-      [
-        "SAĞLIK BAKANLIĞI - SAĞLIK BİLGİ SİSTEMLERİ GENEL MÜDÜRLÜĞÜ SÖZLEŞMELİ BİLİŞİM PERSONELİ ALIM İLANI 2026/2027",
-        9
-      ],
-      [
-        "İpekyolu Kalkınma Ajansı Personel Alım İlanı 20.01.2027",
-        7
-      ],
-      [
-        "ET VE SÜT KURUMU GENEL MÜDÜRLÜĞÜ - ÖSYM MERKEZİ YERLEŞTİRME DUYURUSU",
-        7
+        "SAFRANBOLU BELEDİYE BAŞKANLIĞI - 1 SÖZLEŞMELİ PERSONEL ALACAK",
+        15
       ]
     ],
     "top_categories": [
       [
+        "Belediye Başkanlıkları",
+        327
+      ],
+      [
         "Ana Sayfa",
-        365
+        305
       ],
       [
         "Sözleşmeli Personel",
-        315
-      ],
-      [
-        "İlan Detay",
-        103
-      ],
-      [
-        "Belediye Başkanlıkları",
-        98
+        168
       ],
       [
         "Akademik Kadrolar",
-        46
+        77
       ],
       [
-        "Kamu Haberleri",
-        21
+        "İlan Detay",
+        56
+      ],
+      [
+        "Kamu Personel Alımı",
+        16
       ]
     ],
     "top_searches": [],
     "jobs_meta": {
-      "total_jobs": 154,
-      "total_archive_jobs": 233,
-      "total_quota": 613,
-      "generated_at": "2026-12-19T12:28:36.129719+00:00"
+      "total_jobs": 181,
+      "total_archive_jobs": 256,
+      "total_quota": 1729,
+      "generated_at": "2026-12-20T12:40:23.416854+00:00"
     },
     "news_meta": {
-      "total_approved_news": 13,
-      "generated_at": "2026-12-19T12:32:01.209598+00:00"
+      "total_approved_news": 9,
+      "generated_at": "2026-12-20T12:40:46.698464+00:00"
     }
   }
 }
