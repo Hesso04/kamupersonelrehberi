@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-20T20:06:30.318094Z",
+  "generated_at": "2026-12-21T10:54:10.395456Z",
   "total_sources": 12,
   "sources": [
     {
       "source_name": "ÖSYM Duyuruları",
-      "status": "ok",
-      "found": 6,
+      "status": "empty",
+      "found": 0,
       "saved": 0,
       "error": ""
     },
@@ -67,10 +67,10 @@
     },
     {
       "source_name": "Kamu Gündem Akışı",
-      "status": "ok",
-      "found": 15,
-      "saved": 4,
-      "error": ""
+      "status": "blocked",
+      "found": 0,
+      "saved": 0,
+      "error": "memurlar.net Cloudflare/HTTP 403 engeli"
     },
     {
       "source_name": "Anadolu Ajansı",

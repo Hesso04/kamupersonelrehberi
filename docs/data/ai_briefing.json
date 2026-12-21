@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-20T20:24:08.986640+00:00",
-  "generated_at_tr": "20.12.2026 23:24 TSİ",
+  "generated_at": "2026-12-21T11:17:22.439380+00:00",
+  "generated_at_tr": "21.12.2026 14:17 TSİ",
   "model": "local_analytics",
   "briefing": {
     "model": "local_analytics",
@@ -15,59 +15,51 @@
   "snapshot": {
     "total_events_analyzed": 1000,
     "event_counts": {
-      "PAGEVIEW": 474,
-      "PDF_DOWNLOAD": 118,
-      "JOB_VIEW": 313,
-      "APPLY_CLICK": 95
+      "PAGEVIEW": 513,
+      "JOB_VIEW": 282,
+      "APPLY_CLICK": 115,
+      "PDF_DOWNLOAD": 90
     },
     "last_24h_counts": {
-      "PAGEVIEW": 474,
-      "PDF_DOWNLOAD": 118,
-      "JOB_VIEW": 313,
-      "APPLY_CLICK": 95
+      "PAGEVIEW": 513,
+      "JOB_VIEW": 282,
+      "APPLY_CLICK": 115,
+      "PDF_DOWNLOAD": 90
     },
     "top_referrers": [
       [
-        "Instagram",
-        458
+        "Doğrudan (Direct)",
+        394
       ],
       [
-        "Doğrudan (Direct)",
-        305
+        "Instagram",
+        357
       ],
       [
         "Google Arama",
-        213
+        217
       ],
       [
         "l.threads.com",
-        19
-      ],
-      [
-        "Facebook",
-        4
-      ],
-      [
-        "search.brave.com",
-        1
+        32
       ]
     ],
     "device_breakdown": [
       [
         "Instagram Uygulama İçi",
-        496
+        403
       ],
       [
         "Mobil (Android)",
-        240
+        237
       ],
       [
         "Mobil (iOS)",
-        182
+        214
       ],
       [
         "Masaüstü",
-        78
+        142
       ],
       [
         "Diğer",
@@ -77,73 +69,73 @@
     "top_jobs": [
       [
         "Kamu Personel Rehberi — 2026 Güncel Memur Alımları, KPSS'siz İlanlar ve Atamalar",
-        333
+        322
       ],
       [
         "Konya Büyükşehir Belediye Başkanlığından",
-        172
-      ],
-      [
-        "Afyonkarahisar İli Emirdağ Belediye Başkanlığından",
-        60
-      ],
-      [
-        "ZEYTİNBURNU BELEDİYE BAŞKANLIĞI - 30 ZABITA MEMURU ALACAK",
-        44
-      ],
-      [
-        "KONYA BÜYÜKŞEHİR BELEDİYE BAŞKANLIĞI - 100 İTFAİYE ERİ ALACAK — Kamu Personel Rehberi",
-        34
-      ],
-      [
-        "Necmettin Erbakan Üniversitesi Rektörlüğünden",
-        34
+        121
       ],
       [
         "ELEKTRİK ÜRETİM ANONİM ŞİRKETİ GENEL MÜDÜRLÜĞÜ - ELEKTRİK ÜRETİM ANONİM ŞİRKETİ GENEL MÜDÜRLÜĞÜ - SÖZLEŞMELİ PERSONEL ALIMI",
-        28
+        55
       ],
       [
-        "EMİRDAĞ BELEDİYE BAŞKANLIĞI - 2 SÖZLEŞMELİ PERSONEL ALACAK — Kamu Personel Rehberi",
-        24
+        "ZEYTİNBURNU BELEDİYE BAŞKANLIĞI - 30 ZABITA MEMURU ALACAK",
+        40
+      ],
+      [
+        "Mersin Büyükşehir Belediye Başkanlığından",
+        37
+      ],
+      [
+        "KONYA BÜYÜKŞEHİR BELEDİYE BAŞKANLIĞI - 100 İTFAİYE ERİ ALACAK — Kamu Personel Rehberi",
+        32
+      ],
+      [
+        "Afyonkarahisar İli Emirdağ Belediye Başkanlığından",
+        32
+      ],
+      [
+        "Necmettin Erbakan Üniversitesi Rektörlüğünden",
+        30
       ]
     ],
     "top_categories": [
       [
         "Ana Sayfa",
-        333
+        322
       ],
       [
         "Belediye Başkanlıkları",
-        272
+        223
       ],
       [
         "Sözleşmeli Personel",
-        139
+        137
       ],
       [
         "İlan Detay",
-        103
+        135
       ],
       [
         "Akademik Kadrolar",
-        78
+        85
       ],
       [
         "İstihdam Rehberi",
-        29
+        44
       ]
     ],
     "top_searches": [],
     "jobs_meta": {
-      "total_jobs": 181,
-      "total_archive_jobs": 256,
-      "total_quota": 1729,
-      "generated_at": "2026-12-20T20:23:41.193404+00:00"
+      "total_jobs": 195,
+      "total_archive_jobs": 268,
+      "total_quota": 1819,
+      "generated_at": "2026-12-21T11:16:59.497692+00:00"
     },
     "news_meta": {
       "total_approved_news": 7,
-      "generated_at": "2026-12-20T20:24:02.801746+00:00"
+      "generated_at": "2026-12-21T11:17:15.892067+00:00"
     }
   }
 }
