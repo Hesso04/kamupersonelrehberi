@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T15:26:54.346580Z",
+  "generated_at": "2026-12-21T23:06:21.171550Z",
   "total_sources": 8,
   "sources": [
     {
@@ -29,17 +29,17 @@
     {
       "source_name": "Kariyer Kapısı (CBİKO)",
       "status": "ok",
-      "found": 58,
-      "added": 1,
+      "found": 56,
+      "added": 0,
       "duplicates": 52,
       "error": ""
     },
     {
       "source_name": "İŞKUR Kamu",
       "status": "ok",
-      "found": 26,
+      "found": 24,
       "added": 0,
-      "duplicates": 26,
+      "duplicates": 24,
       "error": ""
     },
     {

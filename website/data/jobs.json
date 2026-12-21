@@ -3,12 +3,12 @@
     "portal_name": "Kamu Personel Rehberi",
     "tagline": "Türkiye Cumhuriyeti Resmi Kamu Personel Alım İlanları Portalı",
     "domain": "kamupersonelrehberiniz.me",
-    "generated_at": "2026-12-21T15:43:45.601132+00:00",
-    "total_active_jobs": 195,
+    "generated_at": "2026-12-21T23:21:57.300008+00:00",
+    "total_active_jobs": 184,
     "total_listed_jobs": 268,
-    "total_quotas": 1822,
+    "total_quotas": 1681,
     "total_listed_quotas": 2074,
-    "active_visitors": 5939,
+    "active_visitors": 4697,
     "telegram_channel": "https://t.me/kamupersonelrehberi",
     "instagram_account": "https://instagram.com/kamupersonelrehberi",
     "categories": [
@@ -6335,7 +6335,7 @@
       "sort_timestamp": "2026-12-19T19:49:59.242746",
       "end_date_str": "21 Aralık 2026",
       "is_cancellation": false,
-      "status": "BAŞVURUYA AÇIK",
+      "status": "SÜRESİ DOLDU",
       "education_level": "Resmi Kılavuzda Belirtilmiştir",
       "kpss_requirement": "Resmi İlanda Belirtilmiştir",
       "city": "Kocaeli",
@@ -6567,7 +6567,7 @@
       "sort_timestamp": "2026-12-19T19:49:58.638435",
       "end_date_str": "21 Aralık 2026",
       "is_cancellation": false,
-      "status": "BAŞVURUYA AÇIK",
+      "status": "SÜRESİ DOLDU",
       "education_level": "Resmi Kılavuzda Belirtilmiştir",
       "kpss_requirement": "Resmi İlanda Belirtilmiştir",
       "city": "Kocaeli",
@@ -6676,7 +6676,7 @@
       "sort_timestamp": "2026-12-19T19:49:58.026198",
       "end_date_str": "21 Aralık 2026",
       "is_cancellation": false,
-      "status": "BAŞVURUYA AÇIK",
+      "status": "SÜRESİ DOLDU",
       "education_level": "Resmi Kılavuzda Belirtilmiştir",
       "kpss_requirement": "Resmi İlanda Belirtilmiştir",
       "city": "Antalya",
@@ -10035,7 +10035,8 @@
       ],
       "inferred_max_age": 30,
       "inferred_is_kpss_free": false,
-      "inferred_is_4b": true
+      "inferred_is_4b": true,
+      "detail_url": "/ilan/emirdag-belediye-baskanligi-sozlesmeli-personel-2182/"
     },
     {
       "id": 2181,
@@ -11540,7 +11541,7 @@
       "sort_timestamp": "2026-12-19T19:49:20.639612",
       "end_date_str": "21 Aralık 2026",
       "is_cancellation": false,
-      "status": "BAŞVURUYA AÇIK",
+      "status": "SÜRESİ DOLDU",
       "education_level": "Resmi Kılavuzda Belirtilmiştir",
       "kpss_requirement": "Resmi İlanda Belirtilmiştir",
       "city": "Türkiye Geneli / İlanda Belirtilen İller",
@@ -11712,8 +11713,7 @@
       "inferred_cert_codes": [],
       "inferred_max_age": 65,
       "inferred_is_kpss_free": false,
-      "inferred_is_4b": true,
-      "detail_url": "/ilan/savunma-sanayii-baskanligi-proje-bazli-sozlesmeli-personel-2168/"
+      "inferred_is_4b": true
     },
     {
       "id": 2167,
@@ -12410,7 +12410,7 @@
       "sort_timestamp": "2026-12-19T19:49:16.741716",
       "end_date_str": "21 Aralık 2026",
       "is_cancellation": false,
-      "status": "BAŞVURUYA AÇIK",
+      "status": "SÜRESİ DOLDU",
       "education_level": "Resmi Kılavuzda Belirtilmiştir",
       "kpss_requirement": "Resmi İlanda Belirtilmiştir",
       "city": "Konya",
@@ -12617,8 +12617,7 @@
       "inferred_cert_codes": [],
       "inferred_max_age": 35,
       "inferred_is_kpss_free": false,
-      "inferred_is_4b": true,
-      "detail_url": "/ilan/selcuk-universitesi-sozlesmeli-personel-2163/"
+      "inferred_is_4b": true
     },
     {
       "id": 2162,
@@ -12822,7 +12821,8 @@
       "inferred_cert_codes": [],
       "inferred_max_age": null,
       "inferred_is_kpss_free": true,
-      "inferred_is_4b": false
+      "inferred_is_4b": false,
+      "detail_url": "/ilan/ankara-kalkinma-ajansi-surekli-isci-2162/"
     },
     {
       "id": 2161,
@@ -14020,7 +14020,8 @@
       "inferred_cert_codes": [],
       "inferred_max_age": 35,
       "inferred_is_kpss_free": false,
-      "inferred_is_4b": false
+      "inferred_is_4b": false,
+      "detail_url": "/ilan/t-c-devlet-demiryollari-isletmesi-genel-mudurlugu-mufettis-yardimcisi-2157/"
     },
     {
       "id": 2156,
@@ -15311,7 +15312,8 @@
       ],
       "inferred_max_age": null,
       "inferred_is_kpss_free": false,
-      "inferred_is_4b": true
+      "inferred_is_4b": true,
+      "detail_url": "/ilan/ipekyolu-kalkinma-ajansi-sozlesmeli-personel-2149/"
     },
     {
       "id": 2148,
@@ -16368,7 +16370,7 @@
       "sort_timestamp": "2026-12-19T19:48:59.571944",
       "end_date_str": "21 Aralık 2026",
       "is_cancellation": false,
-      "status": "BAŞVURUYA AÇIK",
+      "status": "SÜRESİ DOLDU",
       "education_level": "Resmi Kılavuzda Belirtilmiştir",
       "kpss_requirement": "Resmi İlanda Belirtilmiştir",
       "city": "Türkiye Geneli / İlanda Belirtilen İller",
@@ -16876,8 +16878,7 @@
       ],
       "inferred_max_age": 35,
       "inferred_is_kpss_free": false,
-      "inferred_is_4b": false,
-      "detail_url": "/ilan/turkiye-petrolleri-anonim-ortakligi-kisilik-onlisans-mezunu-personel-2143/"
+      "inferred_is_4b": false
     },
     {
       "id": 2137,
@@ -27674,7 +27675,7 @@
       "sort_timestamp": "2026-12-08T18:28:42.524351",
       "end_date_str": "21 Aralık 2026",
       "is_cancellation": false,
-      "status": "BAŞVURUYA AÇIK",
+      "status": "SÜRESİ DOLDU",
       "education_level": "Resmi Kılavuzda Belirtilmiştir",
       "kpss_requirement": "Resmi İlanda Belirtilmiştir",
       "city": "İstanbul",
@@ -27831,7 +27832,7 @@
       "sort_timestamp": "2026-12-08T18:28:42.234655",
       "end_date_str": "21 Aralık 2026",
       "is_cancellation": false,
-      "status": "BAŞVURUYA AÇIK",
+      "status": "SÜRESİ DOLDU",
       "education_level": "Resmi Kılavuzda Belirtilmiştir",
       "kpss_requirement": "Resmi İlanda Belirtilmiştir",
       "city": "İstanbul",
@@ -28896,7 +28897,7 @@
       "sort_timestamp": "2026-12-06T15:41:08.204787",
       "end_date_str": "21 Aralık 2026",
       "is_cancellation": false,
-      "status": "BAŞVURUYA AÇIK",
+      "status": "SÜRESİ DOLDU",
       "education_level": "Resmi Kılavuzda Belirtilmiştir",
       "kpss_requirement": "Resmi İlanda Belirtilmiştir",
       "city": "İstanbul",
@@ -40104,7 +40105,7 @@
       "sort_timestamp": "2026-11-27T22:54:38.106269",
       "end_date_str": "21 Aralık 2026",
       "is_cancellation": false,
-      "status": "BAŞVURUYA AÇIK",
+      "status": "SÜRESİ DOLDU",
       "education_level": "Resmi Kılavuzda Belirtilmiştir",
       "kpss_requirement": "Resmi İlanda Belirtilmiştir",
       "city": "Türkiye Geneli / İlanda Belirtilen İller",
@@ -40319,8 +40320,7 @@
       "inferred_cert_codes": [],
       "inferred_max_age": 35,
       "inferred_is_kpss_free": false,
-      "inferred_is_4b": false,
-      "detail_url": "/ilan/rekabet-kurumu-baskanligi-rekabet-uzman-yardimcisi-1656/"
+      "inferred_is_4b": false
     },
     {
       "id": 1654,
@@ -43111,7 +43111,7 @@
       "sort_timestamp": "2026-11-12T06:44:07.009108",
       "end_date_str": "21 Aralık 2026",
       "is_cancellation": false,
-      "status": "BAŞVURUYA AÇIK",
+      "status": "SÜRESİ DOLDU",
       "education_level": "İlgili bölüm mezuniyeti",
       "kpss_requirement": "Resmi ilanda belirtilen şartlar",
       "city": "Ankara",
