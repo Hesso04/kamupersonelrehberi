@@ -1,7 +1,7 @@
 {
   "meta": {
-    "generated_at": "2026-12-21T11:17:15.892067+00:00",
-    "total_approved": 7,
+    "generated_at": "2026-12-21T15:44:05.549333+00:00",
+    "total_approved": 6,
     "total_rejected": 5
   },
   "articles": [
@@ -136,28 +136,6 @@
       "word_count": 327,
       "reading_time_min": 2,
       "source_hash": "0cd59ed3f6263575"
-    },
-    {
-      "id": 669,
-      "slug": "emeklilik-yasi-bekleyen-memurun-ikramiyesi-baglanma-tarihli-katsayiyla",
-      "headline": "Emeklilik yaşı bekleyen memurun ikramiyesi bağlanma tarihli katsayıyla hesaplanıyor",
-      "institution": "Kamu Gündemi",
-      "category": "OZLUK_MAAS",
-      "category_label": "RESMİ GÜNDEM",
-      "publish_date": "2026-12-18T12:46:04.984763",
-      "publish_date_formatted": "18 Aralık 2026",
-      "source_name": "Kamu Personel Rehberi — Gündem Masası",
-      "source_url": "",
-      "source_hash": "d3968ab9b4af1363",
-      "meta_description": "Kamu Personel Rehberi Gündem Masası'nın yanıtladığı bir başvuruda, emeklilik yaşını açıkta beklemek üzere istifa eden memurların emekli ikramiyesi hesaplaması",
-      "excerpt": "Kamu Personel Rehberi Gündem Masası'nın yanıtladığı bir başvuruda, emeklilik yaşını açıkta beklemek üzere istifa eden memurların emekli ikramiyesi hesaplamasında kritik bir ayrım netleştirildi. Buna göre ikramiye tutarı,",
-      "body_html": "<h2>İkramiye Hesabında Esas Tarih: Emeklilik Aylığının Bağlandığı Gün</h2>\n<p>Kamu Personel Rehberi Gündem Masası'nın yanıtladığı bir başvuruda, emeklilik yaşını açıkta beklemek üzere istifa eden memurların emekli ikramiyesi hesaplamasında kritik bir ayrım netleştirildi. Buna göre ikramiye tutarı, memurun istifa ettiği tarihteki değil, emekli aylığının bağlandığı tarihteki memur maaş katsayısı üzerinden hesaplanmaktadır. Derece, kademe ve ek gösterge gibi unsurlarda ise istifa tarihindeki intibak esas alınır. Bu durum, 5434 sayılı Memurlar Kanunu'nun 89. maddesinin \"aylık bağlanmaya esas brüt tutar\" ifadesiyle uyumludur; ikramiye, aylığın bağlandığı anki brüt ücretin bir aylığı kadardır.</p> <h2>İsteğe Bağlı Katılımcılık Süreleri İkramiyeye Dahil Değil</h2>\n<p>Başvuru sahibi 2003 yılında göreve başlamış, 25 yıl hizmet ve 58 yaş şartını 2038 yılında tamamlayacak bir başöğretmen. Okur, eksik kalan 600 günlük süreyi istifa sonrası isteğe bağlı katılımcılıkla tamamlayarak 9000 günlük emekli ikramiyesi hakkını koruyup koruyamayacağını sormuştur. Rehber'in cevabı şu hususları netleştirmiştir:</p>\n<ul> <li>5434 sayılı Kanun kapsamındaki memurlar, eksik hizmet sürelerini isteğe bağlı katılımcılıkla tamamlayabilir.</li> <li>Bu süreler memuriyet statüsünde hizmet sayılır ve emekli aylığı hesaplanmasına esas olur.</li> <li><strong>Ancak bu süreler emekli ikramiyesi hesabına dahil edilmez.</strong> Yani 600 günlük katılımcılık süresi aylık için sayılır, ikramiye için sayılmaz.</li> <li>Bu süreler kazanılmış hak aylığının intibak (yeniden hesaplama) işlemlerinde de dikkate alınmaz.</li>\n</ul> <h2>İkramiye Hakkı İçin \"Aylığın Bağlanması\" Şarttır</h2>\n<p>Kaynak metinde vurgulandığı üzere, memura emekli ikramiyesi ödenmesi mutlaka emekli aylığının bağlanmasına bağlıdır. Okur 58 yaşını doldurduğunda (2038) aylık bağlanmasını talep edebilir; hem aylık hem de ikramiye o tarihteki katsayıyla hesaplanacaktır. Hesaplamada okurun belirttiği 1/4 derece, kademe ve 3600 ek gösterge esas alınacak; derece ve kademede ise yalnızca istifa tarihindeki intibak dikkate alınacaktır.</p> <h2>İşçi Statüsünde Çalışma ve 1260 Gün Kuralı</h2>\n<p>Başvuru metninde yer alan bir diğer önemli uyarı, memurluktan istifa edip 4/B veya 4/A kapsamında işçi statüsünde çalışan personel için \"son 7 yıl içinde 1260 gün\" kuralıdır. Bu kural 1 Ekim 2008'den önce çalışmaya başlamış personel için geçerlidir. İstifadan sonra işçi statüsünde 1260 gün veya daha fazla süre çalışan kişi, memur statüsünden emekli olma hakkını kaybeder. Memur statüsünden emekli olabilmek için bu çalışmalar en fazla 1259 gün olmalıdır. Bu nedenle okurun sorguladığı \"yaşı beklerken 1080 gün (3 yıl) 4/A kapsamında çalışma\" senaryosu, 1259 gün sınırının altındakalırsa memurluktan emeklilik hakkını bozmaz; ancak bu süreler yine ikramiye hesabına katkı sağlamaz.</p> <h2>Özetle: Adayın Yol Haritası ve Hesaplama Temelleri</h2>\n<ul> <li><strong>İkramiye Katsayısı:</strong> İstifa tarihi değil, emekli aylığının bağlandığı tarih (2038) katsayısı.</li> <li><strong>Derece/Kademe/Ek Gösterge:</strong> İstifa tarihindeki intibak (1/4 derece, kademe, 3600 ek gösterge).</li> <li><strong>İsteğe Bağlı Katılımcılık (600 gün):</strong> Emeklilik için geçerli sayılır, aylık hesaplanmasına dahil olur, <strong>ikramiyeye dahil olmaz.</strong></li> <li><strong>Fiili 9000 Gün vs. Katılımcılıkla 9000 Gün:</strong> Fiili memurlukta 9000 gün tamamlayıp istifa etmek ikramiye hakkını tam verir; katılımcılıkla tamamlanan kısımlar ikramiyeyi artırmaz.</li> <li><strong>İşçi Olarak Çalışma (1080 gün):</strong> 1259 gün sınırı altında kalırsa memurluktan emeklilik hakkını bozmaz, ikramiyeyi etkilemez.</li>\n</ul>",
-      "cover_image": "/assets/img/covers/emeklilik-yasi-bekleyen-memurun-ikramiyesi-baglanma-tarihli-katsayiyla.webp",
-      "cover_alt": "Emeklilik yaşı bekleyen memurun ikramiyesi bağlanma tarihli katsayıyla hesaplanıyor — Kamu Gündemi",
-      "cover_credit": "Kamu Personel Rehberi Stok Görsel Kütüphanesi — RESMİ GÜNDEM",
-      "generated_by": "nvidia_nemotron_550b_agent",
-      "word_count": 439,
-      "reading_time_min": 2
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-21T11:17:22.439380+00:00",
-  "generated_at_tr": "21.12.2026 14:17 TSİ",
+  "generated_at": "2026-12-21T15:44:13.765474+00:00",
+  "generated_at_tr": "21.12.2026 18:44 TSİ",
   "model": "local_analytics",
   "briefing": {
     "model": "local_analytics",
@@ -15,103 +15,103 @@
   "snapshot": {
     "total_events_analyzed": 1000,
     "event_counts": {
-      "PAGEVIEW": 513,
-      "JOB_VIEW": 282,
-      "APPLY_CLICK": 115,
-      "PDF_DOWNLOAD": 90
+      "PAGEVIEW": 504,
+      "APPLY_CLICK": 119,
+      "JOB_VIEW": 289,
+      "PDF_DOWNLOAD": 88
     },
     "last_24h_counts": {
-      "PAGEVIEW": 513,
-      "JOB_VIEW": 282,
-      "APPLY_CLICK": 115,
-      "PDF_DOWNLOAD": 90
+      "PAGEVIEW": 504,
+      "APPLY_CLICK": 119,
+      "JOB_VIEW": 289,
+      "PDF_DOWNLOAD": 88
     },
     "top_referrers": [
       [
         "Doğrudan (Direct)",
-        394
+        406
       ],
       [
         "Instagram",
-        357
+        328
       ],
       [
         "Google Arama",
-        217
+        225
       ],
       [
         "l.threads.com",
-        32
+        41
       ]
     ],
     "device_breakdown": [
       [
         "Instagram Uygulama İçi",
-        403
+        376
       ],
       [
         "Mobil (Android)",
-        237
+        260
       ],
       [
         "Mobil (iOS)",
-        214
+        198
       ],
       [
         "Masaüstü",
-        142
+        161
       ],
       [
         "Diğer",
-        4
+        5
       ]
     ],
     "top_jobs": [
       [
         "Kamu Personel Rehberi — 2026 Güncel Memur Alımları, KPSS'siz İlanlar ve Atamalar",
-        322
+        311
       ],
       [
         "Konya Büyükşehir Belediye Başkanlığından",
-        121
+        98
       ],
       [
         "ELEKTRİK ÜRETİM ANONİM ŞİRKETİ GENEL MÜDÜRLÜĞÜ - ELEKTRİK ÜRETİM ANONİM ŞİRKETİ GENEL MÜDÜRLÜĞÜ - SÖZLEŞMELİ PERSONEL ALIMI",
-        55
+        56
       ],
       [
         "ZEYTİNBURNU BELEDİYE BAŞKANLIĞI - 30 ZABITA MEMURU ALACAK",
-        40
+        44
       ],
       [
         "Mersin Büyükşehir Belediye Başkanlığından",
-        37
-      ],
-      [
-        "KONYA BÜYÜKŞEHİR BELEDİYE BAŞKANLIĞI - 100 İTFAİYE ERİ ALACAK — Kamu Personel Rehberi",
-        32
+        36
       ],
       [
         "Afyonkarahisar İli Emirdağ Belediye Başkanlığından",
-        32
+        31
+      ],
+      [
+        "KONYA BÜYÜKŞEHİR BELEDİYE BAŞKANLIĞI - 100 İTFAİYE ERİ ALACAK — Kamu Personel Rehberi",
+        29
       ],
       [
         "Necmettin Erbakan Üniversitesi Rektörlüğünden",
-        30
+        27
       ]
     ],
     "top_categories": [
       [
         "Ana Sayfa",
-        322
+        311
       ],
       [
         "Belediye Başkanlıkları",
-        223
+        209
       ],
       [
         "Sözleşmeli Personel",
-        137
+        154
       ],
       [
         "İlan Detay",
@@ -119,23 +119,23 @@
       ],
       [
         "Akademik Kadrolar",
-        85
+        91
       ],
       [
         "İstihdam Rehberi",
-        44
+        46
       ]
     ],
     "top_searches": [],
     "jobs_meta": {
       "total_jobs": 195,
       "total_archive_jobs": 268,
-      "total_quota": 1819,
-      "generated_at": "2026-12-21T11:16:59.497692+00:00"
+      "total_quota": 1822,
+      "generated_at": "2026-12-21T15:43:45.601132+00:00"
     },
     "news_meta": {
-      "total_approved_news": 7,
-      "generated_at": "2026-12-21T11:17:15.892067+00:00"
+      "total_approved_news": 6,
+      "generated_at": "2026-12-21T15:44:05.549333+00:00"
     }
   }
 }

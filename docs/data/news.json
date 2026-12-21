@@ -1,7 +1,7 @@
 {
   "meta": {
-    "generated_at": "2026-12-21T11:17:04.330001+00:00",
-    "total_news": 12
+    "generated_at": "2026-12-21T15:43:51.682986+00:00",
+    "total_news": 11
   },
   "news": [
     {
@@ -178,22 +178,6 @@
       "publish_date": "2026-12-19T00:00:00",
       "publish_date_formatted": "19 Aralık 2026",
       "created_at": "2026-12-19T19:51:02.587497",
-      "is_verified": true
-    },
-    {
-      "id": 669,
-      "title": "Yaşı bekleyen memura ikramiye emeklilikteki katsayıyla mı ödenir?",
-      "institution": "Kamu Gündemi",
-      "category": "OZLUK_MAAS",
-      "category_label": "📊 Özlük & Mali Haklar",
-      "summary": "Yaşı bekleyen memura ikramiye emeklilikteki katsayıyla mı ödenir? Emeklilik yaşını açıkta bekleyen memurun ikramiyesi, istifa tarihindeki değil, emekli aylığının bağlandığı tarihteki memur maaş katsayısıyla hesaplanır.",
-      "content": "Yaşı bekleyen memura ikramiye emeklilikteki katsayıyla mı ödenir? Emeklilik yaşını açıkta bekleyen memurun ikramiyesi, istifa tarihindeki değil, emekli aylığının bağlandığı tarihteki memur maaş katsayısıyla hesaplanır.",
-      "source_name": "Kamu Personel Rehberi — Gündem Masası",
-      "source_url": "",
-      "source_hash": "d3968ab9b4af1363",
-      "publish_date": "2026-12-18T12:46:04.984763",
-      "publish_date_formatted": "18 Aralık 2026",
-      "created_at": "2026-12-18T12:46:20.839939",
       "is_verified": true
     }
   ]
