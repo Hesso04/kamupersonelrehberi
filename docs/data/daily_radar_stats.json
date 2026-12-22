@@ -1,43 +1,47 @@
 {
-  "generated_at": "2026-12-21T23:21:57.762692+00:00",
-  "total_open_jobs": 184,
-  "non_academic_open_jobs": 122,
-  "pdf_verified_open_jobs": 86,
-  "pdf_verified_coverage_pct": 70.5,
-  "total_open_quotas": 1681,
+  "generated_at": "2026-12-22T14:27:55.848085+00:00",
+  "total_open_jobs": 193,
+  "non_academic_open_jobs": 125,
+  "pdf_verified_open_jobs": 88,
+  "pdf_verified_coverage_pct": 70.4,
+  "total_open_quotas": 10628,
   "education_distribution": {
-    "ilkogretim": 4,
-    "ortaogretim": 40,
-    "onlisans": 53,
-    "lisans": 171
+    "lisans": 180,
+    "onlisans": 55,
+    "ortaogretim": 42,
+    "ilkogretim": 5
   },
   "score_band_distribution": {
-    "KPSS_SIZ": 69,
+    "KPSS_SIZ": 76,
     "60_69": 28,
     "70_79": 40,
-    "80_PLUS": 7,
-    "BELIRTILMEMIS": 40
+    "80_PLUS": 8,
+    "BELIRTILMEMIS": 41
   },
   "top_dept_codes": [
     [
       "4431",
-      33
+      35
     ],
     [
       "4421",
-      32
+      34
     ],
     [
       "4531",
-      24
+      26
+    ],
+    [
+      "4419",
+      20
     ],
     [
       "4409",
       20
     ],
     [
-      "4419",
-      19
+      "4453",
+      18
     ],
     [
       "4611",
@@ -46,10 +50,6 @@
     [
       "4689",
       18
-    ],
-    [
-      "4453",
-      17
     ],
     [
       "4463",
@@ -74,12 +74,12 @@
       4
     ],
     [
-      "6225",
+      "6218",
       3
     ],
     [
-      "6218",
-      2
+      "6225",
+      3
     ],
     [
       "6217",
@@ -99,6 +99,13 @@
     ]
   ],
   "top_quota_open_jobs": [
+    {
+      "id": 2270,
+      "institution": "SAĞLIK BAKANLIĞI",
+      "title": "Sağlık Bakanlığı 8.939 Sürekli İşçi Alacak",
+      "quota_display": "8.939 Kişi",
+      "end_date_str": "05 Ocak 2027"
+    },
     {
       "id": 2131,
       "institution": "EGE ÜNİVERSİTESİ",
@@ -126,13 +133,6 @@
       "title": "TÜRKİYE CUMHURİYETİ DEVLET DEMİRYOLLARI İŞLETMESİ GENEL MÜDÜRLÜĞÜ - 77 SÜREKLİ İŞÇİ ALIMI",
       "quota_display": "77 Kişi",
       "end_date_str": "04 Ocak 2027"
-    },
-    {
-      "id": 2019,
-      "institution": "ORMAN GENEL MÜDÜRLÜĞÜ",
-      "title": "ORMAN GENEL MÜDÜRLÜĞÜ - 2026 YILI 76 ADET SÖZLEŞMELİ KORUMA VE GÜVENLİK GÖREVLİSİ (SİLAHLI) ALIM İLANI",
-      "quota_display": "76 Kişi",
-      "end_date_str": "28 Aralık 2026"
     }
   ],
   "member_aggregate": {

@@ -1,141 +1,146 @@
 {
-  "generated_at": "2026-12-21T23:22:23.368110+00:00",
-  "generated_at_tr": "22.12.2026 02:22 TSİ",
-  "model": "local_analytics",
+  "generated_at": "2026-12-22T14:30:26.307147+00:00",
+  "generated_at_tr": "22.12.2026 17:30 TSİ",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b",
   "briefing": {
-    "model": "local_analytics",
-    "executive_summary": "Toplam 1000 canlı ziyaretçi hareketi analiz edildi.",
-    "traffic_insight": "Trafik kaynakları ve cihaz kırılımı panel grafiklerinde canlı olarak görüntülenmektedir.",
-    "content_insight": "En çok incelenen ilanlar ve arama trendleri anlık güncellenmektedir.",
+    "executive_summary": "Son 24 saatte 473 sayfa görüntülemesi ve 108 başvuru tıklaması ile site yüksek bir ilgi görüyor; başvuru tıklama oranı (APPLY_CLICK/JOB_VIEW) %52,4 seviyesinde güçlü bir dönüşüm gösteriyor. Toplam 193 aktif ilan ve 10.628 kontenjan geniş bir fırsat havuzu sunarken, sadece 7 onaylı haber içeriği ile editöryel derinlik zayıf kalıyor.",
+    "traffic_insight": "Trafiğin %59'u doğrudan (Direct) gelmekte, bu marka sadakati ve/veya uygulama içi paylaşımlı güçlü bir kitle olduğunu kanıtlıyor; Instagram (151) ve Threads (15) ile sosyal medya %16,6'ya ulaşırken Google organik trafiği %24,2'de kalıyor. Cihaz dağılımında mobil (Android %30,4 + iOS %29,1) ve Instagram uygulama içi (%18,3) birleşimiyle trafiğin %77,8'i mobil kaynaklıdır.",
+    "content_insight": "Ana sayfa (376 görüntüleme) ve 'Sözleşmeli Personel' kategorisi (134) trafiğin büyük kısmını çekerken; Elektrik Üretim A.Ş. (41) ve TCDD (39) ilanları en çok ilgi gören spesifik iş ilanlarıdır. Arama verisi boş gelmesi, kullanıcıların menü/ kategori navigasyonu ile içerik bulduğunu, arama çubuğunu az kullandığını gösteriyor.",
     "action_items": [
-      "Telegram ve Instagram kanallarından en çok tıklanan ilan kategorilerine yönlendirme artırılabilir.",
-      "Google Search Console'da indekslenen sayfa sayısını haftalık takip edin."
-    ]
+      "Mobil ve Instagram uygulama içi deneyimi (AMP, anlık yükleme, sticky başvuru butonu) öncelikli optimize edin; masaüstü tasarımı ikinci planda tutun.",
+      "Sosyal medyadan gelen trafiği (Instagram/Threads) e-posta/ bildirim abonesine dönüştüren 'İlan Kaydet' ve 'Anında Bildirim' CTA'larını ilan detay sayfalarına yerleştirin.",
+      "Haftada en az 3-4 editöryel içerik (KPSS rehberi, maaş hesaplama, mülakat taktikleri) üreterek organik arama payını %30'un üzerine çıkarın ve 'top_searches' verisini doldurun."
+    ],
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
   },
   "snapshot": {
     "total_events_analyzed": 1000,
     "event_counts": {
-      "PDF_DOWNLOAD": 72,
-      "JOB_VIEW": 248,
-      "PAGEVIEW": 571,
-      "APPLY_CLICK": 109
+      "APPLY_CLICK": 131,
+      "JOB_VIEW": 255,
+      "PAGEVIEW": 577,
+      "PDF_DOWNLOAD": 37
     },
     "last_24h_counts": {
-      "PDF_DOWNLOAD": 69,
-      "JOB_VIEW": 238,
-      "PAGEVIEW": 534,
-      "APPLY_CLICK": 107
+      "APPLY_CLICK": 108,
+      "JOB_VIEW": 206,
+      "PAGEVIEW": 473,
+      "PDF_DOWNLOAD": 29
     },
     "top_referrers": [
       [
         "Doğrudan (Direct)",
-        509
+        590
       ],
       [
         "Google Arama",
-        233
+        242
       ],
       [
         "Instagram",
-        218
+        151
       ],
       [
         "l.threads.com",
-        40
+        15
+      ],
+      [
+        "Facebook",
+        2
       ]
     ],
     "device_breakdown": [
+      [
+        "Mobil (Android)",
+        304
+      ],
       [
         "Mobil (iOS)",
         291
       ],
       [
-        "Instagram Uygulama İçi",
-        259
-      ],
-      [
-        "Mobil (Android)",
-        253
-      ],
-      [
         "Masaüstü",
-        190
+        211
+      ],
+      [
+        "Instagram Uygulama İçi",
+        183
       ],
       [
         "Diğer",
-        7
+        11
       ]
     ],
     "top_jobs": [
       [
         "Kamu Personel Rehberi — 2026 Güncel Memur Alımları, KPSS'siz İlanlar ve Atamalar",
-        341
-      ],
-      [
-        "Konya Büyükşehir Belediye Başkanlığından",
-        38
+        376
       ],
       [
         "ELEKTRİK ÜRETİM ANONİM ŞİRKETİ GENEL MÜDÜRLÜĞÜ - ELEKTRİK ÜRETİM ANONİM ŞİRKETİ GENEL MÜDÜRLÜĞÜ - SÖZLEŞMELİ PERSONEL ALIMI",
+        41
+      ],
+      [
+        "TÜRKİYE CUMHURİYETİ DEVLET DEMİRYOLLARI İŞLETMESİ GENEL MÜDÜRLÜĞÜ - 77 SÜREKLİ İŞÇİ ALIMI",
+        39
+      ],
+      [
+        "Konya Büyükşehir Belediye Başkanlığı Memur Alım İlanı",
         36
-      ],
-      [
-        "2026 KPSS 4/B Sözleşmeli Personel Alım Şartları ve Başvuru Rehberi — Kamu Personel Rehberi",
-        32
-      ],
-      [
-        "ZEYTİNBURNU BELEDİYE BAŞKANLIĞI - 30 ZABITA MEMURU ALACAK",
-        32
       ],
       [
         "KONYA BÜYÜKŞEHİR BELEDİYE BAŞKANLIĞI - 100 İTFAİYE ERİ ALACAK — Kamu Personel Rehberi",
         32
       ],
       [
-        "Mersin Büyükşehir Belediye Başkanlığından",
-        31
+        "2026 KPSS 4/B Sözleşmeli Personel Alım Şartları ve Başvuru Rehberi — Kamu Personel Rehberi",
+        30
       ],
       [
-        "Afyonkarahisar İli Emirdağ Belediye Başkanlığından",
-        24
+        "Konya Büyükşehir Belediye Başkanlığından",
+        21
+      ],
+      [
+        "2026 KPSS Puan ve Net Hesaplama Robotu (P3, P93, P94) — Kamu Personel Rehberi",
+        19
       ]
     ],
     "top_categories": [
       [
         "Ana Sayfa",
-        341
-      ],
-      [
-        "Belediye Başkanlıkları",
-        139
+        376
       ],
       [
         "Sözleşmeli Personel",
-        138
+        134
       ],
       [
         "İlan Detay",
-        135
+        104
+      ],
+      [
+        "Belediye Başkanlıkları",
+        90
       ],
       [
         "Akademik Kadrolar",
-        80
+        74
       ],
       [
         "İstihdam Rehberi",
-        65
+        66
       ]
     ],
     "top_searches": [],
     "jobs_meta": {
-      "total_jobs": 184,
-      "total_archive_jobs": 268,
-      "total_quota": 1681,
-      "generated_at": "2026-12-21T23:21:57.300008+00:00"
+      "total_jobs": 193,
+      "total_archive_jobs": 259,
+      "total_quota": 10628,
+      "generated_at": "2026-12-22T14:27:55.546108+00:00"
     },
     "news_meta": {
-      "total_approved_news": 6,
-      "generated_at": "2026-12-21T23:22:15.699253+00:00"
+      "total_approved_news": 7,
+      "generated_at": "2026-12-22T14:30:07.295724+00:00"
     }
   }
 }
