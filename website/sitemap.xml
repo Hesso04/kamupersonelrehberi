@@ -157,7 +157,19 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://kamupersonelrehberiniz.me/haber/toki-ankara-kalecik-te-kentsel-donusum-projesini-tamamladi/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://kamupersonelrehberiniz.me/haber/tarim-ve-orman-bakanligi-128-sozlesmeli-personel-alim-ilani-yayinladi/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kamupersonelrehberiniz.me/haber/saglik-bakanligi-38-bin-personel-aliminda-kadro-dagilimi-aciklandi/</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -223,12 +235,6 @@
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://kamupersonelrehberiniz.me/ilan/istanbul-universitesi-cerrahpasa-59-adet-sozlesmeli-personel-2161/</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
     <loc>https://kamupersonelrehberiniz.me/ilan/gelir-idaresi-baskanligi-devlet-gelir-uzman-yardimcisi-2166/</loc>
     <lastmod>2027-01-13</lastmod>
     <changefreq>daily</changefreq>
@@ -261,12 +267,6 @@
   <url>
     <loc>https://kamupersonelrehberiniz.me/ilan/tarim-ve-orman-bakanligi-tarim-ve-orman-uzman-yardimcisi-2160/</loc>
     <lastmod>2026-12-14</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://kamupersonelrehberiniz.me/ilan/alanya-alaaddin-keykubat-universitesi-sozlesmeli-personel-2158/</loc>
-    <lastmod>2026-12-08</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.75</priority>
   </url>
@@ -367,14 +367,14 @@
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://kamupersonelrehberiniz.me/ilan/kuzey-anadolu-kalkinma-ajansi-4-alacak-2164/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <loc>https://kamupersonelrehberiniz.me/ilan/kuzey-anadolu-kalkinma-ajansi-kuzey-anadolu-kalkinma-ajansi-4-uzman-personel/</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://kamupersonelrehberiniz.me/ilan/kuzey-anadolu-kalkinma-ajansi-kuzey-anadolu-kalkinma-ajansi-4-uzman-personel/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://kamupersonelrehberiniz.me/ilan/kuzey-anadolu-kalkinma-ajansi-4-alacak-2164/</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.75</priority>
   </url>
@@ -393,12 +393,6 @@
   <url>
     <loc>https://kamupersonelrehberiniz.me/ilan/adiyaman-belediye-baskanligi-mimar-2179/</loc>
     <lastmod>2027-01-25</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://kamupersonelrehberiniz.me/ilan/turkiye-cumhuriyeti-devlet-demiryollari-isletmesi-genel-mudurlugu-3-kisilik/</loc>
-    <lastmod>2026-12-07</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.75</priority>
   </url>
@@ -435,6 +429,24 @@
   <url>
     <loc>https://kamupersonelrehberiniz.me/ilan/ipekyolu-kalkinma-ajansi-sozlesmeli-personel-2149/</loc>
     <lastmod>2027-01-06</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://kamupersonelrehberiniz.me/ilan/ankara-kalkinma-ajansi-surekli-isci-2162/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://kamupersonelrehberiniz.me/ilan/bursa-teknik-universitesi-rektorlugu-2-sozlesmeli-destek-personeli-alimi-1930/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://kamupersonelrehberiniz.me/ilan/tarim-ve-orman-bakanligi-sozlesmeli-gemi-adami-2128/</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.75</priority>
   </url>

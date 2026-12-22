@@ -1,69 +1,69 @@
 {
-  "generated_at": "2026-12-22T14:27:55.848085+00:00",
-  "total_open_jobs": 193,
-  "non_academic_open_jobs": 125,
-  "pdf_verified_open_jobs": 88,
-  "pdf_verified_coverage_pct": 70.4,
-  "total_open_quotas": 10628,
+  "generated_at": "2026-12-22T21:52:55.867441+00:00",
+  "total_open_jobs": 181,
+  "non_academic_open_jobs": 117,
+  "pdf_verified_open_jobs": 80,
+  "pdf_verified_coverage_pct": 68.4,
+  "total_open_quotas": 10531,
   "education_distribution": {
-    "lisans": 180,
-    "onlisans": 55,
-    "ortaogretim": 42,
-    "ilkogretim": 5
+    "lisans": 169,
+    "onlisans": 53,
+    "ortaogretim": 38,
+    "ilkogretim": 4
   },
   "score_band_distribution": {
-    "KPSS_SIZ": 76,
-    "60_69": 28,
-    "70_79": 40,
-    "80_PLUS": 8,
-    "BELIRTILMEMIS": 41
+    "KPSS_SIZ": 71,
+    "60_69": 24,
+    "70_79": 39,
+    "80_PLUS": 7,
+    "BELIRTILMEMIS": 40
   },
   "top_dept_codes": [
     [
       "4431",
-      35
+      32
     ],
     [
       "4421",
-      34
+      31
     ],
     [
       "4531",
-      26
+      25
     ],
     [
       "4419",
-      20
+      19
     ],
     [
       "4409",
-      20
+      18
     ],
     [
       "4453",
-      18
-    ],
-    [
-      "4611",
-      18
-    ],
-    [
-      "4689",
-      18
-    ],
-    [
-      "4463",
       17
     ],
     [
+      "4611",
+      17
+    ],
+    [
+      "4689",
+      17
+    ],
+    [
+      "4463",
+      16
+    ],
+    [
       "4459",
-      14
+      13
     ]
   ],
   "top_cert_codes": [
     [
       "6519",
-      34
+      33
     ],
     [
       "6551",

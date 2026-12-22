@@ -1,52 +1,56 @@
 {
-  "generated_at": "2026-12-22T14:30:26.307147+00:00",
-  "generated_at_tr": "22.12.2026 17:30 TSİ",
+  "generated_at": "2026-12-22T21:54:17.725054+00:00",
+  "generated_at_tr": "23.12.2026 00:54 TSİ",
   "model": "nvidia/nemotron-3-ultra-550b-a55b",
   "briefing": {
-    "executive_summary": "Son 24 saatte 473 sayfa görüntülemesi ve 108 başvuru tıklaması ile site yüksek bir ilgi görüyor; başvuru tıklama oranı (APPLY_CLICK/JOB_VIEW) %52,4 seviyesinde güçlü bir dönüşüm gösteriyor. Toplam 193 aktif ilan ve 10.628 kontenjan geniş bir fırsat havuzu sunarken, sadece 7 onaylı haber içeriği ile editöryel derinlik zayıf kalıyor.",
-    "traffic_insight": "Trafiğin %59'u doğrudan (Direct) gelmekte, bu marka sadakati ve/veya uygulama içi paylaşımlı güçlü bir kitle olduğunu kanıtlıyor; Instagram (151) ve Threads (15) ile sosyal medya %16,6'ya ulaşırken Google organik trafiği %24,2'de kalıyor. Cihaz dağılımında mobil (Android %30,4 + iOS %29,1) ve Instagram uygulama içi (%18,3) birleşimiyle trafiğin %77,8'i mobil kaynaklıdır.",
-    "content_insight": "Ana sayfa (376 görüntüleme) ve 'Sözleşmeli Personel' kategorisi (134) trafiğin büyük kısmını çekerken; Elektrik Üretim A.Ş. (41) ve TCDD (39) ilanları en çok ilgi gören spesifik iş ilanlarıdır. Arama verisi boş gelmesi, kullanıcıların menü/ kategori navigasyonu ile içerik bulduğunu, arama çubuğunu az kullandığını gösteriyor.",
+    "executive_summary": "Son 24 saatte 524 sayfa görüntülemesi ve 89 başvuru tıklaması ile site yüksek trafik ve güçlü dönüşüm yakalıyor. JOB_VIEW (161) / APPLY_CLICK (89) oranı %55,3 ile ilan detay sayfalarının yarısından fazlası gerçek başvuruya dönüşüyor; bu sektör ortalamasının çok üzerinde bir performans. Toplam 181 aktif ilan ve 10.531 kontenjan envanteri, içeriğin derinliğini ve otoritesini kanıtlıyor.",
+    "traffic_insight": "Trafiğin %65'i 'Doğrudan' geliyor; bu, marka sadakatinin ve tekrar ziyaretçilerin çok yüksek olduğunu gösteriyor. Google Arama (%19) ve Instagram (%15) ikincil kaynaklar; Instagram Uygulama İçi (186 oturum) ayrı bir cihaz segmenti olarak Mobil iOS/Android'in üstünde yer alıyor. Mobil toplam %53 (Android %30 + iOS %23) ile masaüstünü (%21) geçiyor; mobil-öncelikli UX zorunlu.",
+    "content_insight": "Ana Sayfa (347 görüntüleme) ve '2026 Güncel Memur Alımları' ana başlığı (347) trafiğin %35'ini tek başına çekiyor; bu sayfa asıl 'magnet' içerik. TCDD 77 işçi (37) ve Konya BŞB (36+25+21=82 toplam) belediye ilanları yerel/kurumsal büyük talep yaratıyor. 'Sözleşmeli Personel' ve 'İstihdam Rehberi' kategorileri eşit (96) ilgi alıyor; rehber içerikler ilanlar kadar değerli.",
     "action_items": [
-      "Mobil ve Instagram uygulama içi deneyimi (AMP, anlık yükleme, sticky başvuru butonu) öncelikli optimize edin; masaüstü tasarımı ikinci planda tutun.",
-      "Sosyal medyadan gelen trafiği (Instagram/Threads) e-posta/ bildirim abonesine dönüştüren 'İlan Kaydet' ve 'Anında Bildirim' CTA'larını ilan detay sayfalarına yerleştirin.",
-      "Haftada en az 3-4 editöryel içerik (KPSS rehberi, maaş hesaplama, mülakat taktikleri) üreterek organik arama payını %30'un üzerine çıkarın ve 'top_searches' verisini doldurun."
+      "Ana Sayfa ve '2026 Memur Alımları' sayfasına 'Hemen Başvur' CTA'larını yapışkan (sticky) mobil bar olarak ekle; %55'lik dönüşümü %65+'e taşı.",
+      "Instagram Uygulama İçi trafiği (186 oturum) için anlık hikaye/Reels ile 'Günün İlanı' formatı başlat; UTM parametreleriyle APPLY_CLICK takibi yap.",
+      "Konya BŞB ve TCDD gibi yüksek talep kurumları için 'Kurum Bazlı Alım Takvimi' sayfaları üret; SEO'da long-tail 'Kurum Adı + Alım + Yıl' sorgularını kap."
     ],
     "model": "nvidia/nemotron-3-ultra-550b-a55b"
   },
   "snapshot": {
     "total_events_analyzed": 1000,
     "event_counts": {
-      "APPLY_CLICK": 131,
-      "JOB_VIEW": 255,
-      "PAGEVIEW": 577,
-      "PDF_DOWNLOAD": 37
+      "APPLY_CLICK": 118,
+      "PAGEVIEW": 633,
+      "JOB_VIEW": 220,
+      "PDF_DOWNLOAD": 29
     },
     "last_24h_counts": {
-      "APPLY_CLICK": 108,
-      "JOB_VIEW": 206,
-      "PAGEVIEW": 473,
-      "PDF_DOWNLOAD": 29
+      "APPLY_CLICK": 89,
+      "PAGEVIEW": 524,
+      "JOB_VIEW": 161,
+      "PDF_DOWNLOAD": 19
     },
     "top_referrers": [
       [
         "Doğrudan (Direct)",
-        590
+        654
       ],
       [
         "Google Arama",
-        242
+        186
       ],
       [
         "Instagram",
-        151
+        154
       ],
       [
         "l.threads.com",
-        15
+        3
       ],
       [
         "Facebook",
         2
+      ],
+      [
+        "linktr.ee",
+        1
       ]
     ],
     "device_breakdown": [
@@ -56,7 +60,7 @@
       ],
       [
         "Mobil (iOS)",
-        291
+        226
       ],
       [
         "Masaüstü",
@@ -64,37 +68,37 @@
       ],
       [
         "Instagram Uygulama İçi",
-        183
+        186
       ],
       [
         "Diğer",
-        11
+        73
       ]
     ],
     "top_jobs": [
       [
         "Kamu Personel Rehberi — 2026 Güncel Memur Alımları, KPSS'siz İlanlar ve Atamalar",
-        376
-      ],
-      [
-        "ELEKTRİK ÜRETİM ANONİM ŞİRKETİ GENEL MÜDÜRLÜĞÜ - ELEKTRİK ÜRETİM ANONİM ŞİRKETİ GENEL MÜDÜRLÜĞÜ - SÖZLEŞMELİ PERSONEL ALIMI",
-        41
+        347
       ],
       [
         "TÜRKİYE CUMHURİYETİ DEVLET DEMİRYOLLARI İŞLETMESİ GENEL MÜDÜRLÜĞÜ - 77 SÜREKLİ İŞÇİ ALIMI",
-        39
+        37
       ],
       [
         "Konya Büyükşehir Belediye Başkanlığı Memur Alım İlanı",
         36
       ],
       [
-        "KONYA BÜYÜKŞEHİR BELEDİYE BAŞKANLIĞI - 100 İTFAİYE ERİ ALACAK — Kamu Personel Rehberi",
-        32
+        "2026 KPSS 4/B Sözleşmeli Personel Alım Şartları ve Başvuru Rehberi — Kamu Personel Rehberi",
+        33
       ],
       [
-        "2026 KPSS 4/B Sözleşmeli Personel Alım Şartları ve Başvuru Rehberi — Kamu Personel Rehberi",
-        30
+        "ELEKTRİK ÜRETİM ANONİM ŞİRKETİ GENEL MÜDÜRLÜĞÜ - ELEKTRİK ÜRETİM ANONİM ŞİRKETİ GENEL MÜDÜRLÜĞÜ - SÖZLEŞMELİ PERSONEL ALIMI",
+        31
+      ],
+      [
+        "KONYA BÜYÜKŞEHİR BELEDİYE BAŞKANLIĞI - 100 İTFAİYE ERİ ALACAK — Kamu Personel Rehberi",
+        25
       ],
       [
         "Konya Büyükşehir Belediye Başkanlığından",
@@ -102,45 +106,45 @@
       ],
       [
         "2026 KPSS Puan ve Net Hesaplama Robotu (P3, P93, P94) — Kamu Personel Rehberi",
-        19
+        20
       ]
     ],
     "top_categories": [
       [
         "Ana Sayfa",
-        376
-      ],
-      [
-        "Sözleşmeli Personel",
-        134
+        347
       ],
       [
         "İlan Detay",
-        104
+        127
       ],
       [
-        "Belediye Başkanlıkları",
-        90
-      ],
-      [
-        "Akademik Kadrolar",
-        74
+        "Sözleşmeli Personel",
+        96
       ],
       [
         "İstihdam Rehberi",
-        66
+        96
+      ],
+      [
+        "Belediye Başkanlıkları",
+        76
+      ],
+      [
+        "Akademik Kadrolar",
+        60
       ]
     ],
     "top_searches": [],
     "jobs_meta": {
-      "total_jobs": 193,
+      "total_jobs": 181,
       "total_archive_jobs": 259,
-      "total_quota": 10628,
-      "generated_at": "2026-12-22T14:27:55.546108+00:00"
+      "total_quota": 10531,
+      "generated_at": "2026-12-22T21:52:55.467098+00:00"
     },
     "news_meta": {
-      "total_approved_news": 7,
-      "generated_at": "2026-12-22T14:30:07.295724+00:00"
+      "total_approved_news": 9,
+      "generated_at": "2026-12-22T21:53:33.843131+00:00"
     }
   }
 }

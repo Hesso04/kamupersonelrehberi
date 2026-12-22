@@ -1,8 +1,8 @@
 {
   "meta": {
-    "generated_at": "2026-12-22T14:30:07.295724+00:00",
-    "total_approved": 7,
-    "total_rejected": 1
+    "generated_at": "2026-12-22T21:53:33.843131+00:00",
+    "total_approved": 9,
+    "total_rejected": 0
   },
   "articles": [
     {
@@ -28,6 +28,28 @@
       "reading_time_min": 2
     },
     {
+      "id": 683,
+      "slug": "toki-ankara-kalecik-te-kentsel-donusum-projesini-tamamladi",
+      "headline": "TOKİ Ankara Kalecik'te kentsel dönüşüm projesini tamamladı",
+      "institution": "T.C. Çevre, Şehircilik ve İklim Değişikliği Bakanlığı (TOKİ)",
+      "category": "SOSYAL_HAK_TOKI",
+      "category_label": "TOKİ & KONUT",
+      "publish_date": "2026-12-22T00:00:00",
+      "publish_date_formatted": "22 Aralık 2026",
+      "source_name": "TOKİ Haber Portalı",
+      "source_url": "https://www.toki.gov.tr/haber/ankara-kalecikte-donusum-tamamlandi",
+      "source_hash": "bd9b12b41a4a7770",
+      "meta_description": "Çevre, Şehircilik ve İklim Değişikliği Bakanlığı bünyesindeki Toplu Konut İdaresi Başkanlığı (TOKİ), Ankara'nın Kalecik ilçesinde hayata geçirdiği \"Kalecik Ka",
+      "excerpt": "Çevre, Şehircilik ve İklim Değişikliği Bakanlığı bünyesindeki Toplu Konut İdaresi Başkanlığı (TOKİ), Ankara'nın Kalecik ilçesinde hayata geçirdiği \"Kalecik Kale Etrafı 1. Etap Kentsel Dönüşüm Projesi\"ni başarıyla tamamla",
+      "body_html": "<h2>78 konut ve 136 iş yeri ile Kalecik'e yeni bir yaşam alanı kazandırıldı</h2>\n<p>Çevre, Şehircilik ve İklim Değişikliği Bakanlığı bünyesindeki Toplu Konut İdaresi Başkanlığı (TOKİ), Ankara'nın Kalecik ilçesinde hayata geçirdiği \"Kalecik Kale Etrafı 1. Etap Kentsel Dönüşüm Projesi\"ni başarıyla tamamladı. Proje, ilçenin tarihi dokusuna saygılı bir yaklaşımla konut ihtiyacını karşılamanın yanı sıra, bölgenin turizm ve ticaret potansiyelini güçlendirmeyi hedefleyerek hayata geçirildi. Bu kapsamda hak sahibi vatandaşların kullanıma sunulan modern yaşam alanı, tarihi Kalecik Kalesi çevresinin yenilenmesinde önemli bir dönüm noktası olarak değerlendiriliyor.</p> <h2>Projenin kapsamı ve konut portföyü</h2>\n<p>Tamamlanan 1. Etap projesinde, farklı aile yapılarının ve ihtiyaçlarının gözetildiği toplam 78 adet konut inşa edildi. Konut portföyü; 6 adet 3+1, 57 adet 2+1 ve 15 adet 1+1 daire tipinden oluşmakta. Bu çeşitlilik, hem genç çiftlerin hem de geniş ailelerin konut talebini karşılamayı amaçlıyor. Konutların yanı sıra proje, ilçenin ekonomik canlılığını artırmak adına ticari birimlere de geniş yer ayırdı.</p> <h2>Ticari, turistik ve sosyal donatı alanları</h2>\n<p>Kentsel dönüşüm projesinin konut bileşeni dışındaki katkıları şu şekilde özetlenebilir:</p>\n<ul>\n<li><strong>İş yeri ve ticaret:</strong> Bölge sakinlerinin ve ziyaretçilerinin ihtiyaçlarını karşılayacak 136 adet iş yeri projeye entegre edildi.</li>\n<li><strong>Turizm altyapısı:</strong> Kalecik'in tarihi ve kültürel turizm potansiyelini desteklemek üzere 5 adet restoran ve 2 adet otel tesisi inşa edildi.</li>\n<li><strong>Sosyal donatı alanları:</strong> Vatandaşların sosyal yaşam kalitesini artırmak için otopark, çocuk oyun alanları, spor alanları, dinlenme noktaları ve geniş yeşil alanlar projeye dahil edildi.</li>\n</ul> <h2>Tarihi miras ile modern yaşamın buluştuğu bir model</h2>\n<p>TOKİ yetkilileri, projenin sadece betonarme yapılar oluşturmakla kalmayıp, Kalecik'in tarihi kimliğini koruyarak modern kentleşme standartlarıyla buluşturduğunu kaydetti. Kale çevresindeki riskli ve altyapısı yetersiz yapı stokunun, depreme dayanıklı, estetik ve işlevsel bir yaşam alanına dönüştürülmesiyle; ilçe halkı için güvenli konut, ziyaretçiler için ise cazip bir turistik durak oluşturuldu. Proje, tarihi çevre koruma ve kentsel dönüşüm dengesi açısından diğer ilçeler için de örnek teşkil edecek nitelikte değerlendiriliyor.</p>",
+      "cover_image": "/assets/img/covers/toki-ankara-kalecik-te-kentsel-donusum-projesini-tamamladi.webp",
+      "cover_alt": "TOKİ Ankara Kalecik'te kentsel dönüşüm projesini tamamladı — T.C. Çevre, Şehircilik ve İklim Değişikliği Bakanlığı (TOKİ)",
+      "cover_credit": "Kamu Personel Rehberi Stok Görsel Kütüphanesi — TOKİ & KONUT",
+      "generated_by": "nvidia_nemotron_550b_agent",
+      "word_count": 296,
+      "reading_time_min": 2
+    },
+    {
       "id": 681,
       "slug": "tarim-ve-orman-bakanligi-128-sozlesmeli-personel-alim-ilani-yayinladi",
       "headline": "Tarım ve Orman Bakanlığı 128 sözleşmeli personel alım ilanı yayınladı",
@@ -47,6 +69,28 @@
       "cover_credit": "Kamu Personel Rehberi Stok Görsel Kütüphanesi — İKLİM & ÇEVRE",
       "generated_by": "nvidia_nemotron_550b_agent",
       "word_count": 321,
+      "reading_time_min": 2
+    },
+    {
+      "id": 680,
+      "slug": "saglik-bakanligi-38-bin-personel-aliminda-kadro-dagilimi-aciklandi",
+      "headline": "Sağlık Bakanlığı 38 Bin Personel Alımında Kadro Dağılımı Açıklandı",
+      "institution": "Sağlık Bakanlığı",
+      "category": "ISCI_SOZLESMELI",
+      "category_label": "SAĞLIK & KAMU",
+      "publish_date": "2026-12-20T20:06:09.013240",
+      "publish_date_formatted": "20 Aralık 2026",
+      "source_name": "Kamu Personel Rehberi — Gündem Masası",
+      "source_url": "",
+      "source_hash": "e839e4782fad831b",
+      "meta_description": "Sağlık Bakanlığı, 2026 yılı personel alım planı kapsamında gerçekleştirilecek 38 bin kadrolu personel alımı için kadro dağılımını resmi olarak duyurdu. Bakanl",
+      "excerpt": "Sağlık Bakanlığı, 2026 yılı personel alım planı kapsamında gerçekleştirilecek 38 bin kadrolu personel alımı için kadro dağılımını resmi olarak duyurdu. Bakanlık yetkilileri tarafından paylaşılan bilgilere göre, sağlık hi",
+      "body_html": "<h2>Sağlık Bakanlığı’ndan 38 Bin Kadrolu Personel Alımı İçin Kadro Dağılımı Açıklandı</h2>\n<p>Sağlık Bakanlığı, 2026 yılı personel alım planı kapsamında gerçekleştirilecek 38 bin kadrolu personel alımı için kadro dağılımını resmi olarak duyurdu. Bakanlık yetkilileri tarafından paylaşılan bilgilere göre, sağlık hizmetlerinin kalitesini artırmak ve personel ihtiyacını karşılamak amacıyla planlanan bu geniş çaplı alım sürecinin kadro kırılımı netleştirildi. Adayların başvuru süreçlerine hazırlanabilmesi için ilan detaylarının ve kadro dağılımının Kamu Personel Rehberi Gündem Masası üzerinden takip edilmesi önerilmektedir.</p> <h2>Alım Sürecine Genel Bakış</h2>\n<p>Sağlık Bakanlığı’nın 2026 yılı personel alım planı doğrultusunda hazırlanan bu ilan, merkezi ve taşra teşkilatlarına ait boş kalan kadroların doldurulmasını hedeflemektedir. Toplam 38 bini bulan kadro sayısı, son yıllardaki en kapsamlı sağlık personeli alımlarından biri olarak değerlendirilmektedir. Bakanlık, alım sürecinin şeffaf, merkezi sınav sistemi (KPSS) puanları ve ilgili mevzuat hükümleri çerçevesinde işleneceğini vurgulamıştır. Adayların, ilan içerisinde yer alan genel ve özel şartları dikkatlice incelemesi, başvuru aşamasında yaşanabilecek olumsuzlukları önleyecektir.</p> <h2>Kadro Dağılımı ve Atama İlleri</h2>\n<p>Duyurulan kadro dağılımında; hem sağlık personeli (hekim, hemşire, ebe, sağlık teknisyeni vb.) hem de idari ve destek personeli (mühendis, teknisyen, yazı işleri, işçi vb.) kadroları yer almaktadır. Dağılım listesinde, personel ihtiyacı en yoğun olan illerin ve kurumların (Devlet Hastaneleri, Eğitim ve Araştırma Hastaneleri, Sağlık Ocakları vb.) hangi unvanlarda ve kaç kadro ile yer aldığı detaylandırılmıştır. Adayların tercih yapma aşamasında bu dağılım tablosunu referans alarak stratejik seçimler yapmaları büyük önem taşımaktadır.</p> <h2>Başvuru Sürecine Dair Önemli Hatırlatmalar</h2>\n<ul> <li>Başvurular, Kamu Personel Rehberi sistemleri üzerinden elektronik ortamda gerçekleştirilecektir.</li> <li>Adaylar, ilanda belirtilen KPSS grup puan türü, mezuniyet alanı ve diğer özel şartları taşıyor olmalıdır.</li> <li>Başvuru tarihleri, ilanın Resmi Gazete’de yayımlanması ile başlayacak ve belirlenen süre boyunca devam edecektir.</li> <li>Yerleştirme sonuçları, sınav puanları ve aday tercihleri doğrultusunda merkezi sistem tarafından yapılacaktır.</li>\n</ul> <h2>Resmi İlan ve Detaylar İçin</h2>\n<p>İlanın tam metni, kadro dağılım tabloları, başvuru kılavuzu ve güncel duyurular için adayların <strong>Kamu Personel Rehberi</strong> resmi internet sitesi ve Gündem Masası bölümünü düzenli olarak kontrol etmeleri şiddetle tavsiye edilmektedir. Resmi kaynak dışındaki kanallardan alınan bilgilerin doğruluğu garanti altına alınamamaktadır.</p>",
+      "cover_image": "/assets/img/covers/saglik-bakanligi-38-bin-personel-aliminda-kadro-dagilimi-aciklandi.webp",
+      "cover_alt": "Sağlık Bakanlığı 38 Bin Personel Alımında Kadro Dağılımı Açıklandı — Sağlık Bakanlığı",
+      "cover_credit": "Kamu Personel Rehberi Stok Görsel Kütüphanesi — SAĞLIK & KAMU",
+      "generated_by": "nvidia_nemotron_550b_agent",
+      "word_count": 322,
       "reading_time_min": 2
     },
     {

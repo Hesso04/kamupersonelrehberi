@@ -1,19 +1,19 @@
 {
-  "generated_at": "2026-12-22T14:02:47.612183Z",
+  "generated_at": "2026-12-22T21:29:25.934280Z",
   "total_sources": 12,
   "sources": [
     {
       "source_name": "ÖSYM Duyuruları",
       "status": "ok",
       "found": 6,
-      "saved": 1,
+      "saved": 0,
       "error": ""
     },
     {
       "source_name": "TOKİ Haber Portalı",
       "status": "ok",
       "found": 8,
-      "saved": 0,
+      "saved": 1,
       "error": ""
     },
     {
@@ -39,17 +39,17 @@
     },
     {
       "source_name": "ÇSGB Duyuruları",
-      "status": "error",
-      "found": 0,
+      "status": "ok",
+      "found": 8,
       "saved": 0,
-      "error": "HTTPSConnectionPool(host='www.csgb.gov.tr', port=443): Max retries exceeded with url: /duyurular/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.csgb.gov.tr', port=443) at 0x7f6f07b23990>, "
+      "error": ""
     },
     {
       "source_name": "Hazine ve Maliye Bakanlığı",
-      "status": "error",
+      "status": "blocked_waf",
       "found": 0,
       "saved": 0,
-      "error": "HTTPSConnectionPool(host='www.hmb.gov.tr', port=443): Max retries exceeded with url: /bakanlik-duyurulari (Caused by ReadTimeoutError(\"HTTPSConnectionPool(host='www.hmb.gov.tr', port=443): Read timed "
+      "error": "HMB portalı WAF/JS korumalı (statik duyuru linki yok)"
     },
     {
       "source_name": "Aile ve Sosyal Hizmetler Bakanlığı",

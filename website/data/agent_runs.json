@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-22T14:30:26.357351+00:00",
-  "generated_at_tr": "22.12.2026 17:30 TSİ",
+  "generated_at": "2026-12-22T21:54:17.771230+00:00",
+  "generated_at_tr": "23.12.2026 00:54 TSİ",
   "schedule": "Günde 3 kez otomatik (09:17 / 14:17 / 19:17 TSİ — GitHub Actions)",
   "agents": [
     {
@@ -9,10 +9,10 @@
       "module": "ArticleFetcherAgent",
       "role": "Resmi kurumlardan tam metin çekimi ve mükerrer kayıt eleme",
       "status": "active",
-      "last_run": "2026-12-22T14:27:58.149978+00:00",
+      "last_run": "2026-12-22T21:52:59.266204+00:00",
       "metrics": {
-        "Taranan Ham Bülten": 8,
-        "Benzersiz Kaynak": 8,
+        "Taranan Ham Bülten": 9,
+        "Benzersiz Kaynak": 9,
         "Elenen Mükerrer": 0
       }
     },
@@ -23,11 +23,11 @@
       "role": "NVIDIA Nemotron-3-Ultra-550B ile özgün Türkçe haber üretimi",
       "status": "active",
       "model": "nvidia/nemotron-3-ultra-550b-a55b",
-      "last_run": "2026-12-22T14:30:07.295724+00:00",
+      "last_run": "2026-12-22T21:53:33.843131+00:00",
       "metrics": {
-        "Üretilen Makale": 7,
-        "Ort. Kelime": 366,
-        "Min / Max Kelime": "301 / 544"
+        "Üretilen Makale": 9,
+        "Ort. Kelime": 353,
+        "Min / Max Kelime": "296 / 544"
       }
     },
     {
@@ -36,9 +36,9 @@
       "module": "VisualCuratorAgent",
       "role": "Stok kütüphanesi + blur/karartma ile 1200x675 WebP dergi kapağı üretimi",
       "status": "active",
-      "last_run": "2026-12-22T14:30:07.295724+00:00",
+      "last_run": "2026-12-22T21:53:33.843131+00:00",
       "metrics": {
-        "WebP Kapak": 139,
+        "WebP Kapak": 141,
         "Stok Havuzu": 16,
         "Ort. Boyut": "39.7 KB"
       }
@@ -49,11 +49,11 @@
       "module": "QualityGateAgent",
       "role": "Kelime, kesik metin ([...]), encoding ve görsel yayın denetimi",
       "status": "active",
-      "last_run": "2026-12-22T14:30:07.295724+00:00",
+      "last_run": "2026-12-22T21:53:33.843131+00:00",
       "metrics": {
-        "Onaylanan": 7,
-        "Reddedilen": 1,
-        "Onay Oranı": "%87.5"
+        "Onaylanan": 9,
+        "Reddedilen": 0,
+        "Onay Oranı": "%100.0"
       }
     },
     {
@@ -62,10 +62,10 @@
       "module": "SSGBuilder + PatronAIBriefing",
       "role": "Statik HTML derleme, temiz sitemap ve NVIDIA yönetici brifingi",
       "status": "active",
-      "last_run": "2026-12-22T14:30:26.307147+00:00",
+      "last_run": "2026-12-22T21:54:17.725054+00:00",
       "metrics": {
-        "Statik Sayfa": 73,
-        "Aktif İlan": 193,
+        "Statik Sayfa": 75,
+        "Aktif İlan": 181,
         "Brifing": "Nemotron-550B"
       }
     }
@@ -80,10 +80,26 @@
       "publish_date": "22 Aralık 2026"
     },
     {
+      "headline": "TOKİ Ankara Kalecik'te kentsel dönüşüm projesini tamamladı",
+      "institution": "T.C. Çevre, Şehircilik ve İklim Değişikliği Bakanlığı (TOKİ)",
+      "slug": "toki-ankara-kalecik-te-kentsel-donusum-projesini-tamamladi",
+      "word_count": 296,
+      "generated_by": "nvidia_nemotron_550b_agent",
+      "publish_date": "22 Aralık 2026"
+    },
+    {
       "headline": "Tarım ve Orman Bakanlığı 128 sözleşmeli personel alım ilanı yayınladı",
       "institution": "Tarım ve Orman Bakanlığı",
       "slug": "tarim-ve-orman-bakanligi-128-sozlesmeli-personel-alim-ilani-yayinladi",
       "word_count": 321,
+      "generated_by": "nvidia_nemotron_550b_agent",
+      "publish_date": "20 Aralık 2026"
+    },
+    {
+      "headline": "Sağlık Bakanlığı 38 Bin Personel Alımında Kadro Dağılımı Açıklandı",
+      "institution": "Sağlık Bakanlığı",
+      "slug": "saglik-bakanligi-38-bin-personel-aliminda-kadro-dagilimi-aciklandi",
+      "word_count": 322,
       "generated_by": "nvidia_nemotron_550b_agent",
       "publish_date": "20 Aralık 2026"
     },

@@ -1,7 +1,7 @@
 {
   "meta": {
-    "generated_at": "2026-12-22T14:27:58.149978+00:00",
-    "total_news": 8
+    "generated_at": "2026-12-22T21:52:59.266204+00:00",
+    "total_news": 9
   },
   "news": [
     {
@@ -18,6 +18,22 @@
       "publish_date": "2026-12-22T14:00:41.537549",
       "publish_date_formatted": "22 Aralık 2026",
       "created_at": "2026-12-22T14:02:43.079969",
+      "is_verified": true
+    },
+    {
+      "id": 683,
+      "title": "🏠 Ankara Kalecik'te dönüşüm tamamlandı",
+      "institution": "T.C. Çevre, Şehircilik ve İklim Değişikliği Bakanlığı (TOKİ)",
+      "category": "SOSYAL_HAK_TOKI",
+      "category_label": "📢 Resmi Açıklama",
+      "summary": "TOKİ resmi duyurusu: Ankara Kalecik'te dönüşüm tamamlandı. Sosyal konut teslimleri, kura tarihleri ve başvuru süreci detayları.",
+      "content": "Toplu Konut İdaresi Başkanlığı (TOKİ) tarafından paylaşılan resmi kamu duyurusu: Ankara Kalecik'te dönüşüm tamamlandı. Detaylar ve takvim toki.gov.tr adresinde ilan edilmiştir.",
+      "source_name": "TOKİ Haber Portalı",
+      "source_url": "https://www.toki.gov.tr/haber/ankara-kalecikte-donusum-tamamlandi",
+      "source_hash": "bd9b12b41a4a7770",
+      "publish_date": "2026-12-22T00:00:00",
+      "publish_date_formatted": "22 Aralık 2026",
+      "created_at": "2026-12-22T21:29:19.861807",
       "is_verified": true
     },
     {
