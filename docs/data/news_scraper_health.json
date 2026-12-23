@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T21:29:25.934280Z",
+  "generated_at": "2026-12-23T13:50:23.197609Z",
   "total_sources": 12,
   "sources": [
     {
@@ -13,7 +13,7 @@
       "source_name": "TOKİ Haber Portalı",
       "status": "ok",
       "found": 8,
-      "saved": 1,
+      "saved": 0,
       "error": ""
     },
     {
@@ -83,7 +83,7 @@
       "source_name": "SGK Duyuruları",
       "status": "ok",
       "found": 8,
-      "saved": 0,
+      "saved": 1,
       "error": ""
     }
   ]

@@ -1,9 +1,25 @@
 {
   "meta": {
-    "generated_at": "2026-12-22T21:52:59.266204+00:00",
-    "total_news": 9
+    "generated_at": "2026-12-23T14:14:28.604742+00:00",
+    "total_news": 7
   },
   "news": [
+    {
+      "id": 684,
+      "title": "🏦 Young-Up Projesi Sözleşmeli Personel Seçme Sınavı İlanı SİGORTA PRİMLERİ GENEL MÜDÜRLÜĞÜ",
+      "institution": "T.C. Sosyal Güvenlik Kurumu Başkanlığı (SGK)",
+      "category": "ISCI_SOZLESMELI",
+      "category_label": "📢 Resmi Açıklama",
+      "summary": "SGK resmi duyurusu: Young-Up Projesi Sözleşmeli Personel Seçme Sınavı İlanı SİGORTA PRİMLERİ GENEL MÜDÜRLÜĞÜ. Emeklilik, sigortalılık ve sosyal güvence hakları hakkında.",
+      "content": "Young-Up Projesi Sözleşmeli Personel Seçme Sınavı İlanı SİGORTA PRİMLERİ GENEL MÜDÜRLÜĞÜ",
+      "source_name": "SGK Resmi Duyurular",
+      "source_url": "https://www.sgk.gov.tr/duyuru/detay/Young-Up-Projesi-Sozlesmeli-Personel-Secme-Sinavi-Ilani-2026-12-23-11-00-55",
+      "source_hash": "67cd783fcff51a64",
+      "publish_date": "2026-12-23T00:00:00",
+      "publish_date_formatted": "23 Aralık 2026",
+      "created_at": "2026-12-23T13:50:22.269067",
+      "is_verified": true
+    },
     {
       "id": 682,
       "title": "🎯 Aday İşlemleri Sistemi (AİS) Engelli Başvuru Kullanıcı Kılavuzu",
@@ -98,54 +114,6 @@
       "publish_date": "2026-12-20T20:06:09.012515",
       "publish_date_formatted": "20 Aralık 2026",
       "created_at": "2026-12-20T20:06:25.557871",
-      "is_verified": true
-    },
-    {
-      "id": 677,
-      "title": "KPSS-2026/2 tercihleri başlıyor: ÖSYM kılavuzu yayımladı",
-      "institution": "ÖSYM",
-      "category": "ATAMA_KADRO",
-      "category_label": "📢 Resmi Açıklama",
-      "summary": "KPSS-2026/2 tercihleri başlıyor: ÖSYM kılavuzu yayımladı",
-      "content": "KPSS-2026/2 tercihleri başlıyor: ÖSYM kılavuzu yayımladı",
-      "source_name": "Kamu Personel Rehberi — Gündem Masası",
-      "source_url": "",
-      "source_hash": "b2b5fcf461df1123",
-      "publish_date": "2026-12-20T12:17:39.597527",
-      "publish_date_formatted": "20 Aralık 2026",
-      "created_at": "2026-12-20T12:17:59.134133",
-      "is_verified": true
-    },
-    {
-      "id": 676,
-      "title": "2027 asgari ücret: Bütçedeki yüzde 33,7 zam oranı mı?",
-      "institution": "Kamu Gündemi",
-      "category": "OZLUK_MAAS",
-      "category_label": "📊 Özlük & Mali Haklar",
-      "summary": "2027 asgari ücret: Bütçedeki yüzde 33,7 zam oranı mı?",
-      "content": "2027 asgari ücret: Bütçedeki yüzde 33,7 zam oranı mı?",
-      "source_name": "Kamu Personel Rehberi — Gündem Masası",
-      "source_url": "",
-      "source_hash": "8208cbc94cc5a978",
-      "publish_date": "2026-12-20T12:17:39.596660",
-      "publish_date_formatted": "20 Aralık 2026",
-      "created_at": "2026-12-20T12:17:55.718351",
-      "is_verified": true
-    },
-    {
-      "id": 675,
-      "title": "Kabine toplanıyor: Asgari ücret ve emekliye ek zam masada",
-      "institution": "Kamu Sendikaları & Özlük Hakları",
-      "category": "OZLUK_MAAS",
-      "category_label": "📊 Özlük & Mali Haklar",
-      "summary": "Kabine toplanıyor: Asgari ücret ve emekliye ek zam masada",
-      "content": "Kabine toplanıyor: Asgari ücret ve emekliye ek zam masada",
-      "source_name": "Kamu Personel Rehberi — Gündem Masası",
-      "source_url": "",
-      "source_hash": "4342403f5f8342fc",
-      "publish_date": "2026-12-20T12:17:39.596272",
-      "publish_date_formatted": "20 Aralık 2026",
-      "created_at": "2026-12-20T12:17:54.170078",
       "is_verified": true
     }
   ]

@@ -3,22 +3,22 @@
     "portal_name": "Kamu Personel Rehberi",
     "tagline": "Türkiye Cumhuriyeti Resmi Kamu Personel Alım İlanları Portalı",
     "domain": "kamupersonelrehberiniz.me",
-    "generated_at": "2026-12-22T21:52:55.467098+00:00",
-    "total_active_jobs": 181,
-    "total_listed_jobs": 259,
-    "total_quotas": 10531,
-    "total_listed_quotas": 10949,
-    "active_visitors": 4229,
+    "generated_at": "2026-12-23T14:14:25.030371+00:00",
+    "total_active_jobs": 186,
+    "total_listed_jobs": 247,
+    "total_quotas": 10536,
+    "total_listed_quotas": 10936,
+    "active_visitors": 4109,
     "telegram_channel": "https://t.me/kamupersonelrehberi",
     "instagram_account": "https://instagram.com/kamupersonelrehberi",
     "categories": [
       {
         "name": "Akademik Kadrolar",
-        "count": 104
+        "count": 97
       },
       {
         "name": "Sözleşmeli Personel",
-        "count": 61
+        "count": 58
       },
       {
         "name": "Belediye Başkanlıkları",
@@ -30,14 +30,14 @@
       },
       {
         "name": "Kamu Personeli / Diğer",
-        "count": 22
-      },
-      {
-        "name": "Bilişim & Teknik Kadrolar",
-        "count": 8
+        "count": 21
       },
       {
         "name": "Sürekli İşçi Alımları",
+        "count": 7
+      },
+      {
+        "name": "Bilişim & Teknik Kadrolar",
         "count": 7
       },
       {
@@ -83,12 +83,12 @@
       },
       {
         "name": "7 Ocak",
-        "count": 1,
+        "count": 3,
         "sort_key": 20270107
       },
       {
         "name": "6 Ocak",
-        "count": 6,
+        "count": 9,
         "sort_key": 20270106
       },
       {
@@ -198,7 +198,7 @@
       },
       {
         "name": "15 Aralık",
-        "count": 23,
+        "count": 6,
         "sort_key": 20261215
       },
       {
@@ -1238,6 +1238,539 @@
     ]
   },
   "jobs": [
+    {
+      "id": 2285,
+      "institution": "BALIKESİR ÜNİVERSİTESİ REKTÖRLÜĞÜ",
+      "title": "BALIKESİR ÜNİVERSİTESİ REKTÖRLÜĞÜ - SÖZLEŞMELİ PERSONEL ALIM İLANI",
+      "position": "SÖZLEŞMELİ PERSONEL ALIM İLANI",
+      "total_positions": 1,
+      "is_exact_quota": false,
+      "quota_display": "Resmi Kılavuzda",
+      "category": "Sözleşmeli Personel",
+      "category_slug": "sozlesmeli",
+      "category_icon": "📑",
+      "date_interval": "Son Başvuru: 07 Ocak 2027",
+      "pub_date_group": "7 Ocak",
+      "sort_key": 20270107,
+      "created_at": "2026-12-23T13:50:44.593833",
+      "created_date_str": "23 Aralık 2026",
+      "application_start_date": "2026-12-23",
+      "start_date_str": "23 Aralık 2026",
+      "is_upcoming": false,
+      "application_end_date": "2027-01-07",
+      "sort_timestamp": "2026-12-23T13:50:44.593833",
+      "end_date_str": "07 Ocak 2027",
+      "is_cancellation": false,
+      "status": "BAŞVURUYA AÇIK",
+      "education_level": "Resmi Kılavuzda Belirtilmiştir",
+      "kpss_requirement": "Resmi İlanda Belirtilmiştir",
+      "city": "Balıkesir",
+      "source_name": "Kariyer Kapısı (CBİKO)",
+      "has_pdf": false,
+      "pdf_url": null,
+      "pdf_verified": false,
+      "pdf_summary": "",
+      "positions_count": 0,
+      "source_url": "https://kariyerkapisi.gov.tr/IlanDetay?i=77de54d9-3a42-4d02-95f7-5d843fba5a11",
+      "is_featured": false,
+      "req_v2": {
+        "track": "KPSS_B_4B",
+        "institution_sector": "devlet",
+        "confidence": "medium",
+        "is_non_recruitment": false,
+        "is_tus_dus": false,
+        "is_pilot": false,
+        "requires_military_completed": false,
+        "employment_regime": "4B_SOZLESMELI",
+        "application_channel": "kariyer_kapisi",
+        "special_conditions": [],
+        "market_role_key": "KPSS_B_4B_BURO",
+        "education_allowed": [
+          "lisans",
+          "onlisans",
+          "ortaogretim"
+        ],
+        "score_by_edu": {
+          "lisans": {
+            "score_type": "P3",
+            "min_baraj": null
+          },
+          "onlisans": {
+            "score_type": "P93",
+            "min_baraj": null
+          },
+          "ortaogretim": {
+            "score_type": "P94",
+            "min_baraj": null
+          }
+        },
+        "dept_by_edu": {
+          "lisans": [],
+          "onlisans": [],
+          "ortaogretim": []
+        },
+        "certs_required": [],
+        "yds": {
+          "required": false,
+          "min_level": null,
+          "min_score": null
+        },
+        "age_rule": {
+          "max_age": null,
+          "min_age": null,
+          "basis": "jan1"
+        },
+        "gender": null,
+        "is_4b": true,
+        "has_interview": false,
+        "cities": [
+          "balikesir"
+        ],
+        "is_nationwide": false,
+        "pdf_verified": false,
+        "pdf_summary": "",
+        "positions": []
+      },
+      "inferred_education": [
+        "lisans",
+        "onlisans",
+        "ortaogretim"
+      ],
+      "inferred_score_type": "P3",
+      "inferred_min_kpss": null,
+      "inferred_dept_codes": [],
+      "inferred_cert_codes": [],
+      "inferred_max_age": null,
+      "inferred_is_kpss_free": false,
+      "inferred_is_4b": true
+    },
+    {
+      "id": 2283,
+      "institution": "SAĞLIK BİLİMLERİ ÜNİVERSİTESİ REKTÖRLÜĞÜ",
+      "title": "Sağlık Bilimleri Üniversitesi Rektörlüğü Öğretim Üyesi Alım İlanı",
+      "position": "Sağlık Bilimleri Üniversitesi Rektörlüğü Öğretim Üyesi Alım İlanı",
+      "total_positions": 1,
+      "is_exact_quota": false,
+      "quota_display": "Resmi Kılavuzda",
+      "category": "Akademik Kadrolar",
+      "category_slug": "akademik",
+      "category_icon": "🎓",
+      "date_interval": "Son Başvuru: 06 Ocak 2027",
+      "pub_date_group": "6 Ocak",
+      "sort_key": 20270106,
+      "created_at": "2026-12-23T13:50:34.978367",
+      "created_date_str": "23 Aralık 2026",
+      "application_start_date": "2026-12-22",
+      "start_date_str": "22 Aralık 2026",
+      "is_upcoming": false,
+      "application_end_date": "2027-01-06",
+      "sort_timestamp": "2026-12-23T13:50:34.978367",
+      "end_date_str": "06 Ocak 2027",
+      "is_cancellation": false,
+      "status": "BAŞVURUYA AÇIK",
+      "education_level": "Resmi Kılavuzda Belirtilmiştir",
+      "kpss_requirement": "Resmi İlanda Belirtilmiştir",
+      "city": "İstanbul",
+      "source_name": "ilan.gov.tr (BİK)",
+      "has_pdf": false,
+      "pdf_url": null,
+      "pdf_verified": false,
+      "pdf_summary": "",
+      "positions_count": 0,
+      "source_url": "https://www.ilan.gov.tr/ilan/2335310/kamu-akademik-personel-akademik-personel-alimlari-saglik-bilimleri-universitesi-rektorlugu-ogretim-uyesi-alim-ilani",
+      "is_featured": false,
+      "req_v2": {
+        "track": "AKADEMIK_YOK",
+        "institution_sector": "devlet",
+        "confidence": "high",
+        "is_non_recruitment": false,
+        "is_tus_dus": false,
+        "is_pilot": false,
+        "requires_military_completed": false,
+        "employment_regime": "AKADEMIK",
+        "application_channel": "kurum_web",
+        "special_conditions": [],
+        "market_role_key": null,
+        "education_allowed": [
+          "lisans"
+        ],
+        "score_by_edu": {
+          "lisans": {
+            "score_type": "ALES_YOK",
+            "min_baraj": null
+          }
+        },
+        "dept_by_edu": {
+          "lisans": []
+        },
+        "certs_required": [],
+        "yds": {
+          "required": false,
+          "min_level": null,
+          "min_score": null
+        },
+        "age_rule": {
+          "max_age": null,
+          "min_age": null,
+          "basis": "jan1"
+        },
+        "gender": null,
+        "is_4b": false,
+        "has_interview": false,
+        "cities": [
+          "istanbul"
+        ],
+        "is_nationwide": false,
+        "pdf_verified": false,
+        "pdf_summary": "",
+        "positions": []
+      },
+      "inferred_education": [
+        "lisans"
+      ],
+      "inferred_score_type": "ALES_YOK",
+      "inferred_min_kpss": null,
+      "inferred_dept_codes": [],
+      "inferred_cert_codes": [],
+      "inferred_max_age": null,
+      "inferred_is_kpss_free": true,
+      "inferred_is_4b": false
+    },
+    {
+      "id": 2282,
+      "institution": "NECMETTİN ERBAKAN ÜNİVERSİTESİ REKTÖRLÜĞÜ",
+      "title": "Necmettin Erbakan Üniversitesi Öğretim Üyesi Alım İlanı",
+      "position": "Necmettin Erbakan Üniversitesi Öğretim Üyesi Alım İlanı",
+      "total_positions": 1,
+      "is_exact_quota": false,
+      "quota_display": "Resmi Kılavuzda",
+      "category": "Akademik Kadrolar",
+      "category_slug": "akademik",
+      "category_icon": "🎓",
+      "date_interval": "Son Başvuru: 06 Ocak 2027",
+      "pub_date_group": "6 Ocak",
+      "sort_key": 20270106,
+      "created_at": "2026-12-23T13:50:34.762690",
+      "created_date_str": "23 Aralık 2026",
+      "application_start_date": "2026-12-22",
+      "start_date_str": "22 Aralık 2026",
+      "is_upcoming": false,
+      "application_end_date": "2027-01-06",
+      "sort_timestamp": "2026-12-23T13:50:34.762690",
+      "end_date_str": "06 Ocak 2027",
+      "is_cancellation": false,
+      "status": "BAŞVURUYA AÇIK",
+      "education_level": "Resmi Kılavuzda Belirtilmiştir",
+      "kpss_requirement": "Resmi İlanda Belirtilmiştir",
+      "city": "Konya",
+      "source_name": "ilan.gov.tr (BİK)",
+      "has_pdf": false,
+      "pdf_url": null,
+      "pdf_verified": false,
+      "pdf_summary": "",
+      "positions_count": 0,
+      "source_url": "https://www.ilan.gov.tr/ilan/2335324/kamu-akademik-personel-akademik-personel-alimlari-necmettin-erbakan-universitesi-ogretim-uyesi-alim-ilani",
+      "is_featured": false,
+      "req_v2": {
+        "track": "AKADEMIK_YOK",
+        "institution_sector": "devlet",
+        "confidence": "high",
+        "is_non_recruitment": false,
+        "is_tus_dus": false,
+        "is_pilot": false,
+        "requires_military_completed": false,
+        "employment_regime": "AKADEMIK",
+        "application_channel": "kurum_web",
+        "special_conditions": [],
+        "market_role_key": null,
+        "education_allowed": [
+          "lisans"
+        ],
+        "score_by_edu": {
+          "lisans": {
+            "score_type": "ALES_YOK",
+            "min_baraj": null
+          }
+        },
+        "dept_by_edu": {
+          "lisans": []
+        },
+        "certs_required": [],
+        "yds": {
+          "required": false,
+          "min_level": null,
+          "min_score": null
+        },
+        "age_rule": {
+          "max_age": null,
+          "min_age": null,
+          "basis": "jan1"
+        },
+        "gender": null,
+        "is_4b": false,
+        "has_interview": false,
+        "cities": [
+          "konya"
+        ],
+        "is_nationwide": false,
+        "pdf_verified": false,
+        "pdf_summary": "",
+        "positions": []
+      },
+      "inferred_education": [
+        "lisans"
+      ],
+      "inferred_score_type": "ALES_YOK",
+      "inferred_min_kpss": null,
+      "inferred_dept_codes": [],
+      "inferred_cert_codes": [],
+      "inferred_max_age": null,
+      "inferred_is_kpss_free": true,
+      "inferred_is_4b": false
+    },
+    {
+      "id": 2281,
+      "institution": "NUH NACİ YAZGAN ÜNİVERSİTESİ REKTÖRLÜĞÜ",
+      "title": "Nuh Naci Yazgan Üniversitesi Rektörlüğü Öğretim Üyesi Alım İlanı",
+      "position": "Nuh Naci Yazgan Üniversitesi Rektörlüğü Öğretim Üyesi Alım İlanı",
+      "total_positions": 1,
+      "is_exact_quota": false,
+      "quota_display": "Resmi Kılavuzda",
+      "category": "Akademik Kadrolar",
+      "category_slug": "akademik",
+      "category_icon": "🎓",
+      "date_interval": "Son Başvuru: 06 Ocak 2027",
+      "pub_date_group": "6 Ocak",
+      "sort_key": 20270106,
+      "created_at": "2026-12-23T13:50:34.123985",
+      "created_date_str": "23 Aralık 2026",
+      "application_start_date": "2026-12-22",
+      "start_date_str": "22 Aralık 2026",
+      "is_upcoming": false,
+      "application_end_date": "2027-01-06",
+      "sort_timestamp": "2026-12-23T13:50:34.123985",
+      "end_date_str": "06 Ocak 2027",
+      "is_cancellation": false,
+      "status": "BAŞVURUYA AÇIK",
+      "education_level": "Resmi Kılavuzda Belirtilmiştir",
+      "kpss_requirement": "Resmi İlanda Belirtilmiştir",
+      "city": "Kayseri",
+      "source_name": "ilan.gov.tr (BİK)",
+      "has_pdf": false,
+      "pdf_url": null,
+      "pdf_verified": false,
+      "pdf_summary": "",
+      "positions_count": 0,
+      "source_url": "https://www.ilan.gov.tr/ilan/2335336/kamu-akademik-personel-akademik-personel-alimlari-nuh-naci-yazgan-universitesi-rektorlugu-ogretim-uyesi-alim-ilani",
+      "is_featured": false,
+      "req_v2": {
+        "track": "AKADEMIK_YOK",
+        "institution_sector": "vakif_universitesi",
+        "confidence": "high",
+        "is_non_recruitment": false,
+        "is_tus_dus": false,
+        "is_pilot": false,
+        "requires_military_completed": false,
+        "employment_regime": "AKADEMIK",
+        "application_channel": "kurum_web",
+        "special_conditions": [],
+        "market_role_key": null,
+        "education_allowed": [
+          "lisans"
+        ],
+        "score_by_edu": {
+          "lisans": {
+            "score_type": "ALES_YOK",
+            "min_baraj": null
+          }
+        },
+        "dept_by_edu": {
+          "lisans": []
+        },
+        "certs_required": [],
+        "yds": {
+          "required": false,
+          "min_level": null,
+          "min_score": null
+        },
+        "age_rule": {
+          "max_age": null,
+          "min_age": null,
+          "basis": "jan1"
+        },
+        "gender": null,
+        "is_4b": false,
+        "has_interview": false,
+        "cities": [
+          "kayseri"
+        ],
+        "is_nationwide": false,
+        "pdf_verified": false,
+        "pdf_summary": "",
+        "positions": []
+      },
+      "inferred_education": [
+        "lisans"
+      ],
+      "inferred_score_type": "ALES_YOK",
+      "inferred_min_kpss": null,
+      "inferred_dept_codes": [],
+      "inferred_cert_codes": [],
+      "inferred_max_age": null,
+      "inferred_is_kpss_free": true,
+      "inferred_is_4b": false
+    },
+    {
+      "id": 2278,
+      "institution": "Mersin Üniversitesi Rektörlüğü",
+      "title": "Mersin Üniversitesi Rektörlüğünden",
+      "position": "Mersin Üniversitesi Rektörlüğünden",
+      "total_positions": 1,
+      "is_exact_quota": false,
+      "quota_display": "Resmi Kılavuzda",
+      "category": "Akademik Kadrolar",
+      "category_slug": "akademik",
+      "category_icon": "🎓",
+      "date_interval": "Son Başvuru: 07 Ocak 2027",
+      "pub_date_group": "7 Ocak",
+      "sort_key": 20270107,
+      "created_at": "2026-12-23T13:50:29.930968",
+      "created_date_str": "23 Aralık 2026",
+      "application_start_date": "2026-12-23",
+      "start_date_str": "23 Aralık 2026",
+      "is_upcoming": false,
+      "application_end_date": "2027-01-07",
+      "sort_timestamp": "2026-12-23T13:50:29.930968",
+      "end_date_str": "07 Ocak 2027",
+      "is_cancellation": false,
+      "status": "BAŞVURUYA AÇIK",
+      "education_level": "Resmi Kılavuzda Belirtilmiştir",
+      "kpss_requirement": "Resmi İlanda Belirtilmiştir",
+      "city": "Mersin",
+      "source_name": "Resmi Gazete",
+      "has_pdf": true,
+      "pdf_url": "documents/sbb_2278.pdf",
+      "pdf_verified": true,
+      "pdf_summary": "Mersin Üniversitesi Rektörlüğü'ne ait 2 adet akademik kadro ilanı iptal edilmiştir. İptal edilen pozisyonlar arasında Halkla İlişkiler ve Tanıtım alanında 1 adet Öğr. Gör. ve İç Hastalıkları alanında 1 adet Doktor Öğretim Üyesi bulunmaktadır.",
+      "positions_count": 2,
+      "source_url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261223-4-3.pdf",
+      "is_featured": false,
+      "req_v2": {
+        "track": "AKADEMIK_YOK",
+        "institution_sector": "devlet",
+        "confidence": "high",
+        "is_non_recruitment": false,
+        "is_tus_dus": false,
+        "is_pilot": false,
+        "requires_military_completed": false,
+        "employment_regime": "AKADEMIK",
+        "application_channel": "kurum_web",
+        "special_conditions": [],
+        "market_role_key": null,
+        "education_allowed": [
+          "lisans"
+        ],
+        "score_by_edu": {
+          "lisans": {
+            "score_type": "ALES_YOK",
+            "min_baraj": null
+          }
+        },
+        "dept_by_edu": {
+          "lisans": [
+            "4273",
+            "4439",
+            "4729"
+          ]
+        },
+        "certs_required": [],
+        "yds": {
+          "required": false,
+          "min_level": null,
+          "min_score": null
+        },
+        "age_rule": {
+          "max_age": null,
+          "min_age": null,
+          "basis": "jan1"
+        },
+        "gender": null,
+        "is_4b": false,
+        "has_interview": false,
+        "cities": [
+          "mersin"
+        ],
+        "is_nationwide": false,
+        "pdf_verified": true,
+        "pdf_summary": "Mersin Üniversitesi Rektörlüğü'ne ait 2 adet akademik kadro ilanı iptal edilmiştir. İptal edilen pozisyonlar arasında Halkla İlişkiler ve Tanıtım alanında 1 adet Öğr. Gör. ve İç Hastalıkları alanında 1 adet Doktor Öğretim Üyesi bulunmaktadır.",
+        "positions": [
+          {
+            "sira": 1,
+            "unvan": "Öğr. Gör.",
+            "adet": 1,
+            "education_level": "yukseklisans",
+            "accepts_any_department": false,
+            "departments": [
+              "Halkla İlişkiler ve Tanıtım"
+            ],
+            "osym_codes": [],
+            "score_type": "OZEL",
+            "min_kpss": null,
+            "cert_codes": [],
+            "cert_notes": [
+              "Uluslararası Ticaret ve Lojistik alanında en az tezli yüksek lisans yapmış olmak",
+              "Tezli yüksek lisanst sonra alanında deneyimi bulunmak"
+            ],
+            "yds_min_score": null,
+            "max_age": null,
+            "gender": null,
+            "special_notes": [
+              "ALES: 70",
+              "Yabancı Dil: MUAF",
+              "Başvuru Yeri: Anamur Meslek Yüksekokulu"
+            ]
+          },
+          {
+            "sira": 2,
+            "unvan": "Doktor Öğretim Üyesi",
+            "adet": 1,
+            "education_level": "doktora",
+            "accepts_any_department": false,
+            "departments": [
+              "İç Hastalıkları"
+            ],
+            "osym_codes": [],
+            "score_type": "OZEL",
+            "min_kpss": null,
+            "cert_codes": [],
+            "cert_notes": [
+              "Tıpta Uzmanlığını İç Hastalıkları alanında yapmış olmak",
+              "Yan Dal Uzmanlığını Romatoloji alanında yapmış olmak"
+            ],
+            "yds_min_score": null,
+            "max_age": null,
+            "gender": null,
+            "special_notes": [
+              "Başvuru Yeri: Tıp Fakültesi"
+            ]
+          }
+        ]
+      },
+      "inferred_education": [
+        "lisans"
+      ],
+      "inferred_score_type": "ALES_YOK",
+      "inferred_min_kpss": null,
+      "inferred_dept_codes": [
+        "4273",
+        "4439",
+        "4729"
+      ],
+      "inferred_cert_codes": [],
+      "inferred_max_age": null,
+      "inferred_is_kpss_free": true,
+      "inferred_is_4b": false
+    },
     {
       "id": 2277,
       "institution": "TÜRKİYE CUMHURİYETİ DEVLET DEMİRYOLLARI TAŞIMACILIK ANONİM ŞİRKETİ GENEL MÜDÜRLÜĞÜ",
@@ -35131,585 +35664,6 @@
       "inferred_is_4b": false
     },
     {
-      "id": 1806,
-      "institution": "MİLLİ EĞİTİM BAKANLIĞI",
-      "title": "Milli Eğitim Bakanlığı Sözleşmeli Eğitim Personeli Alım İlanı",
-      "position": "Milli Eğitim Bakanlığı Sözleşmeli Eğitim Personeli Alım İlanı",
-      "total_positions": 1,
-      "is_exact_quota": false,
-      "quota_display": "Resmi Kılavuzda",
-      "category": "Sözleşmeli Personel",
-      "category_slug": "sozlesmeli",
-      "category_icon": "📑",
-      "date_interval": "Son Başvuru: 15 Aralık 2026",
-      "pub_date_group": "15 Aralık",
-      "sort_key": 20261215,
-      "created_at": "2026-12-02T02:32:15.418986",
-      "created_date_str": "02 Aralık 2026",
-      "application_start_date": "2026-11-30",
-      "start_date_str": "30 Kasım 2026",
-      "is_upcoming": false,
-      "application_end_date": "2026-12-15",
-      "sort_timestamp": "2026-12-02T02:32:15.418986",
-      "end_date_str": "15 Aralık 2026",
-      "is_cancellation": false,
-      "status": "SÜRESİ DOLDU",
-      "education_level": "Resmi Kılavuzda Belirtilmiştir",
-      "kpss_requirement": "Resmi İlanda Belirtilmiştir",
-      "city": "Ankara",
-      "source_name": "ilan.gov.tr (BİK)",
-      "has_pdf": false,
-      "pdf_url": null,
-      "pdf_verified": false,
-      "pdf_summary": "",
-      "positions_count": 0,
-      "source_url": "https://www.ilan.gov.tr/ilan/2309334/kamu-akademik-personel-akademik-personel-alimlari-milli-egitim-bakanligi-sozlesmeli-egitim-personeli-alim-ilani",
-      "is_featured": true,
-      "req_v2": {
-        "track": "KPSS_B_MERKEZI",
-        "institution_sector": "devlet",
-        "confidence": "medium",
-        "is_non_recruitment": false,
-        "is_tus_dus": false,
-        "is_pilot": false,
-        "requires_military_completed": false,
-        "employment_regime": "4A_MEMUR",
-        "application_channel": "kurum_web",
-        "special_conditions": [],
-        "market_role_key": "KPSS_B_MERKEZI_GENEL",
-        "education_allowed": [
-          "lisans",
-          "onlisans"
-        ],
-        "score_by_edu": {
-          "lisans": {
-            "score_type": "P3",
-            "min_baraj": null
-          },
-          "onlisans": {
-            "score_type": "P93",
-            "min_baraj": null
-          }
-        },
-        "dept_by_edu": {
-          "lisans": [],
-          "onlisans": []
-        },
-        "certs_required": [],
-        "yds": {
-          "required": false,
-          "min_level": null,
-          "min_score": null
-        },
-        "age_rule": {
-          "max_age": null,
-          "min_age": null,
-          "basis": "jan1"
-        },
-        "gender": null,
-        "is_4b": false,
-        "has_interview": false,
-        "cities": [
-          "ankara"
-        ],
-        "is_nationwide": false,
-        "pdf_verified": false,
-        "pdf_summary": "",
-        "positions": []
-      },
-      "inferred_education": [
-        "lisans",
-        "onlisans"
-      ],
-      "inferred_score_type": "P3",
-      "inferred_min_kpss": null,
-      "inferred_dept_codes": [],
-      "inferred_cert_codes": [],
-      "inferred_max_age": null,
-      "inferred_is_kpss_free": false,
-      "inferred_is_4b": false
-    },
-    {
-      "id": 1804,
-      "institution": "İSTANBUL BİLGİ ÜNİVERSİTESİ REKTÖRLÜĞÜ",
-      "title": "İstanbul Bilgi Üniversitesi Rektörlüğü Öğretim Elemanı Alım İlanı",
-      "position": "İstanbul Bilgi Üniversitesi Rektörlüğü Öğretim Elemanı Alım İlanı",
-      "total_positions": 1,
-      "is_exact_quota": false,
-      "quota_display": "Resmi Kılavuzda",
-      "category": "Akademik Kadrolar",
-      "category_slug": "akademik",
-      "category_icon": "🎓",
-      "date_interval": "Son Başvuru: 15 Aralık 2026",
-      "pub_date_group": "15 Aralık",
-      "sort_key": 20261215,
-      "created_at": "2026-12-02T02:32:14.690664",
-      "created_date_str": "02 Aralık 2026",
-      "application_start_date": "2026-11-30",
-      "start_date_str": "30 Kasım 2026",
-      "is_upcoming": false,
-      "application_end_date": "2026-12-15",
-      "sort_timestamp": "2026-12-02T02:32:14.690664",
-      "end_date_str": "15 Aralık 2026",
-      "is_cancellation": false,
-      "status": "SÜRESİ DOLDU",
-      "education_level": "Resmi Kılavuzda Belirtilmiştir",
-      "kpss_requirement": "Resmi İlanda Belirtilmiştir",
-      "city": "İstanbul",
-      "source_name": "ilan.gov.tr (BİK)",
-      "has_pdf": false,
-      "pdf_url": null,
-      "pdf_verified": true,
-      "pdf_summary": "İstanbul Bilgi Üniversitesi Rektörlüğü, Meslek Yüksekokulu ve Sağlık Hizmetleri Meslek Yüksekokulu'na bağlı 3 farklı programda toplam 3 Öğretim Görevlisi kadrosu alım yapmaktadır. ALES genel şartı 70 puan olarak belirlenmiştir.",
-      "positions_count": 3,
-      "source_url": "https://www.ilan.gov.tr/ilan/2309338/kamu-akademik-personel-akademik-personel-alimlari-istanbul-bilgi-universitesi-rektorlugu-ogretim-elemani-alim-ilani",
-      "is_featured": false,
-      "req_v2": {
-        "track": "AKADEMIK_YOK",
-        "institution_sector": "vakif_universitesi",
-        "confidence": "high",
-        "is_non_recruitment": false,
-        "is_tus_dus": false,
-        "is_pilot": false,
-        "requires_military_completed": false,
-        "employment_regime": "AKADEMIK",
-        "application_channel": "kurum_web",
-        "special_conditions": [
-          "tecrube"
-        ],
-        "market_role_key": null,
-        "education_allowed": [
-          "lisans"
-        ],
-        "score_by_edu": {
-          "lisans": {
-            "score_type": "ALES_YOK",
-            "min_baraj": null
-          }
-        },
-        "dept_by_edu": {
-          "lisans": [
-            "4479",
-            "4431",
-            "4605"
-          ]
-        },
-        "certs_required": [],
-        "yds": {
-          "required": false,
-          "min_level": null,
-          "min_score": null
-        },
-        "age_rule": {
-          "max_age": null,
-          "min_age": null,
-          "basis": "jan1"
-        },
-        "gender": null,
-        "is_4b": false,
-        "has_interview": false,
-        "cities": [
-          "istanbul"
-        ],
-        "is_nationwide": false,
-        "pdf_verified": true,
-        "pdf_summary": "İstanbul Bilgi Üniversitesi Rektörlüğü, Meslek Yüksekokulu ve Sağlık Hizmetleri Meslek Yüksekokulu'na bağlı 3 farklı programda toplam 3 Öğretim Görevlisi kadrosu alım yapmaktadır. ALES genel şartı 70 puan olarak belirlenmiştir.",
-        "positions": [
-          {
-            "sira": 1,
-            "unvan": "Öğretim Görevlisi",
-            "adet": 1,
-            "education_level": "lisans",
-            "accepts_any_department": false,
-            "departments": [
-              "Havacılık Yönetimi",
-              "İşletme (Yönetim-Organizasyon)"
-            ],
-            "osym_codes": [
-              "4479",
-              "4431"
-            ],
-            "score_type": "OZEL",
-            "min_kpss": null,
-            "cert_codes": [],
-            "cert_notes": [
-              "Lisans veya yüksek lisans eğitimi sonrasında sivil havacılık kabin hizmetleri alanında en az 10 yıl mesleki deneyim"
-            ],
-            "yds_min_score": null,
-            "max_age": null,
-            "gender": null,
-            "special_notes": [
-              "ALES muafiyeti tanınan uzmanlık alanları arasında yer almaktadır",
-              "657 sayılı Kanunun 48 inci maddesinde belirtilen şartları taşımak"
-            ]
-          },
-          {
-            "sira": 2,
-            "unvan": "Öğretim Görevlisi",
-            "adet": 1,
-            "education_level": "lisans",
-            "accepts_any_department": false,
-            "departments": [
-              "Hemşirelik"
-            ],
-            "osym_codes": [
-              "4605"
-            ],
-            "score_type": "OZEL",
-            "min_kpss": null,
-            "cert_codes": [],
-            "cert_notes": [
-              "Hemşirelik alanında lisans ve tezli yüksek lisans yapmış olmak",
-              "Hemodiyaliz alanında sertifika sahibi olmak veya lisans mezuniyeti sonrasında diyaliz alanında en az iki yıl mesleki (klinik) deneyime sahip olmak"
-            ],
-            "yds_min_score": null,
-            "max_age": null,
-            "gender": null,
-            "special_notes": [
-              "ALES SAY puan türünde en az 70 puan"
-            ]
-          },
-          {
-            "sira": 3,
-            "unvan": "Öğretim Görevlisi",
-            "adet": 1,
-            "education_level": "lisans",
-            "accepts_any_department": false,
-            "departments": [
-              "Hemşirelik"
-            ],
-            "osym_codes": [
-              "4605"
-            ],
-            "score_type": "OZEL",
-            "min_kpss": null,
-            "cert_codes": [],
-            "cert_notes": [
-              "Hemşirelik lisans mezunu olmak",
-              "Sağlık alanında tezli yüksek lisans yapmış olmak",
-              "Lisans eğitimi sonrasında anestezi alanında en az 2 yıl mesleki (yoğun bakım, ameliyathane) deneyime sahip olmak"
-            ],
-            "yds_min_score": null,
-            "max_age": null,
-            "gender": null,
-            "special_notes": [
-              "ALES SAY puan türünde en az 70 puan"
-            ]
-          }
-        ]
-      },
-      "inferred_education": [
-        "lisans"
-      ],
-      "inferred_score_type": "ALES_YOK",
-      "inferred_min_kpss": null,
-      "inferred_dept_codes": [
-        "4479",
-        "4431",
-        "4605"
-      ],
-      "inferred_cert_codes": [],
-      "inferred_max_age": null,
-      "inferred_is_kpss_free": true,
-      "inferred_is_4b": false
-    },
-    {
-      "id": 1802,
-      "institution": "SANAYİ VE TEKNOLOJİ BAKANLIĞI SANAYİ BÖLGELERİ GENEL MÜDÜRLÜĞÜ",
-      "title": "Bireysel Danışmanlık Hizmeti Alım İlanı",
-      "position": "Bireysel Danışmanlık Hizmeti Alım İlanı",
-      "total_positions": 1,
-      "is_exact_quota": false,
-      "quota_display": "Resmi Kılavuzda",
-      "category": "Kamu Personeli / Diğer",
-      "category_slug": "diger",
-      "category_icon": "📋",
-      "date_interval": "Son Başvuru: 15 Aralık 2026",
-      "pub_date_group": "15 Aralık",
-      "sort_key": 20261215,
-      "created_at": "2026-12-02T02:32:14.198450",
-      "created_date_str": "02 Aralık 2026",
-      "application_start_date": "2026-11-30",
-      "start_date_str": "30 Kasım 2026",
-      "is_upcoming": false,
-      "application_end_date": "2026-12-15",
-      "sort_timestamp": "2026-12-02T02:32:14.198450",
-      "end_date_str": "15 Aralık 2026",
-      "is_cancellation": false,
-      "status": "SÜRESİ DOLDU",
-      "education_level": "Resmi Kılavuzda Belirtilmiştir",
-      "kpss_requirement": "Resmi İlanda Belirtilmiştir",
-      "city": "Ankara",
-      "source_name": "ilan.gov.tr (BİK)",
-      "has_pdf": false,
-      "pdf_url": null,
-      "pdf_verified": true,
-      "pdf_summary": "Sanayi ve Teknoloji Bakanlığı Sanayi Bölgeleri Genel Müdürlüğü, Dünya Bankası finanslı proje kapsamında 6 farklı bireysel danışmanlık pozisyonu (Elektrik Mühendisi, İletişim Uzmanı, Sosyal Uzman, İSG Uzmanı, 2 İzleme-Değerlendirme Uzmanı) için ilgi bildirimine davet ilanı yayımlamıştır. Başvurular 29/12/2026 tarihine kadar e-posta ile yapılacaktır.",
-      "positions_count": 5,
-      "source_url": "https://www.ilan.gov.tr/ilan/2307838/kamu-akademik-personel-kamu-personel-alim-ve-sinavlari-bireysel-danismanlik-hizmeti-alim-ilani",
-      "is_featured": true,
-      "req_v2": {
-        "track": "KPSS_B_MERKEZI",
-        "institution_sector": "devlet",
-        "confidence": "high",
-        "is_non_recruitment": false,
-        "is_tus_dus": false,
-        "is_pilot": false,
-        "requires_military_completed": false,
-        "employment_regime": "4A_MEMUR",
-        "application_channel": "kurum_web",
-        "special_conditions": [],
-        "market_role_key": "KPSS_B_MERKEZI_BRANS",
-        "education_allowed": [
-          "lisans"
-        ],
-        "score_by_edu": {
-          "lisans": {
-            "score_type": "P3",
-            "min_score": null,
-            "is_kpss_free": false
-          }
-        },
-        "dept_by_edu": {
-          "lisans": [
-            "4611",
-            "4273",
-            "4269",
-            "4177",
-            "4131",
-            "4133",
-            "4767",
-            "4421",
-            "4431",
-            "4459",
-            "4453",
-            "4689",
-            "4409",
-            "4425"
-          ]
-        },
-        "certs_required": [
-          {
-            "code": "6341",
-            "optional_by_transcript": false,
-            "exempt_dept_codes": []
-          },
-          {
-            "code": "6551",
-            "optional_by_transcript": false,
-            "exempt_dept_codes": []
-          }
-        ],
-        "yds": {
-          "required": false,
-          "min_level": null,
-          "min_score": null
-        },
-        "age_rule": {
-          "max_age": null,
-          "min_age": null,
-          "basis": "jan1"
-        },
-        "gender": null,
-        "is_4b": false,
-        "has_interview": false,
-        "cities": [
-          "ankara"
-        ],
-        "is_nationwide": false,
-        "pdf_verified": true,
-        "pdf_summary": "Sanayi ve Teknoloji Bakanlığı Sanayi Bölgeleri Genel Müdürlüğü, Dünya Bankası finanslı proje kapsamında 6 farklı bireysel danışmanlık pozisyonu (Elektrik Mühendisi, İletişim Uzmanı, Sosyal Uzman, İSG Uzmanı, 2 İzleme-Değerlendirme Uzmanı) için ilgi bildirimine davet ilanı yayımlamıştır. Başvurular 29/12/2026 tarihine kadar e-posta ile yapılacaktır.",
-        "positions": [
-          {
-            "sira": 1,
-            "unvan": "Elektrik Mühendisi",
-            "adet": 1,
-            "education_level": "lisans",
-            "accepts_any_department": false,
-            "departments": [
-              "Elektrik Mühendisliği"
-            ],
-            "osym_codes": [
-              "4611"
-            ],
-            "score_type": "OZEL",
-            "min_kpss": null,
-            "cert_codes": [],
-            "cert_notes": [],
-            "yds_min_score": null,
-            "max_age": null,
-            "gender": null,
-            "special_notes": [
-              "Dünya Bankası finanslı proje bireysel danışmanlığı",
-              "Tam zamanlı çalışma",
-              "Detaylı şartlar web sitesinde (https://yesilosb.sanayi.gov.tr/ihale-duyurulari)",
-              "Referans No: SIE-C2-CS-INDV-53"
-            ]
-          },
-          {
-            "sira": 2,
-            "unvan": "İletişim ve Paydaş Katılım Uzmanı",
-            "adet": 1,
-            "education_level": "lisans",
-            "accepts_any_department": false,
-            "departments": [
-              "Halkla İlişkiler ve Tanıtım",
-              "Gazetecilik",
-              "İletişim Bilimleri",
-              "Radyo Televizyon ve Sinema",
-              "Halkla İlişkiler ve Reklamcılık"
-            ],
-            "osym_codes": [
-              "4273",
-              "4269"
-            ],
-            "score_type": "OZEL",
-            "min_kpss": null,
-            "cert_codes": [],
-            "cert_notes": [],
-            "yds_min_score": null,
-            "max_age": null,
-            "gender": null,
-            "special_notes": [
-              "Dünya Bankası finanslı proje bireysel danışmanlığı",
-              "Tam zamanlı çalışma",
-              "Detaylı şartlar web sitesinde (https://yesilosb.sanayi.gov.tr/ihale-duyurulari)",
-              "Referans No: SIE-C2-CS-INDV-77"
-            ]
-          },
-          {
-            "sira": 3,
-            "unvan": "Sosyal Uzman",
-            "adet": 1,
-            "education_level": "lisans",
-            "accepts_any_department": false,
-            "departments": [
-              "Sosyal Hizmet",
-              "Sosyoloji",
-              "Psikoloji",
-              "Sosyal Hizmetler"
-            ],
-            "osym_codes": [
-              "4177",
-              "4131",
-              "4133"
-            ],
-            "score_type": "OZEL",
-            "min_kpss": null,
-            "cert_codes": [],
-            "cert_notes": [],
-            "yds_min_score": null,
-            "max_age": null,
-            "gender": null,
-            "special_notes": [
-              "Dünya Bankası finanslı proje bireysel danışmanlığı",
-              "Tam zamanlı çalışma",
-              "Detaylı şartlar web sitesinde (https://yesilosb.sanayi.gov.tr/ihale-duyurulari)",
-              "Referans No: SIE-C2-CS-INDV-79"
-            ]
-          },
-          {
-            "sira": 4,
-            "unvan": "İş Sağlığı ve Güvenliği Uzmanı",
-            "adet": 1,
-            "education_level": "lisans",
-            "accepts_any_department": false,
-            "departments": [
-              "İş Sağlığı ve Güvenliği",
-              "İSG Mühendisliği"
-            ],
-            "osym_codes": [
-              "4767"
-            ],
-            "score_type": "OZEL",
-            "min_kpss": null,
-            "cert_codes": [
-              "6341",
-              "6551"
-            ],
-            "cert_notes": [
-              "İSG Uzmanlığı Sertifikası (A, B veya C Sınıfı)"
-            ],
-            "yds_min_score": null,
-            "max_age": null,
-            "gender": null,
-            "special_notes": [
-              "Dünya Bankası finanslı proje bireysel danışmanlığı",
-              "Tam zamanlı çalışma",
-              "Detaylı şartlar web sitesinde (https://yesilosb.sanayi.gov.tr/ihale-duyurulari)",
-              "Referans No: SIE-C2-CS-INDV-80"
-            ]
-          },
-          {
-            "sira": 5,
-            "unvan": "İzleme ve Değerlendirme Uzmanı",
-            "adet": 2,
-            "education_level": "lisans",
-            "accepts_any_department": false,
-            "departments": [
-              "İktisat",
-              "İşletme",
-              "Kamu Yönetimi",
-              "Maliye",
-              "Endüstri Mühendisliği",
-              "İstatistik",
-              "Ekonometri"
-            ],
-            "osym_codes": [
-              "4421",
-              "4431",
-              "4459",
-              "4453",
-              "4689",
-              "4409",
-              "4425"
-            ],
-            "score_type": "OZEL",
-            "min_kpss": null,
-            "cert_codes": [],
-            "cert_notes": [],
-            "yds_min_score": null,
-            "max_age": null,
-            "gender": null,
-            "special_notes": [
-              "Dünya Bankası finanslı proje bireysel danışmanlığı",
-              "Tam zamanlı çalışma",
-              "Detaylı şartlar web sitesinde (https://yesilosb.sanayi.gov.tr/ihale-duyurulari)",
-              "Referans No: SIE-C2-CS-INDV-81, SIE-C2-CS-INDV-82"
-            ]
-          }
-        ]
-      },
-      "inferred_education": [
-        "lisans"
-      ],
-      "inferred_score_type": "P3",
-      "inferred_min_kpss": null,
-      "inferred_dept_codes": [
-        "4611",
-        "4273",
-        "4269",
-        "4177",
-        "4131",
-        "4133",
-        "4767",
-        "4421",
-        "4431",
-        "4459",
-        "4453",
-        "4689",
-        "4409",
-        "4425"
-      ],
-      "inferred_cert_codes": [
-        "6341",
-        "6551"
-      ],
-      "inferred_max_age": null,
-      "inferred_is_kpss_free": false,
-      "inferred_is_4b": false
-    },
-    {
       "id": 1801,
       "institution": "Yalova Üniversitesi Rektörlüğü",
       "title": "Yalova Üniversitesi Rektörlüğünden",
@@ -36475,2449 +36429,6 @@
       "inferred_is_4b": true
     },
     {
-      "id": 1782,
-      "institution": "BANDIRMA ONYEDİ EYLÜL ÜNİVERSİTESİ REKTÖRLÜĞÜ",
-      "title": "BANDIRMA ONYEDİ EYLÜL ÜNİVERSİTESİ REKTÖRLÜĞÜ - 4/B SÖZLEŞMELİ PERSONEL ALIM İLANI (2026-02)",
-      "position": "4/B SÖZLEŞMELİ PERSONEL ALIM İLANI (2026-02)",
-      "total_positions": 1,
-      "is_exact_quota": false,
-      "quota_display": "Resmi Kılavuzda",
-      "category": "Sözleşmeli Personel",
-      "category_slug": "sozlesmeli",
-      "category_icon": "📑",
-      "date_interval": "Son Başvuru: 15 Aralık 2026",
-      "pub_date_group": "15 Aralık",
-      "sort_key": 20261215,
-      "created_at": "2026-11-30T19:15:08.506387",
-      "created_date_str": "30 Kasım 2026",
-      "application_start_date": "2026-11-30",
-      "start_date_str": "30 Kasım 2026",
-      "is_upcoming": false,
-      "application_end_date": "2026-12-15",
-      "sort_timestamp": "2026-11-30T19:15:08.506387",
-      "end_date_str": "15 Aralık 2026",
-      "is_cancellation": false,
-      "status": "SÜRESİ DOLDU",
-      "education_level": "Resmi Kılavuzda Belirtilmiştir",
-      "kpss_requirement": "Resmi İlanda Belirtilmiştir",
-      "city": "Balıkesir",
-      "source_name": "Kariyer Kapısı (CBİKO)",
-      "has_pdf": false,
-      "pdf_url": null,
-      "pdf_verified": true,
-      "pdf_summary": "Bandırma Onyedi Eylül Üniversitesi Rektörlüğü tarafından 4/B sözleşmeli personel alım ilanı yayınlanmıştır. İlan kapsamında Temizlik Görevlisi (erkek ve kadın ayrı), Badana/Boya/Duvar İşleri ve Fayans/Mermer/Granit/Karo Kaplama pozisyonları için toplam 4 adet kadro ilan edilmiştir. Başvurular 30.11.2026-15.12.2026 tarihleri arasında Kariyer Kapısı üzerinden yapılacaktır.",
-      "positions_count": 4,
-      "source_url": "https://kariyerkapisi.gov.tr/IlanDetay?i=f9668f3d-e5d7-4287-a9af-9bb1df4ed5f6",
-      "is_featured": false,
-      "req_v2": {
-        "track": "KPSS_B_4B",
-        "institution_sector": "devlet",
-        "confidence": "high",
-        "is_non_recruitment": false,
-        "is_tus_dus": false,
-        "is_pilot": false,
-        "requires_military_completed": false,
-        "employment_regime": "4B_SOZLESMELI",
-        "application_channel": "kariyer_kapisi",
-        "special_conditions": [
-          "tecrube"
-        ],
-        "market_role_key": "KPSS_B_4B_DESTEK",
-        "education_allowed": [
-          "ortaogretim"
-        ],
-        "score_by_edu": {
-          "ortaogretim": {
-            "score_type": "P94",
-            "min_score": 60,
-            "is_kpss_free": false
-          }
-        },
-        "dept_by_edu": {
-          "ortaogretim": []
-        },
-        "certs_required": [],
-        "yds": {
-          "required": false,
-          "min_level": null,
-          "min_score": null
-        },
-        "age_rule": {
-          "max_age": null,
-          "min_age": null,
-          "basis": "jan1"
-        },
-        "gender": null,
-        "is_4b": true,
-        "has_interview": false,
-        "cities": [
-          "balikesir"
-        ],
-        "is_nationwide": false,
-        "pdf_verified": true,
-        "pdf_summary": "Bandırma Onyedi Eylül Üniversitesi Rektörlüğü tarafından 4/B sözleşmeli personel alım ilanı yayınlanmıştır. İlan kapsamında Temizlik Görevlisi (erkek ve kadın ayrı), Badana/Boya/Duvar İşleri ve Fayans/Mermer/Granit/Karo Kaplama pozisyonları için toplam 4 adet kadro ilan edilmiştir. Başvurular 30.11.2026-15.12.2026 tarihleri arasında Kariyer Kapısı üzerinden yapılacaktır.",
-        "positions": [
-          {
-            "sira": 1,
-            "unvan": "Temizlik Görevlisi",
-            "adet": 1,
-            "education_level": "ortaogretim",
-            "accepts_any_department": true,
-            "departments": [],
-            "osym_codes": [
-              "2001"
-            ],
-            "score_type": "P94",
-            "min_kpss": 60,
-            "cert_codes": [],
-            "cert_notes": [
-              "Temizlik alanında en az 3 ay mesleki tecrübe (barkodlu SGK Tescil ve Hizmet Dökümü ile belgelendirilecek)",
-              "Vardiya sistemi uygulanmaktadır"
-            ],
-            "yds_min_score": null,
-            "max_age": null,
-            "gender": "erkek",
-            "special_notes": [
-              "Bulaşıcı hastalığı, temizlik görevini engelleyen hastalık, vardiyalı çalışma ve yüksekte çalışma engeli bulunmaması gereken heyet raporu istenecektir"
-            ]
-          },
-          {
-            "sira": 2,
-            "unvan": "Temizlik Görevlisi",
-            "adet": 1,
-            "education_level": "ortaogretim",
-            "accepts_any_department": true,
-            "departments": [],
-            "osym_codes": [
-              "2001"
-            ],
-            "score_type": "P94",
-            "min_kpss": 60,
-            "cert_codes": [],
-            "cert_notes": [
-              "Temizlik alanında en az 3 ay mesleki tecrübe (barkodlu SGK Tescil ve Hizmet Dökümü ile belgelendirilecek)",
-              "Vardiya sistemi uygulanmaktadır"
-            ],
-            "yds_min_score": null,
-            "max_age": null,
-            "gender": "kadin",
-            "special_notes": []
-          },
-          {
-            "sira": 3,
-            "unvan": "Badana, Boya ve Duvar İşleri Görevlisi",
-            "adet": 1,
-            "education_level": "ortaogretim",
-            "accepts_any_department": true,
-            "departments": [],
-            "osym_codes": [
-              "2001"
-            ],
-            "score_type": "P94",
-            "min_kpss": 60,
-            "cert_codes": [],
-            "cert_notes": [
-              "Badana, boya ve duvar işleri alanlarından birinde en az 6 ay mesleki tecrübe (barkodlu SGK Tescil ve Hizmet Dökümü veya onaylı görev belgesi ile) veya MEB onaylı Yapı Duvar ve Sıva Sistemleri belgesi",
-              "Vardiya sistemi uygulanmaktadır"
-            ],
-            "yds_min_score": null,
-            "max_age": null,
-            "gender": null,
-            "special_notes": []
-          },
-          {
-            "sira": 4,
-            "unvan": "Fayans, Mermer, Granit veya Karo Kaplama Görevlisi",
-            "adet": 1,
-            "education_level": "ortaogretim",
-            "accepts_any_department": true,
-            "departments": [],
-            "osym_codes": [
-              "2001"
-            ],
-            "score_type": "P94",
-            "min_kpss": 60,
-            "cert_codes": [],
-            "cert_notes": [
-              "Fayans, mermer, granit veya karo kaplama alanlarından birinde en az 6 ay mesleki tecrübe (barkodlu SGK Tescil ve Hizmet Dökümü veya onaylı görev belgesi ile) veya MEB onaylı Yapı Yüzey Kaplama belgesi",
-              "Vardiya sistemi uygulanmaktadır"
-            ],
-            "yds_min_score": null,
-            "max_age": null,
-            "gender": null,
-            "special_notes": []
-          }
-        ]
-      },
-      "inferred_education": [
-        "ortaogretim"
-      ],
-      "inferred_score_type": "P94",
-      "inferred_min_kpss": 60,
-      "inferred_dept_codes": [],
-      "inferred_cert_codes": [],
-      "inferred_max_age": null,
-      "inferred_is_kpss_free": false,
-      "inferred_is_4b": true
-    },
-    {
-      "id": 1763,
-      "institution": "Sağlık Bilimleri Üniversitesi Rektörlüğü",
-      "title": "Sağlık Bilimleri Üniversitesi Rektörlüğünden",
-      "position": "Sağlık Bilimleri Üniversitesi Rektörlüğünden",
-      "total_positions": 1,
-      "is_exact_quota": false,
-      "quota_display": "Resmi Kılavuzda",
-      "category": "Akademik Kadrolar",
-      "category_slug": "akademik",
-      "category_icon": "🎓",
-      "date_interval": "Son Başvuru: 15 Aralık 2026",
-      "pub_date_group": "15 Aralık",
-      "sort_key": 20261215,
-      "created_at": "2026-11-30T00:33:00.223286",
-      "created_date_str": "30 Kasım 2026",
-      "application_start_date": "2026-11-30",
-      "start_date_str": "30 Kasım 2026",
-      "is_upcoming": false,
-      "application_end_date": "2026-12-15",
-      "sort_timestamp": "2026-11-30T00:33:00.223286",
-      "end_date_str": "15 Aralık 2026",
-      "is_cancellation": false,
-      "status": "SÜRESİ DOLDU",
-      "education_level": "Resmi Kılavuzda Belirtilmiştir",
-      "kpss_requirement": "Resmi İlanda Belirtilmiştir",
-      "city": "Türkiye Geneli / İlanda Belirtilen İller",
-      "source_name": "Resmi Gazete",
-      "has_pdf": true,
-      "pdf_url": "documents/sbb_1763.pdf",
-      "pdf_verified": true,
-      "pdf_summary": "Sağlık Bilimleri Üniversitesi Rektörlüğü tarafından 15 farklı akademik kadro pozisyonu ilan edilmiştir. Doçent, Profesör ve Doktor Öğretim Üyesi unvanlarında toplam 15 adet personel alınacaktır.",
-      "positions_count": 15,
-      "source_url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/11/20261130-4-13.pdf",
-      "is_featured": false,
-      "req_v2": {
-        "track": "AKADEMIK_YOK",
-        "institution_sector": "devlet",
-        "confidence": "high",
-        "is_non_recruitment": false,
-        "is_tus_dus": false,
-        "is_pilot": false,
-        "requires_military_completed": false,
-        "employment_regime": "AKADEMIK",
-        "application_channel": "kurum_web",
-        "special_conditions": [],
-        "market_role_key": null,
-        "education_allowed": [
-          "lisans"
-        ],
-        "score_by_edu": {
-          "lisans": {
-            "score_type": "ALES_YOK",
-            "min_baraj": null
-          }
-        },
-        "dept_by_edu": {
-          "lisans": [
-            "4125",
-            "4605",
-            "4703",
-            "4717",
-            "4747",
-            "4761",
-            "4785",
-            "4825"
-          ]
-        },
-        "certs_required": [],
-        "yds": {
-          "required": false,
-          "min_level": null,
-          "min_score": null
-        },
-        "age_rule": {
-          "max_age": null,
-          "min_age": null,
-          "basis": "jan1"
-        },
-        "gender": null,
-        "is_4b": false,
-        "has_interview": false,
-        "cities": [],
-        "is_nationwide": true,
-        "pdf_verified": true,
-        "pdf_summary": "Sağlık Bilimleri Üniversitesi Rektörlüğü tarafından 15 farklı akademik kadro pozisyonu ilan edilmiştir. Doçent, Profesör ve Doktor Öğretim Üyesi unvanlarında toplam 15 adet personel alınacaktır.",
-        "positions": [
-          {
-            "sira": 1,
-            "unvan": "Doçent",
-            "adet": 1,
-            "education_level": "doktora",
-            "accepts_any_department": false,
-            "departments": [
-              "Ağız, Diş, Çene Cerrahisi"
-            ],
-            "osym_codes": [],
-            "score_type": "OZEL",
-            "min_kpss": null,
-            "cert_codes": [],
-            "cert_notes": [],
-            "yds_min_score": null,
-            "max_age": null,
-            "gender": null,
-            "special_notes": [
-              "Ağız, Diş ve Çene Cerrahisi alanında doçent ünvanına sahip olmak",
-              "Fibula greft rekonstrüksiyonunun sağlıklı mandibula ile karşılaştırılması konusunda çalışması olmak"
-            ]
-          },
-          {
-            "sira": 2,
-            "unvan": "Doçent",
-            "adet": 1,
-            "education_level": "doktora",
-            "accepts_any_department": false,
-            "departments": [
-              "Pedodonti"
-            ],
-            "osym_codes": [],
-            "score_type": "OZEL",
-            "min_kpss": null,
-            "cert_codes": [],
-            "cert_notes": [],
-            "yds_min_score": null,
-            "max_age": null,
-            "gender": null,
-            "special_notes": [
-              "Çocuk Diş Hekimliği alanında doçent ünvanına sahip olmak",
-              "Cam iyonomer sementlerin mekanik performasına titanyum oksit nanopartiküllerinin etkisi konusunda çalışması olmak"
-            ]
-          },
-          {
-            "sira": 3,
-            "unvan": "Doçent",
-            "adet": 1,
-            "education_level": "doktora",
-            "accepts_any_department": false,
-            "departments": [
-              "Restoratif Diş Tedavisi"
-            ],
-            "osym_codes": [],
-            "score_type": "OZEL",
-            "min_kpss": null,
-            "cert_codes": [],
-            "cert_notes": [],
-            "yds_min_score": null,
-            "max_age": null,
-            "gender": null,
-            "special_notes": [
-              "Restoratif Diş Tedavisi alanında doçent ünvanına sahip olmak",
-              "Kahvenin fenolik içeriğinin rezin kompozitlerin renk stabilitesi üzerine etkisi konusunda çalışması olmak"
-            ]
-          },
-          {
-            "sira": 4,
-            "unvan": "Doçent",
-            "adet": 1,
-            "education_level": "doktora",
-            "accepts_any_department": false,
-            "departments": [
-              "Odyoloji"
-            ],
-            "osym_codes": [],
-            "score_type": "OZEL",
-            "min_kpss": null,
-            "cert_codes": [],
-            "cert_notes": [],
-            "yds_min_score": null,
-            "max_age": null,
-            "gender": null,
-            "special_notes": [
-              "Odyoloji alanında doçent ünvanına sahip olmak",
-              "Bening paroksismal pozisyonel vertigosu olan hastalarda epley manevrasının denge üzerine etkisi konusunda çalışması olmak"
-            ]
-          },
-          {
-            "sira": 5,
-            "unvan": "Doktor Öğretim Üyesi",
-            "adet": 1,
-            "education_level": "doktora",
-            "accepts_any_department": false,
-            "departments": [
-              "Odyoloji"
-            ],
-            "osym_codes": [],
-            "score_type": "OZEL",
-            "min_kpss": null,
-            "cert_codes": [],
-            "cert_notes": [],
-            "yds_min_score": null,
-            "max_age": null,
-            "gender": null,
-            "special_notes": [
-              "Odyoloji programında doktora yapmış olmak",
-              "İşitme kaybı olan yetişkinlerin psikometrik özellikleri konusunda çalışması olmak"
-            ]
-          },
-          {
-            "sira": 6,
-            "unvan": "Doçent",
-            "adet": 1,
-            "education_level": "doktora",
-            "accepts_any_department": false,
-            "departments": [
-              "Sağlık Kurumları İşletmeciliği"
-            ],
-            "osym_codes": [],
-            "score_type": "OZEL",
-            "min_kpss": null,
-            "cert_codes": [],
-            "cert_notes": [],
-            "yds_min_score": null,
-            "max_age": null,
-            "gender": null,
-            "special_notes": [
-              "Yönetim ve Organizasyon alanında doçent ünvanına sahip olmak",
-              "Sağlık hizmetlerindeki akreditasyon kuruluşlarının akreditasyon süreçlerine katkıları konusunda çalışması olmak"
-            ]
-          },
-          {
-            "sira": 7,
-            "unvan": "Profesör",
-            "adet": 1,
-            "education_level": "doktora",
-            "accepts_any_department": false,
-            "departments": [
-              "Genel Cerrahi"
-            ],
-            "osym_codes": [],
-            "score_type": "OZEL",
-            "min_kpss": null,
-            "cert_codes": [],
-            "cert_notes": [],
-            "yds_min_score": null,
-            "max_age": null,
-            "gender": null,
-            "special_notes": [
-              "Gastroenteroloji Cerrahisi yan dal uzmanı olmak",
-              "Genel Cerrahi alanında doçent ünvanına sahip olmak"
-            ]
-          },
-          {
-            "sira": 8,
-            "unvan": "Doçent",
-            "adet": 1,
-            "education_level": "doktora",
-            "accepts_any_department": false,
-            "departments": [
-              "Çocuk Sağlığı ve Hastalıkları"
-            ],
-            "osym_codes": [],
-            "score_type": "OZEL",
-            "min_kpss": null,
-            "cert_codes": [],
-            "cert_notes": [],
-            "yds_min_score": null,
-            "max_age": null,
-            "gender": null,
-            "special_notes": [
-              "Çocuk Sağlığı ve Hastalıkları alanında doçent ünvanına sahip olmak",
-              "İmmünoglobulin kaynaklı vaskülitler ile protrombotik risk faktörlerinin ilişkisi konusunda çalışması olmak"
-            ]
-          },
-          {
-            "sira": 9,
-            "unvan": "Profesör",
-            "adet": 1,
-            "education_level": "doktora",
-            "accepts_any_department": false,
-            "departments": [
-              "Göğüs Hastalıkları"
-            ],
-            "osym_codes": [],
-            "score_type": "OZEL",
-            "min_kpss": null,
-            "cert_codes": [],
-            "cert_notes": [],
-            "yds_min_score": null,
-            "max_age": null,
-            "gender": null,
-            "special_notes": [
-              "Göğüs Hastalıkları alanında doçent ünvanına sahip olmak",
-              "Covid 19 enfeksiyonu olan hastalarda erken antikoagülasyonunun etkinliği konusunda çalışması olmak"
-            ]
-          },
-          {
-            "sira": 10,
-            "unvan": "Doçent",
-            "adet": 1,
-            "education_level": "doktora",
-            "accepts_any_department": false,
-            "departments": [
-              "İç Hastalıkları"
-            ],
-            "osym_codes": [],
-            "score_type": "OZEL",
-            "min_kpss": null,
-            "cert_codes": [],
-            "cert_notes": [],
-            "yds_min_score": null,
-            "max_age": null,
-            "gender": null,
-            "special_notes": [
-              "Hematoloji alanında doçent ünvanına sahip olmak",
-              "İmmün trombotik trombositopenik purpurada kan gruplarının tedavi sonuçları üzerine etkisi konusunda çalışması olmak"
-            ]
-          },
-          {
-            "sira": 11,
-            "unvan": "Doktor Öğretim Üyesi",
-            "adet": 1,
-            "education_level": "doktora",
-            "accepts_any_department": false,
-            "departments": [
-              "Eczacılık İşletmeciliği"
-            ],
-            "osym_codes": [],
-            "score_type": "OZEL",
-            "min_kpss": null,
-            "cert_codes": [],
-            "cert_notes": [],
-            "yds_min_score": null,
-            "max_age": null,
-            "gender": null,
-            "special_notes": [
-              "Eczacılık İşletmeciliği veya Eczacılık İşletmeciliği ve Tarihi programında doktora yapmış olmak",
-              "Lactiplantibacillus plantarum türünün toksikolojik güvenlik karakterizasyonu konusunda çalışması olmak"
-            ]
-          },
-          {
-            "sira": 12,
-            "unvan": "Doçent",
-            "adet": 1,
-            "education_level": "doktora",
-            "accepts_any_department": false,
-            "departments": [
-              "Doğum ve Kadın Hastalıkları Hemşireliği"
-            ],
-            "osym_codes": [],
-            "score_type": "OZEL",
-            "min_kpss": null,
-            "cert_codes": [],
-            "cert_notes": [],
-            "yds_min_score": null,
-            "max_age": null,
-            "gender": null,
-            "special_notes": [
-              "Doğum ve Kadın Hastalıkları Hemşireliği alanında doçent ünvanına sahip olmak",
-              "Anormal uterus kanamaları konusunda çalışması olmak"
-            ]
-          },
-          {
-            "sira": 13,
-            "unvan": "Doktor Öğretim Üyesi",
-            "adet": 1,
-            "education_level": "doktora",
-            "accepts_any_department": false,
-            "departments": [
-              "Beslenme Bilimleri"
-            ],
-            "osym_codes": [],
-            "score_type": "OZEL",
-            "min_kpss": null,
-            "cert_codes": [],
-            "cert_notes": [],
-            "yds_min_score": null,
-            "max_age": null,
-            "gender": null,
-            "special_notes": [
-              "Beslenme ve Diyetetik programında doktora yapmış olmak",
-              "Deprem sonrasında dağıtılan yiyeceklerin enerji ve besin değerleri konusunda çalışması olmak"
-            ]
-          },
-          {
-            "sira": 14,
-            "unvan": "Doktor Öğretim Üyesi",
-            "adet": 1,
-            "education_level": "doktora",
-            "accepts_any_department": false,
-            "departments": [
-              "Dil ve Konuşma Terapisi"
-            ],
-            "osym_codes": [],
-            "score_type": "OZEL",
-            "min_kpss": null,
-            "cert_codes": [],
-            "cert_notes": [],
-            "yds_min_score": null,
-            "max_age": null,
-            "gender": null,
-            "special_notes": [
-              "Dil ve Konuşma Terapisi programında doktora yapmış olmak",
-              "Multiple skleroz hastalarında ses parametreleri ile disfajinin tahmin edilmesi konusunda çalışması olmak"
-            ]
-          },
-          {
-            "sira": 15,
-            "unvan": "Doçent",
-            "adet": 1,
-            "education_level": "doktora",
-            "accepts_any_department": false,
-            "departments": [
-              "Odyoloji"
-            ],
-            "osym_codes": [],
-            "score_type": "OZEL",
-            "min_kpss": null,
-            "cert_codes": [],
-            "cert_notes": [],
-            "yds_min_score": null,
-            "max_age": null,
-            "gender": null,
-            "special_notes": [
-              "Odyoloji alanında doçent ünvanına sahip olmak",
-              "Farklı sayıda denemelerin sakkadometri testi sonuçları üzerine etkileri konusunda çalışması olmak"
-            ]
-          }
-        ]
-      },
-      "inferred_education": [
-        "lisans"
-      ],
-      "inferred_score_type": "ALES_YOK",
-      "inferred_min_kpss": null,
-      "inferred_dept_codes": [
-        "4125",
-        "4605",
-        "4703",
-        "4717",
-        "4747",
-        "4761",
-        "4785",
-        "4825"
-      ],
-      "inferred_cert_codes": [],
-      "inferred_max_age": null,
-      "inferred_is_kpss_free": true,
-      "inferred_is_4b": false
-    },
-    {
-      "id": 1762,
-      "institution": "Ordu Üniversitesi Rektörlüğü",
-      "title": "Ordu Üniversitesi Rektörlüğünden",
-      "position": "Ordu Üniversitesi Rektörlüğünden",
-      "total_positions": 1,
-      "is_exact_quota": false,
-      "quota_display": "Resmi Kılavuzda",
-      "category": "Akademik Kadrolar",
-      "category_slug": "akademik",
-      "category_icon": "🎓",
-      "date_interval": "Son Başvuru: 15 Aralık 2026",
-      "pub_date_group": "15 Aralık",
-      "sort_key": 20261215,
-      "created_at": "2026-11-30T00:32:59.945628",
-      "created_date_str": "30 Kasım 2026",
-      "application_start_date": "2026-11-30",
-      "start_date_str": "30 Kasım 2026",
-      "is_upcoming": false,
-      "application_end_date": "2026-12-15",
-      "sort_timestamp": "2026-11-30T00:32:59.945628",
-      "end_date_str": "15 Aralık 2026",
-      "is_cancellation": false,
-      "status": "SÜRESİ DOLDU",
-      "education_level": "Resmi Kılavuzda Belirtilmiştir",
-      "kpss_requirement": "Resmi İlanda Belirtilmiştir",
-      "city": "Ordu",
-      "source_name": "Resmi Gazete",
-      "has_pdf": true,
-      "pdf_url": "documents/sbb_1762.pdf",
-      "pdf_verified": true,
-      "pdf_summary": "Ordu Üniversitesi Rektörlüğü tarafından Öğretim Üyesi ve Öğretim Elemanı alım ilanı yayınlanmıştır.",
-      "positions_count": 0,
-      "source_url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/11/20261130-4-12.pdf",
-      "is_featured": false,
-      "req_v2": {
-        "track": "AKADEMIK_YOK",
-        "institution_sector": "devlet",
-        "confidence": "high",
-        "is_non_recruitment": false,
-        "is_tus_dus": false,
-        "is_pilot": false,
-        "requires_military_completed": false,
-        "employment_regime": "AKADEMIK",
-        "application_channel": "kurum_web",
-        "special_conditions": [],
-        "market_role_key": null,
-        "education_allowed": [
-          "lisans"
-        ],
-        "score_by_edu": {
-          "lisans": {
-            "score_type": "ALES_YOK",
-            "min_baraj": null
-          }
-        },
-        "dept_by_edu": {
-          "lisans": []
-        },
-        "certs_required": [],
-        "yds": {
-          "required": false,
-          "min_level": null,
-          "min_score": null
-        },
-        "age_rule": {
-          "max_age": null,
-          "min_age": null,
-          "basis": "jan1"
-        },
-        "gender": null,
-        "is_4b": false,
-        "has_interview": false,
-        "cities": [
-          "ordu"
-        ],
-        "is_nationwide": false,
-        "pdf_verified": true,
-        "pdf_summary": "Ordu Üniversitesi Rektörlüğü tarafından Öğretim Üyesi ve Öğretim Elemanı alım ilanı yayınlanmıştır.",
-        "positions": []
-      },
-      "inferred_education": [
-        "lisans"
-      ],
-      "inferred_score_type": "ALES_YOK",
-      "inferred_min_kpss": null,
-      "inferred_dept_codes": [],
-      "inferred_cert_codes": [],
-      "inferred_max_age": null,
-      "inferred_is_kpss_free": true,
-      "inferred_is_4b": false
-    },
-    {
-      "id": 1761,
-      "institution": "Kütahya Sağlık Bilimleri Üniversitesi Rektörlüğü",
-      "title": "Kütahya Sağlık Bilimleri Üniversitesi Rektörlüğünden",
-      "position": "Kütahya Sağlık Bilimleri Üniversitesi Rektörlüğünden",
-      "total_positions": 1,
-      "is_exact_quota": false,
-      "quota_display": "Resmi Kılavuzda",
-      "category": "Akademik Kadrolar",
-      "category_slug": "akademik",
-      "category_icon": "🎓",
-      "date_interval": "Son Başvuru: 15 Aralık 2026",
-      "pub_date_group": "15 Aralık",
-      "sort_key": 20261215,
-      "created_at": "2026-11-30T00:32:59.669367",
-      "created_date_str": "30 Kasım 2026",
-      "application_start_date": "2026-11-30",
-      "start_date_str": "30 Kasım 2026",
-      "is_upcoming": false,
-      "application_end_date": "2026-12-15",
-      "sort_timestamp": "2026-11-30T00:32:59.669367",
-      "end_date_str": "15 Aralık 2026",
-      "is_cancellation": false,
-      "status": "SÜRESİ DOLDU",
-      "education_level": "Resmi Kılavuzda Belirtilmiştir",
-      "kpss_requirement": "Resmi İlanda Belirtilmiştir",
-      "city": "Kütahya",
-      "source_name": "Resmi Gazete",
-      "has_pdf": true,
-      "pdf_url": "documents/sbb_1761.pdf",
-      "pdf_verified": true,
-      "pdf_summary": "Kütahya Sağlık Bilimleri Üniversitesi'ne 24 adet öğretim üyesi (Profesör, Doçent ve Dr. Öğr. Üyesi) alınacaktır. Başvurular 30.11.2026 ile 14.12.2026 tarihleri arasında yapılacaktır.",
-      "positions_count": 3,
-      "source_url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/11/20261130-4-11.pdf",
-      "is_featured": false,
-      "req_v2": {
-        "track": "AKADEMIK_YOK",
-        "institution_sector": "devlet",
-        "confidence": "high",
-        "is_non_recruitment": false,
-        "is_tus_dus": false,
-        "is_pilot": false,
-        "requires_military_completed": false,
-        "employment_regime": "AKADEMIK",
-        "application_channel": "kurum_web",
-        "special_conditions": [],
-        "market_role_key": null,
-        "education_allowed": [
-          "lisans"
-        ],
-        "score_by_edu": {
-          "lisans": {
-            "score_type": "ALES_YOK",
-            "min_baraj": null
-          }
-        },
-        "dept_by_edu": {
-          "lisans": [
-            "4409",
-            "4531",
-            "4533",
-            "4535",
-            "4605",
-            "4607",
-            "4717",
-            "4729",
-            "4761"
-          ]
-        },
-        "certs_required": [],
-        "yds": {
-          "required": false,
-          "min_level": null,
-          "min_score": null
-        },
-        "age_rule": {
-          "max_age": null,
-          "min_age": null,
-          "basis": "jan1"
-        },
-        "gender": null,
-        "is_4b": false,
-        "has_interview": false,
-        "cities": [
-          "kutahya"
-        ],
-        "is_nationwide": false,
-        "pdf_verified": true,
-        "pdf_summary": "Kütahya Sağlık Bilimleri Üniversitesi'ne 24 adet öğretim üyesi (Profesör, Doçent ve Dr. Öğr. Üyesi) alınacaktır. Başvurular 30.11.2026 ile 14.12.2026 tarihleri arasında yapılacaktır.",
-        "positions": [
-          {
-            "sira": 1,
-            "unvan": "Profesör",
-            "adet": 2,
-            "education_level": "doktora",
-            "accepts_any_department": false,
-            "departments": [
-              "Periodontoloji",
-              "Kadın Hastalıkları ve Doğum"
-            ],
-            "osym_codes": [],
-            "score_type": "OZEL",
-            "min_kpss": null,
-            "cert_codes": [],
-            "cert_notes": [],
-            "yds_min_score": null,
-            "max_age": null,
-            "gender": null,
-            "special_notes": [
-              "Doçentlik ünvanı zorunlu",
-              "657 DMK 48. madde şartları"
-            ]
-          },
-          {
-            "sira": 2,
-            "unvan": "Doçent",
-            "adet": 4,
-            "education_level": "doktora",
-            "accepts_any_department": false,
-            "departments": [
-              "Biyofizik",
-              "İç Hastalıkları",
-              "İç Hastalıkları Hemşireliği",
-              "Moleküler Biyoloji ve Genetik"
-            ],
-            "osym_codes": [],
-            "score_type": "OZEL",
-            "min_kpss": null,
-            "cert_codes": [],
-            "cert_notes": [],
-            "yds_min_score": null,
-            "max_age": null,
-            "gender": null,
-            "special_notes": [
-              "Doçentlik ünvanı zorunlu",
-              "Ders verme tecrübesi"
-            ]
-          },
-          {
-            "sira": 3,
-            "unvan": "Dr.Öğr.Üyesi",
-            "adet": 18,
-            "education_level": "doktora",
-            "accepts_any_department": false,
-            "departments": [
-              "İç Hastalıkları",
-              "Çocuk Sağlığı ve Hastalıkları",
-              "Ortopedi ve Travmatoloji",
-              "Kardiyoloji",
-              "Kulak Burun Boğaz Hastalıkları",
-              "Ergoterapi",
-              "Ebelik",
-              "Psikiyatri Hemşireliği",
-              "Çocuk Sağlığı ve Hastalıkları Hemşireliği",
-              "Hasta Bakımı",
-              "Anestezi",
-              "Yapay Zeka Operatörlüğü",
-              "Tele-Sağlık Teknikerliği",
-              "Tıbbi Veri İşleme Teknikerliği",
-              "Tıbbi Dokümantasyon ve Sekreterlik",
-              "Kozmetik Teknolojisi"
-            ],
-            "osym_codes": [],
-            "score_type": "OZEL",
-            "min_kpss": null,
-            "cert_codes": [],
-            "cert_notes": [],
-            "yds_min_score": null,
-            "max_age": null,
-            "gender": null,
-            "special_notes": [
-              "Doktora derecesi zorunlu",
-              "Ders verme tecrübesi"
-            ]
-          }
-        ]
-      },
-      "inferred_education": [
-        "lisans"
-      ],
-      "inferred_score_type": "ALES_YOK",
-      "inferred_min_kpss": null,
-      "inferred_dept_codes": [
-        "4409",
-        "4531",
-        "4533",
-        "4535",
-        "4605",
-        "4607",
-        "4717",
-        "4729",
-        "4761"
-      ],
-      "inferred_cert_codes": [],
-      "inferred_max_age": null,
-      "inferred_is_kpss_free": true,
-      "inferred_is_4b": false
-    },
-    {
-      "id": 1760,
-      "institution": "Kütahya Dumlupınar Üniversitesi Rektörlüğü",
-      "title": "Kütahya Dumlupınar Üniversitesi Rektörlüğünden",
-      "position": "Kütahya Dumlupınar Üniversitesi Rektörlüğünden",
-      "total_positions": 1,
-      "is_exact_quota": false,
-      "quota_display": "Resmi Kılavuzda",
-      "category": "Akademik Kadrolar",
-      "category_slug": "akademik",
-      "category_icon": "🎓",
-      "date_interval": "Son Başvuru: 15 Aralık 2026",
-      "pub_date_group": "15 Aralık",
-      "sort_key": 20261215,
-      "created_at": "2026-11-30T00:32:59.393309",
-      "created_date_str": "30 Kasım 2026",
-      "application_start_date": "2026-11-30",
-      "start_date_str": "30 Kasım 2026",
-      "is_upcoming": false,
-      "application_end_date": "2026-12-15",
-      "sort_timestamp": "2026-11-30T00:32:59.393309",
-      "end_date_str": "15 Aralık 2026",
-      "is_cancellation": false,
-      "status": "SÜRESİ DOLDU",
-      "education_level": "Resmi Kılavuzda Belirtilmiştir",
-      "kpss_requirement": "Resmi İlanda Belirtilmiştir",
-      "city": "Kütahya",
-      "source_name": "Resmi Gazete",
-      "has_pdf": true,
-      "pdf_url": "documents/sbb_1760.pdf",
-      "pdf_verified": true,
-      "pdf_summary": "Kütahya Dumlupınar Üniversitesi Rektörlüğü tarafından 2 Öğretim Görevlisi kadrosu ilan edilmiştir. Başvurular 30.11.2026 ile 14.12.2026 tarihleri arasında online olarak yapılacaktır.",
-      "positions_count": 2,
-      "source_url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/11/20261130-4-10.pdf",
-      "is_featured": false,
-      "req_v2": {
-        "track": "AKADEMIK_YOK",
-        "institution_sector": "devlet",
-        "confidence": "high",
-        "is_non_recruitment": false,
-        "is_tus_dus": false,
-        "is_pilot": false,
-        "requires_military_completed": false,
-        "employment_regime": "AKADEMIK",
-        "application_channel": "kurum_web",
-        "special_conditions": [
-          "tecrube"
-        ],
-        "market_role_key": null,
-        "education_allowed": [
-          "lisans"
-        ],
-        "score_by_edu": {
-          "lisans": {
-            "score_type": "ALES_YOK",
-            "min_baraj": null
-          }
-        },
-        "dept_by_edu": {
-          "lisans": [
-            "4355",
-            "4463"
-          ]
-        },
-        "certs_required": [],
-        "yds": {
-          "required": true,
-          "min_level": "E",
-          "min_score": 50
-        },
-        "age_rule": {
-          "max_age": null,
-          "min_age": null,
-          "basis": "jan1"
-        },
-        "gender": null,
-        "is_4b": false,
-        "has_interview": false,
-        "cities": [
-          "kutahya"
-        ],
-        "is_nationwide": false,
-        "pdf_verified": true,
-        "pdf_summary": "Kütahya Dumlupınar Üniversitesi Rektörlüğü tarafından 2 Öğretim Görevlisi kadrosu ilan edilmiştir. Başvurular 30.11.2026 ile 14.12.2026 tarihleri arasında online olarak yapılacaktır.",
-        "positions": [
-          {
-            "sira": 1,
-            "unvan": "Öğr. Gör. (Ders Verecek)",
-            "adet": 1,
-            "education_level": "yukseklisans",
-            "accepts_any_department": false,
-            "departments": [
-              "İlahiyat Fakültesi",
-              "İslami İlimler Fakültesi"
-            ],
-            "osym_codes": [],
-            "score_type": "OZEL",
-            "min_kpss": null,
-            "cert_codes": [],
-            "cert_notes": [],
-            "yds_min_score": 50,
-            "max_age": null,
-            "gender": null,
-            "special_notes": [
-              "ALES en az 70",
-              "Yabancı dil en az 50",
-              "Türk Din Musikisi alanında tezli yüksek lisans",
-              "Türk Din Musikisi alanında ders verme deneyimi"
-            ]
-          },
-          {
-            "sira": 2,
-            "unvan": "Öğr. Gör. (Ders Verecek)",
-            "adet": 1,
-            "education_level": "yukseklisans",
-            "accepts_any_department": false,
-            "departments": [
-              "Seramik",
-              "Seramik ve Cam"
-            ],
-            "osym_codes": [],
-            "score_type": "OZEL",
-            "min_kpss": null,
-            "cert_codes": [],
-            "cert_notes": [],
-            "yds_min_score": 50,
-            "max_age": null,
-            "gender": null,
-            "special_notes": [
-              "ALES en az 70",
-              "Yabancı dil en az 50",
-              "Seramik veya Seramik ve Cam Bölümlerinden lisans mezunu",
-              "Seramik veya Seramik ve Cam alanlarından tezli yüksek lisans"
-            ]
-          }
-        ]
-      },
-      "inferred_education": [
-        "lisans"
-      ],
-      "inferred_score_type": "ALES_YOK",
-      "inferred_min_kpss": null,
-      "inferred_dept_codes": [
-        "4355",
-        "4463"
-      ],
-      "inferred_cert_codes": [],
-      "inferred_max_age": null,
-      "inferred_is_kpss_free": true,
-      "inferred_is_4b": false
-    },
-    {
-      "id": 1759,
-      "institution": "Bartın Üniversitesi Rektörlüğü",
-      "title": "Bartın Üniversitesi Rektörlüğünden",
-      "position": "Bartın Üniversitesi Rektörlüğünden",
-      "total_positions": 1,
-      "is_exact_quota": false,
-      "quota_display": "Resmi Kılavuzda",
-      "category": "Akademik Kadrolar",
-      "category_slug": "akademik",
-      "category_icon": "🎓",
-      "date_interval": "Son Başvuru: 15 Aralık 2026",
-      "pub_date_group": "15 Aralık",
-      "sort_key": 20261215,
-      "created_at": "2026-11-30T00:32:59.115848",
-      "created_date_str": "30 Kasım 2026",
-      "application_start_date": "2026-11-30",
-      "start_date_str": "30 Kasım 2026",
-      "is_upcoming": false,
-      "application_end_date": "2026-12-15",
-      "sort_timestamp": "2026-11-30T00:32:59.115848",
-      "end_date_str": "15 Aralık 2026",
-      "is_cancellation": false,
-      "status": "SÜRESİ DOLDU",
-      "education_level": "Resmi Kılavuzda Belirtilmiştir",
-      "kpss_requirement": "Resmi İlanda Belirtilmiştir",
-      "city": "Bartın",
-      "source_name": "Resmi Gazete",
-      "has_pdf": true,
-      "pdf_url": "documents/sbb_1759.pdf",
-      "pdf_verified": true,
-      "pdf_summary": "Bartın Üniversitesi Rektörlüğü tarafından 2026-04 ve 2026/05 numaralı ilanlar ile toplam 6 kadro (4 Öğretim Üyesi, 2 Öğretim Görevlisi) için akademik personel alımı yapılmıştır.",
-      "positions_count": 4,
-      "source_url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/11/20261130-4-9.pdf",
-      "is_featured": false,
-      "req_v2": {
-        "track": "AKADEMIK_YOK",
-        "institution_sector": "devlet",
-        "confidence": "high",
-        "is_non_recruitment": false,
-        "is_tus_dus": false,
-        "is_pilot": false,
-        "requires_military_completed": false,
-        "employment_regime": "AKADEMIK",
-        "application_channel": "kurum_web",
-        "special_conditions": [],
-        "market_role_key": null,
-        "education_allowed": [
-          "lisans"
-        ],
-        "score_by_edu": {
-          "lisans": {
-            "score_type": "ALES_YOK",
-            "min_baraj": null
-          }
-        },
-        "dept_by_edu": {
-          "lisans": [
-            "4125",
-            "4355",
-            "4639",
-            "4661"
-          ]
-        },
-        "certs_required": [],
-        "yds": {
-          "required": false,
-          "min_level": null,
-          "min_score": null
-        },
-        "age_rule": {
-          "max_age": null,
-          "min_age": null,
-          "basis": "jan1"
-        },
-        "gender": "erkek",
-        "is_4b": false,
-        "has_interview": false,
-        "cities": [
-          "bartin"
-        ],
-        "is_nationwide": false,
-        "pdf_verified": true,
-        "pdf_summary": "Bartın Üniversitesi Rektörlüğü tarafından 2026-04 ve 2026/05 numaralı ilanlar ile toplam 6 kadro (4 Öğretim Üyesi, 2 Öğretim Görevlisi) için akademik personel alımı yapılmıştır.",
-        "positions": [
-          {
-            "sira": 1,
-            "unvan": "Doktor Öğretim Üyesi",
-            "adet": 2,
-            "education_level": "doktora",
-            "accepts_any_department": false,
-            "departments": [
-              "Din Sosyolojisi"
-            ],
-            "osym_codes": [],
-            "score_type": "OZEL",
-            "min_kpss": null,
-            "cert_codes": [],
-            "cert_notes": [],
-            "yds_min_score": null,
-            "max_age": null,
-            "gender": null,
-            "special_notes": [
-              "İlahiyat lisans mezunu olmak",
-              "Din Sosyolojisi veya Tarih ve Medeniyet Araştırmaları alanında tezli yüksek lisans ve doktora yapmış olmak",
-              "Toplumsal değişim ve modernleşme üzerine çalışmaları bulunmak",
-              "Son 3 takvim yılında Web of Science veya Scopus kapsamındaki dergilerde en az 3 makale yayımlamak"
-            ]
-          },
-          {
-            "sira": 2,
-            "unvan": "Profesör",
-            "adet": 1,
-            "education_level": "doktora",
-            "accepts_any_department": false,
-            "departments": [
-              "Kelam"
-            ],
-            "osym_codes": [],
-            "score_type": "OZEL",
-            "min_kpss": null,
-            "cert_codes": [],
-            "cert_notes": [],
-            "yds_min_score": null,
-            "max_age": null,
-            "gender": null,
-            "special_notes": [
-              "Temel İslam Bilimleri alanında doçent ünvanı almış olmak",
-              "Klasik-modern kelam tartışmaları ve bilgi-inanç ilişkisi üzerine çalışmaları bulunmak",
-              "Son 3 takvim yılında Web of Science veya Scopus kapsamındaki dergilerde makale yayımlamak"
-            ]
-          },
-          {
-            "sira": 3,
-            "unvan": "Profesör",
-            "adet": 1,
-            "education_level": "doktora",
-            "accepts_any_department": false,
-            "departments": [
-              "Makine Malzemesi ve İmalat Teknolojisi"
-            ],
-            "osym_codes": [],
-            "score_type": "OZEL",
-            "min_kpss": null,
-            "cert_codes": [],
-            "cert_notes": [],
-            "yds_min_score": null,
-            "max_age": null,
-            "gender": null,
-            "special_notes": [
-              "Makine Mühendisliği alanında doçent ünvanı almış olmak",
-              "Triboloji ve malzeme test ve karakterizasyonu üzerine çalışmaları bulunmak",
-              "Son 3 takvim yılında Web of Science veya Scopus kapsamındaki dergilerde en az 3 makale yayımlamak",
-              "Ulusal veya uluslararası projede görev almış/alıyor olmak",
-              "Tescil edilmiş patent veya faydalı model belgesine sahip olmak"
-            ]
-          },
-          {
-            "sira": 4,
-            "unvan": "Öğretim Görevlisi (Ders Verecek)",
-            "adet": 3,
-            "education_level": "yukseklisans",
-            "accepts_any_department": false,
-            "departments": [
-              "Akıllı Altyapılar Teknikerliği"
-            ],
-            "osym_codes": [],
-            "score_type": "ALES",
-            "min_kpss": null,
-            "cert_codes": [],
-            "cert_notes": [],
-            "yds_min_score": null,
-            "max_age": null,
-            "gender": null,
-            "special_notes": [
-              "En az tezli yüksek lisans derecesine sahip olmak veya lisans ve yüksek lisans derecesini birlikte veren programlardan mezun olmak",
-              "İnşaat Mühendisliği alanında lisans ve tezli yüksek lisans mezunu olmak",
-              "Lisans mezuniyetinden sonra akıllı altyapılar alanında sektör deneyimine sahip olmak",
-              "Akıllı altyapılar alanında çalışmaları bulunmak",
-              "ALES puanı 70"
-            ]
-          }
-        ]
-      },
-      "inferred_education": [
-        "lisans"
-      ],
-      "inferred_score_type": "ALES_YOK",
-      "inferred_min_kpss": null,
-      "inferred_dept_codes": [
-        "4125",
-        "4355",
-        "4639",
-        "4661"
-      ],
-      "inferred_cert_codes": [],
-      "inferred_max_age": null,
-      "inferred_is_kpss_free": true,
-      "inferred_is_4b": false
-    },
-    {
-      "id": 1758,
-      "institution": "Haliç Üniversitesi Rektörlüğü",
-      "title": "Haliç Üniversitesi Rektörlüğünden",
-      "position": "Haliç Üniversitesi Rektörlüğünden",
-      "total_positions": 1,
-      "is_exact_quota": false,
-      "quota_display": "Resmi Kılavuzda",
-      "category": "Akademik Kadrolar",
-      "category_slug": "akademik",
-      "category_icon": "🎓",
-      "date_interval": "Son Başvuru: 15 Aralık 2026",
-      "pub_date_group": "15 Aralık",
-      "sort_key": 20261215,
-      "created_at": "2026-11-30T00:32:58.839794",
-      "created_date_str": "30 Kasım 2026",
-      "application_start_date": "2026-11-30",
-      "start_date_str": "30 Kasım 2026",
-      "is_upcoming": false,
-      "application_end_date": "2026-12-15",
-      "sort_timestamp": "2026-11-30T00:32:58.839794",
-      "end_date_str": "15 Aralık 2026",
-      "is_cancellation": false,
-      "status": "SÜRESİ DOLDU",
-      "education_level": "Resmi Kılavuzda Belirtilmiştir",
-      "kpss_requirement": "Resmi İlanda Belirtilmiştir",
-      "city": "İstanbul",
-      "source_name": "Resmi Gazete",
-      "has_pdf": true,
-      "pdf_url": "documents/sbb_1758.pdf",
-      "pdf_verified": false,
-      "pdf_summary": "",
-      "positions_count": 0,
-      "source_url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/11/20261130-4-8.pdf",
-      "is_featured": false,
-      "req_v2": {
-        "track": "AKADEMIK_YOK",
-        "institution_sector": "vakif_universitesi",
-        "confidence": "high",
-        "is_non_recruitment": false,
-        "is_tus_dus": false,
-        "is_pilot": false,
-        "requires_military_completed": false,
-        "employment_regime": "AKADEMIK",
-        "application_channel": "kurum_web",
-        "special_conditions": [],
-        "market_role_key": null,
-        "education_allowed": [
-          "lisans"
-        ],
-        "score_by_edu": {
-          "lisans": {
-            "score_type": "ALES_YOK",
-            "min_baraj": null
-          }
-        },
-        "dept_by_edu": {
-          "lisans": [
-            "4148",
-            "4273",
-            "4431",
-            "4479",
-            "4503",
-            "4529",
-            "4531",
-            "4611",
-            "4689"
-          ]
-        },
-        "certs_required": [],
-        "yds": {
-          "required": false,
-          "min_level": null,
-          "min_score": null
-        },
-        "age_rule": {
-          "max_age": null,
-          "min_age": null,
-          "basis": "jan1"
-        },
-        "gender": "erkek",
-        "is_4b": false,
-        "has_interview": false,
-        "cities": [
-          "istanbul"
-        ],
-        "is_nationwide": false,
-        "pdf_verified": false,
-        "pdf_summary": "",
-        "positions": []
-      },
-      "inferred_education": [
-        "lisans"
-      ],
-      "inferred_score_type": "ALES_YOK",
-      "inferred_min_kpss": null,
-      "inferred_dept_codes": [
-        "4148",
-        "4273",
-        "4431",
-        "4479",
-        "4503",
-        "4529",
-        "4531",
-        "4611",
-        "4689"
-      ],
-      "inferred_cert_codes": [],
-      "inferred_max_age": null,
-      "inferred_is_kpss_free": true,
-      "inferred_is_4b": false
-    },
-    {
-      "id": 1757,
-      "institution": "Burdur Mehmet Akif Ersoy Üniversitesi Rektörlüğü",
-      "title": "Burdur Mehmet Akif Ersoy Üniversitesi Rektörlüğünden",
-      "position": "Burdur Mehmet Akif Ersoy Üniversitesi Rektörlüğünden",
-      "total_positions": 1,
-      "is_exact_quota": false,
-      "quota_display": "Resmi Kılavuzda",
-      "category": "Akademik Kadrolar",
-      "category_slug": "akademik",
-      "category_icon": "🎓",
-      "date_interval": "Son Başvuru: 15 Aralık 2026",
-      "pub_date_group": "15 Aralık",
-      "sort_key": 20261215,
-      "created_at": "2026-11-30T00:32:58.562274",
-      "created_date_str": "30 Kasım 2026",
-      "application_start_date": "2026-11-30",
-      "start_date_str": "30 Kasım 2026",
-      "is_upcoming": false,
-      "application_end_date": "2026-12-15",
-      "sort_timestamp": "2026-11-30T00:32:58.562274",
-      "end_date_str": "15 Aralık 2026",
-      "is_cancellation": false,
-      "status": "SÜRESİ DOLDU",
-      "education_level": "Resmi Kılavuzda Belirtilmiştir",
-      "kpss_requirement": "Resmi İlanda Belirtilmiştir",
-      "city": "Burdur",
-      "source_name": "Resmi Gazete",
-      "has_pdf": true,
-      "pdf_url": "documents/sbb_1757.pdf",
-      "pdf_verified": true,
-      "pdf_summary": "Burdur Mehmet Akif Ersoy Üniversitesi Rektörlüğü tarafından öğretim görevlisi ve araştırma görevlisi olmak üzere toplam 15 farklı pozisyon için akademik kadro alım ilanı yayınlanmıştır. Başvuru tarihleri 30.11.2026 ile 14.12.2026 arasında olup, ALES ve Yabancı Dil puan şartları mevcuttur.",
-      "positions_count": 15,
-      "source_url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/11/20261130-4-7.pdf",
-      "is_featured": false,
-      "req_v2": {
-        "track": "AKADEMIK_YOK",
-        "institution_sector": "devlet",
-        "confidence": "high",
-        "is_non_recruitment": false,
-        "is_tus_dus": false,
-        "is_pilot": false,
-        "requires_military_completed": false,
-        "employment_regime": "AKADEMIK",
-        "application_channel": "kurum_web",
-        "special_conditions": [
-          "tecrube"
-        ],
-        "market_role_key": null,
-        "education_allowed": [
-          "lisans"
-        ],
-        "score_by_edu": {
-          "lisans": {
-            "score_type": "ALES_YOK",
-            "min_baraj": null
-          }
-        },
-        "dept_by_edu": {
-          "lisans": [
-            "4617",
-            "4431",
-            "4463",
-            "4502",
-            "4511",
-            "4529",
-            "4531",
-            "4575",
-            "4581",
-            "4611",
-            "4639",
-            "4677",
-            "4717",
-            "4845"
-          ]
-        },
-        "certs_required": [],
-        "yds": {
-          "required": true,
-          "min_level": "E",
-          "min_score": 50
-        },
-        "age_rule": {
-          "max_age": null,
-          "min_age": null,
-          "basis": "jan1"
-        },
-        "gender": null,
-        "is_4b": false,
-        "has_interview": false,
-        "cities": [
-          "burdur"
-        ],
-        "is_nationwide": false,
-        "pdf_verified": true,
-        "pdf_summary": "Burdur Mehmet Akif Ersoy Üniversitesi Rektörlüğü tarafından öğretim görevlisi ve araştırma görevlisi olmak üzere toplam 15 farklı pozisyon için akademik kadro alım ilanı yayınlanmıştır. Başvuru tarihleri 30.11.2026 ile 14.12.2026 arasında olup, ALES ve Yabancı Dil puan şartları mevcuttur.",
-        "positions": [
-          {
-            "sira": 1,
-            "unvan": "Araştırma Görevlisi",
-            "adet": 5,
-            "education_level": "yukseklisans",
-            "accepts_any_department": false,
-            "departments": [
-              "İktisadi ve İdari Bilimler veya İşletme Fakültelerinin İşletme bölümleri"
-            ],
-            "osym_codes": [],
-            "score_type": "OZEL",
-            "min_kpss": 70,
-            "cert_codes": [],
-            "cert_notes": [],
-            "yds_min_score": 50,
-            "max_age": null,
-            "gender": null,
-            "special_notes": [
-              "Yönetim ve Organizasyon alanında Tezli Yüksek Lisans yapıyor olmak",
-              "Yabancı dil puanı 50"
-            ]
-          },
-          {
-            "sira": 2,
-            "unvan": "Araştırma Görevlisi",
-            "adet": 5,
-            "education_level": "yukseklisans",
-            "accepts_any_department": false,
-            "departments": [
-              "Peyzaj Mimarlığı Bölümü"
-            ],
-            "osym_codes": [],
-            "score_type": "OZEL",
-            "min_kpss": 70,
-            "cert_codes": [],
-            "cert_notes": [],
-            "yds_min_score": 50,
-            "max_age": null,
-            "gender": null,
-            "special_notes": [
-              "Peyzaj Mimarlığı alanında tezli yüksek lisans yapıyor olmak",
-              "Yabancı dil puanı 50"
-            ]
-          },
-          {
-            "sira": 3,
-            "unvan": "Öğr. Gör. (Ders Vermekle Görevli)",
-            "adet": 2,
-            "education_level": "yukseklisans",
-            "accepts_any_department": false,
-            "departments": [
-              "Bilgisayar Mühendisliği",
-              "Yazılım Mühendisliği",
-              "Elektronik Mühendisliği",
-              "Elektrik-Elektronik Mühendisliği",
-              "Elektronik ve Haberleşme Mühendisliği",
-              "Bilişim Sistemleri Mühendisliği",
-              "Bilgisayar Teknolojisi ve Bilişim Sistemleri",
-              "Bilişim Sistemleri ve Teknolojileri",
-              "Yönetim Bilişim Sistemleri",
-              "Yazılım Geliştirme",
-              "Bilgisayar ve Öğretim Teknolojileri Öğretmenliği"
-            ],
-            "osym_codes": [],
-            "score_type": "OZEL",
-            "min_kpss": 70,
-            "cert_codes": [],
-            "cert_notes": [],
-            "yds_min_score": null,
-            "max_age": null,
-            "gender": null,
-            "special_notes": [
-              "Bu alanlardan birinde tezli yüksek lisans yapmış olmak",
-              "Arka-Yüz Yazılım Geliştirme alanında lisans sonrası en az 1 yıl deneyim"
-            ]
-          },
-          {
-            "sira": 4,
-            "unvan": "Öğr. Gör. (Ders Vermekle Görevli)",
-            "adet": 3,
-            "education_level": "lisans",
-            "accepts_any_department": false,
-            "departments": [
-              "Ziraat Fakültesi",
-              "Veteriner Fakültesi"
-            ],
-            "osym_codes": [
-              "4617"
-            ],
-            "score_type": "P3",
-            "min_kpss": 70,
-            "cert_codes": [],
-            "cert_notes": [],
-            "yds_min_score": null,
-            "max_age": null,
-            "gender": null,
-            "special_notes": [
-              "Zootekni alanında tezli yüksek lisans yapmış olmak",
-              "Arıcılık alanında lisans mezuniyeti sonrası en az 1 yıl deneyim"
-            ]
-          },
-          {
-            "sira": 5,
-            "unvan": "Öğr. Gör. (Ders Vermekle Görevli)",
-            "adet": 1,
-            "education_level": "yukseklisans",
-            "accepts_any_department": false,
-            "departments": [
-              "Haberleşme Mühendisliği",
-              "Dijital Tarım Teknolojileri",
-              "Veteriner",
-              "Hayvancılık Teknolojileri ve İşletmeciliği"
-            ],
-            "osym_codes": [],
-            "score_type": "OZEL",
-            "min_kpss": 70,
-            "cert_codes": [],
-            "cert_notes": [],
-            "yds_min_score": null,
-            "max_age": null,
-            "gender": null,
-            "special_notes": [
-              "Tezli yüksek lisans yapmış olmak",
-              "Dijital Tarım Teknolojileri veya Hayvancılık Teknolojileri ve İşletmeciliği alanında sektör deneyimi"
-            ]
-          },
-          {
-            "sira": 6,
-            "unvan": "Öğr. Gör. (Ders Vermekle Görevli)",
-            "adet": 1,
-            "education_level": "yukseklisans",
-            "accepts_any_department": false,
-            "departments": [
-              "Veri Tabanı",
-              "Ağ Yönetim Bilişim Sistemleri",
-              "Diş Hekimliği",
-              "Dijital Sağlık Sistemleri"
-            ],
-            "osym_codes": [],
-            "score_type": "OZEL",
-            "min_kpss": 70,
-            "cert_codes": [],
-            "cert_notes": [],
-            "yds_min_score": null,
-            "max_age": null,
-            "gender": null,
-            "special_notes": [
-              "Bu alanlardan birinde tezli yüksek lisans yapmış olmak",
-              "Dijital Sağlık Sistemleri alanında sektör deneyimi"
-            ]
-          },
-          {
-            "sira": 7,
-            "unvan": "Öğr. Gör. (Ders Vermekle Görevli)",
-            "adet": 1,
-            "education_level": "yukseklisans",
-            "accepts_any_department": false,
-            "departments": [
-              "Çevre Mühendisliği",
-              "Hidrolik ve Pnömatik"
-            ],
-            "osym_codes": [],
-            "score_type": "OZEL",
-            "min_kpss": 70,
-            "cert_codes": [],
-            "cert_notes": [],
-            "yds_min_score": null,
-            "max_age": null,
-            "gender": null,
-            "special_notes": [
-              "Bu alanlardan birinde tezli yüksek lisans yapmış olmak",
-              "Lisans sonrası deneyime sahip olmak"
-            ]
-          },
-          {
-            "sira": 8,
-            "unvan": "Öğr. Gör. (Ders Vermekle Görevli)",
-            "adet": 2,
-            "education_level": "yukseklisans",
-            "accepts_any_department": false,
-            "departments": [
-              "Teknolojileri Öğretmenliği",
-              "Kurumsal Bilişim Uzmanlığı"
-            ],
-            "osym_codes": [],
-            "score_type": "OZEL",
-            "min_kpss": 70,
-            "cert_codes": [],
-            "cert_notes": [],
-            "yds_min_score": null,
-            "max_age": null,
-            "gender": null,
-            "special_notes": [
-              "Bu alanlardan birinde tezli yüksek lisans yapmış olmak",
-              "Kurumsal Bilişim alanında lisans sonrası en az 1 yıl deneyim"
-            ]
-          },
-          {
-            "sira": 9,
-            "unvan": "Öğr. Gör. (Ders Vermekle Görevli)",
-            "adet": 1,
-            "education_level": "yukseklisans",
-            "accepts_any_department": false,
-            "departments": [
-              "Veri Tabanı",
-              "Ağ Tasarımı ve Yönetimi"
-            ],
-            "osym_codes": [],
-            "score_type": "OZEL",
-            "min_kpss": 70,
-            "cert_codes": [],
-            "cert_notes": [],
-            "yds_min_score": null,
-            "max_age": null,
-            "gender": null,
-            "special_notes": [
-              "Teknolojileri Öğretmenliği lisans mezunu olmak",
-              "Bu alanlardan birinde tezli yüksek lisans yapmış olmak"
-            ]
-          },
-          {
-            "sira": 10,
-            "unvan": "Öğr. Gör. (Ders Vermekle Görevli)",
-            "adet": 2,
-            "education_level": "yukseklisans",
-            "accepts_any_department": false,
-            "departments": [
-              "Otomotiv Mühendisliği",
-              "Makine Mühendisliği",
-              "Otomotiv Öğretmenliği"
-            ],
-            "osym_codes": [],
-            "score_type": "OZEL",
-            "min_kpss": 70,
-            "cert_codes": [],
-            "cert_notes": [],
-            "yds_min_score": null,
-            "max_age": null,
-            "gender": null,
-            "special_notes": [
-              "İlgili alanlardan birinde tezli yüksek lisans yapmış olmak",
-              "Otomotiv sektöründe lisans mezuniyeti sonrası mesleki deneyime sahip olmak"
-            ]
-          },
-          {
-            "sira": 11,
-            "unvan": "Öğr. Gör. (Ders Vermekle Görevli)",
-            "adet": 1,
-            "education_level": "lisans",
-            "accepts_any_department": false,
-            "departments": [
-              "Yabancı Diller (Rusça)"
-            ],
-            "osym_codes": [],
-            "score_type": "P3",
-            "min_kpss": 70,
-            "cert_codes": [],
-            "cert_notes": [],
-            "yds_min_score": 85,
-            "max_age": null,
-            "gender": null,
-            "special_notes": [
-              "Yabancı Diller (Rusça) lisans mezunu olmak",
-              "Merkezi bir yabancı dil sınavından (Rusça) en az 85 puan almış olmak"
-            ]
-          },
-          {
-            "sira": 12,
-            "unvan": "Öğr. Gör. (Ders Vermekle Görevli)",
-            "adet": 1,
-            "education_level": "yukseklisans",
-            "accepts_any_department": false,
-            "departments": [
-              "İngilizce Öğretmenliği"
-            ],
-            "osym_codes": [],
-            "score_type": "OZEL",
-            "min_kpss": 70,
-            "cert_codes": [],
-            "cert_notes": [],
-            "yds_min_score": 90,
-            "max_age": null,
-            "gender": null,
-            "special_notes": [
-              "İngilizce Öğretmenliği lisans mezunu ve bu alanda tezli yüksek lisans yapmış olmak",
-              "Merkezi bir yabancı dil sınavından (İngilizce) en az 90 puan almış olmak"
-            ]
-          },
-          {
-            "sira": 13,
-            "unvan": "Araştırma Görevlisi",
-            "adet": 1,
-            "education_level": "doktora",
-            "accepts_any_department": false,
-            "departments": [
-              "Diş Hekimliği Fakültesi",
-              "Periodontoloji"
-            ],
-            "osym_codes": [],
-            "score_type": "OZEL",
-            "min_kpss": 70,
-            "cert_codes": [],
-            "cert_notes": [],
-            "yds_min_score": 50,
-            "max_age": null,
-            "gender": null,
-            "special_notes": [
-              "Diş Hekimliği Fakültesi mezunu olmak",
-              "Periodontoloji alanında Doktora yapmış olmak"
-            ]
-          },
-          {
-            "sira": 14,
-            "unvan": "Araştırma Görevlisi",
-            "adet": 1,
-            "education_level": "yukseklisans",
-            "accepts_any_department": false,
-            "departments": [
-              "Gıda Mühendisliği",
-              "Kalite Yöneticiliği Entegre Yönetim Sistemi"
-            ],
-            "osym_codes": [],
-            "score_type": "OZEL",
-            "min_kpss": 70,
-            "cert_codes": [],
-            "cert_notes": [],
-            "yds_min_score": null,
-            "max_age": null,
-            "gender": null,
-            "special_notes": [
-              "Gıda Mühendisliği lisans mezunu olmak",
-              "Kalite Yöneticiliği Entegre Yönetim Sistemi sertifikasına ve İç Denetçi belgesine sahip olmak"
-            ]
-          },
-          {
-            "sira": 15,
-            "unvan": "Araştırma Görevlisi",
-            "adet": 1,
-            "education_level": "yukseklisans",
-            "accepts_any_department": false,
-            "departments": [
-              "Gıda Mühendisliği",
-              "Araştırma"
-            ],
-            "osym_codes": [],
-            "score_type": "OZEL",
-            "min_kpss": 70,
-            "cert_codes": [],
-            "cert_notes": [],
-            "yds_min_score": null,
-            "max_age": null,
-            "gender": null,
-            "special_notes": [
-              "Gıda Mühendisliği lisans mezunu olmak",
-              "Lisans sonrası olmak kaydıyla en az 1 yıl araştırma deneyimi"
-            ]
-          }
-        ]
-      },
-      "inferred_education": [
-        "lisans"
-      ],
-      "inferred_score_type": "ALES_YOK",
-      "inferred_min_kpss": null,
-      "inferred_dept_codes": [
-        "4617",
-        "4431",
-        "4463",
-        "4502",
-        "4511",
-        "4529",
-        "4531",
-        "4575",
-        "4581",
-        "4611",
-        "4639",
-        "4677",
-        "4717",
-        "4845"
-      ],
-      "inferred_cert_codes": [],
-      "inferred_max_age": null,
-      "inferred_is_kpss_free": true,
-      "inferred_is_4b": false
-    },
-    {
-      "id": 1754,
-      "institution": "Nuh Naci Yazgan Üniversitesi Rektörlüğü",
-      "title": "Nuh Naci Yazgan Üniversitesi Rektörlüğünden",
-      "position": "Nuh Naci Yazgan Üniversitesi Rektörlüğünden",
-      "total_positions": 1,
-      "is_exact_quota": false,
-      "quota_display": "Resmi Kılavuzda",
-      "category": "Akademik Kadrolar",
-      "category_slug": "akademik",
-      "category_icon": "🎓",
-      "date_interval": "Son Başvuru: 15 Aralık 2026",
-      "pub_date_group": "15 Aralık",
-      "sort_key": 20261215,
-      "created_at": "2026-11-30T00:32:57.729698",
-      "created_date_str": "30 Kasım 2026",
-      "application_start_date": "2026-11-30",
-      "start_date_str": "30 Kasım 2026",
-      "is_upcoming": false,
-      "application_end_date": "2026-12-15",
-      "sort_timestamp": "2026-11-30T00:32:57.729698",
-      "end_date_str": "15 Aralık 2026",
-      "is_cancellation": false,
-      "status": "SÜRESİ DOLDU",
-      "education_level": "Resmi Kılavuzda Belirtilmiştir",
-      "kpss_requirement": "Resmi İlanda Belirtilmiştir",
-      "city": "Türkiye Geneli / İlanda Belirtilen İller",
-      "source_name": "Resmi Gazete",
-      "has_pdf": true,
-      "pdf_url": "documents/sbb_1754.pdf",
-      "pdf_verified": true,
-      "pdf_summary": "Nuh Naci Yazgan Üniversitesi Rektörlüğü tarafından 6 farklı akademik kadro pozisyonu için ilan yapılmıştır. İlan 1 Profesör, 2 Doçent, 2 Dr. Öğretim Üyesi ve 1 Öğretim Görevlisi pozisyonu içermektedir. Öğretim Görevlisi başvuruları için ALES'ten en az 70 puan şartı aranmaktadır.",
-      "positions_count": 8,
-      "source_url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/11/20261130-4-4.pdf",
-      "is_featured": false,
-      "req_v2": {
-        "track": "AKADEMIK_YOK",
-        "institution_sector": "vakif_universitesi",
-        "confidence": "high",
-        "is_non_recruitment": false,
-        "is_tus_dus": false,
-        "is_pilot": false,
-        "requires_military_completed": false,
-        "employment_regime": "AKADEMIK",
-        "application_channel": "kurum_web",
-        "special_conditions": [],
-        "market_role_key": null,
-        "education_allowed": [
-          "lisans"
-        ],
-        "score_by_edu": {
-          "lisans": {
-            "score_type": "ALES_YOK",
-            "min_baraj": null
-          }
-        },
-        "dept_by_edu": {
-          "lisans": [
-            "4133",
-            "4419",
-            "4591",
-            "4611",
-            "4661",
-            "4717",
-            "4747"
-          ]
-        },
-        "certs_required": [],
-        "yds": {
-          "required": false,
-          "min_level": null,
-          "min_score": null
-        },
-        "age_rule": {
-          "max_age": null,
-          "min_age": null,
-          "basis": "jan1"
-        },
-        "gender": "erkek",
-        "is_4b": false,
-        "has_interview": false,
-        "cities": [],
-        "is_nationwide": true,
-        "pdf_verified": true,
-        "pdf_summary": "Nuh Naci Yazgan Üniversitesi Rektörlüğü tarafından 6 farklı akademik kadro pozisyonu için ilan yapılmıştır. İlan 1 Profesör, 2 Doçent, 2 Dr. Öğretim Üyesi ve 1 Öğretim Görevlisi pozisyonu içermektedir. Öğretim Görevlisi başvuruları için ALES'ten en az 70 puan şartı aranmaktadır.",
-        "positions": [
-          {
-            "sira": 1,
-            "unvan": "Profesör",
-            "adet": 1,
-            "education_level": "doktora",
-            "accepts_any_department": false,
-            "departments": [
-              "Protetik Diş Tedavisi"
-            ],
-            "osym_codes": [],
-            "score_type": "OZEL",
-            "min_kpss": null,
-            "cert_codes": [],
-            "cert_notes": [
-              "Doçent unvanı almış olmak"
-            ],
-            "yds_min_score": null,
-            "max_age": null,
-            "gender": null,
-            "special_notes": [
-              "Diş Hekimliği Fakültesi",
-              "Tam zamanlı kadro"
-            ]
-          },
-          {
-            "sira": 2,
-            "unvan": "Profesör",
-            "adet": 1,
-            "education_level": "doktora",
-            "accepts_any_department": false,
-            "departments": [
-              "Pedodonti"
-            ],
-            "osym_codes": [],
-            "score_type": "OZEL",
-            "min_kpss": null,
-            "cert_codes": [],
-            "cert_notes": [
-              "Doçent unvanı almış olmak"
-            ],
-            "yds_min_score": null,
-            "max_age": null,
-            "gender": null,
-            "special_notes": [
-              "Diş Hekimliği Fakültesi",
-              "Tam zamanlı kadro"
-            ]
-          },
-          {
-            "sira": 3,
-            "unvan": "Profesör",
-            "adet": 1,
-            "education_level": "doktora",
-            "accepts_any_department": false,
-            "departments": [
-              "Medeni Hukuk"
-            ],
-            "osym_codes": [],
-            "score_type": "OZEL",
-            "min_kpss": null,
-            "cert_codes": [],
-            "cert_notes": [
-              "Doçent unvanı almış olmak"
-            ],
-            "yds_min_score": null,
-            "max_age": null,
-            "gender": null,
-            "special_notes": [
-              "Hukuk Fakültesi",
-              "Tam zamanlı kadro"
-            ]
-          },
-          {
-            "sira": 4,
-            "unvan": "Doçent",
-            "adet": 1,
-            "education_level": "doktora",
-            "accepts_any_department": false,
-            "departments": [
-              "Beslenme ve Diyetetik"
-            ],
-            "osym_codes": [],
-            "score_type": "OZEL",
-            "min_kpss": null,
-            "cert_codes": [],
-            "cert_notes": [
-              "Doçent unvanı almış olmak",
-              "Yetişkin hastalıklarında tıbbi beslenme tedavisinde çalışmaları bulunmak"
-            ],
-            "yds_min_score": null,
-            "max_age": null,
-            "gender": null,
-            "special_notes": [
-              "Sağlık Bilimleri Fakültesi",
-              "Tam zamanlı kadro"
-            ]
-          },
-          {
-            "sira": 5,
-            "unvan": "Dr. Öğretim Üyesi",
-            "adet": 1,
-            "education_level": "doktora",
-            "accepts_any_department": false,
-            "departments": [
-              "İnşaat Mühendisliği"
-            ],
-            "osym_codes": [],
-            "score_type": "OZEL",
-            "min_kpss": null,
-            "cert_codes": [
-              "6519"
-            ],
-            "cert_notes": [
-              "İnşaat Mühendisliği alanında, yapı malzemeleri konusunda doktora yapmış olmak",
-              "Alkali ile aktive edilmiş/geopolimer bağlayıcılar ve hafif agregalı kompozitler konularında çalışmaları bulunmak",
-              "Yükseköğretim Kurumlarının ön lisans veya lisans programlarında en az bir yarıyıl ders vermiş olmak"
-            ],
-            "yds_min_score": null,
-            "max_age": null,
-            "gender": null,
-            "special_notes": [
-              "Meslek Yüksekokulu İnşaat Teknolojisi",
-              "Tam zamanlı kadro"
-            ]
-          },
-          {
-            "sira": 6,
-            "unvan": "Dr. Öğretim Üyesi",
-            "adet": 1,
-            "education_level": "doktora",
-            "accepts_any_department": false,
-            "departments": [
-              "Fizyoterapi ve Rehabilitasyon"
-            ],
-            "osym_codes": [],
-            "score_type": "OZEL",
-            "min_kpss": null,
-            "cert_codes": [
-              "6519"
-            ],
-            "cert_notes": [
-              "Fizyoterapi ve Rehabilitasyon alanında lisans mezunu olmak ve aynı alanda doktora eğitimini tamamlamış olmak",
-              "Omurga Cerrahisi sonrası rehabilitasyon veya omurga cerrahisi sonrası fonksiyonel sonuçların değerlendirilmesi konularında en az iki bilimsel çalışması bulunmak",
-              "Yükseköğretim Kurumlarının ön lisans veya lisans programlarında en az bir yarıyıl ders vermiş olmak"
-            ],
-            "yds_min_score": null,
-            "max_age": null,
-            "gender": null,
-            "special_notes": [
-              "Meslek Yüksekokulu Fizyoterapi",
-              "Tam zamanlı kadro"
-            ]
-          },
-          {
-            "sira": 7,
-            "unvan": "Öğretim Görevlisi",
-            "adet": 1,
-            "education_level": "yukseklisans",
-            "accepts_any_department": false,
-            "departments": [
-              "Elektrik Elektronik Mühendisliği",
-              "Elektrik Mühendisliği"
-            ],
-            "osym_codes": [],
-            "score_type": "ALES",
-            "min_kpss": null,
-            "cert_codes": [],
-            "cert_notes": [
-              "Elektrik Elektronik Mühendisliği veya Elektrik Mühendisliği Bölümünden lisans mezunu olmak",
-              "Elektrik Elektronik Mühendisliği veya Elektrik Mühendisliği Anabilim Dalında tezli yüksek lisans derecesine sahip olmak"
-            ],
-            "yds_min_score": null,
-            "max_age": null,
-            "gender": null,
-            "special_notes": [
-              "Meslek Yüksekokulu Elektrik",
-              "ALES'ten en az 70 puan almış olmak",
-              "Tam zamanlı kadro"
-            ]
-          },
-          {
-            "sira": 8,
-            "unvan": "Doçent",
-            "adet": 1,
-            "education_level": "doktora",
-            "accepts_any_department": false,
-            "departments": [
-              "Psikoloji"
-            ],
-            "osym_codes": [],
-            "score_type": "OZEL",
-            "min_kpss": null,
-            "cert_codes": [],
-            "cert_notes": [
-              "Ruh ve Sinir Hastalıkları alanında Doçent unvanı almış olmak"
-            ],
-            "yds_min_score": null,
-            "max_age": null,
-            "gender": null,
-            "special_notes": [
-              "İktisadi, İdari ve Sosyal Bilimler Fakültesi",
-              "Tam zamanlı kadro"
-            ]
-          }
-        ]
-      },
-      "inferred_education": [
-        "lisans"
-      ],
-      "inferred_score_type": "ALES_YOK",
-      "inferred_min_kpss": null,
-      "inferred_dept_codes": [
-        "4133",
-        "4419",
-        "4591",
-        "4611",
-        "4661",
-        "4717",
-        "4747"
-      ],
-      "inferred_cert_codes": [],
-      "inferred_max_age": null,
-      "inferred_is_kpss_free": true,
-      "inferred_is_4b": false
-    },
-    {
-      "id": 1753,
-      "institution": "İstiklal Bilim ve Teknoloji Üniversitesi Rektörlüğü",
-      "title": "İstiklal Bilim ve Teknoloji Üniversitesi Rektörlüğünden",
-      "position": "İstiklal Bilim ve Teknoloji Üniversitesi Rektörlüğünden",
-      "total_positions": 1,
-      "is_exact_quota": false,
-      "quota_display": "Resmi Kılavuzda",
-      "category": "Akademik Kadrolar",
-      "category_slug": "akademik",
-      "category_icon": "🎓",
-      "date_interval": "Son Başvuru: 15 Aralık 2026",
-      "pub_date_group": "15 Aralık",
-      "sort_key": 20261215,
-      "created_at": "2026-11-30T00:32:57.452650",
-      "created_date_str": "30 Kasım 2026",
-      "application_start_date": "2026-11-30",
-      "start_date_str": "30 Kasım 2026",
-      "is_upcoming": false,
-      "application_end_date": "2026-12-15",
-      "sort_timestamp": "2026-11-30T00:32:57.452650",
-      "end_date_str": "15 Aralık 2026",
-      "is_cancellation": false,
-      "status": "SÜRESİ DOLDU",
-      "education_level": "Resmi Kılavuzda Belirtilmiştir",
-      "kpss_requirement": "Resmi İlanda Belirtilmiştir",
-      "city": "Türkiye Geneli / İlanda Belirtilen İller",
-      "source_name": "Resmi Gazete",
-      "has_pdf": true,
-      "pdf_url": "documents/sbb_1753.pdf",
-      "pdf_verified": true,
-      "pdf_summary": "İstiklal Bilim ve Teknoloji Üniversitesi Rektörlüğü tarafından 2 farklı kadro pozisyonu için öğretim üyesi alım ilanı yayınlanmıştır. Başvurular 15 gün içinde online olarak yapılacaktır.",
-      "positions_count": 2,
-      "source_url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/11/20261130-4-3.pdf",
-      "is_featured": false,
-      "req_v2": {
-        "track": "AKADEMIK_YOK",
-        "institution_sector": "devlet",
-        "confidence": "high",
-        "is_non_recruitment": false,
-        "is_tus_dus": false,
-        "is_pilot": false,
-        "requires_military_completed": false,
-        "employment_regime": "AKADEMIK",
-        "application_channel": "kurum_web",
-        "special_conditions": [],
-        "market_role_key": null,
-        "education_allowed": [
-          "lisans"
-        ],
-        "score_by_edu": {
-          "lisans": {
-            "score_type": "ALES_YOK",
-            "min_baraj": null
-          }
-        },
-        "dept_by_edu": {
-          "lisans": [
-            "4639"
-          ]
-        },
-        "certs_required": [],
-        "yds": {
-          "required": true,
-          "min_level": "D",
-          "min_score": 65
-        },
-        "age_rule": {
-          "max_age": null,
-          "min_age": null,
-          "basis": "jan1"
-        },
-        "gender": "erkek",
-        "is_4b": false,
-        "has_interview": false,
-        "cities": [],
-        "is_nationwide": true,
-        "pdf_verified": true,
-        "pdf_summary": "İstiklal Bilim ve Teknoloji Üniversitesi Rektörlüğü tarafından 2 farklı kadro pozisyonu için öğretim üyesi alım ilanı yayınlanmıştır. Başvurular 15 gün içinde online olarak yapılacaktır.",
-        "positions": [
-          {
-            "sira": 1,
-            "unvan": "Profesör",
-            "adet": 1,
-            "education_level": "doktora",
-            "accepts_any_department": false,
-            "departments": [
-              "Makine Mühendisliği Anabilim Dalı"
-            ],
-            "osym_codes": [],
-            "score_type": "OZEL",
-            "min_kpss": null,
-            "cert_codes": [
-              "6519"
-            ],
-            "cert_notes": [
-              "Toz metalurjisi, ileri malzeme teknolojileri ve kompozit malzemeler alanlarında bilimsel çalışmalar yapmış olmak",
-              "Araştırma projelerinde yürütücülüğü ve en az beş tescilli patentte bulunçuluğu bulunmak"
-            ],
-            "yds_min_score": 65,
-            "max_age": null,
-            "gender": null,
-            "special_notes": [
-              "Yabancı Dil Sınav Belgesi (KPDS, ÜDS, YDS, e-YDS veya YÖKDİL) Profesörler için en az 65 puan",
-              "Hazırlık sınıfı ile Eğitim Dili Kısmen veya tamamen Yabancı Dil olan birimler için asgari 85 puan",
-              "657 sayılı Devlet Memurları Kanunu'nun 48. maddesindeki şartlar"
-            ]
-          },
-          {
-            "sira": 2,
-            "unvan": "Araştırma Görevlisi",
-            "adet": 1,
-            "education_level": "doktora",
-            "accepts_any_department": false,
-            "departments": [
-              "Makine Mühendisliği Anabilim Dalı"
-            ],
-            "osym_codes": [],
-            "score_type": "OZEL",
-            "min_kpss": null,
-            "cert_codes": [],
-            "cert_notes": [],
-            "yds_min_score": 55,
-            "max_age": null,
-            "gender": null,
-            "special_notes": [
-              "Yabancı Dil Sınav Belgesi (KPDS, ÜDS, YDS, e-YDS veya YÖKDİL) Dr. Öğr. Üyesi için en az 55 puan",
-              "Hazırlık sınıfı ile Eğitim Dili Kısmen veya tamamen Yabancı Dil olan birimler için asgari 85 puan",
-              "657 sayılı Devlet Memurları Kanunu'nun 48. maddesindeki şartlar"
-            ]
-          }
-        ]
-      },
-      "inferred_education": [
-        "lisans"
-      ],
-      "inferred_score_type": "ALES_YOK",
-      "inferred_min_kpss": null,
-      "inferred_dept_codes": [
-        "4639"
-      ],
-      "inferred_cert_codes": [],
-      "inferred_max_age": null,
-      "inferred_is_kpss_free": true,
-      "inferred_is_4b": false
-    },
-    {
-      "id": 1752,
-      "institution": "Konya Teknik Üniversitesi Rektörlüğü",
-      "title": "Konya Teknik Üniversitesi Rektörlüğünden",
-      "position": "Konya Teknik Üniversitesi Rektörlüğünden",
-      "total_positions": 1,
-      "is_exact_quota": false,
-      "quota_display": "Resmi Kılavuzda",
-      "category": "Akademik Kadrolar",
-      "category_slug": "akademik",
-      "category_icon": "🎓",
-      "date_interval": "Son Başvuru: 15 Aralık 2026",
-      "pub_date_group": "15 Aralık",
-      "sort_key": 20261215,
-      "created_at": "2026-11-30T00:32:57.174586",
-      "created_date_str": "30 Kasım 2026",
-      "application_start_date": "2026-11-30",
-      "start_date_str": "30 Kasım 2026",
-      "is_upcoming": false,
-      "application_end_date": "2026-12-15",
-      "sort_timestamp": "2026-11-30T00:32:57.174586",
-      "end_date_str": "15 Aralık 2026",
-      "is_cancellation": false,
-      "status": "SÜRESİ DOLDU",
-      "education_level": "Resmi Kılavuzda Belirtilmiştir",
-      "kpss_requirement": "Resmi İlanda Belirtilmiştir",
-      "city": "Konya",
-      "source_name": "Resmi Gazete",
-      "has_pdf": true,
-      "pdf_url": "documents/sbb_1752.pdf",
-      "pdf_verified": true,
-      "pdf_summary": "Konya Teknik Üniversitesi Rektörlüğü, Makina Mühendisliği Bölümü Mekanik Anabilim Dalında 1 adet Profesör kadrosu ilan etmiştir. Başvuru süresi Resmi Gazete yayım tarihinden itibaren 15 gündür.",
-      "positions_count": 1,
-      "source_url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/11/20261130-4-2.pdf",
-      "is_featured": false,
-      "req_v2": {
-        "track": "AKADEMIK_YOK",
-        "institution_sector": "devlet",
-        "confidence": "high",
-        "is_non_recruitment": false,
-        "is_tus_dus": false,
-        "is_pilot": false,
-        "requires_military_completed": false,
-        "employment_regime": "AKADEMIK",
-        "application_channel": "kurum_web",
-        "special_conditions": [],
-        "market_role_key": null,
-        "education_allowed": [
-          "lisans"
-        ],
-        "score_by_edu": {
-          "lisans": {
-            "score_type": "ALES_YOK",
-            "min_baraj": null
-          }
-        },
-        "dept_by_edu": {
-          "lisans": [
-            "4639"
-          ]
-        },
-        "certs_required": [],
-        "yds": {
-          "required": false,
-          "min_level": null,
-          "min_score": null
-        },
-        "age_rule": {
-          "max_age": null,
-          "min_age": null,
-          "basis": "jan1"
-        },
-        "gender": null,
-        "is_4b": false,
-        "has_interview": false,
-        "cities": [
-          "konya"
-        ],
-        "is_nationwide": false,
-        "pdf_verified": true,
-        "pdf_summary": "Konya Teknik Üniversitesi Rektörlüğü, Makina Mühendisliği Bölümü Mekanik Anabilim Dalında 1 adet Profesör kadrosu ilan etmiştir. Başvuru süresi Resmi Gazete yayım tarihinden itibaren 15 gündür.",
-        "positions": [
-          {
-            "sira": 1,
-            "unvan": "Profesör",
-            "adet": 1,
-            "education_level": "lisans",
-            "accepts_any_department": false,
-            "departments": [
-              "Makina Mühendisliği"
-            ],
-            "osym_codes": [
-              "4639"
-            ],
-            "score_type": "OZEL",
-            "min_kpss": null,
-            "cert_codes": [],
-            "cert_notes": [
-              "Lisans ve Lisansüstü eğitimlerini Makina Mühendisliği alanında yapmış olmak.",
-              "Doçentlik ünvanını Mekanik anabilim dalında almış olmak.",
-              "Deneysel mekanik konusunda sektör uygulamalı çalışmalar yürütmüş olmak."
-            ],
-            "yds_min_score": null,
-            "max_age": null,
-            "gender": null,
-            "special_notes": [
-              "2547 sayılı Yükseköğretim Kanunu şartları",
-              "Öğretim Üyeliğine Yükseltilme ve Atanma Yönetmeliği",
-              "KTÜ Akademik Atama - Yükseltme Ölçütleri ve Uygulama Esasları"
-            ]
-          }
-        ]
-      },
-      "inferred_education": [
-        "lisans"
-      ],
-      "inferred_score_type": "ALES_YOK",
-      "inferred_min_kpss": null,
-      "inferred_dept_codes": [
-        "4639"
-      ],
-      "inferred_cert_codes": [],
-      "inferred_max_age": null,
-      "inferred_is_kpss_free": true,
-      "inferred_is_4b": false
-    },
-    {
       "id": 1751,
       "institution": "HAKİMLER VE SAVCILAR KURULU BAŞKANLIĞI",
       "title": "HAKİMLER VE SAVCILAR KURULU BAŞKANLIĞI - 8 PERSONEL ALIMI",
@@ -39105,298 +36616,6 @@
       "inferred_is_kpss_free": false,
       "inferred_is_4b": false,
       "detail_url": "/ilan/hakimler-ve-savcilar-kurulu-baskanligi-8-personel-alimi-1751/"
-    },
-    {
-      "id": 1722,
-      "institution": "TÜRK-ALMAN ÜNİVERSİTESİ REKTÖRLÜĞÜ",
-      "title": "TÜRK-ALMAN ÜNİVERSİTESİ REKTÖRLÜĞÜ - SÖZLEŞMELİ BİLİŞİM PERSONELİ ALIM İLANI 30.11.2026",
-      "position": "SÖZLEŞMELİ BİLİŞİM PERSONELİ ALIM İLANI 30.11.2026",
-      "total_positions": 1,
-      "is_exact_quota": false,
-      "quota_display": "Resmi Kılavuzda",
-      "category": "Bilişim & Teknik Kadrolar",
-      "category_slug": "bilisim",
-      "category_icon": "💻",
-      "date_interval": "Son Başvuru: 15 Aralık 2026",
-      "pub_date_group": "15 Aralık",
-      "sort_key": 20261215,
-      "created_at": "2026-11-27T22:55:25.911586",
-      "created_date_str": "27 Kasım 2026",
-      "application_start_date": "",
-      "start_date_str": "",
-      "is_upcoming": false,
-      "application_end_date": "2026-12-15",
-      "sort_timestamp": "2026-11-27T22:55:25.911586",
-      "end_date_str": "15 Aralık 2026",
-      "is_cancellation": false,
-      "status": "SÜRESİ DOLDU",
-      "education_level": "Resmi Kılavuzda Belirtilmiştir",
-      "kpss_requirement": "Resmi İlanda Belirtilmiştir",
-      "city": "İstanbul",
-      "source_name": "Kariyer Kapısı (CBİKO)",
-      "has_pdf": false,
-      "pdf_url": null,
-      "pdf_verified": true,
-      "pdf_summary": "Türk-Alman Üniversitesi Rektörlüğü'nde 5 sözleşmeli bilişim personeli alınacaktır. KPSSP3 ve yabancı dil puanı üzerinden sıralama yapılacak, KPSS puanı yoksa 70 sayılacaktır.",
-      "positions_count": 5,
-      "source_url": "https://kariyerkapisi.gov.tr/IlanDetay?i=7cc8cb95-4799-4879-a104-8362bf62ca4d",
-      "is_featured": false,
-      "req_v2": {
-        "track": "BILISIM_375",
-        "institution_sector": "devlet",
-        "confidence": "high",
-        "is_non_recruitment": false,
-        "is_tus_dus": false,
-        "is_pilot": false,
-        "requires_military_completed": false,
-        "employment_regime": "375_BILISIM",
-        "application_channel": "kariyer_kapisi",
-        "special_conditions": [
-          "tecrube",
-          "mulakat"
-        ],
-        "market_role_key": "BILISIM_375",
-        "education_allowed": [
-          "lisans"
-        ],
-        "score_by_edu": {
-          "lisans": {
-            "score_type": "P3",
-            "min_score": null,
-            "is_kpss_free": false
-          }
-        },
-        "dept_by_edu": {
-          "lisans": [
-            "4531",
-            "4611",
-            "4689",
-            "4409"
-          ]
-        },
-        "certs_required": [],
-        "yds": {
-          "required": false,
-          "min_level": null,
-          "min_score": null
-        },
-        "age_rule": {
-          "max_age": null,
-          "min_age": null,
-          "basis": "jan1"
-        },
-        "gender": null,
-        "is_4b": false,
-        "has_interview": true,
-        "cities": [
-          "istanbul"
-        ],
-        "is_nationwide": false,
-        "pdf_verified": true,
-        "pdf_summary": "Türk-Alman Üniversitesi Rektörlüğü'nde 5 sözleşmeli bilişim personeli alınacaktır. KPSSP3 ve yabancı dil puanı üzerinden sıralama yapılacak, KPSS puanı yoksa 70 sayılacaktır.",
-        "positions": [
-          {
-            "sira": 1,
-            "unvan": "Kıdemli Ağ ve Güvenlik Uzmanı",
-            "adet": 1,
-            "education_level": "lisans",
-            "accepts_any_department": false,
-            "departments": [
-              "Bilgisayar Mühendisliği",
-              "Yazılım Mühendisliği",
-              "Elektrik Mühendisliği",
-              "Elektronik Mühendisliği",
-              "Elektrik ve Elektronik Mühendisliği",
-              "Endüstri Mühendisliği",
-              "Diğer dört yıllık mühendislik bölümleri",
-              "Fen-Edebiyat, Eğitim ve Eğitim Bilimleri Fakültelerinin bilgisayar ve teknoloji üzerine eğitim veren bölümleri",
-              "İstatistik",
-              "Matematik",
-              "Fizik"
-            ],
-            "osym_codes": [
-              "4531",
-              "4611",
-              "4689",
-              "4409"
-            ],
-            "score_type": "P3",
-            "min_kpss": null,
-            "cert_codes": [],
-            "cert_notes": [],
-            "yds_min_score": null,
-            "max_age": null,
-            "gender": null,
-            "special_notes": [
-              "En az 5 yıl tecrübe gerekli",
-              "CCNA, CEH veya OSCP sertifikası tercih edilir"
-            ]
-          },
-          {
-            "sira": 2,
-            "unvan": "Kıdemli Yazılım Geliştirme Uzmanı",
-            "adet": 1,
-            "education_level": "lisans",
-            "accepts_any_department": false,
-            "departments": [
-              "Bilgisayar Mühendisliği",
-              "Yazılım Mühendisliği",
-              "Elektrik Mühendisliği",
-              "Elektronik Mühendisliği",
-              "Elektrik ve Elektronik Mühendisliği",
-              "Endüstri Mühendisliği",
-              "Diğer dört yıllık mühendislik bölümleri",
-              "Fen-Edebiyat, Eğitim ve Eğitim Bilimleri Fakültelerinin bilgisayar ve teknoloji üzerine eğitim veren bölümleri",
-              "İstatistik",
-              "Matematik",
-              "Fizik"
-            ],
-            "osym_codes": [
-              "4531",
-              "4611",
-              "4689",
-              "4409"
-            ],
-            "score_type": "P3",
-            "min_kpss": null,
-            "cert_codes": [],
-            "cert_notes": [],
-            "yds_min_score": null,
-            "max_age": null,
-            "gender": null,
-            "special_notes": [
-              "En az 5 yıl tecrübe gerekli",
-              "ASP.NET MVC ve ASP.NET Core Web API tecrübesi gerekli"
-            ]
-          },
-          {
-            "sira": 3,
-            "unvan": "Yazılım Geliştirme Uzmanı",
-            "adet": 1,
-            "education_level": "lisans",
-            "accepts_any_department": false,
-            "departments": [
-              "Bilgisayar Mühendisliği",
-              "Yazılım Mühendisliği",
-              "Elektrik Mühendisliği",
-              "Elektronik Mühendisliği",
-              "Elektrik ve Elektronik Mühendisliği",
-              "Endüstri Mühendisliği",
-              "Diğer dört yıllık mühendislik bölümleri",
-              "Fen-Edebiyat, Eğitim ve Eğitim Bilimleri Fakültelerinin bilgisayar ve teknoloji üzerine eğitim veren bölümleri",
-              "İstatistik",
-              "Matematik",
-              "Fizik"
-            ],
-            "osym_codes": [
-              "4531",
-              "4611",
-              "4689",
-              "4409"
-            ],
-            "score_type": "P3",
-            "min_kpss": null,
-            "cert_codes": [],
-            "cert_notes": [],
-            "yds_min_score": null,
-            "max_age": null,
-            "gender": null,
-            "special_notes": [
-              "En az 3 yıl tecrübe gerekli",
-              "ASP.NET MVC ve ASP.NET Core Web API tecrübesi gerekli"
-            ]
-          },
-          {
-            "sira": 4,
-            "unvan": "Uygulama Sunucu Yöneticisi",
-            "adet": 1,
-            "education_level": "lisans",
-            "accepts_any_department": false,
-            "departments": [
-              "Bilgisayar Mühendisliği",
-              "Yazılım Mühendisliği",
-              "Elektrik Mühendisliği",
-              "Elektronik Mühendisliği",
-              "Elektrik ve Elektronik Mühendisliği",
-              "Endüstri Mühendisliği",
-              "Diğer dört yıllık mühendislik bölümleri",
-              "Fen-Edebiyat, Eğitim ve Eğitim Bilimleri Fakültelerinin bilgisayar ve teknoloji üzerine eğitim veren bölümleri",
-              "İstatistik",
-              "Matematik",
-              "Fizik"
-            ],
-            "osym_codes": [
-              "4531",
-              "4611",
-              "4689",
-              "4409"
-            ],
-            "score_type": "P3",
-            "min_kpss": null,
-            "cert_codes": [],
-            "cert_notes": [],
-            "yds_min_score": null,
-            "max_age": null,
-            "gender": null,
-            "special_notes": [
-              "En az 3 yıl tecrübe gerekli",
-              "Windows Server ve Linux tecrübesi gerekli"
-            ]
-          },
-          {
-            "sira": 5,
-            "unvan": "Sözleşmeli Bilişim Personeli (Toplam)",
-            "adet": 5,
-            "education_level": "lisans",
-            "accepts_any_department": false,
-            "departments": [
-              "Bilgisayar Mühendisliği",
-              "Yazılım Mühendisliği",
-              "Elektrik Mühendisliği",
-              "Elektronik Mühendisliği",
-              "Elektrik ve Elektronik Mühendisliği",
-              "Endüstri Mühendisliği",
-              "Diğer dört yıllık mühendislik bölümleri",
-              "Fen-Edebiyat, Eğitim ve Eğitim Bilimleri Fakültelerinin bilgisayar ve teknoloji üzerine eğitim veren bölümleri",
-              "İstatistik",
-              "Matematik",
-              "Fizik"
-            ],
-            "osym_codes": [
-              "4531",
-              "4611",
-              "4689",
-              "4409"
-            ],
-            "score_type": "P3",
-            "min_kpss": null,
-            "cert_codes": [],
-            "cert_notes": [],
-            "yds_min_score": null,
-            "max_age": null,
-            "gender": null,
-            "special_notes": [
-              "KPSSP3 puanı %70, yabancı dil puanı %30 olarak hesaplanacak",
-              "KPSS puanı yoksa 70 sayılacak"
-            ]
-          }
-        ]
-      },
-      "inferred_education": [
-        "lisans"
-      ],
-      "inferred_score_type": "P3",
-      "inferred_min_kpss": null,
-      "inferred_dept_codes": [
-        "4531",
-        "4611",
-        "4689",
-        "4409"
-      ],
-      "inferred_cert_codes": [],
-      "inferred_max_age": null,
-      "inferred_is_kpss_free": false,
-      "inferred_is_4b": false
     },
     {
       "id": 1719,
@@ -40326,644 +37545,6 @@
       ],
       "inferred_cert_codes": [],
       "inferred_max_age": null,
-      "inferred_is_kpss_free": false,
-      "inferred_is_4b": true
-    },
-    {
-      "id": 1599,
-      "institution": "ADLİ TIP KURUMU BAŞKANLIĞI",
-      "title": "ADLİ TIP KURUMU BAŞKANLIĞI - 2026/2 SÖZLEŞMELİ PERSONEL ALIM İLANI",
-      "position": "/2 SÖZLEŞMELİ PERSONEL",
-      "total_positions": 1,
-      "is_exact_quota": false,
-      "quota_display": "Resmi Kılavuzda",
-      "category": "Sözleşmeli Personel",
-      "category_slug": "sozlesmeli",
-      "category_icon": "📑",
-      "date_interval": "Son Başvuru: 15 Aralık 2026",
-      "pub_date_group": "15 Aralık",
-      "sort_key": 20261215,
-      "created_at": "2026-11-20T05:07:07.802873",
-      "created_date_str": "20 Kasım 2026",
-      "application_start_date": "",
-      "start_date_str": "",
-      "is_upcoming": false,
-      "application_end_date": "2026-12-15",
-      "sort_timestamp": "2026-11-20T05:07:07.802873",
-      "end_date_str": "15 Aralık 2026",
-      "is_cancellation": false,
-      "status": "SÜRESİ DOLDU",
-      "education_level": "İlgili bölüm mezuniyeti",
-      "kpss_requirement": "Resmi ilanda belirtilen şartlar",
-      "city": "Türkiye Geneli / İlanda Belirtilen İller",
-      "source_name": "Kariyer Kapısı (CBİKO)",
-      "has_pdf": false,
-      "pdf_url": null,
-      "pdf_verified": true,
-      "pdf_summary": "Adli Tıp Kurumu Başkanlığı tarafından 181 sözleşmeli personel pozisyonu için ilan yapılmıştır. Başvurular 30 Kasım - 06 Aralık 2026 tarihleri arasında Kariyer Kapısı üzerinden yapılacaktır. KPSS P3, P93 ve P94 puan türleri esas alınacak, en yüksek puandan başlayarak pozisyon sayısının 3 katı kadar aday sözlü sınava çağrılacaktır.",
-      "positions_count": 16,
-      "source_url": "https://kariyerkapisi.gov.tr/IlanDetay?i=dc97ce1e-dce0-408a-a785-682c4656435e",
-      "is_featured": false,
-      "req_v2": {
-        "track": "KPSS_B_4B",
-        "institution_sector": "devlet",
-        "confidence": "high",
-        "is_non_recruitment": false,
-        "is_tus_dus": false,
-        "is_pilot": false,
-        "requires_military_completed": false,
-        "employment_regime": "4B_SOZLESMELI",
-        "application_channel": "kariyer_kapisi",
-        "special_conditions": [
-          "boy_kilo",
-          "mulakat"
-        ],
-        "market_role_key": "KPSS_B_4B_ADALET",
-        "education_allowed": [
-          "ortaogretim",
-          "onlisans",
-          "lisans"
-        ],
-        "score_by_edu": {
-          "ortaogretim": {
-            "score_type": "P94",
-            "min_score": 70,
-            "is_kpss_free": false
-          },
-          "onlisans": {
-            "score_type": "P93",
-            "min_score": 70,
-            "is_kpss_free": false
-          },
-          "lisans": {
-            "score_type": "P3",
-            "min_score": 70,
-            "is_kpss_free": false
-          }
-        },
-        "dept_by_edu": {
-          "ortaogretim": [],
-          "onlisans": [
-            "3047",
-            "3293",
-            "3331",
-            "3319",
-            "3307",
-            "3249",
-            "3021",
-            "3179",
-            "3003"
-          ],
-          "lisans": [
-            "4639",
-            "4571",
-            "4531",
-            "4611",
-            "4559",
-            "4533",
-            "4535",
-            "4605",
-            "4197",
-            "4421",
-            "4431",
-            "4453",
-            "4459",
-            "4825"
-          ]
-        },
-        "certs_required": [],
-        "yds": {
-          "required": false,
-          "min_level": null,
-          "min_score": null
-        },
-        "age_rule": {
-          "max_age": 30,
-          "min_age": null,
-          "basis": "jan1"
-        },
-        "gender": "erkek",
-        "is_4b": true,
-        "has_interview": true,
-        "cities": [],
-        "is_nationwide": true,
-        "pdf_verified": true,
-        "pdf_summary": "Adli Tıp Kurumu Başkanlığı tarafından 181 sözleşmeli personel pozisyonu için ilan yapılmıştır. Başvurular 30 Kasım - 06 Aralık 2026 tarihleri arasında Kariyer Kapısı üzerinden yapılacaktır. KPSS P3, P93 ve P94 puan türleri esas alınacak, en yüksek puandan başlayarak pozisyon sayısının 3 katı kadar aday sözlü sınava çağrılacaktır.",
-        "positions": [
-          {
-            "sira": 1,
-            "unvan": "MÜHENDİS (MAKİNE)",
-            "adet": 1,
-            "education_level": "lisans",
-            "accepts_any_department": false,
-            "departments": [
-              "Makine Mühendisliği"
-            ],
-            "osym_codes": [
-              "4639"
-            ],
-            "score_type": "P3",
-            "min_kpss": 70,
-            "cert_codes": [],
-            "cert_notes": [],
-            "yds_min_score": null,
-            "max_age": null,
-            "gender": null,
-            "special_notes": [
-              "Türk vatandaşı olmak",
-              "Askerlik şartı"
-            ]
-          },
-          {
-            "sira": 2,
-            "unvan": "MÜHENDİS (KİMYA)",
-            "adet": 1,
-            "education_level": "lisans",
-            "accepts_any_department": false,
-            "departments": [
-              "Kimya Mühendisliği"
-            ],
-            "osym_codes": [
-              "4571"
-            ],
-            "score_type": "P3",
-            "min_kpss": 70,
-            "cert_codes": [],
-            "cert_notes": [],
-            "yds_min_score": null,
-            "max_age": null,
-            "gender": null,
-            "special_notes": [
-              "Türk vatandaşı olmak",
-              "Askerlik şartı"
-            ]
-          },
-          {
-            "sira": 3,
-            "unvan": "MÜHENDİS (BİLİŞİM)",
-            "adet": 1,
-            "education_level": "lisans",
-            "accepts_any_department": false,
-            "departments": [
-              "Bilgisayar Mühendisliği",
-              "Elektronik Mühendisliği",
-              "Elektronik ve Haberleşme Mühendisliği",
-              "Yapay Zeka Mühendisliği",
-              "Yapay Zeka ve Veri Mühendisliği"
-            ],
-            "osym_codes": [
-              "4531",
-              "4611"
-            ],
-            "score_type": "P3",
-            "min_kpss": 70,
-            "cert_codes": [],
-            "cert_notes": [],
-            "yds_min_score": null,
-            "max_age": null,
-            "gender": null,
-            "special_notes": [
-              "Türk vatandaşı olmak",
-              "Askerlik şartı"
-            ]
-          },
-          {
-            "sira": 4,
-            "unvan": "DİĞER TEKNİK HİZMET PERSONELİ (KİMYAGER)",
-            "adet": 1,
-            "education_level": "lisans",
-            "accepts_any_department": false,
-            "departments": [
-              "Kimya",
-              "Biyokimya"
-            ],
-            "osym_codes": [
-              "4559"
-            ],
-            "score_type": "P3",
-            "min_kpss": 70,
-            "cert_codes": [],
-            "cert_notes": [],
-            "yds_min_score": null,
-            "max_age": null,
-            "gender": null,
-            "special_notes": [
-              "Türk vatandaşı olmak",
-              "Askerlik şartı"
-            ]
-          },
-          {
-            "sira": 5,
-            "unvan": "BİOLOG",
-            "adet": 1,
-            "education_level": "lisans",
-            "accepts_any_department": false,
-            "departments": [
-              "Biyoloji",
-              "Biyoteknoloji ve Moleküler Biyoloji",
-              "Moleküler Biyoloji ve Genetik",
-              "Moleküler Biyoloji",
-              "Genetik ve Biyomühendislik",
-              "Tıbbi Biyoloji",
-              "Tıbbi Biyolojik Bilimler"
-            ],
-            "osym_codes": [
-              "4533",
-              "4535"
-            ],
-            "score_type": "P3",
-            "min_kpss": 70,
-            "cert_codes": [],
-            "cert_notes": [],
-            "yds_min_score": null,
-            "max_age": null,
-            "gender": null,
-            "special_notes": [
-              "Türk vatandaşı olmak",
-              "Askerlik şartı"
-            ]
-          },
-          {
-            "sira": 6,
-            "unvan": "HEMŞİRE",
-            "adet": 1,
-            "education_level": "lisans",
-            "accepts_any_department": false,
-            "departments": [
-              "Hemşirelik",
-              "Hemşirelik ve Sağlık Hizmetleri",
-              "Sağlık Memurluğu"
-            ],
-            "osym_codes": [
-              "4605"
-            ],
-            "score_type": "P3",
-            "min_kpss": 70,
-            "cert_codes": [],
-            "cert_notes": [],
-            "yds_min_score": null,
-            "max_age": null,
-            "gender": null,
-            "special_notes": [
-              "Türk vatandaşı olmak",
-              "Askerlik şartı"
-            ]
-          },
-          {
-            "sira": 7,
-            "unvan": "SAĞLIK LABORANTI / TEKNİSYEN",
-            "adet": 1,
-            "education_level": "onlisans",
-            "accepts_any_department": false,
-            "departments": [
-              "Sağlık Laboratuvarı",
-              "Tıbbi Laboratuvar",
-              "Tıbbi Laboratuar Teknikleri",
-              "Tıbbi Laboratuvar Teknikleri"
-            ],
-            "osym_codes": [
-              "3047"
-            ],
-            "score_type": "P93",
-            "min_kpss": 70,
-            "cert_codes": [],
-            "cert_notes": [],
-            "yds_min_score": null,
-            "max_age": null,
-            "gender": null,
-            "special_notes": [
-              "Türk vatandaşı olmak",
-              "Askerlik şartı"
-            ]
-          },
-          {
-            "sira": 8,
-            "unvan": "ELEKTRİK / ELEKTRONİK TEKNİSYEN",
-            "adet": 1,
-            "education_level": "onlisans",
-            "accepts_any_department": false,
-            "departments": [
-              "Elektrik veya Elektrik Teknolojisi",
-              "Elektronik",
-              "Elektrik-Elektronik",
-              "Endüstriyel Elektronik",
-              "Elektronik Teknolojisi",
-              "Elektrik ve Elektronik Teknolojisi",
-              "Elektrik-Elektronik Teknikerliği",
-              "Deniz Elektroniği"
-            ],
-            "osym_codes": [
-              "3293"
-            ],
-            "score_type": "P93",
-            "min_kpss": 70,
-            "cert_codes": [],
-            "cert_notes": [],
-            "yds_min_score": null,
-            "max_age": null,
-            "gender": null,
-            "special_notes": [
-              "Türk vatandaşı olmak",
-              "Askerlik şartı"
-            ]
-          },
-          {
-            "sira": 9,
-            "unvan": "YAPI / İNŞAAT / İKLİMLENDİRME TEKNİSYEN",
-            "adet": 1,
-            "education_level": "onlisans",
-            "accepts_any_department": false,
-            "departments": [
-              "Yapı",
-              "Yapı Donatım Teknolojisi",
-              "Sıhhi Tesisat",
-              "Tesisat Teknolojisi",
-              "Yapı Tesisat Teknolojisi",
-              "Yapı İnşaat",
-              "İklimlendirme-Soğutma",
-              "Soğutma Tesisatçılığı",
-              "Soğutma Tesisatı",
-              "Soğutma ve Havalandırma",
-              "klimlendirme Teknolojisi",
-              "İklimlendirme ve Soğutma Teknolojisi",
-              "Doğalgaz",
-              "Isıtma ve Sıhhi Tesisat Teknolojisi",
-              "Sıhhi Tesisat ve Doğalgaz",
-              "Doğalgaz ve Isıtma",
-              "Doğal Gaz ve Isıtma",
-              "Doğalgaz ve Boru Hatları Teknolojisi",
-              "Gaz ve Tesisatı Teknolojisi",
-              "Doğalgaz ve Tesisatı Teknolojisi"
-            ],
-            "osym_codes": [
-              "3331",
-              "3319",
-              "3307"
-            ],
-            "score_type": "P93",
-            "min_kpss": 70,
-            "cert_codes": [],
-            "cert_notes": [],
-            "yds_min_score": null,
-            "max_age": null,
-            "gender": null,
-            "special_notes": [
-              "Türk vatandaşı olmak",
-              "Askerlik şartı"
-            ]
-          },
-          {
-            "sira": 10,
-            "unvan": "MAKİNE TEKNİSYEN",
-            "adet": 1,
-            "education_level": "onlisans",
-            "accepts_any_department": false,
-            "departments": [
-              "Makine",
-              "İş Makineleri",
-              "Makine Yağları ve Yağlama Teknolojisi",
-              "Silah Sanayi Teknikerliği"
-            ],
-            "osym_codes": [
-              "3319"
-            ],
-            "score_type": "P93",
-            "min_kpss": 70,
-            "cert_codes": [],
-            "cert_notes": [],
-            "yds_min_score": null,
-            "max_age": null,
-            "gender": null,
-            "special_notes": [
-              "Türk vatandaşı olmak",
-              "Askerlik şartı"
-            ]
-          },
-          {
-            "sira": 11,
-            "unvan": "BİLGİSAYAR PROGRAMCISI",
-            "adet": 1,
-            "education_level": "onlisans",
-            "accepts_any_department": false,
-            "departments": [
-              "Bilgisayar Programcılığı",
-              "Bilgisayar Programcılığı (İnternet)",
-              "Bilgisayar Programlama",
-              "Bilgisayar Teknolojisi ve Programlama",
-              "Web Teknolojileri ve Programlama"
-            ],
-            "osym_codes": [
-              "3249"
-            ],
-            "score_type": "P93",
-            "min_kpss": 70,
-            "cert_codes": [],
-            "cert_notes": [],
-            "yds_min_score": null,
-            "max_age": null,
-            "gender": null,
-            "special_notes": [
-              "Türk vatandaşı olmak",
-              "Askerlik şartı"
-            ]
-          },
-          {
-            "sira": 12,
-            "unvan": "ADLİ TİP TEKNİSYEN / OTOPSİ YARDIMCISI",
-            "adet": 1,
-            "education_level": "onlisans",
-            "accepts_any_department": false,
-            "departments": [
-              "Adli Tıp Teknikerliği",
-              "Otopsi Yardımcılığı",
-              "Adli Tıp"
-            ],
-            "osym_codes": [],
-            "score_type": "P93",
-            "min_kpss": 70,
-            "cert_codes": [],
-            "cert_notes": [],
-            "yds_min_score": null,
-            "max_age": null,
-            "gender": null,
-            "special_notes": [
-              "Türk vatandaşı olmak",
-              "Askerlik şartı"
-            ]
-          },
-          {
-            "sira": 13,
-            "unvan": "BÜRO YÖNETİCİSİ / SEKRETER",
-            "adet": 1,
-            "education_level": "onlisans",
-            "accepts_any_department": false,
-            "departments": [
-              "Tıbbi Dokümantasyon ve Sekreterlik",
-              "Büro Yönetimi",
-              "Büro Yönetimi ve Sekreterlik",
-              "Büro Yönetimi ve Yönetici Asistanlığı",
-              "Sekreterlik",
-              "Ofis Teknolojileri ve Yönetimi",
-              "Büro Hizmetleri ve Yönetici Asistanlığı",
-              "Hukuk Büro Yönetimi ve Sekreterliği",
-              "Mahkeme Büro Hizmetleri"
-            ],
-            "osym_codes": [
-              "3021",
-              "3179",
-              "3003"
-            ],
-            "score_type": "P93",
-            "min_kpss": 70,
-            "cert_codes": [],
-            "cert_notes": [],
-            "yds_min_score": null,
-            "max_age": null,
-            "gender": null,
-            "special_notes": [
-              "Türk vatandaşı olmak",
-              "Askerlik şartı"
-            ]
-          },
-          {
-            "sira": 14,
-            "unvan": "KÜTÜPHANECİ / ARŞİVCI",
-            "adet": 1,
-            "education_level": "lisans",
-            "accepts_any_department": false,
-            "departments": [
-              "Kütüphanecilik",
-              "Bilgi Belge Yönetimi",
-              "Arşivcilik"
-            ],
-            "osym_codes": [
-              "4197"
-            ],
-            "score_type": "P3",
-            "min_kpss": 70,
-            "cert_codes": [],
-            "cert_notes": [],
-            "yds_min_score": null,
-            "max_age": null,
-            "gender": null,
-            "special_notes": [
-              "Türk vatandaşı olmak",
-              "Askerlik şartı"
-            ]
-          },
-          {
-            "sira": 15,
-            "unvan": "İKTİSADİ / İDARİ / YÖNETİCİ PERSONEL",
-            "adet": 1,
-            "education_level": "lisans",
-            "accepts_any_department": false,
-            "departments": [
-              "Ekonomi",
-              "İktisat",
-              "Ekonomi ve İdari Bilimler",
-              "Ekonomi-Yönetim Bilimleri",
-              "Ekonomi Politik ve Toplum Felsefesi",
-              "Uluslararası Ekonomi",
-              "İşletme-Ekonomi",
-              "Ekonomi ve Finans",
-              "İşletme",
-              "İşletmecilik",
-              "Maliye",
-              "İşletme-Maliye",
-              "Yönetim ve Organizasyon",
-              "Yönetim Bilimleri",
-              "Yönetim Bilimleri ve Liderlik",
-              "Muhasebe-Finansman",
-              "Muhasebe ve Finansal Yönetim",
-              "Muhasebe ve Finans Yönetimi",
-              "Pazarlama",
-              "İşletme Bilgi Yönetimi",
-              "Kamu Yönetimi",
-              "Siyaset Bilimi ve Kamu Yönetimi",
-              "Sağlık Yönetimi",
-              "Sağlık İdaresi",
-              "Sağlık Kurumları Yönetimi",
-              "Sağlık Kurumları Yöneticiliği",
-              "Sağlık Kuruluşları Yöneticiliği",
-              "Sağlık Kurumları İşletmeciliği"
-            ],
-            "osym_codes": [
-              "4421",
-              "4431",
-              "4453",
-              "4459",
-              "4825"
-            ],
-            "score_type": "P3",
-            "min_kpss": 70,
-            "cert_codes": [],
-            "cert_notes": [],
-            "yds_min_score": null,
-            "max_age": null,
-            "gender": null,
-            "special_notes": [
-              "Türk vatandaşı olmak",
-              "Askerlik şartı"
-            ]
-          },
-          {
-            "sira": 16,
-            "unvan": "İNFAZ VE KORUMA MEMURU (ERKEK)",
-            "adet": 1,
-            "education_level": "ortaogretim",
-            "accepts_any_department": true,
-            "departments": [],
-            "osym_codes": [
-              "2001"
-            ],
-            "score_type": "P94",
-            "min_kpss": 70,
-            "cert_codes": [],
-            "cert_notes": [],
-            "yds_min_score": null,
-            "max_age": 30,
-            "gender": "erkek",
-            "special_notes": [
-              "Boy-kilo şartı (min. 170 cm)",
-              "Sözlü sınav"
-            ]
-          }
-        ]
-      },
-      "inferred_education": [
-        "ortaogretim",
-        "onlisans",
-        "lisans"
-      ],
-      "inferred_score_type": "P94",
-      "inferred_min_kpss": 70,
-      "inferred_dept_codes": [
-        "3047",
-        "3293",
-        "3331",
-        "3319",
-        "3307",
-        "3249",
-        "3021",
-        "3179",
-        "3003",
-        "4639",
-        "4571",
-        "4531",
-        "4611",
-        "4559",
-        "4533",
-        "4535",
-        "4605",
-        "4197",
-        "4421",
-        "4431",
-        "4453",
-        "4459",
-        "4825"
-      ],
-      "inferred_cert_codes": [],
-      "inferred_max_age": 30,
       "inferred_is_kpss_free": false,
       "inferred_is_4b": true
     },
@@ -42704,145 +39285,6 @@
       "inferred_max_age": null,
       "inferred_is_kpss_free": false,
       "inferred_is_4b": false
-    },
-    {
-      "id": 1289,
-      "institution": "KARABAĞLAR BELEDİYE BAŞKANLIĞI",
-      "title": "KARABAĞLAR BELEDİYE BAŞKANLIĞI - Çevre Mühendisi Alımı (2 Adet)",
-      "position": "Çevre Mühendisi",
-      "total_positions": 2,
-      "is_exact_quota": true,
-      "quota_display": "2 Kişi",
-      "category": "Sözleşmeli Personel",
-      "category_slug": "sozlesmeli",
-      "category_icon": "📑",
-      "date_interval": "Son Başvuru: 15 Aralık 2026",
-      "pub_date_group": "15 Aralık",
-      "sort_key": 20261215,
-      "created_at": "2026-11-04T13:55:39.693325",
-      "created_date_str": "04 Kasım 2026",
-      "application_start_date": "",
-      "start_date_str": "",
-      "is_upcoming": false,
-      "application_end_date": "2026-12-15",
-      "sort_timestamp": "2026-11-04T13:55:39.693325",
-      "end_date_str": "15 Aralık 2026",
-      "is_cancellation": false,
-      "status": "SÜRESİ DOLDU",
-      "education_level": "İlgili bölüm mezuniyeti",
-      "kpss_requirement": "Resmi ilanda belirtilen şartlar",
-      "city": "İzmir",
-      "source_name": "Kariyer Kapısı (CBİKO)",
-      "has_pdf": false,
-      "pdf_url": null,
-      "pdf_verified": true,
-      "pdf_summary": "Karabağlar Belediyesi 2 adet Çevre Mühendisi (Mühendis unvanında) sözleşmeli personel alımı ilanı. Başvurular 30.11-04.12.2026 tarihleri arasında Kariyer Kapısı üzerinden yapılacak. KPSS (B) P3 puan türünden en az 60 puan ve B sınıfı sürücü belgesi aranıyor. Sözlü sınav 16.12.2026 tarihinde yapılacak.",
-      "positions_count": 1,
-      "source_url": "https://kariyerkapisi.gov.tr/IlanDetay?i=9ff8772a-9434-42fb-84ad-f8080f79640d",
-      "is_featured": false,
-      "req_v2": {
-        "track": "KPSS_B_4B",
-        "institution_sector": "devlet",
-        "confidence": "high",
-        "is_non_recruitment": false,
-        "is_tus_dus": false,
-        "is_pilot": false,
-        "requires_military_completed": false,
-        "employment_regime": "4B_SOZLESMELI",
-        "application_channel": "kariyer_kapisi",
-        "special_conditions": [
-          "mulakat"
-        ],
-        "market_role_key": "KPSS_B_MERKEZI_BRANS",
-        "education_allowed": [
-          "lisans"
-        ],
-        "score_by_edu": {
-          "lisans": {
-            "score_type": "P3",
-            "min_score": 60,
-            "is_kpss_free": false
-          }
-        },
-        "dept_by_edu": {
-          "lisans": [
-            "4575"
-          ]
-        },
-        "certs_required": [
-          {
-            "code": "6519",
-            "optional_by_transcript": false,
-            "exempt_dept_codes": []
-          }
-        ],
-        "yds": {
-          "required": false,
-          "min_level": null,
-          "min_score": null
-        },
-        "age_rule": {
-          "max_age": null,
-          "min_age": null,
-          "basis": "jan1"
-        },
-        "gender": null,
-        "is_4b": true,
-        "has_interview": true,
-        "cities": [
-          "izmir"
-        ],
-        "is_nationwide": false,
-        "pdf_verified": true,
-        "pdf_summary": "Karabağlar Belediyesi 2 adet Çevre Mühendisi (Mühendis unvanında) sözleşmeli personel alımı ilanı. Başvurular 30.11-04.12.2026 tarihleri arasında Kariyer Kapısı üzerinden yapılacak. KPSS (B) P3 puan türünden en az 60 puan ve B sınıfı sürücü belgesi aranıyor. Sözlü sınav 16.12.2026 tarihinde yapılacak.",
-        "positions": [
-          {
-            "sira": 1,
-            "unvan": "Mühendis (Çevre Mühendisi)",
-            "adet": 2,
-            "education_level": "lisans",
-            "accepts_any_department": false,
-            "departments": [
-              "Çevre Mühendisliği"
-            ],
-            "osym_codes": [
-              "4575"
-            ],
-            "score_type": "P3",
-            "min_kpss": 60,
-            "cert_codes": [
-              "6519"
-            ],
-            "cert_notes": [
-              "En az (B) sınıfı sürücü belgesi"
-            ],
-            "yds_min_score": null,
-            "max_age": null,
-            "gender": null,
-            "special_notes": [
-              "Sözlü sınav (100 tam puan üzerinden, geçme notu 60)",
-              "Sınav konuları: Anayasa, Atatürk İlkeleri, 657 sayılı DMK, Mahalli İdareler Mevzuatı, Mesleki Bilgi",
-              "Atamaya esas puan: Sözlü sınav puanı ile KPSS puanının aritmetik ortalaması",
-              "Başvuru: 30.11-04.12.2026 Kariyer Kapısı / e-Devlet",
-              "Sınav tarihi: 16.12.2026 saat 10:00 Karabağlar Belediyesi Ana Hizmet Binası"
-            ]
-          }
-        ]
-      },
-      "inferred_education": [
-        "lisans"
-      ],
-      "inferred_score_type": "P3",
-      "inferred_min_kpss": 60,
-      "inferred_dept_codes": [
-        "4575"
-      ],
-      "inferred_cert_codes": [
-        "6519"
-      ],
-      "inferred_max_age": null,
-      "inferred_is_kpss_free": false,
-      "inferred_is_4b": true
     },
     {
       "id": 1260,

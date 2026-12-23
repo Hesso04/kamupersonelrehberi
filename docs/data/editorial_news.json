@@ -1,8 +1,8 @@
 {
   "meta": {
-    "generated_at": "2026-12-22T21:53:33.843131+00:00",
-    "total_approved": 9,
-    "total_rejected": 0
+    "generated_at": "2026-12-23T14:15:17.761954+00:00",
+    "total_approved": 6,
+    "total_rejected": 1
   },
   "articles": [
     {
@@ -135,72 +135,6 @@
       "cover_credit": "Kamu Personel Rehberi Stok Görsel Kütüphanesi — MEVZUAT & ÖZLÜK",
       "generated_by": "nvidia_nemotron_550b_agent",
       "word_count": 367,
-      "reading_time_min": 2
-    },
-    {
-      "id": 677,
-      "slug": "kpss-2026-2-tercih-sureci-basladi-osym-kilavuzunu-yayimladi",
-      "headline": "KPSS-2026/2 Tercih Süreci Başladı ÖSYM Kılavuzunu Yayımladı",
-      "institution": "ÖSYM",
-      "category": "ATAMA_KADRO",
-      "category_label": "KPSS & SINAV",
-      "publish_date": "2026-12-20T12:17:39.597527",
-      "publish_date_formatted": "20 Aralık 2026",
-      "source_name": "Kamu Personel Rehberi — Gündem Masası",
-      "source_url": "",
-      "source_hash": "b2b5fcf461df1123",
-      "meta_description": "Ölçme, Seçme ve Yerleştirme Merkezi (ÖSYM), Kamu Personeli Seçme Sınavı (KPSS) 2026/2 dönemine ilişkin tercih süreçlerini yönetecek resmi kılavuzu yayımladı.",
-      "excerpt": "Ölçme, Seçme ve Yerleştirme Merkezi (ÖSYM), Kamu Personeli Seçme Sınavı (KPSS) 2026/2 dönemine ilişkin tercih süreçlerini yönetecek resmi kılavuzu yayımladı. Bu gelişme, sınava giren ve başarı sağlayan adayların kadro at",
-      "body_html": "<h2>ÖSYM'den KPSS-2026/2 Tercih Kılavuzu Açıklandı</h2>\n<p>Ölçme, Seçme ve Yerleştirme Merkezi (ÖSYM), Kamu Personeli Seçme Sınavı (KPSS) 2026/2 dönemine ilişkin tercih süreçlerini yönetecek resmi kılavuzu yayımladı. Bu gelişme, sınava giren ve başarı sağlayan adayların kadro ataması için yapacakları tercih işlemlerinin resmi olarak başladığını gösteriyor. Adaylar, atama sürecinin bu kritik aşamasında resmi rehberi dikkatlice inceleyerek tercih stratejilerini belirlemek zorunda. Kılavuz, ÖSYM'nin resmi internet sitesi üzerinden tüm adayların erişimine sunulmuş olup, tercih sürecinin şeffaf, standart ve hukuka uygun bir şekilde işletilmesini sağlayacak çerçeve metin niteliğindedir.</p> <h2>Tercih Kılavuzunun İçeriği, Kapsamı ve Önemi</h2>\n<p>ÖSYM tarafından yayımlanan kılavuz; tercih yapma takvimi, işlem adımları, atama esasları ve adayların uyması gereken kuralların tamamını kapsıyor. Belge, adayların hangi kurum ve birimlere başvurabileceklerini, sıralama kriterlerinin ne olduğunu ve yerleştirme sonucunda oluşacak hakların nasıl kullanılacağını net bir dille açıklıyor. Kılavuzun içeriği; ilan edilen kadroların nitelikleri, görev yerleri, branş/kod eşleşmeleri, atama şartları ile yerleştirme sonrası işlemler hakkında kapsamlı bilgi vermektedir. Kılavuzdaki herhangi bir eksik veya yanlış bilgi, adayın yerleştirme şansını doğrudan etkileyebileceği için resmi metnin satır başı okunması büyük önem taşıyor. Adayların, kılavuzda yer alan \"Sıkça Sorulan Sorular\" ve \"Örnek Uygulamalar\" kısımlarını da incelemesi, olası işlem hatalarını önleyecektir.</p> <h2>Tercih Sürecinin İşleyişi ve Sistem Kullanımı</h2>\n<p>Tercih işlemleri, ÖSYM'nin \"Aday İşlemleri\" sistemi üzerinden e-devlet şifresi veya mobil imza ile giriş yapılarak gerçekleştirilir. Sistem, adayların puan türlerine ve sıralamalarına göre otomatik olarak uygun ilanları listelemektedir. Adaylar, listedeki ilanları tercih sırasına göre kodlayarak sistemde onaylatmalıdır. Tercih yapma süresi içinde adaylar tercihlerini değiştirebilir, silebilir veya yeniden sıralayabilir; ancak süre sona erdiğinde sistemde onaylı olarak kalan son tercih listesi geçerli sayılır. Bu nedenle, son dakika değişikliklerinden kaçınılmalı ve tercih listesi önceden hazırlanarak sistemde zamanında onaylatılmalıdır.</p> <h2>Adayların Dikkat Etmesi Gereken Temel Hususlar</h2>\n<p>Tercih sürecine girmeden önce adayların kontrol etmesi ve planlaması gereken kritik noktalar şunlardır:</p>\n<ul>\n<li>KPSS-2026/2 sınav sonucunda elde edilen puan türüne ve sıralamaya uygun kurum ve birimlerin tespiti.</li>\n<li>Tercih ekranında yer alan kodların, kılavuzdaki ilan listesiyle birebir eşleşip eşleşmediğinin kontrolü.</li>\n<li>Tercih yapma tarih aralığının takip edilmesi ve son dakika yoğunluğundan kaçınılması.</li>\n<li>Atama sonucunda yerleşecek kurumun görev yerinin, kişisel durumla uyumlu olup olmadığının değerlendirilmesi.</li>\n<li>Yerleştirme sonrası belge teslim süreleri ve işe başlama prosedürlerinin önceden öğrenilmesi.</li>\n<li>Kadro ilanlarında belirtilen özel şartların (yabancı dil, ehliyet, sağlık raporu vb.) karşılanıp karşılanmadığının teyidi.</li>\n<li>Tercih sırasının stratejik belirlenmesi; hem üst sıralı tercihlerde yerleşme ihtimali hem de alt sıralı tercihlere düşme riski dengesinin kurulması.</li>\n</ul> <h2>Yerleştirme Sonrası Süreç ve Belgeler</h2>\n<p>Yerleştirme sonuçları açıklandığında, hak kazanan adayların ilgili kurumlara başvuru yapması ve gerekli belgeleri teslim etmesi gerekir. Bu belgeler genellikle; kimlik fotokopisi, KPSS sonuç belgesi, diploma/geçerli mezuniyet belgesi, askerlik durumu belgesi (erkek adaylar için), sağlık raporu, ceza kayıtları belgesi ve kılavuzda belirtilen diğer özel belgeleri kapsar. Belge teslimi için verilen süreler kesindir; süre içinde başvuru yapmayan veya eksik belge veren adayların hakları düşer. Bu nedenle adayların, yerleştirme sonuçları açıklanmadan önce gerekli belgeleri toplayarak hazır bulundurmaları faydalı olacaktır.</p> <h2>Resmi Kanallar Takip Edilmeli</h2>\n<p>Tüm adayların, tercih ve yerleştirme süreçleri hakkında en güncel, doğruluğu teyit edilmiş bilgi için yalnızca ÖSYM'nin resmi internet sitesini ve resmi yazışma kanallarını takip etmeleri gerekmektedir. Sosyal medyada veya resmi olmayan kaynaklarda paylaşılan bilgiler yanlış yönlendirme yapabilir. Kamu Personel Rehberi Gündem Masası da bu sürecin her aşamasında resmi duyuruları derleyerek adayların bilgilendirilmesine katkı sağlamaktadır. Tercih işlemleri sırasında oluşabilecek teknik sorunlar veya mevzuat sorgulamaları için ÖSYM'nin \"Alo 444 0 494\" numaralı çağrı merkezi ve resmi internet sitesi üzerindeki \"İletişim\" formu kullanılmalıdır.</p>",
-      "cover_image": "/assets/img/covers/kpss-2026-2-tercih-sureci-basladi-osym-kilavuzunu-yayimladi.webp",
-      "cover_alt": "KPSS-2026/2 Tercih Süreci Başladı ÖSYM Kılavuzunu Yayımladı — ÖSYM",
-      "cover_credit": "Kamu Personel Rehberi Stok Görsel Kütüphanesi — KPSS & SINAV",
-      "generated_by": "nvidia_nemotron_550b_agent",
-      "word_count": 544,
-      "reading_time_min": 3
-    },
-    {
-      "id": 676,
-      "slug": "2027-asgari-ucret-butcedeki-yuzde-33-7-zam-orani-mi",
-      "headline": "2027 asgari ücret: Bütçedeki yüzde 33,7 zam oranı mı?",
-      "institution": "Kamu Gündemi",
-      "category": "OZLUK_MAAS",
-      "category_label": "RESMİ GÜNDEM",
-      "publish_date": "2026-12-20T12:17:39.596660",
-      "publish_date_formatted": "20 Aralık 2026",
-      "source_name": "Kamu Personel Rehberi — Gündem Masası",
-      "source_url": "",
-      "source_hash": "8208cbc94cc5a978",
-      "meta_description": "2027 asgari ücreti için en çok konuşulan yüzde 33,7'lik oran, bir zam teklifi değil. Bu oran, 2027 bütçesinde asgari ücret vergi istisnasına ayrılan kaynaktak",
-      "excerpt": "2027 asgari ücreti için en çok konuşulan yüzde 33,7'lik oran, bir zam teklifi değil. Bu oran, 2027 bütçesinde asgari ücret vergi istisnasına ayrılan kaynaktaki artıştan hesaplanıyor. Asgari ücrete yüzde 33,7 zam yapılırs",
-      "body_html": "<p><strong>Kamu Gündemi</strong> tarafından 20 Aralık 2026 tarihinde yayımlanan resmi duyurunun ayrıntıları netleşti. 2027 asgari ücreti için en çok konuşulan yüzde 33,7'lik oran, bir zam teklifi değil. Bu oran, 2027 bütçesinde asgari ücret vergi istisnasına ayrılan kaynaktaki artıştan hesaplanıyor. Asgari ücrete yüzde 33,7 zam yapılırsa net ücret 28.075,50 TL'den 37.536,94 TL'ye çıkar. Ancak kesin oranı Asgari Ücret Tespit Komisyonu belirleyecek ve komisyonda henüz bir rakam konuşulmadı.</p>\n<div class=\"callout-box\"><div class=\"callout-box-title\">Öne Çıkan Resmi Bilgiler</div><ul><li><strong>Yayımlayan Kurum:</strong> Kamu Gündemi</li><li><strong>Duyuru Tarihi:</strong> 20 Aralık 2026</li><li><strong>Resmi Kaynak:</strong> Kamu Personel Rehberi — Gündem Masası</li></ul></div>\n<h2>Resmi Açıklamanın Ayrıntıları</h2>\n<p>Cumhurbaşkanı Yardımcısı Cevdet Yılmaz'ın ekimde açıkladığı 2027 bütçesinde, asgari ücret vergi istisnası için 1 trilyon 460 milyar TL kaynak ayrıldı. 2026 bütçesinde bu kalem için 1 trilyon 92 milyar TL öngörülmüştü. Aradaki artış yüzde 33,7.</p>\n<p>Asgari ücret vergi istisnası, tüm çalışanların maaşının asgari ücrete kadar olan kısmından gelir ve damga vergisi alınmamasını sağlıyor. İstisnanın maliyeti asgari ücret arttıkça yükseldiği için bu bütçe kalemi, zam beklentisi için bir gösterge olarak izleniyor.</p>\n<p>Bütçedeki istisna artışı son iki yılda gerçekleşen zamdan yüksek çıktı. 2025 bütçesinde istisna kaynağı 595 milyar TL'den 810 milyar TL'ye çıkarak yaklaşık yüzde 36 arttı; asgari ücrete ise yüzde 30 zam yapıldı.</p>\n<p>2026 bütçesinde kaynak 810 milyar TL'den 1 trilyon 92 milyar TL'ye çıkarak yaklaşık yüzde 35 arttı. Buna karşılık 2026 asgari ücretine yüzde 27 zam yapıldı.</p>\n<p>İstisnanın maliyetini yalnızca zam oranı değil, istihdamdaki değişim de etkiliyor. Bu nedenle bütçedeki artış oranını doğrudan zam oranı olarak okumak doğru değil.</p>\n<p>2026'da net asgari ücret 28.075,50 TL, brüt asgari ücret 33.030 TL. Yüzde 33,7'lik zam senaryosunda net ücret 37.536,94 TL'ye, brüt ücret 44.161,11 TL'ye çıkar.</p>\n<p>Bu senaryoda asgari ücretlinin eline geçen tutar aylık yaklaşık 9.461 TL artar.</p>\n<p>Yüzde 25 zam yapılırsa net asgari ücret 35.094,38 TL olur. Yüzde 30 zamla 36.498,15 TL'ye, yüzde 35 zamla 37.901,93 TL'ye çıkar.</p>\n<h2>Kamu Personeli ve Adaylar İçin Değerlendirme</h2>\n<p>Kamu Gündemi tarafından paylaşılan bu gelişme, kamu kurumlarında görev yapan personel ve yeni alım süreçlerini takip eden adaylar açısından önem taşımaktadır. Resmi duyuru metni ve başvuru detayları için ilgili kurumun resmî duyuru kanallarının takip edilmesi önerilir.</p>",
-      "cover_image": "/assets/img/covers/2027-asgari-ucret-butcedeki-yuzde-33-7-zam-orani-mi.webp",
-      "cover_alt": "2027 asgari ücret: Bütçedeki yüzde 33,7 zam oranı mı? — Kamu Gündemi",
-      "cover_credit": "Kamu Personel Rehberi Stok Görsel Kütüphanesi — RESMİ GÜNDEM",
-      "generated_by": "structured_source_agent",
-      "word_count": 337,
-      "reading_time_min": 2
-    },
-    {
-      "id": 675,
-      "slug": "kabine-toplaniyor-asgari-ucret-ve-emekliye-ek-zam-masada",
-      "headline": "Kabine toplanıyor: Asgari ücret ve emekliye ek zam masada",
-      "institution": "Kamu Sendikaları & Özlük Hakları",
-      "category": "OZLUK_MAAS",
-      "category_label": "MEVZUAT & ÖZLÜK",
-      "publish_date": "2026-12-20T12:17:39.596272",
-      "publish_date_formatted": "20 Aralık 2026",
-      "source_name": "Kamu Personel Rehberi — Gündem Masası",
-      "source_url": "",
-      "source_hash": "4342403f5f8342fc",
-      "meta_description": "Cumhurbaşkanlığı Kabinesi, Cumhurbaşkanı Recep Tayyip Erdoğan başkanlığında iç ve dış politikaya dair kritik başlıkları görüşmek üzere yarın Külliye'de bir ar",
-      "excerpt": "Cumhurbaşkanlığı Kabinesi, Cumhurbaşkanı Recep Tayyip Erdoğan başkanlığında iç ve dış politikaya dair kritik başlıkları görüşmek üzere yarın Külliye'de bir araya geliyor.",
-      "body_html": "<p><strong>Kamu Sendikaları & Özlük Hakları</strong> tarafından 20 Aralık 2026 tarihinde yayımlanan resmi duyurunun ayrıntıları netleşti. Cumhurbaşkanlığı Kabinesi, Cumhurbaşkanı Recep Tayyip Erdoğan başkanlığında iç ve dış politikaya dair kritik başlıkları görüşmek üzere yarın Külliye'de bir araya geliyor.</p>\n<div class=\"callout-box\"><div class=\"callout-box-title\">Öne Çıkan Resmi Bilgiler</div><ul><li><strong>Yayımlayan Kurum:</strong> Kamu Sendikaları & Özlük Hakları</li><li><strong>Duyuru Tarihi:</strong> 20 Aralık 2026</li><li><strong>Resmi Kaynak:</strong> Kamu Personel Rehberi — Gündem Masası</li></ul></div>\n<h2>Resmi Açıklamanın Ayrıntıları</h2>\n<p>Yenişafak'ın haberine göre; yeni yıla kısa bir süre kala Kabine toplantısının ilk sırasında ekonomi başlığı yer alacak. Asgari ücret zammının belirlenmesi amacıyla ikinci toplantısını tamamlayan Asgari Ücret Tespit Komisyonu'nun yeni haftada üçüncü kez bir araya gelmesi beklenirken, süreçteki son gelişmeler Kabine'de ele alınacak.</p>\n<p>Toplantının bir diğer kritik başlığını ise emekli maaşlarına yönelik çalışmalar oluşturuyor. Enflasyon farkının yanı sıra ek zam yapılmasına yönelik AK Parti ve ekonomi yönetimi tarafından yürütülen toplantılarda gelinen son durum masaya yatırılacak. Söz konusu düzenlemeye ilişkin öngörülen Meclis takvimi ise şu şekilde işleyecek:</p>\n<p>4 Ocak: Kanun teklifinin TBMM Başkanlığına sunulması.</p>\n<p>7 Ocak: Teklifin Plan ve Bütçe Komisyonunda ele alınması.</p>\n<p>12 Ocak: Düzenlemenin en geç bu tarihe kadar yasalaşması.</p>\n<p>Ekonomi başlığı kapsamında ayrıca fon soruşturmasında yaşanan son gelişmeler de Kabine üyeleri tarafından değerlendirilecek.</p>\n<p>İç politika ve güvenlik gündeminde \"Terörsüz Türkiye\" süreci öne çıkacak. Cumhurbaşkanı Yardımcısı Cevdet Yılmaz başkanlığındaki Yürütme Kurulu toplantılarını sürdürürken, TBMM Başkanı Numan Kurtulmuş başkanlığındaki İzleme Komisyonu'nun da yeni haftada ikinci toplantısını gerçekleştirmesi bekleniyor. Henüz takvimlendirmesi yapılmayan bu komisyon toplantısına MİT Başkanı İbrahim Kalın'ın da katılarak üyeleri bilgilendireceği öngörülüyor.</p>\n<p>Kabine toplantısında ise MİT ve TSK'dan gelen saha raporları detaylı olarak incelenecek; özellikle Kuzey Irak ve Suriye'deki son durum değerlendirilecek.</p>\n<h2>Kamu Personeli ve Adaylar İçin Değerlendirme</h2>\n<p>Kamu Sendikaları & Özlük Hakları tarafından paylaşılan bu gelişme, kamu kurumlarında görev yapan personel ve yeni alım süreçlerini takip eden adaylar açısından önem taşımaktadır. Resmi duyuru metni ve başvuru detayları için ilgili kurumun resmî duyuru kanallarının takip edilmesi önerilir.</p>",
-      "cover_image": "/assets/img/covers/kabine-toplaniyor-asgari-ucret-ve-emekliye-ek-zam-masada.webp",
-      "cover_alt": "Kabine toplanıyor: Asgari ücret ve emekliye ek zam masada — Kamu Sendikaları & Özlük Hakları",
-      "cover_credit": "Kamu Personel Rehberi Stok Görsel Kütüphanesi — MEVZUAT & ÖZLÜK",
-      "generated_by": "structured_source_agent",
-      "word_count": 301,
       "reading_time_min": 2
     }
   ]

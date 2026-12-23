@@ -9093,13 +9093,13 @@
     "text_sha256": "12084d9117a02d23079b3ff6d7dd3fc08c383e203fce1309ab7a23b24fd3f50a",
     "source_type": "db_raw_content",
     "pdf_local_path": null,
-    "extracted_at": "2026-12-22T21:50:09.719841+00:00",
+    "extracted_at": "2026-12-23T14:11:44.470254+00:00",
     "fetch_note": "db_raw:408c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
-    "summary_tr": "Millî Savunma Bakanlığı Kara Kuvvetleri Komutanlığı tarafından 2026 yılı 3. dönem sözleşmeli er temin ilanı duyurulmuştur. Belge metninde pozisyon, adet, eğitim, bölüm, puan türü, yaş, cinsiyet ve sertifika gibi kadro detayları yer almamaktadır.",
+    "summary_tr": "Millî Savunma Bakanlığı Kara Kuvvetleri Komutanlığı tarafından 2026 yılı 3. dönem sözleşmeli er temin ilanı duyurulmuştur. Belge metni sadece ilan başlığı, açıklaması ve Kariyer Kapısı bağlantısını içermektedir; pozisyon, adet, eğitim, bölüm, puan türü, yaş, cinsiyet ve sertifika gibi detaylı kadro satırları belgeden okunamamıştır.",
     "positions": []
   },
   "1956": {
@@ -9108,13 +9108,13 @@
     "text_sha256": "d4ecae478e1adf97f30ca6772b7de6b2c2ead50c6ee5c0a1c4dcf07538abbfe5",
     "source_type": "db_raw_content",
     "pdf_local_path": null,
-    "extracted_at": "2026-12-22T21:50:05.911892+00:00",
+    "extracted_at": "2026-12-23T14:11:37.836727+00:00",
     "fetch_note": "db_raw:404c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
-    "summary_tr": "Millî Savunma Bakanlığı Kara Kuvvetleri Komutanlığı tarafından 2026 yılı 5. dönem Uzman Erbaş temin ilanı duyurulmuştur. Detaylı kadro ve şart bilgileri Kariyer Kapısı portalında yer almaktadır.",
+    "summary_tr": "Millî Savunma Bakanlığı Kara Kuvvetleri Komutanlığı tarafından 2026 yılı 2026/5 dönem Uzman Erbaş temin ilanı duyurulmuştur. İlan Kariyer Kapısı (CBİKO) üzerinden yayınlanmıştır.",
     "positions": []
   },
   "1948": {
@@ -9580,13 +9580,13 @@
     "text_sha256": "3c2d1308661bd8e055049167bc5b065a9f0d012b9ee082fca23bf11a7112126f",
     "source_type": "db_raw_content",
     "pdf_local_path": null,
-    "extracted_at": "2026-12-22T21:48:18.954346+00:00",
+    "extracted_at": "2026-12-23T14:09:55.705409+00:00",
     "fetch_note": "db_raw:470c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
-    "summary_tr": "TCDD Genel Müdürlüğü'ne 47 engelli ve 20 eski hükümlü/TMY işçi alımı yapılmıştır.",
+    "summary_tr": "TCDD Genel Müdürlüğü'ne ait 47 engelli ve 20 eski hükümlü/TMY alım ilanıdır. İlan metninde pozisyon, adet, eğitim, bölüm, puan türü, yaş ve sertifika gibi detaylı kadro bilgileri yer almamaktadır.",
     "positions": []
   },
   "1992": {
@@ -10181,13 +10181,13 @@
     "text_sha256": "a11dc84ae4147b6e17f55c744ad44ffe076a7d6021c25eb1951f9ab7b8718044",
     "source_type": "local_pdf",
     "pdf_local_path": "data/documents/sbb_1983.pdf",
-    "extracted_at": "2026-12-22T21:48:20.747831+00:00",
+    "extracted_at": "2026-12-23T14:10:03.345836+00:00",
     "fetch_note": "local_pdf:138c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
-    "summary_tr": "TİKA Sözleşmeli Alan Uzmanı alım ilanı 23.12.2026 tarihli ve belge metni 12834/1-1 numaralıdır. Belge metninde pozisyon, adet, şartlar ve kadro tablosu bulunmamaktadır.",
+    "summary_tr": "TİKA Sözleşmeli Alan Uzmanı alım ilanı 23.12.2026 tarihli ve 12834/1-1 numaralıdır. Belge metninde pozisyon, adet, şartlar ve kadro tablosu yer almamaktadır.",
     "positions": []
   },
   "1982": {
@@ -10909,14 +10909,14 @@
     "job_id": 1960,
     "text_sha256": "7b5cdb6fc1f2f8a046bc0f446e87feff713d40f93fb490249c5a7c3db7e59baa",
     "source_type": "db_raw_content",
-    "pdf_local_path": null,
-    "extracted_at": "2026-12-22T21:48:58.233036+00:00",
+    "pdf_local_path": "data/documents/sbb_1960.pdf",
+    "extracted_at": "2026-12-23T14:10:27.786787+00:00",
     "fetch_note": "db_raw:278c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
-    "summary_tr": "İçişleri Bakanlığı Emniyet Genel Müdürlüğü'ne ait 11.12.2026 tarihli Resmi Gazete'de yayımlanan ilan metni, pozisyon/kadro satırları ve başvuru şartlarını içermemektedir.",
+    "summary_tr": "Belge metni sadece ilan başlığı ve bağlantıyı içerir; kadro, pozisyon, adet, eğitim, bölüm, puan, yaş veya sertifika bilgisi bulunmamaktadır.",
     "positions": []
   },
   "1959": {
@@ -10940,13 +10940,13 @@
     "text_sha256": "201fb0765186692afc71f12daed76683fd9f127cc85f3552e3c338dfd3cca589",
     "source_type": "db_raw_content",
     "pdf_local_path": "data/documents/sbb_1958.pdf",
-    "extracted_at": "2026-12-22T21:49:02.697458+00:00",
+    "extracted_at": "2026-12-23T14:10:30.060501+00:00",
     "fetch_note": "db_raw:262c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
-    "summary_tr": "Belge metni sadece ilan başlığı ve bağlantıyı içerir; pozisyon, adet, şart veya kadro tablosu bulunmamaktadır.",
+    "summary_tr": "Belge metni sadece ilan başlığı ve bağlantıyı içerir; pozisyon, adet, eğitim, bölüm, puan türü, yaş, sertifika veya başvuru şartı bulunmamaktadır.",
     "positions": []
   },
   "1952": {
@@ -14113,13 +14113,13 @@
     "text_sha256": "0911f7890b981d3716029af893a7df0d0e11f5db7d655a307b44cc7869a94bb9",
     "source_type": "local_pdf",
     "pdf_local_path": "data/documents/sbb_1881.pdf",
-    "extracted_at": "2026-12-22T21:50:08.904298+00:00",
+    "extracted_at": "2026-12-23T14:11:40.296344+00:00",
     "fetch_note": "local_pdf:354c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
-    "summary_tr": "Sivas Bilim ve Teknoloji Üniversitesi Rektörlüğü tarafından 657 Sayılı Kanun'un 4/B maddesi kapsamında sözleşmeli personel alım ilanı yayımlanmıştır. Belge metninde pozisyon, adet, eğitim, bölüm, puan türü, yaş, cinsiyet veya sertifika gibi herhangi bir alım kadro satırı yer almamaktadır.",
+    "summary_tr": "Sivas Bilim ve Teknoloji Üniversitesi Rektörlüğü tarafından 657 Sayılı Kanun'un 4/B maddesi kapsamında sözleşmeli personel alım ilanı yayımlanmıştır. Belge metninde herhangi bir kadro pozisyonu, adet, bölüm veya başvuru şartı yer almamaktadır.",
     "positions": []
   },
   "1880": {
@@ -22897,13 +22897,13 @@
     "text_sha256": "be4e2850562a14e85384283fd4e7f1412a439be67939c13118f9367ddd4663cd",
     "source_type": "db_raw_content",
     "pdf_local_path": "data/documents/sbb_2026.pdf",
-    "extracted_at": "2026-12-22T21:46:14.638446+00:00",
+    "extracted_at": "2026-12-23T14:07:57.985806+00:00",
     "fetch_note": "db_raw:272c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
-    "summary_tr": "İpekyolu Kalkınma Ajansı personel alım ilanı 20.01.2027'de Gaziantep'teki pozisyonlar için başvuru süresi 20.01.2027 18:00 ile sona ermektedir.",
+    "summary_tr": "İpekyolu Kalkınma Ajansı personel alım ilanı 20.01.2027'de yayınlanmış, son başvuru tarihi 20.01.2027 18:00 olarak belirtilmiş, iş yerleri Gaziantep'de yer almaktadır.",
     "positions": []
   },
   "2024": {
@@ -22912,7 +22912,7 @@
     "text_sha256": "81589a90a23229063b4827996815540b94526d0a46206988b99a9a9918931425",
     "source_type": "local_pdf",
     "pdf_local_path": "data/documents/sbb_2024.pdf",
-    "extracted_at": "2026-12-22T21:46:16.240154+00:00",
+    "extracted_at": "2026-12-23T14:07:59.773339+00:00",
     "fetch_note": "local_pdf:958c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "pdf_verified": false,
@@ -25770,13 +25770,13 @@
     "text_sha256": "d101384d1e376bfb65ce4c75f7b85c71a4b16a6867cdbacae1fb5cdfedd0316b",
     "source_type": "db_raw_content",
     "pdf_local_path": "data/documents/sbb_1993.pdf",
-    "extracted_at": "2026-12-22T21:47:13.098644+00:00",
+    "extracted_at": "2026-12-23T14:08:48.728736+00:00",
     "fetch_note": "db_raw:252c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
-    "summary_tr": "Belge metni sadece ilan başlığı ve bağlantıyı içerir; kadro, pozisyon, adet, eğitim, bölüm, puan, yaş veya sertifika bilgisi bulunmamaktadır.",
+    "summary_tr": "Dicle Üniversitesi Rektörlüğü'ne ait ilan metni sadece başlık ve bağlantı içermektedir; herhangi bir kadro, pozisyon, adet, şart veya puan bilgisi bulunmamaktadır.",
     "positions": []
   },
   "1997": {
@@ -27769,13 +27769,13 @@
     "text_sha256": "45457d68768097e5bc8d1dc7b758a2e7346ddaecb527cfcf64b9ce753dd5c0b2",
     "source_type": "db_raw_content",
     "pdf_local_path": null,
-    "extracted_at": "2026-12-22T21:46:00.518557+00:00",
+    "extracted_at": "2026-12-23T14:07:41.693754+00:00",
     "fetch_note": "db_raw:424c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
-    "summary_tr": "Hacettepe Üniversitesi Rektörlüğü tarafından sözleşmeli bilişim personeli alım ilanı yayınlanmıştır. Detaylı pozisyon, adet ve başvuru şartları Kariyer Kapısı portalındaki ilan sayfasında yer almaktadır.",
+    "summary_tr": "Belge metni sadece ilan başlığı, açıklaması ve Kariyer Kapısı bağlantısını içerir; pozisyon, adet, eğitim, bölüm, puan veya sertifika bilgisi bulunmamaktadır.",
     "positions": []
   },
   "2048": {
@@ -27784,13 +27784,13 @@
     "text_sha256": "0d2bc2520fdc25aee792c7322ebbf47f64259477ca48b83ecab8acc5c8c7f5d7",
     "source_type": "db_raw_content",
     "pdf_local_path": null,
-    "extracted_at": "2026-12-22T21:46:33.842930+00:00",
+    "extracted_at": "2026-12-23T14:08:13.698981+00:00",
     "fetch_note": "db_raw:369c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
-    "summary_tr": "Mardin Artuklu Üniversitesi Rektörlüğü tarafından 4B sözleşmeli personel alımı ilan edilmiştir. Belge metninde pozisyon, adet, eğitim, bölüm, puan türü, yaş, cinsiyet ve sertifika gibi detaylı alım şartları yer almamaktadır.",
+    "summary_tr": "Mardin Artuklu Üniversitesi Rektörlüğü'ne bağlı 4B sözleşmeli personel alım ilanıdır. Belge metninde pozisyon, adet, eğitim, bölüm, puan türü, yaş, sertifika gibi kadro detayları yer almamaktadır.",
     "positions": []
   },
   "2041": {
@@ -29839,13 +29839,13 @@
     "text_sha256": "3aae00630c13b5c9df43ae8f023764e0a2f567406bd653bea5f5a24c56684e83",
     "source_type": "local_pdf",
     "pdf_local_path": "data/documents/sbb_2090.pdf",
-    "extracted_at": "2026-12-22T21:41:05.709887+00:00",
+    "extracted_at": "2026-12-23T14:02:44.731798+00:00",
     "fetch_note": "local_pdf:160c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
-    "summary_tr": "Doğa ve Milli Parklar Genel Müdürlüğü tarafından 27.12.2026 tarihinde yayımlanan sözleşmeli bilişim personeli alım ilanıdır. Belge metninde pozisyon, adet, eğitim, bölüm, puan türü, yaş, cinsiyet ve sertifika gibi detaylı kadro bilgileri yer almamaktadır.",
+    "summary_tr": "Doğa ve Milli Parklar Genel Müdürlüğü tarafından 27.12.2026 tarihinde yayımlanan Sözleşmeli Bilişim Personeli Sınav İlanı'na ilişkin belge metni, sadece kurum adı, ilan başlığı ve 13100/1-1 referans numarasını içermektedir. Belge metninde herhangi bir kadro, pozisyon, adet, bölüm, puan türü veya başvuru şartı yer almamaktadır.",
     "positions": []
   },
   "2092": {
@@ -30052,13 +30052,13 @@
     "text_sha256": "a5e786f0a2af83f705f64fc9b34441a49f88579a711edb98d55bd63fd97cb422",
     "source_type": "db_raw_content",
     "pdf_local_path": null,
-    "extracted_at": "2026-12-22T21:42:10.895725+00:00",
+    "extracted_at": "2026-12-23T14:03:51.255343+00:00",
     "fetch_note": "db_raw:437c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
-    "summary_tr": "Hazine ve Maliye Bakanlığı Vergi Denetim Kurulu Başkanlığı tarafından Vergı Mufettiş Yardımcılığı giriş sınav duyurusu yapılmıştır. Belge metninde pozisyon, adet, eğitim, bölüm, KPSS türü, yaş, cinsiyet ve sertifika gibi detaylı kadro bilgileri yer almamaktadır.",
+    "summary_tr": "Hazine ve Maliye Bakanlığı Vergi Denetim Kurulu Başkanlığı tarafından Vergi Müfettiş Yardımcılığı Giriş Sınavı duyurulmuştur. Belge metninde pozisyon, adet, eğitim, bölüm, puan türü, yaş ve sertifika gibi kadro detayları yer almamaktadır.",
     "positions": []
   },
   "2088": {
@@ -30067,13 +30067,13 @@
     "text_sha256": "49a3f65ff875f4169d17385429547779dc326037f19fa9e500ee81ab1688efc1",
     "source_type": "db_raw_content",
     "pdf_local_path": null,
-    "extracted_at": "2026-12-22T21:42:35.894016+00:00",
+    "extracted_at": "2026-12-23T14:04:08.828263+00:00",
     "fetch_note": "db_raw:423c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
-    "summary_tr": "Sağlık Bakanlığı Sağlık Bilgi Sistemleri Genel Müdürlüğü'ne bağlı sözleşmeli bilgi işlem personeli alım ilanıdır. Belge metninde pozisyon, adet, eğitim, bölüm, puan türü, yaş, cinsiyet ve sertifika gibi detaylı kadro satırları yer almamaktadır.",
+    "summary_tr": "Sağlık Bakanlığı Sağlık Bilgi Sistemleri Genel Müdürlüğü'ne bağlı sözleşmeli bilgi işlem personeli alım ilanıdır. Belge metninde pozisyon, adet, eğitim, bölüm, puan türü, yaş, sertifika ve başvuru şartları gibi detaylı kadro bilgileri yer almamaktadır.",
     "positions": []
   },
   "2087": {
@@ -30082,13 +30082,13 @@
     "text_sha256": "68d0a4ecd4617312e5d61b9c5e218935e8a159d907f9bbd4c26ebaf520687288",
     "source_type": "db_raw_content",
     "pdf_local_path": null,
-    "extracted_at": "2026-12-22T21:42:41.005411+00:00",
+    "extracted_at": "2026-12-23T14:04:22.752323+00:00",
     "fetch_note": "db_raw:437c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
-    "summary_tr": "Tarım ve Orman Bakanlığı Doğa Koruma ve Millî Parklar Genel Müdürlüğü tarafından sözleşmeli bilgi işlem personeli alım ilanı yayınlanmıştır. Detaylı kadro ve şart bilgileri Kariyer Kapısı portalında yer almaktadır.",
+    "summary_tr": "Tarım ve Orman Bakanlığı Doğa Koruma ve Millî Parklar Genel Müdürlüğü tarafından sözleşmeli bilgi işlem personeli alım ilanı yayınlanmıştır. Detaylı pozisyon, adet ve başvuru şartları belge metninde yer almamaktadır.",
     "positions": []
   },
   "2086": {
@@ -30097,13 +30097,13 @@
     "text_sha256": "6d4f4e93cf93c535840b24deab3868731ab4ab625ef2de77c038e9e02248bce6",
     "source_type": "db_raw_content",
     "pdf_local_path": null,
-    "extracted_at": "2026-12-22T21:43:17.533045+00:00",
+    "extracted_at": "2026-12-23T14:04:57.139211+00:00",
     "fetch_note": "db_raw:446c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
-    "summary_tr": "Sağlık Bakanlığı Türkiye Hudut ve Sahiller Sağlık Genel Müdürlüğü 2026/2 ÖSYM Merkezi Yerleştirme Duyurusu ile ilgili belge metni sadece ilan başlığı, kurum, açıklama, kategori ve bağlantı bilgilerini içermektedir. Belge metninde herhangi bir kadro, pozisyon, adet, bölüm, puan türü veya başvuru şartı bulunmamaktadır.",
+    "summary_tr": "Sağlık Bakanlığı Türkiye Hudut ve Sahiller Sağlık Genel Müdürlüğü 2026/2 ÖSYM Merkezi Yerleştirme Duyurusu, B Grubu Memur kategorisinde bir ilan başlığı içermektedir. Belge metninde herhangi bir kadro pozisyon, adet, bölüm, puan türü veya başvuru şartı bulunmamaktadır.",
     "positions": []
   },
   "2085": {
@@ -30112,13 +30112,13 @@
     "text_sha256": "3a66cb01877368bc95c7c09fef163c2006df2aeb4ea368f96d5d3f77304fd311",
     "source_type": "db_raw_content",
     "pdf_local_path": null,
-    "extracted_at": "2026-12-22T21:43:40.564352+00:00",
+    "extracted_at": "2026-12-23T14:05:14.161593+00:00",
     "fetch_note": "db_raw:445c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
-    "summary_tr": "Belge metni sadece ilan başlığı, açıklaması ve Kariyer Kapısı bağlantısını içerir; pozisyon, adet, şart veya kadro tablosu bulunmamaktadır.",
+    "summary_tr": "Belge metni sadece ilan başlığı, açıklaması, resmi bağlantı ve portalı içermektedir; pozisyon, adet, eğitim, bölüm, puan türü veya başvuru şartları gibi herhangi bir kadro satırı bulunmamaktadır.",
     "positions": []
   },
   "2084": {
@@ -30127,13 +30127,13 @@
     "text_sha256": "83dd88876b2bbf309465df01f4f1a2e5e75c49965bd4914593257bc425f6748d",
     "source_type": "db_raw_content",
     "pdf_local_path": null,
-    "extracted_at": "2026-12-22T21:43:46.088560+00:00",
+    "extracted_at": "2026-12-23T14:05:27.194140+00:00",
     "fetch_note": "db_raw:457c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
-    "summary_tr": "Belge metni sadece ilan başlığı, açıklaması ve bağlantı bilgilerini içerir; herhangi bir kadro, pozisyon, adet, bölüm, puan veya başvuru şartı bulunmamaktadır.",
+    "summary_tr": "Ağrı İbrahim Çeçen Üniversitesi Rektörlüğü ÖSYM Merkezi Yerleştirme Duyurusu ile ilgili belge metninde herhangi bir kadro, pozisyon, adet, bölüm, puan türü veya başvuru şartı bulunmamaktadır.",
     "positions": []
   },
   "2083": {
@@ -30142,13 +30142,13 @@
     "text_sha256": "dbde52be272541333ac62fabb812a16c05de6e6ee87e24979fa31a61331070b6",
     "source_type": "db_raw_content",
     "pdf_local_path": null,
-    "extracted_at": "2026-12-22T21:44:22.728911+00:00",
+    "extracted_at": "2026-12-23T14:06:02.088980+00:00",
     "fetch_note": "db_raw:435c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
-    "summary_tr": "Belge metni sadece ilan başlığı, açıklaması ve Kariyer Kapısı bağlantısını içerir; pozisyon, adet, eğitim, bölüm, puan türü veya şart bilgisi bulunmamaktadır.",
+    "summary_tr": "Devlet Hava Meydanları İşletmesi Genel Müdürlüğü'ne ait ÖSYM Merkezi Yerleştirme Duyurusu (KPSS-2026/2) metni, ilan detayları ve pozisyon satırlarını içermemektedir.",
     "positions": []
   },
   "2082": {
@@ -30157,13 +30157,13 @@
     "text_sha256": "6eb0bb35f970ab94fb43da5ce583121214a240b7fc3a65539c58f4a844098ac3",
     "source_type": "db_raw_content",
     "pdf_local_path": null,
-    "extracted_at": "2026-12-22T21:44:46.023517+00:00",
+    "extracted_at": "2026-12-23T14:06:21.515136+00:00",
     "fetch_note": "db_raw:418c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
-    "summary_tr": "Belge metni sadece ilan başlığı, açıklaması ve Kariyer Kapısı bağlantısını içerir; pozisyon, adet, şart veya kadro tablosu bulunmamaktadır.",
+    "summary_tr": "Gümüşhane Üniversitesi Rektörlüğü tarafından ÖSYM Merkezi Yerleştirme ile sözleşmeli personel alımı duyurulmuştur. Belge metninde pozisyon, adet, eğitim, bölüm, puan türü, yaş, sertifika gibi kadro detayları yer almamaktadır.",
     "positions": []
   },
   "2078": {
@@ -30215,13 +30215,13 @@
     "text_sha256": "de4c11f05d632a17534b099d05ad5350143aa322a1b6ded87c34b3790187d285",
     "source_type": "db_raw_content",
     "pdf_local_path": null,
-    "extracted_at": "2026-12-22T21:44:51.527273+00:00",
+    "extracted_at": "2026-12-23T14:06:32.783439+00:00",
     "fetch_note": "db_raw:357c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
-    "summary_tr": "Belge metni yalnızca ilan başlığı, açıklaması ve Kariyer Kapısı bağlantısını içerir; pozisyon, adet, şart veya puan bilgisi bulunmamaktadır.",
+    "summary_tr": "Belge metni sadece ilan başlığı, açıklaması ve Kariyer Kapısı bağlantısını içerir; pozisyon, adet, eğitim, bölüm, puan türü veya başvuru şartı gibi herhangi bir kadro satırı bulunmamaktadır.",
     "positions": []
   },
   "2077": {
@@ -30653,13 +30653,13 @@
     "text_sha256": "ce877f4c82f24b7bd337bb08086bd264e64b20dc31c78b5fa205d6b472b365c0",
     "source_type": "db_raw_content",
     "pdf_local_path": null,
-    "extracted_at": "2026-12-22T21:45:28.438910+00:00",
+    "extracted_at": "2026-12-23T14:07:08.837004+00:00",
     "fetch_note": "db_raw:428c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
-    "summary_tr": "TÜİK Başkanlığı ÖSYM Merkezi Yerleştirme duyurusu; belge metninde pozisyon, adet, şart veya tablo içeriği bulunmamaktadır.",
+    "summary_tr": "Belge metni sadece ilan başlığı, açıklaması, kategori, resmi bağlantı ve portal bilgilerini içerir; herhangi bir kadro, pozisyon, adet, eğitim seviyesi, bölüm, KPSS puanı veya başvuru şartı bulunmamaktadır.",
     "positions": []
   },
   "2068": {
@@ -31196,13 +31196,13 @@
     "text_sha256": "91b6291acd228edf660bc3ec2239f33d4222834fb759409e3e703d90dddd63b1",
     "source_type": "db_raw_content",
     "pdf_local_path": null,
-    "extracted_at": "2026-12-22T21:41:36.185641+00:00",
+    "extracted_at": "2026-12-23T14:03:17.686090+00:00",
     "fetch_note": "db_raw:351c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
-    "summary_tr": "Belge metni yalnızca ilan başlığı, açıklaması ve bağlantı bilgilerini içerir; herhangi bir kadro, pozisyon, adet, bölüm, puan türü veya başvuru şartı bulunmamaktadır.",
+    "summary_tr": "Bingöl Üniversitesi Rektörlüğü ÖSYM Merkezi Yerleştirme duyurusu; belge metninde pozisyon, adet, şart veya tablo bilgisi bulunmamaktadır.",
     "positions": []
   },
   "2095": {
@@ -31211,13 +31211,13 @@
     "text_sha256": "0e6b7ede3e1bc4fe06d3760e0b33ee8976a733443577ac890251f8d7e228ae0c",
     "source_type": "db_raw_content",
     "pdf_local_path": null,
-    "extracted_at": "2026-12-22T21:41:30.116825+00:00",
+    "extracted_at": "2026-12-23T14:03:01.276960+00:00",
     "fetch_note": "db_raw:368c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
-    "summary_tr": "İnönü Üniversitesi Rektörlüğü ÖSYM Merkezi Yerleştirme duyurusu için belge metninde pozisyon, kadro veya şart bilgisi bulunmamaktadır.",
+    "summary_tr": "İnönü Üniversitesi Rektörlüğü ÖSYM Merkezi Yerleştirme duyurusu için belge metni boş, pozisyon bulunamadı.",
     "positions": []
   },
   "2096": {
@@ -31226,13 +31226,13 @@
     "text_sha256": "0310a0c1ce812faa9693077180d7b025408f6da435e7bff73f4f1d1ebfb0d7d1",
     "source_type": "db_raw_content",
     "pdf_local_path": null,
-    "extracted_at": "2026-12-22T21:41:03.220935+00:00",
+    "extracted_at": "2026-12-23T14:02:41.123879+00:00",
     "fetch_note": "db_raw:481c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
-    "summary_tr": "Elektrik Üretim Anonim Şirketi Genel Müdürlüğü tarafından sözleşmeli personel alımı ilan edilmiştir. Belge metninde pozisyon, adet, eğitim, bölüm, KPSS türü, yaş ve sertifika gibi detaylı alım şartları yer almamaktadır.",
+    "summary_tr": "Elektrik Üretim Anonim Şirketi Genel Müdürlüğü tarafından sözleşmeli personel alımı ilan edilmiştir. Detaylı pozisyon, kadro ve şart bilgileri Kariyer Kapısı portalında yer almaktadır.",
     "positions": []
   },
   "2119": {
@@ -31292,13 +31292,13 @@
     "text_sha256": "20fa613cc10090ad8d7db8153bdc53b45894fb186b5dee42b308fa72d8a882be",
     "source_type": "db_raw_content",
     "pdf_local_path": null,
-    "extracted_at": "2026-12-22T21:39:24.307677+00:00",
+    "extracted_at": "2026-12-23T14:01:06.587081+00:00",
     "fetch_note": "db_raw:369c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
-    "summary_tr": "İpekyolu Kalkınma Ajansı personel alım ilanı metinde pozisyon, adet, eğitim, bölüm, puan türü, yaş, sertifika ve başvuru şartları bulunmamaktadır.",
+    "summary_tr": "İPEKYOLU KALKINMA AJANSI (İKA) personel alım ilanı Kariyer Kapısı üzerinden duyurulmuştur. Belge metninde pozisyon, adet, eğitim, bölüm, KPSS türü, yaş, cinsiyet ve sertifika gibi kadro detayları yer almamaktadır.",
     "positions": []
   },
   "2117": {
@@ -31307,13 +31307,13 @@
     "text_sha256": "6c1a8951a2469033ead71a2110449e4fcf9bf8b2eb3eff2a09ecf6277f048e64",
     "source_type": "db_raw_content",
     "pdf_local_path": null,
-    "extracted_at": "2026-12-22T21:39:57.479270+00:00",
+    "extracted_at": "2026-12-23T14:01:34.836392+00:00",
     "fetch_note": "db_raw:405c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
-    "summary_tr": "Hazine ve Maliye Bakanlığı'na Hazine ve Maliye Müfettiş Yardımcılığı giriş sınavı için 2027 yılında ilan yapılmıştır. Belge metninde pozisyon, adet, eğitim, bölüm, puan türü, yaş ve sertifika gibi detaylı kadro bilgileri yer almamaktadır.",
+    "summary_tr": "Hazine ve Maliye Bakanlığı'na 2027 yılında Hazine ve Maliye Müfettiş Yardımcılığı giriş sınavı ile personel alınacaktır.",
     "positions": []
   },
   "2114": {
@@ -31410,7 +31410,7 @@
     "text_sha256": "e09d44e809090695705b031ba1ac0ff318f2f7640295086591394008e1f0316d",
     "source_type": "db_raw_content",
     "pdf_local_path": null,
-    "extracted_at": "2026-12-22T21:40:25.575719+00:00",
+    "extracted_at": "2026-12-23T14:01:55.804741+00:00",
     "fetch_note": "db_raw:400c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "pdf_verified": false,
@@ -31979,13 +31979,13 @@
     "text_sha256": "6c212f5a40ee3cb497918ad6870ad5810e6bf44b9e293d250affeb52b860a459",
     "source_type": "db_raw_content",
     "pdf_local_path": null,
-    "extracted_at": "2026-12-22T21:40:30.949018+00:00",
+    "extracted_at": "2026-12-23T14:02:12.123279+00:00",
     "fetch_note": "db_raw:466c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
-    "summary_tr": "Nevşehir Hacı Bektaş Veli Üniversitesi Rektörlüğü tarafından ÖSYM Merkezi Yerleştirme ile sözleşmeli personel alımı duyurulmuştur. Belge metninde pozisyon, adet, eğitim, bölüm, puan türü, yaş, cinsiyet ve sertifika gibi detaylı kadro satırları yer almamaktadır.",
+    "summary_tr": "Belge metni sadece ilan başlığı, açıklaması ve Kariyer Kapısı bağlantısını içerir; pozisyon, adet, şart veya puan bilgisi bulunmamaktadır.",
     "positions": []
   },
   "2100": {
@@ -32762,14 +32762,14 @@
     "job_id": 2121,
     "text_sha256": "8812477c55e10cb671bd3894416f11d68a209087489c595605174e43ccea9543",
     "source_type": "db_raw_content",
-    "pdf_local_path": "data/documents/sbb_2121.pdf",
-    "extracted_at": "2026-12-22T21:38:17.740439+00:00",
+    "pdf_local_path": null,
+    "extracted_at": "2026-12-23T13:59:55.021258+00:00",
     "fetch_note": "db_raw:278c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
-    "pdf_verified": false,
+    "pdf_verified": true,
     "is_academic_doc": false,
-    "is_non_recruitment_doc": false,
-    "summary_tr": "Belge metni sadece ilan başlığı ve kurum bilgisini içerir; pozisyon, adet, şart veya tablo verisi bulunmamaktadır.",
+    "is_non_recruitment_doc": true,
+    "summary_tr": "Belge metni sadece ilan başlığı, kurum, yayın tarihi ve bağlantı bilgilerini içerir; herhangi bir alım kadrosu, pozisyon veya şart bulunmamaktadır.",
     "positions": []
   },
   "2220": {
@@ -33484,13 +33484,13 @@
     "text_sha256": "59df72d5669e62c4d3f56aa854b1a4e38fedc38b2b5f2b4aef1a02906c2baaf0",
     "source_type": "db_raw_content",
     "pdf_local_path": null,
-    "extracted_at": "2026-12-22T21:36:08.298214+00:00",
+    "extracted_at": "2026-12-23T13:58:03.622937+00:00",
     "fetch_note": "db_raw:288c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
-    "summary_tr": "Çevre, Şehircilik ve İklim Değişikliği Bakanlığı'na ait Coğrafi Bilgi Sistemi Uzman Yardımcısı pozisyonunun sözlü sınav ilan duyurusu.",
+    "summary_tr": "Çevre, Şehircilik ve İklim Değişikliği Bakanlığı Coğrafi Bilgi Sistemi Uzman Yardımcısı pozisyonu için sözlü sınav ilanı duyurulmuştur.",
     "positions": []
   },
   "2217": {
@@ -33499,13 +33499,13 @@
     "text_sha256": "5df035d46785cbfb5c3c5864c41ea28db759217f45c4ccfa050db3dc409e8598",
     "source_type": "db_raw_content",
     "pdf_local_path": null,
-    "extracted_at": "2026-12-22T21:36:25.326231+00:00",
+    "extracted_at": "2026-12-23T13:58:20.646916+00:00",
     "fetch_note": "db_raw:238c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
-    "summary_tr": "Belge metni sadece kurum, ilan başlığı, bağlantı ve kategori bilgilerini içerir; pozisyon, adet, şart veya kadro tablosu bulunmamaktadır.",
+    "summary_tr": "Belge metni sadece ilan başlığı, kurum, duyuru, bağlantı ve kategori bilgilerini içerir; pozisyon, adet, şart veya kadro tablosu bulunmamaktadır.",
     "positions": []
   },
   "2215": {
@@ -36721,13 +36721,13 @@
     "text_sha256": "c91572d2b28aca8d6e32e2ff12805c925ba5d9f776c73c2dd2bd4ddcef871e74",
     "source_type": "local_pdf",
     "pdf_local_path": "data/documents/sbb_2156.pdf",
-    "extracted_at": "2026-12-22T21:36:53.083184+00:00",
+    "extracted_at": "2026-12-23T13:58:22.593673+00:00",
     "fetch_note": "local_pdf:595c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
-    "summary_tr": "Munzur Üniversitesi tarafından 657 Sayılı Kanun'un 4-B maddesi uyarınca 10 sözleşmeli personel alım ilanı yayınlanmıştır. Belge metninde pozisyon, adet, eğitim, bölüm, puan türü, yaş ve sertifika gibi detaylı alım şartları yer almamaktadır.",
+    "summary_tr": "Munzur Üniversitesi'ne ait 657/4-B Sözleşmeli Personel Alım İlanı belgesinde pozisyon, adet, şart veya kadro tablosu bulunmamaktadır.",
     "positions": []
   },
   "2155": {
@@ -36931,7 +36931,7 @@
     "text_sha256": "2177b548ffcdc15e3df355938b6530b475668ea09410606d95fd83f51327c9f0",
     "source_type": "local_pdf",
     "pdf_local_path": "data/documents/sbb_2150.pdf",
-    "extracted_at": "2026-12-22T21:36:55.113934+00:00",
+    "extracted_at": "2026-12-23T13:58:24.131627+00:00",
     "fetch_note": "local_pdf:337c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "pdf_verified": false,
@@ -38581,13 +38581,13 @@
     "text_sha256": "95f0c712a062116c87811f4dc66f7a869d6fbf957bc633b0e32c03f4334b38eb",
     "source_type": "local_pdf",
     "pdf_local_path": "data/documents/sbb_2131.pdf",
-    "extracted_at": "2026-12-22T21:38:11.949171+00:00",
+    "extracted_at": "2026-12-23T13:59:29.216326+00:00",
     "fetch_note": "local_pdf:1252c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
-    "summary_tr": "Ege Üniversitesi'ne 273 sözleşmeli personel alım ilanı yapılmıştır. 657 DMK 4/B kapsamında ÖSYM KPSS-2026/2 puanı ile merkezi yerleştirme yapılacak, tercihler 17-24 Aralık 2026 arasında yapılacaktır.",
+    "summary_tr": "Ege Üniversitesi'ne 273 sözleşmeli personel alım ilanı yapılmıştır. 657 DMK 4/B kapsamında ÖSYM KPSS-2026/2 merkezi yerleştirme ile 17-24 Aralık 2026 tarihleri arasında tercih yapılacaktır.",
     "positions": []
   },
   "2132": {
@@ -38735,13 +38735,13 @@
     "text_sha256": "c71811bd73a0a8ca3d18e0529db8d317e0560574dc6be22b18c9c0b0a50eaa51",
     "source_type": "local_pdf",
     "pdf_local_path": "data/documents/sbb_2130.pdf",
-    "extracted_at": "2026-12-22T21:38:14.164340+00:00",
+    "extracted_at": "2026-12-23T13:59:32.800283+00:00",
     "fetch_note": "local_pdf:915c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
-    "summary_tr": "Ankara Yıldırım Beyazıt Üniversitesi, 657 DMK 4/B kapsamında sözleşmeli psikolog, büro personeli, sağlık teknikeri, teknisyen ve destek personeli pozisyonlarına 15 adet personel alım yapacak. Yerleştirme KPSS puan sıralamasıyla yapılacak ve tercihler 17-24 Aralık 2026 arasında ÖSYM üzerinden yapılacaktır.",
+    "summary_tr": "Ankara Yıldırım Beyazıt Üniversitesi, 657 DMK 4/B kapsamında 15 sözleşmeli personel alım ilanını yayımladı. KPSS puan sıralamasıyla doğrudan yerleştirme yapılacak, tercihler 17-24 Aralık 2026 arasında ÖSYM üzerinden yapılacaktır.",
     "positions": []
   },
   "2128": {
@@ -39917,13 +39917,13 @@
     "text_sha256": "b5ffce2bd61e13e952e38db576d307bfe08a6629144669b065f9375996399287",
     "source_type": "db_raw_content",
     "pdf_local_path": null,
-    "extracted_at": "2026-12-22T21:35:46.385327+00:00",
+    "extracted_at": "2026-12-23T13:57:01.146669+00:00",
     "fetch_note": "db_raw:353c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
-    "summary_tr": "Trabzon Üniversitesi Rektörlüğü tarafından 2026/2 tarihli sözleşmeli personel alım ilanı yayınlanmıştır. Belge metninde pozisyon, adet, eğitim, bölüm, puan türü, yaş, cinsiyet ve sertifika gibi detaylı kadro bilgileri yer almamaktadır.",
+    "summary_tr": "Trabzon Üniversitesi Rektörlüğü tarafından 2026/2 tarihli sözleşmeli personel alım ilanı yayınlanmıştır. Belge metninde pozisyon, adet, eğitim, bölüm, puan türü, yaş, cinsiyet ve sertifika gibi detaylı kadro satırları yer almamaktadır.",
     "positions": []
   },
   "2256": {
@@ -39932,13 +39932,13 @@
     "text_sha256": "9eb90df3d3733a7b1fcdd8227017be7672c59e315b3519e31a258b2f8e0dce2b",
     "source_type": "db_raw_content",
     "pdf_local_path": null,
-    "extracted_at": "2026-12-22T21:34:39.216634+00:00",
+    "extracted_at": "2026-12-23T13:56:36.855633+00:00",
     "fetch_note": "db_raw:439c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
-    "summary_tr": "Devlet Tiyatroları Genel Müdürlüğü 4/B Sözleşmeli Personel Alımı ilanı için belge metninde pozisyon, adet, eğitim, bölüm, KPSS türü, yaş ve sertifika gibi detaylı kadro bilgileri yer almamaktadır.",
+    "summary_tr": "Devlet Tiyatroları Genel Müdürlüğü 4/B Sözleşmeli Personel Alımı İlanı ile ilgili sadece ilan başlığı, kurum, açıklama, kategori, bağlantı ve portal bilgileri mevcuttur. Belge metninde herhangi bir kadro, pozisyon, adet, eğitim düzeyi, bölüm, KPSS puanı, yaş sınırı veya sertifika şartı yer almamaktadır.",
     "positions": []
   },
   "2257": {
@@ -39980,13 +39980,13 @@
     "text_sha256": "6734d75cb5040b41cd4fcd8adc865b94ccb9cd2887bbcfbf56198629fb16877c",
     "source_type": "db_raw_content",
     "pdf_local_path": null,
-    "extracted_at": "2026-12-22T21:35:44.966608+00:00",
+    "extracted_at": "2026-12-23T13:57:01.819393+00:00",
     "fetch_note": "db_raw:350c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
-    "summary_tr": "Devlet Arşivleri Başkanlığı 4/B Sözleşmeli Personel Alım İlanı-2'de kadro, pozisyon, adet, eğitim, bölüm, puan türü, yaş, sertifika ve başvuru şartları gibi herhangi bir detay bulunmamaktadır.",
+    "summary_tr": "Devlet Arşivleri Başkanlığı 4/B Sözleşmeli Personel Alım İlanı-2'de pozisyon, adet, eğitim, bölüm, puan türü, yaş ve sertifika gibi detaylar bulunmamaktadır.",
     "positions": []
   },
   "2253": {
@@ -39995,13 +39995,13 @@
     "text_sha256": "226dd6311541cddd8719ee00c0a163a711636eab764a80746ec3aecc410fac97",
     "source_type": "db_raw_content",
     "pdf_local_path": null,
-    "extracted_at": "2026-12-22T21:35:44.474977+00:00",
+    "extracted_at": "2026-12-23T13:57:42.201512+00:00",
     "fetch_note": "db_raw:419c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
-    "summary_tr": "TCDD Genel Müdürlüğü tarafından 77 sürekli işçi alımı ilanı Kariyer Kapısı üzerinden yayımlanmıştır.",
+    "summary_tr": "TCDD Genel Müdürlüğü tarafından 77 Sürekli İşçi alımı ilan edilmiştir. İlan Kariyer Kapısı üzerinden yayınlanmıştır.",
     "positions": []
   },
   "2252": {
@@ -40010,13 +40010,13 @@
     "text_sha256": "8b400c7fe345105268459b2c4daec31dfd026d80388b77900d9be5c441efbaef",
     "source_type": "db_raw_content",
     "pdf_local_path": null,
-    "extracted_at": "2026-12-22T21:36:50.251142+00:00",
+    "extracted_at": "2026-12-23T13:58:06.238959+00:00",
     "fetch_note": "db_raw:391c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
-    "summary_tr": "Belge metninde TEİAŞ ÖSYM Merkezi Yerleştirme ilanına ait herhangi bir kadro, pozisyon, adet, bölüm, puan türü veya şart bilgisi yer almamaktadır.",
+    "summary_tr": "TEİAŞ Genel Müdürlüğü, ÖSYM Merkezi Yerleştirme kapsamında Kariyer Kapısı üzerinden ilan yayınlamıştır. Belge metninde pozisyon, adet, eğitim, bölüm, puan türü, yaş, cinsiyet ve sertifika gibi kadro detayları yer almamaktadır.",
     "positions": []
   },
   "2250": {
@@ -40756,13 +40756,13 @@
     "text_sha256": "63b9482423d9e9b0a74097ee6ad7314cf3474bba14516b15486e13133e4fec53",
     "source_type": "local_pdf",
     "pdf_local_path": "data/documents/sbb_2232.pdf",
-    "extracted_at": "2026-12-22T21:35:48.653302+00:00",
+    "extracted_at": "2026-12-23T13:57:44.495252+00:00",
     "fetch_note": "local_pdf:258c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
-    "summary_tr": "Trabzon Üniversitesi Rektörlüğü tarafından 4/B Sözleşmeli Personel Alım İlanı yayımlandı. Belge metninde pozisyon, adet, şart veya kadro tablosu bulunmamaktadır.",
+    "summary_tr": "Trabzon Üniversitesi Rektörlüğü tarafından 4/B Sözleşmeli Personel Alım İlanı yayımlanmıştır. Belge metninde pozisyon, adet, şart veya kadro tablosu bulunmamaktadır.",
     "positions": []
   },
   "2231": {
@@ -42101,13 +42101,13 @@
     "text_sha256": "1cdce930136ebcf3e139410a2c3a9205ceff89f0563c2658528174f52a6575f4",
     "source_type": "local_pdf",
     "pdf_local_path": "data/documents/sbb_2222.pdf",
-    "extracted_at": "2026-12-22T21:35:51.006068+00:00",
+    "extracted_at": "2026-12-23T13:57:46.633861+00:00",
     "fetch_note": "local_pdf:128c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
-    "summary_tr": "Cumhurbaşkanlığı Devlet Arşivleri Başkanlığı'na bağlı 4/B Sözleşmeli Personel Alım İlanı (12986/1-1) belgesinde pozisyon, adet, şartlar veya kadro tablosu bulunmamaktadır.",
+    "summary_tr": "Cumhurbaşkanlığı Devlet Arşivleri Başkanlığı'na bağlı 4/B Sözleşmeli Personel Alım İlanı (12986/1-1) belgesinde pozisyon, adet, şartlar ve başvuru detayları yer almamaktadır.",
     "positions": []
   },
   "2258": {
@@ -42116,7 +42116,7 @@
     "text_sha256": "da0e246de18b03b82815d6cfa3aae0a0f503a0706cd26cd4795ddf22d79aa841",
     "source_type": "db_raw_content",
     "pdf_local_path": null,
-    "extracted_at": "2026-12-22T21:34:38.332870+00:00",
+    "extracted_at": "2026-12-23T13:55:56.153331+00:00",
     "fetch_note": "db_raw:332c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "pdf_verified": false,
@@ -42636,7 +42636,7 @@
     "text_sha256": "4beda046e20569b9afc210427621862f098032a20c108e7d57be59e222d25963",
     "source_type": "db_raw_content",
     "pdf_local_path": null,
-    "extracted_at": "2026-12-22T21:44:55.234842+00:00",
+    "extracted_at": "2026-12-23T14:06:35.410228+00:00",
     "fetch_note": "db_raw:323c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "pdf_verified": false,
@@ -42880,13 +42880,13 @@
     "text_sha256": "c5dfd0dc8429a4dd61162d243dcf2ccf769e5106e049d0ac6c36c87ff639f87e",
     "source_type": "db_raw_content",
     "pdf_local_path": null,
-    "extracted_at": "2026-12-22T21:34:39.604968+00:00",
+    "extracted_at": "2026-12-23T13:55:56.935182+00:00",
     "fetch_note": "db_raw:563c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
-    "summary_tr": "TCDD Taşımacılık A.Ş. Genel Müdürlüğü tarafından KPSS 2026/2 Merkezi Yerleştirme ile sözleşmeli personel alımı ilan edilmiştir. Detaylı pozisyon, adet, eğitim, bölüm, puan türü ve sertifika bilgileri ilan metni içinde yer almamaktadır.",
+    "summary_tr": "TCDD Taşımacılık A.Ş. Genel Müdürlüğü tarafından KPSS 2026/2 Merkezi Yerleştirme ile sözleşmeli personel alımı duyurulmuştur. Belge metninde pozisyon, adet, eğitim, bölüm, puan türü, yaş, cinsiyet ve sertifika gibi kadro detayları yer almamaktadır.",
     "positions": []
   },
   "2263": {
@@ -43780,5 +43780,200 @@
         ]
       }
     ]
+  },
+  "2284": {
+    "version": "4.0",
+    "job_id": 2284,
+    "text_sha256": "36be2b229d1b7a6cdd480ab5744103c903e89650a5d9552482e243096fee1a53",
+    "source_type": "ilan_gov_tr_api",
+    "pdf_local_path": null,
+    "extracted_at": "2026-12-23T13:54:37.531807+00:00",
+    "fetch_note": "igt_api:7990c",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "pdf_verified": true,
+    "is_academic_doc": false,
+    "is_non_recruitment_doc": false,
+    "summary_tr": "Balıkesir Üniversitesi Hastanesi için 2 adet Koruma ve Güvenlik Görevlisi sözleşmeli personel alınacaktır. Başvurular 23.12.2026 - 06.01.2027 tarihleri arasında Kariyer Kapısı üzerinden yapılacak ve 2026 KPSS/P93 puan sıralaması esas alınacaktır.",
+    "positions": [
+      {
+        "sira": 1,
+        "unvan": "Koruma ve Güvenlik Görevlisi",
+        "adet": 2,
+        "education_level": "onlisans",
+        "accepts_any_department": true,
+        "departments": [],
+        "osym_codes": [
+          "3001"
+        ],
+        "score_type": "P93",
+        "min_kpss": 60,
+        "cert_codes": [
+          "6218"
+        ],
+        "cert_notes": [
+          "Silahlı/silahsız özel güvenlik görevlisi kimlik kartına sahip olmak",
+          "5188 sayılı Kanun'un 10. maddesindeki şartları taşımak"
+        ],
+        "yds_min_score": null,
+        "max_age": null,
+        "gender": "erkek",
+        "special_notes": [
+          "01.01.1992-01.01.2002 tarihleri arasında doğmuş olmak",
+          "24 saat esasına göre çalışma, vardiyalı ve iç/dış mekânda çalışmaya engel durumu olmamak",
+          "Gece dahil görev yapma şartını kabul etmek",
+          "Nöbet usulü çalışmaya engel durumu bulunmamak",
+          "Sözlü ve/veya sözlü sınav yapılmaksızın KPSS puan sıralaması esas alınacak",
+          "İlan edilen pozisyonun dört katı kadar yedek belirlenecektir",
+          "7315 Sayılı Güvenlik Soruşturması ve Arşiv Araştırması Kanunu uyarınca arşiv araştırması yapılacaktır"
+        ]
+      }
+    ]
+  },
+  "2279": {
+    "version": "4.0",
+    "job_id": 2279,
+    "text_sha256": "42d51da9648d1db8bd1cb3be46643ccd41b923e1a915f631939b785feffb2eb9",
+    "source_type": "resmi_gazete_pdf",
+    "pdf_local_path": "data/documents/sbb_2279.pdf",
+    "extracted_at": "2026-12-23T13:54:41.911668+00:00",
+    "fetch_note": "resmi_gazete_pdf:260c",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "pdf_verified": true,
+    "is_academic_doc": false,
+    "is_non_recruitment_doc": true,
+    "summary_tr": "Bu belge bir alım ilanı değildir; Ankara Büyükşehir Belediye Başkanlığı BELKA A.Ş. Genel Müdürlüğü'ne ilişkin ihalelere katılmakta yasağı koyan bir karardır.",
+    "positions": []
+  },
+  "2280": {
+    "version": "4.0",
+    "job_id": 2280,
+    "text_sha256": "d0a7a616e8e515961cb61059a81423b021a2ca11ae762083913e560970bde1d4",
+    "source_type": "resmi_gazete_pdf",
+    "pdf_local_path": "data/documents/sbb_2280.pdf",
+    "extracted_at": "2026-12-23T13:54:48.065040+00:00",
+    "fetch_note": "resmi_gazete_pdf:8220c",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "pdf_verified": true,
+    "is_academic_doc": false,
+    "is_non_recruitment_doc": false,
+    "summary_tr": "Balıkesir Üniversitesi Hastanesi'nde 2 adet Koruma ve Güvenlik Görevlisi alınacaktır. Ön lisans mezunları için KPSS/P93 puan türünden en az 60 puan, silahlı/silahsız özel güvenlik görevlisi kimlik kartı ve erkek cinsiyet şartı aranmaktadır.",
+    "positions": [
+      {
+        "sira": 1,
+        "unvan": "Koruma ve Güvenlik Görevlisi",
+        "adet": 2,
+        "education_level": "onlisans",
+        "accepts_any_department": true,
+        "departments": [],
+        "osym_codes": [
+          "3001"
+        ],
+        "score_type": "P93",
+        "min_kpss": 60,
+        "cert_codes": [
+          "6218"
+        ],
+        "cert_notes": [
+          "Son başvuru tarihi itibarıyla geçerlilik süresi dolmamış silahlı/silahsız özel güvenlik görevlisi kimlik kartına sahip olmak",
+          "5188 sayılı Özel Güvenlik Hizmetlerine Dair Kanunun 10. maddesinde yer alan şartları taşımak"
+        ],
+        "yds_min_score": null,
+        "max_age": null,
+        "gender": "erkek",
+        "special_notes": [
+          "01.01.1992-01.01.2002 tarihleri arasında doğmuş olmak",
+          "24 saat esasına göre çalıştırılacak, vardiyalı ve iç/dış mekânda çalışmasına engel durumu olmamak",
+          "Gece dahil görev yapma şartını kabul etmek",
+          "657 Sayılı Devlet Memurları Kanununun 48. maddesinin (A) bendinde belirtilen şartları taşımak",
+          "Herhangi bir Sosyal Güvenlik Kurumundan emeklilik veya yaşlılık aylığı almıyor olmak",
+          "Hizmet sözleşmesi esaslarına aykırı hareket etmesi nedeniyle sözleşmenin feshedilmesi veya tek taraflı feshetmesi halinde 1 yıl geçmedikçe kurumların sözleşmeli personel pozisyonlarında istihdam edilememek",
+          "Herhangi bir Yükseköğretim kurumunda örgün eğitime devam etmiyor (Öğrenci) olmamak",
+          "Üniversite Hastanesi'nde çalışacak olup çalışma şartlarını kabul etmek",
+          "7315 Sayılı Güvenlik Soruşturması ve Arşiv Araştırması Kanununun 3.maddesi uyarınca arşiv araştırması yapılacak",
+          "Türkiye Cumhuriyeti vatandaşı olmak"
+        ]
+      }
+    ]
+  },
+  "2278": {
+    "version": "4.0",
+    "job_id": 2278,
+    "text_sha256": "6ae85e3b12ab88f3ce2f80af033cbdfaca9a744cc93aaab8167f6de97f096c96",
+    "source_type": "resmi_gazete_pdf",
+    "pdf_local_path": "data/documents/sbb_2278.pdf",
+    "extracted_at": "2026-12-23T13:54:50.120825+00:00",
+    "fetch_note": "resmi_gazete_pdf:882c",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "pdf_verified": true,
+    "is_academic_doc": true,
+    "is_non_recruitment_doc": false,
+    "summary_tr": "Mersin Üniversitesi Rektörlüğü'ne ait 2 adet akademik kadro ilanı iptal edilmiştir. İptal edilen pozisyonlar arasında Halkla İlişkiler ve Tanıtım alanında 1 adet Öğr. Gör. ve İç Hastalıkları alanında 1 adet Doktor Öğretim Üyesi bulunmaktadır.",
+    "positions": [
+      {
+        "sira": 1,
+        "unvan": "Öğr. Gör.",
+        "adet": 1,
+        "education_level": "yukseklisans",
+        "accepts_any_department": false,
+        "departments": [
+          "Halkla İlişkiler ve Tanıtım"
+        ],
+        "osym_codes": [],
+        "score_type": "OZEL",
+        "min_kpss": null,
+        "cert_codes": [],
+        "cert_notes": [
+          "Uluslararası Ticaret ve Lojistik alanında en az tezli yüksek lisans yapmış olmak",
+          "Tezli yüksek lisanst sonra alanında deneyimi bulunmak"
+        ],
+        "yds_min_score": null,
+        "max_age": null,
+        "gender": null,
+        "special_notes": [
+          "ALES: 70",
+          "Yabancı Dil: MUAF",
+          "Başvuru Yeri: Anamur Meslek Yüksekokulu"
+        ]
+      },
+      {
+        "sira": 2,
+        "unvan": "Doktor Öğretim Üyesi",
+        "adet": 1,
+        "education_level": "doktora",
+        "accepts_any_department": false,
+        "departments": [
+          "İç Hastalıkları"
+        ],
+        "osym_codes": [],
+        "score_type": "OZEL",
+        "min_kpss": null,
+        "cert_codes": [],
+        "cert_notes": [
+          "Tıpta Uzmanlığını İç Hastalıkları alanında yapmış olmak",
+          "Yan Dal Uzmanlığını Romatoloji alanında yapmış olmak"
+        ],
+        "yds_min_score": null,
+        "max_age": null,
+        "gender": null,
+        "special_notes": [
+          "Başvuru Yeri: Tıp Fakültesi"
+        ]
+      }
+    ]
+  },
+  "2285": {
+    "version": "4.0",
+    "job_id": 2285,
+    "text_sha256": "cce4f157e79c0c70c2a075294a3be34c81c9b1bb4c2019855ae1349c4f4646b6",
+    "source_type": "db_raw_content",
+    "pdf_local_path": null,
+    "extracted_at": "2026-12-23T13:55:31.076974+00:00",
+    "fetch_note": "db_raw:356c",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "pdf_verified": false,
+    "is_academic_doc": false,
+    "is_non_recruitment_doc": false,
+    "summary_tr": "Balıkesir Üniversitesi Rektörlüğü tarafından sözleşmeli personel alım ilanı yayınlanmıştır. Detaylı pozisyon ve şart bilgileri Kariyer Kapısı portalındaki ilan sayfasında yer almaktadır.",
+    "positions": []
   }
 }
