@@ -689,33 +689,33 @@ class OfficialNewsScraper:
         return "\n".join(lines)
 
     def purge_expired_news(self) -> int:
-        """3 günden eski haberleri veritabanından ve havuzdan kalıcı olarak temizler."""
+        """14 günden eski haberleri veritabanından ve havuzdan kalıcı olarak temizler."""
         purged = 0
-        cutoff_date = datetime.utcnow() - timedelta(days=3)
+        cutoff_date = datetime.utcnow() - timedelta(days=14)
         try:
             with get_db() as db:
                 deleted_rows = db.query(OfficialNews).filter(OfficialNews.publish_date < cutoff_date).delete(synchronize_session=False)
                 db.commit()
                 purged = deleted_rows or 0
                 if purged > 0:
-                    logger.info(f"🧹 [OTOMATİK TEMİZLİK] 3 günden eski {purged} adet haber sistem havuzundan silindi.")
+                    logger.info(f"🧹 [OTOMATİK TEMİZLİK] 14 günden eski {purged} adet haber sistem havuzundan silindi.")
         except Exception as e:
             logger.warning(f"Eski haber temizleme hatası: {e}")
         return purged
 
     def save_to_db(self, items: List[Dict[str, Any]]) -> int:
         """Akıllı filtre kalkanından geçen ve mükerrer olmayan haberleri veritabanına kaydeder."""
-        # Öncelikle 3 günden eski haberleri temizle
+        # Öncelikle 14 günden eski haberleri temizle (content_hygiene 21 gün ve AdSense >=6 haber kapısıyla uyumlu)
         self.purge_expired_news()
 
-        cutoff_date = datetime.utcnow() - timedelta(days=3)
+        cutoff_date = datetime.utcnow() - timedelta(days=14)
         saved_count = 0
         filtered_out_count = 0
         saved_by_source: Dict[str, int] = {}
 
         with get_db() as db:
             for item in items:
-                # 0. Tarih doğrulaması: tarihi olmayan veya 3 günden eski haberleri kabul etme
+                # 0. Tarih doğrulaması: tarihi olmayan veya 14 günden eski haberleri kabul etme
                 pub_date = item.get("publish_date")
                 if pub_date is None:
                     pub_date = _parse_news_date(None, item.get("title", ""), allow_fallback_today=False)
@@ -725,7 +725,7 @@ class OfficialNewsScraper:
                 if getattr(pub_date, "tzinfo", None) is not None:
                     pub_date = pub_date.astimezone(timezone.utc).replace(tzinfo=None)
                 if pub_date < cutoff_date:
-                    logger.debug(f"⏳ [ZAMAN AŞIMI ELENDİ] 3 günden eski haber atlandı: {item.get('title', '')[:40]}")
+                    logger.debug(f"⏳ [ZAMAN AŞIMI ELENDİ] 14 günden eski haber atlandı: {item.get('title', '')[:40]}")
                     continue
 
                 # 1. Merkezi Hijyen, Tarih Çelişkisi ve Kitle Filtre Kalkanı

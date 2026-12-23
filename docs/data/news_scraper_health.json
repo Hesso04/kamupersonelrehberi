@@ -1,19 +1,19 @@
 {
-  "generated_at": "2026-12-23T21:20:44.011958Z",
+  "generated_at": "2026-12-23T23:17:34.920134Z",
   "total_sources": 12,
   "sources": [
     {
       "source_name": "ÖSYM Duyuruları",
       "status": "ok",
       "found": 6,
-      "saved": 0,
+      "saved": 5,
       "error": ""
     },
     {
       "source_name": "TOKİ Haber Portalı",
       "status": "ok",
       "found": 8,
-      "saved": 0,
+      "saved": 2,
       "error": ""
     },
     {
@@ -34,7 +34,7 @@
       "source_name": "Dezenformasyonla Mücadele Merkezi",
       "status": "ok",
       "found": 6,
-      "saved": 0,
+      "saved": 1,
       "error": ""
     },
     {
@@ -67,10 +67,10 @@
     },
     {
       "source_name": "Kamu Gündem Akışı",
-      "status": "blocked",
-      "found": 0,
-      "saved": 0,
-      "error": "memurlar.net Cloudflare/HTTP 403 engeli"
+      "status": "ok",
+      "found": 15,
+      "saved": 6,
+      "error": ""
     },
     {
       "source_name": "Anadolu Ajansı",

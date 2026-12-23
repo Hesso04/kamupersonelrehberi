@@ -3,12 +3,12 @@
     "portal_name": "Kamu Personel Rehberi",
     "tagline": "Türkiye Cumhuriyeti Resmi Kamu Personel Alım İlanları Portalı",
     "domain": "kamupersonelrehberiniz.me",
-    "generated_at": "2026-12-23T21:42:33.736208+00:00",
+    "generated_at": "2026-12-23T23:18:17.597598+00:00",
     "total_active_jobs": 172,
-    "total_listed_jobs": 247,
+    "total_listed_jobs": 244,
     "total_quotas": 10428,
-    "total_listed_quotas": 10936,
-    "active_visitors": 5306,
+    "total_listed_quotas": 10929,
+    "active_visitors": 5429,
     "telegram_channel": "https://t.me/kamupersonelrehberi",
     "instagram_account": "https://instagram.com/kamupersonelrehberi",
     "categories": [
@@ -26,19 +26,19 @@
       },
       {
         "name": "Memur & Genel İdari Kadrolar",
-        "count": 22
-      },
-      {
-        "name": "Kamu Personeli / Diğer",
         "count": 21
       },
       {
-        "name": "Sürekli İşçi Alımları",
-        "count": 7
+        "name": "Kamu Personeli / Diğer",
+        "count": 20
       },
       {
         "name": "Bilişim & Teknik Kadrolar",
         "count": 7
+      },
+      {
+        "name": "Sürekli İşçi Alımları",
+        "count": 6
       },
       {
         "name": "Askeri & Emniyet Personeli",
@@ -193,7 +193,7 @@
       },
       {
         "name": "16 Aralık",
-        "count": 7,
+        "count": 4,
         "sort_key": 20261216
       },
       {
@@ -33364,218 +33364,6 @@
       "inferred_is_4b": true
     },
     {
-      "id": 1834,
-      "institution": "ET VE SÜT KURUMU GENEL MÜDÜRLÜĞÜ",
-      "title": "Et ve Süt Kurumu Genel Müdürlüğünden Engelli Personel Alım İlanı",
-      "position": "Et ve Süt Kurumu Genel Müdürlüğünden Engelli Personel Alım İlanı",
-      "total_positions": 1,
-      "is_exact_quota": false,
-      "quota_display": "Resmi Kılavuzda",
-      "category": "Kamu Personeli / Diğer",
-      "category_slug": "diger",
-      "category_icon": "📋",
-      "date_interval": "Son Başvuru: 16 Aralık 2026",
-      "pub_date_group": "16 Aralık",
-      "sort_key": 20261216,
-      "created_at": "2026-12-03T07:21:59.495838",
-      "created_date_str": "03 Aralık 2026",
-      "application_start_date": "2026-12-01",
-      "start_date_str": "01 Aralık 2026",
-      "is_upcoming": false,
-      "application_end_date": "2026-12-16",
-      "sort_timestamp": "2026-12-03T07:21:59.495838",
-      "end_date_str": "16 Aralık 2026",
-      "is_cancellation": false,
-      "status": "SÜRESİ DOLDU",
-      "education_level": "Resmi Kılavuzda Belirtilmiştir",
-      "kpss_requirement": "Resmi İlanda Belirtilmiştir",
-      "city": "Ankara",
-      "source_name": "ilan.gov.tr (BİK)",
-      "has_pdf": false,
-      "pdf_url": null,
-      "pdf_verified": false,
-      "pdf_summary": "",
-      "positions_count": 0,
-      "source_url": "https://www.ilan.gov.tr/ilan/2311967/kamu-akademik-personel-kamu-personel-alim-ve-sinavlari-et-ve-sut-kurumu-genel-mudurlugunden-engelli-personel-alim-ilani",
-      "is_featured": false,
-      "req_v2": {
-        "track": "EKPSS",
-        "institution_sector": "devlet",
-        "confidence": "high",
-        "is_non_recruitment": false,
-        "is_tus_dus": false,
-        "is_pilot": false,
-        "requires_military_completed": false,
-        "employment_regime": "4A_MEMUR",
-        "application_channel": "kurum_web",
-        "special_conditions": [],
-        "market_role_key": null,
-        "education_allowed": [
-          "lisans",
-          "onlisans"
-        ],
-        "score_by_edu": {
-          "lisans": {
-            "score_type": "EKPSS",
-            "min_baraj": null
-          },
-          "onlisans": {
-            "score_type": "EKPSS",
-            "min_baraj": null
-          }
-        },
-        "dept_by_edu": {
-          "lisans": [],
-          "onlisans": []
-        },
-        "certs_required": [],
-        "yds": {
-          "required": false,
-          "min_level": null,
-          "min_score": null
-        },
-        "age_rule": {
-          "max_age": null,
-          "min_age": null,
-          "basis": "jan1"
-        },
-        "gender": null,
-        "is_4b": false,
-        "has_interview": false,
-        "cities": [
-          "ankara"
-        ],
-        "is_nationwide": false,
-        "pdf_verified": false,
-        "pdf_summary": "",
-        "positions": []
-      },
-      "inferred_education": [
-        "lisans",
-        "onlisans"
-      ],
-      "inferred_score_type": "EKPSS",
-      "inferred_min_kpss": null,
-      "inferred_dept_codes": [],
-      "inferred_cert_codes": [],
-      "inferred_max_age": null,
-      "inferred_is_kpss_free": false,
-      "inferred_is_4b": false
-    },
-    {
-      "id": 1833,
-      "institution": "ET VE SÜT KURUMU GENEL MÜDÜRLÜĞÜ",
-      "title": "Et ve Süt Kurumu Genel Müdürlüğünden Sürekli İşçi Alım İlanı",
-      "position": "Et ve Süt Kurumu Genel Müdürlüğünden Sürekli İşçi Alım İlanı",
-      "total_positions": 1,
-      "is_exact_quota": false,
-      "quota_display": "Resmi Kılavuzda",
-      "category": "Sürekli İşçi Alımları",
-      "category_slug": "isci",
-      "category_icon": "⚙",
-      "date_interval": "Son Başvuru: 16 Aralık 2026",
-      "pub_date_group": "16 Aralık",
-      "sort_key": 20261216,
-      "created_at": "2026-12-03T07:21:59.342119",
-      "created_date_str": "03 Aralık 2026",
-      "application_start_date": "2026-12-01",
-      "start_date_str": "01 Aralık 2026",
-      "is_upcoming": false,
-      "application_end_date": "2026-12-16",
-      "sort_timestamp": "2026-12-03T07:21:59.342119",
-      "end_date_str": "16 Aralık 2026",
-      "is_cancellation": false,
-      "status": "SÜRESİ DOLDU",
-      "education_level": "Resmi Kılavuzda Belirtilmiştir",
-      "kpss_requirement": "Resmi İlanda Belirtilmiştir",
-      "city": "Ankara",
-      "source_name": "ilan.gov.tr (BİK)",
-      "has_pdf": false,
-      "pdf_url": null,
-      "pdf_verified": false,
-      "pdf_summary": "",
-      "positions_count": 0,
-      "source_url": "https://www.ilan.gov.tr/ilan/2311977/kamu-akademik-personel-kamu-personel-alim-ve-sinavlari-et-ve-sut-kurumu-genel-mudurlugunden-surekli-isci-alim-ilani",
-      "is_featured": false,
-      "req_v2": {
-        "track": "ISKUR_4D_KURA",
-        "institution_sector": "devlet",
-        "confidence": "medium",
-        "is_non_recruitment": false,
-        "is_tus_dus": false,
-        "is_pilot": false,
-        "requires_military_completed": false,
-        "employment_regime": "4D_ISCI",
-        "application_channel": "iskur",
-        "special_conditions": [],
-        "market_role_key": null,
-        "education_allowed": [
-          "ilkogretim",
-          "ortaogretim",
-          "onlisans",
-          "lisans"
-        ],
-        "score_by_edu": {
-          "ilkogretim": {
-            "score_type": "KPSS_SIZ",
-            "min_baraj": null
-          },
-          "ortaogretim": {
-            "score_type": "KPSS_SIZ",
-            "min_baraj": null
-          },
-          "onlisans": {
-            "score_type": "KPSS_SIZ",
-            "min_baraj": null
-          },
-          "lisans": {
-            "score_type": "KPSS_SIZ",
-            "min_baraj": null
-          }
-        },
-        "dept_by_edu": {
-          "ilkogretim": [],
-          "ortaogretim": [],
-          "onlisans": [],
-          "lisans": []
-        },
-        "certs_required": [],
-        "yds": {
-          "required": false,
-          "min_level": null,
-          "min_score": null
-        },
-        "age_rule": {
-          "max_age": null,
-          "min_age": null,
-          "basis": "jan1"
-        },
-        "gender": null,
-        "is_4b": false,
-        "has_interview": false,
-        "cities": [
-          "ankara"
-        ],
-        "is_nationwide": false,
-        "pdf_verified": false,
-        "pdf_summary": "",
-        "positions": []
-      },
-      "inferred_education": [
-        "ilkogretim",
-        "ortaogretim",
-        "onlisans",
-        "lisans"
-      ],
-      "inferred_score_type": "KPSS_SIZ",
-      "inferred_min_kpss": null,
-      "inferred_dept_codes": [],
-      "inferred_cert_codes": [],
-      "inferred_max_age": null,
-      "inferred_is_kpss_free": true,
-      "inferred_is_4b": false
-    },
-    {
       "id": 1832,
       "institution": "ANKARA BİLİM ÜNİVERSİTESİ REKTÖRLÜĞÜ",
       "title": "Ankara Bilim Üniversitesi Rektörlüğü Akademik Personel Alım İlanı",
@@ -35454,215 +35242,6 @@
       "inferred_cert_codes": [],
       "inferred_max_age": null,
       "inferred_is_kpss_free": true,
-      "inferred_is_4b": false
-    },
-    {
-      "id": 1808,
-      "institution": "YÜKSEKÖĞRETİM KALİTE KURULU BAŞKANLIĞI",
-      "title": "YÜKSEKÖĞRETİM KALİTE KURULU BAŞKANLIĞI - 5 Adet Yükseköğretim Kalite Kurulu Uzman Yardımcısı Alımı",
-      "position": "5 Adet Yükseköğretim Kalite Kurulu Uzman Yardımcısı Alımı",
-      "total_positions": 5,
-      "is_exact_quota": true,
-      "quota_display": "5 Kişi",
-      "category": "Memur & Genel İdari Kadrolar",
-      "category_slug": "memur",
-      "category_icon": "👔",
-      "date_interval": "Son Başvuru: 16 Aralık 2026",
-      "pub_date_group": "16 Aralık",
-      "sort_key": 20261216,
-      "created_at": "2026-12-02T02:32:23.889307",
-      "created_date_str": "02 Aralık 2026",
-      "application_start_date": "2026-12-01",
-      "start_date_str": "01 Aralık 2026",
-      "is_upcoming": false,
-      "application_end_date": "2026-12-16",
-      "sort_timestamp": "2026-12-02T02:32:23.889307",
-      "end_date_str": "16 Aralık 2026",
-      "is_cancellation": false,
-      "status": "SÜRESİ DOLDU",
-      "education_level": "Resmi Kılavuzda Belirtilmiştir",
-      "kpss_requirement": "Resmi İlanda Belirtilmiştir",
-      "city": "Ankara",
-      "source_name": "Kariyer Kapısı (CBİKO)",
-      "has_pdf": false,
-      "pdf_url": null,
-      "pdf_verified": true,
-      "pdf_summary": "Yükseköğretim Kalite Kurulu Başkanlığı tarafından toplam 5 adet Yükseköğretim Kalite Kurulu Uzman Yardımcısı (GİH) alınacaktır. Başvurular 01/12/2026-14/12/2026 tarihleri arasında Kariyer Kapısı üzerinden yapılacak, sınav sadece sözlü olacak ve KPSS puan türleri ile bölümlere göre 4 farklı ilan kodu (A1, A2, A3, A4) bulunmaktadır.",
-      "positions_count": 4,
-      "source_url": "https://kariyerkapisi.gov.tr/IlanDetay?i=501d5938-7861-4c13-85d7-08c4109e5ed3",
-      "is_featured": false,
-      "req_v2": {
-        "track": "KPSS_A_KARIYER",
-        "institution_sector": "devlet",
-        "confidence": "high",
-        "is_non_recruitment": false,
-        "is_tus_dus": false,
-        "is_pilot": false,
-        "requires_military_completed": false,
-        "employment_regime": "KPSS_A",
-        "application_channel": "kariyer_kapisi",
-        "special_conditions": [
-          "mulakat"
-        ],
-        "market_role_key": "KPSS_A_KARIYER",
-        "education_allowed": [
-          "lisans"
-        ],
-        "score_by_edu": {
-          "lisans": {
-            "score_type": "KPSS_A",
-            "min_score": 75,
-            "is_kpss_free": false
-          }
-        },
-        "dept_by_edu": {
-          "lisans": [
-            "4421",
-            "4459",
-            "4463"
-          ]
-        },
-        "certs_required": [],
-        "yds": {
-          "required": false,
-          "min_level": null,
-          "min_score": null
-        },
-        "age_rule": {
-          "max_age": 35,
-          "min_age": null,
-          "basis": "jan1"
-        },
-        "gender": null,
-        "is_4b": false,
-        "has_interview": true,
-        "cities": [
-          "ankara"
-        ],
-        "is_nationwide": false,
-        "pdf_verified": true,
-        "pdf_summary": "Yükseköğretim Kalite Kurulu Başkanlığı tarafından toplam 5 adet Yükseköğretim Kalite Kurulu Uzman Yardımcısı (GİH) alınacaktır. Başvurular 01/12/2026-14/12/2026 tarihleri arasında Kariyer Kapısı üzerinden yapılacak, sınav sadece sözlü olacak ve KPSS puan türleri ile bölümlere göre 4 farklı ilan kodu (A1, A2, A3, A4) bulunmaktadır.",
-        "positions": [
-          {
-            "sira": 1,
-            "unvan": "Yükseköğretim Kalite Kurulu Uzman Yardımcısı (GİH) - A1 (İktisat)",
-            "adet": 1,
-            "education_level": "lisans",
-            "accepts_any_department": false,
-            "departments": [
-              "İktisat"
-            ],
-            "osym_codes": [
-              "4421"
-            ],
-            "score_type": "KPSS_A",
-            "min_kpss": 75,
-            "cert_codes": [],
-            "cert_notes": [],
-            "yds_min_score": null,
-            "max_age": 35,
-            "gender": null,
-            "special_notes": [
-              "657 Sayılı Devlet Memurları Kanunu 48. Madde genel şartları",
-              "YÖK denklik belgesi gerekliyse e-Devlet ile eklenmelidir",
-              "Sözlü sınavda en az 70 puan alınması gerekmektedir",
-              "Sözlü sınav puanına göre sıralama ile atama yapılacaktır"
-            ]
-          },
-          {
-            "sira": 2,
-            "unvan": "Yükseköğretim Kalite Kurulu Uzman Yardımcısı (GİH) - A2 (Kamu Yönetimi ile Siyaset Bilimi ve Kamu Yönetimi)",
-            "adet": 1,
-            "education_level": "lisans",
-            "accepts_any_department": false,
-            "departments": [
-              "Kamu Yönetimi ile Siyaset Bilimi",
-              "Kamu Yönetimi"
-            ],
-            "osym_codes": [
-              "4459"
-            ],
-            "score_type": "KPSS_A",
-            "min_kpss": 75,
-            "cert_codes": [],
-            "cert_notes": [],
-            "yds_min_score": null,
-            "max_age": 35,
-            "gender": null,
-            "special_notes": [
-              "657 Sayılı Devlet Memurları Kanunu 48. Madde genel şartları",
-              "YÖK denklik belgesi gerekliyse e-Devlet ile eklenmelidir",
-              "Sözlü sınavda en az 70 puan alınması gerekmektedir",
-              "Sözlü sınav puanına göre sıralama ile atama yapılacaktır"
-            ]
-          },
-          {
-            "sira": 3,
-            "unvan": "Yükseköğretim Kalite Kurulu Uzman Yardımcısı (GİH) - A3 (Uluslararası İlişkiler ile Siyaset Bilimi ve Uluslararası İlişkiler)",
-            "adet": 1,
-            "education_level": "lisans",
-            "accepts_any_department": false,
-            "departments": [
-              "Uluslararası İlişkiler ile Siyaset Bilimi",
-              "Uluslararası İlişkiler"
-            ],
-            "osym_codes": [
-              "4459",
-              "4463"
-            ],
-            "score_type": "KPSS_A",
-            "min_kpss": 75,
-            "cert_codes": [],
-            "cert_notes": [],
-            "yds_min_score": null,
-            "max_age": 35,
-            "gender": null,
-            "special_notes": [
-              "657 Sayılı Devlet Memurları Kanunu 48. Madde genel şartları",
-              "YÖK denklik belgesi gerekliyse e-Devlet ile eklenmelidir",
-              "Sözlü sınavda en az 70 puan alınması gerekmektedir",
-              "Sözlü sınav puanına göre sıralama ile atama yapılacaktır"
-            ]
-          },
-          {
-            "sira": 4,
-            "unvan": "Yükseköğretim Kalite Kurulu Uzman Yardımcısı (GİH) - A4 (İletişim)",
-            "adet": 1,
-            "education_level": "lisans",
-            "accepts_any_department": false,
-            "departments": [
-              "İletişim"
-            ],
-            "osym_codes": [],
-            "score_type": "KPSS_A",
-            "min_kpss": 75,
-            "cert_codes": [],
-            "cert_notes": [],
-            "yds_min_score": null,
-            "max_age": 35,
-            "gender": null,
-            "special_notes": [
-              "657 Sayılı Devlet Memurları Kanunu 48. Madde genel şartları",
-              "YÖK denklik belgesi gerekliyse e-Devlet ile eklenmelidir",
-              "Sözlü sınavda en az 70 puan alınması gerekmektedir",
-              "Sözlü sınav puanına göre sıralama ile atama yapılacaktır"
-            ]
-          }
-        ]
-      },
-      "inferred_education": [
-        "lisans"
-      ],
-      "inferred_score_type": "KPSS_A",
-      "inferred_min_kpss": 75,
-      "inferred_dept_codes": [
-        "4421",
-        "4459",
-        "4463"
-      ],
-      "inferred_cert_codes": [],
-      "inferred_max_age": 35,
-      "inferred_is_kpss_free": false,
       "inferred_is_4b": false
     },
     {
