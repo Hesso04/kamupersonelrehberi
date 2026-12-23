@@ -1,7 +1,7 @@
 {
   "meta": {
-    "generated_at": "2026-12-23T14:14:28.604742+00:00",
-    "total_news": 7
+    "generated_at": "2026-12-23T21:42:35.841261+00:00",
+    "total_news": 3
   },
   "news": [
     {
@@ -50,70 +50,6 @@
       "publish_date": "2026-12-22T00:00:00",
       "publish_date_formatted": "22 Aralık 2026",
       "created_at": "2026-12-22T21:29:19.861807",
-      "is_verified": true
-    },
-    {
-      "id": 681,
-      "title": "Tarım ve Orman Bakanlığı 128 sözleşmeli personel alacak",
-      "institution": "Tarım ve Orman Bakanlığı",
-      "category": "ISCI_SOZLESMELI",
-      "category_label": "📢 Resmi Açıklama",
-      "summary": "Tarım ve Orman Bakanlığı 128 sözleşmeli personel alacak",
-      "content": "Tarım ve Orman Bakanlığı 128 sözleşmeli personel alacak",
-      "source_name": "Kamu Personel Rehberi — Gündem Masası",
-      "source_url": "",
-      "source_hash": "db591843ad297044",
-      "publish_date": "2026-12-20T20:06:09.013295",
-      "publish_date_formatted": "20 Aralık 2026",
-      "created_at": "2026-12-20T20:06:28.832993",
-      "is_verified": true
-    },
-    {
-      "id": 680,
-      "title": "Sağlık Bakanlığı 38 bin personel alımında kadro dağılımı belli oldu",
-      "institution": "Sağlık Bakanlığı",
-      "category": "ISCI_SOZLESMELI",
-      "category_label": "📢 Resmi Açıklama",
-      "summary": "Sağlık Bakanlığı 38 bin personel alımında kadro dağılımı belli oldu",
-      "content": "Sağlık Bakanlığı 38 bin personel alımında kadro dağılımı belli oldu",
-      "source_name": "Kamu Personel Rehberi — Gündem Masası",
-      "source_url": "",
-      "source_hash": "e839e4782fad831b",
-      "publish_date": "2026-12-20T20:06:09.013240",
-      "publish_date_formatted": "20 Aralık 2026",
-      "created_at": "2026-12-20T20:06:27.844869",
-      "is_verified": true
-    },
-    {
-      "id": 679,
-      "title": "Sendikal iş bırakmada maaş kesintisi hak ihlali değil",
-      "institution": "Kamu Gündemi",
-      "category": "OZLUK_MAAS",
-      "category_label": "📊 Özlük & Mali Haklar",
-      "summary": "Sendikal iş bırakmada maaş kesintisi hak ihlali değil",
-      "content": "Sendikal iş bırakmada maaş kesintisi hak ihlali değil",
-      "source_name": "Kamu Personel Rehberi — Gündem Masası",
-      "source_url": "",
-      "source_hash": "3f0aa7d44eadc89f",
-      "publish_date": "2026-12-20T20:06:09.012573",
-      "publish_date_formatted": "20 Aralık 2026",
-      "created_at": "2026-12-20T20:06:26.561856",
-      "is_verified": true
-    },
-    {
-      "id": 678,
-      "title": "Görevden uzaklaştırma maaş kesintisine faiz ödenir mi?",
-      "institution": "Kamu Gündemi",
-      "category": "OZLUK_MAAS",
-      "category_label": "📊 Özlük & Mali Haklar",
-      "summary": "Görevden uzaklaştırma maaş kesintisine faiz ödenir mi?",
-      "content": "Görevden uzaklaştırma maaş kesintisine faiz ödenir mi?",
-      "source_name": "Kamu Personel Rehberi — Gündem Masası",
-      "source_url": "",
-      "source_hash": "ad3791ae3d11ca32",
-      "publish_date": "2026-12-20T20:06:09.012515",
-      "publish_date_formatted": "20 Aralık 2026",
-      "created_at": "2026-12-20T20:06:25.557871",
       "is_verified": true
     }
   ]
