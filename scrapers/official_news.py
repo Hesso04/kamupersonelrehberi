@@ -284,6 +284,10 @@ class OfficialNewsScraper:
             ("Mevzuat Bilgi Sistemi", self.fetch_mevzuat_updates),
             ("Kamu Gündem Akışı", self.fetch_memurlernet_rss),
             ("Anadolu Ajansı", self.fetch_aa_egitim_kariyer),
+            ("TRT Haber Türkiye", self.fetch_trt_turkiye),
+            ("TRT Haber Ekonomi", self.fetch_trt_ekonomi),
+            ("TRT Haber Eğitim", self.fetch_trt_egitim),
+            ("TRT Haber Gündem", self.fetch_trt_gundem),
             ("SGK Duyuruları", self.fetch_sgk_duyurular),
         ]
 
@@ -872,6 +876,9 @@ class OfficialNewsScraper:
             ("https://www.memurlar.net/", "memurlar.net Kamu Gündemi", True),
             ("https://www.memurlar.net/kategori/kamu-personeli/", "memurlar.net Kamu Personeli", False),
             ("https://www.memurlar.net/kategori/kpss/", "memurlar.net KPSS", False),
+            ("https://www.memurlar.net/kategori/ekonomi/", "memurlar.net Ekonomi", False),
+            ("https://www.memurlar.net/kategori/ogretmen/", "memurlar.net Öğretmen", False),
+            ("https://www.memurlar.net/kategori/mevzuat/", "memurlar.net Mevzuat", False),
         ]
         for page_url, source_label, is_homepage in web_targets:
             resp = self.session.get(page_url, timeout=12)
@@ -883,7 +890,7 @@ class OfficialNewsScraper:
             soup = BeautifulSoup(page_text, "html.parser")
             for a in soup.select("a[href*='/haber/']"):
                 href = (a.get("href") or "").strip()
-                if "/haber/gonder" in href.lower():
+                if "/haber/gonder" in href.lower() or "/ilan/" in href.lower() or "/reklam" in href.lower():
                     continue
                 if href.startswith("//"):
                     full_url = "https:" + href
@@ -901,7 +908,10 @@ class OfficialNewsScraper:
                     continue
                 low_full = tr_lower(raw_full)
                 # Sponsorlu ilan, reklam veya rakip site kanal promosyonlarını doğrudan atla
-                if any(ad in low_full for ad in ("ilandır", "ilandir", "kanalına katılın", "kanalımıza abone", "memurlar.net", "whatsapp kanal")):
+                if any(ad in low_full for ad in (
+                    "ilandır", "ilandir", "reklam", "sponsorlu", "maxipuan", "kredi kampanya",
+                    "kanalına katılın", "kanalımıza abone", "memurlar.net", "whatsapp kanal", "bize ulaşın"
+                )):
                     continue
 
                 # Kart içinde hem başlık hem özet paragrafı varsa sadece başlığı ayıkla
@@ -944,41 +954,104 @@ class OfficialNewsScraper:
                     "source_url": full_url,
                     "publish_date": pub_date,
                 })
-                if len(results) >= 15:
+                if len(results) >= 35:
                     return results
 
         return results
 
     def fetch_aa_egitim_kariyer(self) -> List[Dict[str, Any]]:
         """
-        Anadolu Ajansı — Eğitim ve kariyer haberleri RSS akışı.
-        KPSS, öğretmen ataması, üniversite sınavları ve kamu istihdam haberleri içerir.
+        Anadolu Ajansı — Eğitim, Ekonomi ve Güncel resmi haber RSS akışları.
+        KPSS, öğretmen ataması, maaş/ekonomi ve kamu yönetimi haberlerini toplar.
         """
+        from modules.content_hygiene import infer_public_institution_from_title
+
         results = []
-        rss_url = "https://www.aa.com.tr/tr/rss/default?cat=egitim"
-        resp = self.session.get(rss_url, timeout=15)
-        if resp.status_code == 200:
-            xml_bytes = resp.content.lstrip(b"\xef\xbb\xbf")
-            root = ET.fromstring(xml_bytes)
-            for item in root.findall(".//item")[:12]:
-                title = clean_text(item.findtext("title"))
-                link = clean_text(item.findtext("link"))
-                desc = clean_text(item.findtext("description"))
-                pub_date = _parse_news_date(item.findtext("pubDate"), title, allow_fallback_today=False)
-                if not title or not link or pub_date is None:
+        seen_urls = set()
+        feeds = [
+            ("https://www.aa.com.tr/tr/rss/default?cat=egitim", "RESMI_HABER", "Anadolu Ajansı — Eğitim & Kariyer"),
+            ("https://www.aa.com.tr/tr/rss/default?cat=ekonomi", "OZLUK_MAAS", "Anadolu Ajansı — Ekonomi & Maliye"),
+            ("https://www.aa.com.tr/tr/rss/default?cat=guncel", "RESMI_HABER", "Anadolu Ajansı — Güncel"),
+        ]
+        for rss_url, default_cat, src_label in feeds:
+            try:
+                resp = self.session.get(rss_url, timeout=15)
+                if resp.status_code != 200:
                     continue
-                summary = clean_text(desc)[:350] if desc else ""
-                results.append({
-                    "title": f"📰 {title}",
-                    "institution": "Anadolu Ajansı",
-                    "category": "RESMI_HABER",
-                    "summary": summary or f"Anadolu Ajansı aktarımı: {title}",
-                    "content": summary,
-                    "source_name": "Anadolu Ajansı — Eğitim & Kariyer",
-                    "source_url": link,
-                    "publish_date": pub_date
-                })
+                xml_bytes = resp.content.lstrip(b"\xef\xbb\xbf")
+                root = ET.fromstring(xml_bytes)
+                for item in root.findall(".//item")[:20]:
+                    title = clean_text(item.findtext("title"))
+                    link = clean_text(item.findtext("link"))
+                    desc = clean_text(item.findtext("description"))
+                    pub_date = _parse_news_date(item.findtext("pubDate"), title, allow_fallback_today=False)
+                    if not title or not link or pub_date is None or link in seen_urls:
+                        continue
+                    seen_urls.add(link)
+                    summary = clean_text(desc)[:450] if desc else ""
+                    inferred_inst = infer_public_institution_from_title(title)
+                    if inferred_inst == "Kamu Gündemi":
+                        inferred_inst = "Anadolu Ajansı"
+                    results.append({
+                        "title": title,
+                        "institution": inferred_inst,
+                        "category": default_cat,
+                        "summary": summary or f"Resmi kamu gündemi aktarımı: {title}",
+                        "content": summary or title,
+                        "source_name": src_label,
+                        "source_url": link,
+                        "publish_date": pub_date
+                    })
+            except Exception as ex:
+                logger.debug(f"AA RSS ({rss_url}) atlandı: {ex}")
         return results
+
+    def _fetch_trt_rss(self, rss_url: str, default_cat: str, src_label: str, limit: int = 30) -> List[Dict[str, Any]]:
+        """TRT Haber resmi RSS akışlarını okuyup temiz yapılandırılmış bülten listesi döndürür."""
+        from modules.content_hygiene import infer_public_institution_from_title
+
+        results: List[Dict[str, Any]] = []
+        seen_urls = set()
+        resp = self.session.get(rss_url, timeout=15)
+        if resp.status_code != 200 or b"<item" not in resp.content[:12000]:
+            return results
+        xml_bytes = resp.content.lstrip(b"\xef\xbb\xbf")
+        root = ET.fromstring(xml_bytes)
+        for item in root.findall(".//item")[:limit]:
+            title = clean_text(item.findtext("title"))
+            link = clean_text(item.findtext("link"))
+            raw_desc = item.findtext("description") or ""
+            desc = clean_text(BeautifulSoup(raw_desc, "html.parser").get_text(" ")) if "<" in raw_desc else clean_text(raw_desc)
+            pub_date = _parse_news_date(item.findtext("pubDate"), title, allow_fallback_today=False)
+            if not title or not link or pub_date is None or link in seen_urls:
+                continue
+            seen_urls.add(link)
+            inferred_inst = infer_public_institution_from_title(title)
+            if inferred_inst == "Kamu Gündemi":
+                inferred_inst = "TRT Haber"
+            results.append({
+                "title": title,
+                "institution": inferred_inst,
+                "category": default_cat,
+                "summary": desc[:480] if desc else title,
+                "content": desc[:1000] if desc else title,
+                "source_name": src_label,
+                "source_url": link,
+                "publish_date": pub_date,
+            })
+        return results
+
+    def fetch_trt_turkiye(self) -> List[Dict[str, Any]]:
+        return self._fetch_trt_rss("https://www.trthaber.com/turkiye_articles.rss", "RESMI_HABER", "TRT Haber — Türkiye", limit=35)
+
+    def fetch_trt_ekonomi(self) -> List[Dict[str, Any]]:
+        return self._fetch_trt_rss("https://www.trthaber.com/ekonomi_articles.rss", "OZLUK_MAAS", "TRT Haber — Ekonomi & Maliye", limit=35)
+
+    def fetch_trt_egitim(self) -> List[Dict[str, Any]]:
+        return self._fetch_trt_rss("https://www.trthaber.com/egitim_articles.rss", "ATAMA_KADRO", "TRT Haber — Eğitim", limit=35)
+
+    def fetch_trt_gundem(self) -> List[Dict[str, Any]]:
+        return self._fetch_trt_rss("https://www.trthaber.com/gundem_articles.rss", "RESMI_HABER", "TRT Haber — Gündem", limit=35)
 
     def fetch_sgk_duyurular(self) -> List[Dict[str, Any]]:
         """

@@ -22,12 +22,64 @@
     return "Resmî Personel Alımı";
   }
 
+  function _wordSafeTrunc(str, maxLen) {
+    const s = String(str || "").replace(/\s+/g, " ").trim();
+    if (!maxLen || s.length <= maxLen) return s;
+    const cut = s.slice(0, maxLen);
+    const sp = cut.lastIndexOf(" ");
+    if (sp >= Math.floor(maxLen * 0.45)) return cut.slice(0, sp).replace(/[\s\-–—:,;]+$/, "");
+    return cut.replace(/[\s\-–—:,;]+$/, "");
+  }
+
+  function _smartInstHeadline(inst, maxLen = 28) {
+    let s = String(inst || "KAMU KURUMU").replace(/\s+/g, " ").trim().toLocaleUpperCase("tr-TR");
+    if (s.length > maxLen) {
+      s = s.replace(/^T\.?\s*C\.?\s+/, "").trim();
+    }
+    if (s.length > maxLen) {
+      s = s.replace(/\s+REKTÖRLÜĞÜ(?:NDEN)?$/, "").trim();
+    }
+    if (s.length > maxLen) {
+      s = s.replace(/\s+BELEDİYE\s+BAŞKANLIĞI(?:NDAN)?$/, " BELEDİYESİ").trim();
+    }
+    if (s.length > maxLen) {
+      s = s.replace(/\s+GENEL\s+MÜDÜRLÜĞÜ(?:NDEN)?$/, " GM").trim();
+    }
+    if (s.length > maxLen) {
+      s = s.replace(/\s+(?:BAŞKANLIĞI|BAKANLIĞI|MÜDÜRLÜĞÜ)(?:NDAN|NDEN)?$/, (m) => (m.includes("BAKANLIĞ") ? " BAK." : "")).trim();
+    }
+    return _wordSafeTrunc(s, maxLen) || "KAMU KURUMU";
+  }
+
   function _cleanSocialPosLabel(pos, inst, cat) {
     let s = String(pos || "").replace(/\s+/g, " ").trim();
     const instS = String(inst || "").replace(/\s+/g, " ").trim();
-    if (instS && s.toLocaleLowerCase("tr-TR").startsWith(instS.toLocaleLowerCase("tr-TR")) && s.length > instS.length + 3) {
-      s = s.slice(instS.length).replace(/^[\s\-–—:,]+/, "");
+    const instLow = instS.toLocaleLowerCase("tr-TR");
+    const catLow = String(cat || "").toLocaleLowerCase("tr-TR");
+    const bareInflectedRx = /(?:rektörlüğünden|rektörlüğü['’]?nden|başkanlığından|başkanlığı['’]?ndan|bakanlığından|bakanlığı['’]?ndan|müdürlüğünden|müdürlüğü['’]?nden|valiliğinden|kaymakamlığından|komutanlığından)$/i;
+    const isBareInstOnly = (txt) => {
+      if (!txt) return true;
+      if (bareInflectedRx.test(txt)) return true;
+      const base = instLow.replace(/\s+(?:rektörlüğü|başkanlığı|bakanlığı|müdürlüğü|valiliği|kaymakamlığı|komutanlığı)$/i, "");
+      if (base.length >= 6 && txt.toLocaleLowerCase("tr-TR").startsWith(base) && txt.length <= instS.length + 8) return true;
+      return false;
+    };
+    const fallback = () => {
+      if ((instLow.includes("üniversite") || instLow.includes("rektörlü")) && !catLow.includes("sözleşmeli") && !catLow.includes("işçi")) {
+        return "Akademik / Personel Alımı";
+      }
+      return _categoryFallbackLabel(cat);
+    };
+    if (instS && s.toLocaleLowerCase("tr-TR").startsWith(instLow)) {
+      s = s.slice(instS.length);
+    } else if (instLow) {
+      const stem = instLow.replace(/(?:ği|ğu|ğı|gü)$/i, "");
+      if (stem.length >= 8 && s.toLocaleLowerCase("tr-TR").startsWith(stem)) {
+        s = s.slice(stem.length);
+      }
     }
+    s = s.replace(/^['’]?(?:nden|ndan|ğünden|ğından|den|dan|ten|tan|nin|nın|nün|nun|yi|yı|yu|yü|ye|ya)\b[\s\-–—:,.]*/i, "");
+    s = s.replace(/^[\s\-–—:,]+/, "");
     if (!SHOW_QUOTA_IN_SOCIAL_CARDS) {
       s = s.replace(/\b\d[\d.]*\s*(?:kişilik|kişi|adet)\b/gi, "");
       s = s.replace(/\b\d[\d.]*(?=\s+(?:sözleşmeli|kadrolu|personel|memur|işçi|mühendis|uzman|müfettiş|hemşire|büro|destek|koruma)\b)/gi, "");
@@ -36,8 +88,9 @@
       s = s.replace(/\s+/g, " ").replace(/^[\s\-–—:,.]+|[\s\-–—:,.]+$/g, "");
     }
     const low = s.toLocaleLowerCase("tr-TR");
-    if (!s || ["alım", "alımı", "alım ilanı", "ilan", "ilanı", "personel", "personel alım", "alacak"].includes(low)) {
-      return _categoryFallbackLabel(cat);
+    const badTokens = new Set(["nden", "ndan", "den", "dan", "ten", "tan", "alım", "alımı", "alım ilanı", "ilan", "ilanı", "personel", "personel alım", "alacak", "duyurusu"]);
+    if (!s || s.length < 4 || badTokens.has(low) || isBareInstOnly(s)) {
+      return fallback();
     }
     return s;
   }
@@ -2006,25 +2059,28 @@
       if (cur) lines.push(cur);
       const joined = lines.join(" ");
       const endsAction = /(BAŞLADI|AÇILDI|YAYIMLANDI|AÇIKLANDI|NETLEŞTİ|DUYURULDU|ERTELENDİ|TAMAMLANDI|PLANLANIYOR)$/.test(joined);
-      if (lines.length === 2 && endsAction) autoLines = [lines[0].slice(0, 28), lines[1].slice(0, 28), ""];
+      if (lines.length === 2 && endsAction) autoLines = [_wordSafeTrunc(lines[0], 28), _wordSafeTrunc(lines[1], 28), ""];
       else {
         while (lines.length < 3) lines.push(lines.length === 1 ? "RESMİ DUYURU" : "DETAYLAR AÇIKLAMADA");
-        autoLines = [lines[0].slice(0, 28), lines[1].slice(0, 28), lines[2].slice(0, 28)];
+        autoLines = [_wordSafeTrunc(lines[0], 28), _wordSafeTrunc(lines[1], 28), _wordSafeTrunc(lines[2], 28)];
       }
     } else {
+      const smartHead = _smartInstHeadline(head, 28);
+      const cleanSubRaw = sub.replace(/^['’]?(?:NDEN|NDAN|DEN|DAN|TEN|TAN)\b[\s\-–—:,.]*/i, "").trim();
+      const safeSub = cleanSubRaw.length >= 4 ? cleanSubRaw : "PERSONEL ALIMI";
       const isUpcoming = Boolean(formObj.is_upcoming) || /YAKLAŞAN/.test(trUpper(formObj.top_badge || ""));
       const upcomingTail = trUpper(formObj.line3_upcoming || "BAŞVURULARI YAKINDA");
-      const m = sub.match(/^(.+?)\s+(BAŞLADI!?|BAŞLIYOR!?|YAKINDA!?|AÇILDI!?|YAYIMLANDI!?|YAPILACAK!?|AÇIKLANDI!?)$/);
+      const m = safeSub.match(/^(.+?)\s+(BAŞLADI!?|BAŞLIYOR!?|YAKINDA!?|AÇILDI!?|YAYIMLANDI!?|YAPILACAK!?|AÇIKLANDI!?)$/);
       if (m) {
         const endW = m[2].replace(/!$/, "");
         let tail = "BAŞVURULARI BAŞLADI";
         if (isUpcoming || endW === "BAŞLIYOR" || endW === "YAKINDA") tail = upcomingTail;
         else if (!endW.includes("BAŞLA")) tail = `RESMEN ${endW}`;
-        autoLines = [head.slice(0, 28), m[1].trim().slice(0, 26), tail];
+        autoLines = [smartHead, _wordSafeTrunc(m[1].trim(), 26) || "PERSONEL ALIMI", tail];
       } else {
         const explicitL3 = trUpper(String(formObj.line3 || "").trim());
         const fallbackTail = explicitL3 || (isUpcoming ? upcomingTail : "BAŞVURULARI BAŞLADI");
-        autoLines = [head.slice(0, 28), (sub || "PERSONEL ALIMI").slice(0, 26), fallbackTail];
+        autoLines = [smartHead, _wordSafeTrunc(safeSub, 26) || "PERSONEL ALIMI", fallbackTail];
       }
     }
     const l1 = formObj.line1_manual ? trUpper(String(formObj.line1_manual).trim()).slice(0, 34) : autoLines[0];

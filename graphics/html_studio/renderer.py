@@ -78,6 +78,36 @@ def _esc(s: Any) -> str:
     return html.escape(str(s if s is not None else ""), quote=True)
 
 
+def _word_safe_trunc(s: Any, max_len: int) -> str:
+    txt = re.sub(r"\s+", " ", str(s or "")).strip()
+    if len(txt) <= max_len:
+        return txt
+    cut = txt[:max_len]
+    sp = cut.rfind(" ")
+    if sp >= int(max_len * 0.45):
+        cut = cut[:sp]
+    return cut.rstrip(" ,;:-–—")
+
+
+def _smart_inst_headline(inst: Any, max_len: int = 28) -> str:
+    s = tr_upper(re.sub(r"\s+", " ", str(inst or "KAMU KURUMU")).strip())
+    if len(s) > max_len:
+        s = re.sub(r"^T\.?\s*C\.?\s+", "", s).strip()
+    if len(s) > max_len:
+        s = re.sub(r"\s+REKTÖRLÜĞÜ(?:NDEN)?$", "", s).strip()
+    if len(s) > max_len:
+        s = re.sub(r"\s+BELEDİYE\s+BAŞKANLIĞI(?:NDAN)?$", " BELEDİYESİ", s).strip()
+    if len(s) > max_len:
+        s = re.sub(r"\s+GENEL\s+MÜDÜRLÜĞÜ(?:NDEN)?$", " GM", s).strip()
+    if len(s) > max_len:
+        s = re.sub(
+            r"\s+(?:BAŞKANLIĞI|BAKANLIĞI|MÜDÜRLÜĞÜ)(?:NDAN|NDEN)?$",
+            lambda m: " BAK." if "BAKANLIĞ" in m.group(0) else "",
+            s,
+        ).strip()
+    return _word_safe_trunc(s, max_len) or "KAMU KURUMU"
+
+
 def _trunc(s: Any, max_len: int) -> str:
     txt = re.sub(r"\s+", " ", str(s or "")).strip()
     if len(txt) <= max_len:
@@ -457,16 +487,18 @@ def _build_headline_lines_from_payload(tpl: str, payload: Dict[str, Any]) -> Tup
     if tpl == "son_dakika_bulten":
         return _split_headline_3_lines(headline or sub or "RESMİ KAMU DUYURUSU YAYIMLANDI", max_chars_per_line=22)
 
-    # İlan modu: Satır 1 = Kurum, Satır 2 (Altın) = Kontenjan / Ana Kanca, Satır 3 = Aksiyon
-    inst_u = _trunc(tr_upper(headline or payload.get("institution_chip") or "T.C. KAMU KURUMU"), 28)
-    sub_u = tr_upper(sub)
+    # İlan modu: Satır 1 = Kurum (kelime-güvenli kısaltma), Satır 2 (Altın) = Kontenjan / Ana Kanca, Satır 3 = Aksiyon
+    inst_u = _smart_inst_headline(headline or payload.get("institution_chip") or "T.C. KAMU KURUMU", 28)
+    sub_u = re.sub(r"^['’]?(?:NDEN|NDAN|DEN|DAN|TEN|TAN)\b[\s\-–—:,.]*", "", tr_upper(sub)).strip()
+    if len(sub_u) < 4:
+        sub_u = ""
     is_upcoming_p = bool(payload.get("is_upcoming")) or ("YAKLAŞAN" in tr_upper(payload.get("top_badge") or ""))
     upcoming_tail = tr_upper(str(payload.get("line3_upcoming") or "BAŞVURULARI YAKINDA"))
 
     # "1.170 PERSONEL ALIMI BAŞLADI!" veya "8 PERSONEL ALIMI YAKINDA"
     m_start = re.match(r"^(.+?)\s+(BAŞLADI!?|BAŞLIYOR!?|YAKINDA!?|AÇILDI!?|YAYIMLANDI!?|YAPILACAK!?|AÇIKLANDI!?)$", sub_u)
     if m_start:
-        mid = _trunc(m_start.group(1).strip(), 26)
+        mid = _word_safe_trunc(m_start.group(1).strip(), 26) or "PERSONEL ALIMI"
         end_word = m_start.group(2).rstrip("!")
         if is_upcoming_p or end_word in ("BAŞLIYOR", "YAKINDA"):
             tail = upcoming_tail
@@ -478,7 +510,7 @@ def _build_headline_lines_from_payload(tpl: str, payload: Dict[str, Any]) -> Tup
 
     default_tail = upcoming_tail if is_upcoming_p else "BAŞVURULARI BAŞLADI"
     if sub_u and sub_u != inst_u:
-        return (inst_u, _trunc(sub_u, 26), default_tail)
+        return (inst_u, _word_safe_trunc(sub_u, 26) or "PERSONEL ALIMI", default_tail)
     return (inst_u, "PERSONEL ALIMI", default_tail)
 
 
@@ -992,8 +1024,27 @@ def _category_fallback_headline(category: str = "") -> str:
 def _clean_social_position_headline(pos: str, inst: str = "", category: str = "") -> str:
     s = re.sub(r"\s+", " ", str(pos or "")).strip()
     inst_s = re.sub(r"\s+", " ", str(inst or "")).strip()
-    if inst_s and tr_lower(s).startswith(tr_lower(inst_s)) and len(s) > len(inst_s) + 3:
-        s = s[len(inst_s):].strip(" -–—:,")
+    inst_low = tr_lower(inst_s)
+    cat_low = tr_lower(category)
+
+    def _fallback() -> str:
+        if ("üniversite" in inst_low or "rektörlü" in inst_low) and "sözleşmeli" not in cat_low and "işçi" not in cat_low:
+            return "Akademik / Personel Alımı"
+        return _category_fallback_headline(category)
+
+    if inst_s and tr_lower(s).startswith(inst_low):
+        s = s[len(inst_s):]
+    elif inst_low:
+        stem = re.sub(r"(?:ği|ğu|ğı|gü)$", "", inst_low)
+        if len(stem) >= 8 and tr_lower(s).startswith(stem):
+            s = s[len(stem):]
+    s = re.sub(
+        r"^['’]?(?:nden|ndan|ğünden|ğından|den|dan|ten|tan|nin|nın|nün|nun|yi|yı|yu|yü|ye|ya)\b[\s\-–—:,.]*",
+        "",
+        s,
+        flags=re.IGNORECASE,
+    )
+    s = s.strip(" -–—:,")
     if not SHOW_QUOTA_IN_SOCIAL_CARDS:
         s = re.sub(r"(?<!/)\b\d[\d\.]*\s*(?:kişilik|kişi|adet)\b", "", s, flags=re.IGNORECASE)
         s = re.sub(
@@ -1005,8 +1056,14 @@ def _clean_social_position_headline(pos: str, inst: str = "", category: str = ""
         s = re.sub(r"^\d[\d\.]*(?!/|\s*(?:KİT|KHK|SAYILI))\s*[-–—:]?\s*", "", s, flags=re.IGNORECASE)
         s = re.sub(r"\(\s*[-–—,]?\s*\)", "", s)
         s = re.sub(r"\s+", " ", s).strip(" -–—:,.")
-    if not s or tr_lower(s) in ("alım", "alımı", "alım ilanı", "ilan", "ilanı", "personel", "personel alım", "alacak"):
-        return _category_fallback_headline(category)
+    bad_remnants = {"nden", "ndan", "den", "dan", "ten", "tan", "alım", "alımı", "alım ilanı", "ilan", "ilanı", "personel", "personel alım", "alacak", "duyurusu"}
+    is_bare_inflected = bool(re.search(
+        r"(?:rektörlüğünden|rektörlüğü['’]?nden|başkanlığından|başkanlığı['’]?ndan|bakanlığından|bakanlığı['’]?ndan|müdürlüğünden|müdürlüğü['’]?nden|valiliğinden|kaymakamlığından|komutanlığından)$",
+        s,
+        flags=re.IGNORECASE,
+    ))
+    if not s or len(s) < 4 or tr_lower(s) in bad_remnants or is_bare_inflected:
+        return _fallback()
     return s
 
 
@@ -1127,12 +1184,12 @@ def select_best_template_and_payload(item: Dict[str, Any], item_type: str = "job
 
     quota = int(item.get("total_positions") or 0) if SHOW_QUOTA_IN_SOCIAL_CARDS else 0
     quota_num_fmt = f"{quota:,}".replace(",", ".") if quota > 0 else ""
-    line1 = _trunc(tr_upper(_clean_inst_short(inst, brand)), 26)
+    line1 = _smart_inst_headline(_clean_inst_short(inst, brand), 28)
     clean_pos_headline = _clean_social_position_headline(pos, inst, cat)
     if SHOW_QUOTA_IN_SOCIAL_CARDS and quota > 0:
         line2 = f"{quota_num_fmt} PERSONEL ALIMI"
     else:
-        line2 = _trunc(tr_upper(clean_pos_headline), 28)
+        line2 = _word_safe_trunc(tr_upper(clean_pos_headline), 26) or "PERSONEL ALIMI"
     line3 = start_state["line3_upcoming"] if is_upcoming else "BAŞVURULARI BAŞLADI"
 
     if SHOW_QUOTA_IN_SOCIAL_CARDS:

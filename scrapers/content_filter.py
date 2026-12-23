@@ -143,6 +143,24 @@ BLACKLIST_KEYWORDS = [
     "mkyk",
     "seçim anketi",
     "belediye meclis üyesi",
+    # Adli / spor / magazin / reklam içerikleri (kamu personeli gündemi dışı)
+    "cinayet",
+    "tutuklu",
+    "katil",
+    "uyuşturucu",
+    "silahlı saldırı",
+    "trafik kazası",
+    "hayatını kaybetti",
+    "yangın",
+    "süper lig",
+    "galatasaray",
+    "fenerbahçe",
+    "beşiktaş",
+    "trabzonspor",
+    "av görüntüleri",
+    "ilandır",
+    "reklam",
+    "sponsorlu",
 ]
 
 # 2. BEYAZ LİSTE / YÜKSEK İLGİ ANAHTARLARI (Kitlenin en çok etkileşim verdiği konular)
@@ -151,7 +169,10 @@ HIGH_INTEREST_PATTERNS: Dict[str, List[str]] = {
         "maaş", "memur maaşı", "zam", "zam oranı", "enflasyon farkı",
         "ek gösterge", "3600 ek gösterge", "özlük hakları", "tazminat",
         "taban aylık", "seyyanen", "harcırah", "promosyon", "banka promosyonu",
-        "ikramiye", "tediye", "bayram ikramiyesi", "maaş katsayısı"
+        "ikramiye", "tediye", "bayram ikramiyesi", "maaş katsayısı",
+        "asgari ücret", "emekli", "emeklilik", "sgk", "prim", "bağ-kur",
+        "kıdem", "vergi", "bütçe", "enflasyon", "tüik", "tanıklık",
+        "ek ders", "nöbet ücreti", "yolluk", "kira yardımı", "zam ve tazminat"
     ],
     "ATAMA_KADRO": [
         "kpss", "kpss şartsız", "kpsssiz", "taban puan", "atama", "atamaları",
@@ -164,7 +185,10 @@ HIGH_INTEREST_PATTERNS: Dict[str, List[str]] = {
         "hukuk mesleklerine giriş", "sayıştay", "arabulucu", "yer değiştirme",
         "il içi", "sınav sonuçları", "başvuru kılavuzu", "cevap kâğıtları",
         "cevap kağıtları", "yönetici görevlendirme", "öğretmen ataması",
-        "sınav düzenleyecek", "eleme sınavı", "personel alım", "alım ilanı"
+        "sınav düzenleyecek", "eleme sınavı", "personel alım", "alım ilanı",
+        "kamu personeli", "memur", "devlet memuru", "kadroya geçiş",
+        "görevde yükselme", "unvan değişikliği", "öğretmen", "meb", "yök",
+        "akademisyen", "uzman yardımcısı", "müfettiş", "personel alacak"
     ],
     "ISCI_SOZLESMELI": [
         "sürekli işçi", "işçi alımı", "4/b", "4/d", "sözleşmeli personel",
@@ -181,7 +205,11 @@ HIGH_INTEREST_PATTERNS: Dict[str, List[str]] = {
     ],
     "MEVZUAT": [
         "resmi gazete", "yönetmelik değişikliği", "kanun teklifi", "cumhurbaşkanı kararı",
-        "kararname", "genelge", "disiplin affı", "tayin hakkı", "mazeret tayini"
+        "kararname", "genelge", "disiplin affı", "tayin hakkı", "mazeret tayini",
+        "danıştay", "anayasa mahkemesi", "aym", "sayıştay", "yargıtay",
+        "tbmm", "meclis", "trafik yönetmeliği", "kolluk", "yönetmelik",
+        "tebliğ", "yargı", "mahkeme", "adalet bakanlığı", "içişleri bakanlığı",
+        "sağlık bakanlığı", "hazine ve maliye"
     ]
 }
 

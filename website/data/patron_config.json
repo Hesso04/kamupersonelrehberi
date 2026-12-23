@@ -11,7 +11,7 @@
   "editor_settings": {
     "nvidia_model": "nvidia/nemotron-3-ultra-550b-a55b",
     "min_word_count": 280,
-    "max_articles_per_run": 35,
+    "max_articles_per_run": 40,
     "extra_instructions": ""
   },
   "cover_settings": {

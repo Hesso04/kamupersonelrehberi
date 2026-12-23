@@ -1187,11 +1187,15 @@ def build_news_pages(website_dir: Path, cfg: Optional[Dict[str, Any]] = None) ->
                 shutil.rmtree(hd, ignore_errors=True)
 
     cards_html = []
-    for a in articles:
+    cat_counts: Dict[str, int] = {}
+    lead_card_html = ""
+    for idx, a in enumerate(articles):
         slug = a["slug"]
         cover = a.get("cover_image") or "/assets/img/og-banner.png"
         alt = a.get("cover_alt") or a["headline"]
         pub_iso = (a.get("publish_date") or today)[:10]
+        cat_label = str(a.get("category_label") or "Resmi Duyuru").strip()
+        cat_counts[cat_label] = cat_counts.get(cat_label, 0) + 1
 
         from modules.content_hygiene import sanitize_public_source
 
@@ -1206,22 +1210,46 @@ def build_news_pages(website_dir: Path, cfg: Optional[Dict[str, Any]] = None) ->
         a["institution"] = pub_inst
         a["source_url"] = pub_url
 
-        cards_html.append(f"""
-        <article class="editorial-card apple-glass">
-          <a href="/haber/{esc(slug)}/">
-            <img src="{esc(cover)}" alt="{esc(alt)}" class="editorial-card-thumb" loading="lazy" width="1200" height="675">
-          </a>
-          <div class="editorial-card-body">
-            <span class="editorial-card-cat">{esc(a.get('category_label', 'Resmi Duyuru'))} • {esc(pub_inst)}</span>
-            <h2 class="editorial-card-title"><a href="/haber/{esc(slug)}/">{esc(a['headline'])}</a></h2>
-            <p class="editorial-card-excerpt">{esc(a.get('excerpt', ''))}</p>
-            <div class="editorial-card-footer">
-              <span>{esc(a.get('publish_date_formatted', pub_iso))}</span>
-              <a href="/haber/{esc(slug)}/" class="editorial-card-cta">Haberi Oku →</a>
-            </div>
-          </div>
-        </article>
-        """)
+        if idx == 0:
+            lead_card_html = f"""
+            <article class="news-lead-card apple-glass" data-cat="{esc(cat_label)}">
+              <a href="/haber/{esc(slug)}/" class="news-lead-media">
+                <img src="{esc(cover)}" alt="{esc(alt)}" class="news-lead-img" width="1200" height="675">
+              </a>
+              <div class="news-lead-body">
+                <span class="page-kicker">MANŞET • {esc(cat_label)}</span>
+                <h2 class="news-lead-title"><a href="/haber/{esc(slug)}/">{esc(a['headline'])}</a></h2>
+                <p class="news-lead-excerpt">{esc(a.get('excerpt', ''))}</p>
+                <div class="news-lead-meta">
+                  <span>{esc(pub_inst)}</span>
+                  <span>•</span>
+                  <span>{esc(a.get('publish_date_formatted', pub_iso))}</span>
+                  <span>•</span>
+                  <span>~{a.get('reading_time_min', 2)} dk okuma</span>
+                </div>
+                <div class="editorial-actions" style="margin-top:16px;">
+                  <a href="/haber/{esc(slug)}/" class="btn-editorial-primary">Haberi Oku →</a>
+                </div>
+              </div>
+            </article>
+            """
+        else:
+            cards_html.append(f"""
+            <article class="editorial-card apple-glass" data-cat="{esc(cat_label)}">
+              <a href="/haber/{esc(slug)}/">
+                <img src="{esc(cover)}" alt="{esc(alt)}" class="editorial-card-thumb" loading="lazy" width="1200" height="675">
+              </a>
+              <div class="editorial-card-body">
+                <span class="editorial-card-cat">{esc(cat_label)} • {esc(pub_inst)}</span>
+                <h2 class="editorial-card-title"><a href="/haber/{esc(slug)}/">{esc(a['headline'])}</a></h2>
+                <p class="editorial-card-excerpt">{esc(a.get('excerpt', ''))}</p>
+                <div class="editorial-card-footer">
+                  <span>{esc(a.get('publish_date_formatted', pub_iso))}</span>
+                  <a href="/haber/{esc(slug)}/" class="editorial-card-cta">Haberi Oku →</a>
+                </div>
+              </div>
+            </article>
+            """)
 
         related_news = [x for x in articles if x["slug"] != slug][:5]
         rel_list = "".join(
@@ -1327,17 +1355,46 @@ def build_news_pages(website_dir: Path, cfg: Optional[Dict[str, Any]] = None) ->
                 if child.is_dir() and child.name not in valid_haber_slugs:
                     shutil.rmtree(child, ignore_errors=True)
 
-    # Haberler Dizin Sayfası
+    # Haberler Dizin Sayfası (Manşet + Kategori Filtre Çubuğu + Modern Haber Odası Izgarası)
+    sorted_cats = sorted(cat_counts.items(), key=lambda kv: (-kv[1], kv[0]))
+    filter_pills = [f'<button type="button" class="news-filter-pill is-active" data-filter="ALL">Tümü <span>{len(articles)}</span></button>']
+    for cname, cnt in sorted_cats:
+        filter_pills.append(
+            f'<button type="button" class="news-filter-pill" data-filter="{esc(cname)}">{esc(cname)} <span>{cnt}</span></button>'
+        )
+    filter_js = """
+    <script>
+      (function(){
+        var pills = document.querySelectorAll('.news-filter-pill');
+        var cards = document.querySelectorAll('[data-cat]');
+        pills.forEach(function(btn){
+          btn.addEventListener('click', function(){
+            var f = btn.getAttribute('data-filter');
+            pills.forEach(function(b){ b.classList.remove('is-active'); });
+            btn.classList.add('is-active');
+            cards.forEach(function(el){
+              el.style.display = (f === 'ALL' || el.getAttribute('data-cat') === f) ? '' : 'none';
+            });
+          });
+        });
+      })();
+    </script>
+    """
     news_index_body = f"""
     <nav class="breadcrumb-nav" aria-label="Konum"><a href="/">Ana Sayfa</a><span class="breadcrumb-sep">/</span><span>Kamu Haberleri</span></nav>
     <section class="page-hero-card apple-glass">
-      <span class="page-kicker">TEYİTLİ RESMİ BÜLTENLER</span>
+      <span class="page-kicker">TEYİTLİ KAMU HABER ODASI • {len(articles)} GÜNCEL HABER</span>
       <h1 class="page-h1">Güncel Kamu Haberleri ve Resmi Duyurular</h1>
-      <p class="page-lead">ÖSYM, Millî Eğitim Bakanlığı, İletişim Başkanlığı, TOKİ ve resmi kurumların kamu personeli ile adayları ilgilendiren doğrulanmış haber arşivi.</p>
+      <p class="page-lead">ÖSYM, Millî Eğitim Bakanlığı, SGK, TOKİ, bakanlıklar ve kamu kurumlarının memur, sözleşmeli personel, işçi ile adayları ilgilendiren doğrulanmış haber arşivi.</p>
     </section>
+    {lead_card_html}
+    <div class="news-filter-bar" role="tablist" aria-label="Haber Kategorileri">
+      {"".join(filter_pills)}
+    </div>
     <section class="editorial-grid">
       {"".join(cards_html) if cards_html else '<p>Güncel resmi haberler hazırlanıyor...</p>'}
     </section>
+    {filter_js}
     """
     write_html(
         website_dir,

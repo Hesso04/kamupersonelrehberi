@@ -1122,11 +1122,45 @@ def export_data(output_paths: List[Path], extract_pdfs: bool = False) -> None:
             sort_ts = (j.created_at or j.application_start_date or j.application_end_date or now_naive_utc).isoformat()
             inst_norm_feat = normalize_tr(inst)
 
+            # Vague/inflected position temizliği (ör: "Mersin Üniversitesi Rektörlüğünden" -> "Öğretim Üyesi / Akademik Personel")
+            export_pos = pos
+            pos_norm_chk = normalize_tr(pos)
+            is_vague_pos = (
+                not export_pos
+                or len(export_pos) < 4
+                or bool(re.search(
+                    r"(?:rektörlüğünden|başkanlığından|bakanlığından|müdürlüğünden|valiliğinden|kaymakamlığından|komutanlığından)$",
+                    export_pos.strip(),
+                    flags=re.IGNORECASE,
+                ))
+                or (inst_norm_feat and len(inst_norm_feat) >= 8 and pos_norm_chk.startswith(inst_norm_feat[:-2]) and len(pos_norm_chk) <= len(inst_norm_feat) + 8)
+            )
+            if is_vague_pos:
+                pos_unvans: list[str] = []
+                for p_obj in (req_v2.get("positions") or []):
+                    uv = clean_scraped_text(p_obj.get("unvan") or "") if isinstance(p_obj, dict) else ""
+                    if uv and uv not in pos_unvans and not re.search(r"(?:rektörlüğü|başkanlığı|bakanlığı|müdürlüğü)(?:nden|ndan)?$", uv, re.I):
+                        pos_unvans.append(uv)
+                    if len(pos_unvans) >= 3:
+                        break
+                if pos_unvans:
+                    export_pos = ", ".join(pos_unvans)
+                elif "üniversite" in inst_norm_feat or "rektörlü" in inst_norm_feat or "akademik" in normalize_tr(cat_name):
+                    export_pos = "Akademik / Personel Alımı"
+                elif "belediye" in inst_norm_feat:
+                    export_pos = "Belediye Personel Alımı"
+                elif "sözleşmeli" in normalize_tr(cat_name):
+                    export_pos = "Sözleşmeli Personel Alımı"
+                elif "işçi" in normalize_tr(cat_name):
+                    export_pos = "Sürekli İşçi Alımı"
+                else:
+                    export_pos = "Resmi Personel Alımı"
+
             item = {
                 "id": j.id,
                 "institution": inst,
                 "title": clean_title,
-                "position": pos,
+                "position": export_pos,
                 "total_positions": quota,
                 "is_exact_quota": is_exact,
                 "quota_display": quota_display,

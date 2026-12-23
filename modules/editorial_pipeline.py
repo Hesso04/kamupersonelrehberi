@@ -133,27 +133,39 @@ def load_patron_config() -> Dict[str, Any]:
 
 
 def classify_visual_topic(title: str, institution: str = "", category: str = "") -> Tuple[str, str]:
-    """Haber/rehber metnine göre (stock_theme, kapak_rozet_etiketi) döner."""
+    """Haber/rehber metnine göre diskteki 16 gerçek stok kütüphanesi klasörüne (stock_theme, rozet_etiketi) döner."""
     hay = f"{title} {institution} {category}".lower()
 
-    if any(k in hay for k in ["kpss", "ösym", "tus", "yds", "ydts", "yks", "bursluluk", "sınav", "ekpss", "ales", "puan", "hmgs", "dus", "eus"]):
+    if any(k in hay for k in ["kpss", "ösym", "tus", "yds", "ydts", "yks", "bursluluk", "sınav", "ekpss", "ales", "puan", "hmgs", "dus", "eus", "tercih"]):
         return "sinav_kpss", "KPSS & SINAV"
-    if any(k in hay for k in ["meb", "millî eğitim", "milli eğitim", "okul", "öğrenci", "öğretmen", "pisa", "üniversite", "yök", "akademik"]):
+    if any(k in hay for k in ["asgari ücret", "emekli", "emeklilik", "maaş", "zam", "enflasyon", "tüik", "bütçe", "vergi", "sgk", "bağ-kur", "prim", "hazine", "maliye", "ikramiye", "ekonomi", "tazminat", "banka", "promosyon"]):
+        return "ekonomi_maliye", "EKONOMİ & MALİYE"
+    if any(k in hay for k in ["meb", "millî eğitim", "milli eğitim", "okul", "öğrenci", "öğretmen", "pisa", "üniversite", "yök", "akademik", "eğitim"]):
         return "egitim", "EĞİTİM & MEB"
-    if any(k in hay for k in ["toki", "konut", "kentsel", "anahtar teslim", "deprem konut", "sosyal konut"]):
+    if any(k in hay for k in ["toki", "konut", "kentsel", "anahtar teslim", "deprem konut", "sosyal konut", "lojman"]):
         return "konut_toki", "TOKİ & KONUT"
-    if any(k in hay for k in ["sağlık", "hastane", "doktor", "hemşire", "tıp"]):
+    if any(k in hay for k in ["sağlık", "hastane", "doktor", "hemşire", "tıp", "ilaç", "aşı"]):
         return "saglik", "SAĞLIK & KAMU"
-    if any(k in hay for k in ["cop31", "iklim", "çevre", "orman", "tarım", "su işleri", "su kaynak", "ekosistem"]):
+    if any(k in hay for k in ["trafik", "otoyol", "kolluk", "polis", "emniyet", "jandarma", "bekçi", "içişleri", "icisleri", "güvenlik", "siber suç"]):
+        return "emniyet_guvenlik", "EMNİYET & KOLLUK"
+    if any(k in hay for k in ["tsk", "askeri", "savunma", "msb", "kızılelma", "sahil güvenlik", "subay", "astsubay"]):
+        return "savunma_tsk", "SAVUNMA & TSK"
+    if any(k in hay for k in ["enerji", "sanayi", "petrol", "doğalgaz", "elektrik", "nükleer", "maden", "üretim"]):
+        return "enerji_sanayi", "ENERJİ & SANAYİ"
+    if any(k in hay for k in ["ulaştırma", "demiryolu", "tcdd", "havalimanı", "metro", "köprü", "karayolu", "denizcilik"]):
+        return "ulastirma_altyapi", "ULAŞTIRMA & ALTYAPI"
+    if any(k in hay for k in ["afad", "deprem", "afet", "acil durum", "kurtarma"]):
+        return "afad_acil", "AFAD & ACİL"
+    if any(k in hay for k in ["tarım", "orman", "çiftçi", "hayvancılık", "su işleri", "dsi"]):
+        return "tarim_orman", "TARIM & ORMAN"
+    if any(k in hay for k in ["cop31", "iklim", "çevre", "ekosistem", "sıfır atık", "şehircilik"]):
         return "iklim_cevre", "İKLİM & ÇEVRE"
-    if any(k in hay for k in ["belediye", "zabıta", "itfaiye", "yerel yönetim", "mahalli"]):
+    if any(k in hay for k in ["belediye", "zabıta", "itfaiye", "yerel yönetim", "mahalli", "valilik", "valiliği", "büyükşehir"]):
         return "belediye_sehir", "YEREL YÖNETİM"
-    if any(k in hay for k in ["bilişim", "yazılım", "dijital", "siber", "teknoloji"]):
+    if any(k in hay for k in ["bilişim", "yazılım", "dijital", "siber", "teknoloji", "yapay zeka"]):
         return "bilisim", "BİLİŞİM & TEKNOLOJİ"
-    if any(k in hay for k in ["kanun", "mevzuat", "657", "4/b", "arabulucu", "çsgb", "sosyal güvenlik", "sgk", "güvenlik soruşturması", "arşiv araştırması", "maaş", "özlük", "sözleşmeli"]):
-        return "adalet_mevzuat", "MEVZUAT & ÖZLÜK"
-    if any(k in hay for k in ["kızılelma", "savunma", "oruç reis", "enerji", "tsk", "jandarma", "polis", "emniyet", "sahil güvenlik", "güvenlik korucusu", "özel güvenlik", "askeri", "sismik"]):
-        return "savunma_enerji", "SAVUNMA & ENERJİ"
+    if any(k in hay for k in ["kanun", "mevzuat", "657", "4/b", "arabulucu", "çsgb", "tanıklık", "mahkeme", "danıştay", "yargıtay", "aym", "anayasa", "sayıştay", "adalet", "tbmm", "meclis", "yönetmelik", "kararname", "genelge", "özlük", "disiplin"]):
+        return "adalet_mevzuat", "MEVZUAT & YARGI"
     return "kamu_resmi", "RESMİ GÜNDEM"
 
 
@@ -453,25 +465,50 @@ Resmi Kaynak Metin:
                     "generated_by": "nvidia_nemotron_550b_agent" if self.nvidia_key else "groq_agent",
                 }
 
-        # Yapılandırılmış Tam Metin Fallback (LLM erişilemediğinde)
-        paragraphs = [p.strip() for p in full_source_text.split("\n\n") if len(p.strip()) >= 45]
-        if len(" ".join(paragraphs).split()) >= 80:
+        # Yapılandırılmış Tam Metin Fallback (LLM erişilemediğinde veya kısa RSS özetlerinde)
+        raw_summary = scrub_competitor_mentions(clean_whitespace(item.get("summary") or item.get("content") or ""))
+        combined_source = "\n\n".join(x for x in (full_source_text.strip(), raw_summary) if x and len(x) >= 30)
+        paragraphs = [p.strip() for p in combined_source.split("\n\n") if len(p.strip()) >= 35]
+        # Tekrarlanan paragrafları temizle
+        dedup_p: List[str] = []
+        seen_p_key = set()
+        for p in paragraphs:
+            k = p[:75].lower()
+            if k not in seen_p_key:
+                seen_p_key.add(k)
+                dedup_p.append(p)
+        paragraphs = dedup_p
+
+        if paragraphs and len(" ".join(paragraphs).split()) >= 12:
             clean_title = sanitize_headline(raw_title, max_len=105)
             lead_text = paragraphs[0]
             body_parts = [
-                f"<p><strong>{institution}</strong> tarafından {pub_date} tarihinde yayımlanan resmi duyurunun ayrıntıları netleşti. {lead_text}</p>",
+                f"<p><strong>{institution}</strong> tarafından {pub_date} tarihinde paylaşılan resmi bilgilendirme kapsamında kamu çalışanları ve adayları ilgilendiren önemli detaylar netleşti. {lead_text}</p>",
                 '<div class="callout-box"><div class="callout-box-title">Öne Çıkan Resmi Bilgiler</div><ul>'
-                f"<li><strong>Yayımlayan Kurum:</strong> {institution}</li>"
-                f"<li><strong>Duyuru Tarihi:</strong> {pub_date}</li>"
-                f"<li><strong>Resmi Kaynak:</strong> {source_name}</li>"
+                f"<li><strong>İlgili Kurum:</strong> {institution}</li>"
+                f"<li><strong>Yayın Tarihi:</strong> {pub_date}</li>"
+                f"<li><strong>Kategori / Kapsam:</strong> {source_name}</li>"
+                "<li><strong>Doğrulama Durumu:</strong> Resmi kamu duyurusu esas alınarak derlenmiştir</li>"
                 "</ul></div>",
                 "<h2>Resmi Açıklamanın Ayrıntıları</h2>",
             ]
-            for p in paragraphs[1:9]:
-                body_parts.append(f"<p>{p}</p>")
+            if len(paragraphs) > 1:
+                for p in paragraphs[1:9]:
+                    body_parts.append(f"<p>{p}</p>")
+            else:
+                body_parts.append(
+                    f"<p>{lead_text} Söz konusu duyuru kapsamında yürütülecek işlemler ve uygulama esasları ilgili kurumun resmi kanallarında yayımlanan metin doğrultusunda ilerlemektedir.</p>"
+                )
             body_parts.extend([
-                "<h2>Kamu Personeli ve Adaylar İçin Değerlendirme</h2>",
-                f"<p>{institution} tarafından paylaşılan bu gelişme, kamu kurumlarında görev yapan personel ve yeni alım süreçlerini takip eden adaylar açısından önem taşımaktadır. Resmi duyuru metni ve başvuru detayları için ilgili kurumun resmî duyuru kanallarının takip edilmesi önerilir.</p>",
+                "<h2>Kamu Personeli ve Adaylar İçin Ne Anlama Geliyor?</h2>",
+                f"<p>{institution} kaynaklı bu gelişme; kamu kurumlarında görev yapan personel, emeklilik ve özlük haklarını takip eden çalışanlar ile merkezi veya kurumsal alım süreçlerine hazırlanan adaylar açısından doğrudan önem taşımaktadır. Değişikliklerin kapsamı, takvimi ve varsa başvuru şartları yalnızca resmi duyuru metninde yer alan hükümler çerçevesinde değerlendirilmelidir.</p>",
+                "<ul>"
+                "<li>Gelişmeye ilişkin tüm resmi güncellemeler ve duyuru metinleri ilgili kurumun resmi internet sitesi üzerinden teyit edilmelidir.</li>"
+                "<li>Varsa başvuru, sınav, tercih veya itiraz süreleri takvime göre kontrol edilmeli ve son gün yoğunluğuna bırakılmamalıdır.</li>"
+                "<li>Kişisel veri güvenliği açısından yalnızca e-Devlet Kapısı ve resmi <strong>.gov.tr</strong> uzantılı kanallar kullanılmalıdır.</li>"
+                "</ul>",
+                "<h2>Resmi Süreç ve Takip Adımları</h2>",
+                f"<p>Kamu Personel Rehberi editör ekibi olarak {institution} tarafından yayımlanan duyurularla birlikte yeni personel alımı, sınav kılavuzu ve mevzuat düzenlemelerini düzenli olarak izlemekteyiz. Konuya ilişkin ilave kılavuz, ek takvim veya yeni resmi açıklama yayımlanması hâlinde bu sayfa ve ana gündem akışımız üzerinden güncel bilgiler paylaşılmaya devam edilecektir.</p>",
             ])
             html_out = "\n".join(body_parts)
             return {
@@ -503,6 +540,25 @@ class VisualCuratorAgent:
     Düz tek renk kutu ASLA üretmez!
     """
 
+    THEME_FALLBACKS: Dict[str, List[str]] = {
+        "kamu_resmi": ["kamu_resmi", "adalet_mevzuat", "ekonomi_maliye", "belediye_sehir", "ulastirma_altyapi", "egitim"],
+        "ekonomi_maliye": ["ekonomi_maliye", "kamu_resmi", "adalet_mevzuat", "enerji_sanayi"],
+        "adalet_mevzuat": ["adalet_mevzuat", "kamu_resmi", "ekonomi_maliye", "emniyet_guvenlik"],
+        "sinav_kpss": ["sinav_kpss", "egitim", "bilisim", "kamu_resmi"],
+        "egitim": ["egitim", "sinav_kpss", "kamu_resmi", "bilisim"],
+        "konut_toki": ["konut_toki", "belediye_sehir", "ulastirma_altyapi", "ekonomi_maliye"],
+        "saglik": ["saglik", "afad_acil", "kamu_resmi", "ekonomi_maliye"],
+        "emniyet_guvenlik": ["emniyet_guvenlik", "savunma_tsk", "adalet_mevzuat", "ulastirma_altyapi"],
+        "savunma_tsk": ["savunma_tsk", "emniyet_guvenlik", "enerji_sanayi", "ulastirma_altyapi"],
+        "enerji_sanayi": ["enerji_sanayi", "ulastirma_altyapi", "ekonomi_maliye", "iklim_cevre"],
+        "ulastirma_altyapi": ["ulastirma_altyapi", "belediye_sehir", "enerji_sanayi", "kamu_resmi"],
+        "afad_acil": ["afad_acil", "emniyet_guvenlik", "saglik", "iklim_cevre"],
+        "tarim_orman": ["tarim_orman", "iklim_cevre", "enerji_sanayi", "belediye_sehir"],
+        "iklim_cevre": ["iklim_cevre", "tarim_orman", "belediye_sehir", "ulastirma_altyapi"],
+        "belediye_sehir": ["belediye_sehir", "konut_toki", "ulastirma_altyapi", "kamu_resmi"],
+        "bilisim": ["bilisim", "sinav_kpss", "enerji_sanayi", "ekonomi_maliye"],
+    }
+
     def __init__(self, covers_dir: Path, config: Optional[Dict[str, Any]] = None):
         self.covers_dir = covers_dir
         self.covers_dir.mkdir(parents=True, exist_ok=True)
@@ -511,6 +567,8 @@ class VisualCuratorAgent:
         self.cover_cfg = self.config.get("cover_settings", {})
         self.pexels_key = os.getenv("PEXELS_API_KEY", "").strip()
         self._used_pexels_ids = set()
+        self._used_photo_counts: Dict[str, int] = {}
+        self._last_theme_used: str = ""
 
     def _find_font(self, size: int, bold: bool = False):
         candidates = [
@@ -533,22 +591,36 @@ class VisualCuratorAgent:
         return None, None
 
     def _pick_stock_photo(self, slug: str, theme_key: str) -> Tuple[Optional[Image.Image], str]:
-        """Yerel Küratörlü Stok Görsel Kütüphanesinden deterministik olarak fotoğraf seçer.
-        Temada 0 görsel varsa (örn. savunma_enerji) kamu_resmi'ne düşmez; tipografik kurumsal kapak için None döner."""
+        """16 temalı yerel stok havuzundan ardışık tekrarları önleyen görsel seçimi yapar."""
         if not self.cover_cfg.get("use_stock_library", True):
             return None, "Kamu Personel Rehberi"
-        if not theme_key:
-            return None, "Kamu Personel Rehberi Kurumsal Arşivi"
-        theme_folder = self.stock_dir / theme_key
-        files = sorted(theme_folder.glob("*.webp")) if theme_folder.exists() else []
-        if not files:
+
+        ring = list(self.THEME_FALLBACKS.get(theme_key, [theme_key, "kamu_resmi"]))
+        available = [t for t in ring if (self.stock_dir / t).exists() and list((self.stock_dir / t).glob("*.webp"))]
+        if not available:
             return None, "Kamu Personel Rehberi Kurumsal Arşivi"
 
+        # Birincil tema zaten son kartta veya 2+ kez kullanıldıysa en az kullanılan uyumlu temaya geç
+        primary = available[0]
+        if (
+            len(available) > 1
+            and (primary == self._last_theme_used or self._used_photo_counts.get(primary, 0) > min(self._used_photo_counts.get(t, 0) for t in available))
+        ):
+            chosen_theme = min(
+                [t for t in available if t != self._last_theme_used] or available,
+                key=lambda t: (self._used_photo_counts.get(t, 0), ring.index(t)),
+            )
+        else:
+            chosen_theme = primary
+
+        files = sorted((self.stock_dir / chosen_theme).glob("*.webp"))
         seed = int(hashlib.md5(slug.encode("utf-8")).hexdigest()[:8], 16)
         chosen = files[seed % len(files)]
+        self._used_photo_counts[chosen_theme] = self._used_photo_counts.get(chosen_theme, 0) + 1
+        self._last_theme_used = chosen_theme
         try:
             im = Image.open(chosen).convert("RGB")
-            return im, "Kamu Personel Rehberi Stok Görsel Kütüphanesi"
+            return im, "Kamu Personel Rehberi Görsel Arşivi"
         except Exception:
             return None, "Kamu Personel Rehberi Kurumsal Arşivi"
 
@@ -594,100 +666,82 @@ class VisualCuratorAgent:
         out_path: Path,
     ) -> None:
         w, h = 1200, 675
-        blur_radius = float(self.cover_cfg.get("blur_radius", 2.2))
-        scrim_strength = float(self.cover_cfg.get("scrim_strength", 0.86))
         show_watermark = bool(self.cover_cfg.get("show_domain_watermark", True))
+        seed = int(hashlib.md5(slug.encode("utf-8")).hexdigest()[:8], 16)
 
-        # 1. Arka Plan Fotoğrafını 16:9 Kırp, Hafif Blur & Kontrast Uygula
+        # 1. Keskin, temiz fotoğrafik kapak + hafif deterministik kadraj/ton farklılaştırması
         if bg_img is not None:
-            ratio = max(w / bg_img.width, h / bg_img.height)
+            zoom = 1.0 + (seed % 3) * 0.04  # 1.00 / 1.04 / 1.08
+            ratio = max(w / bg_img.width, h / bg_img.height) * zoom
             nw, nh = max(w, int(bg_img.width * ratio)), max(h, int(bg_img.height * ratio))
             base = bg_img.resize((nw, nh), Image.Resampling.LANCZOS)
-            left = (nw - w) // 2
-            top = (nh - h) // 2
+            max_left = max(0, nw - w)
+            max_top = max(0, nh - h)
+            left = int(max_left * ((seed % 5) / 4.0)) if max_left else 0
+            top = int(max_top * (((seed // 5) % 3) / 2.0)) if max_top else 0
             base = base.crop((left, top, left + w, top + h)).convert("RGBA")
-            if blur_radius > 0:
-                base = base.filter(ImageFilter.GaussianBlur(radius=blur_radius))
-            base = ImageEnhance.Contrast(base).enhance(1.06)
-            base = ImageEnhance.Color(base).enhance(0.88)
+            base = base.filter(ImageFilter.GaussianBlur(radius=0.6))
+            base = ImageEnhance.Contrast(base).enhance(1.06 + ((seed % 3) - 1) * 0.03)
+            base = ImageEnhance.Color(base).enhance(0.96 + ((seed % 3) - 1) * 0.05)
         else:
-            # En kötü durum fotoğrafik lacivert degrade
             base = Image.new("RGBA", (w, h), (15, 38, 62, 255))
 
-        # 2. Çok Katmanlı Yönlü Kurumsal Scrim (Sol + Alt Koyu Lacivert, Sağ Üst Fotoğraf Görünür)
-        gw, gh = 64, 36
+        # 2. Modern editoryal alt degrade scrim (fotoğraf canlı ve net kalır, alt bant okunur)
+        gw, gh = 32, 64
         grad = Image.new("RGBA", (gw, gh))
         px = grad.load()
-        max_alpha = int(max(0.55, min(0.95, scrim_strength)) * 255)
-        min_alpha = int(max_alpha * 0.34)
         for yy in range(gh):
-            ty = yy / (gh - 1)  # yukarı=0, aşağı=1
+            ty = yy / (gh - 1)
+            if ty < 0.22:
+                a = int(75 * (1.0 - ty / 0.22))
+            elif ty < 0.62:
+                a = 12
+            else:
+                norm = (ty - 0.62) / 0.38
+                a = int(12 + 198 * (norm ** 1.25))
             for xx in range(gw):
-                tx = xx / (gw - 1)  # sol=0, sağ=1
-                # Sol ve alt bölgeler daha koyu, sağ üst daha açık
-                weight = 0.62 * (1.0 - tx) + 0.38 * ty
-                a = int(min_alpha + (max_alpha - min_alpha) * min(1.0, weight * 1.15))
-                px[xx, yy] = (8, 22, 38, a)
+                px[xx, yy] = (7, 18, 32, a)
         scrim = grad.resize((w, h), Image.Resampling.BILINEAR)
         canvas = Image.alpha_composite(base, scrim)
 
         draw = ImageDraw.Draw(canvas)
 
-        # 3. Sol Dikey Kurumsal Vurgu Çizgisi
-        draw.rectangle([54, 70, 60, 600], fill=(56, 189, 248, 235))
-
-        # 4. Taşmayan Otomatik Ölçümlü Kategori Rozeti
+        # 3. Sol üst temiz kategori rozeti (görsel üzerinde tekrarlanan başlık metni YOK)
         font_badge = self._find_font(20, bold=True)
-        badge_text = f"{theme_label}  •  TEYİTLİ BİLGİ"
+        badge_text = theme_label
         bb = draw.textbbox((0, 0), badge_text, font=font_badge)
         bw = bb[2] - bb[0]
         bh = bb[3] - bb[1]
-        pill_x1, pill_y1 = 84, 74
-        pill_x2 = min(1120, pill_x1 + bw + 40)
-        pill_y2 = pill_y1 + bh + 22
+        pill_x1, pill_y1 = 42, 36
+        pill_x2 = min(1150, pill_x1 + bw + 36)
+        pill_y2 = pill_y1 + bh + 18
         draw.rounded_rectangle(
             [pill_x1, pill_y1, pill_x2, pill_y2],
-            radius=20,
-            fill=(19, 59, 92, 210),
-            outline=(56, 189, 248, 220),
+            radius=999,
+            fill=(15, 42, 71, 215),
+            outline=(56, 189, 248, 225),
             width=2,
         )
-        draw.text((pill_x1 + 20, pill_y1 + 9), badge_text, fill=(224, 242, 254, 255), font=font_badge)
+        draw.text((pill_x1 + 18, pill_y1 + 7), badge_text, fill=(240, 249, 255, 255), font=font_badge)
 
-        # 5. Akıllı Dinamik Punto & Temiz Başlık Tipografisi
-        clean_title = sanitize_headline(title, max_len=105)
-        t_len = len(clean_title)
-        title_size = 46 if t_len <= 55 else (40 if t_len <= 80 else 35)
-        font_title = self._find_font(title_size, bold=True)
-        lines = self._wrap_text_px(draw, clean_title, font_title, max_width=1025, max_lines=4)
-        line_step = int(title_size * 1.32)
-
-        y_cursor = 160 if len(lines) >= 3 else 190
-        for line in lines:
-            # Okunabilirlik için ince drop shadow
-            draw.text((86, y_cursor + 2), line, fill=(0, 0, 0, 150), font=font_title)
-            draw.text((84, y_cursor), line, fill=(248, 250, 252, 255), font=font_title)
-            y_cursor += line_step
-
-        # 6. Alt Bilgi Bandı (Yatay Ayırıcı + Kurum + Sağdan Hizalı Domain)
-        draw.line([(84, 548), (1126, 548)], fill=(255, 255, 255, 65), width=2)
-        font_sub = self._find_font(22, bold=True)
-        font_dom = self._find_font(21, bold=False)
+        # 4. Alt bant: sol kurum etiketi + sağ domain filigranı
+        font_sub = self._find_font(21, bold=True)
+        font_dom = self._find_font(20, bold=False)
 
         inst_raw = clean_whitespace(institution)
-        if len(inst_raw) > 58:
-            inst_clean = inst_raw[:58].rsplit(" ", 1)[0].rstrip(" (-:,")
+        if len(inst_raw) > 54:
+            inst_clean = inst_raw[:54].rsplit(" ", 1)[0].rstrip(" (-:,")
         else:
             inst_clean = inst_raw
-        draw.text((84, 570), inst_clean, fill=(125, 211, 252, 255), font=font_sub)
+        draw.text((44, 613), inst_clean, fill=(248, 250, 252, 235), font=font_sub)
 
         if show_watermark:
             dom = "kamupersonelrehberiniz.me"
             db = draw.textbbox((0, 0), dom, font=font_dom)
             dw = db[2] - db[0]
-            draw.text((1126 - dw, 571), dom, fill=(203, 213, 225, 230), font=font_dom)
+            draw.text((1156 - dw, 614), dom, fill=(203, 213, 225, 225), font=font_dom)
 
-        canvas.convert("RGB").save(out_path, "WEBP", quality=84)
+        canvas.convert("RGB").save(out_path, "WEBP", quality=86)
 
     def ensure_cover(
         self,

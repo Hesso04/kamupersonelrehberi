@@ -63,7 +63,7 @@ SYNTHETIC_NEWS_TITLES = [
 OFFICIAL_DOMAIN_HINTS = (
     ".gov.tr", ".edu.tr", ".bel.tr", ".org.tr", ".pol.tr", ".tsk.tr",
     ".av.tr", ".k12.tr", "ilan.gov.tr", "resmigazete.gov.tr", "iskur.gov.tr",
-    "cbiko.gov.tr", "osym.gov.tr", "toki.gov.tr", "aa.com.tr", "trt.net.tr",
+    "cbiko.gov.tr", "osym.gov.tr", "toki.gov.tr", "aa.com.tr", "trt.net.tr", "trthaber.com",
     "kamupersonelrehberiniz.me",
 )
 NEWS_EXTRA_DOMAIN_HINTS = ("memurlar.net",)
