@@ -42,6 +42,7 @@ def build_agent_telemetry() -> Dict[str, Any]:
     editorial = _read_json(website_dir / "data" / "editorial_news.json")
     jobs = _read_json(website_dir / "data" / "jobs.json")
     briefing = _read_json(website_dir / "data" / "ai_briefing.json")
+    growth = _read_json(website_dir / "data" / "growth_strategy_report.json")
     stock_manifest = _read_json(website_dir / "data" / "stock_library_manifest.json")
 
     raw_list = raw_news.get("news", [])
@@ -144,6 +145,24 @@ def build_agent_telemetry() -> Dict[str, Any]:
                 "Brifing": (
                     "Nemotron-550B" if "nemotron" in (briefing.get("model") or "").lower()
                     else ("Groq-70B" if "groq" in (briefing.get("model") or "").lower() or "llama" in (briefing.get("model") or "").lower()
+                    else "Yerel Analitik")
+                ),
+            },
+        },
+        {
+            "id": "growth_strategist",
+            "name": "Büyüme & Rekabet Stratejisti",
+            "module": "GrowthStrategistAgent",
+            "role": "Canlı analitik + rakip analizi (memurlar.net, isinolsa) ile SEO, Discover ve ürün büyüme önerileri üretir",
+            "status": "active" if growth else "idle",
+            "last_run": growth.get("generated_at") or "",
+            "metrics": {
+                "Google Payı": f"%{(growth.get('signals', {}).get('kpis', {})).get('google_share_pct', 0)}",
+                "Mobil Oranı": f"%{(growth.get('signals', {}).get('kpis', {})).get('mobile_share_pct', 0)}",
+                "Öneri / Fırsat": len(growth.get("recommendations") or []),
+                "Motor": (
+                    "Nemotron-550B" if "nemotron" in (growth.get("engine") or "").lower()
+                    else ("Groq-70B" if "llama" in (growth.get("engine") or "").lower() or "groq" in (growth.get("engine") or "").lower()
                     else "Yerel Analitik")
                 ),
             },

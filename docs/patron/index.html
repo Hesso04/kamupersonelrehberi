@@ -893,7 +893,7 @@
       <button class="nav-item" onclick="switchTab('tab-traffic', this)"><span>Trafik &amp; Aramalar</span></button>
 
       <div class="sb-group">Operasyon &amp; İçerik</div>
-      <button class="nav-item" onclick="switchTab('tab-agents', this)"><span>Ajan Takibi &amp; Komuta</span><span class="nav-count" id="sb-agent-cnt">5</span></button>
+      <button class="nav-item" onclick="switchTab('tab-agents', this)"><span>Ajan Takibi &amp; Komuta</span><span class="nav-count" id="sb-agent-cnt">6</span></button>
       <button class="nav-item" onclick="switchTab('tab-social', this)"><span>Sosyal Medya Stüdyosu</span><span class="nav-count" id="sb-social-badge">3 PİK</span></button>
       <button class="nav-item" onclick="switchTab('tab-robot', this)"><span>Atama Robotu &amp; Üyeler</span><span class="nav-count" id="sb-robot-badge">PASİF</span></button>
       <button class="nav-item" onclick="switchTab('tab-content', this)"><span>İçerik &amp; Stok Görsel</span><span class="nav-count" id="sb-stock-cnt">-</span></button>
@@ -1133,6 +1133,7 @@
           <button class="btn-outline" onclick="triggerWorkflow('editorial_only')">Sadece AI Haber/Görsel Üret</button>
           <button class="btn-outline" onclick="triggerWorkflow('rebuild_covers')">Tüm Kapakları Stokla Yenile</button>
           <button class="btn-outline" onclick="triggerWorkflow('briefing_only')">NVIDIA Brifing Güncelle</button>
+          <button class="btn-outline" onclick="triggerWorkflow('growth_research')">🚀 Büyüme &amp; Rakip Araştırması</button>
           <button class="btn-outline" onclick="switchTabById('tab-system')">GitHub Token Bağla</button>
         </div>
 
@@ -1152,6 +1153,20 @@
 
       <div class="agents-grid" id="agents-grid">
         <div class="agent-card"><span style="color:var(--text-3);">Ajan telemetrisi yükleniyor...</span></div>
+      </div>
+
+      <!-- 6. AJAN: BÜYÜME & REKABET STRATEJİSTİ RAPORU -->
+      <div class="card" id="growth-strategy-card" style="margin-bottom:16px;">
+        <div class="card-head" style="margin-bottom:12px;">
+          <div>
+            <div class="card-title">Büyüme &amp; Rekabet Stratejisti Raporu</div>
+            <div class="card-sub" id="growth-meta-sub">Canlı analitik + memurlar.net / isinolsa rakip kıyaslaması ve öncelikli büyüme planı</div>
+          </div>
+          <span class="badge badge-ok" id="growth-engine-badge">Yükleniyor...</span>
+        </div>
+        <div id="growth-strategy-body" style="font-size:13px;color:var(--text-2);">
+          Strateji raporu yükleniyor...
+        </div>
       </div>
 
       <div class="grid-2-eq">
@@ -2494,7 +2509,7 @@
       'tab-overview': ['Genel Bakış', 'Gerçek zamanlı Supabase analitik, trafik ve dönüşüm metrikleri'],
       'tab-ai': ['AI Site Asistanı', 'Canlı verilere bağlı yapay zeka sohbeti ve NVIDIA Nemotron-550B brifingi'],
       'tab-traffic': ['Trafik & Aramalar', 'Referrer kanalları, site içi aramalar ve son 25 canlı hareket'],
-      'tab-agents': ['Ajan Takibi & Komuta Merkezi', '5 otonom ajanın canlı durumu, özel makale üretimi ve GitHub Actions'],
+      'tab-agents': ['Ajan Takibi & Komuta Merkezi', '6 otonom ajanın canlı durumu, büyüme/rakip araştırması ve GitHub Actions'],
       'tab-social': ['Sosyal Medya Stüdyosu', 'V1 Master kapak, 16 tema stok kütüphanesi, sesli 9:16 Reels stüdyosu ve çok kanallı hibrit kuyruk'],
       'tab-robot': ['Atama Robotu & Üye Yönetimi', 'Yayın aç/kapa kontrolü, Firebase üyeleri ve kötüye kullanım moderasyonu'],
       'tab-content': ['İçerik & Stok Görsel Yönetimi', 'Yayındaki AI haberler, kapak blur/karartma ayarları ve stok kütüphanesi'],
@@ -2604,7 +2619,7 @@
     async function refreshAllData() {
       try {
         const ts = Date.now();
-        const [rpcData, jR, nR, aiR, agR, stR, cfR, shR] = await Promise.all([
+        const [rpcData, jR, nR, aiR, agR, grR, stR, cfR, shR] = await Promise.all([
           fetchAnalyticsDashboard(STATE.analyticsRange).catch(err => {
             console.warn('RPC fallback:', err);
             return null;
@@ -2613,6 +2628,7 @@
           fetch('/data/editorial_news.json?t=' + ts),
           fetch('/data/ai_briefing.json?t=' + ts).catch(() => null),
           fetch('/data/agent_runs.json?t=' + ts).catch(() => null),
+          fetch('/data/growth_strategy_report.json?t=' + ts).catch(() => null),
           fetch('/data/stock_library_manifest.json?t=' + ts).catch(() => null),
           fetch('/data/patron_config.json?t=' + ts).catch(() => null),
           fetch('/data/scraper_health.json?t=' + ts).catch(() => null)
@@ -2631,6 +2647,7 @@
         STATE.newsData = nR.ok ? await nR.json() : { articles: [], meta: {} };
         STATE.aiBriefing = (aiR && aiR.ok) ? await aiR.json() : null;
         STATE.agentRuns = (agR && agR.ok) ? await agR.json() : null;
+        STATE.growthReport = (grR && grR.ok) ? await grR.json() : null;
         STATE.stockManifest = (stR && stR.ok) ? await stR.json() : null;
         STATE.config = (cfR && cfR.ok) ? await cfR.json() : null;
         STATE.scraperHealth = (shR && shR.ok) ? await shR.json() : null;
@@ -3080,6 +3097,97 @@
             <td class="mono" style="text-align:right;">${o.word_count}</td>
           </tr>`).join('')
         : '<tr><td colspan="3" style="color:var(--text-3);">Henüz makale yok.</td></tr>';
+
+      renderGrowthStrategyReport();
+    }
+
+    function renderGrowthStrategyReport() {
+      const box = document.getElementById('growth-strategy-body');
+      const sub = document.getElementById('growth-meta-sub');
+      const badge = document.getElementById('growth-engine-badge');
+      if (!box) return;
+      const g = STATE.growthReport;
+      if (!g || !g.signals) {
+        if (badge) badge.textContent = 'Bekleniyor';
+        box.innerHTML = '<div style="color:var(--text-3);">Henüz büyüme stratejisi raporu oluşturulmadı. Yukarıdan "Büyüme &amp; Rakip Araştırması" butonunu çalıştırabilirsiniz.</div>';
+        return;
+      }
+      const k = g.signals.kpis || {};
+      const c = g.signals.content || {};
+      const recs = g.recommendations || [];
+      const matrix = g.competitor_matrix || [];
+      const faqs = g.faq_insights || [];
+      if (sub) sub.textContent = `Son güncelleme: ${g.generated_at_tr || '-'} • Kaynak: ${g.signals.data_source || 'canlı DB'} • ${c.sitemap_pages || 0} statik sayfa`;
+      if (badge) badge.textContent = (String(g.engine || '').toLowerCase().includes('nemotron') ? 'Nemotron-550B' : (String(g.engine || '').toLowerCase().includes('llama') ? 'Groq-70B' : 'Canlı Veri Motoru'));
+
+      const kpiStrip = `
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:14px;">
+          <div style="padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--bg-2);">
+            <div style="font-size:11px;color:var(--text-3);">Google Organik Payı</div>
+            <div style="font-size:20px;font-weight:700;">%${esc(k.google_share_pct ?? 0)}</div>
+          </div>
+          <div style="padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--bg-2);">
+            <div style="font-size:11px;color:var(--text-3);">Mobil / In-App Oranı</div>
+            <div style="font-size:20px;font-weight:700;">%${esc(k.mobile_share_pct ?? 0)}</div>
+          </div>
+          <div style="padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--bg-2);">
+            <div style="font-size:11px;color:var(--text-3);">Başvuru Dönüşümü</div>
+            <div style="font-size:20px;font-weight:700;">%${esc(k.apply_conversion_pct ?? 0)}</div>
+          </div>
+          <div style="padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--bg-2);">
+            <div style="font-size:11px;color:var(--text-3);">Öncelikli Öneri</div>
+            <div style="font-size:20px;font-weight:700;">${recs.length} aksiyon</div>
+          </div>
+        </div>
+      `;
+
+      const summaryHtml = g.executive_summary
+        ? `<div style="padding:12px 14px;border-left:3px solid var(--accent, #3b82f6);background:var(--bg-2);border-radius:8px;margin-bottom:14px;line-height:1.6;">${esc(g.executive_summary)}</div>`
+        : '';
+
+      const matrixHtml = matrix.length ? `
+        <div style="overflow-x:auto;margin-bottom:16px;">
+          <table class="tbl">
+            <thead><tr><th>Rekabet Alanı</th><th>Bizim Durumumuz</th><th>Rakipler (memurlar.net / isinolsa)</th><th>Öncelikli Hamle</th></tr></thead>
+            <tbody>
+              ${matrix.map(r => `<tr>
+                <td style="font-weight:600;">${esc(r.pillar)}<div style="margin-top:4px;"><span class="badge ${r.gap_level === 'Kritik' ? 'badge-warn' : ''}">${esc(r.gap_level)}</span></div></td>
+                <td style="font-size:12px;color:var(--text-2);">${esc(r.our_status)}</td>
+                <td style="font-size:12px;color:var(--text-3);">${esc(r.competitor_benchmark)}</td>
+                <td style="font-size:12px;">${esc(r.priority_move)}</td>
+              </tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+      ` : '';
+
+      const recsHtml = recs.length ? `
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:10px;margin-bottom:16px;">
+          ${recs.map(r => {
+            const pCls = String(r.priority || '').startsWith('P0') ? 'badge-warn' : 'badge-ok';
+            return `<div style="padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--bg-2);">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
+                <span class="mono" style="font-size:11px;color:var(--text-3);">${esc(r.id)} • ${esc(r.category)}</span>
+                <span class="badge ${pCls}">${esc(r.priority)}</span>
+              </div>
+              <div style="font-weight:700;font-size:13.5px;margin-bottom:6px;">${esc(r.title)}</div>
+              <div style="font-size:12px;color:var(--text-2);margin-bottom:6px;"><strong>Kanıt:</strong> ${esc(r.problem_evidence)}</div>
+              <div style="font-size:12px;color:var(--text-2);"><strong>Hedef:</strong> ${esc(r.kpi_target)}</div>
+            </div>`;
+          }).join('')}
+        </div>
+      ` : '';
+
+      const faqHtml = faqs.length ? `
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          ${faqs.map((f, i) => `<details ${i === 0 ? 'open' : ''} style="border:1px solid var(--border);border-radius:8px;padding:10px 12px;background:var(--bg-2);">
+            <summary style="cursor:pointer;font-weight:600;font-size:13px;">${esc(f.question)}</summary>
+            <div style="margin-top:8px;font-size:12.5px;line-height:1.6;color:var(--text-2);">${esc(f.answer)}</div>
+          </details>`).join('')}
+        </div>
+      ` : '';
+
+      box.innerHTML = kpiStrip + summaryHtml + matrixHtml + recsHtml + faqHtml;
     }
 
     function renderContentTab() {

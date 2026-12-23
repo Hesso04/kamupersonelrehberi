@@ -6,7 +6,8 @@
     "visual": true,
     "qa": true,
     "publisher": true,
-    "briefing": true
+    "briefing": true,
+    "growth_strategist": true
   },
   "editor_settings": {
     "nvidia_model": "nvidia/nemotron-3-ultra-550b-a55b",

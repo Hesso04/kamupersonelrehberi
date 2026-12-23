@@ -21,6 +21,7 @@ on:
           - rebuild_covers
           - custom_article
           - briefing_only
+          - growth_research
       custom_topic:
         description: 'Özel Makale Konusu / Başlığı (sadece custom_article modunda)'
         required: false
@@ -112,6 +113,7 @@ jobs:
             run_step "SSG Statik Site Derleyici" 1 python scripts/ssg_builder.py
             run_step "AdSense & SEO Hazırlık Denetimi" 0 python scripts/check_adsense_readiness.py
             run_step "NVIDIA Yönetici Brifingi" 0 python modules/patron_ai_briefing.py
+            run_step "Büyüme & Rekabet Stratejisti Ajanı" 0 python modules/growth_strategist_agent.py
             run_step "Ajan Telemetri Raporu" 0 python modules/agent_telemetry.py
           elif [ "$RUN_MODE" = "jobs_only" ]; then
             run_step "İlan Tarayıcı (8 Resmi Kaynak)" 1 python -m scrapers.manager
@@ -152,6 +154,10 @@ jobs:
             run_step "Ajan Telemetri Raporu" 0 python modules/agent_telemetry.py
           elif [ "$RUN_MODE" = "briefing_only" ]; then
             run_step "NVIDIA Yönetici Brifingi" 0 python modules/patron_ai_briefing.py
+            run_step "Büyüme & Rekabet Stratejisti Ajanı" 0 python modules/growth_strategist_agent.py
+            run_step "Ajan Telemetri Raporu" 0 python modules/agent_telemetry.py
+          elif [ "$RUN_MODE" = "growth_research" ]; then
+            run_step "Büyüme & Rekabet Stratejisti Ajanı" 0 python modules/growth_strategist_agent.py
             run_step "Ajan Telemetri Raporu" 0 python modules/agent_telemetry.py
           fi
 

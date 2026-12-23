@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-23T21:44:16.365589+00:00",
-  "generated_at_tr": "24.12.2026 00:44 TSİ",
+  "generated_at": "2026-12-23T23:53:09.614882+00:00",
+  "generated_at_tr": "24.12.2026 02:53 TSİ",
   "schedule": "Günde 3 kez otomatik (09:17 / 14:17 / 19:17 TSİ — GitHub Actions)",
   "agents": [
     {
@@ -9,10 +9,10 @@
       "module": "ArticleFetcherAgent",
       "role": "Resmi kurumlardan tam metin çekimi ve mükerrer kayıt eleme",
       "status": "active",
-      "last_run": "2026-12-23T21:42:35.841261+00:00",
+      "last_run": "2026-12-23T23:38:44.414460+00:00",
       "metrics": {
-        "Taranan Ham Bülten": 3,
-        "Benzersiz Kaynak": 3,
+        "Taranan Ham Bülten": 62,
+        "Benzersiz Kaynak": 62,
         "Elenen Mükerrer": 0
       }
     },
@@ -23,11 +23,11 @@
       "role": "NVIDIA Nemotron-3-Ultra-550B ile özgün Türkçe haber üretimi",
       "status": "active",
       "model": "nvidia/nemotron-3-ultra-550b-a55b",
-      "last_run": "2026-12-23T21:43:24.663593+00:00",
+      "last_run": "2026-12-23T23:39:20.440058+00:00",
       "metrics": {
-        "Üretilen Makale": 2,
-        "Ort. Kelime": 308,
-        "Min / Max Kelime": "296 / 319"
+        "Üretilen Makale": 35,
+        "Ort. Kelime": 392,
+        "Min / Max Kelime": "280 / 708"
       }
     },
     {
@@ -36,11 +36,11 @@
       "module": "VisualCuratorAgent",
       "role": "Stok kütüphanesi + blur/karartma ile 1200x675 WebP dergi kapağı üretimi",
       "status": "active",
-      "last_run": "2026-12-23T21:43:24.663593+00:00",
+      "last_run": "2026-12-23T23:39:20.440058+00:00",
       "metrics": {
-        "WebP Kapak": 142,
+        "WebP Kapak": 184,
         "Stok Havuzu": 16,
-        "Ort. Boyut": "39.7 KB"
+        "Ort. Boyut": "45.4 KB"
       }
     },
     {
@@ -49,11 +49,11 @@
       "module": "QualityGateAgent",
       "role": "Kelime, kesik metin ([...]), encoding ve görsel yayın denetimi",
       "status": "active",
-      "last_run": "2026-12-23T21:43:24.663593+00:00",
+      "last_run": "2026-12-23T23:39:20.440058+00:00",
       "metrics": {
-        "Onaylanan": 2,
-        "Reddedilen": 1,
-        "Onay Oranı": "%66.7"
+        "Onaylanan": 35,
+        "Reddedilen": 5,
+        "Onay Oranı": "%87.5"
       }
     },
     {
@@ -64,28 +64,186 @@
       "status": "active",
       "last_run": "2026-12-23T21:44:16.317558+00:00",
       "metrics": {
-        "Statik Sayfa": 68,
+        "Statik Sayfa": 101,
         "Aktif İlan": 172,
         "Brifing": "Yerel Analitik"
+      }
+    },
+    {
+      "id": "growth_strategist",
+      "name": "Büyüme & Rekabet Stratejisti",
+      "module": "GrowthStrategistAgent",
+      "role": "Canlı analitik + rakip analizi (memurlar.net, isinolsa) ile SEO, Discover ve ürün büyüme önerileri üretir",
+      "status": "active",
+      "last_run": "2026-12-23T23:53:09.340825+00:00",
+      "metrics": {
+        "Google Payı": "%17.2",
+        "Mobil Oranı": "%87.3",
+        "Öneri / Fırsat": 8,
+        "Motor": "Yerel Analitik"
       }
     }
   ],
   "recent_outputs": [
     {
-      "headline": "ÖSYM Engelli Adaylar İçin AİS Kılavuzunu Yayınladı",
-      "institution": "T.C. Ölçme, Seçme ve Yerleştirme Merkezi (ÖSYM)",
-      "slug": "osym-engelli-adaylar-icin-ais-kilavuzunu-yayinladi",
-      "word_count": 319,
-      "generated_by": "nvidia_nemotron_550b_agent",
-      "publish_date": "22 Aralık 2026"
+      "headline": "Genç Memur-Sen'in yeni başkanı belli oldu",
+      "institution": "Kamu Sendikaları & Özlük Hakları",
+      "slug": "genc-memur-sen-in-yeni-baskani-belli-oldu",
+      "word_count": 333,
+      "generated_by": "structured_source_agent",
+      "publish_date": "23 Aralık 2026"
     },
     {
-      "headline": "TOKİ Ankara Kalecik'te kentsel dönüşüm projesini tamamladı",
-      "institution": "T.C. Çevre, Şehircilik ve İklim Değişikliği Bakanlığı (TOKİ)",
-      "slug": "toki-ankara-kalecik-te-kentsel-donusum-projesini-tamamladi",
-      "word_count": 296,
-      "generated_by": "nvidia_nemotron_550b_agent",
-      "publish_date": "22 Aralık 2026"
+      "headline": "KPSS-2026/2 tercihleri başlıyor: ÖSYM kılavuzu yayımladı",
+      "institution": "ÖSYM",
+      "slug": "kpss-2026-2-tercihleri-basliyor-osym-kilavuzu-yayimladi",
+      "word_count": 315,
+      "generated_by": "structured_source_agent",
+      "publish_date": "23 Aralık 2026"
+    },
+    {
+      "headline": "Sağlık Bakanlığı 38 bin personel alımında kadro dağılımı belli oldu",
+      "institution": "Sağlık Bakanlığı",
+      "slug": "saglik-bakanligi-38-bin-personel-aliminda-kadro-dagilimi-belli-oldu",
+      "word_count": 308,
+      "generated_by": "structured_source_agent",
+      "publish_date": "23 Aralık 2026"
+    },
+    {
+      "headline": "Prim borcu olan Bağ-Kur'luya sağlık hizmeti 2027 sonuna uzatıldı",
+      "institution": "Kamu Gündemi",
+      "slug": "prim-borcu-olan-bag-kur-luya-saglik-hizmeti-2027-sonuna-uzatildi",
+      "word_count": 484,
+      "generated_by": "structured_source_agent",
+      "publish_date": "23 Aralık 2026"
+    },
+    {
+      "headline": "Yeni asgari ücret açıklandı: 36.521 TL",
+      "institution": "Kamu Gündemi",
+      "slug": "yeni-asgari-ucret-aciklandi-36-521-tl",
+      "word_count": 708,
+      "generated_by": "structured_source_agent",
+      "publish_date": "23 Aralık 2026"
+    },
+    {
+      "headline": "Tanıklık ücretine yüzde 30 zam: 2027'de günlük 260 liraya çıktı",
+      "institution": "Kamu Gündemi",
+      "slug": "taniklik-ucretine-yuzde-30-zam-2027-de-gunluk-260-liraya-cikti",
+      "word_count": 340,
+      "generated_by": "structured_source_agent",
+      "publish_date": "23 Aralık 2026"
+    },
+    {
+      "headline": "İstifa eden memura ikramiye: 89 ve ek 82'nci madde değişmeli",
+      "institution": "Kamu Gündemi",
+      "slug": "istifa-eden-memura-ikramiye-89-ve-ek-82-nci-madde-degismeli",
+      "word_count": 525,
+      "generated_by": "structured_source_agent",
+      "publish_date": "23 Aralık 2026"
+    },
+    {
+      "headline": "Memurların zam ve tazminat kararı 2027'de de uygulanacak",
+      "institution": "Kamu Gündemi",
+      "slug": "memurlarin-zam-ve-tazminat-karari-2027-de-de-uygulanacak",
+      "word_count": 394,
+      "generated_by": "structured_source_agent",
+      "publish_date": "23 Aralık 2026"
+    },
+    {
+      "headline": "Hazine ve Maliye Bakanlığında 5 atama, 1 görevden alma",
+      "institution": "Hazine ve Maliye Bakanlığı",
+      "slug": "hazine-ve-maliye-bakanliginda-5-atama-1-gorevden-alma",
+      "word_count": 376,
+      "generated_by": "structured_source_agent",
+      "publish_date": "23 Aralık 2026"
+    },
+    {
+      "headline": "3 kurum 44 personel alacak: KPSS ile büro, destek ve uzman alımı",
+      "institution": "ÖSYM",
+      "slug": "3-kurum-44-personel-alacak-kpss-ile-buro-destek-ve-uzman-alimi",
+      "word_count": 383,
+      "generated_by": "structured_source_agent",
+      "publish_date": "23 Aralık 2026"
+    },
+    {
+      "headline": "Emekliye ek zam yeni yıla kaldı, Meclis 5 Ocak'a kadar tatilde",
+      "institution": "Kamu Sendikaları & Özlük Hakları",
+      "slug": "emekliye-ek-zam-yeni-yila-kaldi-meclis-5-ocak-a-kadar-tatilde",
+      "word_count": 383,
+      "generated_by": "structured_source_agent",
+      "publish_date": "23 Aralık 2026"
+    },
+    {
+      "headline": "Bakan Fidan bazı büyükelçilikler için yeni görevleri tebliğ etti",
+      "institution": "TRT Haber",
+      "slug": "bakan-fidan-bazi-buyukelcilikler-icin-yeni-gorevleri-teblig-etti",
+      "word_count": 552,
+      "generated_by": "structured_source_agent",
+      "publish_date": "23 Aralık 2026"
+    },
+    {
+      "headline": "Din İşleri Yüksek Kuruluna 7 uzman yardımcısı alınacak",
+      "institution": "TRT Haber",
+      "slug": "din-isleri-yuksek-kuruluna-7-uzman-yardimcisi-alinacak",
+      "word_count": 294,
+      "generated_by": "structured_source_agent",
+      "publish_date": "23 Aralık 2026"
+    },
+    {
+      "headline": "Bakan Gürlek: 13. Yargı Paketi'ni Adalet Komisyonu'na göndereceğiz",
+      "institution": "TRT Haber",
+      "slug": "bakan-gurlek-13-yargi-paketi-ni-adalet-komisyonu-na-gonderecegiz",
+      "word_count": 429,
+      "generated_by": "structured_source_agent",
+      "publish_date": "23 Aralık 2026"
+    },
+    {
+      "headline": "Öğretmenlik mesleği kariyer basamakları kılavuzu yayımlandı",
+      "institution": "TRT Haber",
+      "slug": "ogretmenlik-meslegi-kariyer-basamaklari-kilavuzu-yayimlandi",
+      "word_count": 321,
+      "generated_by": "structured_source_agent",
+      "publish_date": "23 Aralık 2026"
+    },
+    {
+      "headline": "MEB'den özel eğitim ihtiyacı olan bireylere erken telafi eğitimi düzenlemesi",
+      "institution": "Milli Eğitim Bakanlığı",
+      "slug": "meb-den-ozel-egitim-ihtiyaci-olan-bireylere-erken-telafi-egitimi",
+      "word_count": 365,
+      "generated_by": "structured_source_agent",
+      "publish_date": "23 Aralık 2026"
+    },
+    {
+      "headline": "MEB'in platformu DİLİM ile yabancı dil öğrenimi kolaylaşıyor",
+      "institution": "Milli Eğitim Bakanlığı",
+      "slug": "meb-in-platformu-dilim-ile-yabanci-dil-ogrenimi-kolaylasiyor",
+      "word_count": 430,
+      "generated_by": "structured_source_agent",
+      "publish_date": "23 Aralık 2026"
+    },
+    {
+      "headline": "Bakan Gürlek'ten Tayfun Kahraman değerlendirmesi",
+      "institution": "TRT Haber",
+      "slug": "bakan-gurlek-ten-tayfun-kahraman-degerlendirmesi",
+      "word_count": 382,
+      "generated_by": "structured_source_agent",
+      "publish_date": "23 Aralık 2026"
+    },
+    {
+      "headline": "Asgari ücret artışını fırsata çevirmek isteyen işletmeler mercek altında",
+      "institution": "TRT Haber",
+      "slug": "asgari-ucret-artisini-firsata-cevirmek-isteyen-isletmeler-mercek-altinda",
+      "word_count": 353,
+      "generated_by": "structured_source_agent",
+      "publish_date": "23 Aralık 2026"
+    },
+    {
+      "headline": "2027 Yılı Tanıklık Ücret Tarifesi ne kadar oldu?",
+      "institution": "TRT Haber",
+      "slug": "2027-yili-taniklik-ucret-tarifesi-ne-kadar-oldu",
+      "word_count": 329,
+      "generated_by": "structured_source_agent",
+      "publish_date": "23 Aralık 2026"
     }
   ]
 }
