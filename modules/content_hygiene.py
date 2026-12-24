@@ -17,6 +17,7 @@ import json
 import re
 import shutil
 import sys
+import time
 import unicodedata
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
@@ -693,16 +694,138 @@ def prune_database_and_editorial(
                     if not dry_run:
                         shutil.rmtree(child, ignore_errors=True)
 
+    try:
+        stats["orphan_pdfs"] = prune_orphan_documents(root_dir=ROOT_DIR, dry_run=dry_run)
+    except Exception as pdf_ex:
+        stats["orphan_pdfs"] = {"skipped": True, "reason": str(pdf_ex)[:180]}
+
     return stats
+
+
+def prune_orphan_documents(
+    root_dir: Path = ROOT_DIR,
+    dry_run: bool = False,
+    min_jobs_guard: int = 20,
+    grace_hours: float = 24.0,
+) -> Dict[str, Any]:
+    """
+    jobs.json (açık + arşiv tüm ilanlar) ve docs/website HTML sayfalarında artık
+    hiçbir referansı kalmamış yetim PDF dosyalarını docs/documents/ ve
+    website/documents/ altından güvenli biçimde temizler.
+    """
+    root_path = Path(root_dir)
+    jobs_path = root_path / "website" / "data" / "jobs.json"
+    if not jobs_path.exists():
+        jobs_path = root_path / "docs" / "data" / "jobs.json"
+
+    result: Dict[str, Any] = {
+        "skipped": False,
+        "dry_run": bool(dry_run),
+        "jobs_count": 0,
+        "referenced_count": 0,
+        "kept": 0,
+        "removed_count": 0,
+        "removed_bytes": 0,
+        "skipped_grace": 0,
+    }
+
+    if not jobs_path.exists():
+        result["skipped"] = True
+        result["reason"] = "jobs_json_missing"
+        return result
+
+    try:
+        jobs_payload = json.loads(jobs_path.read_text(encoding="utf-8"))
+        jobs = jobs_payload.get("jobs", []) if isinstance(jobs_payload, dict) else []
+    except Exception as ex:
+        result["skipped"] = True
+        result["reason"] = f"jobs_json_error: {ex}"
+        return result
+
+    if not isinstance(jobs, list) or len(jobs) < min_jobs_guard:
+        result["skipped"] = True
+        result["reason"] = "insufficient_jobs"
+        result["jobs_count"] = len(jobs) if isinstance(jobs, list) else 0
+        return result
+
+    result["jobs_count"] = len(jobs)
+
+    doc_ref_rx = re.compile(r"documents/([A-Za-z0-9._-]+)")
+    keep_names: set = set()
+    for job in jobs:
+        blob = json.dumps(job, ensure_ascii=False)
+        for match_name in doc_ref_rx.findall(blob):
+            keep_names.add(match_name)
+        direct_pdf = job.get("direct_pdf_url") if isinstance(job, dict) else None
+        if direct_pdf:
+            pdf_name = Path(str(direct_pdf)).name
+            if pdf_name:
+                keep_names.add(pdf_name)
+
+    for site_sub in ("docs", "website"):
+        site_dir = root_path / site_sub
+        if not site_dir.exists():
+            continue
+        for html_file in site_dir.rglob("*.html"):
+            try:
+                txt = html_file.read_text(encoding="utf-8", errors="ignore")
+            except OSError:
+                continue
+            for match_name in doc_ref_rx.findall(txt):
+                keep_names.add(match_name)
+
+    result["referenced_count"] = len(keep_names)
+    cutoff_ts = time.time() - (grace_hours * 3600.0) if grace_hours > 0 else None
+
+    for rel_doc_dir in (("docs", "documents"), ("website", "documents")):
+        doc_dir = root_path.joinpath(*rel_doc_dir)
+        if not doc_dir.exists():
+            continue
+        for pdf_file in sorted(doc_dir.glob("*.pdf")):
+            if not pdf_file.is_file():
+                continue
+            if pdf_file.name in keep_names:
+                result["kept"] += 1
+                continue
+            try:
+                st = pdf_file.stat()
+            except OSError:
+                continue
+            if cutoff_ts is not None and st.st_mtime > cutoff_ts:
+                result["skipped_grace"] += 1
+                continue
+            result["removed_count"] += 1
+            result["removed_bytes"] += st.st_size
+            if not dry_run:
+                try:
+                    pdf_file.unlink()
+                except OSError:
+                    result["removed_count"] -= 1
+                    result["removed_bytes"] -= st.st_size
+
+    return result
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Kamu Personel Rehberi — İçerik Hijyeni ve Temizlik Motoru")
     parser.add_argument("--prune", action="store_true", help="DB ve editorial_news.json üzerinde kalıcı temizlik uygular")
     parser.add_argument("--dry-run", action="store_true", help="Silme yapmadan neyin temizleneceğini raporlar")
+    parser.add_argument("--prune-pdfs", action="store_true", help="DB bağlantısı gerektirmeden yalnızca yetim PDF dosyalarını temizler")
+    parser.add_argument("--pdf-grace-hours", type=float, default=24.0, help="Yetim PDF silme öncesi koruma penceresi (saat, varsayılan: 24)")
     parser.add_argument("--max-expired-days", type=int, default=14, help="DB'de tutulacak max süresi geçmiş ilan günü (varsayılan: 14)")
     parser.add_argument("--news-max-age-days", type=int, default=21, help="Haberler için max gün (varsayılan: 21)")
     args = parser.parse_args()
+
+    if args.prune_pdfs:
+        res_pdf = prune_orphan_documents(
+            root_dir=ROOT_DIR,
+            dry_run=args.dry_run,
+            grace_hours=args.pdf_grace_hours,
+        )
+        mode_pdf = "DRY-RUN" if args.dry_run else "PRUNE APPLIED"
+        print(f"🧹 [{mode_pdf}] Yetim PDF Raporu:")
+        print(json.dumps(res_pdf, ensure_ascii=False, indent=2))
+        return
 
     res = prune_database_and_editorial(
         db_job_max_expired_days=args.max_expired_days,

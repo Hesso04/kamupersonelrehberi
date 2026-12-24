@@ -43,6 +43,32 @@
     } catch (e) {}
   }
 
+  function scheduleSearchTrack(rawQuery, immediate) {
+    if (SEARCH_LOG_TIMER) {
+      clearTimeout(SEARCH_LOG_TIMER);
+      SEARCH_LOG_TIMER = null;
+    }
+    var q = String(rawQuery || "").trim();
+    var minLen = immediate ? 2 : 3;
+    if (q.length < minLen) {
+      if (!q) LAST_LOGGED_SEARCH = "";
+      return;
+    }
+    var normQ = norm(q);
+    if (normQ === LAST_LOGGED_SEARCH) return;
+    var emit = function () {
+      SEARCH_LOG_TIMER = null;
+      var latest = String(SEARCH_QUERY || "").trim();
+      if (latest.length < minLen) return;
+      var latestNorm = norm(latest);
+      if (latestNorm === LAST_LOGGED_SEARCH) return;
+      LAST_LOGGED_SEARCH = latestNorm;
+      trackEvent("SEARCH", null, latest.slice(0, 120), "Site İçi Arama");
+    };
+    if (immediate) emit();
+    else SEARCH_LOG_TIMER = setTimeout(emit, 600);
+  }
+
   var ALL_JOBS = [];
   var ARCHIVE_JOBS = [];
   var FILTERED_JOBS = [];
@@ -51,6 +77,8 @@
   var ACTIVE_EDU = "all";
   var ACTIVE_SORT = "newest";
   var SEARCH_QUERY = "";
+  var SEARCH_LOG_TIMER = null;
+  var LAST_LOGGED_SEARCH = "";
 
   var TR_MONTHS = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
 
@@ -358,6 +386,11 @@
     ACTIVE_EDU = "all";
     ACTIVE_SORT = "newest";
     SEARCH_QUERY = "";
+    if (SEARCH_LOG_TIMER) {
+      clearTimeout(SEARCH_LOG_TIMER);
+      SEARCH_LOG_TIMER = null;
+    }
+    LAST_LOGGED_SEARCH = "";
     var s1 = document.getElementById("main-search-input");
     var s2 = document.getElementById("header-search-input");
     var c1 = document.getElementById("main-cat-select");
@@ -642,6 +675,12 @@
       searchIn.addEventListener("input", function (e) {
         SEARCH_QUERY = e.target.value;
         applyFilters(true);
+        scheduleSearchTrack(SEARCH_QUERY, false);
+      });
+      searchIn.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") {
+          scheduleSearchTrack(searchIn.value, true);
+        }
       });
     }
 
@@ -653,6 +692,7 @@
         SEARCH_QUERY = headerInput.value;
         if (searchIn) searchIn.value = SEARCH_QUERY;
         applyFilters(true);
+        scheduleSearchTrack(SEARCH_QUERY, true);
         var t = document.getElementById("tum-ilanlar");
         if (t) t.scrollIntoView({ behavior: "smooth" });
       });

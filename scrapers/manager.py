@@ -2,7 +2,7 @@ import os
 import re
 import sys
 from pathlib import Path
-from typing import List, Dict, Any
+from typing import List, Dict, Any, Optional
 from datetime import datetime, timedelta
 from loguru import logger
 from sqlalchemy.orm import Session
@@ -37,8 +37,8 @@ class ScraperManager:
     Tüm kaynaklar resmi, yasal ve teyitli kamu alım portallarıdır.
     """
 
-    def __init__(self):
-        self.scrapers: List[BaseScraper] = [
+    def __init__(self, only_sources: Optional[List[str]] = None):
+        all_scrapers: List[BaseScraper] = [
             SBBKamuIlanScraper(),
             ResmiGazeteScraper(),
             IlanGovTrScraper(),
@@ -48,11 +48,16 @@ class ScraperManager:
             BakanlikPersonelScraper(),
             OsymMerkeziAtamaScraper(),
         ]
+        if only_sources:
+            wanted = {s.strip() for s in only_sources if s and s.strip()}
+            self.scrapers = [sc for sc in all_scrapers if sc.source_name in wanted]
+        else:
+            self.scrapers = all_scrapers
 
-    def run_all(self) -> Dict[str, Any]:
+    def run_all(self, update_health_report: bool = True) -> Dict[str, Any]:
         """
-        Tüm 8 aktif resmi kazıyıcıyı sırayla çalıştırır, yeni ilanları veritabanına ekler
-        ve scraper_health.json raporunu kaydeder.
+        Tüm aktif (veya only_sources ile seçilen) resmi kazıyıcıları sırayla çalıştırır,
+        yeni ilanları veritabanına ekler ve istenirse scraper_health.json raporunu kaydeder.
         """
         import json
         from pathlib import Path
@@ -221,19 +226,20 @@ class ScraperManager:
                 "error": src_err or ("Kaynak 0 ilan döndürdü (IP kısıtı veya boş liste)" if src_found == 0 else ""),
             })
 
-        health_payload = {
-            "generated_at": datetime.utcnow().isoformat() + "Z",
-            "total_sources": len(self.scrapers),
-            "sources": source_stats,
-        }
-        root_dir = Path(__file__).resolve().parent.parent
-        for rel_out in ["website/data/scraper_health.json", "docs/data/scraper_health.json"]:
-            try:
-                p_out = root_dir / rel_out
-                p_out.parent.mkdir(parents=True, exist_ok=True)
-                p_out.write_text(json.dumps(health_payload, ensure_ascii=False, indent=2), encoding="utf-8")
-            except Exception:
-                pass
+        if update_health_report:
+            health_payload = {
+                "generated_at": datetime.utcnow().isoformat() + "Z",
+                "total_sources": len(self.scrapers),
+                "sources": source_stats,
+            }
+            root_dir = Path(__file__).resolve().parent.parent
+            for rel_out in ["website/data/scraper_health.json", "docs/data/scraper_health.json"]:
+                try:
+                    p_out = root_dir / rel_out
+                    p_out.parent.mkdir(parents=True, exist_ok=True)
+                    p_out.write_text(json.dumps(health_payload, ensure_ascii=False, indent=2), encoding="utf-8")
+                except Exception:
+                    pass
 
         summary = {
             "total_found": total_found,

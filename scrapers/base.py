@@ -1,8 +1,9 @@
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
-from typing import List, Optional
+from typing import Any, List, Optional
 from datetime import datetime
 from urllib.parse import urlparse
+import os
 import re
 import unicodedata
 import requests
@@ -146,13 +147,20 @@ class BaseScraper(ABC):
         "yok.gov.tr"
     ]
 
-    def __init__(self, source_name: str, timeout: int = 15):
+    def __init__(
+        self,
+        source_name: str,
+        timeout: Any = 15,
+        use_tr_proxy: bool = False,
+        max_retries: int = 3,
+    ):
         self.source_name = source_name
         self.timeout = timeout
         self.session = requests.Session()
         adapter = HTTPAdapter(
             max_retries=Retry(
-                total=3,
+                total=max_retries,
+                connect=max_retries,
                 backoff_factor=0.6,
                 status_forcelist=[429, 500, 502, 503, 504],
             )
@@ -168,6 +176,27 @@ class BaseScraper(ABC):
             "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
             "Accept-Language": "tr-TR,tr;q=0.9,en-US;q=0.8,en;q=0.7",
         })
+        if use_tr_proxy:
+            proxy_url = self._resolve_tr_proxy()
+            if proxy_url:
+                self.session.proxies.update({"http": proxy_url, "https": proxy_url})
+                parsed_proxy = urlparse(proxy_url)
+                host_label = parsed_proxy.hostname or "configured-proxy"
+                if parsed_proxy.port:
+                    host_label = f"{host_label}:{parsed_proxy.port}"
+                logger.info(f"[{self.source_name}] TR proxy etkinleştirildi: {host_label}")
+
+    @staticmethod
+    def _resolve_tr_proxy() -> str:
+        """Ortam değişkeni veya (varsa) Supabase system_settings üzerinden TR proxy URL çözer."""
+        proxy = (os.getenv("TR_SCRAPER_PROXY") or os.getenv("SCRAPER_PROXY_URL") or "").strip()
+        if proxy:
+            return proxy
+        try:
+            from core.database import get_system_setting
+            return (get_system_setting("TR_SCRAPER_PROXY") or "").strip()
+        except Exception:
+            return ""
 
     def is_official_source(self, url: str) -> bool:
         """

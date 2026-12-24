@@ -1282,6 +1282,19 @@ def export_data(output_paths: List[Path], extract_pdfs: bool = False) -> None:
         ]
         export_news_data(news_paths)
 
+        # Referanssız eski SBB PDF dosyalarını 24 saatlik koruma penceresiyle temizle
+        try:
+            from modules.content_hygiene import prune_orphan_documents
+            pdf_res = prune_orphan_documents(root_dir=ROOT_DIR, dry_run=False, grace_hours=24.0)
+            if pdf_res.get("removed_count", 0) > 0:
+                mb = pdf_res.get("removed_bytes", 0) / (1024 * 1024)
+                print(
+                    f"🧹 Yetim PDF temizliği: {pdf_res['removed_count']} dosya silindi "
+                    f"({mb:.1f} MB kazanım, {pdf_res.get('kept', 0)} korundu)."
+                )
+        except Exception as pdf_ex:
+            print(f"⚠️ Yetim PDF temizlik uyarısı: {pdf_ex}")
+
 
 def export_daily_radar_stats(exported_jobs: List[Dict[str, Any]]) -> None:
     """

@@ -27,7 +27,12 @@ class CSBYerelYonetimlerScraper(BaseScraper):
     ]
 
     def __init__(self):
-        super().__init__(source_name="Yerel Yönetimler & ÇSB", timeout=15)
+        super().__init__(
+            source_name="Yerel Yönetimler & ÇSB",
+            timeout=(6, 15),
+            use_tr_proxy=True,
+            max_retries=1,
+        )
 
     def fetch_jobs(self) -> List[ScrapedJob]:
         jobs: List[ScrapedJob] = []

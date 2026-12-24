@@ -45,12 +45,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Kodu Çek
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
-          fetch-depth: 0
+          fetch-depth: 10
 
       - name: Python Kurulumu
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: '3.11'
           cache: 'pip'
@@ -69,6 +69,7 @@ jobs:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           POLLINATIONS_API_KEY: ${{ secrets.POLLINATIONS_API_KEY }}
+          TR_SCRAPER_PROXY: ${{ secrets.TR_SCRAPER_PROXY }}
           RUN_MODE: ${{ github.event.inputs.mode || 'full_sync' }}
           CUSTOM_TOPIC: ${{ github.event.inputs.custom_topic || '' }}
           CUSTOM_CATEGORY: ${{ github.event.inputs.custom_category || 'RESMI_HABER' }}
@@ -175,6 +176,13 @@ jobs:
             echo "Yeni değişiklik bulunamadı."
           else
             git commit -m "bot: otonom ajan calismasi (${{ github.event.inputs.mode || 'full_sync' }}) [skip ci]"
-            git pull --rebase origin main || true
-            git push origin main
+            for attempt in 1 2 3; do
+              git pull --rebase --autostash origin main && git push origin main && break
+              echo "⚠️ Push/rebase denemesi $attempt başarısız, 5 sn sonra tekrar deneniyor..."
+              sleep 5
+              if [ "$attempt" -eq 3 ]; then
+                echo "❌ 3 denemede de push başarısız oldu."
+                exit 1
+              fi
+            done
           fi

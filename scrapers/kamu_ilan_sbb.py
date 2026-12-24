@@ -85,7 +85,12 @@ class SBBKamuIlanScraper(BaseScraper):
     ]
 
     def __init__(self):
-        super().__init__(source_name="SBB Kamu İlan", timeout=25)
+        super().__init__(
+            source_name="SBB Kamu İlan",
+            timeout=(8, 25),
+            use_tr_proxy=True,
+            max_retries=2,
+        )
         self.session.headers.update({
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36",
             "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8",
@@ -161,7 +166,12 @@ class SBBKamuIlanScraper(BaseScraper):
         try:
             response = self.session.get(self.BASE_URL, verify=False, timeout=self.timeout)
             if response.status_code != 200:
-                logger.error(f"SBB portalı yanıt vermedi. Kod: {response.status_code}")
+                extra = (
+                    " (Yurt dışı IP kısıtı olabilir; TR_SCRAPER_PROXY veya yerel scripts/sync_tr_sources.py kullanın)"
+                    if response.status_code == 403
+                    else ""
+                )
+                logger.error(f"SBB portalı yanıt vermedi. Kod: {response.status_code}{extra}")
                 return jobs
 
             # Sayfa içeriğini UTF-8 ile parse et
