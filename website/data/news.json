@@ -1,9 +1,57 @@
 {
   "meta": {
-    "generated_at": "2026-12-24T14:17:34.853296+00:00",
-    "total_news": 77
+    "generated_at": "2026-12-24T21:37:17.591357+00:00",
+    "total_news": 81
   },
   "news": [
+    {
+      "id": 761,
+      "title": "İran: İran-ABD Tahkim Divanı ABD'yi, 200 milyon dolardan fazla tazminat ödemeye mahkum etti",
+      "institution": "Anadolu Ajansı",
+      "category": "OZLUK_MAAS",
+      "category_label": "📊 Özlük & Mali Haklar",
+      "summary": "İran Cumhurbaşkanı Yardımcısı Mecid Ensari, Lahey merkezli İran-ABD Tahkim Divanının, Washington yönetiminin Tahran'a 228 milyon 518 bin 967 dolar ödemesine hükmettiğini bildirdi.",
+      "content": "İran Cumhurbaşkanı Yardımcısı Mecid Ensari, Lahey merkezli İran-ABD Tahkim Divanının, Washington yönetiminin Tahran'a 228 milyon 518 bin 967 dolar ödemesine hükmettiğini bildirdi.",
+      "source_name": "Anadolu Ajansı — Güncel",
+      "source_url": "https://www.aa.com.tr/tr/dunya/iran-iran-abd-tahkim-divani-abdyi-200-milyon-dolardan-fazla-tazminat-odemeye-mahkum-etti/4170452",
+      "source_hash": "08e3efac0e57e764",
+      "publish_date": "2026-12-24T20:33:18",
+      "publish_date_formatted": "24 Aralık 2026",
+      "created_at": "2026-12-24T21:19:16.554024",
+      "is_verified": true
+    },
+    {
+      "id": 762,
+      "title": "Bakan Şimşek: Eldeki imkanları emeklilerimiz için seferber edeceğiz",
+      "institution": "TRT Haber",
+      "category": "MEVZUAT",
+      "category_label": "📜 Mevzuat Değişikliği",
+      "summary": "Hazine ve Maliye Bakanı Mehmet Şimşek, eldeki imkanları büyük oranda emekliler için seferber edeceklerini belirterek, \"İlkesel karar var, kapsayıcı olacak. Kimseyi dışlamayacağız, bütün emeklilere yapılacak. Adaleti gözeteceğiz.\" dedi.",
+      "content": "Hazine ve Maliye Bakanı Mehmet Şimşek, eldeki imkanları büyük oranda emekliler için seferber edeceklerini belirterek, \"İlkesel karar var, kapsayıcı olacak. Kimseyi dışlamayacağız, bütün emeklilere yapılacak. Adaleti gözeteceğiz.\" dedi.",
+      "source_name": "TRT Haber — Ekonomi & Maliye",
+      "source_url": "https://www.trthaber.com/haber/ekonomi/bakan-simsek-eldeki-imkanlari-emeklilerimiz-icin-seferber-edecegiz-967807.html",
+      "source_hash": "c6c402deac1ee197",
+      "publish_date": "2026-12-24T19:39:00",
+      "publish_date_formatted": "24 Aralık 2026",
+      "created_at": "2026-12-24T21:19:28.198117",
+      "is_verified": true
+    },
+    {
+      "id": 760,
+      "title": "Bakan Şimşek: Eldeki imkanları büyük oranda emeklilerimiz için seferber edeceğiz",
+      "institution": "Anadolu Ajansı",
+      "category": "MEVZUAT",
+      "category_label": "📜 Mevzuat Değişikliği",
+      "summary": "Hazine ve Maliye Bakanı Mehmet Şimşek, eldeki imkanları büyük oranda emekliler için seferber edeceklerini belirterek, \"İlkesel karar var, kapsayıcı olacak. Kimseyi dışlamayacağız, bütün emeklilere yapılacak. Adaleti gözeteceğiz.\" dedi.",
+      "content": "Hazine ve Maliye Bakanı Mehmet Şimşek, eldeki imkanları büyük oranda emekliler için seferber edeceklerini belirterek, \"İlkesel karar var, kapsayıcı olacak. Kimseyi dışlamayacağız, bütün emeklilere yapılacak. Adaleti gözeteceğiz.\" dedi.",
+      "source_name": "Anadolu Ajansı — Ekonomi & Maliye",
+      "source_url": "https://www.aa.com.tr/tr/ekonomi/bakan-simsek-eldeki-imkanlari-buyuk-oranda-emeklilerimiz-icin-seferber-edecegiz/4170392",
+      "source_hash": "5ae1a681aac7ee07",
+      "publish_date": "2026-12-24T19:11:24",
+      "publish_date_formatted": "24 Aralık 2026",
+      "created_at": "2026-12-24T21:19:10.847826",
+      "is_verified": true
+    },
     {
       "id": 748,
       "title": "TBMM Başkanı Kurtulmuş: Bazı dijital platformların Türkiye için milli güvenlik sorunu olduğunun farkındayız",
@@ -210,6 +258,22 @@
       "publish_date": "2026-12-24T05:36:00",
       "publish_date_formatted": "24 Aralık 2026",
       "created_at": "2026-12-24T13:55:18.867209",
+      "is_verified": true
+    },
+    {
+      "id": 763,
+      "title": "🏦 2027 Yılı Sosyal Güvenlik Kurumu ile Sağlık Hizmeti Sunucuları Arasında Yapılan Sağlık Hizmeti Satın Alım Sözleşmeleri Hakkında GENEL SAĞLIK SİGORTASI GENEL MÜDÜRLÜĞÜ",
+      "institution": "T.C. Sosyal Güvenlik Kurumu Başkanlığı (SGK)",
+      "category": "OZLUK_MAAS",
+      "category_label": "📊 Özlük & Mali Haklar",
+      "summary": "SGK resmi duyurusu: 2027 Yılı Sosyal Güvenlik Kurumu ile Sağlık Hizmeti Sunucuları Arasında Yapılan Sağlık Hizmeti Satın Alım Sözleşmeleri Hakkında GENEL SAĞLIK SİGORTASI GENEL MÜDÜRLÜĞÜ. Emeklilik, sigortalılık ve sosyal güvence hakları hakkında.",
+      "content": "2027 Yılı Sosyal Güvenlik Kurumu ile Sağlık Hizmeti Sunucuları Arasında Yapılan Sağlık Hizmeti Satın Alım Sözleşmeleri Hakkında GENEL SAĞLIK SİGORTASI GENEL MÜDÜRLÜĞÜ",
+      "source_name": "SGK Resmi Duyurular",
+      "source_url": "https://www.sgk.gov.tr/duyuru/detay/2027-Yili-Sosyal-Guvenlik-Kurumu-ile-Saglik-Hizmeti--Sunuculari-Arasinda-Yapilan-Saglik-Hizmeti-Satin-Alim-Sozlesmeleri-Hakkinda-2026-12-24-04-50-18",
+      "source_hash": "29b247505570e9de",
+      "publish_date": "2026-12-24T00:00:00",
+      "publish_date_formatted": "24 Aralık 2026",
+      "created_at": "2026-12-24T21:19:59.073284",
       "is_verified": true
     },
     {

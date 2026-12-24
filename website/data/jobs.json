@@ -3,12 +3,12 @@
     "portal_name": "Kamu Personel Rehberi",
     "tagline": "Türkiye Cumhuriyeti Resmi Kamu Personel Alım İlanları Portalı",
     "domain": "kamupersonelrehberiniz.me",
-    "generated_at": "2026-12-24T14:17:12.769543+00:00",
-    "total_active_jobs": 178,
-    "total_listed_jobs": 250,
-    "total_quotas": 10434,
-    "total_listed_quotas": 10935,
-    "active_visitors": 6638,
+    "generated_at": "2026-12-24T21:36:57.752926+00:00",
+    "total_active_jobs": 164,
+    "total_listed_jobs": 251,
+    "total_quotas": 10123,
+    "total_listed_quotas": 10977,
+    "active_visitors": 6731,
     "telegram_channel": "https://t.me/kamupersonelrehberi",
     "instagram_account": "https://instagram.com/kamupersonelrehberi",
     "categories": [
@@ -25,11 +25,11 @@
         "count": 30
       },
       {
-        "name": "Memur & Genel İdari Kadrolar",
-        "count": 21
+        "name": "Kamu Personeli / Diğer",
+        "count": 22
       },
       {
-        "name": "Kamu Personeli / Diğer",
+        "name": "Memur & Genel İdari Kadrolar",
         "count": 21
       },
       {
@@ -77,13 +77,18 @@
         "sort_key": 20270111
       },
       {
+        "name": "9 Ocak",
+        "count": 1,
+        "sort_key": 20270109
+      },
+      {
         "name": "8 Ocak",
         "count": 4,
         "sort_key": 20270108
       },
       {
         "name": "7 Ocak",
-        "count": 6,
+        "count": 7,
         "sort_key": 20270107
       },
       {
@@ -123,7 +128,7 @@
       },
       {
         "name": "30 Aralık",
-        "count": 4,
+        "count": 5,
         "sort_key": 20261230
       },
       {
@@ -148,7 +153,7 @@
       },
       {
         "name": "25 Aralık",
-        "count": 10,
+        "count": 9,
         "sort_key": 20261225
       },
       {
@@ -163,7 +168,7 @@
       },
       {
         "name": "22 Aralık",
-        "count": 7,
+        "count": 6,
         "sort_key": 20261222
       },
       {
@@ -2357,6 +2362,143 @@
       "inferred_cert_codes": [],
       "inferred_max_age": null,
       "inferred_is_kpss_free": true,
+      "inferred_is_4b": false
+    },
+    {
+      "id": 2280,
+      "institution": "Balıkesir Üniversitesi Rektörlüğü",
+      "title": "Balıkesir Üniversitesi Rektörlüğünden",
+      "position": "Koruma ve Güvenlik Görevlisi",
+      "total_positions": 1,
+      "is_exact_quota": false,
+      "quota_display": "Resmi Kılavuzda",
+      "category": "Kamu Personeli / Diğer",
+      "category_slug": "diger",
+      "category_icon": "📋",
+      "date_interval": "Son Başvuru: 07 Ocak 2027",
+      "pub_date_group": "7 Ocak",
+      "sort_key": 20270107,
+      "created_at": "2026-12-23T13:50:31.658766",
+      "created_date_str": "23 Aralık 2026",
+      "application_start_date": "2026-12-23",
+      "start_date_str": "23 Aralık 2026",
+      "is_upcoming": false,
+      "application_end_date": "2027-01-07",
+      "sort_timestamp": "2026-12-23T13:50:31.658766",
+      "end_date_str": "07 Ocak 2027",
+      "is_cancellation": false,
+      "status": "BAŞVURUYA AÇIK",
+      "education_level": "Resmi Kılavuzda Belirtilmiştir",
+      "kpss_requirement": "Resmi İlanda Belirtilmiştir",
+      "city": "Balıkesir",
+      "source_name": "Resmi Gazete",
+      "has_pdf": false,
+      "pdf_url": null,
+      "pdf_verified": true,
+      "pdf_summary": "Balıkesir Üniversitesi Hastanesi'nde 2 adet Koruma ve Güvenlik Görevlisi alınacaktır. Ön lisans mezunları için KPSS/P93 puan türünden en az 60 puan, silahlı/silahsız özel güvenlik görevlisi kimlik kartı ve erkek cinsiyet şartı aranmaktadır.",
+      "positions_count": 1,
+      "source_url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261223-4-11.pdf",
+      "is_featured": false,
+      "req_v2": {
+        "track": "KPSS_B_MERKEZI",
+        "institution_sector": "devlet",
+        "confidence": "high",
+        "is_non_recruitment": false,
+        "is_tus_dus": false,
+        "is_pilot": false,
+        "requires_military_completed": false,
+        "employment_regime": "4A_MEMUR",
+        "application_channel": "kurum_web",
+        "special_conditions": [],
+        "market_role_key": "KPSS_B_4B_GUVENLIK",
+        "education_allowed": [
+          "onlisans"
+        ],
+        "score_by_edu": {
+          "onlisans": {
+            "score_type": "P93",
+            "min_score": 60,
+            "is_kpss_free": false
+          }
+        },
+        "dept_by_edu": {
+          "onlisans": []
+        },
+        "certs_required": [
+          {
+            "code": "6218",
+            "optional_by_transcript": false,
+            "exempt_dept_codes": []
+          }
+        ],
+        "yds": {
+          "required": false,
+          "min_level": null,
+          "min_score": null
+        },
+        "age_rule": {
+          "max_age": null,
+          "min_age": null,
+          "basis": "jan1"
+        },
+        "gender": "erkek",
+        "is_4b": false,
+        "has_interview": false,
+        "cities": [
+          "balikesir"
+        ],
+        "is_nationwide": false,
+        "pdf_verified": true,
+        "pdf_summary": "Balıkesir Üniversitesi Hastanesi'nde 2 adet Koruma ve Güvenlik Görevlisi alınacaktır. Ön lisans mezunları için KPSS/P93 puan türünden en az 60 puan, silahlı/silahsız özel güvenlik görevlisi kimlik kartı ve erkek cinsiyet şartı aranmaktadır.",
+        "positions": [
+          {
+            "sira": 1,
+            "unvan": "Koruma ve Güvenlik Görevlisi",
+            "adet": 2,
+            "education_level": "onlisans",
+            "accepts_any_department": true,
+            "departments": [],
+            "osym_codes": [
+              "3001"
+            ],
+            "score_type": "P93",
+            "min_kpss": 60,
+            "cert_codes": [
+              "6218"
+            ],
+            "cert_notes": [
+              "Son başvuru tarihi itibarıyla geçerlilik süresi dolmamış silahlı/silahsız özel güvenlik görevlisi kimlik kartına sahip olmak",
+              "5188 sayılı Özel Güvenlik Hizmetlerine Dair Kanunun 10. maddesinde yer alan şartları taşımak"
+            ],
+            "yds_min_score": null,
+            "max_age": null,
+            "gender": "erkek",
+            "special_notes": [
+              "01.01.1992-01.01.2002 tarihleri arasında doğmuş olmak",
+              "24 saat esasına göre çalıştırılacak, vardiyalı ve iç/dış mekânda çalışmasına engel durumu olmamak",
+              "Gece dahil görev yapma şartını kabul etmek",
+              "657 Sayılı Devlet Memurları Kanununun 48. maddesinin (A) bendinde belirtilen şartları taşımak",
+              "Herhangi bir Sosyal Güvenlik Kurumundan emeklilik veya yaşlılık aylığı almıyor olmak",
+              "Hizmet sözleşmesi esaslarına aykırı hareket etmesi nedeniyle sözleşmenin feshedilmesi veya tek taraflı feshetmesi halinde 1 yıl geçmedikçe kurumların sözleşmeli personel pozisyonlarında istihdam edilememek",
+              "Herhangi bir Yükseköğretim kurumunda örgün eğitime devam etmiyor (Öğrenci) olmamak",
+              "Üniversite Hastanesi'nde çalışacak olup çalışma şartlarını kabul etmek",
+              "7315 Sayılı Güvenlik Soruşturması ve Arşiv Araştırması Kanununun 3.maddesi uyarınca arşiv araştırması yapılacak",
+              "Türkiye Cumhuriyeti vatandaşı olmak"
+            ]
+          }
+        ]
+      },
+      "inferred_education": [
+        "onlisans"
+      ],
+      "inferred_score_type": "P93",
+      "inferred_min_kpss": 60,
+      "inferred_dept_codes": [],
+      "inferred_cert_codes": [
+        "6218"
+      ],
+      "inferred_max_age": null,
+      "inferred_is_kpss_free": false,
       "inferred_is_4b": false
     },
     {
@@ -10199,7 +10341,7 @@
       "sort_timestamp": "2026-12-19T19:49:52.124651",
       "end_date_str": "24 Aralık 2026",
       "is_cancellation": false,
-      "status": "BAŞVURUYA AÇIK",
+      "status": "SÜRESİ DOLDU",
       "education_level": "Resmi Kılavuzda Belirtilmiştir",
       "kpss_requirement": "Resmi İlanda Belirtilmiştir",
       "city": "Sinop",
@@ -10520,7 +10662,7 @@
       "sort_timestamp": "2026-12-19T19:49:51.375784",
       "end_date_str": "24 Aralık 2026",
       "is_cancellation": false,
-      "status": "BAŞVURUYA AÇIK",
+      "status": "SÜRESİ DOLDU",
       "education_level": "Resmi Kılavuzda Belirtilmiştir",
       "kpss_requirement": "Resmi İlanda Belirtilmiştir",
       "city": "Sinop",
@@ -10626,7 +10768,7 @@
       "sort_timestamp": "2026-12-19T19:49:49.930750",
       "end_date_str": "24 Aralık 2026",
       "is_cancellation": false,
-      "status": "BAŞVURUYA AÇIK",
+      "status": "SÜRESİ DOLDU",
       "education_level": "Resmi Kılavuzda Belirtilmiştir",
       "kpss_requirement": "Resmi İlanda Belirtilmiştir",
       "city": "Antalya",
@@ -10819,7 +10961,7 @@
       "sort_timestamp": "2026-12-19T19:49:49.346981",
       "end_date_str": "24 Aralık 2026",
       "is_cancellation": false,
-      "status": "BAŞVURUYA AÇIK",
+      "status": "SÜRESİ DOLDU",
       "education_level": "Resmi Kılavuzda Belirtilmiştir",
       "kpss_requirement": "Resmi İlanda Belirtilmiştir",
       "city": "Antalya",
@@ -15299,12 +15441,12 @@
       "created_date_str": "19 Aralık 2026",
       "application_start_date": "2026-12-25",
       "start_date_str": "25 Aralık 2026",
-      "is_upcoming": true,
+      "is_upcoming": false,
       "application_end_date": "2027-01-11",
       "sort_timestamp": "2026-12-19T19:49:15.997810",
       "end_date_str": "11 Ocak 2027",
       "is_cancellation": false,
-      "status": "YAKINDA BAŞLIYOR",
+      "status": "BAŞVURUYA AÇIK",
       "education_level": "Resmi Kılavuzda Belirtilmiştir",
       "kpss_requirement": "Resmi İlanda Belirtilmiştir",
       "city": "Ankara",
@@ -17683,7 +17825,7 @@
       "sort_timestamp": "2026-12-19T19:49:04.950614",
       "end_date_str": "24 Aralık 2026",
       "is_cancellation": false,
-      "status": "BAŞVURUYA AÇIK",
+      "status": "SÜRESİ DOLDU",
       "education_level": "Resmi Kılavuzda Belirtilmiştir",
       "kpss_requirement": "Resmi İlanda Belirtilmiştir",
       "city": "Türkiye Geneli / İlanda Belirtilen İller",
@@ -20170,7 +20312,7 @@
       "sort_timestamp": "2026-12-19T19:48:51.703014",
       "end_date_str": "24 Aralık 2026",
       "is_cancellation": false,
-      "status": "BAŞVURUYA AÇIK",
+      "status": "SÜRESİ DOLDU",
       "education_level": "Resmi Kılavuzda Belirtilmiştir",
       "kpss_requirement": "Resmi İlanda Belirtilmiştir",
       "city": "Denizli",
@@ -20412,8 +20554,7 @@
       ],
       "inferred_max_age": null,
       "inferred_is_kpss_free": false,
-      "inferred_is_4b": true,
-      "detail_url": "/ilan/pamukkale-universitesi-sozlesmeli-personel-2133/"
+      "inferred_is_4b": true
     },
     {
       "id": 2132,
@@ -20675,7 +20816,7 @@
       "sort_timestamp": "2026-12-19T19:48:50.363098",
       "end_date_str": "24 Aralık 2026",
       "is_cancellation": false,
-      "status": "BAŞVURUYA AÇIK",
+      "status": "SÜRESİ DOLDU",
       "education_level": "Resmi Kılavuzda Belirtilmiştir",
       "kpss_requirement": "Resmi İlanda Belirtilmiştir",
       "city": "İzmir",
@@ -20783,7 +20924,7 @@
       "sort_timestamp": "2026-12-19T19:48:49.894506",
       "end_date_str": "24 Aralık 2026",
       "is_cancellation": false,
-      "status": "BAŞVURUYA AÇIK",
+      "status": "SÜRESİ DOLDU",
       "education_level": "Resmi Kılavuzda Belirtilmiştir",
       "kpss_requirement": "Resmi İlanda Belirtilmiştir",
       "city": "Ankara",
@@ -27872,7 +28013,7 @@
       "sort_timestamp": "2026-12-10T22:46:41.226205",
       "end_date_str": "24 Aralık 2026",
       "is_cancellation": false,
-      "status": "BAŞVURUYA AÇIK",
+      "status": "SÜRESİ DOLDU",
       "education_level": "Resmi Kılavuzda Belirtilmiştir",
       "kpss_requirement": "Resmi İlanda Belirtilmiştir",
       "city": "Türkiye Geneli / İlanda Belirtilen İller",
@@ -27978,7 +28119,7 @@
       "sort_timestamp": "2026-12-10T22:46:41.073606",
       "end_date_str": "24 Aralık 2026",
       "is_cancellation": false,
-      "status": "BAŞVURUYA AÇIK",
+      "status": "SÜRESİ DOLDU",
       "education_level": "Resmi Kılavuzda Belirtilmiştir",
       "kpss_requirement": "Resmi İlanda Belirtilmiştir",
       "city": "Türkiye Geneli / İlanda Belirtilen İller",
@@ -28084,7 +28225,7 @@
       "sort_timestamp": "2026-12-10T22:46:35.940849",
       "end_date_str": "24 Aralık 2026",
       "is_cancellation": false,
-      "status": "BAŞVURUYA AÇIK",
+      "status": "SÜRESİ DOLDU",
       "education_level": "Resmi Kılavuzda Belirtilmiştir",
       "kpss_requirement": "Resmi İlanda Belirtilmiştir",
       "city": "İstanbul",
@@ -28176,7 +28317,7 @@
       "sort_timestamp": "2026-12-10T22:46:35.484742",
       "end_date_str": "24 Aralık 2026",
       "is_cancellation": false,
-      "status": "BAŞVURUYA AÇIK",
+      "status": "SÜRESİ DOLDU",
       "education_level": "Resmi Kılavuzda Belirtilmiştir",
       "kpss_requirement": "Resmi İlanda Belirtilmiştir",
       "city": "Karabük",
@@ -28317,7 +28458,7 @@
       "sort_timestamp": "2026-12-10T22:46:35.332322",
       "end_date_str": "24 Aralık 2026",
       "is_cancellation": false,
-      "status": "BAŞVURUYA AÇIK",
+      "status": "SÜRESİ DOLDU",
       "education_level": "Resmi Kılavuzda Belirtilmiştir",
       "kpss_requirement": "Resmi İlanda Belirtilmiştir",
       "city": "Niğde",
@@ -28463,7 +28604,7 @@
       "sort_timestamp": "2026-12-10T22:46:35.027877",
       "end_date_str": "24 Aralık 2026",
       "is_cancellation": false,
-      "status": "BAŞVURUYA AÇIK",
+      "status": "SÜRESİ DOLDU",
       "education_level": "Resmi Kılavuzda Belirtilmiştir",
       "kpss_requirement": "Resmi İlanda Belirtilmiştir",
       "city": "Kocaeli",
@@ -28555,7 +28696,7 @@
       "sort_timestamp": "2026-12-10T22:46:34.875338",
       "end_date_str": "24 Aralık 2026",
       "is_cancellation": false,
-      "status": "BAŞVURUYA AÇIK",
+      "status": "SÜRESİ DOLDU",
       "education_level": "Resmi Kılavuzda Belirtilmiştir",
       "kpss_requirement": "Resmi İlanda Belirtilmiştir",
       "city": "Kocaeli",
@@ -29619,7 +29760,7 @@
       "sort_timestamp": "2026-12-09T21:00:23.712707",
       "end_date_str": "24 Aralık 2026",
       "is_cancellation": false,
-      "status": "BAŞVURUYA AÇIK",
+      "status": "SÜRESİ DOLDU",
       "education_level": "Resmi Kılavuzda Belirtilmiştir",
       "kpss_requirement": "Resmi İlanda Belirtilmiştir",
       "city": "İstanbul",
@@ -29899,6 +30040,179 @@
       "inferred_is_4b": false
     },
     {
+      "id": 1912,
+      "institution": "Kültür ve Turizm Bakanlığı",
+      "title": "Kültür ve Turizm Bakanlığı Sözleşmeli Restoratör Alım İlanı 30.12.2026",
+      "position": "Kültür ve Turizm Bakanlığı Sözleşmeli Restoratör Alım İlanı 30.12.2026",
+      "total_positions": 42,
+      "is_exact_quota": true,
+      "quota_display": "42 Kişi",
+      "category": "Sözleşmeli Personel",
+      "category_slug": "sozlesmeli",
+      "category_icon": "📑",
+      "date_interval": "Son Başvuru: 30 Aralık 2026",
+      "pub_date_group": "30 Aralık",
+      "sort_key": 20261230,
+      "created_at": "2026-12-08T18:29:09.325666",
+      "created_date_str": "08 Aralık 2026",
+      "application_start_date": "2026-12-08",
+      "start_date_str": "08 Aralık 2026",
+      "is_upcoming": false,
+      "application_end_date": "2026-12-30",
+      "sort_timestamp": "2026-12-08T18:29:09.325666",
+      "end_date_str": "30 Aralık 2026",
+      "is_cancellation": false,
+      "status": "BAŞVURUYA AÇIK",
+      "education_level": "Resmi Kılavuzda Belirtilmiştir",
+      "kpss_requirement": "Resmi İlanda Belirtilmiştir",
+      "city": "Ankara",
+      "source_name": "İŞKUR Kamu",
+      "has_pdf": false,
+      "pdf_url": null,
+      "pdf_verified": true,
+      "pdf_summary": "Kültür ve Turizm Bakanlığı tarafından 6 sözleşmeli restoratör pozisyonu için ilan yapılmıştır. Restoratör-1 pozisyonu için Muğla'da 3, Restoratör-2 pozisyonu için Ankara'da 3 adet kontenjan bulunmaktadır. Başvurular 16.12.2026-30.12.2026 tarihleri arasında Kariyer Kapısı üzerinden yapılacaktır.",
+      "positions_count": 2,
+      "source_url": "https://www.iskur.gov.tr/medya/34kdpfqb/kueltuer-ve-turizm-bakanlığı-soezleşmeli-restoratoer-alım-ilanı-30122026.pdf",
+      "is_featured": true,
+      "req_v2": {
+        "track": "KPSS_B_MERKEZI",
+        "institution_sector": "devlet",
+        "confidence": "high",
+        "is_non_recruitment": false,
+        "is_tus_dus": false,
+        "is_pilot": false,
+        "requires_military_completed": false,
+        "employment_regime": "4A_MEMUR",
+        "application_channel": "iskur",
+        "special_conditions": [
+          "mulakat"
+        ],
+        "market_role_key": "KPSS_B_4B_SAGLIK",
+        "education_allowed": [
+          "lisans"
+        ],
+        "score_by_edu": {
+          "lisans": {
+            "score_type": "P3",
+            "min_baraj": 60.0
+          }
+        },
+        "dept_by_edu": {
+          "lisans": [
+            "4141"
+          ]
+        },
+        "certs_required": [
+          {
+            "code": "6519",
+            "optional_by_transcript": false,
+            "exempt_dept_codes": []
+          }
+        ],
+        "yds": {
+          "required": false,
+          "min_level": null,
+          "min_score": null
+        },
+        "age_rule": {
+          "max_age": null,
+          "min_age": null,
+          "basis": "jan1"
+        },
+        "gender": null,
+        "is_4b": false,
+        "has_interview": true,
+        "cities": [
+          "ankara"
+        ],
+        "is_nationwide": false,
+        "pdf_verified": true,
+        "pdf_summary": "Kültür ve Turizm Bakanlığı tarafından 6 sözleşmeli restoratör pozisyonu için ilan yapılmıştır. Restoratör-1 pozisyonu için Muğla'da 3, Restoratör-2 pozisyonu için Ankara'da 3 adet kontenjan bulunmaktadır. Başvurular 16.12.2026-30.12.2026 tarihleri arasında Kariyer Kapısı üzerinden yapılacaktır.",
+        "positions": [
+          {
+            "sira": 1,
+            "unvan": "RESTORATÖR-1",
+            "adet": 3,
+            "education_level": "karma",
+            "accepts_any_department": false,
+            "departments": [
+              "Kültür Varlıklarını Koruma ve Onarım",
+              "Restorasyon ve Konservasyon",
+              "Taşınabilir Kültür Varlıklarını Koruma ve Onarım",
+              "Sanat Eserleri Konservasyonu ve Restorasyonu",
+              "Rölöve-Restorasyon",
+              "Eser Koruma ile Mimari Restorasyon"
+            ],
+            "osym_codes": [],
+            "score_type": "OZEL",
+            "min_kpss": null,
+            "cert_codes": [],
+            "cert_notes": [
+              "Koruma ve onarım alanında uygulama deneyimi belgesi (SGK işe giriş bildirgesi ve hizmet dökümü ile proje/yapım işinde yüklenici/alt yüklenici veya firma personeli olarak çalışma belgesi) veya KVMGM izni ile en az iki arkeolojik kazı çalışmasında toplamda en az 120 gün restoratör olarak çalışma belgesi"
+            ],
+            "yds_min_score": null,
+            "max_age": null,
+            "gender": null,
+            "special_notes": [
+              "Mesleki Uygulamalı Sınav ile alım",
+              "Başarı puanı en az 60 olmalıdır",
+              "Sağlık Kurulu raporu gereklidir",
+              "7315 sayılı Güvenlik Soruşturması ve Arşiv Araştırması Kanunu kapsamında arşiv araştırması yapılacaktır",
+              "Görev yeri: Muğla (3)"
+            ]
+          },
+          {
+            "sira": 2,
+            "unvan": "RESTORATÖR-2",
+            "adet": 3,
+            "education_level": "karma",
+            "accepts_any_department": false,
+            "departments": [
+              "Kültür Varlıklarını Koruma ve Onarım",
+              "Restorasyon ve Konservasyon",
+              "Taşınabilir Kültür Varlıklarını Koruma ve Onarım",
+              "Rölöve-Restorasyon",
+              "Eser Koruma ile Mimari Restorasyon"
+            ],
+            "osym_codes": [],
+            "score_type": "OZEL",
+            "min_kpss": null,
+            "cert_codes": [
+              "6519"
+            ],
+            "cert_notes": [
+              "Kağıt koruma ve onarım alanındaki bilgi, eğitim veya deneyimi şu belgelerden en az biri ile belgelendirmek: en az üç ay restoratör olarak çalışma belgesi, staj belgesi, yüksek lisans veya doktora tezi belgesi, restorasyon uygulama belgesi, ciltçilik kursu başarı belgesi"
+            ],
+            "yds_min_score": null,
+            "max_age": null,
+            "gender": null,
+            "special_notes": [
+              "Mesleki Uygulamalı Sınav ile alım",
+              "Başarı puanı en az 60 olmalıdır",
+              "Sağlık Kurulu raporu gereklidir",
+              "7315 sayılı Güvenlik Soruşturması ve Arşiv Araştırması Kanunu kapsamında arşiv araştırması yapılacaktır",
+              "Görev yeri: Ankara (3)"
+            ]
+          }
+        ]
+      },
+      "inferred_education": [
+        "lisans"
+      ],
+      "inferred_score_type": "P3",
+      "inferred_min_kpss": 60.0,
+      "inferred_dept_codes": [
+        "4141"
+      ],
+      "inferred_cert_codes": [
+        "6519"
+      ],
+      "inferred_max_age": null,
+      "inferred_is_kpss_free": false,
+      "inferred_is_4b": false,
+      "detail_url": "/ilan/kultur-ve-turizm-bakanligi-kultur-ve-turizm-bakanligi-sozlesmeli-restorator/"
+    },
+    {
       "id": 1909,
       "institution": "ANKARA KALKINMA AJANSI",
       "title": "ANKARA KALKINMA AJANSI - Personel Alımı",
@@ -29909,19 +30223,19 @@
       "category": "Sözleşmeli Personel",
       "category_slug": "sozlesmeli",
       "category_icon": "📑",
-      "date_interval": "25 Aralık 2026 - 09 Ocak 2027",
-      "pub_date_group": "25 Aralık",
-      "sort_key": 20261225,
+      "date_interval": "Son Başvuru: 09 Ocak 2027",
+      "pub_date_group": "9 Ocak",
+      "sort_key": 20270109,
       "created_at": "2026-12-08T18:28:52.071032",
       "created_date_str": "08 Aralık 2026",
       "application_start_date": "2026-12-25",
       "start_date_str": "25 Aralık 2026",
-      "is_upcoming": true,
+      "is_upcoming": false,
       "application_end_date": "2027-01-09",
       "sort_timestamp": "2026-12-08T18:28:52.071032",
       "end_date_str": "09 Ocak 2027",
       "is_cancellation": false,
-      "status": "YAKINDA BAŞLIYOR",
+      "status": "BAŞVURUYA AÇIK",
       "education_level": "Resmi Kılavuzda Belirtilmiştir",
       "kpss_requirement": "Resmi İlanda Belirtilmiştir",
       "city": "Ankara",
@@ -30929,171 +31243,6 @@
       "inferred_cert_codes": [
         "6519"
       ],
-      "inferred_max_age": null,
-      "inferred_is_kpss_free": false,
-      "inferred_is_4b": false
-    },
-    {
-      "id": 1887,
-      "institution": "KÜLTÜR VE TURİZM BAKANLIĞI",
-      "title": "Kültür ve Turizm Bakanlığından Sözleşmeli Restoratör Alım İlanı",
-      "position": "Kültür ve Turizm Bakanlığından Sözleşmeli Restoratör Alım İlanı",
-      "total_positions": 1,
-      "is_exact_quota": false,
-      "quota_display": "Resmi Kılavuzda",
-      "category": "Sözleşmeli Personel",
-      "category_slug": "sozlesmeli",
-      "category_icon": "📑",
-      "date_interval": "Son Başvuru: 22 Aralık 2026",
-      "pub_date_group": "22 Aralık",
-      "sort_key": 20261222,
-      "created_at": "2026-12-08T18:28:38.756841",
-      "created_date_str": "08 Aralık 2026",
-      "application_start_date": "2026-12-07",
-      "start_date_str": "07 Aralık 2026",
-      "is_upcoming": false,
-      "application_end_date": "2026-12-22",
-      "sort_timestamp": "2026-12-08T18:28:38.756841",
-      "end_date_str": "22 Aralık 2026",
-      "is_cancellation": false,
-      "status": "SÜRESİ DOLDU",
-      "education_level": "Resmi Kılavuzda Belirtilmiştir",
-      "kpss_requirement": "Resmi İlanda Belirtilmiştir",
-      "city": "Ankara",
-      "source_name": "ilan.gov.tr (BİK)",
-      "has_pdf": false,
-      "pdf_url": null,
-      "pdf_verified": true,
-      "pdf_summary": "Kültür ve Turizm Bakanlığı tarafından 6 sözleşmeli restoratör pozisyonu için alım ilanı yayınlanmıştır. Restoratör-1 pozisyonu için Muğla'da 3, Restoratör-2 pozisyonu için Ankara'da 3 adet kontenjan bulunmaktadır.",
-      "positions_count": 2,
-      "source_url": "https://www.ilan.gov.tr/ilan/2317758/kamu-akademik-personel-kamu-personel-alim-ve-sinavlari-kultur-ve-turizm-bakanligindan-sozlesmeli-restorator-alim-ilani",
-      "is_featured": true,
-      "req_v2": {
-        "track": "KPSS_B_MERKEZI",
-        "institution_sector": "devlet",
-        "confidence": "high",
-        "is_non_recruitment": false,
-        "is_tus_dus": false,
-        "is_pilot": false,
-        "requires_military_completed": false,
-        "employment_regime": "4A_MEMUR",
-        "application_channel": "kurum_web",
-        "special_conditions": [
-          "mulakat"
-        ],
-        "market_role_key": "KPSS_B_MERKEZI_BRANS",
-        "education_allowed": [
-          "lisans"
-        ],
-        "score_by_edu": {
-          "lisans": {
-            "score_type": "P3",
-            "min_baraj": null
-          }
-        },
-        "dept_by_edu": {
-          "lisans": [
-            "4141"
-          ]
-        },
-        "certs_required": [],
-        "yds": {
-          "required": false,
-          "min_level": null,
-          "min_score": null
-        },
-        "age_rule": {
-          "max_age": null,
-          "min_age": null,
-          "basis": "jan1"
-        },
-        "gender": null,
-        "is_4b": false,
-        "has_interview": true,
-        "cities": [
-          "ankara"
-        ],
-        "is_nationwide": false,
-        "pdf_verified": true,
-        "pdf_summary": "Kültür ve Turizm Bakanlığı tarafından 6 sözleşmeli restoratör pozisyonu için alım ilanı yayınlanmıştır. Restoratör-1 pozisyonu için Muğla'da 3, Restoratör-2 pozisyonu için Ankara'da 3 adet kontenjan bulunmaktadır.",
-        "positions": [
-          {
-            "sira": 1,
-            "unvan": "RESTORATÖR-1",
-            "adet": 3,
-            "education_level": "karma",
-            "accepts_any_department": false,
-            "departments": [
-              "Kültür Varlıklarını Koruma ve Onarım",
-              "Restorasyon ve Konservasyon",
-              "Taşınabilir Kültür Varlıklarını Koruma ve Onarım",
-              "Sanat Eserleri Konservasyonu ve Restorasyonu",
-              "Rölöve-Restorasyon",
-              "Eser Koruma ile Mimari Restorasyon"
-            ],
-            "osym_codes": [],
-            "score_type": "OZEL",
-            "min_kpss": null,
-            "cert_codes": [],
-            "cert_notes": [
-              "Koruma ve onarım alanında uygulama deneyimi belgesi (SGK işe giriş bildirgesi ve hizmet dökümü veya çalışma belgesi)",
-              "Veya KVMGM izni ile en az iki arkeolojik kazı çalışmasında toplamda en az 120 gün restoratör olarak çalışma belgesi"
-            ],
-            "yds_min_score": null,
-            "max_age": null,
-            "gender": null,
-            "special_notes": [
-              "Mesleki Uygulamalı Sınav ile alım",
-              "Başvuru şartı: 18 yaşını tamamlamış olmak",
-              "Sözlü ve uygulamalı sınav",
-              "Sınavda en az 60 puan alınması gerekir",
-              "Her türlü iklim, arazi ve çalışma şartlarında görev yapabilme şartı",
-              "Görev yeri: Muğla (3)"
-            ]
-          },
-          {
-            "sira": 2,
-            "unvan": "RESTORATÖR-2",
-            "adet": 3,
-            "education_level": "karma",
-            "accepts_any_department": false,
-            "departments": [
-              "Kültür Varlıklarını Koruma ve Onarım",
-              "Restorasyon ve Konservasyon",
-              "Taşınabilir Kültür Varlıklarını Koruma ve Onarım",
-              "Rölöve-Restorasyon",
-              "Eser Koruma ile Mimari Restorasyon"
-            ],
-            "osym_codes": [],
-            "score_type": "OZEL",
-            "min_kpss": null,
-            "cert_codes": [],
-            "cert_notes": [
-              "Kağıt koruma ve onarım alanında bilgi, eğitim veya deneyim belgesi (çalışma belgesi, staj belgesi, lisansüstü tez belgesi, restorasyon uygulama belgesi veya ciltçilik kursu başarı belgesi)"
-            ],
-            "yds_min_score": null,
-            "max_age": null,
-            "gender": null,
-            "special_notes": [
-              "Mesleki Uygulamalı Sınav ile alım",
-              "Başvuru şartı: 18 yaşını tamamlamış olmak",
-              "Sözlü ve uygulamalı sınav",
-              "Sınavda en az 60 puan alınması gerekir",
-              "Her türlü iklim ve çalışma şartlarında görev yapabilme şartı",
-              "Görev yeri: Ankara (3)"
-            ]
-          }
-        ]
-      },
-      "inferred_education": [
-        "lisans"
-      ],
-      "inferred_score_type": "P3",
-      "inferred_min_kpss": null,
-      "inferred_dept_codes": [
-        "4141"
-      ],
-      "inferred_cert_codes": [],
       "inferred_max_age": null,
       "inferred_is_kpss_free": false,
       "inferred_is_4b": false

@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-24T14:17:58.609062+00:00",
-  "generated_at_tr": "24.12.2026 17:17 TSİ",
+  "generated_at": "2026-12-24T21:37:39.481326+00:00",
+  "generated_at_tr": "25.12.2026 00:37 TSİ",
   "model": "local_analytics",
   "briefing": {
     "model": "local_analytics",
@@ -15,131 +15,166 @@
   "snapshot": {
     "total_events_analyzed": 1000,
     "event_counts": {
-      "PAGEVIEW": 530,
-      "JOB_VIEW": 278,
-      "APPLY_CLICK": 168,
-      "PDF_DOWNLOAD": 24
+      "PAGEVIEW": 494,
+      "JOB_VIEW": 320,
+      "SEARCH": 16,
+      "PDF_DOWNLOAD": 18,
+      "APPLY_CLICK": 152
     },
     "last_24h_counts": {
-      "PAGEVIEW": 530,
-      "JOB_VIEW": 278,
-      "APPLY_CLICK": 168,
-      "PDF_DOWNLOAD": 24
+      "PAGEVIEW": 494,
+      "JOB_VIEW": 320,
+      "SEARCH": 16,
+      "PDF_DOWNLOAD": 18,
+      "APPLY_CLICK": 152
     },
     "top_referrers": [
       [
         "Doğrudan (Direct)",
-        450
+        405
       ],
       [
         "Instagram",
-        336
+        371
       ],
       [
         "Google Arama",
         205
       ],
       [
-        "duckduckgo.com",
-        5
+        "Facebook",
+        11
       ],
       [
         "l.threads.com",
-        4
+        8
       ]
     ],
     "device_breakdown": [
       [
         "Instagram Uygulama İçi",
-        352
+        376
       ],
       [
         "Mobil (Android)",
-        288
-      ],
-      [
-        "Masaüstü",
-        169
+        306
       ],
       [
         "Mobil (iOS)",
-        150
+        190
+      ],
+      [
+        "Masaüstü",
+        110
       ],
       [
         "Diğer",
-        41
+        18
       ]
     ],
     "top_jobs": [
       [
         "Kamu Personel Rehberi — 2026 Güncel Memur Alımları, KPSS'siz İlanlar ve Atamalar",
-        320
+        369
       ],
       [
         "BALIKESİR ÜNİVERSİTESİ REKTÖRLÜĞÜ - SÖZLEŞMELİ PERSONEL ALIM İLANI",
-        222
+        112
       ],
       [
-        "Necmettin Erbakan Üniversitesi Öğretim Üyesi Alım İlanı",
-        25
+        "SAMSUN ÜNİVERSİTESİ REKTÖRLÜĞÜ - SÖZLEŞMELİ PERSONEL ALIM İLANI (2026-2) / Sözleşmeli Personel İlanlar",
+        110
+      ],
+      [
+        "ANKARA HACI BAYRAM VELİ ÜNİVERSİTESİ REKTÖRLÜĞÜ - ANKARA HACI BAYRAM VELİ ÜNİVERSİTESİ REKTÖRLÜĞÜNDEN SÖZLEŞMELİ PERSONEL (4/B) ALIM İLANI-24.12.2026",
+        94
       ],
       [
         "Konya Büyükşehir Belediye Başkanlığı Memur Alım İlanı",
-        19
+        18
       ],
       [
-        "Sağlık Bilimleri Üniversitesi Rektörlüğü Öğretim Üyesi Alım İlanı",
-        16
-      ],
-      [
-        "Güncel Kamu Haberleri ve Resmi Duyurular — Kamu Personel Rehberi",
+        "Necmettin Erbakan Üniversitesi Öğretim Üyesi Alım İlanı",
         13
       ],
       [
-        "KONYA BÜYÜKŞEHİR BELEDİYE BAŞKANLIĞI - 100 İTFAİYE ERİ ALACAK — Kamu Personel Rehberi",
-        13
+        "SAFRANBOLU BELEDİYE BAŞKANLIĞI - 1 SÖZLEŞMELİ PERSONEL ALACAK",
+        12
       ],
       [
-        "KIYI EMNİYETİ GENEL MÜDÜRLÜĞÜ - PERSONEL ALIM İLANI (12 KİŞİLİK)",
-        13
+        "Mersin Büyükşehir Belediye Başkanlığından",
+        10
       ]
     ],
     "top_categories": [
       [
-        "Ana Sayfa",
-        320
-      ],
-      [
         "Sözleşmeli Personel",
-        274
+        375
       ],
       [
-        "Kamu Haberleri",
-        110
-      ],
-      [
-        "Akademik Kadrolar",
-        89
-      ],
-      [
-        "İlan Detay",
-        60
+        "Ana Sayfa",
+        369
       ],
       [
         "Belediye Başkanlıkları",
+        48
+      ],
+      [
+        "İlan Detay",
         47
+      ],
+      [
+        "Akademik Kadrolar",
+        44
+      ],
+      [
+        "Kamu Haberleri",
+        39
       ]
     ],
-    "top_searches": [],
+    "top_searches": [
+      [
+        "Konya",
+        3
+      ],
+      [
+        "Balık",
+        1
+      ],
+      [
+        "balıkesir",
+        1
+      ],
+      [
+        "Kırklareli",
+        1
+      ],
+      [
+        "Edirne",
+        1
+      ],
+      [
+        "Balıkesir",
+        1
+      ],
+      [
+        "Bal",
+        1
+      ],
+      [
+        "Bursa",
+        1
+      ]
+    ],
     "jobs_meta": {
-      "total_jobs": 178,
-      "total_archive_jobs": 250,
-      "total_quota": 10434,
-      "generated_at": "2026-12-24T14:17:12.769543+00:00"
+      "total_jobs": 164,
+      "total_archive_jobs": 251,
+      "total_quota": 10123,
+      "generated_at": "2026-12-24T21:36:57.752926+00:00"
     },
     "news_meta": {
-      "total_approved_news": 28,
-      "generated_at": "2026-12-24T14:17:52.902798+00:00"
+      "total_approved_news": 26,
+      "generated_at": "2026-12-24T21:37:33.533867+00:00"
     }
   }
 }

@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-24T13:55:31.699777Z",
+  "generated_at": "2026-12-24T21:20:02.931946Z",
   "total_sources": 16,
   "sources": [
     {
       "source_name": "ÖSYM Duyuruları",
-      "status": "ok",
-      "found": 6,
-      "saved": 2,
+      "status": "empty",
+      "found": 0,
+      "saved": 0,
       "error": ""
     },
     {
@@ -75,36 +75,36 @@
     {
       "source_name": "Anadolu Ajansı",
       "status": "ok",
-      "found": 60,
-      "saved": 6,
+      "found": 56,
+      "saved": 2,
       "error": ""
     },
     {
       "source_name": "TRT Haber Türkiye",
       "status": "ok",
       "found": 35,
-      "saved": 1,
+      "saved": 0,
       "error": ""
     },
     {
       "source_name": "TRT Haber Ekonomi",
       "status": "ok",
       "found": 35,
-      "saved": 4,
+      "saved": 1,
       "error": ""
     },
     {
       "source_name": "TRT Haber Eğitim",
       "status": "ok",
       "found": 35,
-      "saved": 1,
+      "saved": 0,
       "error": ""
     },
     {
       "source_name": "TRT Haber Gündem",
       "status": "ok",
       "found": 35,
-      "saved": 1,
+      "saved": 0,
       "error": ""
     },
     {

@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-24T14:18:02.944205+00:00",
-  "generated_at_tr": "24.12.2026 17:18 TSİ",
+  "generated_at": "2026-12-24T21:37:43.855853+00:00",
+  "generated_at_tr": "25.12.2026 00:37 TSİ",
   "schedule": "Günde 3 kez otomatik (09:17 / 14:17 / 19:17 TSİ — GitHub Actions)",
   "agents": [
     {
@@ -9,10 +9,10 @@
       "module": "ArticleFetcherAgent",
       "role": "Resmi kurumlardan tam metin çekimi ve mükerrer kayıt eleme",
       "status": "active",
-      "last_run": "2026-12-24T14:17:34.853296+00:00",
+      "last_run": "2026-12-24T21:37:17.591357+00:00",
       "metrics": {
-        "Taranan Ham Bülten": 77,
-        "Benzersiz Kaynak": 77,
+        "Taranan Ham Bülten": 81,
+        "Benzersiz Kaynak": 81,
         "Elenen Mükerrer": 0
       }
     },
@@ -23,11 +23,11 @@
       "role": "NVIDIA Nemotron-3-Ultra-550B ile özgün Türkçe haber üretimi",
       "status": "active",
       "model": "nvidia/nemotron-3-ultra-550b-a55b",
-      "last_run": "2026-12-24T14:17:52.902798+00:00",
+      "last_run": "2026-12-24T21:37:33.533867+00:00",
       "metrics": {
-        "Üretilen Makale": 28,
-        "Ort. Kelime": 389,
-        "Min / Max Kelime": "280 / 708"
+        "Üretilen Makale": 26,
+        "Ort. Kelime": 396,
+        "Min / Max Kelime": "282 / 708"
       }
     },
     {
@@ -36,11 +36,11 @@
       "module": "VisualCuratorAgent",
       "role": "Stok kütüphanesi + blur/karartma ile 1200x675 WebP dergi kapağı üretimi",
       "status": "active",
-      "last_run": "2026-12-24T14:17:52.902798+00:00",
+      "last_run": "2026-12-24T21:37:33.533867+00:00",
       "metrics": {
-        "WebP Kapak": 200,
+        "WebP Kapak": 204,
         "Stok Havuzu": 16,
-        "Ort. Boyut": "46.6 KB"
+        "Ort. Boyut": "47.0 KB"
       }
     },
     {
@@ -49,11 +49,11 @@
       "module": "QualityGateAgent",
       "role": "Kelime, kesik metin ([...]), encoding ve görsel yayın denetimi",
       "status": "active",
-      "last_run": "2026-12-24T14:17:52.902798+00:00",
+      "last_run": "2026-12-24T21:37:33.533867+00:00",
       "metrics": {
-        "Onaylanan": 28,
-        "Reddedilen": 12,
-        "Onay Oranı": "%70.0"
+        "Onaylanan": 26,
+        "Reddedilen": 14,
+        "Onay Oranı": "%65.0"
       }
     },
     {
@@ -62,10 +62,10 @@
       "module": "SSGBuilder + PatronAIBriefing",
       "role": "Statik HTML derleme, temiz sitemap ve NVIDIA yönetici brifingi",
       "status": "active",
-      "last_run": "2026-12-24T14:17:58.609062+00:00",
+      "last_run": "2026-12-24T21:37:39.481326+00:00",
       "metrics": {
-        "Statik Sayfa": 94,
-        "Aktif İlan": 178,
+        "Statik Sayfa": 92,
+        "Aktif İlan": 164,
         "Brifing": "Yerel Analitik"
       }
     },
@@ -75,7 +75,7 @@
       "module": "GrowthStrategistAgent",
       "role": "Canlı analitik + rakip analizi (memurlar.net, isinolsa) ile SEO, Discover ve ürün büyüme önerileri üretir",
       "status": "active",
-      "last_run": "2026-12-24T14:18:02.849225+00:00",
+      "last_run": "2026-12-24T21:37:43.712348+00:00",
       "metrics": {
         "Google Payı": "%17.2",
         "Mobil Oranı": "%87.0",
@@ -85,6 +85,14 @@
     }
   ],
   "recent_outputs": [
+    {
+      "headline": "Bakan Şimşek: Eldeki imkanları emeklilerimiz için seferber edeceğiz",
+      "institution": "TRT Haber",
+      "slug": "bakan-simsek-eldeki-imkanlari-emeklilerimiz-icin-seferber-edecegiz",
+      "word_count": 443,
+      "generated_by": "structured_source_agent",
+      "publish_date": "24 Aralık 2026"
+    },
     {
       "headline": "Dinleme/izleme ve konuşma sınavlarına yönelik uygulama kılavuzları yayımlandı",
       "institution": "TRT Haber",
@@ -138,6 +146,14 @@
       "institution": "Resmi Gazete",
       "slug": "atama-ve-gorevden-alma-kararlari-resmi-gazete-de",
       "word_count": 290,
+      "generated_by": "structured_source_agent",
+      "publish_date": "24 Aralık 2026"
+    },
+    {
+      "headline": "2027 Yılı Sosyal Güvenlik Kurumu ile Sağlık Hizmeti Sunucuları Arasında Yapılan Sağlık Hizmeti Satın",
+      "institution": "T.C. Sosyal Güvenlik Kurumu Başkanlığı (SGK)",
+      "slug": "2027-yili-sosyal-guvenlik-kurumu-ile-saglik-hizmeti-sunuculari-arasinda",
+      "word_count": 296,
       "generated_by": "structured_source_agent",
       "publish_date": "24 Aralık 2026"
     },
@@ -226,22 +242,6 @@
       "institution": "Kamu Sendikaları & Özlük Hakları",
       "slug": "emekliye-ek-zam-yeni-yila-kaldi-meclis-5-ocak-a-kadar-tatilde",
       "word_count": 383,
-      "generated_by": "structured_source_agent",
-      "publish_date": "23 Aralık 2026"
-    },
-    {
-      "headline": "Bakan Fidan bazı büyükelçilikler için yeni görevleri tebliğ etti",
-      "institution": "TRT Haber",
-      "slug": "bakan-fidan-bazi-buyukelcilikler-icin-yeni-gorevleri-teblig-etti",
-      "word_count": 552,
-      "generated_by": "structured_source_agent",
-      "publish_date": "23 Aralık 2026"
-    },
-    {
-      "headline": "Din İşleri Yüksek Kuruluna 7 uzman yardımcısı alınacak",
-      "institution": "TRT Haber",
-      "slug": "din-isleri-yuksek-kuruluna-7-uzman-yardimcisi-alinacak",
-      "word_count": 294,
       "generated_by": "structured_source_agent",
       "publish_date": "23 Aralık 2026"
     }
