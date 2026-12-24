@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-23T23:38:13.094537Z",
+  "generated_at": "2026-12-24T13:55:31.699777Z",
   "total_sources": 16,
   "sources": [
     {
       "source_name": "ÖSYM Duyuruları",
       "status": "ok",
       "found": 6,
-      "saved": 0,
+      "saved": 2,
       "error": ""
     },
     {
@@ -67,16 +67,16 @@
     },
     {
       "source_name": "Kamu Gündem Akışı",
-      "status": "ok",
-      "found": 23,
+      "status": "blocked",
+      "found": 0,
       "saved": 0,
-      "error": ""
+      "error": "memurlar.net Cloudflare/HTTP 403 engeli"
     },
     {
       "source_name": "Anadolu Ajansı",
       "status": "ok",
-      "found": 59,
-      "saved": 0,
+      "found": 60,
+      "saved": 6,
       "error": ""
     },
     {
@@ -90,28 +90,28 @@
       "source_name": "TRT Haber Ekonomi",
       "status": "ok",
       "found": 35,
-      "saved": 8,
+      "saved": 4,
       "error": ""
     },
     {
       "source_name": "TRT Haber Eğitim",
       "status": "ok",
       "found": 35,
-      "saved": 14,
+      "saved": 1,
       "error": ""
     },
     {
       "source_name": "TRT Haber Gündem",
       "status": "ok",
       "found": 35,
-      "saved": 7,
+      "saved": 1,
       "error": ""
     },
     {
       "source_name": "SGK Duyuruları",
       "status": "ok",
       "found": 8,
-      "saved": 0,
+      "saved": 1,
       "error": ""
     }
   ]

@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-23T21:44:16.317558+00:00",
-  "generated_at_tr": "24.12.2026 00:44 TSİ",
+  "generated_at": "2026-12-24T14:17:58.609062+00:00",
+  "generated_at_tr": "24.12.2026 17:17 TSİ",
   "model": "local_analytics",
   "briefing": {
     "model": "local_analytics",
@@ -15,131 +15,131 @@
   "snapshot": {
     "total_events_analyzed": 1000,
     "event_counts": {
-      "PAGEVIEW": 461,
-      "JOB_VIEW": 324,
-      "APPLY_CLICK": 190,
-      "PDF_DOWNLOAD": 25
+      "PAGEVIEW": 530,
+      "JOB_VIEW": 278,
+      "APPLY_CLICK": 168,
+      "PDF_DOWNLOAD": 24
     },
     "last_24h_counts": {
-      "PAGEVIEW": 461,
-      "JOB_VIEW": 324,
-      "APPLY_CLICK": 190,
-      "PDF_DOWNLOAD": 25
+      "PAGEVIEW": 530,
+      "JOB_VIEW": 278,
+      "APPLY_CLICK": 168,
+      "PDF_DOWNLOAD": 24
     },
     "top_referrers": [
       [
         "Doğrudan (Direct)",
-        426
+        450
       ],
       [
         "Instagram",
-        345
+        336
       ],
       [
         "Google Arama",
-        199
+        205
       ],
       [
-        "Facebook",
-        28
+        "duckduckgo.com",
+        5
       ],
       [
         "l.threads.com",
-        2
+        4
       ]
     ],
     "device_breakdown": [
       [
         "Instagram Uygulama İçi",
-        369
+        352
       ],
       [
         "Mobil (Android)",
-        267
-      ],
-      [
-        "Mobil (iOS)",
-        187
+        288
       ],
       [
         "Masaüstü",
-        164
+        169
+      ],
+      [
+        "Mobil (iOS)",
+        150
       ],
       [
         "Diğer",
-        13
+        41
       ]
     ],
     "top_jobs": [
       [
         "Kamu Personel Rehberi — 2026 Güncel Memur Alımları, KPSS'siz İlanlar ve Atamalar",
-        351
+        320
       ],
       [
         "BALIKESİR ÜNİVERSİTESİ REKTÖRLÜĞÜ - SÖZLEŞMELİ PERSONEL ALIM İLANI",
-        185
-      ],
-      [
-        "Konya Büyükşehir Belediye Başkanlığı Memur Alım İlanı",
-        40
+        222
       ],
       [
         "Necmettin Erbakan Üniversitesi Öğretim Üyesi Alım İlanı",
-        26
+        25
+      ],
+      [
+        "Konya Büyükşehir Belediye Başkanlığı Memur Alım İlanı",
+        19
       ],
       [
         "Sağlık Bilimleri Üniversitesi Rektörlüğü Öğretim Üyesi Alım İlanı",
-        23
-      ],
-      [
-        "ELEKTRİK ÜRETİM ANONİM ŞİRKETİ GENEL MÜDÜRLÜĞÜ - ELEKTRİK ÜRETİM ANONİM ŞİRKETİ GENEL MÜDÜRLÜĞÜ - SÖZLEŞMELİ PERSONEL ALIMI",
-        22
-      ],
-      [
-        "Kırklareli Üniversitesi Rektörlüğü Öğretim Elemanı Alım İlanı",
         16
       ],
       [
-        "TÜRKİYE CUMHURİYETİ DEVLET DEMİRYOLLARI TAŞIMACILIK ANONİM ŞİRKETİ GENEL MÜDÜRLÜĞÜ - KPSS 2026/2 MERKEZİ YERLEŞTİRME İLE SÖZLEŞMELİ PERSONEL ALIMI",
-        14
+        "Güncel Kamu Haberleri ve Resmi Duyurular — Kamu Personel Rehberi",
+        13
+      ],
+      [
+        "KONYA BÜYÜKŞEHİR BELEDİYE BAŞKANLIĞI - 100 İTFAİYE ERİ ALACAK — Kamu Personel Rehberi",
+        13
+      ],
+      [
+        "KIYI EMNİYETİ GENEL MÜDÜRLÜĞÜ - PERSONEL ALIM İLANI (12 KİŞİLİK)",
+        13
       ]
     ],
     "top_categories": [
       [
         "Ana Sayfa",
-        351
+        320
       ],
       [
         "Sözleşmeli Personel",
-        257
+        274
+      ],
+      [
+        "Kamu Haberleri",
+        110
       ],
       [
         "Akademik Kadrolar",
-        128
-      ],
-      [
-        "Belediye Başkanlıkları",
-        72
+        89
       ],
       [
         "İlan Detay",
-        59
+        60
       ],
       [
-        "İstihdam Rehberi",
-        28
+        "Belediye Başkanlıkları",
+        47
       ]
     ],
     "top_searches": [],
     "jobs_meta": {
-      "total_jobs": 172,
-      "total_archive_jobs": 247,
-      "total_quota": 10428,
-      "generated_at": "2026-12-23T21:42:33.736208+00:00"
+      "total_jobs": 178,
+      "total_archive_jobs": 250,
+      "total_quota": 10434,
+      "generated_at": "2026-12-24T14:17:12.769543+00:00"
     },
     "news_meta": {
-      "total_approved_news": 2,
-      "generated_at": "2026-12-23T21:43:24.663593+00:00"
+      "total_approved_news": 28,
+      "generated_at": "2026-12-24T14:17:52.902798+00:00"
     }
   }
 }

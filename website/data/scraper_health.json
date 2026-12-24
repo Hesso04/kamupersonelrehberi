@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T21:24:32.309126Z",
+  "generated_at": "2026-12-24T13:59:16.445824Z",
   "total_sources": 8,
   "sources": [
     {
@@ -13,24 +13,24 @@
     {
       "source_name": "Resmi Gazete",
       "status": "ok",
-      "found": 12,
-      "added": 0,
-      "duplicates": 12,
+      "found": 17,
+      "added": 2,
+      "duplicates": 15,
       "error": ""
     },
     {
       "source_name": "ilan.gov.tr (BİK)",
       "status": "ok",
       "found": 20,
-      "added": 0,
-      "duplicates": 20,
+      "added": 7,
+      "duplicates": 13,
       "error": ""
     },
     {
       "source_name": "Kariyer Kapısı (CBİKO)",
       "status": "ok",
-      "found": 53,
-      "added": 0,
+      "found": 56,
+      "added": 3,
       "duplicates": 49,
       "error": ""
     },
@@ -61,9 +61,9 @@
     {
       "source_name": "ÖSYM Merkezi Atama",
       "status": "ok",
-      "found": 4,
-      "added": 0,
-      "duplicates": 4,
+      "found": 6,
+      "added": 1,
+      "duplicates": 3,
       "error": ""
     }
   ]

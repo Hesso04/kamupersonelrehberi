@@ -3,22 +3,22 @@
     "portal_name": "Kamu Personel Rehberi",
     "tagline": "Türkiye Cumhuriyeti Resmi Kamu Personel Alım İlanları Portalı",
     "domain": "kamupersonelrehberiniz.me",
-    "generated_at": "2026-12-23T23:38:27.344935+00:00",
-    "total_active_jobs": 172,
-    "total_listed_jobs": 244,
-    "total_quotas": 10428,
-    "total_listed_quotas": 10929,
-    "active_visitors": 5516,
+    "generated_at": "2026-12-24T14:17:12.769543+00:00",
+    "total_active_jobs": 178,
+    "total_listed_jobs": 250,
+    "total_quotas": 10434,
+    "total_listed_quotas": 10935,
+    "active_visitors": 6638,
     "telegram_channel": "https://t.me/kamupersonelrehberi",
     "instagram_account": "https://instagram.com/kamupersonelrehberi",
     "categories": [
       {
         "name": "Akademik Kadrolar",
-        "count": 97
+        "count": 100
       },
       {
         "name": "Sözleşmeli Personel",
-        "count": 58
+        "count": 60
       },
       {
         "name": "Belediye Başkanlıkları",
@@ -30,7 +30,7 @@
       },
       {
         "name": "Kamu Personeli / Diğer",
-        "count": 20
+        "count": 21
       },
       {
         "name": "Bilişim & Teknik Kadrolar",
@@ -78,12 +78,12 @@
       },
       {
         "name": "8 Ocak",
-        "count": 1,
+        "count": 4,
         "sort_key": 20270108
       },
       {
         "name": "7 Ocak",
-        "count": 3,
+        "count": 6,
         "sort_key": 20270107
       },
       {
@@ -93,7 +93,7 @@
       },
       {
         "name": "5 Ocak",
-        "count": 12,
+        "count": 13,
         "sort_key": 20270105
       },
       {
@@ -103,7 +103,7 @@
       },
       {
         "name": "3 Ocak",
-        "count": 6,
+        "count": 5,
         "sort_key": 20270103
       },
       {
@@ -268,6 +268,122 @@
       }
     ],
     "featured_jobs": [
+      {
+        "id": 2295,
+        "institution": "ÇEVRE, ŞEHİRCİLİK VE İKLİM DEĞİŞİKLİĞİ BAKANLIĞI",
+        "title": "ÇEVRE, ŞEHİRCİLİK VE İKLİM DEĞİŞİKLİĞİ BAKANLIĞI - Çevre ve Şehircilik Uzman Yardımcılığı Alım İlanı",
+        "position": "Çevre ve Şehircilik Uzman Yardımcılığı Alım İlanı",
+        "total_positions": 1,
+        "is_exact_quota": false,
+        "quota_display": "Resmi Kılavuzda",
+        "category": "Memur & Genel İdari Kadrolar",
+        "category_slug": "memur",
+        "category_icon": "👔",
+        "date_interval": "Son Başvuru: 08 Ocak 2027",
+        "pub_date_group": "8 Ocak",
+        "sort_key": 20270108,
+        "created_at": "2026-12-24T13:55:50.563746",
+        "created_date_str": "24 Aralık 2026",
+        "application_start_date": "2026-12-24",
+        "start_date_str": "24 Aralık 2026",
+        "is_upcoming": false,
+        "application_end_date": "2027-01-08",
+        "sort_timestamp": "2026-12-24T13:55:50.563746",
+        "end_date_str": "08 Ocak 2027",
+        "is_cancellation": false,
+        "status": "BAŞVURUYA AÇIK",
+        "education_level": "Resmi Kılavuzda Belirtilmiştir",
+        "kpss_requirement": "Resmi İlanda Belirtilmiştir",
+        "city": "Türkiye Geneli / İlanda Belirtilen İller",
+        "source_name": "Kariyer Kapısı (CBİKO)",
+        "has_pdf": false,
+        "pdf_url": null,
+        "pdf_verified": true,
+        "pdf_summary": "Çevre, Şehircilik ve İklim Değişikliği Bakanlığı'na Çevre ve Şehircilik Uzman Yardımcısı pozisyonu için 1 adet kadro açılmıştır. A Grubu Memur (Kariyer Meslek) kategorisindeki bu ilan Kariyer Kapısı üzerinden duyurulmuştur.",
+        "positions_count": 1,
+        "source_url": "https://kariyerkapisi.gov.tr/IlanDetay?i=88db3d6e-8827-4688-aa8d-332879fe9549",
+        "is_featured": true,
+        "req_v2": {
+          "track": "KPSS_A_KARIYER",
+          "institution_sector": "devlet",
+          "confidence": "high",
+          "is_non_recruitment": false,
+          "is_tus_dus": false,
+          "is_pilot": false,
+          "requires_military_completed": false,
+          "employment_regime": "KPSS_A",
+          "application_channel": "kariyer_kapisi",
+          "special_conditions": [
+            "mulakat"
+          ],
+          "market_role_key": "KPSS_A_KARIYER",
+          "education_allowed": [
+            "lisans"
+          ],
+          "score_by_edu": {
+            "lisans": {
+              "score_type": "KPSS_A",
+              "min_score": null,
+              "is_kpss_free": false
+            }
+          },
+          "dept_by_edu": {
+            "lisans": []
+          },
+          "certs_required": [],
+          "yds": {
+            "required": false,
+            "min_level": null,
+            "min_score": null
+          },
+          "age_rule": {
+            "max_age": 35,
+            "min_age": null,
+            "basis": "jan1"
+          },
+          "gender": null,
+          "is_4b": false,
+          "has_interview": true,
+          "cities": [],
+          "is_nationwide": true,
+          "pdf_verified": true,
+          "pdf_summary": "Çevre, Şehircilik ve İklim Değişikliği Bakanlığı'na Çevre ve Şehircilik Uzman Yardımcısı pozisyonu için 1 adet kadro açılmıştır. A Grubu Memur (Kariyer Meslek) kategorisindeki bu ilan Kariyer Kapısı üzerinden duyurulmuştur.",
+          "positions": [
+            {
+              "sira": 1,
+              "unvan": "Çevre ve Şehircilik Uzman Yardımcısı",
+              "adet": 1,
+              "education_level": "lisans",
+              "accepts_any_department": false,
+              "departments": [],
+              "osym_codes": [
+                "4001"
+              ],
+              "score_type": "OZEL",
+              "min_kpss": null,
+              "cert_codes": [],
+              "cert_notes": [],
+              "yds_min_score": null,
+              "max_age": null,
+              "gender": null,
+              "special_notes": [
+                "A Grubu Memur (Kariyer Meslek)",
+                "Kariyer Kapısı (CBİKO) portalı üzerinden başvuru"
+              ]
+            }
+          ]
+        },
+        "inferred_education": [
+          "lisans"
+        ],
+        "inferred_score_type": "KPSS_A",
+        "inferred_min_kpss": null,
+        "inferred_dept_codes": [],
+        "inferred_cert_codes": [],
+        "inferred_max_age": 35,
+        "inferred_is_kpss_free": false,
+        "inferred_is_4b": false
+      },
       {
         "id": 2270,
         "institution": "SAĞLIK BAKANLIĞI",
@@ -647,15 +763,15 @@
         "source_name": "Kariyer Kapısı (CBİKO)",
         "has_pdf": false,
         "pdf_url": null,
-        "pdf_verified": false,
-        "pdf_summary": "",
-        "positions_count": 0,
+        "pdf_verified": true,
+        "pdf_summary": "TCDD Genel Müdürlüğü tarafından 77 adet Sürekli İşçi pozisyonu için Kariyer Kapısı üzerinden ilan yayınlanmıştır.",
+        "positions_count": 1,
         "source_url": "https://kariyerkapisi.gov.tr/IlanDetay?i=8ca8433e-0245-4e67-b8e2-391d25512311",
         "is_featured": true,
         "req_v2": {
           "track": "ISKUR_4D_KURA",
           "institution_sector": "devlet",
-          "confidence": "medium",
+          "confidence": "high",
           "is_non_recruitment": false,
           "is_tus_dus": false,
           "is_pilot": false,
@@ -710,9 +826,27 @@
           "has_interview": false,
           "cities": [],
           "is_nationwide": true,
-          "pdf_verified": false,
-          "pdf_summary": "",
-          "positions": []
+          "pdf_verified": true,
+          "pdf_summary": "TCDD Genel Müdürlüğü tarafından 77 adet Sürekli İşçi pozisyonu için Kariyer Kapısı üzerinden ilan yayınlanmıştır.",
+          "positions": [
+            {
+              "sira": 1,
+              "unvan": "Sürekli İşçi",
+              "adet": 77,
+              "education_level": "karma",
+              "accepts_any_department": false,
+              "departments": [],
+              "osym_codes": [],
+              "score_type": "OZEL",
+              "min_kpss": null,
+              "cert_codes": [],
+              "cert_notes": [],
+              "yds_min_score": null,
+              "max_age": null,
+              "gender": null,
+              "special_notes": []
+            }
+          ]
         },
         "inferred_education": [
           "ilkogretim",
@@ -726,102 +860,6 @@
         "inferred_cert_codes": [],
         "inferred_max_age": null,
         "inferred_is_kpss_free": true,
-        "inferred_is_4b": false
-      },
-      {
-        "id": 2218,
-        "institution": "Çevre, Şehircilik ve İklim Değişikliği Bakanlığı",
-        "title": "Coğrafi Bilgi Sistemi Uzman Yardımcısı Sözlü Sınav İlanı...",
-        "position": "Coğrafi Bilgi Sistemi Uzman Yardımcısı Sözlü Sınav İlanı...",
-        "total_positions": 1,
-        "is_exact_quota": false,
-        "quota_display": "Resmi Kılavuzda",
-        "category": "Memur & Genel İdari Kadrolar",
-        "category_slug": "memur",
-        "category_icon": "👔",
-        "date_interval": "Son Başvuru: 03 Ocak 2027",
-        "pub_date_group": "3 Ocak",
-        "sort_key": 20270103,
-        "created_at": "2026-12-19T19:50:11.440607",
-        "created_date_str": "19 Aralık 2026",
-        "application_start_date": "2026-12-19",
-        "start_date_str": "19 Aralık 2026",
-        "is_upcoming": false,
-        "application_end_date": "2027-01-03",
-        "sort_timestamp": "2026-12-19T19:50:11.440607",
-        "end_date_str": "03 Ocak 2027",
-        "is_cancellation": false,
-        "status": "BAŞVURUYA AÇIK",
-        "education_level": "Resmi Kılavuzda Belirtilmiştir",
-        "kpss_requirement": "Resmi İlanda Belirtilmiştir",
-        "city": "Türkiye Geneli / İlanda Belirtilen İller",
-        "source_name": "Yerel Yönetimler & ÇSB",
-        "has_pdf": false,
-        "pdf_url": null,
-        "pdf_verified": false,
-        "pdf_summary": "",
-        "positions_count": 0,
-        "source_url": "https://personel.csb.gov.tr/cografi-bilgi-sistemi-uzman-yardimcisi-sozlu-sinav-ilani-duyuru-479358",
-        "is_featured": true,
-        "req_v2": {
-          "track": "KPSS_A_KARIYER",
-          "institution_sector": "devlet",
-          "confidence": "high",
-          "is_non_recruitment": false,
-          "is_tus_dus": false,
-          "is_pilot": false,
-          "requires_military_completed": false,
-          "employment_regime": "KPSS_A",
-          "application_channel": "kurum_web",
-          "special_conditions": [
-            "mulakat"
-          ],
-          "market_role_key": "KPSS_A_KARIYER",
-          "education_allowed": [
-            "lisans"
-          ],
-          "score_by_edu": {
-            "lisans": {
-              "score_type": "KPSS_A",
-              "min_baraj": 70.0
-            }
-          },
-          "dept_by_edu": {
-            "lisans": [
-              "4469"
-            ]
-          },
-          "certs_required": [],
-          "yds": {
-            "required": false,
-            "min_level": null,
-            "min_score": null
-          },
-          "age_rule": {
-            "max_age": 35,
-            "min_age": null,
-            "basis": "jan1"
-          },
-          "gender": null,
-          "is_4b": false,
-          "has_interview": true,
-          "cities": [],
-          "is_nationwide": true,
-          "pdf_verified": false,
-          "pdf_summary": "",
-          "positions": []
-        },
-        "inferred_education": [
-          "lisans"
-        ],
-        "inferred_score_type": "KPSS_A",
-        "inferred_min_kpss": 70.0,
-        "inferred_dept_codes": [
-          "4469"
-        ],
-        "inferred_cert_codes": [],
-        "inferred_max_age": 35,
-        "inferred_is_kpss_free": false,
         "inferred_is_4b": false
       },
       {
@@ -1238,6 +1276,707 @@
     ]
   },
   "jobs": [
+    {
+      "id": 2298,
+      "institution": "ÖSYM Başkanlığı",
+      "title": "KPSS-2026/2: Bazı Kamu Kurum ve Kuruluşlarının Kadro ve Pozisyonlarına Yerleştirme Yapmak İçin Adaylardan Tercih Alınması",
+      "position": "Merkezi Yerleştirme / Tercih Kılavuzu",
+      "total_positions": 1,
+      "is_exact_quota": false,
+      "quota_display": "Resmi Kılavuzda",
+      "category": "Kamu Personeli / Diğer",
+      "category_slug": "diger",
+      "category_icon": "📋",
+      "date_interval": "Son Başvuru: 05 Ocak 2027",
+      "pub_date_group": "5 Ocak",
+      "sort_key": 20270105,
+      "created_at": "2026-12-24T13:59:15.953080",
+      "created_date_str": "24 Aralık 2026",
+      "application_start_date": "2026-12-24",
+      "start_date_str": "24 Aralık 2026",
+      "is_upcoming": false,
+      "application_end_date": "2027-01-05",
+      "sort_timestamp": "2026-12-24T13:59:15.953080",
+      "end_date_str": "05 Ocak 2027",
+      "is_cancellation": false,
+      "status": "BAŞVURUYA AÇIK",
+      "education_level": "Resmi Kılavuzda Belirtilmiştir",
+      "kpss_requirement": "Resmi İlanda Belirtilmiştir",
+      "city": "Türkiye Geneli / İlanda Belirtilen İller",
+      "source_name": "ÖSYM Merkezi Atama",
+      "has_pdf": false,
+      "pdf_url": null,
+      "pdf_verified": false,
+      "pdf_summary": "",
+      "positions_count": 0,
+      "source_url": "https://www.osym.gov.tr/kpss-20262-bazi-kamu-kurum-ve-kuruluslarinin-kadro-ve-pozisyonlarina-yerlestirme-yapmak-icin-adaylardan-tercih-alinmasi",
+      "is_featured": false,
+      "req_v2": {
+        "track": "KPSS_B_MERKEZI",
+        "institution_sector": "devlet",
+        "confidence": "medium",
+        "is_non_recruitment": false,
+        "is_tus_dus": false,
+        "is_pilot": false,
+        "requires_military_completed": false,
+        "employment_regime": "4A_MEMUR",
+        "application_channel": "osym_ais",
+        "special_conditions": [],
+        "market_role_key": "KPSS_B_MERKEZI_GENEL",
+        "education_allowed": [
+          "lisans",
+          "onlisans"
+        ],
+        "score_by_edu": {
+          "lisans": {
+            "score_type": "P3",
+            "min_baraj": null
+          },
+          "onlisans": {
+            "score_type": "P93",
+            "min_baraj": null
+          }
+        },
+        "dept_by_edu": {
+          "lisans": [],
+          "onlisans": []
+        },
+        "certs_required": [],
+        "yds": {
+          "required": false,
+          "min_level": null,
+          "min_score": null
+        },
+        "age_rule": {
+          "max_age": null,
+          "min_age": null,
+          "basis": "jan1"
+        },
+        "gender": null,
+        "is_4b": false,
+        "has_interview": false,
+        "cities": [],
+        "is_nationwide": true,
+        "pdf_verified": false,
+        "pdf_summary": "",
+        "positions": []
+      },
+      "inferred_education": [
+        "lisans",
+        "onlisans"
+      ],
+      "inferred_score_type": "P3",
+      "inferred_min_kpss": null,
+      "inferred_dept_codes": [],
+      "inferred_cert_codes": [],
+      "inferred_max_age": null,
+      "inferred_is_kpss_free": false,
+      "inferred_is_4b": false
+    },
+    {
+      "id": 2297,
+      "institution": "SAMSUN ÜNİVERSİTESİ REKTÖRLÜĞÜ",
+      "title": "SAMSUN ÜNİVERSİTESİ REKTÖRLÜĞÜ - SÖZLEŞMELİ PERSONEL ALIM İLANI (2026-2) / Sözleşmeli Personel İlanlar",
+      "position": "SÖZLEŞMELİ PERSONEL ALIM İLANI (2026-2) / Sözleşmeli Personel İlanlar",
+      "total_positions": 1,
+      "is_exact_quota": false,
+      "quota_display": "Resmi Kılavuzda",
+      "category": "Sözleşmeli Personel",
+      "category_slug": "sozlesmeli",
+      "category_icon": "📑",
+      "date_interval": "Son Başvuru: 08 Ocak 2027",
+      "pub_date_group": "8 Ocak",
+      "sort_key": 20270108,
+      "created_at": "2026-12-24T13:55:51.420797",
+      "created_date_str": "24 Aralık 2026",
+      "application_start_date": "2026-12-24",
+      "start_date_str": "24 Aralık 2026",
+      "is_upcoming": false,
+      "application_end_date": "2027-01-08",
+      "sort_timestamp": "2026-12-24T13:55:51.420797",
+      "end_date_str": "08 Ocak 2027",
+      "is_cancellation": false,
+      "status": "BAŞVURUYA AÇIK",
+      "education_level": "Resmi Kılavuzda Belirtilmiştir",
+      "kpss_requirement": "Resmi İlanda Belirtilmiştir",
+      "city": "Samsun",
+      "source_name": "Kariyer Kapısı (CBİKO)",
+      "has_pdf": false,
+      "pdf_url": null,
+      "pdf_verified": false,
+      "pdf_summary": "",
+      "positions_count": 0,
+      "source_url": "https://kariyerkapisi.gov.tr/IlanDetay?i=00fb26ce-7d8c-49e6-8e0a-27d8e524066d",
+      "is_featured": false,
+      "req_v2": {
+        "track": "KPSS_B_4B",
+        "institution_sector": "devlet",
+        "confidence": "medium",
+        "is_non_recruitment": false,
+        "is_tus_dus": false,
+        "is_pilot": false,
+        "requires_military_completed": false,
+        "employment_regime": "4B_SOZLESMELI",
+        "application_channel": "kariyer_kapisi",
+        "special_conditions": [],
+        "market_role_key": "KPSS_B_4B_BURO",
+        "education_allowed": [
+          "lisans",
+          "onlisans",
+          "ortaogretim"
+        ],
+        "score_by_edu": {
+          "lisans": {
+            "score_type": "P3",
+            "min_baraj": null
+          },
+          "onlisans": {
+            "score_type": "P93",
+            "min_baraj": null
+          },
+          "ortaogretim": {
+            "score_type": "P94",
+            "min_baraj": null
+          }
+        },
+        "dept_by_edu": {
+          "lisans": [],
+          "onlisans": [],
+          "ortaogretim": []
+        },
+        "certs_required": [],
+        "yds": {
+          "required": false,
+          "min_level": null,
+          "min_score": null
+        },
+        "age_rule": {
+          "max_age": null,
+          "min_age": null,
+          "basis": "jan1"
+        },
+        "gender": null,
+        "is_4b": true,
+        "has_interview": false,
+        "cities": [
+          "samsun"
+        ],
+        "is_nationwide": false,
+        "pdf_verified": false,
+        "pdf_summary": "",
+        "positions": []
+      },
+      "inferred_education": [
+        "lisans",
+        "onlisans",
+        "ortaogretim"
+      ],
+      "inferred_score_type": "P3",
+      "inferred_min_kpss": null,
+      "inferred_dept_codes": [],
+      "inferred_cert_codes": [],
+      "inferred_max_age": null,
+      "inferred_is_kpss_free": false,
+      "inferred_is_4b": true
+    },
+    {
+      "id": 2296,
+      "institution": "ANKARA HACI BAYRAM VELİ ÜNİVERSİTESİ REKTÖRLÜĞÜ",
+      "title": "ANKARA HACI BAYRAM VELİ ÜNİVERSİTESİ REKTÖRLÜĞÜ - ANKARA HACI BAYRAM VELİ ÜNİVERSİTESİ REKTÖRLÜĞÜNDEN SÖZLEŞMELİ PERSONEL (4/B) ALIM İLANI-24.12.2026",
+      "position": "ANKARA HACI BAYRAM VELİ ÜNİVERSİTESİ REKTÖRLÜĞÜNDEN SÖZLEŞMELİ PERSONEL (4/B) ALIM İLANI-24.12.2026",
+      "total_positions": 1,
+      "is_exact_quota": false,
+      "quota_display": "Resmi Kılavuzda",
+      "category": "Sözleşmeli Personel",
+      "category_slug": "sozlesmeli",
+      "category_icon": "📑",
+      "date_interval": "Son Başvuru: 08 Ocak 2027",
+      "pub_date_group": "8 Ocak",
+      "sort_key": 20270108,
+      "created_at": "2026-12-24T13:55:51.228157",
+      "created_date_str": "24 Aralık 2026",
+      "application_start_date": "2026-12-24",
+      "start_date_str": "24 Aralık 2026",
+      "is_upcoming": false,
+      "application_end_date": "2027-01-08",
+      "sort_timestamp": "2026-12-24T13:55:51.228157",
+      "end_date_str": "08 Ocak 2027",
+      "is_cancellation": false,
+      "status": "BAŞVURUYA AÇIK",
+      "education_level": "Resmi Kılavuzda Belirtilmiştir",
+      "kpss_requirement": "Resmi İlanda Belirtilmiştir",
+      "city": "Ankara",
+      "source_name": "Kariyer Kapısı (CBİKO)",
+      "has_pdf": false,
+      "pdf_url": null,
+      "pdf_verified": false,
+      "pdf_summary": "",
+      "positions_count": 0,
+      "source_url": "https://kariyerkapisi.gov.tr/IlanDetay?i=2f71ddf4-5d58-4620-8349-564d96047364",
+      "is_featured": false,
+      "req_v2": {
+        "track": "KPSS_B_4B",
+        "institution_sector": "devlet",
+        "confidence": "medium",
+        "is_non_recruitment": false,
+        "is_tus_dus": false,
+        "is_pilot": false,
+        "requires_military_completed": false,
+        "employment_regime": "4B_SOZLESMELI",
+        "application_channel": "kariyer_kapisi",
+        "special_conditions": [],
+        "market_role_key": "KPSS_B_4B_BURO",
+        "education_allowed": [
+          "lisans",
+          "onlisans",
+          "ortaogretim"
+        ],
+        "score_by_edu": {
+          "lisans": {
+            "score_type": "P3",
+            "min_baraj": null
+          },
+          "onlisans": {
+            "score_type": "P93",
+            "min_baraj": null
+          },
+          "ortaogretim": {
+            "score_type": "P94",
+            "min_baraj": null
+          }
+        },
+        "dept_by_edu": {
+          "lisans": [],
+          "onlisans": [],
+          "ortaogretim": []
+        },
+        "certs_required": [],
+        "yds": {
+          "required": false,
+          "min_level": null,
+          "min_score": null
+        },
+        "age_rule": {
+          "max_age": null,
+          "min_age": null,
+          "basis": "jan1"
+        },
+        "gender": null,
+        "is_4b": true,
+        "has_interview": false,
+        "cities": [
+          "ankara"
+        ],
+        "is_nationwide": false,
+        "pdf_verified": false,
+        "pdf_summary": "",
+        "positions": []
+      },
+      "inferred_education": [
+        "lisans",
+        "onlisans",
+        "ortaogretim"
+      ],
+      "inferred_score_type": "P3",
+      "inferred_min_kpss": null,
+      "inferred_dept_codes": [],
+      "inferred_cert_codes": [],
+      "inferred_max_age": null,
+      "inferred_is_kpss_free": false,
+      "inferred_is_4b": true
+    },
+    {
+      "id": 2295,
+      "institution": "ÇEVRE, ŞEHİRCİLİK VE İKLİM DEĞİŞİKLİĞİ BAKANLIĞI",
+      "title": "ÇEVRE, ŞEHİRCİLİK VE İKLİM DEĞİŞİKLİĞİ BAKANLIĞI - Çevre ve Şehircilik Uzman Yardımcılığı Alım İlanı",
+      "position": "Çevre ve Şehircilik Uzman Yardımcılığı Alım İlanı",
+      "total_positions": 1,
+      "is_exact_quota": false,
+      "quota_display": "Resmi Kılavuzda",
+      "category": "Memur & Genel İdari Kadrolar",
+      "category_slug": "memur",
+      "category_icon": "👔",
+      "date_interval": "Son Başvuru: 08 Ocak 2027",
+      "pub_date_group": "8 Ocak",
+      "sort_key": 20270108,
+      "created_at": "2026-12-24T13:55:50.563746",
+      "created_date_str": "24 Aralık 2026",
+      "application_start_date": "2026-12-24",
+      "start_date_str": "24 Aralık 2026",
+      "is_upcoming": false,
+      "application_end_date": "2027-01-08",
+      "sort_timestamp": "2026-12-24T13:55:50.563746",
+      "end_date_str": "08 Ocak 2027",
+      "is_cancellation": false,
+      "status": "BAŞVURUYA AÇIK",
+      "education_level": "Resmi Kılavuzda Belirtilmiştir",
+      "kpss_requirement": "Resmi İlanda Belirtilmiştir",
+      "city": "Türkiye Geneli / İlanda Belirtilen İller",
+      "source_name": "Kariyer Kapısı (CBİKO)",
+      "has_pdf": false,
+      "pdf_url": null,
+      "pdf_verified": true,
+      "pdf_summary": "Çevre, Şehircilik ve İklim Değişikliği Bakanlığı'na Çevre ve Şehircilik Uzman Yardımcısı pozisyonu için 1 adet kadro açılmıştır. A Grubu Memur (Kariyer Meslek) kategorisindeki bu ilan Kariyer Kapısı üzerinden duyurulmuştur.",
+      "positions_count": 1,
+      "source_url": "https://kariyerkapisi.gov.tr/IlanDetay?i=88db3d6e-8827-4688-aa8d-332879fe9549",
+      "is_featured": true,
+      "req_v2": {
+        "track": "KPSS_A_KARIYER",
+        "institution_sector": "devlet",
+        "confidence": "high",
+        "is_non_recruitment": false,
+        "is_tus_dus": false,
+        "is_pilot": false,
+        "requires_military_completed": false,
+        "employment_regime": "KPSS_A",
+        "application_channel": "kariyer_kapisi",
+        "special_conditions": [
+          "mulakat"
+        ],
+        "market_role_key": "KPSS_A_KARIYER",
+        "education_allowed": [
+          "lisans"
+        ],
+        "score_by_edu": {
+          "lisans": {
+            "score_type": "KPSS_A",
+            "min_score": null,
+            "is_kpss_free": false
+          }
+        },
+        "dept_by_edu": {
+          "lisans": []
+        },
+        "certs_required": [],
+        "yds": {
+          "required": false,
+          "min_level": null,
+          "min_score": null
+        },
+        "age_rule": {
+          "max_age": 35,
+          "min_age": null,
+          "basis": "jan1"
+        },
+        "gender": null,
+        "is_4b": false,
+        "has_interview": true,
+        "cities": [],
+        "is_nationwide": true,
+        "pdf_verified": true,
+        "pdf_summary": "Çevre, Şehircilik ve İklim Değişikliği Bakanlığı'na Çevre ve Şehircilik Uzman Yardımcısı pozisyonu için 1 adet kadro açılmıştır. A Grubu Memur (Kariyer Meslek) kategorisindeki bu ilan Kariyer Kapısı üzerinden duyurulmuştur.",
+        "positions": [
+          {
+            "sira": 1,
+            "unvan": "Çevre ve Şehircilik Uzman Yardımcısı",
+            "adet": 1,
+            "education_level": "lisans",
+            "accepts_any_department": false,
+            "departments": [],
+            "osym_codes": [
+              "4001"
+            ],
+            "score_type": "OZEL",
+            "min_kpss": null,
+            "cert_codes": [],
+            "cert_notes": [],
+            "yds_min_score": null,
+            "max_age": null,
+            "gender": null,
+            "special_notes": [
+              "A Grubu Memur (Kariyer Meslek)",
+              "Kariyer Kapısı (CBİKO) portalı üzerinden başvuru"
+            ]
+          }
+        ]
+      },
+      "inferred_education": [
+        "lisans"
+      ],
+      "inferred_score_type": "KPSS_A",
+      "inferred_min_kpss": null,
+      "inferred_dept_codes": [],
+      "inferred_cert_codes": [],
+      "inferred_max_age": 35,
+      "inferred_is_kpss_free": false,
+      "inferred_is_4b": false
+    },
+    {
+      "id": 2292,
+      "institution": "IĞDIR ÜNİVERSİTESİ REKTÖRLÜĞÜ",
+      "title": "Iğdır Üniversitesi Rektörlüğü Öğretim Üyesi Alım İlanı",
+      "position": "Iğdır Üniversitesi Rektörlüğü Öğretim Üyesi Alım İlanı",
+      "total_positions": 1,
+      "is_exact_quota": false,
+      "quota_display": "Resmi Kılavuzda",
+      "category": "Akademik Kadrolar",
+      "category_slug": "akademik",
+      "category_icon": "🎓",
+      "date_interval": "Son Başvuru: 07 Ocak 2027",
+      "pub_date_group": "7 Ocak",
+      "sort_key": 20270107,
+      "created_at": "2026-12-24T13:55:42.686385",
+      "created_date_str": "24 Aralık 2026",
+      "application_start_date": "2026-12-23",
+      "start_date_str": "23 Aralık 2026",
+      "is_upcoming": false,
+      "application_end_date": "2027-01-07",
+      "sort_timestamp": "2026-12-24T13:55:42.686385",
+      "end_date_str": "07 Ocak 2027",
+      "is_cancellation": false,
+      "status": "BAŞVURUYA AÇIK",
+      "education_level": "Resmi Kılavuzda Belirtilmiştir",
+      "kpss_requirement": "Resmi İlanda Belirtilmiştir",
+      "city": "Iğdır",
+      "source_name": "ilan.gov.tr (BİK)",
+      "has_pdf": false,
+      "pdf_url": null,
+      "pdf_verified": false,
+      "pdf_summary": "",
+      "positions_count": 0,
+      "source_url": "https://www.ilan.gov.tr/ilan/2336850/kamu-akademik-personel-akademik-personel-alimlari-igdir-universitesi-rektorlugu-ogretim-uyesi-alim-ilani",
+      "is_featured": false,
+      "req_v2": {
+        "track": "AKADEMIK_YOK",
+        "institution_sector": "devlet",
+        "confidence": "high",
+        "is_non_recruitment": false,
+        "is_tus_dus": false,
+        "is_pilot": false,
+        "requires_military_completed": false,
+        "employment_regime": "AKADEMIK",
+        "application_channel": "kurum_web",
+        "special_conditions": [],
+        "market_role_key": null,
+        "education_allowed": [
+          "lisans"
+        ],
+        "score_by_edu": {
+          "lisans": {
+            "score_type": "ALES_YOK",
+            "min_baraj": null
+          }
+        },
+        "dept_by_edu": {
+          "lisans": []
+        },
+        "certs_required": [],
+        "yds": {
+          "required": false,
+          "min_level": null,
+          "min_score": null
+        },
+        "age_rule": {
+          "max_age": null,
+          "min_age": null,
+          "basis": "jan1"
+        },
+        "gender": null,
+        "is_4b": false,
+        "has_interview": false,
+        "cities": [
+          "igdir"
+        ],
+        "is_nationwide": false,
+        "pdf_verified": false,
+        "pdf_summary": "",
+        "positions": []
+      },
+      "inferred_education": [
+        "lisans"
+      ],
+      "inferred_score_type": "ALES_YOK",
+      "inferred_min_kpss": null,
+      "inferred_dept_codes": [],
+      "inferred_cert_codes": [],
+      "inferred_max_age": null,
+      "inferred_is_kpss_free": true,
+      "inferred_is_4b": false
+    },
+    {
+      "id": 2290,
+      "institution": "IĞDIR ÜNİVERSİTESİ REKTÖRLÜĞÜ",
+      "title": "Iğdır Üniversitesi Rektörlüğü Öğretim Görevlisi Alım İlanı",
+      "position": "Iğdır Üniversitesi Rektörlüğü Öğretim Görevlisi Alım İlanı",
+      "total_positions": 1,
+      "is_exact_quota": false,
+      "quota_display": "Resmi Kılavuzda",
+      "category": "Akademik Kadrolar",
+      "category_slug": "akademik",
+      "category_icon": "🎓",
+      "date_interval": "Son Başvuru: 07 Ocak 2027",
+      "pub_date_group": "7 Ocak",
+      "sort_key": 20270107,
+      "created_at": "2026-12-24T13:55:42.301154",
+      "created_date_str": "24 Aralık 2026",
+      "application_start_date": "2026-12-23",
+      "start_date_str": "23 Aralık 2026",
+      "is_upcoming": false,
+      "application_end_date": "2027-01-07",
+      "sort_timestamp": "2026-12-24T13:55:42.301154",
+      "end_date_str": "07 Ocak 2027",
+      "is_cancellation": false,
+      "status": "BAŞVURUYA AÇIK",
+      "education_level": "Resmi Kılavuzda Belirtilmiştir",
+      "kpss_requirement": "Resmi İlanda Belirtilmiştir",
+      "city": "Iğdır",
+      "source_name": "ilan.gov.tr (BİK)",
+      "has_pdf": false,
+      "pdf_url": null,
+      "pdf_verified": false,
+      "pdf_summary": "",
+      "positions_count": 0,
+      "source_url": "https://www.ilan.gov.tr/ilan/2336854/kamu-akademik-personel-akademik-personel-alimlari-igdir-universitesi-rektorlugu-ogretim-gorevlisi-alim-ilani",
+      "is_featured": false,
+      "req_v2": {
+        "track": "AKADEMIK_YOK",
+        "institution_sector": "devlet",
+        "confidence": "high",
+        "is_non_recruitment": false,
+        "is_tus_dus": false,
+        "is_pilot": false,
+        "requires_military_completed": false,
+        "employment_regime": "AKADEMIK",
+        "application_channel": "kurum_web",
+        "special_conditions": [],
+        "market_role_key": null,
+        "education_allowed": [
+          "lisans"
+        ],
+        "score_by_edu": {
+          "lisans": {
+            "score_type": "ALES_YOK",
+            "min_baraj": null
+          }
+        },
+        "dept_by_edu": {
+          "lisans": []
+        },
+        "certs_required": [],
+        "yds": {
+          "required": false,
+          "min_level": null,
+          "min_score": null
+        },
+        "age_rule": {
+          "max_age": null,
+          "min_age": null,
+          "basis": "jan1"
+        },
+        "gender": null,
+        "is_4b": false,
+        "has_interview": false,
+        "cities": [
+          "igdir"
+        ],
+        "is_nationwide": false,
+        "pdf_verified": false,
+        "pdf_summary": "",
+        "positions": []
+      },
+      "inferred_education": [
+        "lisans"
+      ],
+      "inferred_score_type": "ALES_YOK",
+      "inferred_min_kpss": null,
+      "inferred_dept_codes": [],
+      "inferred_cert_codes": [],
+      "inferred_max_age": null,
+      "inferred_is_kpss_free": true,
+      "inferred_is_4b": false
+    },
+    {
+      "id": 2289,
+      "institution": "İSTANBUL BEYKENT ÜNİVERSİTESİ REKTÖRLÜĞÜ",
+      "title": "İstanbul Beykent Üniversitesi Öğretim Üyesi Alım İlanı",
+      "position": "İstanbul Beykent Üniversitesi Öğretim Üyesi Alım İlanı",
+      "total_positions": 1,
+      "is_exact_quota": false,
+      "quota_display": "Resmi Kılavuzda",
+      "category": "Akademik Kadrolar",
+      "category_slug": "akademik",
+      "category_icon": "🎓",
+      "date_interval": "Son Başvuru: 07 Ocak 2027",
+      "pub_date_group": "7 Ocak",
+      "sort_key": 20270107,
+      "created_at": "2026-12-24T13:55:42.108556",
+      "created_date_str": "24 Aralık 2026",
+      "application_start_date": "2026-12-23",
+      "start_date_str": "23 Aralık 2026",
+      "is_upcoming": false,
+      "application_end_date": "2027-01-07",
+      "sort_timestamp": "2026-12-24T13:55:42.108556",
+      "end_date_str": "07 Ocak 2027",
+      "is_cancellation": false,
+      "status": "BAŞVURUYA AÇIK",
+      "education_level": "Resmi Kılavuzda Belirtilmiştir",
+      "kpss_requirement": "Resmi İlanda Belirtilmiştir",
+      "city": "İstanbul",
+      "source_name": "ilan.gov.tr (BİK)",
+      "has_pdf": false,
+      "pdf_url": null,
+      "pdf_verified": false,
+      "pdf_summary": "",
+      "positions_count": 0,
+      "source_url": "https://www.ilan.gov.tr/ilan/2336877/kamu-akademik-personel-akademik-personel-alimlari-istanbul-beykent-universitesi-ogretim-uyesi-alim-ilani",
+      "is_featured": false,
+      "req_v2": {
+        "track": "AKADEMIK_YOK",
+        "institution_sector": "vakif_universitesi",
+        "confidence": "high",
+        "is_non_recruitment": false,
+        "is_tus_dus": false,
+        "is_pilot": false,
+        "requires_military_completed": false,
+        "employment_regime": "AKADEMIK",
+        "application_channel": "kurum_web",
+        "special_conditions": [],
+        "market_role_key": null,
+        "education_allowed": [
+          "lisans"
+        ],
+        "score_by_edu": {
+          "lisans": {
+            "score_type": "ALES_YOK",
+            "min_baraj": null
+          }
+        },
+        "dept_by_edu": {
+          "lisans": []
+        },
+        "certs_required": [],
+        "yds": {
+          "required": false,
+          "min_level": null,
+          "min_score": null
+        },
+        "age_rule": {
+          "max_age": null,
+          "min_age": null,
+          "basis": "jan1"
+        },
+        "gender": null,
+        "is_4b": false,
+        "has_interview": false,
+        "cities": [
+          "istanbul"
+        ],
+        "is_nationwide": false,
+        "pdf_verified": false,
+        "pdf_summary": "",
+        "positions": []
+      },
+      "inferred_education": [
+        "lisans"
+      ],
+      "inferred_score_type": "ALES_YOK",
+      "inferred_min_kpss": null,
+      "inferred_dept_codes": [],
+      "inferred_cert_codes": [],
+      "inferred_max_age": null,
+      "inferred_is_kpss_free": true,
+      "inferred_is_4b": false
+    },
     {
       "id": 2285,
       "institution": "BALIKESİR ÜNİVERSİTESİ REKTÖRLÜĞÜ",
@@ -3777,15 +4516,15 @@
       "source_name": "Kariyer Kapısı (CBİKO)",
       "has_pdf": false,
       "pdf_url": null,
-      "pdf_verified": false,
-      "pdf_summary": "",
-      "positions_count": 0,
+      "pdf_verified": true,
+      "pdf_summary": "TCDD Genel Müdürlüğü tarafından 77 adet Sürekli İşçi pozisyonu için Kariyer Kapısı üzerinden ilan yayınlanmıştır.",
+      "positions_count": 1,
       "source_url": "https://kariyerkapisi.gov.tr/IlanDetay?i=8ca8433e-0245-4e67-b8e2-391d25512311",
       "is_featured": true,
       "req_v2": {
         "track": "ISKUR_4D_KURA",
         "institution_sector": "devlet",
-        "confidence": "medium",
+        "confidence": "high",
         "is_non_recruitment": false,
         "is_tus_dus": false,
         "is_pilot": false,
@@ -3840,9 +4579,27 @@
         "has_interview": false,
         "cities": [],
         "is_nationwide": true,
-        "pdf_verified": false,
-        "pdf_summary": "",
-        "positions": []
+        "pdf_verified": true,
+        "pdf_summary": "TCDD Genel Müdürlüğü tarafından 77 adet Sürekli İşçi pozisyonu için Kariyer Kapısı üzerinden ilan yayınlanmıştır.",
+        "positions": [
+          {
+            "sira": 1,
+            "unvan": "Sürekli İşçi",
+            "adet": 77,
+            "education_level": "karma",
+            "accepts_any_department": false,
+            "departments": [],
+            "osym_codes": [],
+            "score_type": "OZEL",
+            "min_kpss": null,
+            "cert_codes": [],
+            "cert_notes": [],
+            "yds_min_score": null,
+            "max_age": null,
+            "gender": null,
+            "special_notes": []
+          }
+        ]
       },
       "inferred_education": [
         "ilkogretim",
@@ -3856,7 +4613,8 @@
       "inferred_cert_codes": [],
       "inferred_max_age": null,
       "inferred_is_kpss_free": true,
-      "inferred_is_4b": false
+      "inferred_is_4b": false,
+      "detail_url": "/ilan/turkiye-cumhuriyeti-devlet-demiryollari-isletmesi-genel-mudurlugu-77-surekli/"
     },
     {
       "id": 2252,
@@ -6585,102 +7343,6 @@
       "inferred_is_4b": false
     },
     {
-      "id": 2218,
-      "institution": "Çevre, Şehircilik ve İklim Değişikliği Bakanlığı",
-      "title": "Coğrafi Bilgi Sistemi Uzman Yardımcısı Sözlü Sınav İlanı...",
-      "position": "Coğrafi Bilgi Sistemi Uzman Yardımcısı Sözlü Sınav İlanı...",
-      "total_positions": 1,
-      "is_exact_quota": false,
-      "quota_display": "Resmi Kılavuzda",
-      "category": "Memur & Genel İdari Kadrolar",
-      "category_slug": "memur",
-      "category_icon": "👔",
-      "date_interval": "Son Başvuru: 03 Ocak 2027",
-      "pub_date_group": "3 Ocak",
-      "sort_key": 20270103,
-      "created_at": "2026-12-19T19:50:11.440607",
-      "created_date_str": "19 Aralık 2026",
-      "application_start_date": "2026-12-19",
-      "start_date_str": "19 Aralık 2026",
-      "is_upcoming": false,
-      "application_end_date": "2027-01-03",
-      "sort_timestamp": "2026-12-19T19:50:11.440607",
-      "end_date_str": "03 Ocak 2027",
-      "is_cancellation": false,
-      "status": "BAŞVURUYA AÇIK",
-      "education_level": "Resmi Kılavuzda Belirtilmiştir",
-      "kpss_requirement": "Resmi İlanda Belirtilmiştir",
-      "city": "Türkiye Geneli / İlanda Belirtilen İller",
-      "source_name": "Yerel Yönetimler & ÇSB",
-      "has_pdf": false,
-      "pdf_url": null,
-      "pdf_verified": false,
-      "pdf_summary": "",
-      "positions_count": 0,
-      "source_url": "https://personel.csb.gov.tr/cografi-bilgi-sistemi-uzman-yardimcisi-sozlu-sinav-ilani-duyuru-479358",
-      "is_featured": true,
-      "req_v2": {
-        "track": "KPSS_A_KARIYER",
-        "institution_sector": "devlet",
-        "confidence": "high",
-        "is_non_recruitment": false,
-        "is_tus_dus": false,
-        "is_pilot": false,
-        "requires_military_completed": false,
-        "employment_regime": "KPSS_A",
-        "application_channel": "kurum_web",
-        "special_conditions": [
-          "mulakat"
-        ],
-        "market_role_key": "KPSS_A_KARIYER",
-        "education_allowed": [
-          "lisans"
-        ],
-        "score_by_edu": {
-          "lisans": {
-            "score_type": "KPSS_A",
-            "min_baraj": 70.0
-          }
-        },
-        "dept_by_edu": {
-          "lisans": [
-            "4469"
-          ]
-        },
-        "certs_required": [],
-        "yds": {
-          "required": false,
-          "min_level": null,
-          "min_score": null
-        },
-        "age_rule": {
-          "max_age": 35,
-          "min_age": null,
-          "basis": "jan1"
-        },
-        "gender": null,
-        "is_4b": false,
-        "has_interview": true,
-        "cities": [],
-        "is_nationwide": true,
-        "pdf_verified": false,
-        "pdf_summary": "",
-        "positions": []
-      },
-      "inferred_education": [
-        "lisans"
-      ],
-      "inferred_score_type": "KPSS_A",
-      "inferred_min_kpss": 70.0,
-      "inferred_dept_codes": [
-        "4469"
-      ],
-      "inferred_cert_codes": [],
-      "inferred_max_age": 35,
-      "inferred_is_kpss_free": false,
-      "inferred_is_4b": false
-    },
-    {
       "id": 2217,
       "institution": "Çevre, Şehircilik ve İklim Değişikliği Bakanlığı",
       "title": "Sözleşmeli Personel Alımı İlanı...",
@@ -8046,8 +8708,7 @@
       ],
       "inferred_max_age": 30,
       "inferred_is_kpss_free": false,
-      "inferred_is_4b": true,
-      "detail_url": "/ilan/safranbolu-belediye-baskanligi-sozlesmeli-personel-2210/"
+      "inferred_is_4b": true
     },
     {
       "id": 2209,

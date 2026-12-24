@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-23T23:53:09.614882+00:00",
-  "generated_at_tr": "24.12.2026 02:53 TSİ",
+  "generated_at": "2026-12-24T14:18:02.944205+00:00",
+  "generated_at_tr": "24.12.2026 17:18 TSİ",
   "schedule": "Günde 3 kez otomatik (09:17 / 14:17 / 19:17 TSİ — GitHub Actions)",
   "agents": [
     {
@@ -9,10 +9,10 @@
       "module": "ArticleFetcherAgent",
       "role": "Resmi kurumlardan tam metin çekimi ve mükerrer kayıt eleme",
       "status": "active",
-      "last_run": "2026-12-23T23:38:44.414460+00:00",
+      "last_run": "2026-12-24T14:17:34.853296+00:00",
       "metrics": {
-        "Taranan Ham Bülten": 62,
-        "Benzersiz Kaynak": 62,
+        "Taranan Ham Bülten": 77,
+        "Benzersiz Kaynak": 77,
         "Elenen Mükerrer": 0
       }
     },
@@ -23,10 +23,10 @@
       "role": "NVIDIA Nemotron-3-Ultra-550B ile özgün Türkçe haber üretimi",
       "status": "active",
       "model": "nvidia/nemotron-3-ultra-550b-a55b",
-      "last_run": "2026-12-23T23:39:20.440058+00:00",
+      "last_run": "2026-12-24T14:17:52.902798+00:00",
       "metrics": {
-        "Üretilen Makale": 35,
-        "Ort. Kelime": 392,
+        "Üretilen Makale": 28,
+        "Ort. Kelime": 389,
         "Min / Max Kelime": "280 / 708"
       }
     },
@@ -36,11 +36,11 @@
       "module": "VisualCuratorAgent",
       "role": "Stok kütüphanesi + blur/karartma ile 1200x675 WebP dergi kapağı üretimi",
       "status": "active",
-      "last_run": "2026-12-23T23:39:20.440058+00:00",
+      "last_run": "2026-12-24T14:17:52.902798+00:00",
       "metrics": {
-        "WebP Kapak": 184,
+        "WebP Kapak": 200,
         "Stok Havuzu": 16,
-        "Ort. Boyut": "45.4 KB"
+        "Ort. Boyut": "46.6 KB"
       }
     },
     {
@@ -49,11 +49,11 @@
       "module": "QualityGateAgent",
       "role": "Kelime, kesik metin ([...]), encoding ve görsel yayın denetimi",
       "status": "active",
-      "last_run": "2026-12-23T23:39:20.440058+00:00",
+      "last_run": "2026-12-24T14:17:52.902798+00:00",
       "metrics": {
-        "Onaylanan": 35,
-        "Reddedilen": 5,
-        "Onay Oranı": "%87.5"
+        "Onaylanan": 28,
+        "Reddedilen": 12,
+        "Onay Oranı": "%70.0"
       }
     },
     {
@@ -62,10 +62,10 @@
       "module": "SSGBuilder + PatronAIBriefing",
       "role": "Statik HTML derleme, temiz sitemap ve NVIDIA yönetici brifingi",
       "status": "active",
-      "last_run": "2026-12-23T21:44:16.317558+00:00",
+      "last_run": "2026-12-24T14:17:58.609062+00:00",
       "metrics": {
-        "Statik Sayfa": 101,
-        "Aktif İlan": 172,
+        "Statik Sayfa": 94,
+        "Aktif İlan": 178,
         "Brifing": "Yerel Analitik"
       }
     },
@@ -75,16 +75,72 @@
       "module": "GrowthStrategistAgent",
       "role": "Canlı analitik + rakip analizi (memurlar.net, isinolsa) ile SEO, Discover ve ürün büyüme önerileri üretir",
       "status": "active",
-      "last_run": "2026-12-23T23:53:09.340825+00:00",
+      "last_run": "2026-12-24T14:18:02.849225+00:00",
       "metrics": {
         "Google Payı": "%17.2",
-        "Mobil Oranı": "%87.3",
+        "Mobil Oranı": "%87.0",
         "Öneri / Fırsat": 8,
         "Motor": "Yerel Analitik"
       }
     }
   ],
   "recent_outputs": [
+    {
+      "headline": "Dinleme/izleme ve konuşma sınavlarına yönelik uygulama kılavuzları yayımlandı",
+      "institution": "TRT Haber",
+      "slug": "dinleme-izleme-ve-konusma-sinavlarina-yonelik-uygulama-kilavuzlari",
+      "word_count": 386,
+      "generated_by": "structured_source_agent",
+      "publish_date": "24 Aralık 2026"
+    },
+    {
+      "headline": "İmalat sektöründeki işverenlerin faydalandığı prim indiriminin süresi uzatıldı",
+      "institution": "TRT Haber",
+      "slug": "imalat-sektorundeki-isverenlerin-faydalandigi-prim-indiriminin-suresi",
+      "word_count": 397,
+      "generated_by": "structured_source_agent",
+      "publish_date": "24 Aralık 2026"
+    },
+    {
+      "headline": "Kişisel gelişim ve istihdam sağlayan halk eğitim merkezlerine ilgi yoğun",
+      "institution": "TRT Haber",
+      "slug": "kisisel-gelisim-ve-istihdam-saglayan-halk-egitim-merkezlerine-ilgi-yogun",
+      "word_count": 431,
+      "generated_by": "structured_source_agent",
+      "publish_date": "24 Aralık 2026"
+    },
+    {
+      "headline": "Asgari ücretteki artış birçok ödeme kalemini değiştirecek",
+      "institution": "TRT Haber",
+      "slug": "asgari-ucretteki-artis-bircok-odeme-kalemini-degistirecek",
+      "word_count": 445,
+      "generated_by": "structured_source_agent",
+      "publish_date": "24 Aralık 2026"
+    },
+    {
+      "headline": "Memurların zam ve tazminatlarına ilişkin mevcut düzenleme 2027'de de uygulanacak",
+      "institution": "TRT Haber",
+      "slug": "memurlarin-zam-ve-tazminatlarina-iliskin-mevcut-duzenleme-2027-de-de",
+      "word_count": 282,
+      "generated_by": "structured_source_agent",
+      "publish_date": "24 Aralık 2026"
+    },
+    {
+      "headline": "Taksi işletmecilerinin KDV oranı yüzde 1,5 oldu",
+      "institution": "TRT Haber",
+      "slug": "taksi-isletmecilerinin-kdv-orani-yuzde-1-5-oldu",
+      "word_count": 375,
+      "generated_by": "structured_source_agent",
+      "publish_date": "24 Aralık 2026"
+    },
+    {
+      "headline": "Atama ve görevden alma kararları Resmi Gazete'de",
+      "institution": "Resmi Gazete",
+      "slug": "atama-ve-gorevden-alma-kararlari-resmi-gazete-de",
+      "word_count": 290,
+      "generated_by": "structured_source_agent",
+      "publish_date": "24 Aralık 2026"
+    },
     {
       "headline": "Genç Memur-Sen'in yeni başkanı belli oldu",
       "institution": "Kamu Sendikaları & Özlük Hakları",
@@ -186,62 +242,6 @@
       "institution": "TRT Haber",
       "slug": "din-isleri-yuksek-kuruluna-7-uzman-yardimcisi-alinacak",
       "word_count": 294,
-      "generated_by": "structured_source_agent",
-      "publish_date": "23 Aralık 2026"
-    },
-    {
-      "headline": "Bakan Gürlek: 13. Yargı Paketi'ni Adalet Komisyonu'na göndereceğiz",
-      "institution": "TRT Haber",
-      "slug": "bakan-gurlek-13-yargi-paketi-ni-adalet-komisyonu-na-gonderecegiz",
-      "word_count": 429,
-      "generated_by": "structured_source_agent",
-      "publish_date": "23 Aralık 2026"
-    },
-    {
-      "headline": "Öğretmenlik mesleği kariyer basamakları kılavuzu yayımlandı",
-      "institution": "TRT Haber",
-      "slug": "ogretmenlik-meslegi-kariyer-basamaklari-kilavuzu-yayimlandi",
-      "word_count": 321,
-      "generated_by": "structured_source_agent",
-      "publish_date": "23 Aralık 2026"
-    },
-    {
-      "headline": "MEB'den özel eğitim ihtiyacı olan bireylere erken telafi eğitimi düzenlemesi",
-      "institution": "Milli Eğitim Bakanlığı",
-      "slug": "meb-den-ozel-egitim-ihtiyaci-olan-bireylere-erken-telafi-egitimi",
-      "word_count": 365,
-      "generated_by": "structured_source_agent",
-      "publish_date": "23 Aralık 2026"
-    },
-    {
-      "headline": "MEB'in platformu DİLİM ile yabancı dil öğrenimi kolaylaşıyor",
-      "institution": "Milli Eğitim Bakanlığı",
-      "slug": "meb-in-platformu-dilim-ile-yabanci-dil-ogrenimi-kolaylasiyor",
-      "word_count": 430,
-      "generated_by": "structured_source_agent",
-      "publish_date": "23 Aralık 2026"
-    },
-    {
-      "headline": "Bakan Gürlek'ten Tayfun Kahraman değerlendirmesi",
-      "institution": "TRT Haber",
-      "slug": "bakan-gurlek-ten-tayfun-kahraman-degerlendirmesi",
-      "word_count": 382,
-      "generated_by": "structured_source_agent",
-      "publish_date": "23 Aralık 2026"
-    },
-    {
-      "headline": "Asgari ücret artışını fırsata çevirmek isteyen işletmeler mercek altında",
-      "institution": "TRT Haber",
-      "slug": "asgari-ucret-artisini-firsata-cevirmek-isteyen-isletmeler-mercek-altinda",
-      "word_count": 353,
-      "generated_by": "structured_source_agent",
-      "publish_date": "23 Aralık 2026"
-    },
-    {
-      "headline": "2027 Yılı Tanıklık Ücret Tarifesi ne kadar oldu?",
-      "institution": "TRT Haber",
-      "slug": "2027-yili-taniklik-ucret-tarifesi-ne-kadar-oldu",
-      "word_count": 329,
       "generated_by": "structured_source_agent",
       "publish_date": "23 Aralık 2026"
     }
