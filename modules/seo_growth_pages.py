@@ -405,6 +405,126 @@ CATEGORY_HUB_SPECS: List[Dict[str, Any]] = [
     },
 ]
 
+# Mezuniyet Düzeyi Hub Tanımları (/mezuniyet/<slug>/)
+EDUCATION_HUB_SPECS: List[Dict[str, Any]] = [
+    {
+        "slug": "lise-mezunu-memur-alimlari",
+        "edu_key": "lise",
+        "name": "Lise Mezunu Memur ve Personel Alımları",
+        "short_name": "Lise (Ortaöğretim)",
+        "h1": "2026–2027 Lise Mezunu Memur, Sözleşmeli ve Kamu İlanları",
+        "kicker": "ORTAÖĞRETİM (KPSS P94 & İŞKUR)",
+        "meta_desc": "Lise (ortaöğretim) mezunlarının başvurabileceği güncel KPSS P94 memur, 4/B destek personeli, zabıta, itfaiye ve KPSS'siz sürekli işçi alım ilanları.",
+        "intro": (
+            "Ortaöğretim (lise ve dengi meslek lisesi) mezunları; merkezi atamalarda 2001 nitelik kodu, 4/B sözleşmeli "
+            "destek personeli, koruma ve güvenlik görevlisi, zabıta, itfaiye eri, teknisyen ile İŞKUR 4/D sürekli işçi kadrolarına "
+            "başvuru yapabilir. Bu sayfada yalnızca lise mezunlarına açık güncel ve doğrulanmış kamu ilanları listelenir."
+        ),
+        "guidance_title": "Lise Mezunları İçin KPSS P94, 2001 Kodu ve Başvuru Stratejisi",
+        "guidance_paragraphs": [
+            "KPSS Ortaöğretim oturumundan elde edilen P94 puanı iki yıl geçerlidir. 2001 nitelik kodu herhangi bir ortaöğretim kurumundan mezun olmayı ifade ederken, meslek liselerinin elektrik, motor, makine, bilgisayar veya sağlık dallarından mezun adaylar özel branş kodlarıyla daha düşük taban puanlarla yerleşme avantajı yakalar.",
+            "Sürücü belgesi (B veya C sınıfı), özel güvenlik kimlik kartı (silahlı/silahsız) ve MEB onaylı hijyen veya bilgisayar sertifikaları; lise düzeyi 4/B ve belediye alımlarında rakiplerin önüne geçmeyi sağlayan en kritik belgelerdir. Başvuru öncesi tüm belgelerin e-Devlet barkodlu hâliyle hazır tutulması önerilir.",
+        ],
+        "related_guides": [
+            ("/rehber/kpss-puan-turleri-p3-p93-p94-hangi-kadrolar/", "KPSS P94 ve Puan Türleri Rehberi"),
+            ("/rehber/kpss-sartsiz-kamu-personeli-ve-isci-alimi-nasil-yapilir/", "KPSS Şartsız Kamu ve İşçi Alımları"),
+        ],
+        "faqs": [
+            ("Lise mezunu olarak KPSS olmadan kamu işine girilebilir mi?", "Evet. İŞKUR üzerinden yayımlanan 4/D sürekli işçi alımlarının (temizlik, güvenlik, bakım-onarım, şoför, klinik destek) büyük çoğunluğunda KPSS şartı aranmaz ve yerleştirme noter kurasıyla yapılır."),
+            ("Lise düzeyi KPSS P94 puanıyla hangi kadrolar tercih edilir?", "KPSS P94 puanıyla destek personeli (şoför, aşçı, kaloriferci, temizlik), hizmetli, teknisyen, zabıta memuru, itfaiye eri ve koruma-güvenlik görevlisi kadrolarına başvurulabilir."),
+            ("2001 nitelik kodu ne anlama gelir?", "ÖSYM tercih kılavuzlarında 2001 kodu, bölüm ayrımı olmaksızın herhangi bir lise veya dengi ortaöğretim kurumundan mezun olmuş adayların o kadroyu tercih edebileceğini gösterir."),
+            ("Ön lisans veya lisans okuyan öğrenciler lise düzeyi ilanlara başvurabilir mi?", "Ön lisans veya lisans programında hâlen öğrenci olan adaylar lise mezuniyeti üzerinden KPSS Ortaöğretim'e girip başvurabilir; ancak bir üst öğrenimden mezun olunduktan sonra alt düzey KPSS puanı kullanılamaz."),
+        ],
+    },
+    {
+        "slug": "onlisans-memur-alimlari",
+        "edu_key": "onlisans",
+        "name": "Önlisans Memur ve Tekniker Alımları",
+        "short_name": "Önlisans (MYO)",
+        "h1": "2026–2027 Önlisans Mezunu Memur, Tekniker ve 4/B İlanları",
+        "kicker": "ÖN LİSANS (KPSS P93 & 3001)",
+        "meta_desc": "2 yıllık ön lisans (MYO) mezunları için güncel KPSS P93 memur, büro personeli, tekniker, sağlık teknikeri ve 4/B sözleşmeli kamu alım ilanları.",
+        "intro": (
+            "İki yıllık meslek yüksekokulu (MYO) mezunları için KPSS P93 puanıyla yapılan büro personeli, tekniker, sağlık teknikeri, "
+            "koruma ve güvenlik görevlisi, zabıta, itfaiye ve merkezi yerleştirme kadroları her yıl yüksek kontenjanlarla açılmaktadır. "
+            "Bu sayfadaki tüm ilanlar Resmî Gazete, SBB ve Kariyer Kapısı kaynaklarından günlük güncellenir."
+        ),
+        "guidance_title": "Ön Lisans Mezunlarında KPSS P93 ve 3001 Nitelik Kodu Avantajı",
+        "guidance_paragraphs": [
+            "3001 nitelik kodu herhangi bir ön lisans programından mezun olan tüm adaylara açık genel kadroları kapsar. Bunun yanında Bilgisayar Programcılığı, Büro Yönetimi, Adalet, Muhasebe, Tıbbi Dokümantasyon, İlk ve Acil Yardım (Paramedik), Elektrik ve Makine gibi bölümler doğrudan kendi özel nitelik kodlarıyla çok daha rekabetçi puan bantlarında atanabilmektedir.",
+            "Özellikle üniversite hastaneleri ile bakanlıkların 4/B sözleşmeli alımları çoğunlukla mülakatsız olarak KPSS P93 puan üstünlüğüne göre sonuçlandırılır. Aynı dönemde birden fazla kurumun ilanına başvurmak mümkün olduğundan başvuru takvimini yakından takip etmek büyük avantaj sağlar.",
+        ],
+        "related_guides": [
+            ("/rehber/osym-merkezi-atama-tercih-stratejisi-ve-nitelik-kodlari/", "ÖSYM Nitelik Kodları ve Tercih Stratejisi"),
+            ("/rehber/2026-kpss-4b-sozlesmeli-personel-alim-sartlari/", "2026 KPSS 4/B Sözleşmeli Alım Şartları"),
+        ],
+        "faqs": [
+            ("Ön lisans mezunları hangi KPSS puan türünü kullanır?", "İki yıllık MYO mezunları çift yıllarda yapılan KPSS Ön Lisans oturumundan alınan ve iki yıl geçerli olan KPSS P93 puanıyla merkezi ve açıktan alımlara başvurur."),
+            ("3001 kodu ile hangi kadrolara atanılabilir?", "3001 nitelik kodu herhangi bir ön lisans bölümünden mezun olmayı şart koşar; genellikle memur, VHKİ, büro personeli ve destek/güvenlik kadrolarında kullanılır."),
+            ("Ön lisans mezunu 4/B sözleşmeli alımlarında mülakat var mı?", "Bakanlıkların ve devlet üniversitelerinin 4/B ön lisans büro, tekniker ve sağlık teknikeri alımlarının büyük çoğunluğunda mülakat yapılmaz; yerleştirme doğrudan KPSS P93 puan sıralamasıyla yapılır."),
+            ("Ön lisans mezunları memuriyet sonrası lisansa tamamlarsa maaşı artar mı?", "Evet. Açıköğretim veya örgün lisans tamamlayıp mezuniyet belgesini kuruma ibraz eden personel, intibak işlemi sonrasında derece/kademe ve ek gösterge artışı hakkı kazanır."),
+        ],
+    },
+    {
+        "slug": "lisans-memur-alimlari",
+        "edu_key": "lisans",
+        "name": "Lisans Memur, Uzman ve 4/B Alımları",
+        "short_name": "Lisans (4 Yıllık)",
+        "h1": "2026–2027 Lisans Mezunu Memur, Mühendis ve Uzman Alım İlanları",
+        "kicker": "LİSANS (KPSS P3, A GRUBU & AKADEMİK)",
+        "meta_desc": "4 yıllık lisans mezunları için güncel KPSS P3 memur, mühendis, uzman yardımcısı, müfettiş, 4/B sözleşmeli, 375 bilişim ve akademik kadro ilanları.",
+        "intro": (
+            "Dört yıllık fakülte mezunları; KPSS B Grubu (P3) düz memur, VHKİ, mühendis, mimar, avukat ve 4/B sözleşmeli pozisyonların yanı sıra "
+            "KPSS-A grubu uzman yardımcılığı, müfettiş yardımcılığı, 375 KHK bilişim personeli ve üniversite akademik kadrolarına "
+            "başvurabilmektedir. Güncel açık lisans ilanlarının tamamı aşağıda bir arada sunulmaktadır."
+        ),
+        "guidance_title": "Lisans Mezunları İçin B Grubu (P3), A Grubu Kariyer Meslek ve 4001 Rehberi",
+        "guidance_paragraphs": [
+            "Lisans adayları merkezi yerleştirmelerde herhangi bir lisans bölümünü kabul eden 4001 kodunun yanı sıra mühendislik, hukuk, İİBF ve sağlık branşlarına özel kodlarla geniş bir yelpazeye sahiptir. Merkezi 4/A ve 399 KİT atamalarında mülakat uygulanmazken, bakanlıkların A Grubu kariyer meslek sınavlarında yazılı ve sözlü aşama birlikte değerlendirilir.",
+            "Yabancı dil (YDS / e-YDS) puanı; özellikle 399 KİT mühendisliği, uzman yardımcılığı, müfettişlik, akademik kadrolar ve sözleşmeli bilişim personeli ilanlarında hem başvuru ön şartı hem de aylık yabancı dil tazminatı bakımından önemli fark yaratır.",
+        ],
+        "related_guides": [
+            ("/rehber/375-khk-sozlesmeli-bilisim-personeli-alim-ve-sinav-rehberi/", "375 KHK Bilişim Personeli Alım Rehberi"),
+            ("/rehber/kit-399-khk-sozlesmeli-personel-maas-ve-atama-rehberi/", "399 KİT Sözleşmeli Personel ve Maaş Rehberi"),
+        ],
+        "faqs": [
+            ("Lisans KPSS P3 puanı hangi alımlarda geçerlidir?", "KPSS P3 puanı 2 yıl boyunca ÖSYM merkezi yerleştirmelerinde (4/A memur ve 399 KİT), bakanlık ve üniversitelerin 4/B sözleşmeli alımlarında, belediye kadrolarında ve birçok kurumsal bilişim/uzman ilanında geçerlidir."),
+            ("4001 nitelik kodu nedir?", "4001 nitelik kodu, herhangi bir 4 yıllık lisans programından mezun olmuş tüm adayların tercih edebileceği genel memuriyet ve VHKİ kadrolarını ifade eder."),
+            ("KPSS-A grubu uzman yardımcılığı için yaş sınırı kaçtır?", "Çoğu bakanlık ve düzenleyici kurulun kariyer meslek sınavında, yarışma sınavının yapıldığı yılın Ocak ayının 1'i itibarıyla 35 yaşını doldurmamış olma şartı aranır."),
+            ("Mühendis ve uzman alımlarında YDS şartı zorunlu mu?", "Bakanlık uzman yardımcılığı, 375 KHK bilişim personeli ve birçok KİT mühendisliği ilanında genellikle son 5 yıl içinde alınmış en az 60–70 YDS/YÖKDİL puanı veya eşdeğer uluslararası belge talep edilir."),
+        ],
+    },
+    {
+        "slug": "ilkokul-ortaokul-kamu-ilanlari",
+        "edu_key": "ilkokul",
+        "name": "İlkokul ve Ortaokul Mezunu Kamu İşçi Alımları",
+        "short_name": "İlkokul / Ortaokul",
+        "h1": "2026–2027 İlkokul ve Ortaokul Mezunu Kamu İşçi Alım İlanları",
+        "kicker": "İLKÖĞRETİM & İŞKUR 4/D İŞÇİ",
+        "meta_desc": "İlkokul ve ortaokul mezunlarının KPSS şartsız başvurabileceği güncel İŞKUR 4/D sürekli işçi, temizlik, bakım, güvenlik ve şoför alım ilanları.",
+        "intro": (
+            "İlkokul ve ortaokul (ilköğretim) mezunları için kamudaki en yaygın istihdam kanalı, İŞKUR üzerinden yayımlanan 4857 sayılı "
+            "İş Kanunu kapsamındaki 4/D sürekli işçi kadrolarıdır. Temizlik görevlisi, bakım-onarım, beden işçisi, aşçı yardımcısı ve "
+            "şoför pozisyonlarında ağırlıklı olarak KPSS aranmadan noter kurasıyla alım yapılır."
+        ),
+        "guidance_title": "İlköğretim Düzeyi İŞKUR Kamu İşçi Alımlarında Kura ve Belge Süreci",
+        "guidance_paragraphs": [
+            "İlkokul veya ortaokul mezunu adayların esube.iskur.gov.tr üzerindeki iş arayan kaydının aktif ve adres/eğitim bilgilerinin güncel olması gerekir. Başvurular genellikle 5 gün sürer ve il düzeyinde yayımlanan ilanlarda ilgili ilde ikamet şartı aranır.",
+            "Noter kurası sonucunda açık iş sayısının 4 katı kadar asıl ve 4 katı kadar yedek aday belirlenir. Bazı kadrolarda mesleki yeterlilik belgesi, hijyen sertifikası, SRC veya belirli sınıf sürücü belgesi istenebileceğinden ilan özel şartlarının dikkatle okunması önemlidir.",
+        ],
+        "related_guides": [
+            ("/rehber/kpss-sartsiz-kamu-personeli-ve-isci-alimi-nasil-yapilir/", "KPSS Şartsız Kamu ve İşçi Alım Rehberi"),
+            ("/rehber/e-devlet-kamu-ilan-basvuru-belgeleri-kontrol-listesi/", "e-Devlet Başvuru Belgeleri Listesi"),
+        ],
+        "faqs": [
+            ("İlkokul mezunları kamuda kadrolu işçi olabilir mi?", "Evet. Bakanlıkların, hastanelerin, üniversitelerin ve belediyelerin İŞKUR üzerinden açtığı birçok 4/D sürekli (kadrolu) işçi ilanında en az ilköğretim/ilkokul mezunu olmak yeterlidir."),
+            ("İlkokul ve ortaokul işçi alımlarında KPSS istenir mi?", "Hayır. İlköğretim düzeyindeki sürekli işçi alımlarında KPSS yapılmadığı için puan şartı aranmaz; yerleştirme noter huzurunda çekilen kura ile gerçekleştirilir."),
+            ("Sürekli işçi maaşları ve ilave tediye hakları nelerdir?", "4/D sürekli işçiler toplu iş sözleşmesi kapsamında ücret, yemek/yol yardımı, sosyal haklar ve 6772 sayılı Kanun uyarınca yılda 52 günlük ilave tediye (ikramiye) alır."),
+            ("İŞKUR başvuru sürecinde yaş sınırı uygulanıyor mu?", "Başvuruda en az 18 yaşını doldurmuş olmak temel şarttır; üst yaş sınırı çoğunlukla 35–40 yaş bandında belirlenir ve her ilanın kendi kılavuzunda açıkça belirtilir."),
+        ],
+    },
+]
+
 
 def _build_breadcrumb_ld(items: List[Tuple[str, str]]) -> Dict[str, Any]:
     return {
@@ -420,6 +540,17 @@ def _build_breadcrumb_ld(items: List[Tuple[str, str]]) -> Dict[str, Any]:
             for idx, (name, path) in enumerate(items, start=1)
         ],
     }
+
+
+def _hub_title(prefix: str, suffix: str = " — Kamu Personel Rehberi", short_suffix: str = " | KPR", max_len: int = 66) -> str:
+    full = f"{prefix}{suffix}"
+    if len(full) <= max_len:
+        return full
+    compact = f"{prefix}{short_suffix}"
+    if len(compact) <= max_len:
+        return compact
+    trimmed = prefix[: max_len - len(short_suffix) - 1].rsplit(" ", 1)[0].rstrip(" ,;:-")
+    return f"{trimmed}…{short_suffix}"
 
 
 def _render_hub_job_row(job: Dict[str, Any], job_slug_map: Dict[int, str], today_iso: str) -> str:
@@ -445,25 +576,24 @@ def _render_hub_job_row(job: Dict[str, Any], job_slug_map: Dict[int, str], today
             is_urgent = diff_d <= 3
         except Exception:
             pass
-    urg_badge = '<span class="article-meta-pill" style="background:rgba(220,38,38,0.12);color:#b91c1c;">Son Günler</span>' if is_urgent else ""
-    cta_txt = "Kadro & Detay →" if slug else "Resmi İlan ↗"
+    urg_badge = '<span class="hub-pill hub-pill-urgent">Son Günler</span>' if is_urgent else ""
+    cta_txt = "Kadro &amp; Detay →" if slug else "Resmi İlan ↗"
 
     return (
-        f'<article class="apple-glass" style="padding:18px 20px;border-radius:16px;margin-bottom:14px;'
-        f'display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;">'
-        f'<div style="flex:1 1 320px;min-width:0;">'
-        f'<div style="font-size:0.78rem;font-weight:700;color:var(--brand-link);text-transform:uppercase;letter-spacing:0.04em;margin-bottom:4px;">{_esc(inst)}</div>'
-        f'<h3 style="font-size:1.05rem;font-weight:700;margin:0 0 8px;line-height:1.35;">'
-        f'<a href="{_esc(href)}"{ext_attr} style="color:var(--text-primary);text-decoration:none;">{_esc(title)}</a></h3>'
-        f'<div style="display:flex;flex-wrap:wrap;gap:8px;font-size:0.82rem;">'
-        f'<span class="article-meta-pill">Kontenjan: <strong>{_esc(quota)}</strong></span>'
-        f'<span class="article-meta-pill">Son Başvuru: <strong>{_esc(end_str)}</strong></span>'
-        f'<span class="article-meta-pill">{_esc(kpss_lbl)}</span>'
-        f'<span class="article-meta-pill">{_esc(city_str)}</span>'
+        f'<article class="hub-job-card">'
+        f'<div class="hub-job-body">'
+        f'<div class="hub-job-inst">{_esc(inst)}</div>'
+        f'<h3 class="hub-job-title">'
+        f'<a href="{_esc(href)}"{ext_attr}>{_esc(title)}</a></h3>'
+        f'<div class="hub-meta-row">'
+        f'<span class="hub-pill">Kontenjan: <strong>{_esc(quota)}</strong></span>'
+        f'<span class="hub-pill">Son Başvuru: <strong>{_esc(end_str)}</strong></span>'
+        f'<span class="hub-pill">{_esc(kpss_lbl)}</span>'
+        f'<span class="hub-pill">{_esc(city_str)}</span>'
         f'{urg_badge}'
         f'</div>'
         f'</div>'
-        f'<div><a href="{_esc(href)}"{ext_attr} class="btn-editorial-primary" style="padding:9px 16px;font-size:0.86rem;white-space:nowrap;">{cta_txt}</a></div>'
+        f'<div><a href="{_esc(href)}"{ext_attr} class="btn-editorial-primary hub-cta-compact">{cta_txt}</a></div>'
         f'</article>'
     )
 
@@ -558,7 +688,7 @@ def build_salary_calculator_page(
             </select>
           </div>
 
-          <div class="calc-field-row" style="grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px;">
+          <div class="calc-row-2">
             <div>
               <label for="sal-service" style="display:block;font-size:0.84rem;font-weight:600;margin-bottom:5px;">Hizmet Yılı (Kıdem)</label>
               <input type="number" id="sal-service" class="calc-input" min="0" max="35" value="2">
@@ -573,7 +703,7 @@ def build_salary_calculator_page(
             </div>
           </div>
 
-          <div class="calc-field-row" style="grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px;">
+          <div class="calc-row-2">
             <div>
               <label for="sal-spouse" style="display:block;font-size:0.84rem;font-weight:600;margin-bottom:5px;">Medeni Durum / Eş Yardımı</label>
               <select id="sal-spouse" class="calc-input">
@@ -592,7 +722,7 @@ def build_salary_calculator_page(
             </div>
           </div>
 
-          <div class="calc-field-row" style="grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:14px;">
+          <div class="calc-row-3">
             <div>
               <label for="sal-child-u6" style="display:block;font-size:0.82rem;font-weight:600;margin-bottom:5px;">0–6 Yaş Çocuk</label>
               <input type="number" id="sal-child-u6" class="calc-input" min="0" max="8" value="0">
@@ -643,7 +773,7 @@ def build_salary_calculator_page(
       </div>
     </section>
 
-    <article class="article-body-card apple-glass">
+    <article class="article-body-card apple-glass prose">
       <h2>2026 İkinci Dönem Resmi Katsayıları ve Ocak 2027 Zam Formülü</h2>
       <p>Türkiye’de 657 sayılı Devlet Memurları Kanunu, 926 sayılı TSK Personel Kanunu, 2914 sayılı Yükseköğretim Personel Kanunu ve 4/B sözleşmeli personel mevzuatına tabi kamu görevlilerinin maaşları yılda iki kez (Ocak ve Temmuz aylarında) <strong>T.C. Hazine ve Maliye Bakanlığı Mali ve Sosyal Haklar Genelgesi</strong> ile güncellenir. Kamu Görevlileri Hakem Kurulu’nun 26 Ağustos 2025 tarihli ve 2025/1 sayılı kararı (Resmî Gazete 27.08.2025, Sayı 32999) uyarınca 2026 ikinci yarısı için %7, 2027 ilk yarısı için ise %5 toplu sözleşme zammı kararlaştırılmıştır.</p>
       <p>TÜİK tarafından açıklanan Temmuz–Kasım 2026 beş aylık kümülatif enflasyonu <strong>%9,49</strong> düzeyine ulaştığı için Temmuz 2026’daki %7 toplu sözleşme eşiği aşılmış ve <strong>%2,32 enflasyon farkı</strong> şimdiden kesinleşmiştir. Bu farkın %5 Ocak 2027 toplu sözleşme zammıyla bileşik çarpımı sonucunda, Aralık enflasyonu sıfır gelse dahi memur ve memur emeklilerinin alacağı taban zam oranı <strong>%7,44</strong> olarak netleşmiştir. TCMB Piyasa Katılımcıları Anketi Aralık beklentisinin (%0,84) gerçekleşmesi hâlinde 6 aylık enflasyon %10,41, enflasyon farkı %3,18 ve toplam Ocak 2027 memur zammı <strong>%8,34</strong> düzeyinde hesaplanmaktadır.</p>
@@ -896,7 +1026,7 @@ def build_salary_calculator_page(
         website_dir,
         "araclar/memur-maas-hesaplama/index.html",
         render_page_shell(
-            title="2027 Memur Maaş ve Zam Hesaplama Robotu (HMB Katsayıları) — Kamu Personel Rehberi",
+            title="2027 Memur Maaş ve Zam Hesaplama Robotu | Kamu Personel Rehberi",
             description="Resmi 2026 HMB katsayıları ve Ocak 2027 enflasyon farkı senaryolarıyla unvan, derece, eş-çocuk yardımı ve YDS dahil net memur maaşınızı hesaplayın.",
             canonical_path="/araclar/memur-maas-hesaplama/",
             body_html=body_html,
@@ -910,7 +1040,8 @@ def build_salary_calculator_page(
 
 
 # =============================================================================
-# 2. PROGRAMMATİK İL & KATEGORİ HUB SAYFALARI (/ilanlar/, /ilanlar/<il>/, /kategori/<slug>/)
+# 2. PROGRAMMATİK İL, KATEGORİ & MEZUNİYET HUB SAYFALARI
+#    (/ilanlar/, /ilanlar/<il>/, /kategori/<slug>/, /mezuniyet/<slug>/)
 # =============================================================================
 def build_seo_hub_pages(
     website_dir: Path,
@@ -921,10 +1052,11 @@ def build_seo_hub_pages(
     write_html: Callable[[Path, str, str], None],
     min_jobs_per_hub: int = 3,
     today: Optional[str] = None,
+    match_portal_edu: Optional[Callable[[Dict[str, Any], str], bool]] = None,
 ) -> Tuple[List[Tuple[str, str, str]], Dict[str, Any]]:
     """
-    Thin-content önleme kuralıyla (min >= 3 açık ilan) il ve kategori SEO hub sayfaları
-    ile /ilanlar/ ana dizinini üretir. Dönen meta verisi ana sayfa iç link bloğunda kullanılır.
+    Thin-content önleme kuralıyla (min >= 3 açık ilan) il, kategori ve mezuniyet SEO hub
+    sayfaları ile /ilanlar/ ana dizinini üretir. Dönen meta verisi ana sayfa iç link bloğunda kullanılır.
     """
     today = today or datetime.now().strftime("%Y-%m-%d")
     urls: List[Tuple[str, str, str]] = []
@@ -953,6 +1085,15 @@ def build_seo_hub_pages(
             )
             active_cities.append((c_slug, TURKEY_PROVINCES[c_slug], c_jobs_sorted))
 
+    # 3. Aktif mezuniyet hub'larını hesapla (opsiyonel matcher verildiyse)
+    active_educations: List[Tuple[Dict[str, Any], List[Dict[str, Any]]]] = []
+    if match_portal_edu is not None:
+        for espec in EDUCATION_HUB_SPECS:
+            ematched = [j for j in open_jobs if match_portal_edu(j, espec["edu_key"])]
+            if len(ematched) >= min_jobs_per_hub:
+                ematched.sort(key=lambda j: (int(j.get("total_positions") or 0), int(j.get("id") or 0)), reverse=True)
+                active_educations.append((espec, ematched))
+
     # Eski/artık eşik altında kalan yetim hub dizinlerini temizle
     valid_city_dirs = {c_slug for c_slug, _, _ in active_cities}
     ilanlar_root = website_dir / "ilanlar"
@@ -968,7 +1109,27 @@ def build_seo_hub_pages(
             if child.is_dir() and child.name not in valid_cat_dirs:
                 shutil.rmtree(child, ignore_errors=True)
 
-    # 3. Kategori Hub Sayfalarını Üret (/kategori/<slug>/)
+    if match_portal_edu is not None:
+        valid_edu_dirs = {espec["slug"] for espec, _ in active_educations}
+        mez_root = website_dir / "mezuniyet"
+        if mez_root.exists():
+            for child in list(mez_root.iterdir()):
+                if child.is_dir() and child.name not in valid_edu_dirs:
+                    shutil.rmtree(child, ignore_errors=True)
+
+    # Ortak mezuniyet link çipleri
+    edu_links_html = "".join(
+        f'<a href="/mezuniyet/{_esc(es["slug"])}/" class="hub-pill hub-pill-link">'
+        f'{_esc(es["short_name"])} ({len(em)})</a>'
+        for es, em in active_educations
+    )
+    edu_cross_block = (
+        f'<h3>Mezuniyet Düzeyine Göre İlanlar</h3><div class="hub-pill-wrap">{edu_links_html}</div>'
+        if edu_links_html
+        else ""
+    )
+
+    # 4. Kategori Hub Sayfalarını Üret (/kategori/<slug>/)
     for spec, matched in active_categories:
         c_slug = spec["slug"]
         total_quota = sum(int(j.get("total_positions") or 0) for j in matched)
@@ -983,13 +1144,13 @@ def build_seo_hub_pages(
 
         rows_html = "".join(_render_hub_job_row(j, job_slug_map, today) for j in matched[:35])
         other_cats_html = "".join(
-            f'<a href="/kategori/{_esc(s["slug"])}/" class="article-meta-pill" style="text-decoration:none;color:var(--text-primary);">'
+            f'<a href="/kategori/{_esc(s["slug"])}/" class="hub-pill hub-pill-link">'
             f'{_esc(s["short_name"])} ({len(m)})</a>'
             for s, m in active_categories
             if s["slug"] != c_slug
         )
         top_cities_html = "".join(
-            f'<a href="/ilanlar/{_esc(cs)}/" class="article-meta-pill" style="text-decoration:none;color:var(--text-primary);">'
+            f'<a href="/ilanlar/{_esc(cs)}/" class="hub-pill hub-pill-link">'
             f'{_esc(cn)} ({len(cj)})</a>'
             for cs, cn, cj in active_cities[:10]
         )
@@ -1024,11 +1185,11 @@ def build_seo_hub_pages(
         </section>
 
         <section style="margin-bottom:28px;">
-          <h2 style="font-family:var(--font-editorial);font-size:1.35rem;margin:0 0 14px;">Başvuruya Açık {_esc(spec["name"])} ({len(matched)} İlan)</h2>
+          <h2 class="hub-section-heading">Başvuruya Açık {_esc(spec["name"])} ({len(matched)} İlan)</h2>
           {rows_html}
         </section>
 
-        <article class="article-body-card apple-glass">
+        <article class="article-body-card apple-glass prose">
           <h2>{_esc(spec["guidance_title"])}</h2>
           <p>Güncel tarama itibarıyla <strong>{_esc(spec["name"])}</strong> kategorisinde toplam <strong>{len(matched)} açık ilan</strong> yayımlanmış durumdadır. Bu dönemde öne çıkan kamu kurumları arasında <strong>{_esc(inst_summary)}</strong> yer almaktadır. Adayların son başvuru tarihini kaçırmamak için e-Devlet, Kariyer Kapısı veya kurum portalı üzerindeki belge yükleme adımlarını son güne bırakmamaları önerilir.</p>
           {"".join(f"<p>{_esc(p)}</p>" for p in spec["guidance_paragraphs"])}
@@ -1040,9 +1201,10 @@ def build_seo_hub_pages(
             <li><a href="/araclar/memur-maas-hesaplama/">2027 Memur Maaş ve Zam Hesaplama Robotu</a></li>
           </ul>
 
+          {edu_cross_block}
           <h3>Diğer İlan Kategorileri ve Popüler İller</h3>
-          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;">{other_cats_html}</div>
-          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px;">{top_cities_html}</div>
+          <div class="hub-pill-wrap">{other_cats_html}</div>
+          <div class="hub-pill-wrap">{top_cities_html}</div>
 
           <h2>Sıkça Sorulan Sorular</h2>
           {faq_items_html}
@@ -1056,7 +1218,7 @@ def build_seo_hub_pages(
                 "name": spec["h1"],
                 "description": spec["meta_desc"],
                 "url": f"{BASE_URL}/kategori/{c_slug}/",
-                "inLanguage": "tr",
+                "inLanguage": "tr-TR",
                 "dateModified": today,
                 "numberOfItems": len(matched),
             },
@@ -1078,7 +1240,7 @@ def build_seo_hub_pages(
             website_dir,
             f"kategori/{c_slug}/index.html",
             render_page_shell(
-                title=f"{spec['name']} ({len(matched)} Açık İlan) — Kamu Personel Rehberi",
+                title=_hub_title(f"{spec['short_name']} ({len(matched)} İlan)"),
                 description=spec["meta_desc"],
                 canonical_path=f"/kategori/{c_slug}/",
                 body_html=cat_body,
@@ -1089,7 +1251,136 @@ def build_seo_hub_pages(
         )
         urls.append((f"/kategori/{c_slug}/", today, "0.88"))
 
-    # 4. İl Hub Sayfalarını Üret (/ilanlar/<sehir>/)
+    # 5. Mezuniyet Düzeyi Hub Sayfalarını Üret (/mezuniyet/<slug>/)
+    for espec, ematched in active_educations:
+        eslug = espec["slug"]
+        total_quota = sum(int(j.get("total_positions") or 0) for j in ematched)
+        kpss_free_cnt = sum(1 for j in ematched if j.get("inferred_is_kpss_free"))
+        top_insts = []
+        for j in ematched:
+            iname = str(j.get("institution") or "").strip()
+            if iname and iname not in top_insts:
+                top_insts.append(iname)
+            if len(top_insts) >= 6:
+                break
+
+        rows_html = "".join(_render_hub_job_row(j, job_slug_map, today) for j in ematched[:35])
+        other_edus_html = "".join(
+            f'<a href="/mezuniyet/{_esc(es["slug"])}/" class="hub-pill hub-pill-link">'
+            f'{_esc(es["short_name"])} ({len(em)})</a>'
+            for es, em in active_educations
+            if es["slug"] != eslug
+        )
+        cat_pills_html = "".join(
+            f'<a href="/kategori/{_esc(s["slug"])}/" class="hub-pill hub-pill-link">'
+            f'{_esc(s["short_name"])} ({len(m)})</a>'
+            for s, m in active_categories[:8]
+        )
+        city_pills_html = "".join(
+            f'<a href="/ilanlar/{_esc(cs)}/" class="hub-pill hub-pill-link">'
+            f'{_esc(cn)} ({len(cj)})</a>'
+            for cs, cn, cj in active_cities[:10]
+        )
+        rel_guides_html = "".join(
+            f'<li><a href="{_esc(g_url)}">{_esc(g_lbl)}</a></li>'
+            for g_url, g_lbl in espec["related_guides"]
+        )
+        faq_items_html = "\n".join(
+            f'<details class="faq-item"><summary>{_esc(q)}</summary><div class="faq-answer">{_esc(a)}</div></details>'
+            for q, a in espec["faqs"]
+        )
+        inst_summary = ", ".join(top_insts[:5]) if top_insts else "çeşitli kamu kurumları"
+        quota_label = f"{total_quota:,}".replace(",", ".") + "+ Kadro" if total_quota > 0 else "Kılavuzda"
+
+        edu_body = f"""
+        <nav class="breadcrumb-nav" aria-label="Konum">
+          <a href="/">Ana Sayfa</a><span class="breadcrumb-sep">/</span>
+          <a href="/ilanlar/">İl &amp; Kategori İlanları</a><span class="breadcrumb-sep">/</span>
+          <span>{_esc(espec["short_name"])}</span>
+        </nav>
+
+        <section class="page-hero-card apple-glass">
+          <span class="page-kicker">{_esc(espec["kicker"])}</span>
+          <h1 class="page-h1">{_esc(espec["h1"])}</h1>
+          <p class="page-lead">{_esc(espec["intro"])}</p>
+          <div class="article-meta-bar">
+            <span class="article-meta-pill">Açık İlan: <strong>{len(ematched)} Duyuru</strong></span>
+            <span class="article-meta-pill">Toplam Kontenjan: <strong>{_esc(quota_label)}</strong></span>
+            <span class="article-meta-pill">KPSS Şartsız: <strong>{kpss_free_cnt} İlan</strong></span>
+            <span class="article-meta-pill">Güncelleme: <strong>{today}</strong></span>
+          </div>
+        </section>
+
+        <section style="margin-bottom:28px;">
+          <h2 class="hub-section-heading">Başvuruya Açık {_esc(espec["name"])} ({len(ematched)} İlan)</h2>
+          {rows_html}
+        </section>
+
+        <article class="article-body-card apple-glass prose">
+          <h2>{_esc(espec["guidance_title"])}</h2>
+          <p>Güncel resmi tarama itibarıyla <strong>{_esc(espec["short_name"])}</strong> mezunlarının başvurabileceği toplam <strong>{len(ematched)} açık kamu ilanı</strong> bulunmaktadır. Bu dönemde aktif alım yapan başlıca kurumlar arasında <strong>{_esc(inst_summary)}</strong> yer almaktadır.</p>
+          {"".join(f"<p>{_esc(p)}</p>" for p in espec["guidance_paragraphs"])}
+
+          <h3>İlgili Rehberler ve Hesaplama Araçları</h3>
+          <ul>
+            {rel_guides_html}
+            <li><a href="/araclar/kpss-puan-hesaplama/">2026 KPSS Puan ve Net Hesaplama Robotu</a></li>
+            <li><a href="/araclar/memur-maas-hesaplama/">2027 Memur Maaş ve Zam Hesaplama Robotu</a></li>
+          </ul>
+
+          <h3>Diğer Mezuniyet Düzeyleri</h3>
+          <div class="hub-pill-wrap">{other_edus_html}</div>
+
+          <h3>Kategorilere ve İllere Göre İlanlar</h3>
+          <div class="hub-pill-wrap">{cat_pills_html}</div>
+          <div class="hub-pill-wrap">{city_pills_html}</div>
+
+          <h2>Sıkça Sorulan Sorular</h2>
+          {faq_items_html}
+        </article>
+        """
+
+        edu_ld = [
+            {
+                "@context": "https://schema.org",
+                "@type": "CollectionPage",
+                "name": espec["h1"],
+                "description": espec["meta_desc"],
+                "url": f"{BASE_URL}/mezuniyet/{eslug}/",
+                "inLanguage": "tr-TR",
+                "dateModified": today,
+                "numberOfItems": len(ematched),
+            },
+            _build_breadcrumb_ld([
+                ("Ana Sayfa", "/"),
+                ("İl & Kategori İlanları", "/ilanlar/"),
+                (espec["short_name"], f"/mezuniyet/{eslug}/"),
+            ]),
+            {
+                "@context": "https://schema.org",
+                "@type": "FAQPage",
+                "mainEntity": [
+                    {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
+                    for q, a in espec["faqs"]
+                ],
+            },
+        ]
+        write_html(
+            website_dir,
+            f"mezuniyet/{eslug}/index.html",
+            render_page_shell(
+                title=_hub_title(f"{espec['short_name']} Kamu İlanları ({len(ematched)})"),
+                description=espec["meta_desc"],
+                canonical_path=f"/mezuniyet/{eslug}/",
+                body_html=edu_body,
+                json_ld=edu_ld,
+                active_nav="ilanlar",
+                include_adsense=True,
+            ),
+        )
+        urls.append((f"/mezuniyet/{eslug}/", today, "0.89"))
+
+    # 6. İl Hub Sayfalarını Üret (/ilanlar/<sehir>/)
     for c_slug, c_name, c_jobs in active_cities:
         loc_city = _tr_locative(c_name)
         total_quota = sum(int(j.get("total_positions") or 0) for j in c_jobs)
@@ -1133,13 +1424,13 @@ def build_seo_hub_pages(
             for q, a in city_faqs
         )
         other_cities_html = "".join(
-            f'<a href="/ilanlar/{_esc(oslug)}/" class="article-meta-pill" style="text-decoration:none;color:var(--text-primary);">'
+            f'<a href="/ilanlar/{_esc(oslug)}/" class="hub-pill hub-pill-link">'
             f'{_esc(oname)} ({len(ojobs)})</a>'
             for oslug, oname, ojobs in active_cities
             if oslug != c_slug
         )
         cat_links_html = "".join(
-            f'<a href="/kategori/{_esc(s["slug"])}/" class="article-meta-pill" style="text-decoration:none;color:var(--text-primary);">'
+            f'<a href="/kategori/{_esc(s["slug"])}/" class="hub-pill hub-pill-link">'
             f'{_esc(s["short_name"])} ({len(m)})</a>'
             for s, m in active_categories
         )
@@ -1164,21 +1455,22 @@ def build_seo_hub_pages(
         </section>
 
         <section style="margin-bottom:28px;">
-          <h2 style="font-family:var(--font-editorial);font-size:1.35rem;margin:0 0 14px;">{_esc(loc_city)} Başvuruya Açık Kamu İlanları</h2>
+          <h2 class="hub-section-heading">{_esc(loc_city)} Başvuruya Açık Kamu İlanları</h2>
           {rows_html}
         </section>
 
-        <article class="article-body-card apple-glass">
+        <article class="article-body-card apple-glass prose">
           <h2>{_esc(c_name)} Kamu Personeli Alım Özeti ve Başvuru Rehberi</h2>
           <p>Son tarama verilerine göre <strong>{_esc(loc_city)}</strong> aktif alım dağılımı şu kadro gruplarında yoğunlaşmaktadır: <strong>{_esc(top_cat_summary)}</strong>. Bu dönemde ilan yayımlayan başlıca kamu kurumları arasında <strong>{_esc(inst_list_txt)}</strong> bulunmaktadır.</p>
           <p>{_esc(c_name)} ilindeki 4/B sözleşmeli personel, kadrolu memur, belediye zabıta/itfaiye ve üniversite ilanlarına başvurmadan önce her ilanın nitelik kodlarını, öğrenim düzeyini ve son başvuru saatini resmi kılavuzdan kontrol etmeniz önemlidir. 4/B sözleşmeli alımlarda 1 yıl bekleme kuralı, belediye alımlarında yaş ve boy-kilo şartları, sürekli işçi alımlarında ise İŞKUR ikamet koşulları belirleyici olmaktadır.</p>
           <p>Başvurunuzu planlarken <a href="/araclar/kpss-puan-hesaplama/">KPSS Puan Hesaplama Robotu</a> ile netlerinizi test edebilir, <a href="/araclar/memur-maas-hesaplama/">2027 Memur Maaş Hesaplama Aracı</a> ile kadro gelirlerini kıyaslayabilir ve <a href="/rehber/kariyer-kapisi-basvuru-rehberi-adim-adim/">Kariyer Kapısı Başvuru Rehberi</a>’nden adım adım destek alabilirsiniz.</p>
 
           <h3>Diğer İllerdeki Güncel Kamu İlanları</h3>
-          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;">{other_cities_html}</div>
+          <div class="hub-pill-wrap">{other_cities_html}</div>
 
+          {edu_cross_block}
           <h3>Kategorilere Göre İlanlar</h3>
-          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px;">{cat_links_html}</div>
+          <div class="hub-pill-wrap">{cat_links_html}</div>
 
           <h2>{_esc(c_name)} İlanları Hakkında Sıkça Sorulan Sorular</h2>
           {city_faq_html}
@@ -1192,7 +1484,7 @@ def build_seo_hub_pages(
                 "name": f"{c_name} Memur ve Kamu Personeli Alım İlanları",
                 "description": f"{loc_city} başvuruya açık {len(c_jobs)} güncel memur, sözleşmeli personel, belediye ve işçi alım ilanı.",
                 "url": f"{BASE_URL}/ilanlar/{c_slug}/",
-                "inLanguage": "tr",
+                "inLanguage": "tr-TR",
                 "dateModified": today,
                 "numberOfItems": len(c_jobs),
             },
@@ -1214,7 +1506,7 @@ def build_seo_hub_pages(
             website_dir,
             f"ilanlar/{c_slug}/index.html",
             render_page_shell(
-                title=f"{c_name} Memur ve Kamu Personeli Alımı ({len(c_jobs)} Açık İlan) — Kamu Personel Rehberi",
+                title=_hub_title(f"{c_name} Memur ve Kamu Alımları ({len(c_jobs)} İlan)"),
                 description=f"{loc_city} başvuruya açık {len(c_jobs)} güncel memur, 4/B sözleşmeli personel, belediye, üniversite ve İŞKUR kamu alım ilanı.",
                 canonical_path=f"/ilanlar/{c_slug}/",
                 body_html=city_body,
@@ -1225,20 +1517,37 @@ def build_seo_hub_pages(
         )
         urls.append((f"/ilanlar/{c_slug}/", today, "0.85"))
 
-    # 5. Ana Dizin Sayfası (/ilanlar/index.html)
+    # 7. Ana Dizin Sayfası (/ilanlar/index.html)
     cat_cards_html = "".join(
-        f'<a href="/kategori/{_esc(s["slug"])}/" class="apple-glass" style="display:block;padding:18px 20px;border-radius:16px;text-decoration:none;color:var(--text-primary);">'
-        f'<div style="font-size:0.74rem;font-weight:700;color:var(--brand-link);letter-spacing:0.05em;margin-bottom:6px;">{_esc(s["kicker"])}</div>'
-        f'<h3 style="font-size:1.08rem;font-weight:700;margin:0 0 6px;">{_esc(s["name"])}</h3>'
+        f'<a href="/kategori/{_esc(s["slug"])}/" class="hub-dir-card">'
+        f'<div class="hub-job-inst" style="margin-bottom:6px;">{_esc(s["kicker"])}</div>'
+        f'<h3 style="font-size:1.06rem;font-weight:700;margin:0 0 6px;">{_esc(s["name"])}</h3>'
         f'<p style="font-size:0.86rem;color:var(--text-secondary);margin:0 0 10px;line-height:1.5;">{_esc(s["meta_desc"][:125])}</p>'
-        f'<span class="article-meta-pill"><strong>{len(m)} Açık İlan</strong> →</span>'
+        f'<span class="hub-pill"><strong>{len(m)} Açık İlan</strong> →</span>'
         f'</a>'
         for s, m in active_categories
     )
+    edu_dir_section = ""
+    if active_educations:
+        edu_cards_html = "".join(
+            f'<a href="/mezuniyet/{_esc(es["slug"])}/" class="hub-dir-card">'
+            f'<div class="hub-job-inst" style="margin-bottom:6px;">{_esc(es["kicker"])}</div>'
+            f'<h3 style="font-size:1.04rem;font-weight:700;margin:0 0 6px;">{_esc(es["name"])}</h3>'
+            f'<p style="font-size:0.85rem;color:var(--text-secondary);margin:0 0 10px;line-height:1.5;">{_esc(es["meta_desc"][:120])}</p>'
+            f'<span class="hub-pill"><strong>{len(em)} Açık İlan</strong> →</span>'
+            f'</a>'
+            for es, em in active_educations
+        )
+        edu_dir_section = f"""
+        <section style="margin-bottom:32px;">
+          <h2 class="hub-section-heading">Mezuniyet Düzeyine Göre Kamu İlanları</h2>
+          <div class="hub-cards-grid">{edu_cards_html}</div>
+        </section>
+        """
     city_cards_html = "".join(
-        f'<a href="/ilanlar/{_esc(cs)}/" class="apple-glass" style="display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-radius:14px;text-decoration:none;color:var(--text-primary);font-weight:600;">'
+        f'<a href="/ilanlar/{_esc(cs)}/" class="hub-city-card">'
         f'<span>{_esc(cn)} Kamu İlanları</span>'
-        f'<span class="article-meta-pill"><strong>{len(cj)} İlan</strong></span>'
+        f'<span class="hub-pill"><strong>{len(cj)} İlan</strong></span>'
         f'</a>'
         for cs, cn, cj in active_cities
     )
@@ -1262,28 +1571,30 @@ def build_seo_hub_pages(
     <section class="page-hero-card apple-glass">
       <span class="page-kicker">TÜRKİYE GENELİ KAMU İSTİHDAM DİZİNİ</span>
       <h1 class="page-h1">İllere ve Kategorilere Göre Güncel Kamu Personeli Alımları</h1>
-      <p class="page-lead">Türkiye genelindeki <strong>{len(open_jobs)} açık kamu ilanını</strong> statüye (KPSS şartsız, 4/B sözleşmeli, kadrolu memur, belediye, bilişim, işçi) veya göreve başlayacağınız ile göre tek tıkla filtreleyin.</p>
+      <p class="page-lead">Türkiye genelindeki <strong>{len(open_jobs)} açık kamu ilanını</strong> statüye (KPSS şartsız, 4/B sözleşmeli, kadrolu memur, belediye, bilişim, işçi), mezuniyet düzeyine veya göreve başlayacağınız ile göre tek tıkla filtreleyin.</p>
       <div class="editorial-actions" style="margin-top:14px;">
         <a href="/araclar/memur-maas-hesaplama/" class="btn-editorial-primary">2027 Memur Maaş Hesapla</a>
         <a href="/araclar/kpss-puan-hesaplama/" class="btn-editorial-secondary">KPSS Puan Hesapla</a>
       </div>
     </section>
 
+    {edu_dir_section}
+
     <section style="margin-bottom:32px;">
-      <h2 style="font-family:var(--font-editorial);font-size:1.38rem;margin:0 0 14px;">Kadro ve Statüye Göre İlan Kategorileri</h2>
-      <div class="editorial-grid" style="grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;">
+      <h2 class="hub-section-heading">Kadro ve Statüye Göre İlan Kategorileri</h2>
+      <div class="hub-cards-grid">
         {cat_cards_html}
       </div>
     </section>
 
     <section style="margin-bottom:32px;">
-      <h2 style="font-family:var(--font-editorial);font-size:1.38rem;margin:0 0 14px;">En Çok İlan Yayımlanan İller ({len(active_cities)} Şehir)</h2>
-      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;">
+      <h2 class="hub-section-heading">En Çok İlan Yayımlanan İller ({len(active_cities)} Şehir)</h2>
+      <div class="hub-cities-grid">
         {city_cards_html}
       </div>
     </section>
 
-    <article class="article-body-card apple-glass">
+    <article class="article-body-card apple-glass prose">
       <h2>İl ve Kategori Bazlı Kamu İlanı Takip Rehberi</h2>
       <p>Kamu istihdamında her kurumun ve kadro grubunun kendine özgü bir başvuru kanalı ve takvimi bulunur. Bakanlık ve genel müdürlüklerin merkezi 4/B ve KPSS-A alımları ağırlıklı olarak Kariyer Kapısı üzerinden yürütülürken, belediye zabıta/itfaiye kadroları ilgili yerel yönetime, 4/D sürekli işçi alımları ise İŞKUR e-Şube üzerinden yapılmaktadır.</p>
       <p>Şehir bazlı sayfalarımız yalnızca o ilde başvuruya açık ve doğrulanmış duyuruları gösterir. Başvuru öncesi tüm belgelerinizi <a href="/rehber/e-devlet-kamu-ilan-basvuru-belgeleri-kontrol-listesi/">e-Devlet Başvuru Belgeleri Kontrol Listesi</a> ile gözden geçirebilir, güncel kamu haberleri için <a href="/haberler/">Kamu Haberleri</a> bölümünü takip edebilirsiniz.</p>
@@ -1299,7 +1610,7 @@ def build_seo_hub_pages(
             "name": "İllere ve Kategorilere Göre Güncel Kamu Personeli Alımları",
             "description": "Türkiye genelindeki açık memur, 4/B sözleşmeli, belediye, üniversite, bilişim ve İŞKUR işçi ilanlarının il ve kategori dizini.",
             "url": f"{BASE_URL}/ilanlar/",
-            "inLanguage": "tr",
+            "inLanguage": "tr-TR",
             "dateModified": today,
             "numberOfItems": len(open_jobs),
         },
@@ -1321,7 +1632,7 @@ def build_seo_hub_pages(
         website_dir,
         "ilanlar/index.html",
         render_page_shell(
-            title="İllere ve Kategorilere Göre Kamu Personeli Alımları (2026–2027) — Kamu Personel Rehberi",
+            title="İllere ve Kategorilere Göre Kamu İlanları — Kamu Personel Rehberi",
             description=f"Ankara, İstanbul, İzmir, Konya, Antalya ve tüm aktif illerdeki {len(open_jobs)} güncel memur, 4/B sözleşmeli, belediye ve KPSS'siz kamu alım ilanı.",
             canonical_path="/ilanlar/",
             body_html=dir_body,
@@ -1335,5 +1646,6 @@ def build_seo_hub_pages(
     hub_meta = {
         "categories": [{"slug": s["slug"], "name": s["short_name"], "count": len(m)} for s, m in active_categories],
         "cities": [{"slug": cs, "name": cn, "count": len(cj)} for cs, cn, cj in active_cities],
+        "educations": [{"slug": es["slug"], "name": es["short_name"], "count": len(em)} for es, em in active_educations],
     }
     return urls, hub_meta

@@ -1,0 +1,57 @@
+# Kamu Personel Rehberi
+
+> Türkiye'deki kamu personeli alım ilanları, KPSS puan/maaş hesaplama araçları ve kamu mevzuatı rehberlerini Resmî Gazete, Kariyer Kapısı, İŞKUR ve kurum duyurularından derleyen bağımsız bilgilendirme portalı.
+
+- Güncelleme Tarihi: 2026-12-25
+- Aktif Açık İlan Sayısı: 181
+- Ana Sayfa: https://kamupersonelrehberiniz.me/
+
+## İnteraktif Araçlar
+- [2027 Memur Maaş ve Zam Hesaplama Robotu](https://kamupersonelrehberiniz.me/araclar/memur-maas-hesaplama/): Güncel HMB katsayıları ve enflasyon senaryolarına göre unvan bazlı net maaş tahmini.
+- [2026 KPSS Puan Hesaplama Robotu](https://kamupersonelrehberiniz.me/araclar/kpss-puan-hesaplama/): GY/GK netlerinden KPSS P3, P93 ve P94 puan hesaplama.
+
+## İlan Dizinleri ve Hub Sayfaları
+- [Tüm İl, Kategori ve Mezuniyet İlan Dizini](https://kamupersonelrehberiniz.me/ilanlar/)
+
+### Kategorilere Göre İlanlar
+- [KPSS Şartsız Alımlar](https://kamupersonelrehberiniz.me/kategori/kpss-sartsiz-ilanlar/): 73 açık ilan
+- [4/B Sözleşmeli Personel](https://kamupersonelrehberiniz.me/kategori/sozlesmeli-personel/): 50 açık ilan
+- [Belediye & Zabıta](https://kamupersonelrehberiniz.me/kategori/belediye-ilanlari/): 23 açık ilan
+- [Memur & Uzman Yrd.](https://kamupersonelrehberiniz.me/kategori/memur-alimlari/): 32 açık ilan
+- [Üniversite Personeli](https://kamupersonelrehberiniz.me/kategori/universite-personeli/): 83 açık ilan
+- [Akademik Kadrolar](https://kamupersonelrehberiniz.me/kategori/akademik-kadrolar/): 68 açık ilan
+- [Bilişim Personeli](https://kamupersonelrehberiniz.me/kategori/bilisim-personeli/): 7 açık ilan
+- [Sürekli İşçi (İŞKUR)](https://kamupersonelrehberiniz.me/kategori/surekli-isci-alimlari/): 5 açık ilan
+
+### Mezuniyet Düzeyine Göre İlanlar
+- [Lise (Ortaöğretim)](https://kamupersonelrehberiniz.me/mezuniyet/lise-mezunu-memur-alimlari/): 36 açık ilan
+- [Önlisans (MYO)](https://kamupersonelrehberiniz.me/mezuniyet/onlisans-memur-alimlari/): 52 açık ilan
+- [Lisans (4 Yıllık)](https://kamupersonelrehberiniz.me/mezuniyet/lisans-memur-alimlari/): 170 açık ilan
+- [İlkokul / Ortaokul](https://kamupersonelrehberiniz.me/mezuniyet/ilkokul-ortaokul-kamu-ilanlari/): 4 açık ilan
+
+### Öne Çıkan İllere Göre İlanlar
+- [Ankara](https://kamupersonelrehberiniz.me/ilanlar/ankara/): 26 açık ilan
+- [İstanbul](https://kamupersonelrehberiniz.me/ilanlar/istanbul/): 22 açık ilan
+- [Antalya](https://kamupersonelrehberiniz.me/ilanlar/antalya/): 5 açık ilan
+- [İzmir](https://kamupersonelrehberiniz.me/ilanlar/izmir/): 5 açık ilan
+- [Konya](https://kamupersonelrehberiniz.me/ilanlar/konya/): 5 açık ilan
+- [Bursa](https://kamupersonelrehberiniz.me/ilanlar/bursa/): 4 açık ilan
+- [Gaziantep](https://kamupersonelrehberiniz.me/ilanlar/gaziantep/): 4 açık ilan
+- [Mersin](https://kamupersonelrehberiniz.me/ilanlar/mersin/): 4 açık ilan
+- [Balıkesir](https://kamupersonelrehberiniz.me/ilanlar/balikesir/): 3 açık ilan
+- [Bolu](https://kamupersonelrehberiniz.me/ilanlar/bolu/): 3 açık ilan
+- [Düzce](https://kamupersonelrehberiniz.me/ilanlar/duzce/): 3 açık ilan
+- [Nevşehir](https://kamupersonelrehberiniz.me/ilanlar/nevsehir/): 3 açık ilan
+- [Samsun](https://kamupersonelrehberiniz.me/ilanlar/samsun/): 3 açık ilan
+- [Tekirdağ](https://kamupersonelrehberiniz.me/ilanlar/tekirdag/): 3 açık ilan
+
+## İçerik ve Beslemeler
+- [Kamu Başvuru ve Mevzuat Rehberleri](https://kamupersonelrehberiniz.me/rehber/): 16 detaylı rehber makale.
+- [Kamu Haberleri](https://kamupersonelrehberiniz.me/haberler/): Onaylı resmi duyuru ve mevzuat haberleri.
+- [RSS 2.0 Beslemesi](https://kamupersonelrehberiniz.me/rss.xml)
+- [Ana Site Haritası](https://kamupersonelrehberiniz.me/sitemap.xml)
+- [Google News Site Haritası (Son 48 Saat)](https://kamupersonelrehberiniz.me/news-sitemap.xml)
+
+## Kaynak İlkeleri
+- Başvurular bu site üzerinden alınmaz; her ilan ilgili resmi kurum bağlantısına (.gov.tr, Kariyer Kapısı, İŞKUR) yönlendirilir.
+- İletişim & Künye: https://kamupersonelrehberiniz.me/hakkimizda/ ve https://kamupersonelrehberiniz.me/iletisim/

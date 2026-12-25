@@ -1,9 +1,9 @@
-// Kamu Personel Rehberi - Service Worker (Push & Cache API v3)
-const CACHE_NAME = 'kamu-rehber-v3';
+// Kamu Personel Rehberi - Service Worker (Push & Cache API v4)
+const CACHE_NAME = 'kamu-rehber-v4';
 
 const NETWORK_FIRST_PATHS = new Set([
   '/data/jobs.json',
-  '/data/news.json'
+  '/data/editorial_news.json'
 ]);
 
 const SWR_EXACT_PATHS = new Set([

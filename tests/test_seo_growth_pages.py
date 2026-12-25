@@ -13,6 +13,7 @@ import sys
 import tempfile
 import unittest
 import xml.etree.ElementTree as ET
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
@@ -21,6 +22,7 @@ if str(ROOT_DIR) not in sys.path:
 
 from modules.seo_growth_pages import (
     CATEGORY_HUB_SPECS,
+    EDUCATION_HUB_SPECS,
     TURKEY_PROVINCES,
     _tr_locative,
     build_seo_hub_pages,
@@ -90,6 +92,10 @@ class TestSeoGrowthHelpers(unittest.TestCase):
             stale_cat.mkdir(parents=True)
             (stale_cat / "index.html").write_text("stale", encoding="utf-8")
 
+            stale_edu = wdir / "mezuniyet" / "eski-mezuniyet"
+            stale_edu.mkdir(parents=True)
+            (stale_edu / "index.html").write_text("stale", encoding="utf-8")
+
             sample_jobs = [
                 {
                     "id": 101,
@@ -100,6 +106,7 @@ class TestSeoGrowthHelpers(unittest.TestCase):
                     "category_slug": "belediye",
                     "total_positions": 10,
                     "inferred_is_kpss_free": True,
+                    "inferred_education": ["lise"],
                 },
                 {
                     "id": 102,
@@ -110,6 +117,7 @@ class TestSeoGrowthHelpers(unittest.TestCase):
                     "category_slug": "belediye",
                     "total_positions": 5,
                     "inferred_is_kpss_free": True,
+                    "inferred_education": ["lise"],
                 },
                 {
                     "id": 103,
@@ -120,6 +128,7 @@ class TestSeoGrowthHelpers(unittest.TestCase):
                     "category_slug": "belediye",
                     "total_positions": 8,
                     "inferred_is_kpss_free": True,
+                    "inferred_education": ["lise"],
                 },
                 # Sadece 2 ilan alan il -> thin content eşiği (3) altında kalmalı!
                 {
@@ -130,6 +139,7 @@ class TestSeoGrowthHelpers(unittest.TestCase):
                     "category": "Üniversite",
                     "category_slug": "akademik",
                     "total_positions": 2,
+                    "inferred_education": ["lisans"],
                 },
                 {
                     "id": 105,
@@ -139,6 +149,7 @@ class TestSeoGrowthHelpers(unittest.TestCase):
                     "category": "Belediye",
                     "category_slug": "belediye",
                     "total_positions": 2,
+                    "inferred_education": ["lisans"],
                 },
             ]
 
@@ -156,7 +167,11 @@ class TestSeoGrowthHelpers(unittest.TestCase):
                     return bool(job.get("inferred_is_kpss_free"))
                 return job.get("category_slug") == cat
 
-            urls, meta = build_seo_hub_pages(
+            def dummy_edu_match(job, edu):
+                return edu in (job.get("inferred_education") or [])
+
+            # Geriye dönük uyumluluk: match_portal_edu olmadan çağrı çalışmalı
+            build_seo_hub_pages(
                 website_dir=wdir,
                 open_jobs=sample_jobs,
                 job_slug_map={101: "/ilan/ankara-101/"},
@@ -166,15 +181,32 @@ class TestSeoGrowthHelpers(unittest.TestCase):
                 min_jobs_per_hub=3,
                 today="2026-12-25",
             )
+            self.assertTrue(stale_edu.exists())
+
+            urls, meta = build_seo_hub_pages(
+                website_dir=wdir,
+                open_jobs=sample_jobs,
+                job_slug_map={101: "/ilan/ankara-101/"},
+                match_portal_cat=dummy_match,
+                render_page_shell=dummy_shell,
+                write_html=dummy_write,
+                min_jobs_per_hub=3,
+                today="2026-12-25",
+                match_portal_edu=dummy_edu_match,
+            )
 
             # Ankara (>=3) üretilmeli, Sinop (<3) üretilmemeli, yetim klasörler silinmeli
             self.assertTrue((wdir / "ilanlar" / "ankara" / "index.html").exists())
             self.assertFalse((wdir / "ilanlar" / "sinop").exists())
             self.assertFalse(stale_city.exists())
             self.assertFalse(stale_cat.exists())
+            self.assertFalse(stale_edu.exists())
             self.assertTrue((wdir / "kategori" / "belediye-ilanlari" / "index.html").exists())
             self.assertTrue((wdir / "kategori" / "kpss-sartsiz-ilanlar" / "index.html").exists())
+            self.assertTrue((wdir / "mezuniyet" / "lise-mezunu-memur-alimlari" / "index.html").exists())
+            self.assertFalse((wdir / "mezuniyet" / "lisans-memur-alimlari").exists())
             self.assertEqual([c["slug"] for c in meta["cities"]], ["ankara"])
+            self.assertEqual([e["slug"] for e in meta["educations"]], ["lise-mezunu-memur-alimlari"])
             # /ilan/ankara-101/ çift /ilan/ önekine dönüşmemiş olmalı
             ankara_html = (wdir / "ilanlar" / "ankara" / "index.html").read_text(encoding="utf-8")
             self.assertIn('href="/ilan/ankara-101/"', ankara_html)
@@ -248,6 +280,100 @@ class TestBuiltSeoArtifacts(unittest.TestCase):
     def test_category_hub_specs_unique_slugs(self):
         slugs = [s["slug"] for s in CATEGORY_HUB_SPECS]
         self.assertEqual(len(slugs), len(set(slugs)))
+
+    def test_education_hub_specs_unique_slugs(self):
+        slugs = [s["slug"] for s in EDUCATION_HUB_SPECS]
+        self.assertEqual(len(slugs), len(set(slugs)))
+        self.assertGreaterEqual(len(slugs), 4)
+
+    def test_education_hub_page_and_sitemap(self):
+        edu_path = self.DOCS_DIR / "mezuniyet" / "lise-mezunu-memur-alimlari" / "index.html"
+        self.assertTrue(edu_path.exists(), f"Beklenen mezuniyet hub eksik: {edu_path}")
+        lds = _extract_json_ld_blocks(edu_path.read_text(encoding="utf-8"))
+        types = {d.get("@type") for d in lds if isinstance(d, dict)}
+        self.assertIn("CollectionPage", types)
+        self.assertIn("BreadcrumbList", types)
+        self.assertIn("FAQPage", types)
+
+        sm_root = ET.fromstring((self.DOCS_DIR / "sitemap.xml").read_text(encoding="utf-8"))
+        ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+        locs = [el.text or "" for el in sm_root.findall("s:url/s:loc", ns)]
+        self.assertIn("https://kamupersonelrehberiniz.me/mezuniyet/lise-mezunu-memur-alimlari/", locs)
+
+    def test_rss_feed_news_sitemap_and_llms_txt(self):
+        rss_path = self.DOCS_DIR / "rss.xml"
+        self.assertTrue(rss_path.exists())
+        rss_raw = rss_path.read_text(encoding="utf-8")
+        self.assertNotIn("/ilan//ilan/", rss_raw)
+        rss_root = ET.fromstring(rss_raw)
+        channel = rss_root.find("./channel")
+        self.assertIsNotNone(channel)
+        items = channel.findall("item")
+        self.assertGreaterEqual(len(items), 1)
+
+        nsm_path = self.DOCS_DIR / "news-sitemap.xml"
+        self.assertTrue(nsm_path.exists())
+        nsm_root = ET.fromstring(nsm_path.read_text(encoding="utf-8"))
+        self.assertTrue(nsm_root.tag.endswith("urlset"))
+        ns = {
+            "s": "http://www.sitemaps.org/schemas/sitemap/0.9",
+            "news": "http://www.google.com/schemas/sitemap-news/0.9",
+        }
+        now_tr = datetime.now(timezone(timedelta(hours=3)))
+        for pub_el in nsm_root.findall("s:url/news:news/news:publication_date", ns):
+            dt = datetime.fromisoformat((pub_el.text or "").strip())
+            self.assertLessEqual(now_tr - dt, timedelta(hours=49), f"News sitemap 48s dışı haber: {pub_el.text}")
+
+        llms_path = self.DOCS_DIR / "llms.txt"
+        self.assertTrue(llms_path.exists())
+        llms_txt = llms_path.read_text(encoding="utf-8")
+        self.assertIn("/araclar/memur-maas-hesaplama/", llms_txt)
+        self.assertIn("/rss.xml", llms_txt)
+
+    def test_job_posting_and_news_and_kpss_schemas(self):
+        ilan_files = sorted((self.DOCS_DIR / "ilan").glob("*/index.html"))
+        self.assertGreater(len(ilan_files), 0)
+        found_valid_job = False
+        for jf in ilan_files:
+            lds = _extract_json_ld_blocks(jf.read_text(encoding="utf-8"))
+            for d in lds:
+                if isinstance(d, dict) and d.get("@type") == "JobPosting":
+                    self.assertIs(d.get("directApply"), False, f"{jf} directApply False olmalı")
+                    if len(str(d.get("description") or "")) >= 220 and d.get("jobLocation"):
+                        found_valid_job = True
+        self.assertTrue(found_valid_job, "Zengin açıklamalı ve jobLocation içeren JobPosting bulunamadı")
+
+        haber_files = sorted((self.DOCS_DIR / "haber").glob("*/index.html"))
+        self.assertGreater(len(haber_files), 0)
+        found_news_ld = False
+        for hf in haber_files[:5]:
+            lds = _extract_json_ld_blocks(hf.read_text(encoding="utf-8"))
+            types = {d.get("@type") for d in lds if isinstance(d, dict)}
+            if "NewsArticle" in types and "BreadcrumbList" in types:
+                na = next(d for d in lds if isinstance(d, dict) and d.get("@type") == "NewsArticle")
+                self.assertEqual(na.get("inLanguage"), "tr-TR")
+                self.assertTrue(na.get("articleSection"))
+                found_news_ld = True
+                break
+        self.assertTrue(found_news_ld)
+
+        haberler_lds = _extract_json_ld_blocks((self.DOCS_DIR / "haberler" / "index.html").read_text(encoding="utf-8"))
+        self.assertIn("CollectionPage", {d.get("@type") for d in haberler_lds if isinstance(d, dict)})
+
+        kpss_lds = _extract_json_ld_blocks((self.DOCS_DIR / "araclar" / "kpss-puan-hesaplama" / "index.html").read_text(encoding="utf-8"))
+        self.assertIn("WebApplication", {d.get("@type") for d in kpss_lds if isinstance(d, dict)})
+
+    def test_homepage_semantic_h1_rss_and_portal_js_query(self):
+        home = (self.DOCS_DIR / "index.html").read_text(encoding="utf-8")
+        h1s = re.findall(r"<h1\b[^>]*>.*?</h1>", home, flags=re.S | re.I)
+        self.assertEqual(len(h1s), 1, f"Ana sayfada tam 1 adet <h1> olmalı, bulundu: {len(h1s)}")
+        self.assertIn('href="/mezuniyet/', home)
+        self.assertIn('type="application/rss+xml"', home)
+
+        portal_js = (self.DOCS_DIR / "assets" / "js" / "portal.js").read_text(encoding="utf-8")
+        self.assertIn("deadline_asc", portal_js)
+        self.assertIn("portalFilterUrgent", portal_js)
+        self.assertIn("URLSearchParams", portal_js)
 
 
 if __name__ == "__main__":

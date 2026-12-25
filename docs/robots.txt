@@ -44,3 +44,4 @@ Allow: /
 # Arama Motoru Site Haritası (Sitemap)
 # -------------------------------------------------------------------------
 Sitemap: https://kamupersonelrehberiniz.me/sitemap.xml
+Sitemap: https://kamupersonelrehberiniz.me/news-sitemap.xml

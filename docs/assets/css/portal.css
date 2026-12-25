@@ -109,6 +109,8 @@ html {
   scroll-behavior: smooth;
   background: var(--bg-page);
   color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 body {
@@ -121,11 +123,27 @@ body {
   flex-direction: column;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 a { color: inherit; text-decoration: none; }
 button { font-family: inherit; cursor: pointer; background: none; border: none; color: inherit; }
 img { max-width: 100%; display: block; }
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+summary:focus-visible,
+[role="button"]:focus-visible {
+  outline: 2px solid var(--brand-blue);
+  outline-offset: 2px;
+}
+
+section[id],
+.content-block[id] {
+  scroll-margin-top: 136px;
+}
 
 .portal-container {
   width: 100%;
@@ -348,7 +366,7 @@ img { max-width: 100%; display: block; }
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: all 150ms;
+  transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease, transform 150ms ease;
 }
 
 .icon-tool-btn:hover {
@@ -368,14 +386,21 @@ img { max-width: 100%; display: block; }
   color: #FFFFFF;
   font-size: 0.82rem;
   font-weight: 600;
-  transition: background 150ms;
+  transition: background-color 150ms ease;
 }
 
 .header-tg-btn:hover { background: var(--brand-blue); }
 
 @media (max-width: 640px) {
   .header-tg-btn span { display: none; }
-  .header-tg-btn { padding: 0 10px; }
+  .header-tg-btn { padding: 0; width: 38px; min-width: 38px; justify-content: center; }
+}
+
+.ticker-static-item {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 /* Yatay Kategori Menüsü */
@@ -399,13 +424,14 @@ img { max-width: 100%; display: block; }
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 7px 12px;
+  min-height: 36px;
+  padding: 6px 11px;
   border-radius: 6px;
-  font-size: 0.86rem;
+  font-size: 0.85rem;
   font-weight: 600;
   color: var(--text-secondary);
   white-space: nowrap;
-  transition: all 150ms;
+  transition: color 150ms ease, background-color 150ms ease;
 }
 
 .header-nav-link:hover,
@@ -421,6 +447,32 @@ html.dark .header-nav-link.active {
 
 .header-nav-link.urgent-link {
   color: var(--accent-red);
+}
+
+/* Ana Sayfa Anlamsal H1 Şeridi */
+.portal-hero-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 16px;
+  margin-bottom: 12px;
+}
+
+.portal-main-h1 {
+  font-family: var(--font-heading);
+  font-size: clamp(1.18rem, 2.1vw, 1.52rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  color: var(--text-primary);
+  text-wrap: balance;
+}
+
+.portal-main-sub {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
 }
 
 /* ==========================================================================
@@ -662,7 +714,7 @@ html.dark .header-nav-link.active {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  transition: all 150ms;
+  transition: background-color 150ms ease, border-color 150ms ease, transform 150ms ease;
   text-align: left;
 }
 
@@ -682,6 +734,33 @@ html.dark .header-nav-link.active {
   font-size: 0.82rem;
   font-weight: 600;
   color: var(--text-muted);
+}
+
+.edu-hub-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.edu-hub-strip a {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-surface);
+  color: var(--brand-link);
+  font-weight: 600;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.edu-hub-strip a:hover {
+  border-color: var(--brand-blue);
+  background: var(--brand-blue-soft);
 }
 
 /* ==========================================================================
@@ -997,7 +1076,7 @@ html.dark .meta-chip.quota { color: #93C5FD; }
 @media (min-width: 1024px) {
   .portal-sidebar {
     position: sticky;
-    top: 124px;
+    top: 136px;
   }
 }
 
@@ -1143,6 +1222,75 @@ html.dark .popular-count { color: #93C5FD; }
   outline-offset: -1px;
 }
 
+html.dark .bento-card img,
+html.dark .cat-tile img,
+html.dark .job-visual-media img {
+  outline-color: rgba(255, 255, 255, 0.12);
+}
+
+.badge-upcoming-inline {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 7px;
+  border-radius: 99px;
+  background: var(--accent-amber-bg);
+  color: var(--accent-amber);
+  font-size: 0.7rem;
+  font-weight: 700;
+  vertical-align: middle;
+}
+
+.modal-notice-expired {
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--accent-red-bg);
+  border: 1px solid var(--accent-red);
+  color: var(--accent-red);
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.modal-notice-upcoming {
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--accent-amber-bg);
+  border: 1px solid var(--accent-amber);
+  color: var(--accent-amber);
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.hub-city-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease;
+}
+
+.hub-city-pill:hover {
+  border-color: var(--brand-blue);
+  color: var(--brand-link);
+  background: var(--brand-blue-soft);
+}
+
+.hub-section-mini-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
 .btn-portal-primary:active,
 .icon-tool-btn:active,
 .edu-pill-card:active {
@@ -1218,7 +1366,7 @@ html.dark .active-filter-bar { color: #BFDBFE; }
   border-radius: 5px;
   font-size: 0.78rem;
   font-weight: 700;
-  transition: all 140ms;
+  transition: color 140ms ease, border-color 140ms ease, background-color 140ms ease;
 }
 
 .clear-filter-btn:hover {
@@ -1264,7 +1412,7 @@ html.dark .active-filter-bar { color: #BFDBFE; }
   opacity: 0;
   visibility: hidden;
   transform: translateY(10px);
-  transition: opacity 180ms ease, transform 200ms ease, visibility 180ms ease, background 150ms ease;
+  transition: opacity 180ms ease, transform 200ms ease, visibility 180ms ease, background-color 150ms ease;
 }
 
 .back-to-top-btn.visible {
@@ -1295,7 +1443,7 @@ html.dark .active-filter-bar { color: #BFDBFE; }
   color: var(--text-primary);
   font-size: 0.78rem;
   font-weight: 600;
-  transition: all 140ms;
+  transition: color 140ms ease, border-color 140ms ease, background-color 140ms ease;
 }
 
 .share-chip-btn:hover {
@@ -1415,6 +1563,11 @@ html.dark .portal-footer {
     padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
   }
 
+  section[id],
+  .content-block[id] {
+    scroll-margin-top: 114px;
+  }
+
   .portal-container {
     padding: 0 14px;
   }
@@ -1449,7 +1602,8 @@ html.dark .portal-footer {
   }
 
   .header-nav-link {
-    padding: 6px 10px;
+    min-height: 38px;
+    padding: 7px 11px;
     font-size: 0.82rem;
   }
 

@@ -205,7 +205,7 @@
 
     var cardBodyHtml =
         '<div class="job-visual-media">' +
-          '<img src="' + photo + '" alt="' + esc(job.institution) + '" loading="lazy" width="480" height="270">' +
+          '<img src="' + photo + '" alt="' + esc(job.institution) + '" loading="lazy" decoding="async" width="480" height="270">' +
           '<div class="job-badge-row">' +
             '<span class="badge-deadline"' + (isUpcoming ? ' style="background:#b45309;color:#fff;"' : '') + '>' + esc(deadline) + '</span>' +
             '<span class="badge-days-left' + (isKpssFree ? ' urgent' : '') + '">' + (isUpcoming ? "Yakında" : (isKpssFree ? "KPSS'siz" : esc(quota))) + '</span>' +
@@ -325,6 +325,7 @@
     var parts = [];
     if (ACTIVE_CAT !== "all") parts.push("Kategori: " + (CAT_LABELS[ACTIVE_CAT] || ACTIVE_CAT));
     if (ACTIVE_EDU !== "all") parts.push("Mezuniyet: " + (EDU_LABELS[ACTIVE_EDU] || ACTIVE_EDU));
+    if (ACTIVE_SORT === "deadline_asc") parts.push("Sıralama: Son Başvurusu Yaklaşanlar");
     if (SEARCH_QUERY.trim()) parts.push('Arama: "' + SEARCH_QUERY.trim() + '"');
 
     if (bar && txt) {
@@ -339,8 +340,22 @@
     if (heading) {
       if (ACTIVE_CAT !== "all") heading.textContent = CAT_LABELS[ACTIVE_CAT] || "Filtrelenmiş İlanlar";
       else if (ACTIVE_EDU !== "all") heading.textContent = (EDU_LABELS[ACTIVE_EDU] || "") + " İlanları";
+      else if (ACTIVE_SORT === "deadline_asc") heading.textContent = "Son Başvurusu Yaklaşan İlanlar";
       else heading.textContent = "Tüm Güncel Kamu İlanları";
     }
+
+    // Üst menü aktif sekmesini senkronize et
+    var navLinks = document.querySelectorAll(".header-nav-link[data-nav-key]");
+    navLinks.forEach(function (link) {
+      var key = link.getAttribute("data-nav-key");
+      if (key === "urgent") {
+        link.classList.toggle("active", ACTIVE_SORT === "deadline_asc");
+      } else if (key === "kpss_sartsiz") {
+        link.classList.toggle("active", ACTIVE_CAT === "kpss_sartsiz" && ACTIVE_SORT !== "deadline_asc");
+      } else if (key === "all") {
+        link.classList.toggle("active", ACTIVE_CAT === "all" && ACTIVE_EDU === "all" && ACTIVE_SORT !== "deadline_asc");
+      }
+    });
 
     // "Ne Mezunusunuz?" kartlarında aktif durumu senkronize et
     var eduCards = document.querySelectorAll(".edu-pill-card[data-edu]");
@@ -361,6 +376,7 @@
     if (resetCount) SHOWN_COUNT = 24;
     var q = norm(SEARCH_QUERY);
     var pool = (ACTIVE_SORT === "archive") ? ARCHIVE_JOBS : ALL_JOBS;
+    var todayIso = getTodayIstanbulISO();
     FILTERED_JOBS = pool.filter(function (job) {
       if (!matchCategory(job, ACTIVE_CAT)) return false;
       if (!matchEdu(job, ACTIVE_EDU)) return false;
@@ -373,6 +389,24 @@
     if (ACTIVE_SORT === "quota_desc") {
       FILTERED_JOBS.sort(function (a, b) {
         return (Number(b.total_positions) || 0) - (Number(a.total_positions) || 0) || ((b.sort_key || 0) - (a.sort_key || 0));
+      });
+    } else if (ACTIVE_SORT === "deadline_asc") {
+      FILTERED_JOBS.sort(function (a, b) {
+        var aUp = Boolean(a.is_upcoming || a.status === "YAKINDA BAŞLIYOR");
+        var bUp = Boolean(b.is_upcoming || b.status === "YAKINDA BAŞLIYOR");
+        var aEnd = String(a.application_end_date || "").slice(0, 10);
+        var bEnd = String(b.application_end_date || "").slice(0, 10);
+        var aOpen = !aUp && /^\d{4}-\d{2}-\d{2}$/.test(aEnd) && aEnd >= todayIso;
+        var bOpen = !bUp && /^\d{4}-\d{2}-\d{2}$/.test(bEnd) && bEnd >= todayIso;
+        if (aOpen !== bOpen) return aOpen ? -1 : 1;
+        if (aOpen && bOpen) return aEnd.localeCompare(bEnd);
+        if (aUp !== bUp) return aUp ? -1 : 1;
+        if (aUp && bUp) {
+          var aStart = String(a.application_start_date || "9999-12-31").slice(0, 10);
+          var bStart = String(b.application_start_date || "9999-12-31").slice(0, 10);
+          return aStart.localeCompare(bStart);
+        }
+        return (b.sort_key || 0) - (a.sort_key || 0);
       });
     } else {
       FILTERED_JOBS.sort(function (a, b) { return (b.sort_key || 0) - (a.sort_key || 0); });
@@ -433,7 +467,7 @@
       var kpss = job.kpss_requirement || "Kılavuzda";
       var rowInner =
           '<div class="job-row-main">' +
-            '<div class="job-row-inst">' + esc(job.institution) + (isUpcoming ? ' <span style="display:inline-block;margin-left:6px;padding:1px 7px;border-radius:99px;background:rgba(217,119,6,0.14);color:#b45309;font-size:11px;font-weight:700;">Yakında Başlıyor</span>' : '') + '</div>' +
+            '<div class="job-row-inst">' + esc(job.institution) + (isUpcoming ? ' <span class="badge-upcoming-inline">Yakında Başlıyor</span>' : '') + '</div>' +
             '<div class="job-row-title">' + esc(job.title) + '</div>' +
             '<div class="job-row-tags">' +
               '<span>' + esc(city) + '</span><span>•</span>' +
@@ -467,7 +501,7 @@
         return (
           '<a href="/haber/' + esc(a.slug) + '/" class="job-visual-card">' +
             '<div class="job-visual-media">' +
-              '<img src="' + esc(a.cover_image || "/assets/img/og-banner.png") + '" alt="' + esc(a.cover_alt || a.headline) + '" loading="lazy" width="600" height="338">' +
+              '<img src="' + esc(a.cover_image || "/assets/img/og-banner.png") + '" alt="' + esc(a.cover_alt || a.headline) + '" loading="lazy" decoding="async" width="600" height="338">' +
               '<div class="job-badge-row"><span class="badge-deadline">' + esc(a.publish_date_formatted || "Güncel") + '</span></div>' +
               '<div class="job-media-inst">' + esc(a.institution) + '</div>' +
             '</div>' +
@@ -500,9 +534,9 @@
     document.getElementById("modal-job-inst").textContent = job.institution || "T.C. Kamu Kurumu";
     document.getElementById("modal-job-title").textContent = job.title || "";
     var expiredNotice = (job.status === "SÜRESİ DOLDU")
-      ? '<div style="margin-bottom:12px;padding:10px 12px;border-radius:8px;background:rgba(220,38,38,0.1);border:1px solid rgba(220,38,38,0.28);color:#b91c1c;font-size:0.84rem;font-weight:600;">Bu ilanın son başvuru tarihi geçmiş olabilir. Güncel ilanlar için ana listeye göz atabilirsiniz.</div>'
+      ? '<div class="modal-notice-expired">Bu ilanın son başvuru tarihi geçmiş olabilir. Güncel ilanlar için ana listeye göz atabilirsiniz.</div>'
       : ((job.is_upcoming || job.status === "YAKINDA BAŞLIYOR")
-          ? '<div style="margin-bottom:12px;padding:10px 12px;border-radius:8px;background:rgba(217,119,6,0.12);border:1px solid rgba(217,119,6,0.32);color:#92400e;font-size:0.84rem;font-weight:600;">🕒 Başvurular henüz başlamadı — Başlangıç tarihi: ' + esc(job.start_date_str || formatIsoShortTr(job.application_start_date) || "Kılavuzda") + '.</div>'
+          ? '<div class="modal-notice-upcoming">🕒 Başvurular henüz başlamadı — Başlangıç tarihi: ' + esc(job.start_date_str || formatIsoShortTr(job.application_start_date) || "Kılavuzda") + '.</div>'
           : '');
     document.getElementById("modal-job-body").innerHTML =
       expiredNotice +
@@ -627,6 +661,11 @@
   window.portalFilter = function (cat) {
     ACTIVE_CAT = cat;
     ACTIVE_EDU = "all";
+    if (ACTIVE_SORT === "deadline_asc") {
+      ACTIVE_SORT = "newest";
+      var sortSel = document.getElementById("main-sort-select");
+      if (sortSel) sortSel.value = "newest";
+    }
     var sel = document.getElementById("main-cat-select");
     if (sel) sel.value = cat;
     var eduSel = document.getElementById("main-edu-select");
@@ -636,9 +675,29 @@
     if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
+  window.portalFilterUrgent = function () {
+    ACTIVE_CAT = "all";
+    ACTIVE_EDU = "all";
+    ACTIVE_SORT = "deadline_asc";
+    var sel = document.getElementById("main-cat-select");
+    if (sel) sel.value = "all";
+    var eduSel = document.getElementById("main-edu-select");
+    if (eduSel) eduSel.value = "all";
+    var sortSel = document.getElementById("main-sort-select");
+    if (sortSel) sortSel.value = "deadline_asc";
+    applyFilters(true);
+    var target = document.getElementById("tum-ilanlar");
+    if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
   window.portalFilterEdu = function (edu) {
     ACTIVE_EDU = edu;
     ACTIVE_CAT = "all";
+    if (ACTIVE_SORT === "deadline_asc") {
+      ACTIVE_SORT = "newest";
+      var sortSel = document.getElementById("main-sort-select");
+      if (sortSel) sortSel.value = "newest";
+    }
     var eduSel = document.getElementById("main-edu-select");
     if (eduSel) eduSel.value = edu;
     var catSel = document.getElementById("main-cat-select");
@@ -799,12 +858,49 @@
         renderTicker(ALL_JOBS);
         updateCounters(ALL_JOBS);
         renderCategoryShowcases(ALL_JOBS);
+        // URL arama & filtre parametrelerini uygula (?q=..., ?cat=..., ?edu=...)
+        var didUrlFilter = false;
+        try {
+          var sp = new URLSearchParams(window.location.search);
+          var qParam = (sp.get("q") || sp.get("search") || "").trim();
+          var catParam = (sp.get("cat") || "").trim();
+          var eduParam = (sp.get("edu") || "").trim();
+          if (catParam && Object.prototype.hasOwnProperty.call(CAT_LABELS, catParam)) {
+            ACTIVE_CAT = catParam;
+            var catEl = document.getElementById("main-cat-select");
+            if (catEl) catEl.value = catParam;
+            didUrlFilter = true;
+          }
+          if (eduParam && Object.prototype.hasOwnProperty.call(EDU_LABELS, eduParam)) {
+            ACTIVE_EDU = eduParam;
+            var eduEl = document.getElementById("main-edu-select");
+            if (eduEl) eduEl.value = eduParam;
+            didUrlFilter = true;
+          }
+          if (qParam) {
+            SEARCH_QUERY = qParam;
+            var sMain = document.getElementById("main-search-input");
+            var sHdr = document.getElementById("header-search-input");
+            if (sMain) sMain.value = qParam;
+            if (sHdr) sHdr.value = qParam;
+            didUrlFilter = true;
+            if (qParam.length >= 2) {
+              LAST_LOGGED_SEARCH = norm(qParam);
+              trackEvent("SEARCH", null, qParam.slice(0, 120), "Google/URL Arama");
+            }
+          }
+        } catch (e) {}
+
         applyFilters(true);
+        if (didUrlFilter) {
+          var listTarget = document.getElementById("tum-ilanlar");
+          if (listTarget) listTarget.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
 
         // Deep-link kontrolü (?ilan=1751, ?job=1751 veya #ilan-1751)
         try {
-          var sp = new URLSearchParams(window.location.search);
-          var deepId = sp.get("ilan") || sp.get("job") || "";
+          var spDeep = new URLSearchParams(window.location.search);
+          var deepId = spDeep.get("ilan") || spDeep.get("job") || "";
           if (!deepId && window.location.hash) {
             var hm = window.location.hash.match(/^#(?:ilan|job)-(\d+)$/i);
             if (hm) deepId = hm[1];

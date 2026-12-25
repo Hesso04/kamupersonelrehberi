@@ -29,9 +29,11 @@ import os
 import re
 import shutil
 import sys
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
+from email.utils import format_datetime
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Set, Tuple
+from urllib.parse import urlparse
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 if str(ROOT_DIR) not in sys.path:
@@ -51,8 +53,11 @@ from modules.career_knowledge_base import (
     OSYM_CODES,
 )
 from modules.seo_growth_pages import (
+    CATEGORY_HUB_SPECS,
+    TURKEY_PROVINCES,
     build_salary_calculator_page,
     build_seo_hub_pages,
+    extract_job_city_slugs,
 )
 
 BASE_URL = "https://kamupersonelrehberiniz.me"
@@ -80,6 +85,27 @@ _EDU_LABEL_TR = {
 
 def esc(text: Any) -> str:
     return html.escape(str(text or ""), quote=True)
+
+
+def _seo_title(
+    headline: str,
+    suffix: str = " — Kamu Personel Rehberi",
+    short_suffix: str = " | KPR",
+    max_len: int = 66,
+) -> str:
+    clean = re.sub(r"\s+", " ", str(headline or "")).strip()
+    if not clean:
+        return "Kamu Personel Rehberi"
+    if len(clean + suffix) <= max_len:
+        return f"{clean}{suffix}"
+    if len(clean + short_suffix) <= max_len:
+        return f"{clean}{short_suffix}"
+    budget = max(20, max_len - len(short_suffix) - 1)
+    cut = clean[:budget]
+    if " " in cut:
+        cut = cut.rsplit(" ", 1)[0]
+    cut = cut.rstrip(" ,;:-–—")
+    return f"{cut}…{short_suffix}"
 
 
 def safe_json_ld(obj: Any) -> str:
@@ -127,6 +153,7 @@ def render_page_shell(
 ) -> str:
     canonical_url = f"{BASE_URL}{canonical_path}"
     full_og_image = og_image if og_image.startswith("http") else f"{BASE_URL}{og_image}"
+    og_img_h = "630" if "og-banner.png" in full_og_image else "675"
     ld_script = ""
     if json_ld:
         ld_items = json_ld if isinstance(json_ld, list) else [json_ld]
@@ -149,6 +176,8 @@ def render_page_shell(
     def mob_cls(key: str) -> str:
         return ' class="mob-nav-btn active"' if active_nav == key else ' class="mob-nav-btn"'
 
+    kpss_mob_cls = ' class="mob-nav-btn active"' if active_nav in ("kpss", "maas") else ' class="mob-nav-btn"'
+
     return f"""<!DOCTYPE html>
 <html lang="tr" prefix="og: https://ogp.me/ns#">
 <head>
@@ -169,6 +198,9 @@ def render_page_shell(
   <meta property="og:title" content="{esc(title)}">
   <meta property="og:description" content="{esc(description)}">
   <meta property="og:image" content="{esc(full_og_image)}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="{og_img_h}">
+  <meta property="og:image:alt" content="{esc(title)}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{esc(title)}">
   <meta name="twitter:description" content="{esc(description)}">
@@ -177,11 +209,12 @@ def render_page_shell(
   <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
   <link rel="icon" type="image/x-icon" href="/favicon.ico">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png">
+  <link rel="alternate" type="application/rss+xml" title="Kamu Personel Rehberi — Güncel Kamu İlanları ve Haberler" href="{BASE_URL}/rss.xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/portal.css?v=8.3.0">
-  <link rel="stylesheet" href="/assets/css/editorial.css?v=8.4.0">
+  <link rel="stylesheet" href="/assets/css/portal.css?v=9.0.0">
+  <link rel="stylesheet" href="/assets/css/editorial.css?v=9.0.0">
   {ld_script}
   <script>
     (function(){{
@@ -198,7 +231,7 @@ def render_page_shell(
     <div class="portal-container top-ticker-inner">
       <span class="ticker-badge"><span class="ticker-dot"></span> GÜNCEL MEMUR ALIMLARI</span>
       <div class="ticker-viewport">
-        <span class="ticker-item">T.C. Resmi Gazete, SBB Kamu İlan Portalı ve Kariyer Kapısı teyitli güncel alım duyuruları</span>
+        <span class="ticker-item ticker-static-item">T.C. Resmi Gazete, SBB Kamu İlan Portalı ve Kariyer Kapısı teyitli güncel alım duyuruları</span>
       </div>
       <span class="ticker-date">{datetime.now().strftime("%d.%m.%Y")}</span>
     </div>
@@ -217,7 +250,8 @@ def render_page_shell(
           </div>
         </a>
         <div class="header-right-tools">
-          <a href="https://t.me/kamupersonelrehberi" target="_blank" rel="noopener noreferrer" class="header-tg-btn" title="Telegram İlan Kanalı">
+          <a href="https://t.me/kamupersonelrehberi" target="_blank" rel="noopener noreferrer" class="header-tg-btn" aria-label="Telegram İlan Kanalı" title="Telegram İlan Kanalı">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .37z"/></svg>
             <span>Telegram</span>
           </a>
           <button class="icon-tool-btn" id="theme-toggle-btn" aria-label="Temayı Değiştir" title="Açık / Koyu Tema">
@@ -307,9 +341,9 @@ def render_page_shell(
       <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="9" x2="17" y2="9"/><line x1="7" y1="13" x2="13" y2="13"/></svg>
       <span>İlanlar</span>
     </a>
-    <a href="/#tum-ilanlar" class="mob-nav-btn" data-career-robot-fallback="1">
-      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
-      <span>Ara</span>
+    <a href="/ilanlar/"{mob_cls("ilanlar")} data-career-robot-fallback="1">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      <span>İller</span>
     </a>
     <a href="/kariyer-robotu/"{mob_cls("robot")} data-career-robot-entry="1" style="display:none;">
       <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2a4 4 0 0 1 4 4v2h2a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2V6a4 4 0 0 1 4-4z"/><circle cx="9" cy="13" r="1"/><circle cx="15" cy="13" r="1"/></svg>
@@ -323,7 +357,7 @@ def render_page_shell(
       <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
       <span>Rehber</span>
     </a>
-    <a href="/araclar/kpss-puan-hesaplama/"{mob_cls("kpss")}>
+    <a href="/araclar/kpss-puan-hesaplama/"{kpss_mob_cls}>
       <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="10" y2="11"/><line x1="14" y1="11" x2="16" y2="11"/><line x1="8" y1="15" x2="10" y2="15"/><line x1="14" y1="15" x2="16" y2="15"/></svg>
       <span>KPSS</span>
     </a>
@@ -362,7 +396,7 @@ def render_page_shell(
           }}
         }} catch(_e){{}}
         var p = location.pathname || '/';
-        var cat = p.indexOf('/haber') === 0 ? 'Kamu Haberleri' : (p.indexOf('/rehber') === 0 ? 'İstihdam Rehberi' : (p.indexOf('/ilan') === 0 ? 'İlan Detay' : (p.indexOf('/araclar') === 0 ? 'KPSS Aracı' : 'Kurumsal')));
+        var cat = p.indexOf('/haber') === 0 ? 'Kamu Haberleri' : (p.indexOf('/rehber') === 0 ? 'İstihdam Rehberi' : ((p.indexOf('/ilanlar') === 0 || p.indexOf('/kategori') === 0 || p.indexOf('/mezuniyet') === 0) ? 'İl & Kategori Dizini' : (p.indexOf('/ilan') === 0 ? 'İlan Detay' : (p.indexOf('/araclar/memur-maas') === 0 ? 'Maaş Hesaplama Aracı' : (p.indexOf('/araclar') === 0 ? 'KPSS Aracı' : 'Kurumsal')))));
         var ref = (document.referrer || '').toLowerCase();
         var refLbl = ref.indexOf('t.me') !== -1 ? 'Telegram Kanalı' : (ref.indexOf('instagram') !== -1 ? 'Instagram' : (ref.indexOf('google.') !== -1 ? 'Google Arama' : (ref && ref.indexOf('kamupersonelrehberiniz.me') === -1 ? ref.replace(/^https?:\\/\\//,'').split('/')[0] : 'Doğrudan (Direct)')));
         fetch('https://lxffirosgbrfptnbjvdg.supabase.co/rest/v1/site_analytics_events', {{
@@ -471,6 +505,17 @@ def build_static_core_pages(website_dir: Path) -> List[Tuple[str, str, str]]:
       </ul>
     </article>
     """
+    about_ld = [
+        {
+            "@context": "https://schema.org",
+            "@type": "AboutPage",
+            "name": "Hakkımızda — Kamu Personel Rehberi",
+            "description": "Kamu Personel Rehberi misyonu, 4 aşamalı resmi veri doğrulama metodolojisi, editoryal ilkeleri ve yayın künyesi.",
+            "url": f"{BASE_URL}/hakkimizda/",
+            "inLanguage": "tr-TR",
+        },
+        build_breadcrumb_ld([("Ana Sayfa", "/"), ("Hakkımızda", "/hakkimizda/")]),
+    ]
     write_html(
         website_dir,
         "hakkimizda/index.html",
@@ -479,6 +524,7 @@ def build_static_core_pages(website_dir: Path) -> List[Tuple[str, str, str]]:
             description="Kamu Personel Rehberi misyonu, 4 aşamalı resmi veri doğrulama metodolojisi, editoryal ilkeleri ve yayın künyesi.",
             canonical_path="/hakkimizda/",
             body_html=about_body,
+            json_ld=about_ld,
             active_nav="hakkimizda",
             include_adsense=False,
         ),
@@ -514,12 +560,24 @@ def build_static_core_pages(website_dir: Path) -> List[Tuple[str, str, str]]:
         <li><a href="/sss/">Sıkça Sorulan Sorular (KPSS, 4/B, İŞKUR ve Güvenlik Soruşturması)</a></li>
         <li><a href="/rehber/kariyer-kapisi-basvuru-rehberi-adim-adim/">Kariyer Kapısı Adım Adım Başvuru Rehberi</a></li>
         <li><a href="/araclar/kpss-puan-hesaplama/">2026 KPSS Puan ve Net Hesaplama Robotu</a></li>
+        <li><a href="/araclar/memur-maas-hesaplama/">2027 Memur Maaş ve Zam Hesaplama Robotu</a></li>
       </ul>
 
       <h2>Önemli Bilgilendirme (CV ve İş Başvurusu Hakkında)</h2>
       <p>Platformumuz üzerinden <strong>iş başvurusu, özgeçmiş (CV) veya kişisel evrak kabul edilmemektedir</strong>. Lütfen e-posta yoluyla T.C. kimlik numarası, diploma veya adli sicil belgesi göndermeyiniz. Tüm başvurularınızı her ilanın detay sayfasında yer alan resmi kurum bağlantısı veya Kariyer Kapısı üzerinden gerçekleştiriniz.</p>
     </article>
     """
+    contact_ld = [
+        {
+            "@context": "https://schema.org",
+            "@type": "ContactPage",
+            "name": "İletişim ve Düzeltme Talepleri — Kamu Personel Rehberi",
+            "description": "Kamu Personel Rehberi iletişim bilgileri, ilan düzeltme talepleri, resmi kanallar ve editoryal destek.",
+            "url": f"{BASE_URL}/iletisim/",
+            "inLanguage": "tr-TR",
+        },
+        build_breadcrumb_ld([("Ana Sayfa", "/"), ("İletişim", "/iletisim/")]),
+    ]
     write_html(
         website_dir,
         "iletisim/index.html",
@@ -528,6 +586,7 @@ def build_static_core_pages(website_dir: Path) -> List[Tuple[str, str, str]]:
             description="Kamu Personel Rehberi iletişim bilgileri, ilan düzeltme talepleri, resmi kanallar ve editoryal destek.",
             canonical_path="/iletisim/",
             body_html=contact_body,
+            json_ld=contact_ld,
             active_nav="iletisim",
             include_adsense=False,
         ),
@@ -957,6 +1016,17 @@ def build_kpss_calculator_page(website_dir: Path, today: Optional[str] = None) -
         ("Rehber", "/rehber/"),
         ("KPSS Puan Hesaplama", "/araclar/kpss-puan-hesaplama/"),
     ])
+    kpss_webapp_ld = {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "2026 KPSS Puan ve Net Hesaplama Robotu (P3, P93, P94)",
+        "url": f"{BASE_URL}/araclar/kpss-puan-hesaplama/",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Web",
+        "inLanguage": "tr-TR",
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TRY"},
+        "publisher": {"@type": "Organization", "name": "Kamu Personel Rehberi"},
+    }
     kpss_faq_ld = {
         "@context": "https://schema.org",
         "@type": "FAQPage",
@@ -969,11 +1039,11 @@ def build_kpss_calculator_page(website_dir: Path, today: Optional[str] = None) -
         website_dir,
         "araclar/kpss-puan-hesaplama/index.html",
         render_page_shell(
-            title="2026 KPSS Puan ve Net Hesaplama Robotu (P3, P93, P94) — Kamu Personel Rehberi",
+            title="2026 KPSS Puan Hesaplama Robotu (P3, P93, P94) | KPR",
             description="Genel Yetenek ve Genel Kültür doğru-yanlış sayılarınızı girerek 2026 KPSS Lisans P3, Ön Lisans P93 ve Ortaöğretim P94 puanınızı ücretsiz hesaplayın.",
             canonical_path="/araclar/kpss-puan-hesaplama/",
             body_html=kpss_body,
-            json_ld=[tool_breadcrumb_ld, kpss_faq_ld],
+            json_ld=[kpss_webapp_ld, tool_breadcrumb_ld, kpss_faq_ld],
             active_nav="kpss",
             extra_script=kpss_script,
             include_adsense=True,
@@ -1070,7 +1140,7 @@ def build_guides_pages(website_dir: Path, curator: VisualCuratorAgent, rebuild_c
             </section>
 
             <figure class="article-cover-wrap">
-              <img src="{esc(cover_url)}" alt="{esc(alt_text)}" class="article-cover-img" width="1200" height="675">
+              <img src="{esc(cover_url)}" alt="{esc(alt_text)}" class="article-cover-img" width="1200" height="675" fetchpriority="high" decoding="async">
               <figcaption class="article-cover-caption">{esc(credit)}</figcaption>
             </figure>
 
@@ -1090,10 +1160,12 @@ def build_guides_pages(website_dir: Path, curator: VisualCuratorAgent, rebuild_c
               <ul class="sidebar-list">{rel_list}</ul>
             </div>
             <div class="sidebar-card apple-glass">
-              <h3 class="sidebar-card-title">Hızlı Araçlar</h3>
+              <h3 class="sidebar-card-title">Hızlı Araçlar &amp; İlanlar</h3>
               <ul class="sidebar-list">
-                <li><a href="/araclar/kpss-puan-hesaplama/">2026 KPSS Puan & Net Hesaplama<small>P3, P93, P94 canlı hesaplayıcı</small></a></li>
-                <li><a href="/haberler/">Son Resmi Kamu Haberleri<small>Teyitli bakanlık & ÖSYM duyuruları</small></a></li>
+                <li><a href="/araclar/memur-maas-hesaplama/">2027 Memur Maaş Hesaplama<small>HMB katsayıları &amp; zam senaryoları</small></a></li>
+                <li><a href="/araclar/kpss-puan-hesaplama/">2026 KPSS Puan &amp; Net Hesaplama<small>P3, P93, P94 canlı hesaplayıcı</small></a></li>
+                <li><a href="/ilanlar/">İl &amp; Kategori İlan Dizini<small>Şehre ve mezuniyete göre açık ilanlar</small></a></li>
+                <li><a href="/haberler/">Son Resmi Kamu Haberleri<small>Teyitli bakanlık &amp; ÖSYM duyuruları</small></a></li>
                 <li><a href="/sss/">Sıkça Sorulan Sorular<small>Mevzuat ve başvuru yanıtları</small></a></li>
               </ul>
             </div>
@@ -1106,14 +1178,30 @@ def build_guides_pages(website_dir: Path, curator: VisualCuratorAgent, rebuild_c
             "@type": "Article",
             "headline": g["title"],
             "description": g["meta_description"],
-            "image": f"{BASE_URL}{cover_url}",
+            "inLanguage": "tr-TR",
+            "isAccessibleForFree": True,
+            "image": {
+                "@type": "ImageObject",
+                "url": f"{BASE_URL}{cover_url}",
+                "width": 1200,
+                "height": 675,
+            },
             "datePublished": g["date"],
             "dateModified": today,
-            "author": {"@type": "Organization", "name": "Kamu Personel Rehberi"},
+            "author": {
+                "@type": "Organization",
+                "name": "Kamu Personel Rehberi Editoryal Kurulu",
+                "url": f"{BASE_URL}/hakkimizda/",
+            },
             "publisher": {
                 "@type": "Organization",
                 "name": "Kamu Personel Rehberi",
-                "logo": {"@type": "ImageObject", "url": f"{BASE_URL}/assets/img/logo.png"},
+                "logo": {
+                    "@type": "ImageObject",
+                    "url": f"{BASE_URL}/assets/img/logo.png",
+                    "width": 512,
+                    "height": 512,
+                },
             },
             "mainEntityOfPage": f"{BASE_URL}/rehber/{g['slug']}/",
         }
@@ -1125,11 +1213,12 @@ def build_guides_pages(website_dir: Path, curator: VisualCuratorAgent, rebuild_c
         ld_list = [article_ld, guide_breadcrumb_ld]
         if guide_faq_ld:
             ld_list.append(guide_faq_ld)
+
         write_html(
             website_dir,
             f"rehber/{g['slug']}/index.html",
             render_page_shell(
-                title=f"{g['title']} — Kamu Personel Rehberi",
+                title=_seo_title(g["title"]),
                 description=g["meta_description"],
                 canonical_path=f"/rehber/{g['slug']}/",
                 body_html=detail_body,
@@ -1241,7 +1330,7 @@ def build_news_pages(website_dir: Path, cfg: Optional[Dict[str, Any]] = None) ->
             lead_card_html = f"""
             <article class="news-lead-card apple-glass" data-cat="{esc(cat_label)}">
               <a href="/haber/{esc(slug)}/" class="news-lead-media">
-                <img src="{esc(cover)}" alt="{esc(alt)}" class="news-lead-img" width="1200" height="675">
+                <img src="{esc(cover)}" alt="{esc(alt)}" class="news-lead-img" width="1200" height="675" fetchpriority="high" decoding="async">
               </a>
               <div class="news-lead-body">
                 <span class="page-kicker">MANŞET • {esc(cat_label)}</span>
@@ -1264,7 +1353,7 @@ def build_news_pages(website_dir: Path, cfg: Optional[Dict[str, Any]] = None) ->
             cards_html.append(f"""
             <article class="editorial-card apple-glass" data-cat="{esc(cat_label)}">
               <a href="/haber/{esc(slug)}/">
-                <img src="{esc(cover)}" alt="{esc(alt)}" class="editorial-card-thumb" loading="lazy" width="1200" height="675">
+                <img src="{esc(cover)}" alt="{esc(alt)}" class="editorial-card-thumb" loading="lazy" decoding="async" width="1200" height="675">
               </a>
               <div class="editorial-card-body">
                 <span class="editorial-card-cat">{esc(cat_label)} • {esc(pub_inst)}</span>
@@ -1308,7 +1397,7 @@ def build_news_pages(website_dir: Path, cfg: Optional[Dict[str, Any]] = None) ->
             </section>
 
             <figure class="article-cover-wrap">
-              <img src="{esc(cover)}" alt="{esc(alt)}" class="article-cover-img" width="1200" height="675">
+              <img src="{esc(cover)}" alt="{esc(alt)}" class="article-cover-img" width="1200" height="675" fetchpriority="high" decoding="async">
               <figcaption class="article-cover-caption">{esc(a.get('cover_credit','Kamu Personel Rehberi'))}</figcaption>
             </figure>
 
@@ -1331,44 +1420,75 @@ def build_news_pages(website_dir: Path, cfg: Optional[Dict[str, Any]] = None) ->
               <ul class="sidebar-list">{rel_list}</ul>
             </div>
             <div class="sidebar-card apple-glass">
-              <h3 class="sidebar-card-title">Öne Çıkan Rehberler</h3>
+              <h3 class="sidebar-card-title">Öne Çıkan Rehber &amp; Araçlar</h3>
               <ul class="sidebar-list">
-                <li><a href="/rehber/2026-kpss-4b-sozlesmeli-personel-alim-sartlari/">2026 KPSS 4/B Şartları<small>Sözleşmeli İstihdam</small></a></li>
-                <li><a href="/rehber/kariyer-kapisi-basvuru-rehberi-adim-adim/">Kariyer Kapısı Başvuru Rehberi<small>Adım Adım Kılavuz</small></a></li>
+                <li><a href="/araclar/memur-maas-hesaplama/">2027 Memur Maaş Hesaplama<small>HMB katsayıları &amp; zam oranı</small></a></li>
                 <li><a href="/araclar/kpss-puan-hesaplama/">KPSS Puan Hesaplama<small>Ücretsiz Robot</small></a></li>
+                <li><a href="/ilanlar/">İl &amp; Kategori İlan Dizini<small>Güncel açık kadrolar</small></a></li>
+                <li><a href="/rehber/2026-kpss-4b-sozlesmeli-personel-alim-sartlari/">2026 KPSS 4/B Şartları<small>Sözleşmeli İstihdam</small></a></li>
               </ul>
             </div>
           </aside>
         </div>
         """
 
+        pub_date_raw = str(a.get("publish_date") or today).strip()
+        if re.match(r"^\d{4}-\d{2}-\d{2}$", pub_date_raw):
+            pub_date_iso = f"{pub_date_raw}T09:00:00+03:00"
+        else:
+            pub_date_iso = pub_date_raw
+
         news_ld = {
             "@context": "https://schema.org",
             "@type": "NewsArticle",
-            "headline": a["headline"],
+            "headline": a["headline"][:110],
             "description": a.get("meta_description") or a.get("excerpt") or a["headline"],
-            "image": [f"{BASE_URL}{cover}"],
-            "datePublished": a.get("publish_date") or today,
-            "dateModified": a.get("publish_date") or today,
-            "author": {"@type": "Organization", "name": "Kamu Personel Rehberi"},
+            "inLanguage": "tr-TR",
+            "articleSection": cat_label,
+            "isAccessibleForFree": True,
+            "image": [
+                {
+                    "@type": "ImageObject",
+                    "url": f"{BASE_URL}{cover}",
+                    "width": 1200,
+                    "height": 675,
+                }
+            ],
+            "datePublished": pub_date_iso,
+            "dateModified": pub_date_iso,
+            "author": {
+                "@type": "Organization",
+                "name": "Kamu Personel Rehberi Editoryal Kurulu",
+                "url": f"{BASE_URL}/hakkimizda/",
+            },
             "publisher": {
                 "@type": "Organization",
                 "name": "Kamu Personel Rehberi",
-                "logo": {"@type": "ImageObject", "url": f"{BASE_URL}/assets/img/logo.png"},
+                "logo": {
+                    "@type": "ImageObject",
+                    "url": f"{BASE_URL}/assets/img/logo.png",
+                    "width": 512,
+                    "height": 512,
+                },
             },
             "mainEntityOfPage": f"{BASE_URL}/haber/{slug}/",
         }
+        news_breadcrumb_ld = build_breadcrumb_ld([
+            ("Ana Sayfa", "/"),
+            ("Kamu Haberleri", "/haberler/"),
+            (a["headline"][:70], f"/haber/{slug}/"),
+        ])
         write_html(
             website_dir,
             f"haber/{slug}/index.html",
             render_page_shell(
-                title=f"{a['headline']} — Kamu Personel Rehberi",
+                title=_seo_title(a["headline"]),
                 description=a.get("meta_description") or a.get("excerpt") or a["headline"],
                 canonical_path=f"/haber/{slug}/",
                 body_html=detail_body,
                 og_type="article",
                 og_image=cover,
-                json_ld=news_ld,
+                json_ld=[news_ld, news_breadcrumb_ld],
                 active_nav="haberler",
             ),
         )
@@ -1423,14 +1543,28 @@ def build_news_pages(website_dir: Path, cfg: Optional[Dict[str, Any]] = None) ->
     </section>
     {filter_js}
     """
+    news_index_ld = [
+        {
+            "@context": "https://schema.org",
+            "@type": "CollectionPage",
+            "name": "Güncel Kamu Haberleri ve Resmi Duyurular",
+            "description": "ÖSYM, MEB, bakanlıklar ve kamu kurumlarının teyitli atama, sınav ve personel haberleri.",
+            "url": f"{BASE_URL}/haberler/",
+            "inLanguage": "tr-TR",
+            "dateModified": today,
+            "numberOfItems": len(articles),
+        },
+        build_breadcrumb_ld([("Ana Sayfa", "/"), ("Kamu Haberleri", "/haberler/")]),
+    ]
     write_html(
         website_dir,
         "haberler/index.html",
         render_page_shell(
-            title="Güncel Kamu Haberleri ve Resmi Duyurular — Kamu Personel Rehberi",
+            title="Güncel Kamu Haberleri ve Resmi Duyurular | KPR",
             description="ÖSYM, MEB, bakanlıklar ve kamu kurumlarının teyitli atama, sınav ve personel haberleri.",
             canonical_path="/haberler/",
             body_html=news_index_body,
+            json_ld=news_index_ld,
             active_nav="haberler",
         ),
     )
@@ -1738,7 +1872,10 @@ def _build_channel_steps_html(channel: str, dates: str, source_name: str, inst: 
 
 
 def build_top_job_pages(
-    website_dir: Path, limit: int = 40
+    website_dir: Path,
+    limit: int = 40,
+    active_city_slugs: Optional[Set[str]] = None,
+    active_cat_slugs: Optional[Set[str]] = None,
 ) -> Tuple[List[Tuple[str, str, str]], Dict[int, str]]:
     jobs_path = website_dir / "data" / "jobs.json"
     today = datetime.now().strftime("%Y-%m-%d")
@@ -1847,10 +1984,45 @@ def build_top_job_pages(
         eligibility_html = _build_eligibility_and_certs_html(job, edu, kpss)
         channel_steps_html = _build_channel_steps_html(channel, dates, source_name, inst)
 
+        # Aktif il ve kategori hub eşleşmeleri
+        job_city_slugs = extract_job_city_slugs(job)
+        matched_city_hub = next(
+            (cs for cs in job_city_slugs if active_city_slugs and cs in active_city_slugs and cs in TURKEY_PROVINCES),
+            None,
+        )
+        matched_cat_hub = None
+        if active_cat_slugs:
+            for spec in CATEGORY_HUB_SPECS:
+                if spec["slug"] in active_cat_slugs and _match_portal_cat(job, spec["portal_cat"]):
+                    matched_cat_hub = spec
+                    break
+
+        hub_sidebar_li: List[str] = [
+            '<li><a href="/araclar/memur-maas-hesaplama/">2027 Memur Maaş Hesaplama<small>HMB katsayıları &amp; net maaş</small></a></li>',
+            '<li><a href="/araclar/kpss-puan-hesaplama/">KPSS Puan Hesaplama Robotu<small>P3, P93, P94</small></a></li>',
+        ]
+        if matched_city_hub:
+            c_disp = TURKEY_PROVINCES[matched_city_hub]
+            hub_sidebar_li.append(
+                f'<li><a href="/ilanlar/{esc(matched_city_hub)}/">{esc(c_disp)} Kamu İlanları<small>İldeki tüm açık alımlar</small></a></li>'
+            )
+        if matched_cat_hub:
+            hub_sidebar_li.append(
+                f'<li><a href="/kategori/{esc(matched_cat_hub["slug"])}/">{esc(matched_cat_hub["short_name"])}<small>Kategorideki tüm ilanlar</small></a></li>'
+            )
+        hub_sidebar_li.append('<li><a href="/ilanlar/">İl &amp; Kategori İlan Dizini<small>Tüm şehirler ve mezuniyetler</small></a></li>')
+
+        if matched_city_hub:
+            bc_mid_name = f"{TURKEY_PROVINCES[matched_city_hub]} İlanları"
+            bc_mid_url = f"/ilanlar/{matched_city_hub}/"
+        else:
+            bc_mid_name = "İl & Kategori İlanları"
+            bc_mid_url = "/ilanlar/"
+
         job_body = f"""
         <nav class="breadcrumb-nav" aria-label="Konum">
           <a href="/">Ana Sayfa</a><span class="breadcrumb-sep">/</span>
-          <a href="/">Güncel İlanlar</a><span class="breadcrumb-sep">/</span>
+          <a href="{esc(bc_mid_url)}">{esc(bc_mid_name)}</a><span class="breadcrumb-sep">/</span>
           <span>{esc(inst)}</span>
         </nav>
 
@@ -1899,10 +2071,10 @@ def build_top_job_pages(
             <div class="sidebar-card apple-glass">
               <h3 class="sidebar-card-title">Faydalı Rehberler &amp; Araçlar</h3>
               <ul class="sidebar-list">
+                {"".join(hub_sidebar_li)}
                 <li><a href="/rehber/2026-kpss-4b-sozlesmeli-personel-alim-sartlari/">2026 KPSS 4/B Başvuru Şartları<small>Sözleşmeli İstihdam</small></a></li>
                 <li><a href="/rehber/kariyer-kapisi-basvuru-rehberi-adim-adim/">Kariyer Kapısı Başvuru Rehberi<small>Adım Adım Kılavuz</small></a></li>
                 <li><a href="/rehber/osym-merkezi-atama-tercih-stratejisi-ve-nitelik-kodlari/">ÖSYM Nitelik Kodları Rehberi<small>Merkezi Atama</small></a></li>
-                <li><a href="/araclar/kpss-puan-hesaplama/">KPSS Puan Hesaplama Robotu<small>P3, P93, P94</small></a></li>
               </ul>
             </div>
           </aside>
@@ -1916,25 +2088,90 @@ def build_top_job_pages(
         )
         valid_through_iso = _iso_date(job.get("application_end_date"))
 
+        # Zengin ve Google for Jobs politikalarına tam uyumlu HTML açıklama
+        desc_parts = [
+            f"<p><strong>{esc(inst)}</strong> tarafından <strong>{esc(source_name)}</strong> üzerinden yayımlanan <strong>{esc(pos)}</strong> alım ilanı.</p>",
+        ]
+        if pdf_summary:
+            desc_parts.append(f"<p>{esc(pdf_summary[:520])}</p>")
+        desc_parts.append(
+            f"<ul>"
+            f"<li><strong>Kontenjan:</strong> {esc(quota_disp)}</li>"
+            f"<li><strong>Öğrenim Düzeyi:</strong> {esc(edu)}</li>"
+            f"<li><strong>KPSS / Sınav Şartı:</strong> {esc(kpss)}</li>"
+            f"<li><strong>Görev Yeri:</strong> {esc(city)}</li>"
+            f"<li><strong>Başvuru Tarihleri:</strong> {esc(dates)}</li>"
+            f"<li><strong>İstihdam Statüsü:</strong> {esc(regime_label)}</li>"
+            f"</ul>"
+        )
+        if positions:
+            unvan_sample = ", ".join(esc(str(p.get("unvan") or "").strip()) for p in positions[:6] if p.get("unvan"))
+            if unvan_sample:
+                desc_parts.append(f"<p><strong>Öne Çıkan Kadrolar:</strong> {unvan_sample}.</p>")
+        desc_parts.append(
+            f"<p>Başvurular ilgili kurumun resmi başvuru kanalından veya e-Devlet/Kariyer Kapısı/İŞKUR üzerinden yapılır.</p>"
+        )
+        job_desc_html = "".join(desc_parts)
+
+        # Resmi kurum sameAs kökü (.gov.tr / .bel.tr / .edu.tr)
+        hiring_org: Dict[str, Any] = {"@type": "Organization", "name": inst}
+        if source_url:
+            try:
+                parsed_src = urlparse(source_url)
+                host = (parsed_src.netloc or "").lower()
+                if parsed_src.scheme in ("http", "https") and any(host.endswith(suf) for suf in (".gov.tr", ".bel.tr", ".edu.tr")):
+                    hiring_org["sameAs"] = f"{parsed_src.scheme}://{parsed_src.netloc}"
+            except Exception:
+                pass
+
+        # Temiz jobLocation (addressRegion zorunlu; Türkiye Geneli için applicantLocationRequirements)
+        is_nationwide_job = not job_city_slugs
+        if job_city_slugs:
+            primary_city_name = TURKEY_PROVINCES[job_city_slugs[0]]
+            job_loc_obj: Dict[str, Any] = {
+                "@type": "Place",
+                "address": {
+                    "@type": "PostalAddress",
+                    "addressLocality": primary_city_name,
+                    "addressRegion": primary_city_name,
+                    "addressCountry": "TR",
+                },
+            }
+        else:
+            job_loc_obj = {
+                "@type": "Place",
+                "address": {
+                    "@type": "PostalAddress",
+                    "addressLocality": "Türkiye",
+                    "addressRegion": "Türkiye",
+                    "addressCountry": "TR",
+                },
+            }
+
+        emp_type: Any = (
+            ["FULL_TIME", "CONTRACTOR"]
+            if regime_code in ("4B_SOZLESMELI", "375_BILISIM", "399_KIT")
+            else "FULL_TIME"
+        )
+
         job_ld: Dict[str, Any] = {
             "@context": "https://schema.org",
             "@type": "JobPosting",
             "title": title,
-            "description": f"{inst} tarafından yayımlanan {pos} alım ilanı. Kontenjan: {quota_disp}. KPSS: {kpss}. Başvuru tarihleri: {dates}.",
+            "description": job_desc_html,
             "identifier": {
                 "@type": "PropertyValue",
                 "name": "Kamu Personel Rehberi",
                 "value": str(j_id),
             },
             "datePosted": date_posted,
-            "directApply": True,
-            "hiringOrganization": {"@type": "Organization", "name": inst},
-            "jobLocation": {
-                "@type": "Place",
-                "address": {"@type": "PostalAddress", "addressLocality": city, "addressCountry": "TR"},
-            },
-            "employmentType": "FULL_TIME",
+            "directApply": False,
+            "hiringOrganization": hiring_org,
+            "jobLocation": job_loc_obj,
+            "employmentType": emp_type,
         }
+        if is_nationwide_job:
+            job_ld["applicantLocationRequirements"] = {"@type": "Country", "name": "Türkiye"}
         if valid_through_iso:
             job_ld["validThrough"] = f"{valid_through_iso}T23:59:59+03:00"
 
@@ -1965,7 +2202,7 @@ def build_top_job_pages(
 
         job_breadcrumb_ld = build_breadcrumb_ld([
             ("Ana Sayfa", "/"),
-            ("Güncel İlanlar", "/"),
+            (bc_mid_name, bc_mid_url),
             (inst, f"/ilan/{base_slug}/"),
         ])
 
@@ -1973,7 +2210,7 @@ def build_top_job_pages(
             website_dir,
             f"ilan/{base_slug}/index.html",
             render_page_shell(
-                title=f"{title} — Kamu Personel Rehberi",
+                title=_seo_title(title),
                 description=f"{inst} {pos} alımı ({quota_disp}). Başvuru tarihleri: {dates}. KPSS: {kpss}. Resmi PDF kılavuzu, kadro tablosu ve başvuru şartları.",
                 canonical_path=f"/ilan/{base_slug}/",
                 body_html=job_body,
@@ -2270,7 +2507,7 @@ def build_homepage_ssg(
     news_cards_html = "".join(
         f'<a href="/haber/{esc(a["slug"])}/" class="job-visual-card">'
         f'<div class="job-visual-media">'
-        f'<img src="{esc(a.get("cover_image") or "/assets/img/og-banner.png")}" alt="{esc(a.get("cover_alt") or a["headline"])}" loading="lazy" width="600" height="338">'
+        f'<img src="{esc(a.get("cover_image") or "/assets/img/og-banner.png")}" alt="{esc(a.get("cover_alt") or a["headline"])}" loading="lazy" decoding="async" width="600" height="338">'
         f'<div class="job-badge-row"><span class="badge-deadline">{esc(a.get("publish_date_formatted","Güncel"))}</span></div>'
         f'<div class="job-media-inst">{esc(a.get("institution",""))}</div>'
         f"</div>"
@@ -2301,22 +2538,30 @@ def build_homepage_ssg(
                 f'<span>{esc(cat_info["name"])}</span><span class="popular-count">{int(cat_info["count"])}</span></a></li>'
             )
         city_pills = "".join(
-            f'<a href="/ilanlar/{esc(c["slug"])}/" '
-            f'style="display:inline-flex;align-items:center;gap:4px;padding:4px 9px;border-radius:999px;font-size:0.78rem;font-weight:600;'
-            f'background:var(--surface-soft,rgba(19,59,92,0.06));color:var(--text-primary);text-decoration:none;border:1px solid var(--border-subtle,rgba(19,59,92,0.12));">'
-            f'{esc(c["name"])} <span style="opacity:0.7;">({int(c["count"])})</span></a>'
+            f'<a href="/ilanlar/{esc(c["slug"])}/" class="hub-city-pill">'
+            f'{esc(c["name"])} <span>({int(c["count"])})</span></a>'
             for c in (hub_meta.get("cities") or [])[:10]
         )
         if city_pills:
             hub_items.append(
                 f'<li class="popular-item" style="display:block;padding-top:10px;">'
-                f'<div style="font-size:0.74rem;font-weight:700;color:var(--text-secondary);margin-bottom:6px;text-transform:uppercase;letter-spacing:0.04em;">İllere Göre İlanlar</div>'
+                f'<div class="hub-section-mini-label">İllere Göre İlanlar</div>'
                 f'<div style="display:flex;flex-wrap:wrap;gap:6px;">{city_pills}</div>'
                 f'</li>'
             )
     if not hub_items:
         hub_items.append('<li class="popular-item"><a href="/ilanlar/">İl &amp; Kategori İlan Dizini →</a></li>')
     hub_links_html = "".join(hub_items)
+
+    # Öğrenim düzeyi SEO hub şeridi
+    edu_hub_parts: List[str] = []
+    if hub_meta and hub_meta.get("educations"):
+        for edu_info in (hub_meta.get("educations") or []):
+            edu_hub_parts.append(
+                f'<a href="/mezuniyet/{esc(edu_info["slug"])}/">{esc(edu_info["name"])} ({int(edu_info["count"])})</a>'
+            )
+    edu_hub_parts.append('<a href="/ilanlar/">Tüm İlan Dizini →</a>')
+    edu_hub_links_html = "".join(edu_hub_parts)
 
     footer_cat_items: List[str] = []
     if hub_meta and hub_meta.get("categories"):
@@ -2333,7 +2578,7 @@ def build_homepage_ssg(
 
     html_text = index_path.read_text(encoding="utf-8")
     replacements = {
-        "TICKER_TRACK": "".join(ticker_parts) or '<span class="ticker-item">Resmi Gazete ve Kamu İlanları Güncel Arşivi</span>',
+        "TICKER_TRACK": ("".join(ticker_parts) * 2) if ticker_parts else '<span class="ticker-item">Resmi Gazete ve Kamu İlanları Güncel Arşivi</span>',
         "TODAY_DATE": today_tr,
         "CNT_KPSS_SIZ": _fmt_cnt(cnt_kpss_siz),
         "CNT_ALL_JOBS": _fmt_cnt(cnt_all),
@@ -2350,6 +2595,7 @@ def build_homepage_ssg(
         "EDU_LISE": _fmt_cnt(cnt_lise),
         "EDU_ONLISANS": _fmt_cnt(cnt_onlisans),
         "EDU_LISANS": _fmt_cnt(cnt_lisans),
+        "EDU_HUB_LINKS": edu_hub_links_html,
         "GRID_MEMUR": memur_cards,
         "GRID_BELEDIYE": belediye_cards,
         "GRID_SOZLESMELI": sozlesmeli_cards,
@@ -2378,8 +2624,35 @@ def build_homepage_ssg(
 
 
 # =============================================================================
-# 5. TEMİZ SITEMAP.XML ÜRETİCİ (Query string kopyaları YOK!)
+# 5. TEMİZ SITEMAP.XML, RSS 2.0, GOOGLE NEWS SITEMAP & LLMS.TXT ÜRETİCİLERİ
 # =============================================================================
+TZ_TR = timezone(timedelta(hours=3))
+
+
+def _xml_esc(text: Any) -> str:
+    cleaned = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f]", "", str(text or ""))
+    return html.escape(cleaned, quote=True)
+
+
+def _parse_tr_iso(raw: Any, fallback: datetime) -> datetime:
+    s = str(raw or "").strip()
+    if not s:
+        return fallback
+    try:
+        dt = datetime.fromisoformat(s.replace("Z", "+00:00"))
+        if dt.tzinfo is None:
+            return dt.replace(tzinfo=TZ_TR)
+        return dt.astimezone(TZ_TR)
+    except Exception:
+        m = re.match(r"^(\d{4})-(\d{2})-(\d{2})", s)
+        if m:
+            try:
+                return datetime(int(m.group(1)), int(m.group(2)), int(m.group(3)), 9, 0, tzinfo=TZ_TR)
+            except Exception:
+                return fallback
+        return fallback
+
+
 def write_clean_sitemap(website_dir: Path, all_urls: List[Tuple[str, str, str]]) -> None:
     today = datetime.now().strftime("%Y-%m-%d")
     lines = [
@@ -2404,6 +2677,7 @@ def write_clean_sitemap(website_dir: Path, all_urls: List[Tuple[str, str, str]])
                 or path.startswith("/ilan/")
                 or path.startswith("/ilanlar/")
                 or path.startswith("/kategori/")
+                or path.startswith("/mezuniyet/")
             )
             else "weekly"
         )
@@ -2421,18 +2695,206 @@ def write_clean_sitemap(website_dir: Path, all_urls: List[Tuple[str, str, str]])
     print(f"🗺️  Temiz Sitemap üretildi: {len(seen)} benzersiz statik HTML sayfası (0 query kopyası!)")
 
 
+def write_rss_feed(
+    website_dir: Path,
+    open_jobs: List[Dict[str, Any]],
+    job_slug_map: Dict[int, str],
+    articles: List[Dict[str, Any]],
+) -> None:
+    """Haber ve öne çıkan açık ilanlardan oluşan geçerli RSS 2.0 + MRSS beslemesi üretir."""
+    now_tr = datetime.now(TZ_TR)
+    entries: List[Tuple[datetime, str]] = []
+
+    for a in articles[:20]:
+        slug = str(a.get("slug") or "").strip()
+        headline = str(a.get("headline") or "").strip()
+        if not slug or not headline:
+            continue
+        link = f"{BASE_URL}/haber/{slug}/"
+        pub_dt = _parse_tr_iso(a.get("publish_date"), now_tr)
+        desc = str(a.get("meta_description") or a.get("excerpt") or headline).strip()
+        cat_label = str(a.get("category_label") or "Kamu Haberleri").strip()
+        cover = str(a.get("cover_image") or "/assets/img/og-banner.png").strip()
+        abs_cover = cover if cover.startswith("http") else f"{BASE_URL}{cover if cover.startswith('/') else '/' + cover}"
+        item_xml = (
+            "    <item>\n"
+            f"      <title>{_xml_esc(headline)}</title>\n"
+            f"      <link>{_xml_esc(link)}</link>\n"
+            f'      <guid isPermaLink="true">{_xml_esc(link)}</guid>\n'
+            f"      <pubDate>{format_datetime(pub_dt)}</pubDate>\n"
+            f"      <category>{_xml_esc(cat_label)}</category>\n"
+            f"      <description>{_xml_esc(desc)}</description>\n"
+            f'      <media:content url="{_xml_esc(abs_cover)}" medium="image" width="1200" height="675"/>\n'
+            "    </item>"
+        )
+        entries.append((pub_dt, item_xml))
+
+    jobs_added = 0
+    for j in open_jobs:
+        if jobs_added >= 20:
+            break
+        j_id = j.get("id")
+        if j_id is None or int(j_id) not in job_slug_map:
+            continue
+        detail_path = job_slug_map[int(j_id)]
+        if not detail_path.startswith("/"):
+            detail_path = "/" + detail_path
+        link = f"{BASE_URL}{detail_path}"
+        smart_title, smart_pos, quota_disp = _smart_job_title_and_pos(j)
+        inst = str(j.get("institution") or "Kamu Kurumu").strip()
+        city = str(j.get("city") or "Türkiye Geneli").strip()
+        dates = str(j.get("date_interval") or "Güncel").strip()
+        desc = f"{inst} — {smart_pos} ({quota_disp}). Görev yeri: {city}. Başvuru tarihleri: {dates}."
+        cat_label = str(j.get("category") or "Kamu İlanları").strip()
+        pub_dt = _parse_tr_iso(j.get("created_at"), now_tr)
+        photo = _pick_portal_photo(j)
+        abs_photo = photo if photo.startswith("http") else f"{BASE_URL}{photo if photo.startswith('/') else '/' + photo}"
+        item_xml = (
+            "    <item>\n"
+            f"      <title>{_xml_esc(f'{inst}: {smart_title}')}</title>\n"
+            f"      <link>{_xml_esc(link)}</link>\n"
+            f'      <guid isPermaLink="true">{_xml_esc(link)}</guid>\n'
+            f"      <pubDate>{format_datetime(pub_dt)}</pubDate>\n"
+            f"      <category>{_xml_esc(cat_label)}</category>\n"
+            f"      <description>{_xml_esc(desc)}</description>\n"
+            f'      <media:content url="{_xml_esc(abs_photo)}" medium="image" width="960" height="540"/>\n'
+            "    </item>"
+        )
+        entries.append((pub_dt, item_xml))
+        jobs_added += 1
+
+    entries.sort(key=lambda x: x[0], reverse=True)
+    rss_xml = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">\n'
+        "  <channel>\n"
+        "    <title>Kamu Personel Rehberi — Güncel Kamu İlanları ve Haberler</title>\n"
+        f"    <link>{BASE_URL}/</link>\n"
+        "    <description>Resmî Gazete, Kariyer Kapısı, İŞKUR ve belediyelerden doğrulanmış kamu personeli, memur ve işçi alım ilanları ile mevzuat haberleri.</description>\n"
+        "    <language>tr-TR</language>\n"
+        f"    <lastBuildDate>{format_datetime(now_tr)}</lastBuildDate>\n"
+        f'    <atom:link href="{BASE_URL}/rss.xml" rel="self" type="application/rss+xml"/>\n'
+        + ("\n".join(xml for _, xml in entries) + "\n" if entries else "")
+        + "  </channel>\n"
+        "</rss>\n"
+    )
+    (website_dir / "rss.xml").write_text(rss_xml, encoding="utf-8")
+    print(f"📡 RSS 2.0 beslemesi üretildi: {len(entries)} öğe.")
+
+
+def write_news_sitemap(website_dir: Path, articles: List[Dict[str, Any]]) -> None:
+    """Google News politikası gereği yalnızca son 48 saatte yayımlanan haberleri içeren news-sitemap.xml üretir."""
+    now_tr = datetime.now(TZ_TR)
+    cutoff_tr = now_tr - timedelta(hours=48)
+    upper_tr = now_tr + timedelta(hours=2)
+    url_blocks: List[str] = []
+
+    for a in articles:
+        slug = str(a.get("slug") or "").strip()
+        headline = str(a.get("headline") or "").strip()
+        if not slug or not headline:
+            continue
+        pub_dt = _parse_tr_iso(a.get("publish_date"), datetime(2000, 1, 1, tzinfo=TZ_TR))
+        if not (cutoff_tr <= pub_dt <= upper_tr):
+            continue
+        loc = f"{BASE_URL}/haber/{slug}/"
+        url_blocks.append(
+            "  <url>\n"
+            f"    <loc>{_xml_esc(loc)}</loc>\n"
+            "    <news:news>\n"
+            "      <news:publication>\n"
+            "        <news:name>Kamu Personel Rehberi</news:name>\n"
+            "        <news:language>tr</news:language>\n"
+            "      </news:publication>\n"
+            f"      <news:publication_date>{pub_dt.isoformat(timespec='seconds')}</news:publication_date>\n"
+            f"      <news:title>{_xml_esc(headline)}</news:title>\n"
+            "    </news:news>\n"
+            "  </url>"
+        )
+
+    news_xml = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+        'xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">\n'
+        + ("\n".join(url_blocks) + "\n" if url_blocks else "")
+        + "</urlset>\n"
+    )
+    (website_dir / "news-sitemap.xml").write_text(news_xml, encoding="utf-8")
+    print(f"📰 Google News Sitemap üretildi: {len(url_blocks)} güncel haber (son 48 saat).")
+
+
+def write_llms_txt(
+    website_dir: Path,
+    open_jobs: List[Dict[str, Any]],
+    hub_meta: Optional[Dict[str, Any]],
+) -> None:
+    """Yapay zekâ arama motorları (GEO) için temiz ve özet /llms.txt dosyası üretir."""
+    today_str = datetime.now(TZ_TR).strftime("%Y-%m-%d")
+    lines = [
+        "# Kamu Personel Rehberi",
+        "",
+        "> Türkiye'deki kamu personeli alım ilanları, KPSS puan/maaş hesaplama araçları ve kamu mevzuatı rehberlerini Resmî Gazete, Kariyer Kapısı, İŞKUR ve kurum duyurularından derleyen bağımsız bilgilendirme portalı.",
+        "",
+        f"- Güncelleme Tarihi: {today_str}",
+        f"- Aktif Açık İlan Sayısı: {len(open_jobs)}",
+        f"- Ana Sayfa: {BASE_URL}/",
+        "",
+        "## İnteraktif Araçlar",
+        f"- [2027 Memur Maaş ve Zam Hesaplama Robotu]({BASE_URL}/araclar/memur-maas-hesaplama/): Güncel HMB katsayıları ve enflasyon senaryolarına göre unvan bazlı net maaş tahmini.",
+        f"- [2026 KPSS Puan Hesaplama Robotu]({BASE_URL}/araclar/kpss-puan-hesaplama/): GY/GK netlerinden KPSS P3, P93 ve P94 puan hesaplama.",
+        "",
+        "## İlan Dizinleri ve Hub Sayfaları",
+        f"- [Tüm İl, Kategori ve Mezuniyet İlan Dizini]({BASE_URL}/ilanlar/)",
+    ]
+    if hub_meta:
+        cats = hub_meta.get("categories") or []
+        if cats:
+            lines.append("")
+            lines.append("### Kategorilere Göre İlanlar")
+            for c in cats:
+                lines.append(f"- [{c['name']}]({BASE_URL}/kategori/{c['slug']}/): {int(c['count'])} açık ilan")
+        edus = hub_meta.get("educations") or []
+        if edus:
+            lines.append("")
+            lines.append("### Mezuniyet Düzeyine Göre İlanlar")
+            for e in edus:
+                lines.append(f"- [{e['name']}]({BASE_URL}/mezuniyet/{e['slug']}/): {int(e['count'])} açık ilan")
+        cities = hub_meta.get("cities") or []
+        if cities:
+            lines.append("")
+            lines.append("### Öne Çıkan İllere Göre İlanlar")
+            for ci in cities[:15]:
+                lines.append(f"- [{ci['name']}]({BASE_URL}/ilanlar/{ci['slug']}/): {int(ci['count'])} açık ilan")
+
+    lines.extend([
+        "",
+        "## İçerik ve Beslemeler",
+        f"- [Kamu Başvuru ve Mevzuat Rehberleri]({BASE_URL}/rehber/): {len(GUIDES)} detaylı rehber makale.",
+        f"- [Kamu Haberleri]({BASE_URL}/haberler/): Onaylı resmi duyuru ve mevzuat haberleri.",
+        f"- [RSS 2.0 Beslemesi]({BASE_URL}/rss.xml)",
+        f"- [Ana Site Haritası]({BASE_URL}/sitemap.xml)",
+        f"- [Google News Site Haritası (Son 48 Saat)]({BASE_URL}/news-sitemap.xml)",
+        "",
+        "## Kaynak İlkeleri",
+        "- Başvurular bu site üzerinden alınmaz; her ilan ilgili resmi kurum bağlantısına (.gov.tr, Kariyer Kapısı, İŞKUR) yönlendirilir.",
+        f"- İletişim & Künye: {BASE_URL}/hakkimizda/ ve {BASE_URL}/iletisim/",
+    ])
+    (website_dir / "llms.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print("🤖 llms.txt üretildi.")
+
+
 def sync_website_to_docs(website_dir: Path, docs_dir: Path) -> None:
     """Yeni üretilen tüm SSG klasörlerini ve dosyalarını docs/ içine senkronize eder."""
     dirs_to_sync = [
         "hakkimizda", "iletisim", "gizlilik-politikasi", "cerez-politikasi", "kullanim-kosullari",
-        "sss", "araclar", "rehber", "haberler", "haber", "ilan", "ilanlar", "kategori", "patron", "kariyer-robotu",
+        "sss", "araclar", "rehber", "haberler", "haber", "ilan", "ilanlar", "kategori", "mezuniyet", "patron", "kariyer-robotu",
         "assets/css", "assets/js", "assets/img", "assets/audio", "data",
     ]
     # docs/admin mevcutsa temizle
     if (docs_dir / "admin").exists():
         shutil.rmtree(docs_dir / "admin", ignore_errors=True)
-    # docs/haber, docs/ilan, docs/ilanlar ve docs/kategori içinde website tarafında artık olmayan yetim klasörleri temizle
-    for orphan_dir in ("haber", "ilan", "ilanlar", "kategori"):
+    # docs/haber, docs/ilan, docs/ilanlar, docs/kategori ve docs/mezuniyet içinde website tarafında artık olmayan yetim klasörleri temizle
+    for orphan_dir in ("haber", "ilan", "ilanlar", "kategori", "mezuniyet"):
         w_sub = website_dir / orphan_dir
         d_sub = docs_dir / orphan_dir
         if w_sub.exists() and d_sub.exists():
@@ -2455,7 +2917,7 @@ def sync_website_to_docs(website_dir: Path, docs_dir: Path) -> None:
                 target.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(item, target)
 
-    for fname in ["sitemap.xml", "index.html", "robots.txt", "ads.txt", "sw.js", "site.webmanifest"]:
+    for fname in ["sitemap.xml", "news-sitemap.xml", "rss.xml", "llms.txt", "index.html", "robots.txt", "ads.txt", "sw.js", "site.webmanifest"]:
         src_f = website_dir / fname
         if src_f.exists():
             shutil.copy2(src_f, docs_dir / fname)
@@ -2536,11 +2998,10 @@ def build_all(sync_docs: bool = True, rebuild_covers: bool = False) -> None:
     all_urls.extend(build_static_core_pages(website_dir))
     all_urls.extend(build_guides_pages(website_dir, curator, rebuild_covers=rebuild_covers))
     all_urls.extend(build_news_pages(website_dir, cfg))
-    job_urls, job_slug_map = build_top_job_pages(website_dir, limit=40)
-    all_urls.extend(job_urls)
-
-    # Programmatik İl & Kategori SEO Hub sayfaları (min >= 3 açık ilan)
-    hub_meta: Optional[Dict[str, Any]] = None
+    # Açık ilanları önceden yükle (ilan detay breadcrumb/hub linkleri + SEO hub + RSS + llms.txt için)
+    open_jobs_for_hubs: List[Dict[str, Any]] = []
+    active_city_slugs: Set[str] = set()
+    active_cat_slugs: Set[str] = set()
     jobs_path = website_dir / "data" / "jobs.json"
     if jobs_path.exists():
         jobs_payload = json.loads(jobs_path.read_text(encoding="utf-8"))
@@ -2548,6 +3009,29 @@ def build_all(sync_docs: bool = True, rebuild_covers: bool = False) -> None:
             j for j in jobs_payload.get("jobs", [])
             if not j.get("is_cancellation") and j.get("status") != "SÜRESİ DOLDU"
         ]
+        city_counts: Dict[str, int] = {}
+        for oj in open_jobs_for_hubs:
+            for c_slug in set(extract_job_city_slugs(oj)):
+                if c_slug in TURKEY_PROVINCES:
+                    city_counts[c_slug] = city_counts.get(c_slug, 0) + 1
+        active_city_slugs = {cs for cs, cnt in city_counts.items() if cnt >= 3}
+        active_cat_slugs = {
+            spec["slug"]
+            for spec in CATEGORY_HUB_SPECS
+            if sum(1 for oj in open_jobs_for_hubs if _match_portal_cat(oj, spec["portal_cat"])) >= 3
+        }
+
+    job_urls, job_slug_map = build_top_job_pages(
+        website_dir,
+        limit=40,
+        active_city_slugs=active_city_slugs,
+        active_cat_slugs=active_cat_slugs,
+    )
+    all_urls.extend(job_urls)
+
+    # Programmatik İl, Kategori & Mezuniyet SEO Hub sayfaları (min >= 3 açık ilan)
+    hub_meta: Optional[Dict[str, Any]] = None
+    if open_jobs_for_hubs:
         hub_urls, hub_meta = build_seo_hub_pages(
             website_dir=website_dir,
             open_jobs=open_jobs_for_hubs,
@@ -2556,15 +3040,43 @@ def build_all(sync_docs: bool = True, rebuild_covers: bool = False) -> None:
             render_page_shell=render_page_shell,
             write_html=write_html,
             min_jobs_per_hub=3,
+            match_portal_edu=_match_portal_edu,
         )
         all_urls.extend(hub_urls)
         print(
             f"🏙️  SEO Hub sayfaları üretildi: {len(hub_meta['categories'])} kategori + "
-            f"{len(hub_meta['cities'])} il + /ilanlar/ dizini."
+            f"{len(hub_meta['educations'])} mezuniyet + {len(hub_meta['cities'])} il + /ilanlar/ dizini."
         )
 
     build_homepage_ssg(website_dir, job_slug_map, cfg, hub_meta=hub_meta)
     write_clean_sitemap(website_dir, all_urls)
+
+    # RSS 2.0, Google News Sitemap (son 48 saat) ve GEO llms.txt
+    news_path = website_dir / "data" / "editorial_news.json"
+    hidden_slugs = set(cfg.get("hidden_news_slugs") or [])
+    articles_for_feeds: List[Dict[str, Any]] = []
+    if news_path.exists():
+        ndata = json.loads(news_path.read_text(encoding="utf-8"))
+        articles_for_feeds = [
+            a for a in ndata.get("articles", [])
+            if a.get("slug") not in hidden_slugs
+        ]
+        articles_for_feeds.sort(
+            key=lambda a: _parse_tr_iso(a.get("publish_date"), datetime(2000, 1, 1, tzinfo=TZ_TR)),
+            reverse=True,
+        )
+    jobs_for_rss = sorted(
+        open_jobs_for_hubs,
+        key=lambda j: (
+            _parse_tr_iso(j.get("created_at"), datetime(2000, 1, 1, tzinfo=TZ_TR)),
+            int(j.get("sort_key") or 0),
+        ),
+        reverse=True,
+    )
+    write_rss_feed(website_dir, jobs_for_rss, job_slug_map, articles_for_feeds)
+    write_news_sitemap(website_dir, articles_for_feeds)
+    write_llms_txt(website_dir, open_jobs_for_hubs, hub_meta)
+
     if sync_docs:
         sync_website_to_docs(website_dir, docs_dir)
     print(f"✅ SSG Build Tamamlandı! Toplam {len(all_urls) + 1} benzersiz statik sayfa yayına hazır.")

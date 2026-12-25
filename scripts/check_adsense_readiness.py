@@ -213,20 +213,23 @@ def run_checks() -> int:
             errors.append("2027 Memur Maaş Hesaplama sayfasında FAQPage veya WebApplication JSON-LD eksik.")
         print(f"[4b] 2027 Maaş Hesaplama Robotu: {swc}w, WebApp={'WebApplication' in sraw}, FAQPage={'FAQPage' in sraw}")
 
-    # 4c. İl & Kategori SEO Hub Sayfaları (/ilanlar/, /ilanlar/<il>/, /kategori/<slug>/)
+    # 4c. İl, Kategori & Mezuniyet SEO Hub Sayfaları (/ilanlar/, /ilanlar/<il>/, /kategori/<slug>/, /mezuniyet/<slug>/)
     hub_dir_path = DOCS_DIR / "ilanlar" / "index.html"
     city_hub_files = sorted((DOCS_DIR / "ilanlar").glob("*/index.html")) if (DOCS_DIR / "ilanlar").exists() else []
     cat_hub_files = sorted((DOCS_DIR / "kategori").glob("*/index.html")) if (DOCS_DIR / "kategori").exists() else []
+    edu_hub_files = sorted((DOCS_DIR / "mezuniyet").glob("*/index.html")) if (DOCS_DIR / "mezuniyet").exists() else []
     if not hub_dir_path.exists():
         errors.append("docs/ilanlar/index.html bulunamadı.")
     if not city_hub_files:
         errors.append("Hiç /ilanlar/<il>/ hub sayfası üretilmedi.")
     if not cat_hub_files:
         errors.append("Hiç /kategori/<slug>/ hub sayfası üretilmedi.")
+    if not edu_hub_files:
+        errors.append("Hiç /mezuniyet/<slug>/ hub sayfası üretilmedi.")
     short_hubs: List[str] = []
     missing_hub_ld: List[str] = []
     hub_wcs: List[int] = []
-    for hf in ([hub_dir_path] if hub_dir_path.exists() else []) + city_hub_files + cat_hub_files:
+    for hf in ([hub_dir_path] if hub_dir_path.exists() else []) + city_hub_files + cat_hub_files + edu_hub_files:
         raw = hf.read_text(encoding="utf-8")
         wc = word_count_main(raw)
         hub_wcs.append(wc)
@@ -240,7 +243,7 @@ def run_checks() -> int:
     if missing_hub_ld:
         errors.append(f"CollectionPage/FAQPage JSON-LD eksik hub sayfa(ları): {missing_hub_ld[:6]}")
     print(
-        f"[4c] SEO Hub Sayfaları: 1 dizin + {len(city_hub_files)} il + {len(cat_hub_files)} kategori "
+        f"[4c] SEO Hub Sayfaları: 1 dizin + {len(city_hub_files)} il + {len(cat_hub_files)} kategori + {len(edu_hub_files)} mezuniyet "
         f"(min={min(hub_wcs) if hub_wcs else 0}w, ort={statistics.mean(hub_wcs) if hub_wcs else 0:.0f}w)"
     )
 
@@ -272,7 +275,7 @@ def run_checks() -> int:
 
     robots_path = DOCS_DIR / "robots.txt"
     robots_txt = robots_path.read_text(encoding="utf-8") if robots_path.exists() else ""
-    for req_r in ("Disallow: /admin/", "Disallow: /patron/", "Mediapartners-Google"):
+    for req_r in ("Disallow: /admin/", "Disallow: /patron/", "Mediapartners-Google", "news-sitemap.xml"):
         if req_r not in robots_txt:
             errors.append(f"docs/robots.txt içinde '{req_r}' eksik.")
 
@@ -310,9 +313,14 @@ def run_checks() -> int:
 
     # Kırık iç link kontrolü ve sitemap bütünlüğü (<script> içindeki JS şablonları hariç)
     broken_links: List[str] = []
+    empty_tg_btns: List[str] = []
     all_html_files = list(DOCS_DIR.rglob("*.html"))
     for hf in all_html_files:
         raw = hf.read_text(encoding="utf-8", errors="ignore")
+        if not hf.name.startswith("google"):
+            for m_tg in re.finditer(r'<a\b[^>]*class="[^"]*header-tg-btn[^"]*"[^>]*>(.*?)</a>', raw, flags=re.S | re.I):
+                if "<svg" not in m_tg.group(1).lower():
+                    empty_tg_btns.append(str(hf.relative_to(DOCS_DIR)))
         html_no_script = re.sub(r"<script\b[^>]*>.*?</script>", " ", raw, flags=re.S | re.I)
         for href in re.findall(r'href="(/[^"#?]*)"', html_no_script):
             if href.startswith("//"):
@@ -330,6 +338,8 @@ def run_checks() -> int:
                 broken_links.append(f"{hf.relative_to(DOCS_DIR)} -> {href}")
     if broken_links:
         errors.append(f"Kırık iç linkler ({len(broken_links)} adet): {broken_links[:8]}")
+    if empty_tg_btns:
+        errors.append(f"İkonu eksik (.header-tg-btn içinde <svg> yok) sayfalar ({len(empty_tg_btns)}): {empty_tg_btns[:6]}")
 
     # Sitemap kontrolü
     sm_path = DOCS_DIR / "sitemap.xml"
@@ -348,20 +358,65 @@ def run_checks() -> int:
             if not check_f.exists():
                 errors.append(f"Sitemap URL diskte yok: {loc}")
 
+    # 6b. RSS 2.0, Google News Sitemap, llms.txt, directApply: true kontrolü
+    rss_path = DOCS_DIR / "rss.xml"
+    rss_items = 0
+    if not rss_path.exists():
+        errors.append("docs/rss.xml bulunamadı.")
+    else:
+        try:
+            rss_root = ET.fromstring(rss_path.read_text(encoding="utf-8"))
+            rss_items = len(rss_root.findall("./channel/item"))
+            if rss_items < 1:
+                errors.append("docs/rss.xml içinde hiç <item> yok.")
+        except ET.ParseError as exc:
+            errors.append(f"docs/rss.xml XML parse hatası: {exc}")
+
+    news_sm_path = DOCS_DIR / "news-sitemap.xml"
+    news_sm_count = 0
+    if not news_sm_path.exists():
+        errors.append("docs/news-sitemap.xml bulunamadı.")
+    else:
+        try:
+            nsm_root = ET.fromstring(news_sm_path.read_text(encoding="utf-8"))
+            if not nsm_root.tag.endswith("urlset"):
+                errors.append("docs/news-sitemap.xml kök etiketi <urlset> değil.")
+            news_sm_count = len(nsm_root.findall("{http://www.sitemaps.org/schemas/sitemap/0.9}url"))
+        except ET.ParseError as exc:
+            errors.append(f"docs/news-sitemap.xml XML parse hatası: {exc}")
+
+    llms_path = DOCS_DIR / "llms.txt"
+    llms_len = 0
+    if not llms_path.exists():
+        errors.append("docs/llms.txt bulunamadı.")
+    else:
+        llms_len = len(llms_path.read_text(encoding="utf-8").strip())
+        if llms_len < 200:
+            errors.append(f"docs/llms.txt çok kısa ({llms_len} karakter, beklenen >= 200).")
+
+    direct_apply_true_pages = [
+        f.parent.name for f in ilan_files
+        if re.search(r'"directApply"\s*:\s*true', f.read_text(encoding="utf-8"), flags=re.I)
+    ]
+    if direct_apply_true_pages:
+        errors.append(f"Dış başvuru ilanlarında directApply:true bulundu: {direct_apply_true_pages[:5]}")
+
     # website/ <-> docs/ eşlik kontrolü
     for check_rel in [
-        "index.html", "robots.txt", "ads.txt", "sitemap.xml",
-        "assets/js/portal.js", "cerez-politikasi/index.html",
-        "gizlilik-politikasi/index.html", "kariyer-robotu/index.html",
-        "araclar/memur-maas-hesaplama/index.html", "ilanlar/index.html",
-        "data/jobs.json", "data/editorial_news.json",
+        "index.html", "robots.txt", "ads.txt", "sitemap.xml", "news-sitemap.xml",
+        "rss.xml", "llms.txt", "sw.js", "site.webmanifest",
+        "assets/js/portal.js", "assets/css/portal.css", "assets/css/editorial.css",
+        "cerez-politikasi/index.html", "gizlilik-politikasi/index.html",
+        "kariyer-robotu/index.html", "araclar/memur-maas-hesaplama/index.html",
+        "ilanlar/index.html", "data/jobs.json", "data/editorial_news.json",
     ]:
         w_f = WEBSITE_DIR / check_rel
         d_f = DOCS_DIR / check_rel
         if not w_f.exists() or not d_f.exists() or w_f.read_bytes() != d_f.read_bytes():
             errors.append(f"website/ <-> docs/ eşitsizliği: {check_rel}")
 
-    print(f"[6] Hijyen & Bütünlük: kırık link={len(broken_links)}, HTML dosyası={len(all_html_files)}")
+    print(f"[6] Hijyen & Bütünlük: kırık link={len(broken_links)}, ikonsuz TG={len(empty_tg_btns)}, HTML dosyası={len(all_html_files)}")
+    print(f"[6b] Besleme & GEO: RSS={rss_items} öğe, NewsSitemap={news_sm_count} haber, llms.txt={llms_len} kar, directApply:true={len(direct_apply_true_pages)}")
     if warnings:
         print("\nUYARILAR:")
         for w in warnings:

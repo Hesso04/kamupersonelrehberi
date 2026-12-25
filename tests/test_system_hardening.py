@@ -122,7 +122,7 @@ class TestPortalTelemetryAndParity(unittest.TestCase):
         w_html = ROOT_DIR / "website" / "index.html"
         d_html = ROOT_DIR / "docs" / "index.html"
         self.assertEqual(w_html.read_bytes(), d_html.read_bytes(), "website/docs index.html mismatch")
-        self.assertIn("/assets/js/portal.js?v=8.9.0", w_html.read_text(encoding="utf-8"))
+        self.assertIn("/assets/js/portal.js?v=9.0.0", w_html.read_text(encoding="utf-8"))
 
 
 class TestWorkflowHardening(unittest.TestCase):
