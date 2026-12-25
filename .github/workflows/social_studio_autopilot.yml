@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
     inputs:
       action:
-        description: 'Çalışma Modu (prepare / publish / comments / render_samples / digest / bot_poll / setup_commands)'
+        description: 'Çalışma Modu (prepare / publish / comments / render_samples / digest / bot_poll / setup_commands / test_youtube)'
         required: true
         default: 'prepare'
         type: choice
@@ -23,6 +23,7 @@ on:
           - digest
           - bot_poll
           - setup_commands
+          - test_youtube
       source_type:
         description: 'İçerik Türü (auto / job / news / raw_news)'
         required: false
@@ -75,7 +76,7 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
-          if [ "$ACTION_INPUT" != "comments" ] && [ "$ACTION_INPUT" != "digest" ] && [ "$ACTION_INPUT" != "setup_commands" ]; then
+          if [ "$ACTION_INPUT" != "comments" ] && [ "$ACTION_INPUT" != "digest" ] && [ "$ACTION_INPUT" != "setup_commands" ] && [ "$ACTION_INPUT" != "test_youtube" ]; then
             sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
             pip install playwright
             python -m playwright install --with-deps chromium
@@ -95,6 +96,10 @@ jobs:
           FACEBOOK_PAGE_ID: ${{ secrets.FACEBOOK_PAGE_ID }}
           THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
           THREADS_ACCOUNT_ID: ${{ secrets.THREADS_ACCOUNT_ID }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          YOUTUBE_PRIVACY_STATUS: ${{ secrets.YOUTUBE_PRIVACY_STATUS }}
           EVENT_SCHEDULE: ${{ github.event.schedule }}
           ACTION_INPUT: ${{ github.event.inputs.action || '' }}
           SOURCE_TYPE_INPUT: ${{ github.event.inputs.source_type || 'auto' }}
@@ -134,6 +139,8 @@ jobs:
             python modules/telegram_patron_bot.py --mode poll
           elif [ "$MODE" = "setup_commands" ]; then
             python modules/telegram_patron_bot.py --mode setup-commands
+          elif [ "$MODE" = "test_youtube" ]; then
+            python modules/social_studio_agent.py --mode test-youtube
           elif [ "$MODE" = "prepare" ]; then
             python modules/telegram_patron_bot.py --mode poll || true
             python modules/social_studio_agent.py --mode prepare --source-type "$SOURCE_TYPE_INPUT" --source-id "$SOURCE_ID_INPUT" $FORCE_FLAG

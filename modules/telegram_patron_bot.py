@@ -210,6 +210,7 @@ def send_post_publish_story_kit(
     label_map = [
         ("instagram", "IG"),
         ("instagram_reels", "REELS"),
+        ("youtube_shorts", "YT"),
         ("facebook", "FB"),
         ("threads", "TH"),
         ("telegram", "TG"),
@@ -237,6 +238,10 @@ def send_post_publish_story_kit(
             {"text": "🎛️ Patron Paneli", "url": f"{PATRON_BASE_URL}?tab=social"},
         ]
     ]
+    yt_res = channel_results.get("youtube_shorts") or {}
+    yt_url = str(yt_res.get("url") or "").strip()
+    if yt_res.get("ok") and yt_url:
+        buttons.append([{"text": "▶️ YouTube Shorts", "url": yt_url}])
     return _tg_send(admin_chat, msg, buttons=buttons, disable_preview=True)
 
 

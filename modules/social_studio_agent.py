@@ -101,6 +101,7 @@ def _get_social_config() -> Dict[str, Any]:
         "instagram_first_comment": True,
         "instagram_dm_cta": False,
         "instagram_reels_publish": False,
+        "youtube_shorts_publish": False,
         "reels_duration_seconds": 12,
         "reels_style": "auto",
         "reels_subtitles": True,
@@ -823,13 +824,14 @@ def publish_due_posts(queue_id: Optional[int] = None, force: bool = False) -> bo
     want_ig_comment = cfg.get("instagram_first_comment", True) is not False
     want_ig_dm_cta = bool(cfg.get("instagram_dm_cta", False))
     want_reels = bool(cfg.get("instagram_reels_publish", False))
+    want_yt_shorts = bool(cfg.get("youtube_shorts_publish", False))
     reels_dur = max(10, min(15, int(cfg.get("reels_duration_seconds") or 12)))
     want_fb = bool(cfg.get("facebook_publish", False))
     want_threads = bool(cfg.get("threads_publish", False))
     want_tg = cfg.get("telegram_channel_publish", True) is not False
 
-    if not (want_ig or want_reels or want_fb or want_threads or want_tg):
-        msg = "Hiçbir yayın kanalı (Instagram / Reels / Facebook / Threads / Telegram) aktif değil."
+    if not (want_ig or want_reels or want_yt_shorts or want_fb or want_threads or want_tg):
+        msg = "Hiçbir yayın kanalı (Instagram / Reels / YouTube Shorts / Facebook / Threads / Telegram) aktif değil."
         print(f"⚠️ #{qid}: {msg}")
         return False
 
@@ -927,194 +929,267 @@ def publish_due_posts(queue_id: Optional[int] = None, force: bool = False) -> bo
                 channel_results["instagram"] = {"ok": False, "error": err}
                 errors.append(err)
 
-    # --- KANAL 1B: INSTAGRAM REELS (EKSTRA 10-15 SN MÜZİK KÜTÜPHANELİ + DOĞAL TÜRKÇE SESLİ VİDEO) ---
-    if want_reels:
-        ig_token = (os.getenv("INSTAGRAM_ACCESS_TOKEN") or get_system_setting("INSTAGRAM_ACCESS_TOKEN") or "").strip()
-        ig_acc = (os.getenv("INSTAGRAM_ACCOUNT_ID") or get_system_setting("INSTAGRAM_ACCOUNT_ID") or "").strip()
-        if not ig_token or not ig_acc:
-            err = "REELS token/ID eksik"
-            channel_results["instagram_reels"] = {"ok": False, "error": err}
-            errors.append(err)
-        else:
-            tmp_mp4 = ROOT_DIR / "website" / "assets" / "img" / "social_queue" / f"_tmp_reels_q{qid}.mp4"
-            supa_obj_name: Optional[str] = None
-            try:
-                from graphics.html_studio.reels_studio import (
-                    build_reels_voiceover_script,
-                    render_reels_video,
-                )
-                from graphics.html_studio.renderer import resolve_job_start_state
-                from publishers.meta_helper import MetaHelper
-
-                rp = raw_payload if isinstance(raw_payload, dict) else {}
-                eff_dur = max(10, min(15, int(rp.get("reels_duration_seconds") or reels_dur or 12)))
-                eff_music_id = str(rp.get("reels_music_id") or cfg.get("reels_music_id") or "auto").strip()
-                eff_music_vol = float(
-                    rp.get("reels_music_volume")
-                    if rp.get("reels_music_volume") is not None
-                    else cfg.get("reels_music_volume", 0.16)
-                )
-                eff_voice_on = (
-                    bool(rp.get("reels_voice_enabled"))
-                    if rp.get("reels_voice_enabled") is not None
-                    else bool(cfg.get("reels_voice_enabled", True))
-                )
-                eff_voice_id = str(rp.get("reels_voice_id") or cfg.get("reels_voice_id") or "tr-TR-EmelNeural").strip()
-                eff_voice_custom = str(rp.get("reels_voice_text") or "").strip()
-                eff_reels_style = str(rp.get("reels_style") or cfg.get("reels_style") or "auto").strip()
-                eff_subtitles = (
-                    bool(rp.get("reels_subtitles"))
-                    if rp.get("reels_subtitles") is not None
-                    else bool(cfg.get("reels_subtitles", True))
-                )
-
-                is_news_item = stype in ("news", "raw_news")
-                is_upcoming_item = bool(rp.get("is_upcoming"))
-                start_short_tr = str(rp.get("start_date_str") or "").strip()
-                kpss_free_item = False
-
-                if not is_news_item and stype == "job" and sid:
-                    try:
-                        jobs_all = json.loads((ROOT_DIR / "website" / "data" / "jobs.json").read_text(encoding="utf-8")).get("jobs", [])
-                        j_match = next((j for j in jobs_all if str(j.get("id")) == sid), None)
-                        if j_match:
-                            st_info = resolve_job_start_state(j_match)
-                            is_upcoming_item = st_info["is_upcoming"]
-                            start_short_tr = st_info["start_short_tr"] or start_short_tr
-                            kpss_free_item = bool(j_match.get("inferred_is_kpss_free"))
-                    except Exception:
-                        pass
-
-                vo_script = build_reels_voiceover_script(
-                    title=str(rp.get("headline") or row_dict.get("title") or ""),
-                    subtitle=str(rp.get("line2") or rp.get("subheadline") or row_dict.get("subtitle") or ""),
-                    is_news=is_news_item,
-                    is_upcoming=is_upcoming_item,
-                    start_short_tr=start_short_tr,
-                    kpss_free=kpss_free_item,
-                    custom_text=eff_voice_custom,
-                    raw_title=str(rp.get("raw_institution") or rp.get("raw_headline") or rp.get("headline") or row_dict.get("title") or ""),
-                    raw_subtitle=str(rp.get("raw_position") or rp.get("line2") or rp.get("subheadline") or row_dict.get("subtitle") or ""),
-                )
-
-                render_info = render_reels_video(
-                    cover_image_path=local_img,
-                    output_mp4_path=tmp_mp4,
-                    duration_sec=eff_dur,
-                    is_news=is_news_item,
-                    music_id=eff_music_id,
-                    music_volume=eff_music_vol,
-                    custom_music_url=str(rp.get("reels_music_url") or ""),
-                    custom_music_data_uri=str(rp.get("reels_music_data_uri") or ""),
-                    voiceover_enabled=eff_voice_on,
-                    voiceover_text=vo_script,
-                    voiceover_voice=eff_voice_id,
-                    payload=rp,
-                    reels_style=eff_reels_style,
-                    show_subtitles=eff_subtitles,
-                )
-                actual_dur = int(render_info.get("duration_sec") or eff_dur)
-                reels_caption = caption_raw if want_ig_dm_cta else clean_caption
-
-                # Katman 1 (Birincil — 0 dış host): Meta Native Resumable Upload (rupload.facebook.com)
-                rcid, upload_host = MetaHelper.create_and_upload_ig_reels_resumable(
-                    ig_account_id=ig_acc,
-                    ig_token=ig_token,
-                    video_path=tmp_mp4,
-                    caption=reels_caption,
-                    share_to_feed=True,
-                )
-
-                # Katman 2 (Yedek): Kendi Supabase Storage -> Çoklu CDN üzerinden video_url
-                if not rcid:
-                    print(f"ℹ️ #{qid} Meta Native Resumable yedeğe düşüyor ({upload_host})")
-                    reels_cdn_url, reels_host, supa_obj_name = MetaHelper.upload_via_supabase_storage(tmp_mp4)
-                    if not reels_cdn_url:
-                        reels_cdn_url, reels_host = MetaHelper.upload_media_multi_host(tmp_mp4)
-                    if not reels_cdn_url:
-                        raise RuntimeError(f"Reels video yüklenemedi (rupload: {upload_host} | cdn: {reels_host})")
-                    upload_host = reels_host
-                    r_rc = requests.post(
-                        f"https://graph.facebook.com/v19.0/{ig_acc}/media",
-                        data={
-                            "media_type": "REELS",
-                            "video_url": reels_cdn_url,
-                            "caption": reels_caption,
-                            "share_to_feed": "true",
-                            "access_token": ig_token,
-                        },
-                        timeout=45,
-                    )
-                    if r_rc.status_code not in (200, 201):
-                        raise RuntimeError(f"Container HTTP {r_rc.status_code}: {r_rc.text[:140]}")
-                    rcid = r_rc.json().get("id")
-                    if not rcid:
-                        raise RuntimeError(f"Reels creation_id alınamadı: {r_rc.text[:120]}")
-
-                print(
-                    f"🎬 #{qid} Reels MP4 ({actual_dur}s, müzik={render_info.get('music_track')}, "
-                    f"spiker={'✓ ' + str(render_info.get('voiceover_voice')) if render_info.get('voiceover_used') else 'kapalı'}) "
-                    f"yüklendi ({upload_host})"
-                )
-
-                ok_rw, rw_msg = _wait_ig_container(rcid, ig_token, max_attempts=35)
-                if not ok_rw:
-                    raise RuntimeError(rw_msg)
-
-                r_rp = requests.post(
-                    f"https://graph.facebook.com/v19.0/{ig_acc}/media_publish",
-                    data={"creation_id": rcid, "access_token": ig_token},
-                    timeout=30,
-                )
-                if r_rp.status_code not in (200, 201):
-                    raise RuntimeError(f"Publish HTTP {r_rp.status_code}: {r_rp.text[:140]}")
-
-                reels_post_id = str(r_rp.json().get("id") or "")
-                r_cmt_ok = False
-                if want_ig_comment and reels_post_id:
-                    try:
-                        r_first_cmt = (
-                            f"📌 {row_dict['title']} — Resmi Kılavuz ve Başvuru Bağlantısı:\n"
-                            f"👉 {portal_link}"
-                        )
-                        if want_ig_dm_cta:
-                            r_first_cmt += "\n\n💬 Yoruma KILAVUZ veya LİNK yazarak da bağlantıyı anında alabilirsiniz."
-                        rcm2 = requests.post(
-                            f"https://graph.facebook.com/v19.0/{reels_post_id}/comments",
-                            data={"message": r_first_cmt, "access_token": ig_token},
-                            timeout=15,
-                        )
-                        r_cmt_ok = rcm2.status_code in (200, 201)
-                    except Exception:
-                        pass
-                channel_results["instagram_reels"] = {
-                    "ok": True,
-                    "id": reels_post_id,
-                    "duration": actual_dur,
-                    "upload_host": upload_host,
-                    "music_track": render_info.get("music_track"),
-                    "voiceover_used": bool(render_info.get("voiceover_used")),
-                    "voiceover_voice": render_info.get("voiceover_voice") or "",
-                    "comment_ok": r_cmt_ok,
-                }
-                if not ig_post_id:
-                    ig_post_id = reels_post_id
-                print(f"🎬 #{qid} Instagram Reels ({actual_dur}s) yayınlandı (ID: {reels_post_id})")
-            except Exception as re_err:
-                err = f"REELS: {str(re_err)[:140]}"
+    # --- ORTAK 9:16 DİKEY VİDEO ÜRETİMİ (INSTAGRAM REELS + YOUTUBE SHORTS) ---
+    if want_reels or want_yt_shorts:
+        ig_token = (os.getenv("INSTAGRAM_ACCESS_TOKEN") or get_system_setting("INSTAGRAM_ACCESS_TOKEN") or "").strip() if want_reels else ""
+        ig_acc = (os.getenv("INSTAGRAM_ACCOUNT_ID") or get_system_setting("INSTAGRAM_ACCOUNT_ID") or "").strip() if want_reels else ""
+        ig_reels_ready = False
+        if want_reels:
+            if not ig_token or not ig_acc:
+                err = "REELS token/ID eksik"
                 channel_results["instagram_reels"] = {"ok": False, "error": err}
                 errors.append(err)
+            else:
+                ig_reels_ready = True
+
+        yt_pub = None
+        yt_shorts_ready = False
+        if want_yt_shorts:
+            from publishers.youtube import YouTubeShortsPublisher
+            yt_pub = YouTubeShortsPublisher()
+            if not yt_pub.has_credentials():
+                err = "YT OAuth bilgileri eksik (YOUTUBE_CLIENT_ID / YOUTUBE_CLIENT_SECRET / YOUTUBE_REFRESH_TOKEN)"
+                channel_results["youtube_shorts"] = {"ok": False, "error": err}
+                errors.append(err)
+            else:
+                yt_shorts_ready = True
+
+        if ig_reels_ready or yt_shorts_ready:
+            tmp_mp4 = ROOT_DIR / "website" / "assets" / "img" / "social_queue" / f"_tmp_reels_q{qid}.mp4"
+            rp = raw_payload if isinstance(raw_payload, dict) else {}
+            is_news_item = stype in ("news", "raw_news")
+            render_info: Dict[str, Any] = {}
+            actual_dur = reels_dur
+            render_ok = False
+            try:
+                try:
+                    from graphics.html_studio.reels_studio import (
+                        build_reels_voiceover_script,
+                        render_reels_video,
+                    )
+                    from graphics.html_studio.renderer import resolve_job_start_state
+
+                    eff_dur = max(10, min(15, int(rp.get("reels_duration_seconds") or reels_dur or 12)))
+                    eff_music_id = str(rp.get("reels_music_id") or cfg.get("reels_music_id") or "auto").strip()
+                    eff_music_vol = float(
+                        rp.get("reels_music_volume")
+                        if rp.get("reels_music_volume") is not None
+                        else cfg.get("reels_music_volume", 0.16)
+                    )
+                    eff_voice_on = (
+                        bool(rp.get("reels_voice_enabled"))
+                        if rp.get("reels_voice_enabled") is not None
+                        else bool(cfg.get("reels_voice_enabled", True))
+                    )
+                    eff_voice_id = str(rp.get("reels_voice_id") or cfg.get("reels_voice_id") or "tr-TR-EmelNeural").strip()
+                    eff_voice_custom = str(rp.get("reels_voice_text") or "").strip()
+                    eff_reels_style = str(rp.get("reels_style") or cfg.get("reels_style") or "auto").strip()
+                    eff_subtitles = (
+                        bool(rp.get("reels_subtitles"))
+                        if rp.get("reels_subtitles") is not None
+                        else bool(cfg.get("reels_subtitles", True))
+                    )
+
+                    is_upcoming_item = bool(rp.get("is_upcoming"))
+                    start_short_tr = str(rp.get("start_date_str") or "").strip()
+                    kpss_free_item = False
+
+                    if not is_news_item and stype == "job" and sid:
+                        try:
+                            jobs_all = json.loads((ROOT_DIR / "website" / "data" / "jobs.json").read_text(encoding="utf-8")).get("jobs", [])
+                            j_match = next((j for j in jobs_all if str(j.get("id")) == sid), None)
+                            if j_match:
+                                st_info = resolve_job_start_state(j_match)
+                                is_upcoming_item = st_info["is_upcoming"]
+                                start_short_tr = st_info["start_short_tr"] or start_short_tr
+                                kpss_free_item = bool(j_match.get("inferred_is_kpss_free"))
+                        except Exception:
+                            pass
+
+                    vo_script = build_reels_voiceover_script(
+                        title=str(rp.get("headline") or row_dict.get("title") or ""),
+                        subtitle=str(rp.get("line2") or rp.get("subheadline") or row_dict.get("subtitle") or ""),
+                        is_news=is_news_item,
+                        is_upcoming=is_upcoming_item,
+                        start_short_tr=start_short_tr,
+                        kpss_free=kpss_free_item,
+                        custom_text=eff_voice_custom,
+                        raw_title=str(rp.get("raw_institution") or rp.get("raw_headline") or rp.get("headline") or row_dict.get("title") or ""),
+                        raw_subtitle=str(rp.get("raw_position") or rp.get("line2") or rp.get("subheadline") or row_dict.get("subtitle") or ""),
+                    )
+
+                    render_info = render_reels_video(
+                        cover_image_path=local_img,
+                        output_mp4_path=tmp_mp4,
+                        duration_sec=eff_dur,
+                        is_news=is_news_item,
+                        music_id=eff_music_id,
+                        music_volume=eff_music_vol,
+                        custom_music_url=str(rp.get("reels_music_url") or ""),
+                        custom_music_data_uri=str(rp.get("reels_music_data_uri") or ""),
+                        voiceover_enabled=eff_voice_on,
+                        voiceover_text=vo_script,
+                        voiceover_voice=eff_voice_id,
+                        payload=rp,
+                        reels_style=eff_reels_style,
+                        show_subtitles=eff_subtitles,
+                    )
+                    actual_dur = int(render_info.get("duration_sec") or eff_dur)
+                    render_ok = True
+                except Exception as render_err:
+                    err_txt = str(render_err)[:140]
+                    if ig_reels_ready:
+                        re_msg = f"REELS: {err_txt}"
+                        channel_results["instagram_reels"] = {"ok": False, "error": re_msg}
+                        errors.append(re_msg)
+                    if yt_shorts_ready:
+                        yt_msg = f"YT: {err_txt}"
+                        channel_results["youtube_shorts"] = {"ok": False, "error": yt_msg}
+                        errors.append(yt_msg)
+
+                # --- KANAL 1B: INSTAGRAM REELS ---
+                if render_ok and ig_reels_ready:
+                    from publishers.meta_helper import MetaHelper
+                    supa_obj_name: Optional[str] = None
+                    try:
+                        reels_caption = caption_raw if want_ig_dm_cta else clean_caption
+
+                        # Katman 1 (Birincil — 0 dış host): Meta Native Resumable Upload (rupload.facebook.com)
+                        rcid, upload_host = MetaHelper.create_and_upload_ig_reels_resumable(
+                            ig_account_id=ig_acc,
+                            ig_token=ig_token,
+                            video_path=tmp_mp4,
+                            caption=reels_caption,
+                            share_to_feed=True,
+                        )
+
+                        # Katman 2 (Yedek): Kendi Supabase Storage -> Çoklu CDN üzerinden video_url
+                        if not rcid:
+                            print(f"ℹ️ #{qid} Meta Native Resumable yedeğe düşüyor ({upload_host})")
+                            reels_cdn_url, reels_host, supa_obj_name = MetaHelper.upload_via_supabase_storage(tmp_mp4)
+                            if not reels_cdn_url:
+                                reels_cdn_url, reels_host = MetaHelper.upload_media_multi_host(tmp_mp4)
+                            if not reels_cdn_url:
+                                raise RuntimeError(f"Reels video yüklenemedi (rupload: {upload_host} | cdn: {reels_host})")
+                            upload_host = reels_host
+                            r_rc = requests.post(
+                                f"https://graph.facebook.com/v19.0/{ig_acc}/media",
+                                data={
+                                    "media_type": "REELS",
+                                    "video_url": reels_cdn_url,
+                                    "caption": reels_caption,
+                                    "share_to_feed": "true",
+                                    "access_token": ig_token,
+                                },
+                                timeout=45,
+                            )
+                            if r_rc.status_code not in (200, 201):
+                                raise RuntimeError(f"Container HTTP {r_rc.status_code}: {r_rc.text[:140]}")
+                            rcid = r_rc.json().get("id")
+                            if not rcid:
+                                raise RuntimeError(f"Reels creation_id alınamadı: {r_rc.text[:120]}")
+
+                        print(
+                            f"🎬 #{qid} Reels MP4 ({actual_dur}s, müzik={render_info.get('music_track')}, "
+                            f"spiker={'✓ ' + str(render_info.get('voiceover_voice')) if render_info.get('voiceover_used') else 'kapalı'}) "
+                            f"yüklendi ({upload_host})"
+                        )
+
+                        ok_rw, rw_msg = _wait_ig_container(rcid, ig_token, max_attempts=35)
+                        if not ok_rw:
+                            raise RuntimeError(rw_msg)
+
+                        r_rp = requests.post(
+                            f"https://graph.facebook.com/v19.0/{ig_acc}/media_publish",
+                            data={"creation_id": rcid, "access_token": ig_token},
+                            timeout=30,
+                        )
+                        if r_rp.status_code not in (200, 201):
+                            raise RuntimeError(f"Publish HTTP {r_rp.status_code}: {r_rp.text[:140]}")
+
+                        reels_post_id = str(r_rp.json().get("id") or "")
+                        r_cmt_ok = False
+                        if want_ig_comment and reels_post_id:
+                            try:
+                                r_first_cmt = (
+                                    f"📌 {row_dict['title']} — Resmi Kılavuz ve Başvuru Bağlantısı:\n"
+                                    f"👉 {portal_link}"
+                                )
+                                if want_ig_dm_cta:
+                                    r_first_cmt += "\n\n💬 Yoruma KILAVUZ veya LİNK yazarak da bağlantıyı anında alabilirsiniz."
+                                rcm2 = requests.post(
+                                    f"https://graph.facebook.com/v19.0/{reels_post_id}/comments",
+                                    data={"message": r_first_cmt, "access_token": ig_token},
+                                    timeout=15,
+                                )
+                                r_cmt_ok = rcm2.status_code in (200, 201)
+                            except Exception:
+                                pass
+                        channel_results["instagram_reels"] = {
+                            "ok": True,
+                            "id": reels_post_id,
+                            "duration": actual_dur,
+                            "upload_host": upload_host,
+                            "music_track": render_info.get("music_track"),
+                            "voiceover_used": bool(render_info.get("voiceover_used")),
+                            "voiceover_voice": render_info.get("voiceover_voice") or "",
+                            "comment_ok": r_cmt_ok,
+                        }
+                        if not ig_post_id:
+                            ig_post_id = reels_post_id
+                        print(f"🎬 #{qid} Instagram Reels ({actual_dur}s) yayınlandı (ID: {reels_post_id})")
+                    except Exception as re_err:
+                        err = f"REELS: {str(re_err)[:140]}"
+                        channel_results["instagram_reels"] = {"ok": False, "error": err}
+                        errors.append(err)
+                    finally:
+                        if supa_obj_name:
+                            try:
+                                MetaHelper.delete_from_supabase_storage(supa_obj_name)
+                            except Exception:
+                                pass
+
+                # --- KANAL 5: YOUTUBE SHORTS ---
+                if render_ok and yt_shorts_ready and yt_pub is not None:
+                    try:
+                        yt_meta = yt_pub.build_shorts_metadata(
+                            title=str(rp.get("headline") or row_dict.get("title") or "Kamu Personel Rehberi"),
+                            caption=clean_caption,
+                            portal_link=portal_link,
+                            is_news=is_news_item,
+                        )
+                        yt_res = yt_pub.upload_short(
+                            video_path=tmp_mp4,
+                            title=yt_meta["title"],
+                            description=yt_meta["description"],
+                            tags=yt_meta["tags"],
+                        )
+                        if yt_res.get("ok"):
+                            channel_results["youtube_shorts"] = {
+                                "ok": True,
+                                "id": yt_res.get("id"),
+                                "url": yt_res.get("url"),
+                                "duration": actual_dur,
+                                "privacy_status": yt_res.get("privacy_status"),
+                                "music_track": render_info.get("music_track"),
+                                "voiceover_used": bool(render_info.get("voiceover_used")),
+                                "voiceover_voice": render_info.get("voiceover_voice") or "",
+                            }
+                            print(f"▶️ #{qid} YouTube Shorts ({actual_dur}s) yayınlandı: {yt_res.get('url')}")
+                        else:
+                            err = f"YT: {str(yt_res.get('error') or 'Bilinmeyen hata')[:140]}"
+                            channel_results["youtube_shorts"] = {"ok": False, "error": err}
+                            errors.append(err)
+                    except Exception as yt_err:
+                        err = f"YT: {str(yt_err)[:140]}"
+                        channel_results["youtube_shorts"] = {"ok": False, "error": err}
+                        errors.append(err)
             finally:
                 try:
                     if tmp_mp4.exists():
                         tmp_mp4.unlink()
                 except Exception:
                     pass
-                if supa_obj_name:
-                    try:
-                        MetaHelper.delete_from_supabase_storage(supa_obj_name)
-                    except Exception:
-                        pass
 
     # --- KANAL 2: FACEBOOK SAYFASI (EŞ ZAMANLI, DM İBARESİ YOK) ---
     if want_fb:
@@ -1312,7 +1387,7 @@ def process_instagram_comments(force: bool = False) -> int:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Kamu Personel Rehberi — Çok Kanallı Sosyal Medya Stüdyosu Ajanı v3.0")
-    parser.add_argument("--mode", choices=["render-samples", "prepare", "publish", "comments"], required=True)
+    parser.add_argument("--mode", choices=["render-samples", "prepare", "publish", "comments", "test-youtube"], required=True)
     parser.add_argument("--source-type", default="auto", choices=["auto", "job", "news", "raw_news"])
     parser.add_argument("--source-id", default="")
     parser.add_argument("--queue-id", type=int, default=0)
@@ -1329,6 +1404,12 @@ def main() -> None:
             publish_due_posts(queue_id=(args.queue_id or None), force=args.force)
         elif args.mode == "comments":
             process_instagram_comments(force=args.force)
+        elif args.mode == "test-youtube":
+            from publishers.youtube import YouTubeShortsPublisher
+            ok_yt, msg_yt = YouTubeShortsPublisher().test_connection()
+            print(f"{'✅' if ok_yt else '❌'} {msg_yt}")
+            if not ok_yt:
+                sys.exit(1)
     except OperationalError:
         print(f"🔎 [DB BAĞLANTI TEŞHİSİ — ŞİFRESİZ]: {get_safe_db_diagnostics()}")
         raise

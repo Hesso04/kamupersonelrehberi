@@ -169,6 +169,30 @@ def init_db() -> None:
             "description": "Instagram Business Account ID",
             "is_secret": False
         },
+        {
+            "key": "YOUTUBE_CLIENT_ID",
+            "value": "",
+            "description": "Google Cloud OAuth 2.0 Client ID (YouTube Data API v3)",
+            "is_secret": False
+        },
+        {
+            "key": "YOUTUBE_CLIENT_SECRET",
+            "value": "",
+            "description": "Google Cloud OAuth 2.0 Client Secret (YouTube Data API v3)",
+            "is_secret": True
+        },
+        {
+            "key": "YOUTUBE_REFRESH_TOKEN",
+            "value": "",
+            "description": "Google OAuth 2.0 kalıcı Refresh Token (Production modunda)",
+            "is_secret": True
+        },
+        {
+            "key": "YOUTUBE_PRIVACY_STATUS",
+            "value": "public",
+            "description": "YouTube Shorts gizlilik durumu (public / unlisted / private)",
+            "is_secret": False
+        },
     ]
 
     with get_db() as db:

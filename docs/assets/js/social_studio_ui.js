@@ -178,6 +178,7 @@
       instagram_first_comment: true,
       instagram_dm_cta: false,
       instagram_reels_publish: false,
+      youtube_shorts_publish: false,
       reels_duration_seconds: 12,
       reels_style: "auto",
       reels_subtitles: true,
@@ -3145,6 +3146,7 @@
     const dur = Math.max(10, Math.min(15, Number(SS.config.reels_duration_seconds || SS.reelsDuration) || 12));
     const igOn = SS.config.instagram_publish !== false;
     const reelsOn = Boolean(SS.config.instagram_reels_publish);
+    const ytOn = Boolean(SS.config.youtube_shorts_publish);
     const fbOn = Boolean(SS.config.facebook_publish);
     const thOn = Boolean(SS.config.threads_publish);
     const tgOn = SS.config.telegram_channel_publish !== false;
@@ -3152,6 +3154,7 @@
     box.innerHTML =
       `<span class="ss-ch-chip ${igOn ? "on" : ""}">${igOn ? "✓" : "○"} IG Feed</span>` +
       `<button type="button" class="ss-ch-chip clickable ${reelsOn ? "reels-on" : ""}" title="Instagram Reels yayınını aç/kapat" onclick="window.KPRSocialStudio?.quickToggleReelsChannel()">🎬 REELS ${dur}s ${reelsOn ? "✓" : "(Kapalı • Aç)"}</button>` +
+      `<button type="button" class="ss-ch-chip clickable ${ytOn ? "reels-on" : ""}" title="YouTube Shorts yayınını aç/kapat" onclick="window.KPRSocialStudio?.quickToggleYouTubeChannel()">▶️ YT Shorts ${dur}s ${ytOn ? "✓" : "(Kapalı • Aç)"}</button>` +
       `<span class="ss-ch-chip ${fbOn ? "on" : ""}">${fbOn ? "✓" : "○"} FB</span>` +
       `<span class="ss-ch-chip ${thOn ? "on" : ""}">${thOn ? "✓" : "○"} Threads</span>` +
       `<span class="ss-ch-chip ${tgOn ? "on" : ""}">${tgOn ? "✓" : "○"} TG</span>`;
@@ -3177,6 +3180,27 @@
       }
     } else {
       toast(nextVal ? "🎬 Reels önizleme için işaretlendi (Kaydetmek için Google oturumu bağlayın)" : "Reels kapatıldı");
+    }
+  }
+
+  async function quickToggleYouTubeChannel() {
+    const nextVal = !Boolean(SS.config.youtube_shorts_publish);
+    SS.config.youtube_shorts_publish = nextVal;
+    SS.config.reels_duration_seconds = Math.max(10, Math.min(15, Number(SS.reelsDuration) || 12));
+    const chk = document.getElementById("ss-cfg-yt-shorts");
+    if (chk) chk.checked = nextVal;
+    renderPublishReadiness();
+    renderAutopilotBanner();
+
+    if (root.KPRFirebase && root.KPRFirebase.getCurrentUser()) {
+      try {
+        await root.KPRFirebase.patronCallRpc("rpc_patron_social_config_set", { p_config: SS.config });
+        toast(nextVal ? `▶️ YouTube Shorts (${SS.config.reels_duration_seconds}s) aktif edildi ✓` : "YouTube Shorts kapatıldı ✓");
+      } catch (e) {
+        toast("YouTube Shorts ayarı kaydedilemedi: " + e.message);
+      }
+    } else {
+      toast(nextVal ? "▶️ YouTube Shorts önizleme için işaretlendi (Kaydetmek için Google oturumu bağlayın)" : "YouTube Shorts kapatıldı");
     }
   }
 
@@ -4269,6 +4293,7 @@
       const chList = [];
       if (SS.config.instagram_publish !== false) chList.push("Instagram");
       if (SS.config.instagram_reels_publish) chList.push(`Reels (${SS.config.reels_duration_seconds || 12}s)`);
+      if (SS.config.youtube_shorts_publish) chList.push(`YouTube Shorts (${SS.config.reels_duration_seconds || 12}s)`);
       if (SS.config.facebook_publish) chList.push("Facebook");
       if (SS.config.threads_publish) chList.push("Threads");
       if (SS.config.telegram_channel_publish !== false) chList.push("Telegram");
@@ -4303,6 +4328,7 @@
     setChk("ss-cfg-ig-comment", SS.config.instagram_first_comment !== false);
     setChk("ss-cfg-ig-dm-cta", Boolean(SS.config.instagram_dm_cta));
     setChk("ss-cfg-ig-reels", Boolean(SS.config.instagram_reels_publish));
+    setChk("ss-cfg-yt-shorts", Boolean(SS.config.youtube_shorts_publish));
     setVal("ss-cfg-reels-dur", durVal);
     setChk("ss-cfg-fb", Boolean(SS.config.facebook_publish));
     setChk("ss-cfg-threads", Boolean(SS.config.threads_publish));
@@ -4329,6 +4355,7 @@
       instagram_first_comment: Boolean(document.getElementById("ss-cfg-ig-comment")?.checked),
       instagram_dm_cta: Boolean(document.getElementById("ss-cfg-ig-dm-cta")?.checked),
       instagram_reels_publish: Boolean(document.getElementById("ss-cfg-ig-reels")?.checked),
+      youtube_shorts_publish: Boolean(document.getElementById("ss-cfg-yt-shorts")?.checked),
       reels_duration_seconds: Math.max(10, Math.min(15, parseInt(document.getElementById("ss-cfg-reels-dur")?.value || "12", 10) || 12)),
       reels_style: SS.reelsStyle || "auto",
       reels_subtitles: Boolean(SS.reelsSubtitles !== false),
@@ -4435,6 +4462,12 @@
     else if (ch.instagram && ch.instagram.ok === false) parts.push('<span class="badge badge-err" style="font-size:10px;padding:1px 6px;">IG ✕</span>');
     if (ch.instagram_reels?.ok) parts.push('<span class="badge badge-ok" style="font-size:10px;padding:1px 6px;">REELS ✓</span>');
     else if (ch.instagram_reels && ch.instagram_reels.ok === false) parts.push('<span class="badge badge-err" style="font-size:10px;padding:1px 6px;">REELS ✕</span>');
+    if (ch.youtube_shorts?.ok) {
+      const ytUrl = ch.youtube_shorts.url ? escHtml(ch.youtube_shorts.url) : "";
+      parts.push(ytUrl ? `<a href="${ytUrl}" target="_blank" rel="noopener noreferrer" class="badge badge-ok" style="font-size:10px;padding:1px 6px;text-decoration:none;">YT ✓</a>` : '<span class="badge badge-ok" style="font-size:10px;padding:1px 6px;">YT ✓</span>');
+    } else if (ch.youtube_shorts && ch.youtube_shorts.ok === false) {
+      parts.push('<span class="badge badge-err" style="font-size:10px;padding:1px 6px;">YT ✕</span>');
+    }
     if (q.facebook_post_id || ch.facebook?.ok) parts.push('<span class="badge badge-ok" style="font-size:10px;padding:1px 6px;">FB ✓</span>');
     else if (ch.facebook && ch.facebook.ok === false) parts.push('<span class="badge badge-err" style="font-size:10px;padding:1px 6px;">FB ✕</span>');
     if (ch.threads?.ok) parts.push('<span class="badge badge-ok" style="font-size:10px;padding:1px 6px;">TH ✓</span>');
@@ -5119,6 +5152,7 @@
     downloadReelsVideo,
     cancelReelsExport,
     quickToggleReelsChannel,
+    quickToggleYouTubeChannel,
     onReelsAudioSettingChange,
     onReelsVoiceTextInput,
     resetReelsVoiceScript,
