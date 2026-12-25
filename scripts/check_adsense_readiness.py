@@ -200,6 +200,50 @@ def run_checks() -> int:
             errors.append("KPSS Puan Hesaplama sayfasında FAQPage JSON-LD eksik.")
         print(f"[4] KPSS Hesaplama Aracı: {kwc}w, FAQPage={'FAQPage' in raw}")
 
+    # 4b. 2027 Memur Maaş & Zam Hesaplama Robotu
+    salary_path = DOCS_DIR / "araclar" / "memur-maas-hesaplama" / "index.html"
+    if not salary_path.exists():
+        errors.append("docs/araclar/memur-maas-hesaplama/index.html bulunamadı.")
+    else:
+        sraw = salary_path.read_text(encoding="utf-8")
+        swc = word_count_main(sraw)
+        if swc < 850:
+            errors.append(f"2027 Memur Maaş Hesaplama kelime sayısı yetersiz: {swc}w (beklenen >= 850)")
+        if '"FAQPage"' not in sraw or '"WebApplication"' not in sraw:
+            errors.append("2027 Memur Maaş Hesaplama sayfasında FAQPage veya WebApplication JSON-LD eksik.")
+        print(f"[4b] 2027 Maaş Hesaplama Robotu: {swc}w, WebApp={'WebApplication' in sraw}, FAQPage={'FAQPage' in sraw}")
+
+    # 4c. İl & Kategori SEO Hub Sayfaları (/ilanlar/, /ilanlar/<il>/, /kategori/<slug>/)
+    hub_dir_path = DOCS_DIR / "ilanlar" / "index.html"
+    city_hub_files = sorted((DOCS_DIR / "ilanlar").glob("*/index.html")) if (DOCS_DIR / "ilanlar").exists() else []
+    cat_hub_files = sorted((DOCS_DIR / "kategori").glob("*/index.html")) if (DOCS_DIR / "kategori").exists() else []
+    if not hub_dir_path.exists():
+        errors.append("docs/ilanlar/index.html bulunamadı.")
+    if not city_hub_files:
+        errors.append("Hiç /ilanlar/<il>/ hub sayfası üretilmedi.")
+    if not cat_hub_files:
+        errors.append("Hiç /kategori/<slug>/ hub sayfası üretilmedi.")
+    short_hubs: List[str] = []
+    missing_hub_ld: List[str] = []
+    hub_wcs: List[int] = []
+    for hf in ([hub_dir_path] if hub_dir_path.exists() else []) + city_hub_files + cat_hub_files:
+        raw = hf.read_text(encoding="utf-8")
+        wc = word_count_main(raw)
+        hub_wcs.append(wc)
+        rel_h = str(hf.relative_to(DOCS_DIR))
+        if wc < 350:
+            short_hubs.append(f"{rel_h} ({wc}w)")
+        if '"CollectionPage"' not in raw or '"FAQPage"' not in raw:
+            missing_hub_ld.append(rel_h)
+    if short_hubs:
+        errors.append(f"350 kelimenin altında kalan SEO hub sayfa(ları): {short_hubs[:6]}")
+    if missing_hub_ld:
+        errors.append(f"CollectionPage/FAQPage JSON-LD eksik hub sayfa(ları): {missing_hub_ld[:6]}")
+    print(
+        f"[4c] SEO Hub Sayfaları: 1 dizin + {len(city_hub_files)} il + {len(cat_hub_files)} kategori "
+        f"(min={min(hub_wcs) if hub_wcs else 0}w, ort={statistics.mean(hub_wcs) if hub_wcs else 0:.0f}w)"
+    )
+
     # 5. Haber Sayfaları (/haber/*/index.html)
     haber_files = sorted((DOCS_DIR / "haber").glob("*/index.html")) if (DOCS_DIR / "haber").exists() else []
     short_news: List[str] = []
@@ -309,6 +353,7 @@ def run_checks() -> int:
         "index.html", "robots.txt", "ads.txt", "sitemap.xml",
         "assets/js/portal.js", "cerez-politikasi/index.html",
         "gizlilik-politikasi/index.html", "kariyer-robotu/index.html",
+        "araclar/memur-maas-hesaplama/index.html", "ilanlar/index.html",
         "data/jobs.json", "data/editorial_news.json",
     ]:
         w_f = WEBSITE_DIR / check_rel

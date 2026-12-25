@@ -13,6 +13,8 @@ ve temiz sitemap.xml üretir.
   - /kullanim-kosullari/index.html
   - /sss/index.html                  (FAQPage JSON-LD)
   - /araclar/kpss-puan-hesaplama/index.html
+  - /araclar/memur-maas-hesaplama/index.html (WebApplication + FAQPage JSON-LD)
+  - /ilanlar/index.html              + /ilanlar/<il>/ + /kategori/<slug>/ (CollectionPage + FAQPage JSON-LD)
   - /rehber/index.html               + 16 bağımsız /rehber/<slug>/index.html (Article + FAQPage JSON-LD)
   - /haberler/index.html             + tüm onaylı /haber/<slug>/index.html  (NewsArticle JSON-LD)
   - /ilan/<slug>/index.html          + en güncel 40 açık & doğrulanmış ilan sayfası (JobPosting JSON-LD)
@@ -47,6 +49,10 @@ from modules.career_knowledge_base import (
     COACHING_ACTION_GUIDES,
     EMPLOYMENT_REGIME_MATRIX,
     OSYM_CODES,
+)
+from modules.seo_growth_pages import (
+    build_salary_calculator_page,
+    build_seo_hub_pages,
 )
 
 BASE_URL = "https://kamupersonelrehberiniz.me"
@@ -224,10 +230,12 @@ def render_page_shell(
       <div class="portal-container">
         <div class="header-nav-list">
           <a href="/"{nav_cls("home")}>Güncel İlanlar</a>
+          <a href="/ilanlar/"{nav_cls("ilanlar")}>İllere Göre</a>
           <a href="/kariyer-robotu/"{nav_cls("robot")} data-career-robot-entry="1" style="display:none;">Atama Robotu</a>
           <a href="/haberler/"{nav_cls("haberler")}>Kamu Haberleri</a>
           <a href="/rehber/"{nav_cls("rehber")}>İstihdam Rehberi</a>
           <a href="/araclar/kpss-puan-hesaplama/"{nav_cls("kpss")}>KPSS Hesapla</a>
+          <a href="/araclar/memur-maas-hesaplama/"{nav_cls("maas")}>Maaş Hesapla</a>
           <a href="/sss/"{nav_cls("sss")}>S.S.S.</a>
           <a href="/hakkimizda/"{nav_cls("hakkimizda")}>Hakkımızda</a>
           <a href="/iletisim/"{nav_cls("iletisim")}>İletişim</a>
@@ -258,9 +266,11 @@ def render_page_shell(
           <div class="footer-col-h">İçerik &amp; Araçlar</div>
           <ul class="footer-col-list">
             <li><a href="/">Güncel Kamu İlanları</a></li>
+            <li><a href="/ilanlar/">İl &amp; Kategori İlanları</a></li>
             <li><a href="/haberler/">Resmi Kamu Haberleri</a></li>
             <li><a href="/rehber/">KPSS &amp; İstihdam Rehberi</a></li>
             <li><a href="/araclar/kpss-puan-hesaplama/">KPSS Puan Hesaplama</a></li>
+            <li><a href="/araclar/memur-maas-hesaplama/">2027 Memur Maaş Hesaplama</a></li>
             <li><a href="/sss/">Sıkça Sorulan Sorular</a></li>
           </ul>
         </div>
@@ -729,6 +739,9 @@ def build_static_core_pages(website_dir: Path) -> List[Tuple[str, str, str]]:
     # 6. İNTERAKTİF ARAÇ: KPSS PUAN & NET HESAPLAMA ARACI
     urls.append(build_kpss_calculator_page(website_dir, today))
 
+    # 7. İNTERAKTİF ARAÇ: 2027 MEMUR MAAŞ & ZAM HESAPLAMA ROBOTU
+    urls.append(build_salary_calculator_page(website_dir, render_page_shell, write_html, today))
+
     return urls
 
 
@@ -1140,6 +1153,19 @@ def build_guides_pages(website_dir: Path, curator: VisualCuratorAgent, rebuild_c
       {"".join(cards_html)}
     </section>
     """
+    rehber_ld = [
+        {
+            "@context": "https://schema.org",
+            "@type": "CollectionPage",
+            "name": "Kamu Personeli ve KPSS İstihdam Rehberi",
+            "description": "2026 KPSS şartları, 4/B sözleşmeli personel, Kariyer Kapısı başvurusu, güvenlik soruşturması ve devlet memurluğu rehber makaleleri.",
+            "url": f"{BASE_URL}/rehber/",
+            "inLanguage": "tr",
+            "dateModified": today,
+            "numberOfItems": len(GUIDES),
+        },
+        build_breadcrumb_ld([("Ana Sayfa", "/"), ("İstihdam Rehberi", "/rehber/")]),
+    ]
     write_html(
         website_dir,
         "rehber/index.html",
@@ -1148,6 +1174,7 @@ def build_guides_pages(website_dir: Path, curator: VisualCuratorAgent, rebuild_c
             description="2026 KPSS şartları, 4/B sözleşmeli personel, Kariyer Kapısı başvurusu, güvenlik soruşturması ve devlet memurluğu rehber makaleleri.",
             canonical_path="/rehber/",
             body_html=index_body,
+            json_ld=rehber_ld,
             active_nav="rehber",
         ),
     )
@@ -2143,7 +2170,10 @@ def _render_ssg_main_job_row(job: Dict[str, Any], job_slug_map: Dict[int, str]) 
 
 
 def build_homepage_ssg(
-    website_dir: Path, job_slug_map: Dict[int, str], cfg: Optional[Dict[str, Any]] = None
+    website_dir: Path,
+    job_slug_map: Dict[int, str],
+    cfg: Optional[Dict[str, Any]] = None,
+    hub_meta: Optional[Dict[str, Any]] = None,
 ) -> None:
     """Ana sayfa index.html içindeki SSG bloklarını gerçek ve teyitli verilerle idempotent biçimde doldurur."""
     index_path = website_dir / "index.html"
@@ -2200,7 +2230,7 @@ def build_homepage_ssg(
     ticker_parts: List[str] = []
     for j in open_jobs[:8]:
         j_id = j.get("id")
-        href = job_slug_map.get(int(j_id)) if j_id is not None else f"/?ilan={j_id}"
+        href = (job_slug_map.get(int(j_id)) if j_id is not None else None) or f"/?ilan={j_id}"
         _, smart_pos, quota_disp = _smart_job_title_and_pos(j)
         ticker_parts.append(
             f'<a class="ticker-item" href="{esc(href)}"><strong>{esc(j.get("institution",""))}</strong> — {esc(smart_pos)} ({esc(quota_disp)})</a>'
@@ -2261,6 +2291,43 @@ def build_homepage_ssg(
         for a in articles[:5]
     )
 
+    # Sidebar SEO İl & Kategori Hub Linkleri
+    hub_items: List[str] = []
+    if hub_meta:
+        for cat_info in (hub_meta.get("categories") or [])[:6]:
+            hub_items.append(
+                f'<li class="popular-item"><a href="/kategori/{esc(cat_info["slug"])}/" '
+                f'style="display:flex;justify-content:space-between;width:100%;align-items:center;font-size:0.84rem;font-weight:600;">'
+                f'<span>{esc(cat_info["name"])}</span><span class="popular-count">{int(cat_info["count"])}</span></a></li>'
+            )
+        city_pills = "".join(
+            f'<a href="/ilanlar/{esc(c["slug"])}/" '
+            f'style="display:inline-flex;align-items:center;gap:4px;padding:4px 9px;border-radius:999px;font-size:0.78rem;font-weight:600;'
+            f'background:var(--surface-soft,rgba(19,59,92,0.06));color:var(--text-primary);text-decoration:none;border:1px solid var(--border-subtle,rgba(19,59,92,0.12));">'
+            f'{esc(c["name"])} <span style="opacity:0.7;">({int(c["count"])})</span></a>'
+            for c in (hub_meta.get("cities") or [])[:10]
+        )
+        if city_pills:
+            hub_items.append(
+                f'<li class="popular-item" style="display:block;padding-top:10px;">'
+                f'<div style="font-size:0.74rem;font-weight:700;color:var(--text-secondary);margin-bottom:6px;text-transform:uppercase;letter-spacing:0.04em;">İllere Göre İlanlar</div>'
+                f'<div style="display:flex;flex-wrap:wrap;gap:6px;">{city_pills}</div>'
+                f'</li>'
+            )
+    if not hub_items:
+        hub_items.append('<li class="popular-item"><a href="/ilanlar/">İl &amp; Kategori İlan Dizini →</a></li>')
+    hub_links_html = "".join(hub_items)
+
+    footer_cat_items: List[str] = []
+    if hub_meta and hub_meta.get("categories"):
+        for cat_info in (hub_meta.get("categories") or [])[:5]:
+            footer_cat_items.append(
+                f'<li><a href="/kategori/{esc(cat_info["slug"])}/">{esc(cat_info["name"])}</a></li>'
+            )
+    if not footer_cat_items:
+        footer_cat_items.append('<li><a href="/ilanlar/">Tüm İl &amp; Kategori İlanları</a></li>')
+    footer_cat_links_html = "".join(footer_cat_items)
+
     def _fmt_cnt(n: int) -> str:
         return f"{n} ilan" if n > 0 else "Güncel yok"
 
@@ -2300,6 +2367,8 @@ def build_homepage_ssg(
         "POP_AKADEMIK": str(cnt_akademik),
         "POP_ASKERI": str(cnt_askeri),
         "SIDEBAR_NEWS_LIST": sidebar_news_html,
+        "HUB_LINKS": hub_links_html,
+        "FOOTER_CAT_LINKS": footer_cat_links_html,
     }
     for marker, value in replacements.items():
         html_text = _replace_ssg_block(html_text, marker, value)
@@ -2328,7 +2397,16 @@ def write_clean_sitemap(website_dir: Path, all_urls: List[Tuple[str, str, str]])
         if path in seen:
             continue
         seen.add(path)
-        changefreq = "daily" if (path in ("/", "/haberler/") or path.startswith("/ilan/")) else "weekly"
+        changefreq = (
+            "daily"
+            if (
+                path in ("/", "/haberler/", "/ilanlar/")
+                or path.startswith("/ilan/")
+                or path.startswith("/ilanlar/")
+                or path.startswith("/kategori/")
+            )
+            else "weekly"
+        )
         lines.extend([
             "  <url>",
             f"    <loc>{BASE_URL}{path}</loc>",
@@ -2347,14 +2425,14 @@ def sync_website_to_docs(website_dir: Path, docs_dir: Path) -> None:
     """Yeni üretilen tüm SSG klasörlerini ve dosyalarını docs/ içine senkronize eder."""
     dirs_to_sync = [
         "hakkimizda", "iletisim", "gizlilik-politikasi", "cerez-politikasi", "kullanim-kosullari",
-        "sss", "araclar", "rehber", "haberler", "haber", "ilan", "patron", "kariyer-robotu",
+        "sss", "araclar", "rehber", "haberler", "haber", "ilan", "ilanlar", "kategori", "patron", "kariyer-robotu",
         "assets/css", "assets/js", "assets/img", "assets/audio", "data",
     ]
     # docs/admin mevcutsa temizle
     if (docs_dir / "admin").exists():
         shutil.rmtree(docs_dir / "admin", ignore_errors=True)
-    # docs/haber ve docs/ilan içinde website tarafında artık olmayan yetim klasörleri temizle
-    for orphan_dir in ("haber", "ilan"):
+    # docs/haber, docs/ilan, docs/ilanlar ve docs/kategori içinde website tarafında artık olmayan yetim klasörleri temizle
+    for orphan_dir in ("haber", "ilan", "ilanlar", "kategori"):
         w_sub = website_dir / orphan_dir
         d_sub = docs_dir / orphan_dir
         if w_sub.exists() and d_sub.exists():
@@ -2461,7 +2539,31 @@ def build_all(sync_docs: bool = True, rebuild_covers: bool = False) -> None:
     job_urls, job_slug_map = build_top_job_pages(website_dir, limit=40)
     all_urls.extend(job_urls)
 
-    build_homepage_ssg(website_dir, job_slug_map, cfg)
+    # Programmatik İl & Kategori SEO Hub sayfaları (min >= 3 açık ilan)
+    hub_meta: Optional[Dict[str, Any]] = None
+    jobs_path = website_dir / "data" / "jobs.json"
+    if jobs_path.exists():
+        jobs_payload = json.loads(jobs_path.read_text(encoding="utf-8"))
+        open_jobs_for_hubs = [
+            j for j in jobs_payload.get("jobs", [])
+            if not j.get("is_cancellation") and j.get("status") != "SÜRESİ DOLDU"
+        ]
+        hub_urls, hub_meta = build_seo_hub_pages(
+            website_dir=website_dir,
+            open_jobs=open_jobs_for_hubs,
+            job_slug_map=job_slug_map,
+            match_portal_cat=_match_portal_cat,
+            render_page_shell=render_page_shell,
+            write_html=write_html,
+            min_jobs_per_hub=3,
+        )
+        all_urls.extend(hub_urls)
+        print(
+            f"🏙️  SEO Hub sayfaları üretildi: {len(hub_meta['categories'])} kategori + "
+            f"{len(hub_meta['cities'])} il + /ilanlar/ dizini."
+        )
+
+    build_homepage_ssg(website_dir, job_slug_map, cfg, hub_meta=hub_meta)
     write_clean_sitemap(website_dir, all_urls)
     if sync_docs:
         sync_website_to_docs(website_dir, docs_dir)
