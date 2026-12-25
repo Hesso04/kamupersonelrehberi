@@ -89,6 +89,28 @@
     </news:news>
   </url>
   <url>
+    <loc>https://kamupersonelrehberiniz.me/haber/sosyal-guvenlik-kurumu-2027-yili-tibbi-malzeme-sozlesmeleri-hakkinda/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Kamu Personel Rehberi</news:name>
+        <news:language>tr</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-25T00:00:00+03:00</news:publication_date>
+      <news:title>Sosyal Güvenlik Kurumu 2027 Yılı Tıbbi Malzeme Sözleşmeleri Hakkında GENEL SAĞLIK SİGORTASI GENEL</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://kamupersonelrehberiniz.me/haber/sosyal-guvenlik-kurumu-ile-resmi-kurumlar-resmi-saglik-kurumlari/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Kamu Personel Rehberi</news:name>
+        <news:language>tr</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-25T00:00:00+03:00</news:publication_date>
+      <news:title>Sosyal Güvenlik Kurumu ile Resmî Kurumlar/Resmi Sağlık Kurumları Arasında Ismarlama Protez Ve Ortez</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://kamupersonelrehberiniz.me/haber/2026-2-donem-tibbi-ve-ekonomik-degerlendirme-komisyonu-kararlarina/</loc>
     <news:news>
       <news:publication>
@@ -218,61 +240,6 @@
       </news:publication>
       <news:publication_date>2026-12-24T05:36:00+03:00</news:publication_date>
       <news:title>Atama ve görevden alma kararları Resmi Gazete&#x27;de</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://kamupersonelrehberiniz.me/haber/2027-yili-sosyal-guvenlik-kurumu-ile-saglik-hizmeti-sunuculari-arasinda/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Kamu Personel Rehberi</news:name>
-        <news:language>tr</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-24T00:00:00+03:00</news:publication_date>
-      <news:title>2027 Yılı Sosyal Güvenlik Kurumu ile Sağlık Hizmeti Sunucuları Arasında Yapılan Sağlık Hizmeti Satın</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://kamupersonelrehberiniz.me/haber/genc-memur-sen-in-yeni-baskani-belli-oldu/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Kamu Personel Rehberi</news:name>
-        <news:language>tr</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-23T23:32:38+03:00</news:publication_date>
-      <news:title>Genç Memur-Sen&#x27;in yeni başkanı belli oldu</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://kamupersonelrehberiniz.me/haber/kpss-2026-2-tercihleri-basliyor-osym-kilavuzu-yayimladi/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Kamu Personel Rehberi</news:name>
-        <news:language>tr</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-23T23:32:38+03:00</news:publication_date>
-      <news:title>KPSS-2026/2 tercihleri başlıyor: ÖSYM kılavuzu yayımladı</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://kamupersonelrehberiniz.me/haber/saglik-bakanligi-38-bin-personel-aliminda-kadro-dagilimi-belli-oldu/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Kamu Personel Rehberi</news:name>
-        <news:language>tr</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-23T23:32:38+03:00</news:publication_date>
-      <news:title>Sağlık Bakanlığı 38 bin personel alımında kadro dağılımı belli oldu</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://kamupersonelrehberiniz.me/haber/prim-borcu-olan-bag-kur-luya-saglik-hizmeti-2027-sonuna-uzatildi/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Kamu Personel Rehberi</news:name>
-        <news:language>tr</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-23T23:32:38+03:00</news:publication_date>
-      <news:title>Prim borcu olan Bağ-Kur&#x27;luya sağlık hizmeti 2027 sonuna uzatıldı</news:title>
     </news:news>
   </url>
 </urlset>

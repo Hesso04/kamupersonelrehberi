@@ -1,7 +1,7 @@
 {
   "meta": {
-    "generated_at": "2026-12-25T14:11:30.146202+00:00",
-    "total_news": 96
+    "generated_at": "2026-12-25T21:40:16.732239+00:00",
+    "total_news": 97
   },
   "news": [
     {
@@ -162,6 +162,38 @@
       "publish_date": "2026-12-25T04:12:00",
       "publish_date_formatted": "25 Aralık 2026",
       "created_at": "2026-12-25T13:48:48.701955",
+      "is_verified": true
+    },
+    {
+      "id": 780,
+      "title": "🏦 Sosyal Güvenlik Kurumu 2027 Yılı Tıbbi Malzeme Sözleşmeleri Hakkında GENEL SAĞLIK SİGORTASI GENEL MÜDÜRLÜĞÜ",
+      "institution": "T.C. Sosyal Güvenlik Kurumu Başkanlığı (SGK)",
+      "category": "OZLUK_MAAS",
+      "category_label": "📊 Özlük & Mali Haklar",
+      "summary": "SGK resmi duyurusu: Sosyal Güvenlik Kurumu 2027 Yılı Tıbbi Malzeme Sözleşmeleri Hakkında GENEL SAĞLIK SİGORTASI GENEL MÜDÜRLÜĞÜ. Emeklilik, sigortalılık ve sosyal güvence hakları hakkında.",
+      "content": "Sosyal Güvenlik Kurumu 2027 Yılı Tıbbi Malzeme Sözleşmeleri Hakkında GENEL SAĞLIK SİGORTASI GENEL MÜDÜRLÜĞÜ",
+      "source_name": "SGK Resmi Duyurular",
+      "source_url": "https://www.sgk.gov.tr/duyuru/detay/Sosyal-Guvenlik-Kurumu-2027-Yili-Tibbi-Malzeme-Sozlesmeleri-Hakkinda-2026-12-25-04-50-54",
+      "source_hash": "f8bd3d412523ce34",
+      "publish_date": "2026-12-25T00:00:00",
+      "publish_date_formatted": "25 Aralık 2026",
+      "created_at": "2026-12-25T21:21:12.791182",
+      "is_verified": true
+    },
+    {
+      "id": 779,
+      "title": "🏦 Sosyal Güvenlik Kurumu ile Resmî Kurumlar/Resmi Sağlık Kurumları Arasında Ismarlama Protez Ve Ortez Temininine İlişkin Sözleşme Hakkında GENEL SAĞLIK SİGORTASI GENEL MÜDÜRLÜĞÜ",
+      "institution": "T.C. Sosyal Güvenlik Kurumu Başkanlığı (SGK)",
+      "category": "OZLUK_MAAS",
+      "category_label": "📊 Özlük & Mali Haklar",
+      "summary": "SGK resmi duyurusu: Sosyal Güvenlik Kurumu ile Resmî Kurumlar/Resmi Sağlık Kurumları Arasında Ismarlama Protez Ve Ortez Temininine İlişkin Sözleşme Hakkında GENEL SAĞLIK SİGORTASI GENEL MÜDÜRLÜĞÜ. Emeklilik, sigortalılık ve sosyal güvence hakları hakkında.",
+      "content": "Sosyal Güvenlik Kurumu ile Resmî Kurumlar/Resmi Sağlık Kurumları Arasında Ismarlama Protez Ve Ortez Temininine İlişkin Sözleşme Hakkında GENEL SAĞLIK SİGORTASI GENEL MÜDÜRLÜĞÜ",
+      "source_name": "SGK Resmi Duyurular",
+      "source_url": "https://www.sgk.gov.tr/duyuru/detay/Sosyal-Guvenlik-Kurumu-ile-Resm-KurumlarResmi-Saglik-Kurumlari-Arasinda-Ismarlama-Protez-Ve-Ortez-Temininine-Iliskin-Sozlesme-Hakkinda-2026-12-25-04-51-24",
+      "source_hash": "7df2aee75c053fad",
+      "publish_date": "2026-12-25T00:00:00",
+      "publish_date_formatted": "25 Aralık 2026",
+      "created_at": "2026-12-25T21:21:12.014671",
       "is_verified": true
     },
     {
@@ -1522,22 +1554,6 @@
       "publish_date": "2026-12-14T00:00:00",
       "publish_date_formatted": "14 Aralık 2026",
       "created_at": "2026-12-23T23:17:24.453776",
-      "is_verified": true
-    },
-    {
-      "id": 735,
-      "title": "Yurt dışında görevlendirilecek öğretmen ve okutmanlar için başvuru süreci başlıyor",
-      "institution": "Milli Eğitim Bakanlığı",
-      "category": "ATAMA_KADRO",
-      "category_label": "📢 Resmi Açıklama",
-      "summary": "Milli Eğitim Bakanlığınca (MEB) yurt dışında görevlendirilecek öğretmen ve okutmanları seçme sınavının başvuru kılavuzu yayımlandı. MEB tarafından 2027'de yurt dışında görevlendirilecek öğretmen ve okutmanları seçme sınavına ilişkin başvurular 14-25 Aralık'ta alınacak.",
-      "content": "Milli Eğitim Bakanlığınca (MEB) yurt dışında görevlendirilecek öğretmen ve okutmanları seçme sınavının başvuru kılavuzu yayımlandı. MEB tarafından 2027'de yurt dışında görevlendirilecek öğretmen ve okutmanları seçme sınavına ilişkin başvurular 14-25 Aralık'ta alınacak.",
-      "source_name": "TRT Haber — Eğitim",
-      "source_url": "https://www.trthaber.com/haber/egitim/yurt-disinda-gorevlendirilecek-ogretmen-ve-okutmanlar-icin-basvuru-sureci-basliyor-966283.html",
-      "source_hash": "76d967515e3de394",
-      "publish_date": "2026-12-11T17:49:00",
-      "publish_date_formatted": "11 Aralık 2026",
-      "created_at": "2026-12-23T23:37:54.394508",
       "is_verified": true
     }
   ]

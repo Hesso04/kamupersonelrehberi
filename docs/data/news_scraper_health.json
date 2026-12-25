@@ -1,19 +1,19 @@
 {
-  "generated_at": "2026-12-25T13:49:43.719622Z",
+  "generated_at": "2026-12-25T21:21:16.261416Z",
   "total_sources": 16,
   "sources": [
     {
       "source_name": "ÖSYM Duyuruları",
       "status": "ok",
       "found": 6,
-      "saved": 1,
+      "saved": 0,
       "error": ""
     },
     {
       "source_name": "TOKİ Haber Portalı",
       "status": "ok",
       "found": 8,
-      "saved": 1,
+      "saved": 0,
       "error": ""
     },
     {
@@ -75,43 +75,43 @@
     {
       "source_name": "Anadolu Ajansı",
       "status": "ok",
-      "found": 57,
-      "saved": 3,
+      "found": 59,
+      "saved": 0,
       "error": ""
     },
     {
       "source_name": "TRT Haber Türkiye",
       "status": "ok",
       "found": 35,
-      "saved": 1,
+      "saved": 0,
       "error": ""
     },
     {
       "source_name": "TRT Haber Ekonomi",
       "status": "ok",
       "found": 35,
-      "saved": 3,
+      "saved": 0,
       "error": ""
     },
     {
       "source_name": "TRT Haber Eğitim",
       "status": "ok",
       "found": 35,
-      "saved": 2,
+      "saved": 0,
       "error": ""
     },
     {
       "source_name": "TRT Haber Gündem",
       "status": "ok",
       "found": 35,
-      "saved": 3,
+      "saved": 0,
       "error": ""
     },
     {
       "source_name": "SGK Duyuruları",
       "status": "ok",
       "found": 8,
-      "saved": 1,
+      "saved": 2,
       "error": ""
     }
   ]

@@ -3,12 +3,12 @@
     "portal_name": "Kamu Personel Rehberi",
     "tagline": "Türkiye Cumhuriyeti Resmi Kamu Personel Alım İlanları Portalı",
     "domain": "kamupersonelrehberiniz.me",
-    "generated_at": "2026-12-25T14:11:02.065076+00:00",
-    "total_active_jobs": 181,
+    "generated_at": "2026-12-25T21:39:53.915895+00:00",
+    "total_active_jobs": 165,
     "total_listed_jobs": 258,
-    "total_quotas": 10141,
+    "total_quotas": 10107,
     "total_listed_quotas": 10972,
-    "active_visitors": 6179,
+    "active_visitors": 6434,
     "telegram_channel": "https://t.me/kamupersonelrehberi",
     "instagram_account": "https://instagram.com/kamupersonelrehberi",
     "categories": [
@@ -568,9 +568,9 @@
         "source_name": "ilan.gov.tr (BİK)",
         "has_pdf": false,
         "pdf_url": null,
-        "pdf_verified": false,
-        "pdf_summary": "",
-        "positions_count": 0,
+        "pdf_verified": true,
+        "pdf_summary": "İçişleri Bakanlığı merkez teşkilatında Genel İdare Hizmetleri Sınıfında boş bulunan 15 adet Dernekler Denetçi Yardımcısı kadrosuna personel istihdamı için giriş (sözlü) sınavı ilan edilmiştir. Başvurular 29 Mart - 02 Nisan 2027 tarihleri arasında e-Devlet üzerinden alınacaktır.",
+        "positions_count": 1,
         "source_url": "https://www.ilan.gov.tr/ilan/2338452/kamu-akademik-personel-kamu-personel-alim-ve-sinavlari-icisleri-bakanligindan-dernekler-denetci-yardimcisi-giris-sinav-ilani",
         "is_featured": true,
         "req_v2": {
@@ -593,11 +593,16 @@
           "score_by_edu": {
             "lisans": {
               "score_type": "KPSS_A",
-              "min_baraj": 70.0
+              "min_score": 70,
+              "is_kpss_free": false
             }
           },
           "dept_by_edu": {
-            "lisans": []
+            "lisans": [
+              "4419",
+              "4421",
+              "4431"
+            ]
           },
           "certs_required": [],
           "yds": {
@@ -617,16 +622,55 @@
             "ankara"
           ],
           "is_nationwide": false,
-          "pdf_verified": false,
-          "pdf_summary": "",
-          "positions": []
+          "pdf_verified": true,
+          "pdf_summary": "İçişleri Bakanlığı merkez teşkilatında Genel İdare Hizmetleri Sınıfında boş bulunan 15 adet Dernekler Denetçi Yardımcısı kadrosuna personel istihdamı için giriş (sözlü) sınavı ilan edilmiştir. Başvurular 29 Mart - 02 Nisan 2027 tarihleri arasında e-Devlet üzerinden alınacaktır.",
+          "positions": [
+            {
+              "sira": 1,
+              "unvan": "İçişleri Bakanlığı Dernekler Denetçi Yardımcısı",
+              "adet": 15,
+              "education_level": "lisans",
+              "accepts_any_department": false,
+              "departments": [
+                "Hukuk",
+                "Siyasal Bilgiler",
+                "İktisat",
+                "İşletme",
+                "İktisadi ve İdari Bilimler"
+              ],
+              "osym_codes": [
+                "4419",
+                "4421",
+                "4431"
+              ],
+              "score_type": "KPSS_A",
+              "min_kpss": 70,
+              "cert_codes": [],
+              "cert_notes": [],
+              "yds_min_score": null,
+              "max_age": 35,
+              "gender": null,
+              "special_notes": [
+                "657 sayılı Devlet Memurları Kanunu 48. madde (A) fıkrası şartları",
+                "Giriş (sözlü) sınavı",
+                "KPSSP(23) puan türü",
+                "İlan edilen kadro sayısının en fazla dört katı aday sınava alınacaktır",
+                "Sözlü sınavda en az 70 puan alınması gerekmektedir",
+                "Yabancı dil puanı eşitlik durumunda öncelik kriteridir"
+              ]
+            }
+          ]
         },
         "inferred_education": [
           "lisans"
         ],
         "inferred_score_type": "KPSS_A",
-        "inferred_min_kpss": 70.0,
-        "inferred_dept_codes": [],
+        "inferred_min_kpss": 70,
+        "inferred_dept_codes": [
+          "4419",
+          "4421",
+          "4431"
+        ],
         "inferred_cert_codes": [],
         "inferred_max_age": 35,
         "inferred_is_kpss_free": false,
@@ -1795,9 +1839,9 @@
       "source_name": "ilan.gov.tr (BİK)",
       "has_pdf": false,
       "pdf_url": null,
-      "pdf_verified": false,
-      "pdf_summary": "",
-      "positions_count": 0,
+      "pdf_verified": true,
+      "pdf_summary": "İçişleri Bakanlığı merkez teşkilatında Genel İdare Hizmetleri Sınıfında boş bulunan 15 adet Dernekler Denetçi Yardımcısı kadrosuna personel istihdamı için giriş (sözlü) sınavı ilan edilmiştir. Başvurular 29 Mart - 02 Nisan 2027 tarihleri arasında e-Devlet üzerinden alınacaktır.",
+      "positions_count": 1,
       "source_url": "https://www.ilan.gov.tr/ilan/2338452/kamu-akademik-personel-kamu-personel-alim-ve-sinavlari-icisleri-bakanligindan-dernekler-denetci-yardimcisi-giris-sinav-ilani",
       "is_featured": true,
       "req_v2": {
@@ -1820,11 +1864,16 @@
         "score_by_edu": {
           "lisans": {
             "score_type": "KPSS_A",
-            "min_baraj": 70.0
+            "min_score": 70,
+            "is_kpss_free": false
           }
         },
         "dept_by_edu": {
-          "lisans": []
+          "lisans": [
+            "4419",
+            "4421",
+            "4431"
+          ]
         },
         "certs_required": [],
         "yds": {
@@ -1844,16 +1893,55 @@
           "ankara"
         ],
         "is_nationwide": false,
-        "pdf_verified": false,
-        "pdf_summary": "",
-        "positions": []
+        "pdf_verified": true,
+        "pdf_summary": "İçişleri Bakanlığı merkez teşkilatında Genel İdare Hizmetleri Sınıfında boş bulunan 15 adet Dernekler Denetçi Yardımcısı kadrosuna personel istihdamı için giriş (sözlü) sınavı ilan edilmiştir. Başvurular 29 Mart - 02 Nisan 2027 tarihleri arasında e-Devlet üzerinden alınacaktır.",
+        "positions": [
+          {
+            "sira": 1,
+            "unvan": "İçişleri Bakanlığı Dernekler Denetçi Yardımcısı",
+            "adet": 15,
+            "education_level": "lisans",
+            "accepts_any_department": false,
+            "departments": [
+              "Hukuk",
+              "Siyasal Bilgiler",
+              "İktisat",
+              "İşletme",
+              "İktisadi ve İdari Bilimler"
+            ],
+            "osym_codes": [
+              "4419",
+              "4421",
+              "4431"
+            ],
+            "score_type": "KPSS_A",
+            "min_kpss": 70,
+            "cert_codes": [],
+            "cert_notes": [],
+            "yds_min_score": null,
+            "max_age": 35,
+            "gender": null,
+            "special_notes": [
+              "657 sayılı Devlet Memurları Kanunu 48. madde (A) fıkrası şartları",
+              "Giriş (sözlü) sınavı",
+              "KPSSP(23) puan türü",
+              "İlan edilen kadro sayısının en fazla dört katı aday sınava alınacaktır",
+              "Sözlü sınavda en az 70 puan alınması gerekmektedir",
+              "Yabancı dil puanı eşitlik durumunda öncelik kriteridir"
+            ]
+          }
+        ]
       },
       "inferred_education": [
         "lisans"
       ],
       "inferred_score_type": "KPSS_A",
-      "inferred_min_kpss": 70.0,
-      "inferred_dept_codes": [],
+      "inferred_min_kpss": 70,
+      "inferred_dept_codes": [
+        "4419",
+        "4421",
+        "4431"
+      ],
       "inferred_cert_codes": [],
       "inferred_max_age": 35,
       "inferred_is_kpss_free": false,
@@ -10727,7 +10815,8 @@
       ],
       "inferred_max_age": 30,
       "inferred_is_kpss_free": false,
-      "inferred_is_4b": false
+      "inferred_is_4b": false,
+      "detail_url": "/ilan/mucur-belediye-baskanligi-memur-2212/"
     },
     {
       "id": 2211,
@@ -11010,7 +11099,8 @@
       ],
       "inferred_max_age": 30,
       "inferred_is_kpss_free": false,
-      "inferred_is_4b": true
+      "inferred_is_4b": true,
+      "detail_url": "/ilan/safranbolu-belediye-baskanligi-sozlesmeli-personel-2210/"
     },
     {
       "id": 2209,
@@ -12043,7 +12133,8 @@
       "inferred_cert_codes": [],
       "inferred_max_age": 30,
       "inferred_is_kpss_free": false,
-      "inferred_is_4b": false
+      "inferred_is_4b": false,
+      "detail_url": "/ilan/bozkoy-belediye-baskanligi-zabita-memuru-2203/"
     },
     {
       "id": 2202,
@@ -13219,7 +13310,7 @@
       "sort_timestamp": "2026-12-19T19:49:47.820036",
       "end_date_str": "25 Aralık 2026",
       "is_cancellation": false,
-      "status": "BAŞVURUYA AÇIK",
+      "status": "SÜRESİ DOLDU",
       "education_level": "Resmi Kılavuzda Belirtilmiştir",
       "kpss_requirement": "Resmi İlanda Belirtilmiştir",
       "city": "İstanbul",
@@ -17004,7 +17095,7 @@
       "sort_timestamp": "2026-12-19T19:49:18.300955",
       "end_date_str": "25 Aralık 2026",
       "is_cancellation": false,
-      "status": "BAŞVURUYA AÇIK",
+      "status": "SÜRESİ DOLDU",
       "education_level": "Resmi Kılavuzda Belirtilmiştir",
       "kpss_requirement": "Resmi İlanda Belirtilmiştir",
       "city": "Türkiye Geneli / İlanda Belirtilen İller",
@@ -17096,8 +17187,7 @@
       "inferred_cert_codes": [],
       "inferred_max_age": 35,
       "inferred_is_kpss_free": false,
-      "inferred_is_4b": true,
-      "detail_url": "/ilan/yurtdisi-turkler-ve-akraba-topluluklar-baskanligi-sozlesmeli-alan-uzmani-2165/"
+      "inferred_is_4b": true
     },
     {
       "id": 2164,
@@ -19277,7 +19367,7 @@
       "sort_timestamp": "2026-12-19T19:49:08.385197",
       "end_date_str": "25 Aralık 2026",
       "is_cancellation": false,
-      "status": "BAŞVURUYA AÇIK",
+      "status": "SÜRESİ DOLDU",
       "education_level": "Resmi Kılavuzda Belirtilmiştir",
       "kpss_requirement": "Resmi İlanda Belirtilmiştir",
       "city": "Çanakkale",
@@ -19386,8 +19476,7 @@
       "inferred_cert_codes": [],
       "inferred_max_age": null,
       "inferred_is_kpss_free": false,
-      "inferred_is_4b": true,
-      "detail_url": "/ilan/canakkale-onsekiz-mart-universitesi-sozlesmeli-personel-2154/"
+      "inferred_is_4b": true
     },
     {
       "id": 2153,
@@ -19412,7 +19501,7 @@
       "sort_timestamp": "2026-12-19T19:49:07.823590",
       "end_date_str": "25 Aralık 2026",
       "is_cancellation": false,
-      "status": "BAŞVURUYA AÇIK",
+      "status": "SÜRESİ DOLDU",
       "education_level": "Resmi Kılavuzda Belirtilmiştir",
       "kpss_requirement": "Resmi İlanda Belirtilmiştir",
       "city": "İstanbul",
@@ -19515,8 +19604,7 @@
       "inferred_cert_codes": [],
       "inferred_max_age": null,
       "inferred_is_kpss_free": false,
-      "inferred_is_4b": true,
-      "detail_url": "/ilan/marmara-universitesi-sozlesmeli-personel-2153/"
+      "inferred_is_4b": true
     },
     {
       "id": 2152,
@@ -20792,7 +20880,7 @@
       "sort_timestamp": "2026-12-19T19:49:02.016069",
       "end_date_str": "25 Aralık 2026",
       "is_cancellation": false,
-      "status": "BAŞVURUYA AÇIK",
+      "status": "SÜRESİ DOLDU",
       "education_level": "Resmi Kılavuzda Belirtilmiştir",
       "kpss_requirement": "Resmi İlanda Belirtilmiştir",
       "city": "Türkiye Geneli / İlanda Belirtilen İller",
@@ -27484,7 +27572,7 @@
       "sort_timestamp": "2026-12-15T01:46:11.233750",
       "end_date_str": "25 Aralık 2026",
       "is_cancellation": false,
-      "status": "BAŞVURUYA AÇIK",
+      "status": "SÜRESİ DOLDU",
       "education_level": "Resmi Kılavuzda Belirtilmiştir",
       "kpss_requirement": "Resmi İlanda Belirtilmiştir",
       "city": "Ankara",
@@ -29514,7 +29602,7 @@
       "sort_timestamp": "2026-12-11T14:59:14.782325",
       "end_date_str": "25 Aralık 2026",
       "is_cancellation": false,
-      "status": "BAŞVURUYA AÇIK",
+      "status": "SÜRESİ DOLDU",
       "education_level": "Resmi Kılavuzda Belirtilmiştir",
       "kpss_requirement": "Resmi İlanda Belirtilmiştir",
       "city": "Antalya",
@@ -29606,7 +29694,7 @@
       "sort_timestamp": "2026-12-11T14:59:14.219000",
       "end_date_str": "25 Aralık 2026",
       "is_cancellation": false,
-      "status": "BAŞVURUYA AÇIK",
+      "status": "SÜRESİ DOLDU",
       "education_level": "Resmi Kılavuzda Belirtilmiştir",
       "kpss_requirement": "Resmi İlanda Belirtilmiştir",
       "city": "Ankara",
@@ -29743,7 +29831,7 @@
       "sort_timestamp": "2026-12-11T14:59:13.656583",
       "end_date_str": "25 Aralık 2026",
       "is_cancellation": false,
-      "status": "BAŞVURUYA AÇIK",
+      "status": "SÜRESİ DOLDU",
       "education_level": "Resmi Kılavuzda Belirtilmiştir",
       "kpss_requirement": "Resmi İlanda Belirtilmiştir",
       "city": "Bursa",
@@ -30893,7 +30981,7 @@
       "sort_timestamp": "2026-12-10T22:46:31.991253",
       "end_date_str": "25 Aralık 2026",
       "is_cancellation": false,
-      "status": "BAŞVURUYA AÇIK",
+      "status": "SÜRESİ DOLDU",
       "education_level": "Resmi Kılavuzda Belirtilmiştir",
       "kpss_requirement": "Resmi İlanda Belirtilmiştir",
       "city": "Niğde",
@@ -31039,7 +31127,7 @@
       "sort_timestamp": "2026-12-10T22:46:31.838726",
       "end_date_str": "25 Aralık 2026",
       "is_cancellation": false,
-      "status": "BAŞVURUYA AÇIK",
+      "status": "SÜRESİ DOLDU",
       "education_level": "Resmi Kılavuzda Belirtilmiştir",
       "kpss_requirement": "Resmi İlanda Belirtilmiştir",
       "city": "Karabük",
@@ -31176,7 +31264,7 @@
       "sort_timestamp": "2026-12-09T21:00:34.595695",
       "end_date_str": "25 Aralık 2026",
       "is_cancellation": false,
-      "status": "BAŞVURUYA AÇIK",
+      "status": "SÜRESİ DOLDU",
       "education_level": "Resmi Kılavuzda Belirtilmiştir",
       "kpss_requirement": "Resmi İlanda Belirtilmiştir",
       "city": "Bursa",
@@ -31271,8 +31359,7 @@
       "inferred_cert_codes": [],
       "inferred_max_age": 35,
       "inferred_is_kpss_free": false,
-      "inferred_is_4b": true,
-      "detail_url": "/ilan/bursa-teknik-universitesi-rektorlugu-2-sozlesmeli-destek-personeli-alimi-1930/"
+      "inferred_is_4b": true
     },
     {
       "id": 1926,
@@ -32276,7 +32363,8 @@
       "inferred_cert_codes": [],
       "inferred_max_age": null,
       "inferred_is_kpss_free": false,
-      "inferred_is_4b": true
+      "inferred_is_4b": true,
+      "detail_url": "/ilan/ankara-kalkinma-ajansi-personel-alimi-1909/"
     },
     {
       "id": 1908,
@@ -37977,7 +38065,7 @@
       "sort_timestamp": "2026-11-27T22:54:37.409069",
       "end_date_str": "25 Aralık 2026",
       "is_cancellation": false,
-      "status": "BAŞVURUYA AÇIK",
+      "status": "SÜRESİ DOLDU",
       "education_level": "Resmi Kılavuzda Belirtilmiştir",
       "kpss_requirement": "Resmi İlanda Belirtilmiştir",
       "city": "Türkiye Geneli / İlanda Belirtilen İller",
@@ -38541,7 +38629,7 @@
       "sort_timestamp": "2026-11-19T05:47:41.336642",
       "end_date_str": "25 Aralık 2026",
       "is_cancellation": false,
-      "status": "BAŞVURUYA AÇIK",
+      "status": "SÜRESİ DOLDU",
       "education_level": "İlgili bölüm mezuniyeti",
       "kpss_requirement": "Resmi ilanda belirtilen şartlar",
       "city": "Antalya",
@@ -38820,7 +38908,7 @@
       "sort_timestamp": "2026-11-19T05:47:17.278985",
       "end_date_str": "25 Aralık 2026",
       "is_cancellation": false,
-      "status": "BAŞVURUYA AÇIK",
+      "status": "SÜRESİ DOLDU",
       "education_level": "İlgili bölüm mezuniyeti",
       "kpss_requirement": "Resmi ilanda belirtilen şartlar",
       "city": "Bolu",
@@ -39700,7 +39788,7 @@
       "sort_timestamp": "2026-11-09T07:33:31.515776",
       "end_date_str": "25 Aralık 2026",
       "is_cancellation": false,
-      "status": "BAŞVURUYA AÇIK",
+      "status": "SÜRESİ DOLDU",
       "education_level": "İlgili bölüm mezuniyeti",
       "kpss_requirement": "Resmi ilanda belirtilen şartlar",
       "city": "Antalya",
