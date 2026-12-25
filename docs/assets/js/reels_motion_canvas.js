@@ -840,17 +840,31 @@
     }
   }
 
-  function pickBestRecorderMime() {
+  function pickBestRecorderMime(preferWebmFallback = false) {
     if (typeof MediaRecorder === "undefined" || typeof MediaRecorder.isTypeSupported !== "function") {
       return { mimeType: "", ext: "webm" };
     }
-    const candidates = [
-      { mimeType: "video/mp4;codecs=avc1.42E01E,mp4a.40.2", ext: "mp4" },
-      { mimeType: "video/mp4", ext: "mp4" },
-      { mimeType: "video/webm;codecs=vp9,opus", ext: "webm" },
-      { mimeType: "video/webm;codecs=vp8,opus", ext: "webm" },
-      { mimeType: "video/webm", ext: "webm" }
-    ];
+    const candidates = preferWebmFallback
+      ? [
+          { mimeType: "video/webm;codecs=vp8,opus", ext: "webm" },
+          { mimeType: "video/webm;codecs=vp9,opus", ext: "webm" },
+          { mimeType: "video/webm", ext: "webm" }
+        ]
+      : [
+          { mimeType: "video/mp4;codecs=avc1.640028,mp4a.40.2", ext: "mp4" },
+          { mimeType: "video/mp4;codecs=avc1.64002a,mp4a.40.2", ext: "mp4" },
+          { mimeType: "video/mp4;codecs=avc1.4d4028,mp4a.40.2", ext: "mp4" },
+          { mimeType: "video/mp4;codecs=avc1.420028,mp4a.40.2", ext: "mp4" },
+          { mimeType: "video/mp4;codecs=avc1,mp4a.40.2", ext: "mp4" },
+          { mimeType: "video/mp4;codecs=avc1.640028,opus", ext: "mp4" },
+          { mimeType: "video/mp4;codecs=avc1.420028,opus", ext: "mp4" },
+          { mimeType: "video/mp4;codecs=avc1,opus", ext: "mp4" },
+          { mimeType: "video/webm;codecs=h264,opus", ext: "webm" },
+          { mimeType: "video/webm;codecs=vp9,opus", ext: "webm" },
+          { mimeType: "video/webm;codecs=vp8,opus", ext: "webm" },
+          { mimeType: "video/mp4", ext: "mp4" },
+          { mimeType: "video/webm", ext: "webm" }
+        ];
     for (const c of candidates) {
       try {
         if (MediaRecorder.isTypeSupported(c.mimeType)) return c;
@@ -859,16 +873,83 @@
     return { mimeType: "", ext: "webm" };
   }
 
+  function probeVideoBlob(blob) {
+    return new Promise((resolve) => {
+      if (!blob || blob.size === 0 || typeof document === "undefined") {
+        resolve({ ok: false, duration: 0, width: 0, height: 0, reason: "empty" });
+        return;
+      }
+      let tempUrl = "";
+      let done = false;
+      const v = document.createElement("video");
+      v.muted = true;
+      v.playsInline = true;
+      v.preload = "metadata";
+      const finish = (res) => {
+        if (done) return;
+        done = true;
+        clearTimeout(timer);
+        try { v.pause(); v.removeAttribute("src"); v.load(); } catch (_) {}
+        if (tempUrl) {
+          try { URL.revokeObjectURL(tempUrl); } catch (_) {}
+        }
+        resolve(res);
+      };
+      const timer = setTimeout(() => {
+        finish({
+          ok: blob.size >= 40000,
+          duration: Number.isFinite(v.duration) ? v.duration : 0,
+          width: v.videoWidth || 0,
+          height: v.videoHeight || 0,
+          reason: "timeout"
+        });
+      }, 3500);
+      v.onloadedmetadata = () => {
+        const w = v.videoWidth || 0;
+        const h = v.videoHeight || 0;
+        const d = Number.isFinite(v.duration) ? v.duration : 0;
+        finish({ ok: w > 0 && h > 0 && blob.size >= 40000, duration: d, width: w, height: h, reason: "metadata" });
+      };
+      v.onerror = () => {
+        finish({ ok: false, duration: 0, width: 0, height: 0, reason: "decode_error" });
+      };
+      try {
+        tempUrl = URL.createObjectURL(blob);
+        v.src = tempUrl;
+      } catch (_) {
+        finish({ ok: false, duration: 0, width: 0, height: 0, reason: "url_error" });
+      }
+    });
+  }
+
+  function _extFromMime(mime, fallbackExt) {
+    const m = String(mime || "").toLowerCase();
+    if (m.includes("mp4")) return "mp4";
+    if (m.includes("webm")) return "webm";
+    return fallbackExt || "mp4";
+  }
+
+  async function _preloadAudioBuffer(audioCtx, url) {
+    if (!audioCtx || !url) return null;
+    try {
+      const resp = await fetch(url);
+      if (!resp.ok) return null;
+      const ab = await resp.arrayBuffer();
+      return await audioCtx.decodeAudioData(ab.slice(0));
+    } catch (err) {
+      console.debug("Reels export ses çözülemedi:", url, err);
+      return null;
+    }
+  }
+
   async function exportVideo(opts) {
     if (typeof MediaRecorder === "undefined") {
       throw new Error("Tarayıcınız video kaydını (MediaRecorder) desteklemiyor. Chrome veya Edge ile deneyin.");
     }
     const dur = Math.max(8, Math.min(18, Number(opts.durationSec) || 12));
     const fps = 30;
-    const canvas = document.createElement("canvas");
-    canvas.width = W;
-    canvas.height = H;
-    const ctx = canvas.getContext("2d");
+    const ownsAudioCtx = !opts.audioCtx;
+    let sharedAudioCtx = opts.audioCtx || null;
 
     const [bgImg, logoImg] = await Promise.all([
       loadCorsImage(opts.bgUrl || ""),
@@ -912,163 +993,254 @@
       logoImg
     };
 
-    const videoStream = canvas.captureStream(fps);
-    let audioCtx = null;
-    let audioSrc = null;
-    let voiceSrc = null;
-    let combinedStream = videoStream;
+    const AC = root.AudioContext || root.webkitAudioContext;
+    if (!sharedAudioCtx && AC) {
+      try { sharedAudioCtx = new AC(); } catch (_) { sharedAudioCtx = null; }
+    }
 
-    const hasMusic = Boolean(opts.musicUrl);
-    const hasVoiceUrl = Boolean(opts.voiceAudioUrl);
-    if (hasMusic || hasVoiceUrl) {
+    // Ses dosyalarını kayıt başlamadan önce decode et (henüz gain ramp planlama!)
+    const [voiceDecoded, musicDecoded] = await Promise.all([
+      sharedAudioCtx && opts.voiceAudioUrl ? _preloadAudioBuffer(sharedAudioCtx, opts.voiceAudioUrl) : Promise.resolve(null),
+      sharedAudioCtx && opts.musicUrl ? _preloadAudioBuffer(sharedAudioCtx, opts.musicUrl) : Promise.resolve(null)
+    ]);
+
+    async function _recordOnce(preferWebmFallback) {
+      const canvas = document.createElement("canvas");
+      canvas.width = W;
+      canvas.height = H;
+      canvas.setAttribute("aria-hidden", "true");
+      canvas.style.cssText = "position:fixed;left:-9999px;top:0;width:108px;height:192px;opacity:0.01;pointer-events:none;";
+      document.body.appendChild(canvas);
+
+      const ctx = canvas.getContext("2d");
+      let videoStream = null;
+      let combinedStream = null;
+      let dest = null;
+      let carrierOsc = null;
+      let carrierGain = null;
+      let musicSrc = null;
+      let voiceSrc = null;
+      let musicGain = null;
+      let voiceGain = null;
+      let recorder = null;
+      let attemptCtx = sharedAudioCtx;
+      if (attemptCtx && attemptCtx.state === "closed" && AC) {
+        try { attemptCtx = new AC(); sharedAudioCtx = attemptCtx; } catch (_) { attemptCtx = null; }
+      }
+
       try {
-        const AC = root.AudioContext || root.webkitAudioContext;
-        if (AC) {
-          audioCtx = new AC();
-          const dest = audioCtx.createMediaStreamDestination();
-          let attachedAny = false;
-          let voiceDurationSec = 0;
+        videoStream = canvas.captureStream(fps);
+        const vTracks = videoStream.getVideoTracks();
+        const vTrack = vTracks[0] || null;
+        combinedStream = videoStream;
 
-          if (hasVoiceUrl) {
-            try {
-              const vResp = await fetch(opts.voiceAudioUrl);
-              if (vResp.ok) {
-                const vBuf = await vResp.arrayBuffer();
-                const vDecoded = await audioCtx.decodeAudioData(vBuf.slice(0));
-                voiceDurationSec = vDecoded.duration || 0;
-                const vGain = audioCtx.createGain();
-                vGain.gain.setValueAtTime(1.0, audioCtx.currentTime);
-                voiceSrc = audioCtx.createBufferSource();
-                voiceSrc.buffer = vDecoded;
-                voiceSrc.connect(vGain);
-                vGain.connect(dest);
-                attachedAny = true;
-              }
-            } catch (vErr) {
-              console.debug("Reels export spiker sesi eklenemedi:", vErr);
+        if (attemptCtx) {
+          try {
+            dest = attemptCtx.createMediaStreamDestination();
+            // Sessiz taşıyıcı osilatör: sessiz modda bile muxer'a geçerli ses akışı sağlar
+            carrierOsc = attemptCtx.createOscillator();
+            carrierOsc.frequency.value = 440;
+            carrierGain = attemptCtx.createGain();
+            carrierGain.gain.value = 0.00001;
+            carrierOsc.connect(carrierGain);
+            carrierGain.connect(dest);
+
+            if (voiceDecoded) {
+              voiceGain = attemptCtx.createGain();
+              voiceGain.gain.value = 1.0;
+              voiceSrc = attemptCtx.createBufferSource();
+              voiceSrc.buffer = voiceDecoded;
+              voiceSrc.connect(voiceGain);
+              voiceGain.connect(dest);
             }
-          }
-
-          if (hasMusic) {
-            try {
-              const resp = await fetch(opts.musicUrl);
-              if (resp.ok) {
-                const arrBuf = await resp.arrayBuffer();
-                const decoded = await audioCtx.decodeAudioData(arrBuf.slice(0));
-                const gain = audioCtx.createGain();
-                const baseVol = Math.max(0.06, Math.min(0.55, Number(opts.musicVolume) || 0.2));
-                const duckVol = Math.max(0.03, baseVol * 0.34);
-                const now = audioCtx.currentTime;
-                gain.gain.setValueAtTime(0.001, now);
-                gain.gain.linearRampToValueAtTime(baseVol, now + 0.4);
-                if (voiceDurationSec > 0.2) {
-                  gain.gain.linearRampToValueAtTime(duckVol, now + 0.45);
-                  const duckEnd = Math.min(dur - 0.8, 0.5 + voiceDurationSec);
-                  gain.gain.setValueAtTime(duckVol, now + Math.max(0.5, duckEnd));
-                  gain.gain.linearRampToValueAtTime(baseVol, now + Math.min(dur - 0.2, duckEnd + 0.45));
-                }
-                gain.gain.setValueAtTime(baseVol, now + Math.max(1.2, dur - 1.3));
-                gain.gain.linearRampToValueAtTime(0.001, now + dur);
-
-                audioSrc = audioCtx.createBufferSource();
-                audioSrc.buffer = decoded;
-                audioSrc.loop = true;
-                audioSrc.connect(gain);
-                gain.connect(dest);
-                attachedAny = true;
-              }
-            } catch (mErr) {
-              console.debug("Reels export fon müziği eklenemedi:", mErr);
+            if (musicDecoded) {
+              musicGain = attemptCtx.createGain();
+              musicGain.gain.value = 0.001;
+              musicSrc = attemptCtx.createBufferSource();
+              musicSrc.buffer = musicDecoded;
+              musicSrc.loop = true;
+              musicSrc.connect(musicGain);
+              musicGain.connect(dest);
             }
-          }
-
-          if (attachedAny) {
             combinedStream = new MediaStream([
-              ...videoStream.getVideoTracks(),
+              ...vTracks,
               ...dest.stream.getAudioTracks()
             ]);
+          } catch (audioErr) {
+            console.debug("Reels export ses kanalı atlandı:", audioErr);
+            combinedStream = videoStream;
           }
         }
-      } catch (audioErr) {
-        console.debug("Reels export ses ekleme atlandı (sessiz devam):", audioErr);
+
+        const fmt = pickBestRecorderMime(preferWebmFallback);
+        const recOpts = fmt.mimeType
+          ? { mimeType: fmt.mimeType, videoBitsPerSecond: 6000000, audioBitsPerSecond: 128000 }
+          : { videoBitsPerSecond: 6000000 };
+        recorder = new MediaRecorder(combinedStream, recOpts);
+        const chunks = [];
+        recorder.ondataavailable = (ev) => {
+          if (ev.data && ev.data.size > 0) chunks.push(ev.data);
+        };
+        const stopPromise = new Promise((resolve, reject) => {
+          recorder.onstop = () => {
+            const actualMime = recorder.mimeType || fmt.mimeType || "video/webm";
+            resolve({ blob: new Blob(chunks, { type: actualMime }), actualMime });
+          };
+          recorder.onerror = (e) => reject(e.error || new Error("Video kaydı sırasında hata oluştu."));
+        });
+
+        drawFrame(ctx, renderState, 0);
+        if (vTrack && typeof vTrack.requestFrame === "function") {
+          try { vTrack.requestFrame(); } catch (_) {}
+        }
+        recorder.start(250);
+
+        if (attemptCtx) {
+          try {
+            if (attemptCtx.state === "suspended") await attemptCtx.resume();
+            const t0 = attemptCtx.currentTime + 0.02;
+            if (carrierOsc) carrierOsc.start(t0);
+            if (musicSrc && musicGain) {
+              const baseVol = Math.max(0.06, Math.min(0.55, Number(opts.musicVolume) || 0.2));
+              const duckVol = Math.max(0.03, baseVol * 0.34);
+              const voiceDur = voiceDecoded ? (voiceDecoded.duration || 0) : 0;
+              musicGain.gain.setValueAtTime(0.001, t0);
+              musicGain.gain.linearRampToValueAtTime(baseVol, t0 + 0.38);
+              if (voiceDur > 0.2) {
+                musicGain.gain.linearRampToValueAtTime(duckVol, t0 + 0.45);
+                const duckEnd = Math.min(dur - 0.8, 0.5 + voiceDur);
+                musicGain.gain.setValueAtTime(duckVol, t0 + Math.max(0.5, duckEnd));
+                musicGain.gain.linearRampToValueAtTime(baseVol, t0 + Math.min(dur - 0.2, duckEnd + 0.45));
+              }
+              musicGain.gain.setValueAtTime(baseVol, t0 + Math.max(1.2, dur - 1.2));
+              musicGain.gain.linearRampToValueAtTime(0.001, t0 + dur);
+              musicSrc.start(t0);
+            }
+            if (voiceSrc) voiceSrc.start(t0 + 0.45);
+          } catch (_) {}
+        }
+
+        const totalFrames = Math.round(dur * fps);
+        const startTs = performance.now();
+        let cancelled = false;
+
+        await new Promise((resolve) => {
+          let frameIdx = 1;
+          const tick = () => {
+            if (opts.signal && opts.signal.aborted) {
+              cancelled = true;
+              resolve();
+              return;
+            }
+            const elapsed = Math.min(dur, (performance.now() - startTs) / 1000);
+            drawFrame(ctx, renderState, elapsed);
+            if (vTrack && typeof vTrack.requestFrame === "function") {
+              try { vTrack.requestFrame(); } catch (_) {}
+            }
+            if (typeof opts.onProgress === "function") {
+              opts.onProgress(Math.min(100, Math.round((elapsed / dur) * 100)), elapsed, dur);
+            }
+            if (elapsed >= dur || frameIdx >= totalFrames + 2) {
+              resolve();
+              return;
+            }
+            frameIdx++;
+            const targetMs = frameIdx * (1000 / fps);
+            const waitMs = Math.max(4, Math.min(40, targetMs - (performance.now() - startTs)));
+            setTimeout(tick, waitMs);
+          };
+          setTimeout(tick, 1000 / fps);
+        });
+
+        await new Promise((r) => setTimeout(r, 120));
+        try { if (recorder.state === "recording") recorder.requestData(); } catch (_) {}
+        try { if (recorder.state !== "inactive") recorder.stop(); } catch (_) {}
+
+        // KRİTİK: Önce recorder.onstop ile blob tamamlansın, sonra ses/canvas kapatılsın!
+        const { blob, actualMime } = await stopPromise;
+        const actualExt = _extFromMime(actualMime, fmt.ext);
+
+        try { if (carrierOsc) carrierOsc.stop(); } catch (_) {}
+        try { if (musicSrc) musicSrc.stop(); } catch (_) {}
+        try { if (voiceSrc) voiceSrc.stop(); } catch (_) {}
+        try { if (combinedStream) combinedStream.getTracks().forEach((t) => t.stop()); } catch (_) {}
+        try { if (videoStream) videoStream.getTracks().forEach((t) => t.stop()); } catch (_) {}
+
+        if (cancelled) {
+          return { cancelled: true, blob: null, actualMime, actualExt, probe: null };
+        }
+        const probe = await probeVideoBlob(blob);
+        return { cancelled: false, blob, actualMime, actualExt, probe };
+      } finally {
+        try { if (carrierOsc) carrierOsc.stop(); } catch (_) {}
+        try { if (musicSrc) musicSrc.stop(); } catch (_) {}
+        try { if (voiceSrc) voiceSrc.stop(); } catch (_) {}
+        try { if (combinedStream) combinedStream.getTracks().forEach((t) => t.stop()); } catch (_) {}
+        try { if (videoStream) videoStream.getTracks().forEach((t) => t.stop()); } catch (_) {}
+        try { canvas.remove(); } catch (_) {}
       }
     }
 
-    const fmt = pickBestRecorderMime();
-    const recOpts = fmt.mimeType
-      ? { mimeType: fmt.mimeType, videoBitsPerSecond: 6500000, audioBitsPerSecond: 128000 }
-      : { videoBitsPerSecond: 6500000 };
-    const recorder = new MediaRecorder(combinedStream, recOpts);
-    const chunks = [];
-    recorder.ondataavailable = (ev) => {
-      if (ev.data && ev.data.size > 0) chunks.push(ev.data);
-    };
-
-    const stopPromise = new Promise((resolve, reject) => {
-      recorder.onstop = () => resolve(new Blob(chunks, { type: fmt.mimeType || "video/webm" }));
-      recorder.onerror = (e) => reject(e.error || new Error("Video kaydı sırasında hata oluştu."));
-    });
-
-    drawFrame(ctx, renderState, 0);
-    recorder.start(250);
-    if (audioCtx) {
-      try {
-        if (audioCtx.state === "suspended") await audioCtx.resume();
-        const t0 = audioCtx.currentTime;
-        if (audioSrc) audioSrc.start(t0);
-        if (voiceSrc) voiceSrc.start(t0 + 0.45);
-      } catch (_) {}
-    }
-
-    const startTs = performance.now();
-    let cancelled = false;
-
-    await new Promise((resolve) => {
-      const step = (nowTs) => {
-        if (opts.signal && opts.signal.aborted) {
-          cancelled = true;
-          resolve();
-          return;
+    try {
+      let attempt = await _recordOnce(false);
+      if (attempt.cancelled) {
+        return { cancelled: true, ext: attempt.actualExt, sizeBytes: 0 };
+      }
+      const needFallback = !attempt.blob || attempt.blob.size < 40000 || !attempt.probe || !attempt.probe.ok;
+      if (needFallback) {
+        console.debug("Reels primary codec doğrulamadan geçemedi, WebM yedeği deneniyor...", attempt.probe, attempt.blob && attempt.blob.size);
+        const fb = await _recordOnce(true);
+        if (fb.cancelled) {
+          return { cancelled: true, ext: fb.actualExt, sizeBytes: 0 };
         }
-        const elapsed = (nowTs - startTs) / 1000;
-        const clamped = Math.min(dur, Math.max(0, elapsed));
-        drawFrame(ctx, renderState, clamped);
-        if (typeof opts.onProgress === "function") {
-          opts.onProgress(Math.min(100, Math.round((clamped / dur) * 100)), clamped, dur);
+        if (fb.blob && fb.blob.size > (attempt.blob ? attempt.blob.size : 0)) {
+          attempt = fb;
         }
-        if (elapsed >= dur) {
-          resolve();
-          return;
+      }
+
+      if (!attempt.blob || attempt.blob.size < 40000) {
+        throw new Error("Oluşturulan video dosyası beklenenden küçük/bozuk çıktı. Chrome veya Edge masaüstünde yeniden deneyin.");
+      }
+      if (attempt.probe && attempt.probe.reason === "metadata" && (attempt.probe.width === 0 || attempt.probe.height === 0)) {
+        throw new Error("Tarayıcı bu video kodlamasında görüntü katmanı oluşturamadı. Lütfen Chrome/Edge güncel sürümüyle tekrar deneyin.");
+      }
+
+      const safeSlug = String(opts.slug || "kpr-ilan").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 36) || "kpr-ilan";
+      const effStyle = resolveStyle(opts.style, (opts.form || {}).template_type === "son_dakika_bulten", (opts.form || {}).template_type || "");
+      const filename = `kpr-reels-${safeSlug}-${effStyle}.${attempt.actualExt}`;
+      const blobUrl = URL.createObjectURL(attempt.blob);
+
+      if (opts.autoDownload !== false) {
+        const a = document.createElement("a");
+        a.href = blobUrl;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        if (!opts.keepBlobUrl) {
+          setTimeout(() => { try { URL.revokeObjectURL(blobUrl); } catch (_) {} }, 60000);
         }
-        requestAnimationFrame(step);
+      }
+
+      return {
+        cancelled: false,
+        filename,
+        ext: attempt.actualExt,
+        mimeType: attempt.actualMime,
+        sizeBytes: attempt.blob.size,
+        durationSec: (attempt.probe && attempt.probe.duration && Number.isFinite(attempt.probe.duration)) ? attempt.probe.duration : dur,
+        width: (attempt.probe && attempt.probe.width) ? attempt.probe.width : W,
+        height: (attempt.probe && attempt.probe.height) ? attempt.probe.height : H,
+        blob: attempt.blob,
+        blobUrl
       };
-      requestAnimationFrame(step);
-    });
-
-    try { if (audioSrc) audioSrc.stop(); } catch (_) {}
-    try { if (voiceSrc) voiceSrc.stop(); } catch (_) {}
-    try { if (audioCtx) await audioCtx.close(); } catch (_) {}
-    try { if (recorder.state !== "inactive") recorder.stop(); } catch (_) {}
-
-    const blob = await stopPromise;
-    if (cancelled) {
-      return { cancelled: true, ext: fmt.ext, sizeBytes: 0 };
+    } finally {
+      if (sharedAudioCtx && (ownsAudioCtx || opts.closeAudioCtx !== false)) {
+        try {
+          if (sharedAudioCtx.state !== "closed") await sharedAudioCtx.close();
+        } catch (_) {}
+      }
     }
-
-    const safeSlug = String(opts.slug || "kpr-ilan").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 36) || "kpr-ilan";
-    const effStyle = resolveStyle(opts.style, (opts.form || {}).template_type === "son_dakika_bulten", (opts.form || {}).template_type || "");
-    const filename = `kpr-reels-${safeSlug}-${effStyle}.${fmt.ext}`;
-
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = filename;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(() => { try { URL.revokeObjectURL(url); } catch (_) {} }, 12000);
-
-    return { cancelled: false, filename, ext: fmt.ext, sizeBytes: blob.size };
   }
 
   root.KPRReelsCanvas = {
@@ -1077,6 +1249,8 @@
     buildWordPhrases,
     loadCorsImage,
     drawFrame,
-    exportVideo
+    exportVideo,
+    pickBestRecorderMime,
+    probeVideoBlob
   };
 })(window);

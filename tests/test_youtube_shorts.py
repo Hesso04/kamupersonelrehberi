@@ -147,23 +147,49 @@ class TestPatronUiAndWorkflowParity(unittest.TestCase):
     def test_ui_parity_syntax_and_youtube_controls(self) -> None:
         w_js = ROOT_DIR / "website" / "assets" / "js" / "social_studio_ui.js"
         d_js = ROOT_DIR / "docs" / "assets" / "js" / "social_studio_ui.js"
+        w_reels = ROOT_DIR / "website" / "assets" / "js" / "reels_motion_canvas.js"
+        d_reels = ROOT_DIR / "docs" / "assets" / "js" / "reels_motion_canvas.js"
+        w_shorts = ROOT_DIR / "website" / "assets" / "js" / "yt_shorts_motion_canvas.js"
+        d_shorts = ROOT_DIR / "docs" / "assets" / "js" / "yt_shorts_motion_canvas.js"
         w_html = ROOT_DIR / "website" / "patron" / "index.html"
         d_html = ROOT_DIR / "docs" / "patron" / "index.html"
 
         self.assertEqual(w_js.read_bytes(), d_js.read_bytes(), "social_studio_ui.js parity mismatch")
+        self.assertEqual(w_reels.read_bytes(), d_reels.read_bytes(), "reels_motion_canvas.js parity mismatch")
+        self.assertEqual(w_shorts.read_bytes(), d_shorts.read_bytes(), "yt_shorts_motion_canvas.js parity mismatch")
         self.assertEqual(w_html.read_bytes(), d_html.read_bytes(), "patron/index.html parity mismatch")
 
-        for p in (w_js, d_js):
+        for p in (w_js, d_js, w_reels, d_reels, w_shorts, d_shorts):
             proc = subprocess.run(["node", "--check", str(p)], capture_output=True, text=True)
             self.assertEqual(proc.returncode, 0, f"node --check failed for {p}: {proc.stderr}")
 
         js_txt = w_js.read_text(encoding="utf-8")
+        reels_txt = w_reels.read_text(encoding="utf-8")
+        shorts_txt = w_shorts.read_text(encoding="utf-8")
         html_txt = w_html.read_text(encoding="utf-8")
+
         self.assertIn("youtube_shorts_publish", js_txt)
         self.assertIn("quickToggleYouTubeChannel", js_txt)
+        self.assertIn("KPRShortsCanvas", shorts_txt)
+        self.assertIn("scheduleSfxTimeline", shorts_txt)
+        self.assertIn("probeVideoBlob", reels_txt)
         self.assertIn('id="ss-cfg-yt-shorts"', html_txt)
         self.assertIn("triggerCloudStudio('test_youtube', true)", html_txt)
-        self.assertIn("/assets/js/social_studio_ui.js?v=4.8.0", html_txt)
+        self.assertIn('data-ss-pmode="shorts"', html_txt)
+        for token in (
+            'id="ss-yt-shorts-kit"',
+            'id="ss-yt-title-inp"',
+            'id="ss-yt-desc-inp"',
+            'id="ss-yt-tags-inp"',
+            'id="ss-yt-pin-inp"',
+            'id="ss-export-ready-box"',
+            'id="ss-shorts-sfx-sel"',
+            'id="ss-shorts-theme-sel"',
+            "/assets/js/reels_motion_canvas.js?v=2.1.0",
+            "/assets/js/yt_shorts_motion_canvas.js?v=1.0.0",
+            "/assets/js/social_studio_ui.js?v=5.0.0",
+        ):
+            self.assertIn(token, html_txt, f"Missing {token} in patron/index.html")
 
     def test_workflow_contains_youtube_secrets_and_action(self) -> None:
         wf_txt = (ROOT_DIR / ".github" / "workflows" / "social_studio_autopilot.yml").read_text(encoding="utf-8")

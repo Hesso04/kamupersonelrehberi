@@ -119,6 +119,21 @@
     reelsStyle: "auto",
     reelsSubtitles: true,
     reelsSafeZone: false,
+    shortsDuration: 20,
+    shortsTheme: "auto",
+    shortsSfxPreset: "soft",
+    shortsSubtitles: true,
+    shortsSafeZone: true,
+    _shortsSfxStop: null,
+    _lastExport: null,
+    ytKit: {
+      title: "",
+      description: "",
+      tags: "",
+      pinned: "",
+      hashtags: "",
+      manual: {}
+    },
     reelsExporting: false,
     reelsExportAbort: null,
     _reelsRenderState: null,
@@ -739,6 +754,15 @@
     if (subChk) subChk.checked = Boolean(SS.reelsSubtitles !== false);
     const szChk = document.getElementById("ss-reels-safezone-chk");
     if (szChk) szChk.checked = Boolean(SS.reelsSafeZone);
+
+    const shThSel = document.getElementById("ss-shorts-theme-sel");
+    if (shThSel) shThSel.value = SS.shortsTheme || "auto";
+    const shSfxSel = document.getElementById("ss-shorts-sfx-sel");
+    if (shSfxSel) shSfxSel.value = SS.shortsSfxPreset || "soft";
+    const shSubChk = document.getElementById("ss-shorts-subtitles-chk");
+    if (shSubChk) shSubChk.checked = Boolean(SS.shortsSubtitles !== false);
+    const shSzChk = document.getElementById("ss-shorts-safezone-chk");
+    if (shSzChk) shSzChk.checked = Boolean(SS.shortsSafeZone !== false);
   }
 
   function onReelsStyleChange() {
@@ -750,7 +774,7 @@
     if (szChk) SS.reelsSafeZone = Boolean(szChk.checked);
     SS.config.reels_style = SS.reelsStyle;
     SS.config.reels_subtitles = SS.reelsSubtitles;
-    if (SS._reelsRenderState) {
+    if (SS.previewMode === "reels" && SS._reelsRenderState) {
       SS._reelsRenderState.style = SS.reelsStyle;
       SS._reelsRenderState.showSubtitles = SS.reelsSubtitles;
       SS._reelsRenderState.showSafeZone = SS.reelsSafeZone;
@@ -758,6 +782,40 @@
     } else if (SS.previewMode === "reels") {
       renderLivePreview();
     }
+  }
+
+  function onShortsStyleChange() {
+    const thSel = document.getElementById("ss-shorts-theme-sel");
+    if (thSel) SS.shortsTheme = thSel.value || "auto";
+    const sfxSel = document.getElementById("ss-shorts-sfx-sel");
+    if (sfxSel) SS.shortsSfxPreset = sfxSel.value || "soft";
+    const subChk = document.getElementById("ss-shorts-subtitles-chk");
+    if (subChk) SS.shortsSubtitles = Boolean(subChk.checked);
+    const szChk = document.getElementById("ss-shorts-safezone-chk");
+    if (szChk) SS.shortsSafeZone = Boolean(szChk.checked);
+    _saveShortsPrefsToLocal();
+    if (SS.previewMode === "shorts" && SS._reelsRenderState) {
+      SS._reelsRenderState.theme = SS.shortsTheme;
+      SS._reelsRenderState.showSubtitles = SS.shortsSubtitles;
+      SS._reelsRenderState.showSafeZone = SS.shortsSafeZone;
+      _paintReelsCanvasAt(SS.reelsElapsed);
+    } else if (SS.previewMode === "shorts") {
+      renderLivePreview();
+    }
+  }
+
+  function testShortsSfx() {
+    if (!root.KPRShortsCanvas || typeof root.KPRShortsCanvas.previewSfxSample !== "function") {
+      toast("SFX motoru henüz yüklenmedi.");
+      return;
+    }
+    const preset = SS.shortsSfxPreset || "soft";
+    if (preset === "off") {
+      toast("Ses efektleri kapalı ('Kapalı'). Önce Yumuşak veya Canlı seçin.");
+      return;
+    }
+    const ok = root.KPRShortsCanvas.previewSfxSample(preset);
+    toast(ok ? `🔔 YouTube Shorts efekt paketi (${preset === "vivid" ? "Canlı" : "Yumuşak"}) çalınıyor` : "Ses efekti çalınamadı.");
   }
 
   function onReelsAudioSettingChange() {
@@ -980,6 +1038,7 @@
 
   async function init() {
     _loadReelsPrefsFromLocal();
+    _loadShortsPrefsFromLocal();
     updateSocialAuthBar();
     _bindExplorerEvents();
     _bindPreviewResize();
@@ -1845,6 +1904,7 @@
     if (candSel) candSel.value = "";
     syncFormToInputs();
     renderLivePreview();
+    refreshYouTubeKit(false);
     toast("Sıfırdan özel duyuru taslağı açıldı ✓");
   }
 
@@ -1852,9 +1912,11 @@
     if (!j) return;
     SS.form = _buildStudioDataFromJob(j);
     SS.reelsVoiceManual = false;
+    SS.ytKit.manual = {};
     closeInlineEditor(true);
     syncFormToInputs();
     _syncReelsAudioPanelInputs();
+    refreshYouTubeKit(true);
     renderLivePreview();
   }
 
@@ -1862,9 +1924,11 @@
     if (!n) return;
     SS.form = _buildStudioDataFromNews(n, isRaw);
     SS.reelsVoiceManual = false;
+    SS.ytKit.manual = {};
     closeInlineEditor(true);
     syncFormToInputs();
     _syncReelsAudioPanelInputs();
+    refreshYouTubeKit(true);
     renderLivePreview();
   }
 
@@ -1999,12 +2063,14 @@
       }
     }
     renderLivePreview();
+    refreshYouTubeKit(false);
   }
 
   function updateRow(idx, key, val) {
     if (SS.form.rows[idx]) {
       SS.form.rows[idx][key] = val;
       renderLivePreview();
+      refreshYouTubeKit(false);
     }
   }
 
@@ -2431,49 +2497,114 @@
     return `${mm}:${ss}`;
   }
 
+  function _isVideoMode(mode = SS.previewMode) {
+    return mode === "reels" || mode === "shorts";
+  }
+
+  function _activeVideoDuration(mode = SS.previewMode) {
+    if (mode === "shorts") {
+      return Math.max(15, Math.min(30, Number(SS.shortsDuration) || 20));
+    }
+    return Math.max(10, Math.min(15, Number(SS.reelsDuration) || 12));
+  }
+
   function _updateReelsTimerUI(elapsed) {
     const el = document.getElementById("ss-reels-timer");
     if (!el) return;
-    const dur = Math.max(10, Math.min(15, Number(SS.reelsDuration) || 12));
+    const dur = _activeVideoDuration();
     el.textContent = `${_formatMmSs(Math.min(elapsed, dur))} / ${_formatMmSs(dur)}`;
   }
 
   function _syncReelsTransportUI() {
+    const isShorts = SS.previewMode === "shorts";
     const isReels = SS.previewMode === "reels";
+    const isVideo = isReels || isShorts;
+
     const bar = document.getElementById("ss-reels-transport");
-    if (bar) bar.classList.toggle("visible", isReels);
+    if (bar) {
+      bar.classList.toggle("visible", isVideo);
+      bar.classList.toggle("ss-shorts-bar", isShorts);
+    }
     const audioPanel = document.getElementById("ss-reels-audio-panel");
-    if (audioPanel) audioPanel.style.display = isReels ? "block" : "none";
+    if (audioPanel) audioPanel.style.display = isVideo ? "block" : "none";
+    const igSection = document.getElementById("ss-ig-reels-style-section");
+    if (igSection) igSection.style.display = isReels ? "block" : "none";
+    const shSection = document.getElementById("ss-shorts-style-section");
+    if (shSection) shSection.style.display = isShorts ? "block" : "none";
+    const ytKitEl = document.getElementById("ss-yt-shorts-kit");
+    if (ytKitEl) ytKitEl.classList.toggle("visible", isShorts);
+
     const dlReelsBtn = document.getElementById("ss-btn-dl-reels");
     if (dlReelsBtn) dlReelsBtn.style.display = isReels ? "inline-flex" : "none";
+    const dlShortsBtn = document.getElementById("ss-btn-dl-shorts");
+    if (dlShortsBtn) dlShortsBtn.style.display = isShorts ? "inline-flex" : "none";
+    const dlJpgBtn = document.getElementById("ss-btn-dl-jpg");
+    if (dlJpgBtn) dlJpgBtn.style.display = isVideo ? "none" : "inline-flex";
+
     const editToggle = document.getElementById("ss-studio-edit-toggle");
-    if (editToggle) editToggle.style.display = isReels ? "none" : "inline-flex";
+    if (editToggle) editToggle.style.display = isVideo ? "none" : "inline-flex";
     const editHint = document.getElementById("ss-edit-hint-bar");
-    if (editHint) editHint.style.display = (!isReels && SS.studioEditMode) ? "flex" : "none";
+    if (editHint) editHint.style.display = (!isVideo && SS.studioEditMode) ? "flex" : "none";
     const vTools = document.getElementById("ss-studio-visual-tools");
-    if (vTools) vTools.style.display = isReels ? "none" : "block";
+    if (vTools) vTools.style.display = isVideo ? "none" : "block";
     const stage = document.getElementById("ss-live-preview-stage");
-    if (stage) stage.classList.toggle("ss-edit-mode", !isReels && SS.studioEditMode);
-    if (isReels) {
+    if (stage) stage.classList.toggle("ss-edit-mode", !isVideo && SS.studioEditMode);
+
+    const rDurGrp = document.getElementById("ss-reels-dur-group");
+    if (rDurGrp) rDurGrp.style.display = isReels ? "inline-flex" : "none";
+    const sDurGrp = document.getElementById("ss-shorts-dur-group");
+    if (sDurGrp) sDurGrp.style.display = isShorts ? "inline-flex" : "none";
+    const rSceneBtns = document.getElementById("ss-reels-scene-btns");
+    if (rSceneBtns) rSceneBtns.style.display = isReels ? "flex" : "none";
+    const sSceneBtns = document.getElementById("ss-shorts-scene-btns");
+    if (sSceneBtns) sSceneBtns.style.display = isShorts ? "flex" : "none";
+
+    const expBtn = document.getElementById("ss-reels-export-btn");
+    if (expBtn) {
+      expBtn.textContent = isShorts ? "📥 YT Shorts İndir" : "📥 Reels İndir";
+      expBtn.style.background = isShorts ? "#EF4444" : "#F5B82E";
+      expBtn.style.color = isShorts ? "#FFFFFF" : "#090D16";
+    }
+    const scr = document.getElementById("ss-reels-scrubber");
+    if (scr) scr.style.accentColor = isShorts ? "#EF4444" : "#F5B82E";
+    const tmr = document.getElementById("ss-reels-timer");
+    if (tmr) tmr.style.color = isShorts ? "#FCA5A5" : "#F5B82E";
+    const rbBtn = document.getElementById("ss-btn-rebuild-reels");
+    if (rbBtn) {
+      rbBtn.textContent = isShorts
+        ? "💾 Değişiklikleri Kaydet & Shorts'u Yeniden Oluştur"
+        : "💾 Değişiklikleri Kaydet & Reels'i Yeniden Oluştur";
+      rbBtn.style.background = isShorts ? "#EF4444" : "#F5B82E";
+      rbBtn.style.color = isShorts ? "#FFFFFF" : "#090D16";
+    }
+
+    if (isVideo) {
       closeInlineEditor(true);
       renderMusicSelectors();
       _syncReelsAudioPanelInputs();
+      if (isShorts) refreshYouTubeKit(false);
     } else {
       _syncStudioVisualInputs();
     }
 
     const playBtn = document.getElementById("ss-reels-play-btn");
     if (playBtn) {
-      playBtn.textContent = SS.reelsPlaying ? "⏹ Durdur" : "▶ Reels Oynat (Sesli)";
+      playBtn.textContent = SS.reelsPlaying
+        ? "⏹ Durdur"
+        : (isShorts ? "▶ Shorts Oynat (Ses + SFX)" : "▶ Reels Oynat (Sesli)");
     }
     const muteBtn = document.getElementById("ss-reels-mute-btn");
     if (muteBtn) {
       muteBtn.textContent = SS.reelsMuted ? "🔇" : "🔊";
       muteBtn.title = SS.reelsMuted ? "Sesi Aç" : "Sesi Kapat";
     }
-    const dur = Math.max(10, Math.min(15, Number(SS.reelsDuration) || 12));
+    const rDur = _activeVideoDuration("reels");
     document.querySelectorAll("[data-ss-rdur]").forEach((btn) => {
-      btn.classList.toggle("active", Number(btn.getAttribute("data-ss-rdur")) === dur);
+      btn.classList.toggle("active", Number(btn.getAttribute("data-ss-rdur")) === rDur);
+    });
+    const sDur = _activeVideoDuration("shorts");
+    document.querySelectorAll("[data-ss-sdur]").forEach((btn) => {
+      btn.classList.toggle("active", Number(btn.getAttribute("data-ss-sdur")) === sDur);
     });
     _updateReelsTimerUI(SS.reelsElapsed);
   }
@@ -2493,6 +2624,33 @@
         reelsVoiceEnabled: Boolean(SS.reelsVoiceEnabled),
         reelsVoiceId: SS.reelsVoiceId || "tr-TR-EmelNeural"
       }));
+    } catch (_) {}
+  }
+
+  function _saveShortsPrefsToLocal() {
+    try {
+      localStorage.setItem("kpr_shorts_studio_prefs", JSON.stringify({
+        shortsDuration: Math.max(15, Math.min(30, Number(SS.shortsDuration) || 20)),
+        shortsTheme: SS.shortsTheme || "auto",
+        shortsSfxPreset: SS.shortsSfxPreset || "soft",
+        shortsSubtitles: Boolean(SS.shortsSubtitles !== false),
+        shortsSafeZone: Boolean(SS.shortsSafeZone !== false)
+      }));
+    } catch (_) {}
+  }
+
+  function _loadShortsPrefsFromLocal() {
+    try {
+      const raw = localStorage.getItem("kpr_shorts_studio_prefs");
+      if (!raw) return;
+      const p = JSON.parse(raw);
+      if (p && typeof p === "object") {
+        if (p.shortsDuration) SS.shortsDuration = Math.max(15, Math.min(30, Number(p.shortsDuration) || 20));
+        if (p.shortsTheme) SS.shortsTheme = p.shortsTheme;
+        if (p.shortsSfxPreset) SS.shortsSfxPreset = p.shortsSfxPreset;
+        if (p.shortsSubtitles !== undefined) SS.shortsSubtitles = Boolean(p.shortsSubtitles);
+        if (p.shortsSafeZone !== undefined) SS.shortsSafeZone = Boolean(p.shortsSafeZone);
+      }
     } catch (_) {}
   }
 
@@ -2658,6 +2816,10 @@
   }
 
   function _stopReelsAudio() {
+    if (SS._shortsSfxStop) {
+      try { SS._shortsSfxStop(); } catch (_) {}
+      SS._shortsSfxStop = null;
+    }
     if (SS.reelsVoiceTimer) {
       clearTimeout(SS.reelsVoiceTimer);
       SS.reelsVoiceTimer = null;
@@ -2725,6 +2887,7 @@
 
   function _startReelsAudio(isNews, durationSec, preloadedBridge = null) {
     _stopReelsAudio();
+    const isShorts = SS.previewMode === "shorts";
     const baseVol = Math.max(0.04, Math.min(0.45, Number(SS.reelsMusicVolume) || 0.16));
     const musicUrl = _resolveActiveMusicUrl(isNews);
 
@@ -2737,6 +2900,31 @@
       a.play().catch((err) => console.debug("MP3 önizleme çalınamadı:", err));
     } catch (e) {
       console.debug("Audio init:", e);
+    }
+
+    // 1b) YouTube Shorts modunda canlı prosedürel Web Audio SFX zaman çizelgesi
+    if (isShorts && !SS.reelsMuted && (SS.shortsSfxPreset || "soft") !== "off" && root.KPRShortsCanvas && typeof root.KPRShortsCanvas.scheduleSfxTimeline === "function") {
+      try {
+        const AC = root.AudioContext || root.webkitAudioContext;
+        if (AC) {
+          const sfxCtx = new AC();
+          if (sfxCtx.state === "suspended") sfxCtx.resume().catch(() => {});
+          const cardCount = Math.min(4, Math.max(1, (Array.isArray(SS.form.rows) ? SS.form.rows.filter((r) => r && (r.label || r.value)).length : 3)));
+          const handle = root.KPRShortsCanvas.scheduleSfxTimeline(
+            sfxCtx,
+            sfxCtx.destination,
+            sfxCtx.currentTime + 0.03,
+            durationSec,
+            { preset: SS.shortsSfxPreset || "soft", cardCount, checkCount: 3 }
+          );
+          SS._shortsSfxStop = () => {
+            try { handle.stop(); } catch (_) {}
+            try { if (sfxCtx.state !== "closed") sfxCtx.close(); } catch (_) {}
+          };
+        }
+      } catch (sfxErr) {
+        console.debug("Shorts canlı SFX başlatılamadı:", sfxErr);
+      }
     }
 
     // 2) Doğal Türkçe sesli anlatım önizlemesi (kilitli zaman senkronlu Neural Köprü, yoksa tarayıcı yedeği) + ducking
@@ -2795,15 +2983,23 @@
 
   function _paintReelsCanvasAt(elapsedSec) {
     const cv = document.getElementById("ss-reels-canvas");
-    if (!cv || !root.KPRReelsCanvas || !SS._reelsRenderState) return;
+    if (!cv || !SS._reelsRenderState) return;
     const ctx = cv.getContext("2d");
     if (!ctx) return;
-    const dur = Math.max(10, Math.min(15, Number(SS.reelsDuration) || 12));
+    const isShorts = SS.previewMode === "shorts";
+    const dur = _activeVideoDuration();
     SS._reelsRenderState.durationSec = dur;
-    SS._reelsRenderState.style = SS.reelsStyle || "auto";
-    SS._reelsRenderState.showSubtitles = Boolean(SS.reelsSubtitles !== false);
-    SS._reelsRenderState.showSafeZone = Boolean(SS.reelsSafeZone);
-    root.KPRReelsCanvas.drawFrame(ctx, SS._reelsRenderState, elapsedSec);
+    if (isShorts && root.KPRShortsCanvas) {
+      SS._reelsRenderState.theme = SS.shortsTheme || "auto";
+      SS._reelsRenderState.showSubtitles = Boolean(SS.shortsSubtitles !== false);
+      SS._reelsRenderState.showSafeZone = Boolean(SS.shortsSafeZone !== false);
+      root.KPRShortsCanvas.drawFrame(ctx, SS._reelsRenderState, elapsedSec);
+    } else if (root.KPRReelsCanvas) {
+      SS._reelsRenderState.style = SS.reelsStyle || "auto";
+      SS._reelsRenderState.showSubtitles = Boolean(SS.reelsSubtitles !== false);
+      SS._reelsRenderState.showSafeZone = Boolean(SS.reelsSafeZone);
+      root.KPRReelsCanvas.drawFrame(ctx, SS._reelsRenderState, elapsedSec);
+    }
     const scr = document.getElementById("ss-reels-scrubber");
     if (scr) scr.value = String(Math.round(Math.max(0, Math.min(1, elapsedSec / dur)) * 1000));
     _updateReelsTimerUI(elapsedSec);
@@ -2811,7 +3007,7 @@
 
   function scrubReelsPreview(sliderVal) {
     if (SS.reelsPlaying) stopReelsPreview();
-    const dur = Math.max(10, Math.min(15, Number(SS.reelsDuration) || 12));
+    const dur = _activeVideoDuration();
     const ratio = Math.max(0, Math.min(1, (parseFloat(sliderVal) || 0) / 1000));
     SS.reelsElapsed = ratio * dur;
     const overlay = document.getElementById("ss-reels-play-overlay");
@@ -2820,11 +3016,14 @@
   }
 
   function jumpReelsScene(sceneIdx) {
-    if (SS.previewMode !== "reels") setPreviewMode("reels");
+    if (!_isVideoMode()) setPreviewMode("reels");
     if (SS.reelsPlaying) stopReelsPreview();
-    const dur = Math.max(10, Math.min(15, Number(SS.reelsDuration) || 12));
-    const targets = [dur * 0.14, dur * 0.52, dur * 0.88];
-    const t = targets[Math.max(0, Math.min(2, Number(sceneIdx) || 0))];
+    const isShorts = SS.previewMode === "shorts";
+    const dur = _activeVideoDuration();
+    const targets = isShorts
+      ? [dur * 0.06, dur * 0.36, dur * 0.72, dur * 0.90]
+      : [dur * 0.14, dur * 0.52, dur * 0.88];
+    const t = targets[Math.max(0, Math.min(targets.length - 1, Number(sceneIdx) || 0))];
     SS.reelsElapsed = t;
     const overlay = document.getElementById("ss-reels-play-overlay");
     if (overlay) overlay.style.opacity = "0";
@@ -2838,19 +3037,118 @@
     return "/assets/img/kpr_brand_logo.png";
   }
 
-  async function downloadReelsVideo() {
-    if (!root.KPRReelsCanvas || typeof root.KPRReelsCanvas.exportVideo !== "function") {
-      toast("Reels dışa aktarma motoru yüklenemedi. Sayfayı yenileyin.");
+  function clearExportReadyBox() {
+    const box = document.getElementById("ss-export-ready-box");
+    const vid = document.getElementById("ss-export-ready-video");
+    const dl = document.getElementById("ss-export-ready-dl");
+    if (box) box.classList.remove("visible");
+    if (vid) {
+      try { vid.pause(); vid.removeAttribute("src"); vid.load(); } catch (_) {}
+    }
+    if (dl) dl.href = "#";
+    if (SS._lastExport && SS._lastExport.blobUrl) {
+      try { URL.revokeObjectURL(SS._lastExport.blobUrl); } catch (_) {}
+    }
+    SS._lastExport = null;
+  }
+
+  function _showExportReadyBox(result) {
+    if (!result || !result.blobUrl) return;
+    if (SS._lastExport && SS._lastExport.blobUrl && SS._lastExport.blobUrl !== result.blobUrl) {
+      try { URL.revokeObjectURL(SS._lastExport.blobUrl); } catch (_) {}
+    }
+    SS._lastExport = result;
+    const box = document.getElementById("ss-export-ready-box");
+    const metaEl = document.getElementById("ss-export-ready-meta");
+    const vid = document.getElementById("ss-export-ready-video");
+    const dl = document.getElementById("ss-export-ready-dl");
+    const shareBtn = document.getElementById("ss-export-ready-share");
+    const mb = (result.sizeBytes / (1024 * 1024)).toFixed(2);
+    const fmtTag = String(result.ext || "mp4").toUpperCase();
+    const dimTag = `${result.width || 1080}×${result.height || 1920}`;
+    const durTag = `${Math.round(Number(result.durationSec) || 0)} sn`;
+    if (metaEl) metaEl.textContent = `✅ Hazır: ${dimTag} • ${fmtTag} • ${durTag} • ${mb} MB`;
+    if (vid) {
+      vid.src = result.blobUrl;
+      vid.load();
+    }
+    if (dl) {
+      dl.href = result.blobUrl;
+      dl.download = result.filename || `kpr-video.${result.ext || "mp4"}`;
+    }
+    if (shareBtn) {
+      let canShareFile = false;
+      try {
+        if (navigator.canShare && result.blob) {
+          const f = new File([result.blob], result.filename || "kpr-video.mp4", { type: result.mimeType || "video/mp4" });
+          canShareFile = navigator.canShare({ files: [f] });
+        }
+      } catch (_) {}
+      shareBtn.style.display = canShareFile ? "inline-flex" : "none";
+    }
+    if (box) box.classList.add("visible");
+  }
+
+  async function shareExportedVideo() {
+    if (!SS._lastExport || !SS._lastExport.blob) {
+      toast("Paylaşılacak hazır video bulunamadı.");
+      return;
+    }
+    try {
+      const f = new File(
+        [SS._lastExport.blob],
+        SS._lastExport.filename || "kpr-shorts.mp4",
+        { type: SS._lastExport.mimeType || "video/mp4" }
+      );
+      if (navigator.share && (!navigator.canShare || navigator.canShare({ files: [f] }))) {
+        await navigator.share({
+          files: [f],
+          title: (SS.ytKit && SS.ytKit.title) || SS.form.headline || "Kamu Personel Rehberi",
+          text: (SS.ytKit && SS.ytKit.title) || ""
+        });
+      } else {
+        toast("Bu cihazda doğrudan paylaşım desteklenmiyor; 'Videoyu Kaydet' butonunu kullanın.");
+      }
+    } catch (err) {
+      if (err && err.name !== "AbortError") {
+        toast("Paylaşım iptal edildi veya desteklenmiyor.");
+      }
+    }
+  }
+
+  async function downloadReelsVideo(forceMode = null) {
+    // KRİTİK: Kullanıcı tıklaması anında (await öncesi!) AudioContext oluştur ve resume et (mobil/Safari için)
+    let exportAudioCtx = null;
+    try {
+      const AC = root.AudioContext || root.webkitAudioContext;
+      if (AC) {
+        exportAudioCtx = new AC();
+        if (exportAudioCtx.state === "suspended") {
+          exportAudioCtx.resume().catch(() => {});
+        }
+      }
+    } catch (_) { exportAudioCtx = null; }
+
+    const targetMode = (forceMode === "shorts" || forceMode === "reels")
+      ? forceMode
+      : (SS.previewMode === "shorts" ? "shorts" : "reels");
+    const isShorts = targetMode === "shorts";
+    const engine = isShorts ? root.KPRShortsCanvas : root.KPRReelsCanvas;
+
+    if (!engine || typeof engine.exportVideo !== "function") {
+      try { if (exportAudioCtx && exportAudioCtx.state !== "closed") await exportAudioCtx.close(); } catch (_) {}
+      toast(isShorts ? "YouTube Shorts motoru yüklenemedi. Sayfayı yenileyin." : "Reels dışa aktarma motoru yüklenemedi. Sayfayı yenileyin.");
       return;
     }
     if (SS.reelsExporting) {
-      toast("Reels dışa aktarımı zaten devam ediyor...");
+      try { if (exportAudioCtx && exportAudioCtx.state !== "closed") await exportAudioCtx.close(); } catch (_) {}
+      toast("Video dışa aktarımı zaten devam ediyor...");
       return;
     }
-    if (SS.previewMode !== "reels") setPreviewMode("reels");
+    if (SS.previewMode !== targetMode) setPreviewMode(targetMode);
     if (SS.reelsPlaying) stopReelsPreview();
 
-    const dur = Math.max(10, Math.min(15, Number(SS.reelsDuration) || 12));
+    const dur = _activeVideoDuration(targetMode);
     const isNews = (SS.form.template_type || "kurumsal_ilan") === "son_dakika_bulten";
     const bgUrl = resolveStockPreviewSrc(SS.form.photo_url);
     const logoUrl = _resolveActiveLogoUrl();
@@ -2875,12 +3173,19 @@
     const fill = document.getElementById("ss-reels-export-fill");
     const btn1 = document.getElementById("ss-reels-export-btn");
     const btn2 = document.getElementById("ss-btn-dl-reels");
+    const btn3 = document.getElementById("ss-btn-dl-shorts");
     if (bar) bar.style.display = "flex";
     if (btn1) btn1.disabled = true;
     if (btn2) btn2.disabled = true;
-    if (lbl) lbl.textContent = `🎬 1080×1920 Reels işleniyor (${dur} sn)...`;
+    if (btn3) btn3.disabled = true;
+    if (lbl) lbl.textContent = isShorts
+      ? `▶️ 1080×1920 YouTube Shorts işleniyor (${dur} sn)...`
+      : `🎬 1080×1920 Reels işleniyor (${dur} sn)...`;
     if (pctEl) pctEl.textContent = "%0";
-    if (fill) fill.style.width = "0%";
+    if (fill) {
+      fill.style.width = "0%";
+      fill.style.background = isShorts ? "#EF4444" : "#F5B82E";
+    }
 
     try {
       let voiceAudioUrl = "";
@@ -2893,40 +3198,57 @@
           wordTimings = vRes.wordTimings || null;
         }
       }
-      const result = await root.KPRReelsCanvas.exportVideo({
+      const commonOpts = {
         form: exportForm,
         durationSec: dur,
-        style: SS.reelsStyle || "auto",
-        showSubtitles: Boolean(SS.reelsSubtitles !== false),
+        showSubtitles: isShorts ? Boolean(SS.shortsSubtitles !== false) : Boolean(SS.reelsSubtitles !== false),
         bgUrl,
         logoUrl,
         musicUrl,
-        musicVolume: SS.reelsMusicVolume || 0.16,
+        musicVolume: SS.reelsMusicVolume || (isShorts ? 0.14 : 0.16),
         voiceScript: voText,
         voiceAudioUrl,
         wordTimings,
         slug: SS.form.institution_slug || SS.form.headline || "ilan",
+        audioCtx: exportAudioCtx,
+        closeAudioCtx: true,
+        keepBlobUrl: true,
         signal: controller.signal,
         onProgress: (pct, elapsed, total) => {
           if (pctEl) pctEl.textContent = `%${pct}`;
           if (fill) fill.style.width = `${pct}%`;
-          if (lbl) lbl.textContent = `🎬 Reels işleniyor (${elapsed.toFixed(1)}s / ${total}s)...`;
+          if (lbl) lbl.textContent = isShorts
+            ? `▶️ YT Shorts işleniyor (${elapsed.toFixed(1)}s / ${total}s)...`
+            : `🎬 Reels işleniyor (${elapsed.toFixed(1)}s / ${total}s)...`;
         }
-      });
+      };
+      if (isShorts) {
+        commonOpts.theme = SS.shortsTheme || "auto";
+        commonOpts.sfxPreset = SS.reelsMuted ? "off" : (SS.shortsSfxPreset || "soft");
+      } else {
+        commonOpts.style = SS.reelsStyle || "auto";
+      }
+
+      const result = await engine.exportVideo(commonOpts);
       if (result && result.cancelled) {
-        toast("Reels dışa aktarımı iptal edildi.");
+        toast("Video dışa aktarımı iptal edildi.");
       } else if (result && result.filename) {
+        _showExportReadyBox(result);
         const mb = (result.sizeBytes / (1024 * 1024)).toFixed(2);
-        toast(`🎬 Reels indirildi: ${result.filename} (${mb} MB) ✓`);
+        toast(`${isShorts ? "▶️ YT Shorts" : "🎬 Reels"} hazır: ${result.filename} (${mb} MB) ✓`);
       }
     } catch (err) {
-      toast("❌ Reels indirme hatası: " + (err && err.message ? err.message : String(err)));
+      toast("❌ Video indirme hatası: " + (err && err.message ? err.message : String(err)));
     } finally {
+      if (exportAudioCtx && exportAudioCtx.state !== "closed") {
+        try { await exportAudioCtx.close(); } catch (_) {}
+      }
       SS.reelsExporting = false;
       SS.reelsExportAbort = null;
       if (bar) bar.style.display = "none";
       if (btn1) btn1.disabled = false;
       if (btn2) btn2.disabled = false;
+      if (btn3) btn3.disabled = false;
     }
   }
 
@@ -2952,11 +3274,11 @@
   }
 
   async function startReelsPreview(preloadedBridge = null) {
-    if (SS.previewMode !== "reels") {
+    if (!_isVideoMode()) {
       setPreviewMode("reels");
     }
     stopReelsPreview();
-    const dur = Math.max(10, Math.min(15, Number(SS.reelsDuration) || 12));
+    const dur = _activeVideoDuration();
     const isNews = (SS.form.template_type || "kurumsal_ilan") === "son_dakika_bulten";
     const voText = (SS.reelsVoiceText || _buildClientVoiceoverScript(SS.form) || "").trim();
 
@@ -2992,6 +3314,7 @@
   }
 
   async function saveAndRebuildReels() {
+    const keepMode = _isVideoMode() ? SS.previewMode : "reels";
     stopReelsPreview();
     SS._userTouchedStudio = true;
     const g = (id) => document.getElementById(id)?.value ?? "";
@@ -2999,7 +3322,7 @@
     const btnMain = document.getElementById("ss-btn-rebuild-reels");
     const btnQuick = document.getElementById("ss-reels-refresh-btn");
 
-    // 1. Tüm form ve Reels ayarlarını DOM'dan taze oku
+    // 1. Tüm form ve Reels/Shorts ayarlarını DOM'dan taze oku
     SS.form.template_type = g("ss-tpl-sel") || SS.form.template_type || "kurumsal_ilan";
     SS.form.institution_slug = g("ss-logo-sel") || SS.form.institution_slug || "tc_genel";
     SS.form.top_badge = g("ss-badge-inp") || SS.form.top_badge;
@@ -3016,6 +3339,15 @@
     if (subChk) SS.reelsSubtitles = Boolean(subChk.checked);
     const szChk = document.getElementById("ss-reels-safezone-chk");
     if (szChk) SS.reelsSafeZone = Boolean(szChk.checked);
+    const shThSel = document.getElementById("ss-shorts-theme-sel");
+    if (shThSel) SS.shortsTheme = shThSel.value || "auto";
+    const shSfxSel = document.getElementById("ss-shorts-sfx-sel");
+    if (shSfxSel) SS.shortsSfxPreset = shSfxSel.value || "soft";
+    const shSubChk = document.getElementById("ss-shorts-subtitles-chk");
+    if (shSubChk) SS.shortsSubtitles = Boolean(shSubChk.checked);
+    const shSzChk = document.getElementById("ss-shorts-safezone-chk");
+    if (shSzChk) SS.shortsSafeZone = Boolean(shSzChk.checked);
+
     const mSel = document.getElementById("ss-reels-music-sel");
     if (mSel) SS.reelsMusicId = mSel.value || "auto";
     const vInp = document.getElementById("ss-reels-vol-inp");
@@ -3042,13 +3374,14 @@
 
     // 2. Yerel tarayıcıya & varsa Supabase'e kaydet
     _saveReelsPrefsToLocal();
+    _saveShortsPrefsToLocal();
     if (root.KPRFirebase && root.KPRFirebase.getCurrentUser()) {
       root.KPRFirebase.patronCallRpc("rpc_patron_social_config_set", { p_config: SS.config }).catch(() => {});
     }
 
     if (btnMain) btnMain.disabled = true;
     if (btnQuick) btnQuick.disabled = true;
-    if (statusEl) statusEl.textContent = "🎙️ Değişiklikler işleniyor ve Reels yeniden oluşturuluyor...";
+    if (statusEl) statusEl.textContent = "🎙️ Değişiklikler işleniyor ve video yeniden oluşturuluyor...";
 
     let bridgeData = null;
     try {
@@ -3057,11 +3390,12 @@
         bridgeData = await _fetchBridgeNeuralTts(voText, SS.reelsVoiceId, true);
       }
 
-      if (SS.previewMode !== "reels") {
-        setPreviewMode("reels");
+      if (SS.previewMode !== keepMode) {
+        setPreviewMode(keepMode);
       } else {
         renderLivePreview();
       }
+      if (keepMode === "shorts") refreshYouTubeKit(false);
       if (bridgeData && bridgeData.wordTimings) {
         _applyWordTimingsToState(bridgeData.wordTimings);
       }
@@ -3069,12 +3403,12 @@
       const vName = (SS.reelsVoiceId || "Emel").split("-")[2] || SS.reelsVoiceId;
       if (statusEl) {
         statusEl.textContent = bridgeData
-          ? `✓ Kaydedildi • ${vName} (${(bridgeData.durationSec || 0).toFixed(1)}s, ${(bridgeData.wordTimings || []).length} kelime) ile Reels güncellendi`
+          ? `✓ Kaydedildi • ${vName} (${(bridgeData.durationSec || 0).toFixed(1)}s, ${(bridgeData.wordTimings || []).length} kelime) ile güncellendi`
           : (SS.reelsVoiceEnabled
               ? "✓ Ayarlar kaydedildi • Köprü kapalı olduğu için tarayıcı sesi kullanıldı"
-              : "✓ Ayarlar kaydedildi • Sessiz fon müziği ile Reels güncellendi");
+              : "✓ Ayarlar kaydedildi • Müzik + efekt ile güncellendi");
       }
-      toast("💾 Değişiklikler kaydedildi & Reels yeniden oluşturuldu ✓");
+      toast("💾 Değişiklikler kaydedildi & video yeniden oluşturuldu ✓");
       await startReelsPreview(bridgeData);
     } finally {
       if (btnMain) btnMain.disabled = false;
@@ -3088,13 +3422,23 @@
   }
 
   function setReelsPreviewDuration(sec) {
+    const isShorts = SS.previewMode === "shorts";
+    const wasPlaying = SS.reelsPlaying;
+    if (wasPlaying) stopReelsPreview();
+    if (isShorts) {
+      const val = Math.max(15, Math.min(30, parseInt(sec, 10) || 20));
+      SS.shortsDuration = val;
+      _saveShortsPrefsToLocal();
+      _syncReelsTransportUI();
+      _paintReelsCanvasAt(Math.min(SS.reelsElapsed, val));
+      if (wasPlaying) startReelsPreview();
+      return;
+    }
     const val = Math.max(10, Math.min(15, parseInt(sec, 10) || 12));
     SS.reelsDuration = val;
     SS.config.reels_duration_seconds = val;
     const cfgSel = document.getElementById("ss-cfg-reels-dur");
     if (cfgSel && String(cfgSel.value) !== String(val)) cfgSel.value = String(val);
-    const wasPlaying = SS.reelsPlaying;
-    if (wasPlaying) stopReelsPreview();
     _syncReelsTransportUI();
     renderPublishReadiness();
     renderAutopilotBanner();
@@ -3108,6 +3452,10 @@
     if (SS.reelsAudioEl) {
       SS.reelsAudioEl.volume = SS.reelsMuted ? 0 : Math.max(0.04, Math.min(0.45, Number(SS.reelsMusicVolume) || 0.16));
     }
+    if (SS.reelsMuted && SS._shortsSfxStop) {
+      try { SS._shortsSfxStop(); } catch (_) {}
+      SS._shortsSfxStop = null;
+    }
     if (SS.reelsMuted && SS.reelsVoiceAudioEl) {
       try { SS.reelsVoiceAudioEl.pause(); } catch (_) {}
     }
@@ -3118,7 +3466,7 @@
   }
 
   function setPreviewMode(mode) {
-    const next = mode === "reels" ? "reels" : "feed";
+    const next = mode === "shorts" ? "shorts" : (mode === "reels" ? "reels" : "feed");
     stopReelsPreview();
     SS.previewMode = next;
     document.querySelectorAll("[data-ss-pmode]").forEach((btn) => {
@@ -3126,9 +3474,12 @@
     });
     const titleEl = document.getElementById("ss-preview-card-title");
     const subEl = document.getElementById("ss-preview-card-sub");
-    if (next === "reels") {
-      if (titleEl) titleEl.textContent = "Saf 9:16 (1080×1920) Video Önizleme";
-      if (subEl) subEl.textContent = "Birebir çıktı • Ken Burns + kısık fon müziği + doğal Türkçe sesli anlatım";
+    if (next === "shorts") {
+      if (titleEl) titleEl.textContent = "YouTube Shorts Soft-Premium (1080×1920)";
+      if (subEl) subEl.textContent = "4 bilgilendirici sahne • YouTube güvenli alanı • Prosedürel SFX + müzik + sesli anlatım";
+    } else if (next === "reels") {
+      if (titleEl) titleEl.textContent = "IG Reels 9:16 (1080×1920) Önizleme";
+      if (subEl) subEl.textContent = "3 sahneli dinamik çıktı • kısık fon müziği + doğal Türkçe sesli anlatım";
     } else {
       if (titleEl) titleEl.textContent = "Canlı 4:5 (1080×1350) Önizleme";
       if (subEl) subEl.textContent = "Birebir Instagram / Facebook / Telegram çıktısı";
@@ -3299,11 +3650,11 @@
   function _computeStageGeometry(container) {
     const availW = container ? container.clientWidth : 0;
     const safeW = availW > 0 ? availW : 320;
-    if (SS.previewMode === "reels") {
+    if (_isVideoMode()) {
       const targetW = Math.min(safeW, 340);
       const scale = targetW / 1080;
       return {
-        mode: "reels",
+        mode: SS.previewMode,
         availW: safeW,
         targetW: Math.round(1080 * scale),
         targetH: Math.round(1920 * scale),
@@ -3375,21 +3726,23 @@
     SS._lastStageWidth = container.clientWidth || geom.availW;
     container.style.height = geom.targetH + "px";
 
-    if (SS.previewMode === "reels") {
-      // Pro Kod-Çizimli 1080×1920 Motion-Graphics Canvas Önizleme (Dışa aktarma & backend v2 ile 1:1)
+    if (_isVideoMode()) {
+      const isShorts = SS.previewMode === "shorts";
+      const playAccent = isShorts ? "#EF4444" : "#F5B82E";
+      const playBorder = isShorts ? "rgba(239,68,68,0.9)" : "rgba(245,184,46,0.9)";
       container.innerHTML =
         `<div data-ss-scale-box="1" style="position:relative;width:${geom.targetW}px;height:${geom.targetH}px;margin:0 auto;overflow:hidden;border-radius:12px;cursor:pointer;" onclick="window.KPRSocialStudio?.toggleReelsPreviewPlay()">` +
           `<div data-ss-scale-canvas="1" style="position:relative;width:1080px;height:1920px;transform:scale(${geom.scale});transform-origin:top left;background:#05070b;overflow:hidden;">` +
             `<canvas id="ss-reels-canvas" width="1080" height="1920" style="display:block;width:1080px;height:1920px;"></canvas>` +
             `<div id="ss-reels-play-overlay" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;transition:opacity 180ms;pointer-events:none;">` +
-              `<div style="width:124px;height:124px;border-radius:50%;background:rgba(9,9,11,0.62);border:2.5px solid rgba(245,184,46,0.9);display:flex;align-items:center;justify-content:center;box-shadow:0 14px 42px rgba(0,0,0,0.65);">` +
-                `<svg width="48" height="48" viewBox="0 0 24 24" fill="#F5B82E"><polygon points="6,4 20,12 6,20"/></svg>` +
+              `<div style="width:124px;height:124px;border-radius:50%;background:rgba(9,9,11,0.62);border:2.5px solid ${playBorder};display:flex;align-items:center;justify-content:center;box-shadow:0 14px 42px rgba(0,0,0,0.65);">` +
+                `<svg width="48" height="48" viewBox="0 0 24 24" fill="${playAccent}"><polygon points="6,4 20,12 6,20"/></svg>` +
               `</div>` +
             `</div>` +
           `</div>` +
         `</div>`;
 
-      const dur = Math.max(10, Math.min(15, Number(SS.reelsDuration) || 12));
+      const dur = _activeVideoDuration();
       const voText = (SS.reelsVoiceText || _buildClientVoiceoverScript(SS.form) || "").trim();
       const m = _resolveV1RenderModel(SS.form);
       const previewForm = Object.assign({}, SS.form, { meta_items: m.metaItems });
@@ -3397,27 +3750,30 @@
       const renderToken = Date.now() + Math.random();
       SS._reelsRenderToken = renderToken;
 
+      const engine = isShorts ? root.KPRShortsCanvas : root.KPRReelsCanvas;
+      const defaultT = isShorts ? 0.6 : 1.2;
       SS._reelsRenderState = {
         form: previewForm,
         durationSec: dur,
         style: SS.reelsStyle || "auto",
-        showSubtitles: Boolean(SS.reelsSubtitles !== false),
-        showSafeZone: Boolean(SS.reelsSafeZone),
-        phrases: root.KPRReelsCanvas ? root.KPRReelsCanvas.buildWordPhrases(voText, dur) : [],
+        theme: SS.shortsTheme || "auto",
+        showSubtitles: isShorts ? Boolean(SS.shortsSubtitles !== false) : Boolean(SS.reelsSubtitles !== false),
+        showSafeZone: isShorts ? Boolean(SS.shortsSafeZone !== false) : Boolean(SS.reelsSafeZone),
+        phrases: engine ? engine.buildWordPhrases(voText, dur) : [],
         bgImg: null,
         logoImg: null
       };
-      _paintReelsCanvasAt(SS.reelsElapsed || 1.2);
+      _paintReelsCanvasAt(SS.reelsElapsed || defaultT);
 
-      if (root.KPRReelsCanvas) {
+      if (engine) {
         Promise.all([
-          root.KPRReelsCanvas.loadCorsImage(bgUrl),
-          root.KPRReelsCanvas.loadCorsImage(logoUrl)
+          engine.loadCorsImage(bgUrl),
+          engine.loadCorsImage(logoUrl)
         ]).then(([bImg, lImg]) => {
           if (SS._reelsRenderToken !== renderToken || !SS._reelsRenderState) return;
           SS._reelsRenderState.bgImg = bImg;
           SS._reelsRenderState.logoImg = lImg;
-          _paintReelsCanvasAt(SS.reelsElapsed || 1.2);
+          _paintReelsCanvasAt(SS.reelsElapsed || defaultT);
         });
       }
     } else {
@@ -3699,10 +4055,268 @@
     toast("1080×1350 V1 Master HD görsel indirildi ✓");
   }
 
+  function _copyTextSafe(text, okMsg) {
+    const val = String(text || "");
+    if (!val.trim()) {
+      toast("Kopyalanacak metin boş.");
+      return Promise.resolve(false);
+    }
+    const fallbackCopy = () => {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = val;
+        ta.setAttribute("readonly", "readonly");
+        ta.style.cssText = "position:fixed;left:-9999px;top:0;opacity:0;";
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, val.length);
+        const ok = document.execCommand("copy");
+        ta.remove();
+        if (ok) toast(okMsg || "Kopyalandı ✓");
+        else toast("Otomatik kopyalama engellendi; metni seçip kopyalayın.");
+        return ok;
+      } catch (_) {
+        toast("Kopyalama başarısız oldu; metni elle seçip kopyalayın.");
+        return false;
+      }
+    };
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      return navigator.clipboard.writeText(val).then(() => {
+        toast(okMsg || "Kopyalandı ✓");
+        return true;
+      }).catch(() => fallbackCopy());
+    }
+    return Promise.resolve(fallbackCopy());
+  }
+
   function copyCaption() {
-    const cap = SS.form.caption || "";
-    if (!cap) { toast("Kopyalanacak açıklama boş."); return; }
-    navigator.clipboard.writeText(cap).then(() => toast("Açıklama kopyalandı ✓"));
+    return _copyTextSafe(SS.form.caption || "", "Açıklama kopyalandı ✓");
+  }
+
+  /* =====================================================================
+     YOUTUBE SHORTS HAZIR KOPYALA-YAPIŞTIR YAYIN PAKETİ (SEO + CTR + ETİKET)
+     ===================================================================== */
+  function _resolvePortalLinkForForm(formObj = SS.form) {
+    if (formObj.portal_link && /^https?:\/\//i.test(formObj.portal_link)) {
+      return formObj.portal_link;
+    }
+    const sid = String(formObj.source_id || "").trim();
+    const st = String(formObj.source_type || "job").toLowerCase();
+    if (st === "job" && sid && /^\d+$/.test(sid)) {
+      return `https://kamupersonelrehberiniz.me/?ilan=${sid}`;
+    }
+    if ((st === "news" || st === "editorial") && sid) {
+      return `https://kamupersonelrehberiniz.me/haber/${encodeURIComponent(sid)}/`;
+    }
+    return "https://kamupersonelrehberiniz.me/";
+  }
+
+  function _cleanYtText(s) {
+    return String(s || "").replace(/[<>]/g, "").replace(/\s+/g, " ").trim();
+  }
+
+  function _buildYouTubeShortsKit(formObj = SS.form) {
+    const isNews = (formObj.template_type || "") === "son_dakika_bulten";
+    const link = _resolvePortalLinkForForm(formObj);
+    const instRaw = _cleanYtText(formObj.raw_institution || formObj.institution_chip || formObj.headline || "Kamu Kurumu");
+    const subRaw = _cleanYtText(formObj.subheadline || (isNews ? "Resmî Duyuru" : "Personel Alımı"));
+    const rows = Array.isArray(formObj.rows) ? formObj.rows.filter((r) => r && (r.label || r.value)) : [];
+
+    // 1. Başlık (<= 100 karakter, #Shorts tek kez ve sonda)
+    let baseTitle = isNews
+      ? _cleanYtText(formObj.raw_headline || formObj.headline || instRaw)
+      : _cleanYtText(`${instRaw} — ${subRaw}`);
+    baseTitle = baseTitle.replace(/\s*#shorts\b/gi, "").replace(/[|•\-–—]+$/, "").trim();
+    const titleSuffix = " #Shorts";
+    const maxHead = 100 - titleSuffix.length;
+    if (baseTitle.length > maxHead) {
+      let cut = baseTitle.slice(0, maxHead - 1).trim();
+      if (cut.lastIndexOf(" ") > 24) cut = cut.slice(0, cut.lastIndexOf(" "));
+      baseTitle = cut.replace(/[\s\-–—:,;.]+$/, "") + "…";
+    }
+    const title = `${baseTitle}${titleSuffix}`;
+
+    // 2. Hashtagler (Shorts için temiz 5 etiket)
+    const instTag = instRaw
+      .replace(/T\.?\s*C\.?\s*/gi, "")
+      .replace(/[^a-zA-ZçğıöşüÇĞİÖŞÜ0-9]+/g, "")
+      .slice(0, 24);
+    const hashList = isNews
+      ? ["#Shorts", "#KamuHaberleri", "#KPSS", "#Memur", "#KamuPersonelRehberi"]
+      : ["#Shorts", "#KamuPersonelAlımı", "#KPSS", "#MemurAlımı", instTag ? `#${instTag}` : "#KamuPersonelRehberi"];
+    const uniqueHashes = [];
+    const seenH = new Set();
+    hashList.forEach((h) => {
+      const k = h.toLocaleLowerCase("tr-TR");
+      if (h.length > 2 && !seenH.has(k)) {
+        seenH.add(k);
+        uniqueHashes.push(h);
+      }
+    });
+    const hashtags = uniqueHashes.slice(0, 5).join(" ");
+
+    // 3. SEO Uyumlu Açıklama
+    const bulletLines = rows.slice(0, 5).map((r) => `• ${_cleanYtText(r.label)}: ${_cleanYtText(r.value)}`);
+    const descParts = [
+      isNews ? `🚨 ${baseTitle}` : `📢 ${instRaw} — ${subRaw}`,
+      "",
+      bulletLines.length ? bulletLines.join("\n") : (isNews ? "Resmî kaynaklardan doğrulanmış kamu gündemi özeti." : "Başvuru şartları ve resmî kılavuz detayları aşağıda yer almaktadır."),
+      "",
+      `🌐 Resmî Kılavuz ve Detaylar:\n${link}`,
+      "",
+      "🔔 Her gün güncel kamu personeli, memur, işçi alımları ve KPSS rehberleri için kanalımıza abone olmayı unutmayın!",
+      "",
+      hashtags
+    ];
+    const description = descParts.join("\n").replace(/[<>]/g, "").slice(0, 4800).trim();
+
+    // 4. Etiketler (Tags — virgüllü, <= 460 karakter)
+    const cityRow = rows.find((r) => /şehir|yer|il/i.test(String(r.label || "")));
+    const baseTags = isNews
+      ? [
+          "Shorts", "Kamu Haberleri", "KPSS", "Memur", "Kamu Personel Rehberi",
+          "Son Dakika", "Memur Haberleri", "Resmi Gazete", "Atama", "Kamu Duyurusu"
+        ]
+      : [
+          "Shorts", "Kamu Personel Alımı", "Memur Alımı", "KPSS", "Kamu Personel Rehberi",
+          "Yeni İlan", "Sözleşmeli Personel", "İş İlanları", "KPSS 2026", "KPSS 2027", "Resmi Gazete"
+        ];
+    if (instRaw && instRaw.length <= 36) baseTags.push(instRaw);
+    if (cityRow && cityRow.value && !/türkiye/i.test(cityRow.value)) {
+      baseTags.push(`${_cleanYtText(cityRow.value).slice(0, 22)} İş İlanları`);
+    }
+    const tagsOut = [];
+    const seenT = new Set();
+    let tagLen = 0;
+    for (const rawT of baseTags) {
+      const cleanT = _cleanYtText(rawT).replace(/#/g, "").slice(0, 40).trim();
+      if (!cleanT) continue;
+      const k = cleanT.toLocaleLowerCase("tr-TR");
+      if (seenT.has(k)) continue;
+      const addLen = cleanT.length + (tagsOut.length ? 2 : 0);
+      if (tagLen + addLen > 460) break;
+      seenT.add(k);
+      tagsOut.push(cleanT);
+      tagLen += addLen;
+    }
+    const tags = tagsOut.join(", ");
+
+    // 5. Sabitlenecek İlk Yorum
+    const pinned = isNews
+      ? `📌 Bu düzenleme hakkında siz ne düşünüyorsunuz? Yorumlarda paylaşın!\n\n👉 Resmî duyuru metni ve tüm detaylar:\n${link}`
+      : `📌 Hangi il ve kadrodan ilan bekliyorsunuz? Yorumlara yazın, yeni alımlarda hemen bildirelim!\n\n👉 Resmî başvuru kılavuzu ve şartlar:\n${link}`;
+
+    return { title, description, tags, pinned, hashtags };
+  }
+
+  function computeYouTubeShortsScore() {
+    let score = 40;
+    const tips = [];
+    const title = String(SS.ytKit.title || "");
+    const desc = String(SS.ytKit.description || "");
+    const tags = String(SS.ytKit.tags || "");
+    const dur = _activeVideoDuration("shorts");
+
+    if (title.length >= 25 && title.length <= 100 && /#shorts/i.test(title)) score += 20;
+    else tips.push("Başlığı 25-100 karakter arasında tutup #Shorts ekleyin");
+
+    if (desc.includes("kamupersonelrehberiniz.me")) score += 15;
+    else tips.push("Açıklamaya site bağlantısını ekleyin");
+
+    if (tags.split(",").filter((x) => x.trim()).length >= 6 && tags.length <= 500) score += 15;
+    else tips.push("En az 6 alakalı etiket girin (<=500 kar)");
+
+    if (dur >= 15 && dur <= 30) score += 5;
+    if ((SS.shortsSfxPreset || "soft") !== "off") score += 5;
+    else tips.push("İzleyici tutma için Yumuşak SFX açın");
+
+    return { score: Math.min(100, score), tips };
+  }
+
+  function _syncYouTubeKitUI() {
+    const setVal = (id, v) => {
+      const el = document.getElementById(id);
+      if (el && el.value !== String(v || "")) el.value = String(v || "");
+    };
+    setVal("ss-yt-title-inp", SS.ytKit.title);
+    setVal("ss-yt-desc-inp", SS.ytKit.description);
+    setVal("ss-yt-tags-inp", SS.ytKit.tags);
+    setVal("ss-yt-pin-inp", SS.ytKit.pinned);
+    setVal("ss-yt-hash-inp", SS.ytKit.hashtags);
+
+    const tCnt = document.getElementById("ss-yt-title-cnt");
+    if (tCnt) {
+      const n = String(SS.ytKit.title || "").length;
+      tCnt.textContent = `${n}/100`;
+      tCnt.classList.toggle("over", n > 100);
+    }
+    const dCnt = document.getElementById("ss-yt-desc-cnt");
+    if (dCnt) {
+      const n = String(SS.ytKit.description || "").length;
+      dCnt.textContent = `${n}/5000`;
+      dCnt.classList.toggle("over", n > 5000);
+    }
+    const gCnt = document.getElementById("ss-yt-tags-cnt");
+    if (gCnt) {
+      const n = String(SS.ytKit.tags || "").length;
+      gCnt.textContent = `${n}/500`;
+      gCnt.classList.toggle("over", n > 500);
+    }
+
+    const sc = computeYouTubeShortsScore();
+    const scEl = document.getElementById("ss-yt-kit-score");
+    if (scEl) {
+      scEl.textContent = `Shorts Skor: ${sc.score}/100`;
+      scEl.className = sc.score >= 85 ? "badge badge-ok" : "badge";
+    }
+    const tipsEl = document.getElementById("ss-yt-kit-tips");
+    if (tipsEl) {
+      tipsEl.textContent = sc.tips.length
+        ? "💡 İpucu: " + sc.tips.join(" • ")
+        : "✅ Algoritma uyumlu: Başlık, SEO açıklaması, etiketler ve SFX hazır!";
+    }
+  }
+
+  function refreshYouTubeKit(force = false) {
+    if (force) SS.ytKit.manual = {};
+    const built = _buildYouTubeShortsKit(SS.form);
+    ["title", "description", "tags", "pinned", "hashtags"].forEach((k) => {
+      if (force || !SS.ytKit.manual[k]) {
+        SS.ytKit[k] = built[k];
+      }
+    });
+    _syncYouTubeKitUI();
+    if (force) toast("📋 YouTube Shorts yayın paketi güncellendi ✓");
+  }
+
+  function onYouTubeKitInput(field, val) {
+    if (!["title", "description", "tags", "pinned", "hashtags"].includes(field)) return;
+    SS.ytKit.manual[field] = true;
+    SS.ytKit[field] = String(val || "");
+    _syncYouTubeKitUI();
+  }
+
+  function copyYouTubeField(field) {
+    const map = {
+      title: ["title", "YouTube Başlık kopyalandı ✓"],
+      description: ["description", "YouTube Açıklama kopyalandı ✓"],
+      tags: ["tags", "YouTube Etiketler (Tags) kopyalandı ✓"],
+      pinned: ["pinned", "Sabitlenecek ilk yorum kopyalandı ✓"],
+      hashtags: ["hashtags", "Hashtagler kopyalandı ✓"]
+    };
+    const entry = map[field];
+    if (!entry) return;
+    return _copyTextSafe(SS.ytKit[entry[0]] || "", entry[1]);
+  }
+
+  function copyAllYouTubeKit() {
+    const bundle =
+      `=== YOUTUBE SHORTS BAŞLIK ===\n${SS.ytKit.title || ""}\n\n` +
+      `=== AÇIKLAMA ===\n${SS.ytKit.description || ""}\n\n` +
+      `=== ETİKETLER (TAGS) ===\n${SS.ytKit.tags || ""}\n\n` +
+      `=== SABİTLENECEK İLK YORUM ===\n${SS.ytKit.pinned || ""}\n\n` +
+      `=== HASHTAGLER ===\n${SS.ytKit.hashtags || ""}`;
+    return _copyTextSafe(bundle, "📦 Tüm YouTube Shorts paketi kopyalandı ✓");
   }
 
   /* =====================================================================
@@ -5149,8 +5763,16 @@
     scrubReelsPreview,
     jumpReelsScene,
     onReelsStyleChange,
+    onShortsStyleChange,
+    testShortsSfx,
     downloadReelsVideo,
     cancelReelsExport,
+    shareExportedVideo,
+    clearExportReadyBox,
+    refreshYouTubeKit,
+    onYouTubeKitInput,
+    copyYouTubeField,
+    copyAllYouTubeKit,
     quickToggleReelsChannel,
     quickToggleYouTubeChannel,
     onReelsAudioSettingChange,
