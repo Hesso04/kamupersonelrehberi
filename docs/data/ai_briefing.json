@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-24T21:37:39.481326+00:00",
-  "generated_at_tr": "25.12.2026 00:37 TSİ",
+  "generated_at": "2026-12-25T14:12:03.825158+00:00",
+  "generated_at_tr": "25.12.2026 17:12 TSİ",
   "model": "local_analytics",
   "briefing": {
     "model": "local_analytics",
@@ -15,86 +15,78 @@
   "snapshot": {
     "total_events_analyzed": 1000,
     "event_counts": {
-      "PAGEVIEW": 494,
-      "JOB_VIEW": 320,
-      "SEARCH": 16,
-      "PDF_DOWNLOAD": 18,
-      "APPLY_CLICK": 152
+      "APPLY_CLICK": 154,
+      "JOB_VIEW": 348,
+      "PAGEVIEW": 454,
+      "PDF_DOWNLOAD": 12,
+      "SEARCH": 32
     },
     "last_24h_counts": {
-      "PAGEVIEW": 494,
-      "JOB_VIEW": 320,
-      "SEARCH": 16,
-      "PDF_DOWNLOAD": 18,
-      "APPLY_CLICK": 152
+      "APPLY_CLICK": 154,
+      "JOB_VIEW": 348,
+      "PAGEVIEW": 454,
+      "PDF_DOWNLOAD": 12,
+      "SEARCH": 32
     },
     "top_referrers": [
       [
-        "Doğrudan (Direct)",
-        405
+        "Instagram",
+        563
       ],
       [
-        "Instagram",
-        371
+        "Doğrudan (Direct)",
+        252
       ],
       [
         "Google Arama",
-        205
-      ],
-      [
-        "Facebook",
-        11
+        169
       ],
       [
         "l.threads.com",
-        8
+        16
       ]
     ],
     "device_breakdown": [
       [
         "Instagram Uygulama İçi",
-        376
+        576
       ],
       [
         "Mobil (Android)",
-        306
+        193
       ],
       [
         "Mobil (iOS)",
-        190
+        151
       ],
       [
         "Masaüstü",
-        110
+        70
       ],
       [
         "Diğer",
-        18
+        10
       ]
     ],
     "top_jobs": [
       [
         "Kamu Personel Rehberi — 2026 Güncel Memur Alımları, KPSS'siz İlanlar ve Atamalar",
-        369
-      ],
-      [
-        "BALIKESİR ÜNİVERSİTESİ REKTÖRLÜĞÜ - SÖZLEŞMELİ PERSONEL ALIM İLANI",
-        112
+        358
       ],
       [
         "SAMSUN ÜNİVERSİTESİ REKTÖRLÜĞÜ - SÖZLEŞMELİ PERSONEL ALIM İLANI (2026-2) / Sözleşmeli Personel İlanlar",
-        110
+        190
       ],
       [
         "ANKARA HACI BAYRAM VELİ ÜNİVERSİTESİ REKTÖRLÜĞÜ - ANKARA HACI BAYRAM VELİ ÜNİVERSİTESİ REKTÖRLÜĞÜNDEN SÖZLEŞMELİ PERSONEL (4/B) ALIM İLANI-24.12.2026",
-        94
+        134
       ],
       [
-        "Konya Büyükşehir Belediye Başkanlığı Memur Alım İlanı",
-        18
+        "BALIKESİR ÜNİVERSİTESİ REKTÖRLÜĞÜ - SÖZLEŞMELİ PERSONEL ALIM İLANI",
+        54
       ],
       [
-        "Necmettin Erbakan Üniversitesi Öğretim Üyesi Alım İlanı",
+        "KONYA BÜYÜKŞEHİR BELEDİYE BAŞKANLIĞI - 100 İTFAİYE ERİ ALACAK — Kamu Personel Rehberi",
         13
       ],
       [
@@ -102,79 +94,83 @@
         12
       ],
       [
-        "Mersin Büyükşehir Belediye Başkanlığından",
-        10
+        "Necmettin Erbakan Üniversitesi Öğretim Üyesi Alım İlanı",
+        8
+      ],
+      [
+        "2026 KPSS Puan ve Net Hesaplama Robotu (P3, P93, P94) — Kamu Personel Rehberi",
+        8
       ]
     ],
     "top_categories": [
       [
         "Sözleşmeli Personel",
-        375
+        433
       ],
       [
         "Ana Sayfa",
-        369
-      ],
-      [
-        "Belediye Başkanlıkları",
-        48
+        358
       ],
       [
         "İlan Detay",
-        47
+        40
       ],
       [
         "Akademik Kadrolar",
-        44
+        38
       ],
       [
-        "Kamu Haberleri",
-        39
+        "Site İçi Arama",
+        32
+      ],
+      [
+        "İstihdam Rehberi",
+        28
       ]
     ],
     "top_searches": [
       [
+        "Samsun",
+        2
+      ],
+      [
         "Konya",
-        3
-      ],
-      [
-        "Balık",
-        1
-      ],
-      [
-        "balıkesir",
-        1
-      ],
-      [
-        "Kırklareli",
-        1
-      ],
-      [
-        "Edirne",
-        1
+        2
       ],
       [
         "Balıkesir",
+        2
+      ],
+      [
+        "Balık",
+        2
+      ],
+      [
+        "Belek",
+        2
+      ],
+      [
+        "Rize",
         1
       ],
       [
-        "Bal",
+        "Trabzon",
         1
       ],
       [
-        "Bursa",
+        "hem",
         1
       ]
     ],
     "jobs_meta": {
-      "total_jobs": 164,
-      "total_archive_jobs": 251,
-      "total_quota": 10123,
-      "generated_at": "2026-12-24T21:36:57.752926+00:00"
+      "total_jobs": 181,
+      "total_archive_jobs": 258,
+      "total_quota": 10141,
+      "generated_at": "2026-12-25T14:11:02.065076+00:00"
     },
     "news_meta": {
-      "total_approved_news": 26,
-      "generated_at": "2026-12-24T21:37:33.533867+00:00"
+      "total_approved_news": 25,
+      "generated_at": "2026-12-25T14:11:56.798410+00:00"
     }
   }
 }
