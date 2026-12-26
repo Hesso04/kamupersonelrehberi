@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-26T13:23:56.946727+00:00",
-  "generated_at_tr": "26.12.2026 16:23 TSİ",
+  "generated_at": "2026-12-26T20:28:56.845170+00:00",
+  "generated_at_tr": "26.12.2026 23:28 TSİ",
   "model": "local_analytics",
   "briefing": {
     "model": "local_analytics",
@@ -15,31 +15,35 @@
   "snapshot": {
     "total_events_analyzed": 1000,
     "event_counts": {
-      "PAGEVIEW": 579,
-      "JOB_VIEW": 257,
-      "PDF_DOWNLOAD": 15,
-      "APPLY_CLICK": 115,
-      "SEARCH": 34
+      "PAGEVIEW": 543,
+      "PDF_DOWNLOAD": 28,
+      "JOB_VIEW": 267,
+      "APPLY_CLICK": 110,
+      "SEARCH": 52
     },
     "last_24h_counts": {
-      "PAGEVIEW": 579,
-      "JOB_VIEW": 257,
-      "PDF_DOWNLOAD": 15,
-      "APPLY_CLICK": 115,
-      "SEARCH": 34
+      "PAGEVIEW": 543,
+      "PDF_DOWNLOAD": 28,
+      "JOB_VIEW": 267,
+      "APPLY_CLICK": 110,
+      "SEARCH": 52
     },
     "top_referrers": [
       [
         "Doğrudan (Direct)",
-        519
-      ],
-      [
-        "Instagram",
-        289
+        450
       ],
       [
         "Google Arama",
-        177
+        264
+      ],
+      [
+        "Instagram",
+        244
+      ],
+      [
+        "Facebook",
+        27
       ],
       [
         "l.threads.com",
@@ -49,116 +53,116 @@
     "device_breakdown": [
       [
         "Mobil (Android)",
-        331
+        410
       ],
       [
         "Instagram Uygulama İçi",
-        325
+        274
       ],
       [
         "Mobil (iOS)",
-        226
+        218
       ],
       [
         "Masaüstü",
-        101
+        92
       ],
       [
         "Diğer",
-        17
+        6
       ]
     ],
     "top_jobs": [
       [
         "2026–2027 Memur Alımları ve Kamu İlanları — Kamu Personel Rehberi",
-        257
-      ],
-      [
-        "KÜLTÜR VE TURİZM BAKANLIĞI - KÜLTÜR VE TURİZM BAKANLIĞI DÖNER SERMAYE İŞLETMESİ MERKEZ MÜDÜRLÜĞÜ 7 SÖZLEŞMELİ PERSONEL ALIMI HAKKINDA DUYURU",
-        51
-      ],
-      [
-        "Kamu Personel Rehberi — 2026 Güncel Memur Alımları, KPSS'siz İlanlar ve Atamalar",
-        45
-      ],
-      [
-        "Devlet Hava Meydanları İşletmesi ARFF Memuru Alım İlanı",
-        44
-      ],
-      [
-        "Necmettin Erbakan Üniversitesi Öğretim Üyesi Alım İlanı",
-        39
-      ],
-      [
-        "ŞIRNAK ÜNİVERSİTESİ REKTÖRLÜĞÜ - SÖZLEŞMELİ (657 S.K. 4/B) PERSONEL ALIM İLANI",
-        36
-      ],
-      [
-        "BALIKESİR ÜNİVERSİTESİ REKTÖRLÜĞÜ - SÖZLEŞMELİ PERSONEL ALIM İLANI",
-        30
+        292
       ],
       [
         "2027 Memur Maaş ve Zam Hesaplama Robotu | Kamu Personel Rehberi",
+        85
+      ],
+      [
+        "Erzurum İli Pazaryolu Belediye Başkanlığından",
+        48
+      ],
+      [
+        "KÜLTÜR VE TURİZM BAKANLIĞI - KÜLTÜR VE TURİZM BAKANLIĞI DÖNER SERMAYE İŞLETMESİ MERKEZ MÜDÜRLÜĞÜ 7 SÖZLEŞMELİ PERSONEL ALIMI HAKKINDA DUYURU",
+        35
+      ],
+      [
+        "Tekirdağ Büyükşehir Belediye Başkanlığından",
+        34
+      ],
+      [
+        "İzmir İli Dikili Belediye Başkanlığından",
+        30
+      ],
+      [
+        "Necmettin Erbakan Üniversitesi Öğretim Üyesi Alım İlanı",
         28
+      ],
+      [
+        "BALIKESİR ÜNİVERSİTESİ REKTÖRLÜĞÜ - SÖZLEŞMELİ PERSONEL ALIM İLANI",
+        25
       ]
     ],
     "top_categories": [
       [
         "Ana Sayfa",
-        306
+        304
+      ],
+      [
+        "Belediye Başkanlıkları",
+        156
       ],
       [
         "Sözleşmeli Personel",
-        175
+        130
       ],
       [
-        "İl & Kategori Dizini",
-        111
+        "Maaş Hesaplama Aracı",
+        85
+      ],
+      [
+        "İlan Detay",
+        57
       ],
       [
         "Akademik Kadrolar",
-        66
-      ],
-      [
-        "Memur & Genel İdari Kadrolar",
-        65
-      ],
-      [
-        "Kamu Haberleri",
         56
       ]
     ],
     "top_searches": [
       [
-        "Konya",
-        8
-      ],
-      [
         "Balıkesir",
+        4
+      ],
+      [
+        "Erzurum",
         2
       ],
       [
-        "Konya büyükşehir belediyesi",
+        "Balıkesir b",
         2
       ],
       [
-        "deni",
+        "Balı",
+        2
+      ],
+      [
+        "Konya",
+        2
+      ],
+      [
+        "Elekt",
         1
       ],
       [
-        "Elek",
+        "Elekteim",
         1
       ],
       [
-        "EÜAŞ",
-        1
-      ],
-      [
-        "EÜA",
-        1
-      ],
-      [
-        "EüÜ",
+        "Eüaş",
         1
       ]
     ],
@@ -166,11 +170,11 @@
       "total_jobs": 170,
       "total_archive_jobs": 249,
       "total_quota": 10112,
-      "generated_at": "2026-12-26T13:23:14.733576+00:00"
+      "generated_at": "2026-12-26T20:28:09.894607+00:00"
     },
     "news_meta": {
-      "total_approved_news": 25,
-      "generated_at": "2026-12-26T13:23:51.221881+00:00"
+      "total_approved_news": 23,
+      "generated_at": "2026-12-26T20:28:51.757742+00:00"
     }
   }
 }

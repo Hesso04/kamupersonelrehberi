@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T13:05:05.432429Z",
+  "generated_at": "2026-12-26T20:11:02.826244Z",
   "total_sources": 16,
   "sources": [
     {
@@ -39,10 +39,10 @@
     },
     {
       "source_name": "ÇSGB Duyuruları",
-      "status": "ok",
-      "found": 8,
+      "status": "error",
+      "found": 0,
       "saved": 0,
-      "error": ""
+      "error": "HTTPSConnectionPool(host='www.csgb.gov.tr', port=443): Max retries exceeded with url: /duyurular/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.csgb.gov.tr', port=443) at 0x7faa439b3c10>, "
     },
     {
       "source_name": "Hazine ve Maliye Bakanlığı",
@@ -76,7 +76,7 @@
       "source_name": "Anadolu Ajansı",
       "status": "ok",
       "found": 59,
-      "saved": 0,
+      "saved": 2,
       "error": ""
     },
     {

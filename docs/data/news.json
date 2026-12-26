@@ -1,9 +1,41 @@
 {
   "meta": {
-    "generated_at": "2026-12-26T13:23:38.158183+00:00",
-    "total_news": 105
+    "generated_at": "2026-12-26T20:28:33.458168+00:00",
+    "total_news": 107
   },
   "news": [
+    {
+      "id": 790,
+      "title": "TBMM Adalet Komisyonu Başkanı Yüksel: Terörsüz Türkiye hedefi aynı zamanda terörsüz bölge idealinin en güçlü teminatıdır",
+      "institution": "Anadolu Ajansı",
+      "category": "MEVZUAT",
+      "category_label": "📜 Mevzuat Değişikliği",
+      "summary": "TBMM Adalet Komisyonu Başkanı ve AK Parti İstanbul Milletvekili Cüneyt Yüksel, \"Terörsüz Türkiye hedefi aynı zamanda terörsüz bölge idealinin en güçlü teminatıdır. Çünkü Türkiye'nin güvenliği bölgesel güvenlikten bağımsız düşünülemez.\" dedi.",
+      "content": "TBMM Adalet Komisyonu Başkanı ve AK Parti İstanbul Milletvekili Cüneyt Yüksel, \"Terörsüz Türkiye hedefi aynı zamanda terörsüz bölge idealinin en güçlü teminatıdır. Çünkü Türkiye'nin güvenliği bölgesel güvenlikten bağımsız düşünülemez.\" dedi.",
+      "source_name": "Anadolu Ajansı — Güncel",
+      "source_url": "https://www.aa.com.tr/tr/gundem/tbmm-adalet-komisyonu-baskani-yuksel-terorsuz-turkiye-hedefi-ayni-zamanda-terorsuz-bolge-idealinin-en-guclu-teminatidir/4171958",
+      "source_hash": "27c58a3b9c5b9284",
+      "publish_date": "2026-12-26T15:34:35",
+      "publish_date_formatted": "26 Aralık 2026",
+      "created_at": "2026-12-26T20:10:22.122915",
+      "is_verified": true
+    },
+    {
+      "id": 789,
+      "title": "Yurt genelindeki operasyonlarda 13 yasa dışı içki imalathanesi tespit edildi",
+      "institution": "Anadolu Ajansı",
+      "category": "MEVZUAT",
+      "category_label": "📜 Mevzuat Değişikliği",
+      "summary": "İçişleri Bakanlığı, ülke genelinde kaçak ve sahte alkollü içkiye yönelik operasyonlarda 13 yasa dışı içki imalathanesinin tespit edildiğini ve 122 şüpheli hakkında adli işlem yapıldığını bildirdi.",
+      "content": "İçişleri Bakanlığı, ülke genelinde kaçak ve sahte alkollü içkiye yönelik operasyonlarda 13 yasa dışı içki imalathanesinin tespit edildiğini ve 122 şüpheli hakkında adli işlem yapıldığını bildirdi.",
+      "source_name": "Anadolu Ajansı — Güncel",
+      "source_url": "https://www.aa.com.tr/tr/gundem/yurt-genelindeki-operasyonlarda-13-yasa-disi-icki-imalathanesi-tespit-edildi/4171866",
+      "source_hash": "be8e73b1b6f639dc",
+      "publish_date": "2026-12-26T14:09:07",
+      "publish_date_formatted": "26 Aralık 2026",
+      "created_at": "2026-12-26T20:10:19.045322",
+      "is_verified": true
+    },
     {
       "id": 783,
       "title": "Rusya adli makamlarınca uluslararası seviyede aranan Sergey Magin, Antalya'da yakalandı",

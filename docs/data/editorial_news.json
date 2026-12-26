@@ -1,8 +1,8 @@
 {
   "meta": {
-    "generated_at": "2026-12-26T13:23:51.221881+00:00",
-    "total_approved": 25,
-    "total_rejected": 15
+    "generated_at": "2026-12-26T20:28:51.757742+00:00",
+    "total_approved": 23,
+    "total_rejected": 17
   },
   "articles": [
     {
@@ -509,50 +509,6 @@
       "cover_credit": "Kamu Personel Rehberi Stok Arşivi — EKONOMİ & MALİYE",
       "generated_by": "structured_source_agent",
       "word_count": 445,
-      "reading_time_min": 2
-    },
-    {
-      "id": 755,
-      "slug": "memurlarin-zam-ve-tazminatlarina-iliskin-mevcut-duzenleme-2027-de-de",
-      "headline": "Memurların zam ve tazminatlarına ilişkin mevcut düzenleme 2027'de de uygulanacak",
-      "institution": "TRT Haber",
-      "category": "OZLUK_MAAS",
-      "category_label": "EKONOMİ & MALİYE",
-      "publish_date": "2026-12-24T06:26:00",
-      "publish_date_formatted": "24 Aralık 2026",
-      "source_name": "TRT Haber — Ekonomi & Maliye",
-      "source_url": "https://www.trthaber.com/haber/ekonomi/memurlarin-zam-ve-tazminatlarina-iliskin-mevcut-duzenleme-2027de-de-uygulanacak-967721.html",
-      "source_hash": "dfb36dfddee778a6",
-      "meta_description": "Konuya ilişkin Cumhurbaşkanı Kararı Resmi Gazete'de yayımlandı.",
-      "excerpt": "Konuya ilişkin Cumhurbaşkanı Kararı Resmi Gazete'de yayımlandı.",
-      "body_html": "<p><strong>TRT Haber</strong> tarafından 24 Aralık 2026 tarihinde paylaşılan resmi bilgilendirme kapsamında kamu çalışanları ve adayları ilgilendiren önemli detaylar netleşti. Konuya ilişkin Cumhurbaşkanı Kararı Resmi Gazete'de yayımlandı.</p>\n<div class=\"callout-box\"><div class=\"callout-box-title\">Öne Çıkan Resmi Bilgiler</div><ul><li><strong>İlgili Kurum:</strong> TRT Haber</li><li><strong>Yayın Tarihi:</strong> 24 Aralık 2026</li><li><strong>Kategori / Kapsam:</strong> TRT Haber — Ekonomi & Maliye</li><li><strong>Doğrulama Durumu:</strong> Resmi kamu duyurusu esas alınarak derlenmiştir</li></ul></div>\n<h2>Resmi Açıklamanın Ayrıntıları</h2>\n<p>Buna göre Devlet Memurlarına Ödenecek Zam ve Tazminatlara İlişkin Karar ve eki cetvellerin 2027 yılında da uygulanmasına karar verildi.</p>\n<p>Memurların zam ve tazminatlarına ilişkin mevcut düzenleme 2027'de de uygulanacak</p>\n<p>Ölçü aletlerinin 2027 yılı muayene ve damgalama bedelleri belirlendi</p>\n<p>10 yılını dolduran sayaçların 2027 yılı sonuna kadar muayenesi veya değişimi gerekiyor</p>\n<p>Taksi işletmecilerinin KDV oranı yüzde 1,5 oldu</p>\n<p>Devlet memurlarına ödenecek zam ve tazminatlara ilişkin karar ve eki cetvellerin uygulanmasına 2027'de de devam edilecek.</p>\n<h2>Kamu Personeli ve Adaylar İçin Ne Anlama Geliyor?</h2>\n<p>TRT Haber kaynaklı bu gelişme; kamu kurumlarında görev yapan personel, emeklilik ve özlük haklarını takip eden çalışanlar ile merkezi veya kurumsal alım süreçlerine hazırlanan adaylar açısından doğrudan önem taşımaktadır. Değişikliklerin kapsamı, takvimi ve varsa başvuru şartları yalnızca resmi duyuru metninde yer alan hükümler çerçevesinde değerlendirilmelidir.</p>\n<ul><li>Gelişmeye ilişkin tüm resmi güncellemeler ve duyuru metinleri ilgili kurumun resmi internet sitesi üzerinden teyit edilmelidir.</li><li>Varsa başvuru, sınav, tercih veya itiraz süreleri takvime göre kontrol edilmeli ve son gün yoğunluğuna bırakılmamalıdır.</li><li>Kişisel veri güvenliği açısından yalnızca e-Devlet Kapısı ve resmi <strong>.gov.tr</strong> uzantılı kanallar kullanılmalıdır.</li></ul>\n<h2>Resmi Süreç ve Takip Adımları</h2>\n<p>Kamu Personel Rehberi editör ekibi olarak TRT Haber tarafından yayımlanan duyurularla birlikte yeni personel alımı, sınav kılavuzu ve mevzuat düzenlemelerini düzenli olarak izlemekteyiz. Konuya ilişkin ilave kılavuz, ek takvim veya yeni resmi açıklama yayımlanması hâlinde bu sayfa ve ana gündem akışımız üzerinden güncel bilgiler paylaşılmaya devam edilecektir.</p>",
-      "cover_image": "/assets/img/covers/memurlarin-zam-ve-tazminatlarina-iliskin-mevcut-duzenleme-2027-de-de.webp",
-      "cover_alt": "Memurların zam ve tazminatlarına ilişkin mevcut düzenleme 2027'de de uygulanacak — TRT Haber",
-      "cover_credit": "Kamu Personel Rehberi Görsel Arşivi — EKONOMİ & MALİYE",
-      "generated_by": "structured_source_agent",
-      "word_count": 282,
-      "reading_time_min": 2
-    },
-    {
-      "id": 756,
-      "slug": "taksi-isletmecilerinin-kdv-orani-yuzde-1-5-oldu",
-      "headline": "Taksi işletmecilerinin KDV oranı yüzde 1,5 oldu",
-      "institution": "TRT Haber",
-      "category": "OZLUK_MAAS",
-      "category_label": "RESMİ GÜNDEM",
-      "publish_date": "2026-12-24T05:57:00",
-      "publish_date_formatted": "24 Aralık 2026",
-      "source_name": "TRT Haber — Ekonomi & Maliye",
-      "source_url": "https://www.trthaber.com/haber/ekonomi/taksi-isletmecilerinin-kdv-orani-yuzde-15-oldu-967714.html",
-      "source_hash": "c6767c6a80a0226d",
-      "meta_description": "Hasılat Esaslı Vergilendirme Usulü Uygulanacak Sektör ve Vergi Oranı Hakkında Cumhurbaşkanı Kararı Resmi Gazete'de yayımlandı.",
-      "excerpt": "Hasılat Esaslı Vergilendirme Usulü Uygulanacak Sektör ve Vergi Oranı Hakkında Cumhurbaşkanı Kararı Resmi Gazete'de yayımlandı.",
-      "body_html": "<p><strong>TRT Haber</strong> tarafından 24 Aralık 2026 tarihinde paylaşılan resmi bilgilendirme kapsamında kamu çalışanları ve adayları ilgilendiren önemli detaylar netleşti. Hasılat Esaslı Vergilendirme Usulü Uygulanacak Sektör ve Vergi Oranı Hakkında Cumhurbaşkanı Kararı Resmi Gazete'de yayımlandı.</p>\n<div class=\"callout-box\"><div class=\"callout-box-title\">Öne Çıkan Resmi Bilgiler</div><ul><li><strong>İlgili Kurum:</strong> TRT Haber</li><li><strong>Yayın Tarihi:</strong> 24 Aralık 2026</li><li><strong>Kategori / Kapsam:</strong> TRT Haber — Ekonomi & Maliye</li><li><strong>Doğrulama Durumu:</strong> Resmi kamu duyurusu esas alınarak derlenmiştir</li></ul></div>\n<h2>Resmi Açıklamanın Ayrıntıları</h2>\n<p>Kararla ticari taksi işletmeciliği yapan mükelleflere KDV bakımından hasılat esaslı vergilendirme usulünden yararlanma imkanı sağlandı.</p>\n<p>Düzenleme kapsamında, KDV mükellefiyetleri bakımından, taksi ile yolcu taşımacılığı faaliyetinde bulunan ve bu faaliyetlerinden kaynaklanan hasılatlarının tamamını taksi mali cihazıyla tespit ve belgelendirmek suretiyle elde etme zorunluluğu bulunan taksi işletmelerine, talep etmeleri durumunda hasılat esaslı vergilendirme usulü kapsamına geçme imkanı tanındı.</p>\n<p>Mevcut durumda otobüs ve dolmuş işletmelerinin toplu taşıma faaliyetlerinde olduğu gibi taksi işletmelerinin hasılatlarına uygulanacak vergi oranı da yüzde 1,5 olarak belirlendi.</p>\n<p>Uygulamadan yararlanabilmek için mükelleflerin yalnızca kararda tanımlanan faaliyetlerde bulunması gerekiyor. Kapsam dışındaki başka faaliyetleri de bulunan mükellefler uygulamadan yararlanamayacak.</p>\n<p>Öte yandan, 2026 yılında Gelir Vergisi Kanunu'nun 113'üncü maddesinde yapılan değişiklikle, taksi mali cihazı kullanımına ilişkin zorunluluk kapsamında, taksiyle yolcu taşımacılığı yapan mükelleflere gelir vergisi yönünden de hasılat esaslı kazanç tespit yönteminden yararlanma imkanı tanınmıştı.</p>\n<p>Yeni düzenleme 1 Ocak 2027'den itibaren yürürlüğe girecek.</p>\n<p>Taksi işletmecilerinin KDV oranı yüzde 1,5 oldu</p>\n<p>Bakan Kacır: Türkiye otomotiv yatırımları için en doğru adres olmayı sürdürecek</p>\n<h2>Kamu Personeli ve Adaylar İçin Ne Anlama Geliyor?</h2>\n<p>TRT Haber kaynaklı bu gelişme; kamu kurumlarında görev yapan personel, emeklilik ve özlük haklarını takip eden çalışanlar ile merkezi veya kurumsal alım süreçlerine hazırlanan adaylar açısından doğrudan önem taşımaktadır. Değişikliklerin kapsamı, takvimi ve varsa başvuru şartları yalnızca resmi duyuru metninde yer alan hükümler çerçevesinde değerlendirilmelidir.</p>\n<ul><li>Gelişmeye ilişkin tüm resmi güncellemeler ve duyuru metinleri ilgili kurumun resmi internet sitesi üzerinden teyit edilmelidir.</li><li>Varsa başvuru, sınav, tercih veya itiraz süreleri takvime göre kontrol edilmeli ve son gün yoğunluğuna bırakılmamalıdır.</li><li>Kişisel veri güvenliği açısından yalnızca e-Devlet Kapısı ve resmi <strong>.gov.tr</strong> uzantılı kanallar kullanılmalıdır.</li></ul>\n<h2>Resmi Süreç ve Takip Adımları</h2>\n<p>Kamu Personel Rehberi editör ekibi olarak TRT Haber tarafından yayımlanan duyurularla birlikte yeni personel alımı, sınav kılavuzu ve mevzuat düzenlemelerini düzenli olarak izlemekteyiz. Konuya ilişkin ilave kılavuz, ek takvim veya yeni resmi açıklama yayımlanması hâlinde bu sayfa ve ana gündem akışımız üzerinden güncel bilgiler paylaşılmaya devam edilecektir.</p>",
-      "cover_image": "/assets/img/covers/taksi-isletmecilerinin-kdv-orani-yuzde-1-5-oldu.webp",
-      "cover_alt": "Taksi işletmecilerinin KDV oranı yüzde 1,5 oldu — TRT Haber",
-      "cover_credit": "Kamu Personel Rehberi Görsel Arşivi — RESMİ GÜNDEM",
-      "generated_by": "structured_source_agent",
-      "word_count": 375,
       "reading_time_min": 2
     }
   ]

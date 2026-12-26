@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T13:07:04.586656Z",
+  "generated_at": "2026-12-26T20:12:51.852320Z",
   "total_sources": 8,
   "sources": [
     {
@@ -14,8 +14,8 @@
       "source_name": "Resmi Gazete",
       "status": "ok",
       "found": 16,
-      "added": 5,
-      "duplicates": 11,
+      "added": 0,
+      "duplicates": 16,
       "error": ""
     },
     {
@@ -61,9 +61,9 @@
     {
       "source_name": "ÖSYM Merkezi Atama",
       "status": "ok",
-      "found": 3,
+      "found": 2,
       "added": 0,
-      "duplicates": 3,
+      "duplicates": 0,
       "error": ""
     }
   ]
