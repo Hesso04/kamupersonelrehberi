@@ -3066,8 +3066,18 @@
     const mb = (result.sizeBytes / (1024 * 1024)).toFixed(2);
     const fmtTag = String(result.ext || "mp4").toUpperCase();
     const dimTag = `${result.width || 1080}×${result.height || 1920}`;
-    const durTag = `${Math.round(Number(result.durationSec) || 0)} sn`;
-    if (metaEl) metaEl.textContent = `✅ Hazır: ${dimTag} • ${fmtTag} • ${durTag} • ${mb} MB`;
+    const durNum = Number(result.durationSec) || 0;
+    const durTag = durNum >= 10 ? `${durNum.toFixed(1)} sn` : `${Math.round(durNum)} sn`;
+    if (metaEl) {
+      if (result.engine === "webcodecs") {
+        const audioLbl = /^mp4a/i.test(result.audioCodec || "")
+          ? "AAC"
+          : (/opus/i.test(result.audioCodec || "") ? "Opus" : "Sessiz");
+        metaEl.textContent = `✅ Hazır: ${dimTag} • MP4 (H.264+${audioLbl} • FastStart) • ${durTag} • ${mb} MB`;
+      } else {
+        metaEl.textContent = `✅ Hazır: ${dimTag} • ${fmtTag} • ${durTag} • ${mb} MB`;
+      }
+    }
     if (vid) {
       vid.src = result.blobUrl;
       vid.load();
@@ -3080,7 +3090,8 @@
       let canShareFile = false;
       try {
         if (navigator.canShare && result.blob) {
-          const f = new File([result.blob], result.filename || "kpr-video.mp4", { type: result.mimeType || "video/mp4" });
+          const cleanMime = String(result.mimeType || "video/mp4").split(";")[0].trim() || "video/mp4";
+          const f = new File([result.blob], result.filename || "kpr-video.mp4", { type: cleanMime });
           canShareFile = navigator.canShare({ files: [f] });
         }
       } catch (_) {}
@@ -3095,10 +3106,11 @@
       return;
     }
     try {
+      const cleanMime = String(SS._lastExport.mimeType || "video/mp4").split(";")[0].trim() || "video/mp4";
       const f = new File(
         [SS._lastExport.blob],
         SS._lastExport.filename || "kpr-shorts.mp4",
-        { type: SS._lastExport.mimeType || "video/mp4" }
+        { type: cleanMime }
       );
       if (navigator.share && (!navigator.canShare || navigator.canShare({ files: [f] }))) {
         await navigator.share({
@@ -3214,12 +3226,20 @@
         closeAudioCtx: true,
         keepBlobUrl: true,
         signal: controller.signal,
-        onProgress: (pct, elapsed, total) => {
+        onProgress: (pct, elapsed, total, phase) => {
           if (pctEl) pctEl.textContent = `%${pct}`;
           if (fill) fill.style.width = `${pct}%`;
-          if (lbl) lbl.textContent = isShorts
-            ? `▶️ YT Shorts işleniyor (${elapsed.toFixed(1)}s / ${total}s)...`
-            : `🎬 Reels işleniyor (${elapsed.toFixed(1)}s / ${total}s)...`;
+          if (lbl) {
+            if (phase === "audio") {
+              lbl.textContent = "🔊 Ses, müzik ve efektler miksleniyor...";
+            } else if (phase === "mux") {
+              lbl.textContent = "📦 Standart FastStart MP4 paketleniyor...";
+            } else {
+              lbl.textContent = isShorts
+                ? `▶️ YT Shorts H.264 kodlanıyor (${elapsed.toFixed(1)}s / ${total}s)...`
+                : `🎬 Reels H.264 kodlanıyor (${elapsed.toFixed(1)}s / ${total}s)...`;
+            }
+          }
         }
       };
       if (isShorts) {

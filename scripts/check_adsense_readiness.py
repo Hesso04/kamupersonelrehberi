@@ -406,6 +406,7 @@ def run_checks() -> int:
         "index.html", "robots.txt", "ads.txt", "sitemap.xml", "news-sitemap.xml",
         "rss.xml", "llms.txt", "sw.js", "site.webmanifest",
         "assets/js/portal.js", "assets/css/portal.css", "assets/css/editorial.css",
+        "assets/js/vendor/mp4-muxer.min.js", "assets/js/mp4_webcodecs_exporter.js",
         "assets/js/reels_motion_canvas.js", "assets/js/yt_shorts_motion_canvas.js",
         "assets/js/social_studio_ui.js", "patron/index.html",
         "cerez-politikasi/index.html", "gizlilik-politikasi/index.html",

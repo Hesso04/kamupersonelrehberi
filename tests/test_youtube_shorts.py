@@ -147,6 +147,10 @@ class TestPatronUiAndWorkflowParity(unittest.TestCase):
     def test_ui_parity_syntax_and_youtube_controls(self) -> None:
         w_js = ROOT_DIR / "website" / "assets" / "js" / "social_studio_ui.js"
         d_js = ROOT_DIR / "docs" / "assets" / "js" / "social_studio_ui.js"
+        w_mux = ROOT_DIR / "website" / "assets" / "js" / "vendor" / "mp4-muxer.min.js"
+        d_mux = ROOT_DIR / "docs" / "assets" / "js" / "vendor" / "mp4-muxer.min.js"
+        w_exp = ROOT_DIR / "website" / "assets" / "js" / "mp4_webcodecs_exporter.js"
+        d_exp = ROOT_DIR / "docs" / "assets" / "js" / "mp4_webcodecs_exporter.js"
         w_reels = ROOT_DIR / "website" / "assets" / "js" / "reels_motion_canvas.js"
         d_reels = ROOT_DIR / "docs" / "assets" / "js" / "reels_motion_canvas.js"
         w_shorts = ROOT_DIR / "website" / "assets" / "js" / "yt_shorts_motion_canvas.js"
@@ -155,24 +159,31 @@ class TestPatronUiAndWorkflowParity(unittest.TestCase):
         d_html = ROOT_DIR / "docs" / "patron" / "index.html"
 
         self.assertEqual(w_js.read_bytes(), d_js.read_bytes(), "social_studio_ui.js parity mismatch")
+        self.assertEqual(w_mux.read_bytes(), d_mux.read_bytes(), "mp4-muxer.min.js parity mismatch")
+        self.assertEqual(w_exp.read_bytes(), d_exp.read_bytes(), "mp4_webcodecs_exporter.js parity mismatch")
         self.assertEqual(w_reels.read_bytes(), d_reels.read_bytes(), "reels_motion_canvas.js parity mismatch")
         self.assertEqual(w_shorts.read_bytes(), d_shorts.read_bytes(), "yt_shorts_motion_canvas.js parity mismatch")
         self.assertEqual(w_html.read_bytes(), d_html.read_bytes(), "patron/index.html parity mismatch")
 
-        for p in (w_js, d_js, w_reels, d_reels, w_shorts, d_shorts):
+        for p in (w_js, d_js, w_mux, d_mux, w_exp, d_exp, w_reels, d_reels, w_shorts, d_shorts):
             proc = subprocess.run(["node", "--check", str(p)], capture_output=True, text=True)
             self.assertEqual(proc.returncode, 0, f"node --check failed for {p}: {proc.stderr}")
 
         js_txt = w_js.read_text(encoding="utf-8")
+        exp_txt = w_exp.read_text(encoding="utf-8")
         reels_txt = w_reels.read_text(encoding="utf-8")
         shorts_txt = w_shorts.read_text(encoding="utf-8")
         html_txt = w_html.read_text(encoding="utf-8")
 
         self.assertIn("youtube_shorts_publish", js_txt)
         self.assertIn("quickToggleYouTubeChannel", js_txt)
+        self.assertIn("KPRMp4Exporter", exp_txt)
+        self.assertIn("fastStart", exp_txt)
         self.assertIn("KPRShortsCanvas", shorts_txt)
         self.assertIn("scheduleSfxTimeline", shorts_txt)
         self.assertIn("probeVideoBlob", reels_txt)
+        self.assertIn("truncated_duration", reels_txt)
+        self.assertIn("truncated_duration", shorts_txt)
         self.assertIn('id="ss-cfg-yt-shorts"', html_txt)
         self.assertIn("triggerCloudStudio('test_youtube', true)", html_txt)
         self.assertIn('data-ss-pmode="shorts"', html_txt)
@@ -185,9 +196,11 @@ class TestPatronUiAndWorkflowParity(unittest.TestCase):
             'id="ss-export-ready-box"',
             'id="ss-shorts-sfx-sel"',
             'id="ss-shorts-theme-sel"',
-            "/assets/js/reels_motion_canvas.js?v=2.1.0",
-            "/assets/js/yt_shorts_motion_canvas.js?v=1.0.0",
-            "/assets/js/social_studio_ui.js?v=5.0.0",
+            "/assets/js/vendor/mp4-muxer.min.js?v=5.2.2",
+            "/assets/js/mp4_webcodecs_exporter.js?v=1.0.0",
+            "/assets/js/reels_motion_canvas.js?v=2.2.0",
+            "/assets/js/yt_shorts_motion_canvas.js?v=1.1.0",
+            "/assets/js/social_studio_ui.js?v=5.1.0",
         ):
             self.assertIn(token, html_txt, f"Missing {token} in patron/index.html")
 

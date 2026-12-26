@@ -1,8 +1,8 @@
 /* ==========================================================================
-   KAMU PERSONEL REHBERİ — YOUTUBE SHORTS SOFT-PREMIUM MOTION STUDIO (v1.0)
+   KAMU PERSONEL REHBERİ — YOUTUBE SHORTS SOFT-PREMIUM MOTION STUDIO (v1.1)
    1080×1920 (9:16) Gerçek Shorts Güvenli Alanı [52..908, 190..1465]
    4 Soft-Premium Tema • 4 Bilgilendirici Sahne • Prosedürel Web Audio SFX
-   + Doğrulanmış H.264/WebM MP4 Video İndirme Motoru
+   + Standart FastStart H.264/AAC MP4 Export (WebCodecs + MediaRecorder yedek)
    ========================================================================== */
 (function (root) {
   "use strict";
@@ -1303,15 +1303,17 @@
           { mimeType: "video/mp4", ext: "mp4" },
           { mimeType: "video/webm", ext: "webm" }
         ];
+    const isAndroid = typeof navigator !== "undefined" && /android/i.test(navigator.userAgent || "");
     for (const c of candidates) {
+      if (!preferWebmFallback && isAndroid && c.ext === "mp4" && (/opus/i.test(c.mimeType) || c.mimeType === "video/mp4")) continue;
       try { if (MediaRecorder.isTypeSupported(c.mimeType)) return c; } catch (_) {}
     }
     return { mimeType: "", ext: "webm" };
   }
 
-  function probeVideoBlob(blob) {
+  function probeVideoBlob(blob, expectedDurationSec = 0) {
     if (root.KPRReelsCanvas && typeof root.KPRReelsCanvas.probeVideoBlob === "function") {
-      return root.KPRReelsCanvas.probeVideoBlob(blob);
+      return root.KPRReelsCanvas.probeVideoBlob(blob, expectedDurationSec);
     }
     return new Promise((resolve) => {
       if (!blob || blob.size === 0) {
@@ -1331,7 +1333,12 @@
         resolve(r);
       };
       const tm = setTimeout(() => fin({ ok: blob.size >= 40000, duration: 0, width: 0, height: 0, reason: "timeout" }), 3500);
-      v.onloadedmetadata = () => fin({ ok: v.videoWidth > 0 && v.videoHeight > 0 && blob.size >= 40000, duration: Number.isFinite(v.duration) ? v.duration : 0, width: v.videoWidth || 0, height: v.videoHeight || 0, reason: "metadata" });
+      v.onloadedmetadata = () => {
+        const d = Number.isFinite(v.duration) ? v.duration : 0;
+        const minDur = expectedDurationSec > 0 ? expectedDurationSec * 0.80 : 0;
+        const durOk = !(minDur > 0 && d > 0 && d < minDur);
+        fin({ ok: v.videoWidth > 0 && v.videoHeight > 0 && blob.size >= 40000 && durOk, duration: d, width: v.videoWidth || 0, height: v.videoHeight || 0, reason: durOk ? "metadata" : "truncated_duration" });
+      };
       v.onerror = () => fin({ ok: false, duration: 0, width: 0, height: 0, reason: "decode_error" });
       url = URL.createObjectURL(blob);
       v.src = url;
@@ -1359,8 +1366,9 @@
   }
 
   async function exportVideo(opts) {
-    if (typeof MediaRecorder === "undefined") {
-      throw new Error("Tarayıcınız video kaydını (MediaRecorder) desteklemiyor. Chrome veya Edge ile deneyin.");
+    const wcAvailable = Boolean(!opts.forceMediaRecorder && root.KPRMp4Exporter && root.KPRMp4Exporter.isSupported());
+    if (typeof MediaRecorder === "undefined" && !wcAvailable) {
+      throw new Error("Tarayıcınız video kaydını (MediaRecorder/WebCodecs) desteklemiyor. Chrome veya Edge ile deneyin.");
     }
     const dur = Math.max(12, Math.min(35, Number(opts.durationSec) || 20));
     const fps = 30;
@@ -1415,14 +1423,8 @@
     };
 
     const AC = root.AudioContext || root.webkitAudioContext;
-    if (!sharedAudioCtx && AC) {
-      try { sharedAudioCtx = new AC(); } catch (_) { sharedAudioCtx = null; }
-    }
-
-    const [voiceDecoded, musicDecoded] = await Promise.all([
-      sharedAudioCtx && opts.voiceAudioUrl ? _preloadAudioBuffer(sharedAudioCtx, opts.voiceAudioUrl) : Promise.resolve(null),
-      sharedAudioCtx && opts.musicUrl ? _preloadAudioBuffer(sharedAudioCtx, opts.musicUrl) : Promise.resolve(null)
-    ]);
+    let voiceDecoded = null;
+    let musicDecoded = null;
 
     async function _recordOnce(preferWebmFallback) {
       const canvas = document.createElement("canvas");
@@ -1604,7 +1606,7 @@
         if (cancelled) {
           return { cancelled: true, blob: null, actualMime, actualExt, probe: null };
         }
-        const probe = await probeVideoBlob(blob);
+        const probe = await probeVideoBlob(blob, dur);
         return { cancelled: false, blob, actualMime, actualExt, probe };
       } finally {
         try { if (sfxHandle) sfxHandle.stop(); } catch (_) {}
@@ -1618,6 +1620,76 @@
     }
 
     try {
+      if (wcAvailable) {
+        try {
+          const wcRes = await root.KPRMp4Exporter.encodeToMp4({
+            width: W,
+            height: H,
+            fps,
+            durationSec: dur,
+            bitrate: 4500000,
+            drawFrame: (ctx, t) => drawFrame(ctx, renderState, t),
+            voiceAudioUrl: opts.voiceAudioUrl,
+            musicUrl: opts.musicUrl,
+            musicVolume: Math.max(0.05, Math.min(0.45, Number(opts.musicVolume) || 0.14)),
+            voiceDelaySec: 0.40,
+            voiceGain: 1.05,
+            onScheduleSfx: sfxPreset !== "off"
+              ? (offCtx, dest, t0, d) => scheduleSfxTimeline(offCtx, dest, t0, d, { preset: sfxPreset, cardCount: extractCards(form, isNews).length, checkCount: 3 })
+              : null,
+            signal: opts.signal,
+            onProgress: opts.onProgress
+          });
+          if (wcRes.cancelled) return { cancelled: true, ext: "mp4", sizeBytes: 0 };
+          const wcProbe = await probeVideoBlob(wcRes.blob, dur);
+          if (wcRes.blob && wcRes.blob.size >= 40000 && wcProbe.ok) {
+            if (typeof opts.onProgress === "function") opts.onProgress(100, dur, dur, "done");
+            const safeSlug = String(opts.slug || "kpr-ilan").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 36) || "kpr-ilan";
+            const filename = `kpr-shorts-${safeSlug}-${effTheme}.mp4`;
+            const blobUrl = URL.createObjectURL(wcRes.blob);
+            if (opts.autoDownload !== false) {
+              const a = document.createElement("a");
+              a.href = blobUrl;
+              a.download = filename;
+              document.body.appendChild(a);
+              a.click();
+              a.remove();
+              if (!opts.keepBlobUrl) {
+                setTimeout(() => { try { URL.revokeObjectURL(blobUrl); } catch (_) {} }, 60000);
+              }
+            }
+            return {
+              cancelled: false,
+              filename,
+              ext: "mp4",
+              mimeType: "video/mp4",
+              engine: "webcodecs",
+              videoCodec: wcRes.videoCodec,
+              audioCodec: wcRes.audioCodec,
+              fastStart: true,
+              sizeBytes: wcRes.blob.size,
+              durationSec: (wcProbe.duration && Number.isFinite(wcProbe.duration)) ? wcProbe.duration : dur,
+              width: wcProbe.width || W,
+              height: wcProbe.height || H,
+              blob: wcRes.blob,
+              blobUrl
+            };
+          }
+          console.warn("WebCodecs MP4 doğrulaması başarısız, MediaRecorder yedeğine geçiliyor:", wcProbe);
+        } catch (wcErr) {
+          console.warn("WebCodecs MP4 başarısız, MediaRecorder yedeğine geçiliyor:", wcErr);
+        }
+        if (typeof MediaRecorder === "undefined") {
+          throw new Error("Video kodlanamadı: WebCodecs başarısız ve MediaRecorder yok.");
+        }
+      }
+      if (!sharedAudioCtx && AC) {
+        try { sharedAudioCtx = new AC(); } catch (_) { sharedAudioCtx = null; }
+      }
+      [voiceDecoded, musicDecoded] = await Promise.all([
+        sharedAudioCtx && opts.voiceAudioUrl ? _preloadAudioBuffer(sharedAudioCtx, opts.voiceAudioUrl) : Promise.resolve(null),
+        sharedAudioCtx && opts.musicUrl ? _preloadAudioBuffer(sharedAudioCtx, opts.musicUrl) : Promise.resolve(null)
+      ]);
       let attempt = await _recordOnce(false);
       if (attempt.cancelled) return { cancelled: true, ext: attempt.actualExt, sizeBytes: 0 };
 
@@ -1636,6 +1708,9 @@
       }
       if (attempt.probe && attempt.probe.reason === "metadata" && (attempt.probe.width === 0 || attempt.probe.height === 0)) {
         throw new Error("Tarayıcı bu video kodlamasında görüntü katmanı oluşturamadı.");
+      }
+      if (attempt.probe && attempt.probe.reason === "truncated_duration") {
+        throw new Error("Tarayıcı video kaydını beklenenden kısa kesti. Chrome/Edge güncel sürümüyle tekrar deneyin.");
       }
 
       const safeSlug = String(opts.slug || "kpr-ilan").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 36) || "kpr-ilan";
