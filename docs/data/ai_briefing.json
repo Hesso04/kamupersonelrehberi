@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-26T12:16:12.931674+00:00",
-  "generated_at_tr": "26.12.2026 15:16 TSİ",
+  "generated_at": "2026-12-26T13:23:56.946727+00:00",
+  "generated_at_tr": "26.12.2026 16:23 TSİ",
   "model": "local_analytics",
   "briefing": {
     "model": "local_analytics",
@@ -15,18 +15,18 @@
   "snapshot": {
     "total_events_analyzed": 1000,
     "event_counts": {
-      "JOB_VIEW": 261,
-      "PAGEVIEW": 567,
-      "APPLY_CLICK": 124,
-      "SEARCH": 34,
-      "PDF_DOWNLOAD": 14
+      "PAGEVIEW": 579,
+      "JOB_VIEW": 257,
+      "PDF_DOWNLOAD": 15,
+      "APPLY_CLICK": 115,
+      "SEARCH": 34
     },
     "last_24h_counts": {
-      "JOB_VIEW": 261,
-      "PAGEVIEW": 567,
-      "APPLY_CLICK": 124,
-      "SEARCH": 34,
-      "PDF_DOWNLOAD": 14
+      "PAGEVIEW": 579,
+      "JOB_VIEW": 257,
+      "PDF_DOWNLOAD": 15,
+      "APPLY_CLICK": 115,
+      "SEARCH": 34
     },
     "top_referrers": [
       [
@@ -35,21 +35,21 @@
       ],
       [
         "Instagram",
-        288
+        289
       ],
       [
         "Google Arama",
-        175
+        177
       ],
       [
         "l.threads.com",
-        18
+        15
       ]
     ],
     "device_breakdown": [
       [
         "Mobil (Android)",
-        342
+        331
       ],
       [
         "Instagram Uygulama İçi",
@@ -57,67 +57,67 @@
       ],
       [
         "Mobil (iOS)",
-        219
+        226
       ],
       [
         "Masaüstü",
-        95
+        101
       ],
       [
         "Diğer",
-        19
+        17
       ]
     ],
     "top_jobs": [
       [
         "2026–2027 Memur Alımları ve Kamu İlanları — Kamu Personel Rehberi",
-        248
-      ],
-      [
-        "Kamu Personel Rehberi — 2026 Güncel Memur Alımları, KPSS'siz İlanlar ve Atamalar",
-        55
+        257
       ],
       [
         "KÜLTÜR VE TURİZM BAKANLIĞI - KÜLTÜR VE TURİZM BAKANLIĞI DÖNER SERMAYE İŞLETMESİ MERKEZ MÜDÜRLÜĞÜ 7 SÖZLEŞMELİ PERSONEL ALIMI HAKKINDA DUYURU",
-        53
+        51
+      ],
+      [
+        "Kamu Personel Rehberi — 2026 Güncel Memur Alımları, KPSS'siz İlanlar ve Atamalar",
+        45
       ],
       [
         "Devlet Hava Meydanları İşletmesi ARFF Memuru Alım İlanı",
-        47
-      ],
-      [
-        "ŞIRNAK ÜNİVERSİTESİ REKTÖRLÜĞÜ - SÖZLEŞMELİ (657 S.K. 4/B) PERSONEL ALIM İLANI",
-        42
+        44
       ],
       [
         "Necmettin Erbakan Üniversitesi Öğretim Üyesi Alım İlanı",
-        41
+        39
+      ],
+      [
+        "ŞIRNAK ÜNİVERSİTESİ REKTÖRLÜĞÜ - SÖZLEŞMELİ (657 S.K. 4/B) PERSONEL ALIM İLANI",
+        36
       ],
       [
         "BALIKESİR ÜNİVERSİTESİ REKTÖRLÜĞÜ - SÖZLEŞMELİ PERSONEL ALIM İLANI",
-        31
+        30
       ],
       [
         "2027 Memur Maaş ve Zam Hesaplama Robotu | Kamu Personel Rehberi",
-        25
+        28
       ]
     ],
     "top_categories": [
       [
         "Ana Sayfa",
-        307
+        306
       ],
       [
         "Sözleşmeli Personel",
-        189
+        175
       ],
       [
         "İl & Kategori Dizini",
-        109
+        111
       ],
       [
         "Akademik Kadrolar",
-        68
+        66
       ],
       [
         "Memur & Genel İdari Kadrolar",
@@ -125,7 +125,7 @@
       ],
       [
         "Kamu Haberleri",
-        49
+        56
       ]
     ],
     "top_searches": [
@@ -163,14 +163,14 @@
       ]
     ],
     "jobs_meta": {
-      "total_jobs": 165,
-      "total_archive_jobs": 244,
-      "total_quota": 10107,
-      "generated_at": "2026-12-26T12:15:06.962523+00:00"
+      "total_jobs": 170,
+      "total_archive_jobs": 249,
+      "total_quota": 10112,
+      "generated_at": "2026-12-26T13:23:14.733576+00:00"
     },
     "news_meta": {
       "total_approved_news": 25,
-      "generated_at": "2026-12-26T12:16:05.405958+00:00"
+      "generated_at": "2026-12-26T13:23:51.221881+00:00"
     }
   }
 }

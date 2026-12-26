@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-26T11:48:27.943360Z",
+  "generated_at": "2026-12-26T13:05:05.432429Z",
   "total_sources": 16,
   "sources": [
     {
       "source_name": "ÖSYM Duyuruları",
-      "status": "empty",
-      "found": 0,
+      "status": "ok",
+      "found": 6,
       "saved": 0,
       "error": ""
     },
@@ -39,10 +39,10 @@
     },
     {
       "source_name": "ÇSGB Duyuruları",
-      "status": "error",
-      "found": 0,
+      "status": "ok",
+      "found": 8,
       "saved": 0,
-      "error": "HTTPSConnectionPool(host='www.csgb.gov.tr', port=443): Max retries exceeded with url: /duyurular/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.csgb.gov.tr', port=443) at 0x7fe7b52b1490>, "
+      "error": ""
     },
     {
       "source_name": "Hazine ve Maliye Bakanlığı",
@@ -75,8 +75,8 @@
     {
       "source_name": "Anadolu Ajansı",
       "status": "ok",
-      "found": 57,
-      "saved": 4,
+      "found": 59,
+      "saved": 0,
       "error": ""
     },
     {
@@ -90,7 +90,7 @@
       "source_name": "TRT Haber Ekonomi",
       "status": "ok",
       "found": 35,
-      "saved": 2,
+      "saved": 0,
       "error": ""
     },
     {
@@ -104,7 +104,7 @@
       "source_name": "TRT Haber Gündem",
       "status": "ok",
       "found": 35,
-      "saved": 2,
+      "saved": 0,
       "error": ""
     },
     {

@@ -3,18 +3,18 @@
     "portal_name": "Kamu Personel Rehberi",
     "tagline": "Türkiye Cumhuriyeti Resmi Kamu Personel Alım İlanları Portalı",
     "domain": "kamupersonelrehberiniz.me",
-    "generated_at": "2026-12-26T12:15:06.962523+00:00",
-    "total_active_jobs": 165,
-    "total_listed_jobs": 244,
-    "total_quotas": 10107,
-    "total_listed_quotas": 10869,
-    "active_visitors": 6074,
+    "generated_at": "2026-12-26T13:23:14.733576+00:00",
+    "total_active_jobs": 170,
+    "total_listed_jobs": 249,
+    "total_quotas": 10112,
+    "total_listed_quotas": 10874,
+    "active_visitors": 5993,
     "telegram_channel": "https://t.me/kamupersonelrehberi",
     "instagram_account": "https://instagram.com/kamupersonelrehberi",
     "categories": [
       {
         "name": "Akademik Kadrolar",
-        "count": 95
+        "count": 97
       },
       {
         "name": "Sözleşmeli Personel",
@@ -22,7 +22,7 @@
       },
       {
         "name": "Belediye Başkanlıkları",
-        "count": 27
+        "count": 30
       },
       {
         "name": "Memur & Genel İdari Kadrolar",
@@ -80,6 +80,11 @@
         "name": "11 Ocak",
         "count": 1,
         "sort_key": 20270111
+      },
+      {
+        "name": "10 Ocak",
+        "count": 5,
+        "sort_key": 20270110
       },
       {
         "name": "9 Ocak",
@@ -1144,6 +1149,786 @@
     ]
   },
   "jobs": [
+    {
+      "id": 2334,
+      "institution": "Avrasya Üniversitesi Rektörlüğü",
+      "title": "Avrasya Üniversitesi Rektörlüğünden",
+      "position": "Akademik / Personel Alımı",
+      "total_positions": 1,
+      "is_exact_quota": false,
+      "quota_display": "Resmi Kılavuzda",
+      "category": "Akademik Kadrolar",
+      "category_slug": "akademik",
+      "category_icon": "🎓",
+      "date_interval": "Son Başvuru: 10 Ocak 2027",
+      "pub_date_group": "10 Ocak",
+      "sort_key": 20270110,
+      "created_at": "2026-12-26T13:05:13.325220",
+      "created_date_str": "26 Aralık 2026",
+      "application_start_date": "2026-12-26",
+      "start_date_str": "26 Aralık 2026",
+      "is_upcoming": false,
+      "application_end_date": "2027-01-10",
+      "sort_timestamp": "2026-12-26T13:05:13.325220",
+      "end_date_str": "10 Ocak 2027",
+      "is_cancellation": false,
+      "status": "BAŞVURUYA AÇIK",
+      "education_level": "Resmi Kılavuzda Belirtilmiştir",
+      "kpss_requirement": "Resmi İlanda Belirtilmiştir",
+      "city": "Türkiye Geneli / İlanda Belirtilen İller",
+      "source_name": "Resmi Gazete",
+      "has_pdf": true,
+      "pdf_url": "documents/sbb_2334.pdf",
+      "pdf_verified": true,
+      "pdf_summary": "Avrasya Üniversitesi Rektörlüğü tarafından Öğretim Üyesi ve Öğretim Elemanı alım ilanı yayınlanmıştır. Belge metninde pozisyon, adet, bölüm, puan türü, yaş ve sertifika gibi detaylı alım şartları yer almamaktadır.",
+      "positions_count": 0,
+      "source_url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261226-4-14.pdf",
+      "is_featured": false,
+      "req_v2": {
+        "track": "AKADEMIK_YOK",
+        "institution_sector": "devlet",
+        "confidence": "high",
+        "is_non_recruitment": false,
+        "is_tus_dus": false,
+        "is_pilot": false,
+        "requires_military_completed": false,
+        "employment_regime": "AKADEMIK",
+        "application_channel": "kurum_web",
+        "special_conditions": [],
+        "market_role_key": null,
+        "education_allowed": [
+          "lisans"
+        ],
+        "score_by_edu": {
+          "lisans": {
+            "score_type": "ALES_YOK",
+            "min_baraj": null
+          }
+        },
+        "dept_by_edu": {
+          "lisans": []
+        },
+        "certs_required": [],
+        "yds": {
+          "required": false,
+          "min_level": null,
+          "min_score": null
+        },
+        "age_rule": {
+          "max_age": null,
+          "min_age": null,
+          "basis": "jan1"
+        },
+        "gender": null,
+        "is_4b": false,
+        "has_interview": false,
+        "cities": [],
+        "is_nationwide": true,
+        "pdf_verified": true,
+        "pdf_summary": "Avrasya Üniversitesi Rektörlüğü tarafından Öğretim Üyesi ve Öğretim Elemanı alım ilanı yayınlanmıştır. Belge metninde pozisyon, adet, bölüm, puan türü, yaş ve sertifika gibi detaylı alım şartları yer almamaktadır.",
+        "positions": []
+      },
+      "inferred_education": [
+        "lisans"
+      ],
+      "inferred_score_type": "ALES_YOK",
+      "inferred_min_kpss": null,
+      "inferred_dept_codes": [],
+      "inferred_cert_codes": [],
+      "inferred_max_age": null,
+      "inferred_is_kpss_free": true,
+      "inferred_is_4b": false
+    },
+    {
+      "id": 2333,
+      "institution": "Tekirdağ Büyükşehir Belediye Başkanlığı",
+      "title": "Tekirdağ Büyükşehir Belediye Başkanlığından",
+      "position": "Mühendis",
+      "total_positions": 1,
+      "is_exact_quota": false,
+      "quota_display": "Resmi Kılavuzda",
+      "category": "Belediye Başkanlıkları",
+      "category_slug": "belediye",
+      "category_icon": "🏛",
+      "date_interval": "Son Başvuru: 10 Ocak 2027",
+      "pub_date_group": "10 Ocak",
+      "sort_key": 20270110,
+      "created_at": "2026-12-26T13:05:13.170905",
+      "created_date_str": "26 Aralık 2026",
+      "application_start_date": "2026-12-26",
+      "start_date_str": "26 Aralık 2026",
+      "is_upcoming": false,
+      "application_end_date": "2027-01-10",
+      "sort_timestamp": "2026-12-26T13:05:13.170905",
+      "end_date_str": "10 Ocak 2027",
+      "is_cancellation": false,
+      "status": "BAŞVURUYA AÇIK",
+      "education_level": "Resmi Kılavuzda Belirtilmiştir",
+      "kpss_requirement": "Resmi İlanda Belirtilmiştir",
+      "city": "Tekirdağ",
+      "source_name": "Resmi Gazete",
+      "has_pdf": true,
+      "pdf_url": "documents/sbb_2333.pdf",
+      "pdf_verified": true,
+      "pdf_summary": "Tekirdağ Büyükşehir Belediyesi, Elektrik, Makine ve İnşaat Mühendisliği bölümlerinden mezun olmak ve en az B sınıfı sürücü belgesine sahip olmak şartıyla toplam 12 adet TH sınıfı Mühendis kadrosu için KPSS P3 taban puanı 70 ile ilan açmıştır.",
+      "positions_count": 3,
+      "source_url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261226-4-13.pdf",
+      "is_featured": false,
+      "req_v2": {
+        "track": "KPSS_B_MERKEZI",
+        "institution_sector": "devlet",
+        "confidence": "high",
+        "is_non_recruitment": false,
+        "is_tus_dus": false,
+        "is_pilot": false,
+        "requires_military_completed": false,
+        "employment_regime": "4A_MEMUR",
+        "application_channel": "kariyer_kapisi",
+        "special_conditions": [
+          "mulakat"
+        ],
+        "market_role_key": "KPSS_B_MERKEZI_BRANS",
+        "education_allowed": [
+          "lisans"
+        ],
+        "score_by_edu": {
+          "lisans": {
+            "score_type": "P3",
+            "min_score": 70,
+            "is_kpss_free": false
+          }
+        },
+        "dept_by_edu": {
+          "lisans": [
+            "4611",
+            "4639",
+            "4661"
+          ]
+        },
+        "certs_required": [
+          {
+            "code": "6519",
+            "optional_by_transcript": false,
+            "exempt_dept_codes": []
+          }
+        ],
+        "yds": {
+          "required": false,
+          "min_level": null,
+          "min_score": null
+        },
+        "age_rule": {
+          "max_age": null,
+          "min_age": null,
+          "basis": "jan1"
+        },
+        "gender": null,
+        "is_4b": false,
+        "has_interview": true,
+        "cities": [
+          "tekirdag"
+        ],
+        "is_nationwide": false,
+        "pdf_verified": true,
+        "pdf_summary": "Tekirdağ Büyükşehir Belediyesi, Elektrik, Makine ve İnşaat Mühendisliği bölümlerinden mezun olmak ve en az B sınıfı sürücü belgesine sahip olmak şartıyla toplam 12 adet TH sınıfı Mühendis kadrosu için KPSS P3 taban puanı 70 ile ilan açmıştır.",
+        "positions": [
+          {
+            "sira": 1,
+            "unvan": "Mühendis",
+            "adet": 4,
+            "education_level": "lisans",
+            "accepts_any_department": false,
+            "departments": [
+              "Elektrik Mühendisliği"
+            ],
+            "osym_codes": [
+              "4611"
+            ],
+            "score_type": "P3",
+            "min_kpss": 70,
+            "cert_codes": [
+              "6519"
+            ],
+            "cert_notes": [
+              "En az (B) sınıfı sürücü belgesine sahip olmak"
+            ],
+            "yds_min_score": null,
+            "max_age": null,
+            "gender": null,
+            "special_notes": [
+              "Sözlü sınav",
+              "KPSS (B) grubu"
+            ]
+          },
+          {
+            "sira": 2,
+            "unvan": "Mühendis",
+            "adet": 4,
+            "education_level": "lisans",
+            "accepts_any_department": false,
+            "departments": [
+              "Makine Mühendisliği"
+            ],
+            "osym_codes": [
+              "4639"
+            ],
+            "score_type": "P3",
+            "min_kpss": 70,
+            "cert_codes": [
+              "6519"
+            ],
+            "cert_notes": [
+              "En az (B) sınıfı sürücü belgesine sahip olmak"
+            ],
+            "yds_min_score": null,
+            "max_age": null,
+            "gender": null,
+            "special_notes": [
+              "Sözlü sınav",
+              "KPSS (B) grubu"
+            ]
+          },
+          {
+            "sira": 3,
+            "unvan": "Mühendis",
+            "adet": 4,
+            "education_level": "lisans",
+            "accepts_any_department": false,
+            "departments": [
+              "İnşaat Mühendisliği"
+            ],
+            "osym_codes": [
+              "4661"
+            ],
+            "score_type": "P3",
+            "min_kpss": 70,
+            "cert_codes": [
+              "6519"
+            ],
+            "cert_notes": [
+              "En az (B) sınıfı sürücü belgesine sahip olmak"
+            ],
+            "yds_min_score": null,
+            "max_age": null,
+            "gender": null,
+            "special_notes": [
+              "Sözlü sınav",
+              "KPSS (B) grubu"
+            ]
+          }
+        ]
+      },
+      "inferred_education": [
+        "lisans"
+      ],
+      "inferred_score_type": "P3",
+      "inferred_min_kpss": 70,
+      "inferred_dept_codes": [
+        "4611",
+        "4639",
+        "4661"
+      ],
+      "inferred_cert_codes": [
+        "6519"
+      ],
+      "inferred_max_age": null,
+      "inferred_is_kpss_free": false,
+      "inferred_is_4b": false,
+      "detail_url": "/ilan/tekirdag-buyuksehir-belediye-baskanligi-muhendis-2333/"
+    },
+    {
+      "id": 2332,
+      "institution": "İzmir İli Dikili Belediye Başkanlığı",
+      "title": "İzmir İli Dikili Belediye Başkanlığından",
+      "position": "Mühendis, Mimar",
+      "total_positions": 1,
+      "is_exact_quota": false,
+      "quota_display": "Resmi Kılavuzda",
+      "category": "Belediye Başkanlıkları",
+      "category_slug": "belediye",
+      "category_icon": "🏛",
+      "date_interval": "Son Başvuru: 10 Ocak 2027",
+      "pub_date_group": "10 Ocak",
+      "sort_key": 20270110,
+      "created_at": "2026-12-26T13:05:12.991583",
+      "created_date_str": "26 Aralık 2026",
+      "application_start_date": "2026-12-26",
+      "start_date_str": "26 Aralık 2026",
+      "is_upcoming": false,
+      "application_end_date": "2027-01-10",
+      "sort_timestamp": "2026-12-26T13:05:12.991583",
+      "end_date_str": "10 Ocak 2027",
+      "is_cancellation": false,
+      "status": "BAŞVURUYA AÇIK",
+      "education_level": "Resmi Kılavuzda Belirtilmiştir",
+      "kpss_requirement": "Resmi İlanda Belirtilmiştir",
+      "city": "İzmir",
+      "source_name": "Resmi Gazete",
+      "has_pdf": true,
+      "pdf_url": "documents/sbb_2332.pdf",
+      "pdf_verified": true,
+      "pdf_summary": "Dikili Belediye Başkanlığı tarafından 2 farklı unvan (Mühendis ve Mimar) için toplam 3 kadro ilan edilmiştir. Başvurular 08/02/2027-10/02/2027 tarihleri arasında yapılacak, KPSS P3 puan türü ve en az 70 taban puanı istenmektedir.",
+      "positions_count": 2,
+      "source_url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261226-4-12.pdf",
+      "is_featured": false,
+      "req_v2": {
+        "track": "KPSS_B_MERKEZI",
+        "institution_sector": "devlet",
+        "confidence": "high",
+        "is_non_recruitment": false,
+        "is_tus_dus": false,
+        "is_pilot": false,
+        "requires_military_completed": false,
+        "employment_regime": "4A_MEMUR",
+        "application_channel": "kurum_web",
+        "special_conditions": [
+          "mulakat"
+        ],
+        "market_role_key": "KPSS_B_MERKEZI_BRANS",
+        "education_allowed": [
+          "lisans"
+        ],
+        "score_by_edu": {
+          "lisans": {
+            "score_type": "P3",
+            "min_score": 70,
+            "is_kpss_free": false
+          }
+        },
+        "dept_by_edu": {
+          "lisans": [
+            "4661",
+            "4503"
+          ]
+        },
+        "certs_required": [
+          {
+            "code": "6519",
+            "optional_by_transcript": false,
+            "exempt_dept_codes": []
+          }
+        ],
+        "yds": {
+          "required": false,
+          "min_level": null,
+          "min_score": null
+        },
+        "age_rule": {
+          "max_age": null,
+          "min_age": null,
+          "basis": "jan1"
+        },
+        "gender": null,
+        "is_4b": false,
+        "has_interview": true,
+        "cities": [
+          "izmir"
+        ],
+        "is_nationwide": false,
+        "pdf_verified": true,
+        "pdf_summary": "Dikili Belediye Başkanlığı tarafından 2 farklı unvan (Mühendis ve Mimar) için toplam 3 kadro ilan edilmiştir. Başvurular 08/02/2027-10/02/2027 tarihleri arasında yapılacak, KPSS P3 puan türü ve en az 70 taban puanı istenmektedir.",
+        "positions": [
+          {
+            "sira": 1,
+            "unvan": "Mühendis",
+            "adet": 2,
+            "education_level": "lisans",
+            "accepts_any_department": false,
+            "departments": [
+              "İnşaat Mühendisliği"
+            ],
+            "osym_codes": [
+              "4661"
+            ],
+            "score_type": "P3",
+            "min_kpss": 70,
+            "cert_codes": [
+              "6519"
+            ],
+            "cert_notes": [
+              "En az (B) sınıfı sürücü belgesine sahip olmak"
+            ],
+            "yds_min_score": null,
+            "max_age": null,
+            "gender": null,
+            "special_notes": [
+              "Sözlü sınav",
+              "KPSS puanı ile sözlü sınav puanının aritmetik ortalaması alınacaktır"
+            ]
+          },
+          {
+            "sira": 2,
+            "unvan": "Mimar",
+            "adet": 1,
+            "education_level": "lisans",
+            "accepts_any_department": false,
+            "departments": [
+              "Mimarlık"
+            ],
+            "osym_codes": [
+              "4503"
+            ],
+            "score_type": "P3",
+            "min_kpss": 70,
+            "cert_codes": [
+              "6519"
+            ],
+            "cert_notes": [
+              "En az (B) sınıfı sürücü belgesine sahip olmak"
+            ],
+            "yds_min_score": null,
+            "max_age": null,
+            "gender": null,
+            "special_notes": [
+              "Sözlü sınav",
+              "KPSS puanı ile sözlü sınav puanının aritmetik ortalaması alınacaktır"
+            ]
+          }
+        ]
+      },
+      "inferred_education": [
+        "lisans"
+      ],
+      "inferred_score_type": "P3",
+      "inferred_min_kpss": 70,
+      "inferred_dept_codes": [
+        "4661",
+        "4503"
+      ],
+      "inferred_cert_codes": [
+        "6519"
+      ],
+      "inferred_max_age": null,
+      "inferred_is_kpss_free": false,
+      "inferred_is_4b": false
+    },
+    {
+      "id": 2331,
+      "institution": "Erzurum İli Pazaryolu Belediye Başkanlığı",
+      "title": "Erzurum İli Pazaryolu Belediye Başkanlığından",
+      "position": "Şehir Plancısı",
+      "total_positions": 1,
+      "is_exact_quota": false,
+      "quota_display": "Resmi Kılavuzda",
+      "category": "Belediye Başkanlıkları",
+      "category_slug": "belediye",
+      "category_icon": "🏛",
+      "date_interval": "Son Başvuru: 10 Ocak 2027",
+      "pub_date_group": "10 Ocak",
+      "sort_key": 20270110,
+      "created_at": "2026-12-26T13:05:12.837577",
+      "created_date_str": "26 Aralık 2026",
+      "application_start_date": "2026-12-26",
+      "start_date_str": "26 Aralık 2026",
+      "is_upcoming": false,
+      "application_end_date": "2027-01-10",
+      "sort_timestamp": "2026-12-26T13:05:12.837577",
+      "end_date_str": "10 Ocak 2027",
+      "is_cancellation": false,
+      "status": "BAŞVURUYA AÇIK",
+      "education_level": "Resmi Kılavuzda Belirtilmiştir",
+      "kpss_requirement": "Resmi İlanda Belirtilmiştir",
+      "city": "Erzurum",
+      "source_name": "Resmi Gazete",
+      "has_pdf": true,
+      "pdf_url": "documents/sbb_2331.pdf",
+      "pdf_verified": true,
+      "pdf_summary": "Erzurum İli Pazaryolu Belediye Başkanlığı tarafından 1 adet Şehir Plancısı kadrosu için açık atama ile memur alımı yapılmıştır. KPSS P3 taban puanı 70, YDS (D) ve en az (B) sınıfı sürücü belgesi şartı aranmaktadır.",
+      "positions_count": 1,
+      "source_url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261226-4-11.pdf",
+      "is_featured": false,
+      "req_v2": {
+        "track": "KPSS_B_MERKEZI",
+        "institution_sector": "devlet",
+        "confidence": "high",
+        "is_non_recruitment": false,
+        "is_tus_dus": false,
+        "is_pilot": false,
+        "requires_military_completed": false,
+        "employment_regime": "4A_MEMUR",
+        "application_channel": "kurum_web",
+        "special_conditions": [
+          "mulakat"
+        ],
+        "market_role_key": "KPSS_B_MERKEZI_BRANS",
+        "education_allowed": [
+          "lisans"
+        ],
+        "score_by_edu": {
+          "lisans": {
+            "score_type": "P3",
+            "min_score": 70,
+            "is_kpss_free": false
+          }
+        },
+        "dept_by_edu": {
+          "lisans": [
+            "4509"
+          ]
+        },
+        "certs_required": [
+          {
+            "code": "6519",
+            "optional_by_transcript": false,
+            "exempt_dept_codes": []
+          }
+        ],
+        "yds": {
+          "required": true,
+          "min_level": "D",
+          "min_score": 60
+        },
+        "age_rule": {
+          "max_age": null,
+          "min_age": null,
+          "basis": "jan1"
+        },
+        "gender": null,
+        "is_4b": false,
+        "has_interview": true,
+        "cities": [
+          "erzurum"
+        ],
+        "is_nationwide": false,
+        "pdf_verified": true,
+        "pdf_summary": "Erzurum İli Pazaryolu Belediye Başkanlığı tarafından 1 adet Şehir Plancısı kadrosu için açık atama ile memur alımı yapılmıştır. KPSS P3 taban puanı 70, YDS (D) ve en az (B) sınıfı sürücü belgesi şartı aranmaktadır.",
+        "positions": [
+          {
+            "sira": 1,
+            "unvan": "Şehir Plancısı",
+            "adet": 1,
+            "education_level": "lisans",
+            "accepts_any_department": false,
+            "departments": [
+              "Şehir ve Bölge Planlama"
+            ],
+            "osym_codes": [
+              "4509"
+            ],
+            "score_type": "P3",
+            "min_kpss": 70,
+            "cert_codes": [
+              "6519"
+            ],
+            "cert_notes": [
+              "En az (B) sınıfı sürücü belgesine sahip olmak"
+            ],
+            "yds_min_score": null,
+            "max_age": null,
+            "gender": null,
+            "special_notes": [
+              "Lisans düzeyinde eğitim veren fakültelerin şehir ve bölge planlama programından mezun olmak",
+              "İngilizce YDS'de en az (D) düzeyde puan almış olmak",
+              "Sözlü sınav (Anayasa, Atatürk İlkeleri ve İnkılâp Tarihi, 657 Sayılı Devlet Memurları Kanunu, Mahalli İdareler ile ilgili temel mevzuat, mesleki ve uygulamalı bilgi)"
+            ]
+          }
+        ]
+      },
+      "inferred_education": [
+        "lisans"
+      ],
+      "inferred_score_type": "P3",
+      "inferred_min_kpss": 70,
+      "inferred_dept_codes": [
+        "4509"
+      ],
+      "inferred_cert_codes": [
+        "6519"
+      ],
+      "inferred_max_age": null,
+      "inferred_is_kpss_free": false,
+      "inferred_is_4b": false
+    },
+    {
+      "id": 2330,
+      "institution": "Koç Üniversitesi Rektörlüğü",
+      "title": "Koç Üniversitesi Rektörlüğünden",
+      "position": "Profesör",
+      "total_positions": 1,
+      "is_exact_quota": false,
+      "quota_display": "Resmi Kılavuzda",
+      "category": "Akademik Kadrolar",
+      "category_slug": "akademik",
+      "category_icon": "🎓",
+      "date_interval": "Son Başvuru: 10 Ocak 2027",
+      "pub_date_group": "10 Ocak",
+      "sort_key": 20270110,
+      "created_at": "2026-12-26T13:05:12.540307",
+      "created_date_str": "26 Aralık 2026",
+      "application_start_date": "2026-12-26",
+      "start_date_str": "26 Aralık 2026",
+      "is_upcoming": false,
+      "application_end_date": "2027-01-10",
+      "sort_timestamp": "2026-12-26T13:05:12.540307",
+      "end_date_str": "10 Ocak 2027",
+      "is_cancellation": false,
+      "status": "BAŞVURUYA AÇIK",
+      "education_level": "Resmi Kılavuzda Belirtilmiştir",
+      "kpss_requirement": "Resmi İlanda Belirtilmiştir",
+      "city": "Türkiye Geneli / İlanda Belirtilen İller",
+      "source_name": "Resmi Gazete",
+      "has_pdf": true,
+      "pdf_url": "documents/sbb_2330.pdf",
+      "pdf_verified": true,
+      "pdf_summary": "Koç Üniversitesi Rektörlüğü, İnsani Bilimler ve Edebiyat Fakültesi'ne 3 adet tam zamanlı profesör kadrosu alım ilanı yayınlamıştır. Medya ve Görsel Sanatlar, Felsefe ve Arkeoloji ve Sanat Tarihi bölümlerinde profesör pozisyonları mevcuttur.",
+      "positions_count": 3,
+      "source_url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261226-4-9.pdf",
+      "is_featured": false,
+      "req_v2": {
+        "track": "AKADEMIK_YOK",
+        "institution_sector": "vakif_universitesi",
+        "confidence": "high",
+        "is_non_recruitment": false,
+        "is_tus_dus": false,
+        "is_pilot": false,
+        "requires_military_completed": false,
+        "employment_regime": "AKADEMIK",
+        "application_channel": "kurum_web",
+        "special_conditions": [],
+        "market_role_key": null,
+        "education_allowed": [
+          "lisans"
+        ],
+        "score_by_edu": {
+          "lisans": {
+            "score_type": "ALES_YOK",
+            "min_baraj": null
+          }
+        },
+        "dept_by_edu": {
+          "lisans": [
+            "4125",
+            "4127",
+            "4131",
+            "4141",
+            "4301"
+          ]
+        },
+        "certs_required": [],
+        "yds": {
+          "required": false,
+          "min_level": null,
+          "min_score": null
+        },
+        "age_rule": {
+          "max_age": null,
+          "min_age": null,
+          "basis": "jan1"
+        },
+        "gender": null,
+        "is_4b": false,
+        "has_interview": false,
+        "cities": [],
+        "is_nationwide": true,
+        "pdf_verified": true,
+        "pdf_summary": "Koç Üniversitesi Rektörlüğü, İnsani Bilimler ve Edebiyat Fakültesi'ne 3 adet tam zamanlı profesör kadrosu alım ilanı yayınlamıştır. Medya ve Görsel Sanatlar, Felsefe ve Arkeoloji ve Sanat Tarihi bölümlerinde profesör pozisyonları mevcuttur.",
+        "positions": [
+          {
+            "sira": 1,
+            "unvan": "Profesör",
+            "adet": 1,
+            "education_level": "doktora",
+            "accepts_any_department": false,
+            "departments": [
+              "Medya ve Görsel Sanatlar Bölümü"
+            ],
+            "osym_codes": [],
+            "score_type": "OZEL",
+            "min_kpss": null,
+            "cert_codes": [],
+            "cert_notes": [
+              "Endüstriyel tasarım alanında doktora sahibi olmak",
+              "Tasarım odaklı araştırma ve kullanıcı deneyimi yöntemlerine dayalı çalışmalar yürütmüş olmak",
+              "Sürdürülebilir tüketim üzerine çalışmalar yapmış olmak ve bu alanda ders verebilmek",
+              "Uluslararası araştırma deneyimine ve uluslararası hakemli dergilerde ve konferanslarda yayımlanmış çalışmalara sahip olmak"
+            ],
+            "yds_min_score": null,
+            "max_age": null,
+            "gender": null,
+            "special_notes": [
+              "Seçkin uluslararası hakemli dergilerde bilimsel yayınlar yapmış olmak",
+              "İlgili alanda bilime evrensel katkısını gösterir nitelikte akademik geçmişe sahip olmak",
+              "Alanında İngilizce ders verme deneyimine sahip olmak",
+              "Son başvuru tarihi: 11 Ocak 2027"
+            ]
+          },
+          {
+            "sira": 2,
+            "unvan": "Profesör",
+            "adet": 1,
+            "education_level": "doktora",
+            "accepts_any_department": false,
+            "departments": [
+              "Felsefe Bölümü"
+            ],
+            "osym_codes": [],
+            "score_type": "OZEL",
+            "min_kpss": null,
+            "cert_codes": [],
+            "cert_notes": [
+              "Felsefe alanında doktora sahibi olmak",
+              "Zihin felsefesi ve epistemoloji alanlarında uzmanlaşmış olmak",
+              "Mantık ve dil felsefesi alanlarında yetkinliğe sahip olmak",
+              "Bu alanda lisans ve lisansüstü düzeyde ders verebilmek",
+              "Uluslararası akademik deneyime ve uluslararası hakemli dergilerde yayımlanmış çalışmalara sahip olmak"
+            ],
+            "yds_min_score": null,
+            "max_age": null,
+            "gender": null,
+            "special_notes": [
+              "Seçkin uluslararası hakemli dergilerde bilimsel yayınlar yapmış olmak",
+              "İlgili alanda bilime evrensel katkısını gösterir nitelikte akademik geçmişe sahip olmak",
+              "Alanında İngilizce ders verme deneyimine sahip olmak",
+              "Son başvuru tarihi: 11 Ocak 2027"
+            ]
+          },
+          {
+            "sira": 3,
+            "unvan": "Profesör",
+            "adet": 1,
+            "education_level": "doktora",
+            "accepts_any_department": false,
+            "departments": [
+              "Arkeoloji ve Sanat Tarihi Bölümü"
+            ],
+            "osym_codes": [],
+            "score_type": "OZEL",
+            "min_kpss": null,
+            "cert_codes": [],
+            "cert_notes": [
+              "Kültürel miras, kültürel tarih, arkeoloji alanlarında uzmanlaşmış olmak",
+              "Arkeolojik saha araştırmaları ve disiplinler arası yöntemlere dayalı olarak kültürel miras politikaları, sürdürülebilirlik ve çevre arkeolojisi üzerine çalışmalar yürütmüş olmak ve bu alanda ders verebilmek",
+              "Uluslararası proje yöneticiliği deneyimine ve uluslararası hakemli dergiler ile yayınevlerinde yayımlanmış çalışmalara sahip olmak"
+            ],
+            "yds_min_score": null,
+            "max_age": null,
+            "gender": null,
+            "special_notes": [
+              "Seçkin uluslararası hakemli dergilerde bilimsel yayınlar yapmış olmak",
+              "İlgili alanda bilime evrensel katkısını gösterir nitelikte akademik geçmişe sahip olmak",
+              "Alanında İngilizce ders verme deneyimine sahip olmak",
+              "Son başvuru tarihi: 11 Ocak 2027"
+            ]
+          }
+        ]
+      },
+      "inferred_education": [
+        "lisans"
+      ],
+      "inferred_score_type": "ALES_YOK",
+      "inferred_min_kpss": null,
+      "inferred_dept_codes": [
+        "4125",
+        "4127",
+        "4131",
+        "4141",
+        "4301"
+      ],
+      "inferred_cert_codes": [],
+      "inferred_max_age": null,
+      "inferred_is_kpss_free": true,
+      "inferred_is_4b": false
+    },
     {
       "id": 2329,
       "institution": "TEKİRDAĞ BÜYÜKŞEHİR BELEDİYE BAŞKANLIĞI",
@@ -32363,8 +33148,7 @@
       "inferred_cert_codes": [],
       "inferred_max_age": null,
       "inferred_is_kpss_free": false,
-      "inferred_is_4b": true,
-      "detail_url": "/ilan/ankara-kalkinma-ajansi-personel-alimi-1909/"
+      "inferred_is_4b": true
     },
     {
       "id": 1908,

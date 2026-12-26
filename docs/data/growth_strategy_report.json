@@ -1,36 +1,36 @@
 {
-  "generated_at": "2026-12-26T12:16:18.496814+00:00",
-  "generated_at_tr": "26.12.2026 15:16 TSİ",
+  "generated_at": "2026-12-26T13:24:01.103698+00:00",
+  "generated_at_tr": "26.12.2026 16:24 TSİ",
   "agent_id": "growth_strategist",
   "agent_name": "Büyüme & Rekabet Stratejisti",
   "engine": "local_data_engine",
-  "executive_summary": "Son 30 günde 30,895 etkileşim (15,636 görüntüleme, 4,946 başvuru tıklaması, %53.9 dönüşüm) kaydedildi. Instagram (%28.9) ve doğrudan trafik (%51.2) güçlü; ancak Google Arama payı %16.9 seviyesinde ve %87.4 mobil kitlede yalnızca 100 site içi arama gerçekleşmiş. Rakiplerimiz (memurlar.net, isinolsa) büyümenin büyük kısmını programmatik SEO hub sayfaları, Google Discover haber hızı, maaş/KPSS hesaplama araçları ve push/WhatsApp kanallarından alıyor. En yüksek getirili 3 hamle: (1) max-image-preview:large + il/kurum hub sayfaları, (2) 2027 Memur Maaş Hesaplama aracı + Atama Robotu beta açılışı, (3) mobil arama/hızlı filtre çipleri ve WhatsApp Kanalı. Mevcut 116 temiz sayfa ve 25 özgün haber bu sıçrama için sağlam bir temel oluşturuyor.",
+  "executive_summary": "Son 30 günde 30,925 etkileşim (15,660 görüntüleme, 4,946 başvuru tıklaması, %53.8 dönüşüm) kaydedildi. Instagram (%28.9) ve doğrudan trafik (%51.2) güçlü; ancak Google Arama payı %16.9 seviyesinde ve %87.4 mobil kitlede yalnızca 100 site içi arama gerçekleşmiş. Rakiplerimiz (memurlar.net, isinolsa) büyümenin büyük kısmını programmatik SEO hub sayfaları, Google Discover haber hızı, maaş/KPSS hesaplama araçları ve push/WhatsApp kanallarından alıyor. En yüksek getirili 3 hamle: (1) max-image-preview:large + il/kurum hub sayfaları, (2) 2027 Memur Maaş Hesaplama aracı + Atama Robotu beta açılışı, (3) mobil arama/hızlı filtre çipleri ve WhatsApp Kanalı. Mevcut 116 temiz sayfa ve 25 özgün haber bu sıçrama için sağlam bir temel oluşturuyor.",
   "signals": {
     "data_source": "postgres",
-    "collected_at": "2026-12-26T12:16:18.430728+00:00",
-    "total_events_all_time": 55123,
-    "events_30d_total": 30895,
+    "collected_at": "2026-12-26T13:24:01.056274+00:00",
+    "total_events_all_time": 55162,
+    "events_30d_total": 30925,
     "events_30d": {
-      "PAGEVIEW": 15636,
-      "JOB_VIEW": 9182,
+      "PAGEVIEW": 15660,
+      "JOB_VIEW": 9187,
       "APPLY_CLICK": 4946,
-      "PDF_DOWNLOAD": 1031,
+      "PDF_DOWNLOAD": 1032,
       "SEARCH": 100
     },
     "events_7d": {
-      "PAGEVIEW": 4789,
-      "JOB_VIEW": 2856,
-      "APPLY_CLICK": 1238,
+      "PAGEVIEW": 4784,
+      "JOB_VIEW": 2839,
+      "APPLY_CLICK": 1223,
       "PDF_DOWNLOAD": 511,
       "SEARCH": 94
     },
     "kpis": {
-      "pageviews_30d": 15636,
-      "job_views_30d": 9182,
+      "pageviews_30d": 15660,
+      "job_views_30d": 9187,
       "apply_clicks_30d": 4946,
-      "pdf_downloads_30d": 1031,
+      "pdf_downloads_30d": 1032,
       "searches_30d": 100,
-      "apply_conversion_pct": 53.9,
+      "apply_conversion_pct": 53.8,
       "search_usage_pct": 0.6,
       "google_share_pct": 16.9,
       "instagram_share_pct": 28.9,
@@ -43,15 +43,15 @@
     "referrers_30d": [
       {
         "source": "Doğrudan (Direct)",
-        "count": 15823
+        "count": 15840
       },
       {
         "source": "Instagram",
-        "count": 8943
+        "count": 8950
       },
       {
         "source": "Google Arama",
-        "count": 5224
+        "count": 5230
       },
       {
         "source": "l.threads.com",
@@ -93,33 +93,33 @@
     "devices_30d": [
       {
         "device": "Mobil (Android)",
-        "count": 10197
+        "count": 10201
       },
       {
         "device": "Instagram In-App",
-        "count": 9447
+        "count": 9454
       },
       {
         "device": "Mobil (iOS)",
-        "count": 7345
+        "count": 7359
       },
       {
         "device": "Masaüstü",
-        "count": 3499
+        "count": 3503
       },
       {
         "device": "Diğer",
-        "count": 407
+        "count": 408
       }
     ],
     "top_categories_30d": [
       {
         "category": "Ana Sayfa",
-        "count": 10458
+        "count": 10464
       },
       {
         "category": "Sözleşmeli Personel",
-        "count": 3840
+        "count": 3841
       },
       {
         "category": "Akademik Kadrolar",
@@ -127,15 +127,15 @@
       },
       {
         "category": "Kamu Personeli / Diğer",
-        "count": 2735
+        "count": 2733
       },
       {
         "category": "Belediye Başkanlıkları",
-        "count": 2231
+        "count": 2234
       },
       {
         "category": "İlan Detay",
-        "count": 2098
+        "count": 2102
       },
       {
         "category": "İstihdam Rehberi",
@@ -143,7 +143,7 @@
       },
       {
         "category": "Memur & Genel İdari Kadrolar",
-        "count": 1573
+        "count": 1577
       }
     ],
     "top_jobs_30d": [
@@ -161,7 +161,7 @@
       },
       {
         "title": "BALIKESİR ÜNİVERSİTESİ REKTÖRLÜĞÜ - SÖZLEŞMELİ PERSONEL ALIM İLANI",
-        "count": 495
+        "count": 496
       },
       {
         "title": "Konya Büyükşehir Belediye Başkanlığından",
@@ -181,8 +181,8 @@
       }
     ],
     "content": {
-      "open_jobs": 165,
-      "total_jobs_json": 244,
+      "open_jobs": 170,
+      "total_jobs_json": 249,
       "editorial_news_count": 25,
       "editorial_avg_words": 394,
       "editorial_min_words": 280,
@@ -200,14 +200,13 @@
       "career_robot_enabled": false
     },
     "operations": {
-      "scrapers_ok": 5,
+      "scrapers_ok": 6,
       "scrapers_total": 8,
       "scrapers_blocked": [
         "SBB Kamu İlan",
-        "Resmi Gazete",
         "Yerel Yönetimler & ÇSB"
       ],
-      "news_sources_ok": 11,
+      "news_sources_ok": 13,
       "news_sources_total": 16,
       "news_sources_blocked": [
         "Hazine ve Maliye Bakanlığı",
@@ -248,7 +247,7 @@
     },
     {
       "pillar": "Mobil UX & Arama / Dönüşüm Hunisi",
-      "our_status": "Mobil/In-App oranı %87.4 | Başvuru dönüşümü %53.9 | Arama kullanımı yalnızca 100 olay (%0.6)",
+      "our_status": "Mobil/In-App oranı %87.4 | Başvuru dönüşümü %53.8 | Arama kullanımı yalnızca 100 olay (%0.6)",
       "competitor_benchmark": "Rakiplerde ilk ekranda hızlı il/KPSS/mezuniyet filtreleri, sabit mobil alt menü ve anında arama önerileri yer alır.",
       "gap_level": "Yüksek",
       "priority_move": "Mobilde üstten görünür hızlı arama + 'Lise/Ön Lisans/Lisans' tek tık çipleri ve yapışkan Telegram CTA çubuğu ekle."
@@ -262,7 +261,7 @@
     },
     {
       "pillar": "AdSense Onayı, E-E-A-T & Operasyon Sürekliliği",
-      "our_status": "116 temiz sayfa | 5/8 ilan kaynağı CI'da OK | 2 TG bağlı üye",
+      "our_status": "116 temiz sayfa | 6/8 ilan kaynağı CI'da OK | 2 TG bağlı üye",
       "competitor_benchmark": "Kurumsal yayın kurulu/editör biyografileri, yazar sayfaları ve yüksek RPM araç sayfalarıyla güçlü E-E-A-T ve yüksek gelir elde ederler.",
       "gap_level": "Orta",
       "priority_move": "Editör/Yayın Kurulu kutusu + yazar şeması ekle, Supabase Edge Functions webhook'unu 7/24 buluta taşı."
@@ -289,7 +288,7 @@
       "priority": "P0 — Bu Hafta",
       "category": "Mobil UX & Dönüşüm",
       "title": "Arama Çubuğu & Mobil Tek-Tık Filtre Çiplerini Öne Çıkar",
-      "problem_evidence": "Ziyaretçilerin %87.4'i mobilden geliyor; 15,636 sayfa görüntülemeye karşı sadece 100 arama yapılmış.",
+      "problem_evidence": "Ziyaretçilerin %87.4'i mobilden geliyor; 15,660 sayfa görüntülemeye karşı sadece 100 arama yapılmış.",
       "competitor_benchmark": "Rakipler ilk ekranda 'KPSS Şartsız', 'Lise', 'Belediye', 'Sağlık' hızlı filtreleriyle hemen etkileşim alır.",
       "action_steps": [
         "Ana sayfada fold üstüne (ekranın ilk 500px'ine) belirgin arama + mezuniyet/KPSS çipleri yerleştir.",
@@ -304,7 +303,7 @@
       "priority": "P0 — Bu Hafta",
       "category": "Güvenilirlik & Veri",
       "title": "Engelli Kaynakları ve 7/24 Bot Webhook'unu Kalıcılaştır",
-      "problem_evidence": "CI'da boş/engelli ilan kaynakları: SBB Kamu İlan, Resmi Gazete, Yerel Yönetimler & ÇSB. Supabase Edge Functions (telegram-career-webhook vb.) HTTP 404.",
+      "problem_evidence": "CI'da boş/engelli ilan kaynakları: SBB Kamu İlan, Yerel Yönetimler & ÇSB. Supabase Edge Functions (telegram-career-webhook vb.) HTTP 404.",
       "competitor_benchmark": "Büyük rakiplerin tüm ilan kaynakları ve bildirim botları 7/24 bulutta kesintisiz çalışır.",
       "action_steps": [
         "SBB Kamu İlan ve ÇSB için Türkiye IP'li hafif bir cron/relay (veya haftalık otomatik senkronizasyon) kur.",
