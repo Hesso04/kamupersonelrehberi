@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-25T21:40:38.906449+00:00",
-  "generated_at_tr": "26.12.2026 00:40 TSİ",
+  "generated_at": "2026-12-26T12:16:12.931674+00:00",
+  "generated_at_tr": "26.12.2026 15:16 TSİ",
   "model": "local_analytics",
   "briefing": {
     "model": "local_analytics",
@@ -15,131 +15,123 @@
   "snapshot": {
     "total_events_analyzed": 1000,
     "event_counts": {
-      "PAGEVIEW": 486,
-      "PDF_DOWNLOAD": 8,
-      "JOB_VIEW": 303,
-      "APPLY_CLICK": 159,
-      "SEARCH": 44
+      "JOB_VIEW": 261,
+      "PAGEVIEW": 567,
+      "APPLY_CLICK": 124,
+      "SEARCH": 34,
+      "PDF_DOWNLOAD": 14
     },
     "last_24h_counts": {
-      "PAGEVIEW": 486,
-      "PDF_DOWNLOAD": 8,
-      "JOB_VIEW": 303,
-      "APPLY_CLICK": 159,
-      "SEARCH": 44
+      "JOB_VIEW": 261,
+      "PAGEVIEW": 567,
+      "APPLY_CLICK": 124,
+      "SEARCH": 34,
+      "PDF_DOWNLOAD": 14
     },
     "top_referrers": [
       [
         "Doğrudan (Direct)",
-        485
+        519
       ],
       [
         "Instagram",
-        357
+        288
       ],
       [
         "Google Arama",
-        105
+        175
       ],
       [
         "l.threads.com",
-        27
-      ],
-      [
-        "Facebook",
-        26
+        18
       ]
     ],
     "device_breakdown": [
       [
-        "Instagram Uygulama İçi",
-        396
+        "Mobil (Android)",
+        342
       ],
       [
-        "Mobil (Android)",
-        300
+        "Instagram Uygulama İçi",
+        325
       ],
       [
         "Mobil (iOS)",
-        194
+        219
       ],
       [
         "Masaüstü",
-        90
+        95
       ],
       [
         "Diğer",
-        20
+        19
       ]
     ],
     "top_jobs": [
       [
-        "Kamu Personel Rehberi — 2026 Güncel Memur Alımları, KPSS'siz İlanlar ve Atamalar",
-        201
-      ],
-      [
         "2026–2027 Memur Alımları ve Kamu İlanları — Kamu Personel Rehberi",
-        109
+        248
       ],
       [
-        "SAMSUN ÜNİVERSİTESİ REKTÖRLÜĞÜ - SÖZLEŞMELİ PERSONEL ALIM İLANI (2026-2) / Sözleşmeli Personel İlanlar",
-        66
+        "Kamu Personel Rehberi — 2026 Güncel Memur Alımları, KPSS'siz İlanlar ve Atamalar",
+        55
       ],
       [
         "KÜLTÜR VE TURİZM BAKANLIĞI - KÜLTÜR VE TURİZM BAKANLIĞI DÖNER SERMAYE İŞLETMESİ MERKEZ MÜDÜRLÜĞÜ 7 SÖZLEŞMELİ PERSONEL ALIMI HAKKINDA DUYURU",
-        59
-      ],
-      [
-        "ŞIRNAK ÜNİVERSİTESİ REKTÖRLÜĞÜ - SÖZLEŞMELİ (657 S.K. 4/B) PERSONEL ALIM İLANI",
-        54
+        53
       ],
       [
         "Devlet Hava Meydanları İşletmesi ARFF Memuru Alım İlanı",
-        48
+        47
       ],
       [
-        "ANKARA HACI BAYRAM VELİ ÜNİVERSİTESİ REKTÖRLÜĞÜ - ANKARA HACI BAYRAM VELİ ÜNİVERSİTESİ REKTÖRLÜĞÜNDEN SÖZLEŞMELİ PERSONEL (4/B) ALIM İLANI-24.12.2026",
-        37
+        "ŞIRNAK ÜNİVERSİTESİ REKTÖRLÜĞÜ - SÖZLEŞMELİ (657 S.K. 4/B) PERSONEL ALIM İLANI",
+        42
+      ],
+      [
+        "Necmettin Erbakan Üniversitesi Öğretim Üyesi Alım İlanı",
+        41
       ],
       [
         "BALIKESİR ÜNİVERSİTESİ REKTÖRLÜĞÜ - SÖZLEŞMELİ PERSONEL ALIM İLANI",
-        35
+        31
+      ],
+      [
+        "2027 Memur Maaş ve Zam Hesaplama Robotu | Kamu Personel Rehberi",
+        25
       ]
     ],
     "top_categories": [
       [
         "Ana Sayfa",
-        310
+        307
       ],
       [
         "Sözleşmeli Personel",
-        278
-      ],
-      [
-        "Memur & Genel İdari Kadrolar",
-        70
+        189
       ],
       [
         "İl & Kategori Dizini",
-        68
+        109
       ],
       [
         "Akademik Kadrolar",
-        54
+        68
+      ],
+      [
+        "Memur & Genel İdari Kadrolar",
+        65
       ],
       [
         "Kamu Haberleri",
-        45
+        49
       ]
     ],
     "top_searches": [
       [
         "Konya",
-        7
-      ],
-      [
-        "Samsun",
-        3
+        8
       ],
       [
         "Balıkesir",
@@ -150,31 +142,35 @@
         2
       ],
       [
-        "Kon",
+        "deni",
         1
       ],
       [
-        "İzmir",
+        "Elek",
         1
       ],
       [
-        "Samsu",
+        "EÜAŞ",
         1
       ],
       [
-        "Balıke",
+        "EÜA",
+        1
+      ],
+      [
+        "EüÜ",
         1
       ]
     ],
     "jobs_meta": {
       "total_jobs": 165,
-      "total_archive_jobs": 258,
+      "total_archive_jobs": 244,
       "total_quota": 10107,
-      "generated_at": "2026-12-25T21:39:53.915895+00:00"
+      "generated_at": "2026-12-26T12:15:06.962523+00:00"
     },
     "news_meta": {
       "total_approved_news": 25,
-      "generated_at": "2026-12-25T21:40:33.177396+00:00"
+      "generated_at": "2026-12-26T12:16:05.405958+00:00"
     }
   }
 }
