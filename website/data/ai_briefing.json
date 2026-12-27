@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-26T20:28:56.845170+00:00",
-  "generated_at_tr": "26.12.2026 23:28 TSİ",
+  "generated_at": "2026-12-27T13:38:09.823268+00:00",
+  "generated_at_tr": "27.12.2026 16:38 TSİ",
   "model": "local_analytics",
   "briefing": {
     "model": "local_analytics",
@@ -15,166 +15,166 @@
   "snapshot": {
     "total_events_analyzed": 1000,
     "event_counts": {
-      "PAGEVIEW": 543,
-      "PDF_DOWNLOAD": 28,
-      "JOB_VIEW": 267,
-      "APPLY_CLICK": 110,
-      "SEARCH": 52
+      "PAGEVIEW": 588,
+      "APPLY_CLICK": 85,
+      "JOB_VIEW": 247,
+      "SEARCH": 47,
+      "PDF_DOWNLOAD": 33
     },
     "last_24h_counts": {
-      "PAGEVIEW": 543,
-      "PDF_DOWNLOAD": 28,
-      "JOB_VIEW": 267,
-      "APPLY_CLICK": 110,
-      "SEARCH": 52
+      "PAGEVIEW": 588,
+      "APPLY_CLICK": 85,
+      "JOB_VIEW": 247,
+      "SEARCH": 47,
+      "PDF_DOWNLOAD": 33
     },
     "top_referrers": [
       [
         "Doğrudan (Direct)",
-        450
+        388
       ],
       [
         "Google Arama",
-        264
+        312
       ],
       [
         "Instagram",
-        244
+        286
       ],
       [
         "Facebook",
-        27
+        9
       ],
       [
         "l.threads.com",
-        15
+        5
       ]
     ],
     "device_breakdown": [
       [
-        "Mobil (Android)",
-        410
+        "Instagram Uygulama İçi",
+        329
       ],
       [
-        "Instagram Uygulama İçi",
-        274
+        "Mobil (Android)",
+        306
       ],
       [
         "Mobil (iOS)",
-        218
+        239
       ],
       [
         "Masaüstü",
-        92
+        70
       ],
       [
         "Diğer",
-        6
+        56
       ]
     ],
     "top_jobs": [
       [
         "2026–2027 Memur Alımları ve Kamu İlanları — Kamu Personel Rehberi",
-        292
+        277
       ],
       [
         "2027 Memur Maaş ve Zam Hesaplama Robotu | Kamu Personel Rehberi",
-        85
-      ],
-      [
-        "Erzurum İli Pazaryolu Belediye Başkanlığından",
-        48
-      ],
-      [
-        "KÜLTÜR VE TURİZM BAKANLIĞI - KÜLTÜR VE TURİZM BAKANLIĞI DÖNER SERMAYE İŞLETMESİ MERKEZ MÜDÜRLÜĞÜ 7 SÖZLEŞMELİ PERSONEL ALIMI HAKKINDA DUYURU",
-        35
+        107
       ],
       [
         "Tekirdağ Büyükşehir Belediye Başkanlığından",
-        34
+        54
       ],
       [
-        "İzmir İli Dikili Belediye Başkanlığından",
-        30
+        "Erzurum İli Pazaryolu Belediye Başkanlığından",
+        45
       ],
       [
-        "Necmettin Erbakan Üniversitesi Öğretim Üyesi Alım İlanı",
-        28
+        "TEKİRDAĞ BÜYÜKŞEHİR BELEDİYE BAŞKANLIĞI - İLK DEFA ATANMAK ÜZERE MEMUR ALIM İLANI",
+        27
       ],
       [
         "BALIKESİR ÜNİVERSİTESİ REKTÖRLÜĞÜ - SÖZLEŞMELİ PERSONEL ALIM İLANI",
-        25
+        27
+      ],
+      [
+        "Tekirdağ Namık Kemal Üniversitesi Rektörlüğünden",
+        21
+      ],
+      [
+        "İzmir İli Dikili Belediye Başkanlığından",
+        19
       ]
     ],
     "top_categories": [
       [
         "Ana Sayfa",
-        304
+        283
       ],
       [
         "Belediye Başkanlıkları",
-        156
-      ],
-      [
-        "Sözleşmeli Personel",
-        130
+        174
       ],
       [
         "Maaş Hesaplama Aracı",
-        85
+        107
+      ],
+      [
+        "Sözleşmeli Personel",
+        88
       ],
       [
         "İlan Detay",
-        57
+        86
       ],
       [
         "Akademik Kadrolar",
-        56
+        55
       ]
     ],
     "top_searches": [
       [
+        "Konya",
+        3
+      ],
+      [
+        "Kırklareli",
+        2
+      ],
+      [
+        "Makin",
+        2
+      ],
+      [
         "Balıkesir",
-        4
+        2
+      ],
+      [
+        "Kony",
+        2
       ],
       [
         "Erzurum",
         2
       ],
       [
-        "Balıkesir b",
+        "Necmettin",
         2
       ],
       [
-        "Balı",
+        "Nec",
         2
-      ],
-      [
-        "Konya",
-        2
-      ],
-      [
-        "Elekt",
-        1
-      ],
-      [
-        "Elekteim",
-        1
-      ],
-      [
-        "Eüaş",
-        1
       ]
     ],
     "jobs_meta": {
-      "total_jobs": 170,
-      "total_archive_jobs": 249,
-      "total_quota": 10112,
-      "generated_at": "2026-12-26T20:28:09.894607+00:00"
+      "total_jobs": 172,
+      "total_archive_jobs": 246,
+      "total_quota": 10090,
+      "generated_at": "2026-12-27T13:37:07.228232+00:00"
     },
     "news_meta": {
-      "total_approved_news": 23,
-      "generated_at": "2026-12-26T20:28:51.757742+00:00"
+      "total_approved_news": 22,
+      "generated_at": "2026-12-27T13:38:03.667408+00:00"
     }
   }
 }

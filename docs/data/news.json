@@ -1,9 +1,41 @@
 {
   "meta": {
-    "generated_at": "2026-12-26T20:28:33.458168+00:00",
-    "total_news": 107
+    "generated_at": "2026-12-27T13:37:40.877458+00:00",
+    "total_news": 109
   },
   "news": [
+    {
+      "id": 791,
+      "title": "TOKİ, bu sene 199 bin 623 konutu teslim etti",
+      "institution": "TOKİ",
+      "category": "SOSYAL_HAK_TOKI",
+      "category_label": "📢 Resmi Açıklama",
+      "summary": "Çevre, Şehircilik ve İklim Değişikliği Bakanı Murat Kurum, bu yıl TOKİ ile 199 bin 623 konutun teslim edildiğini, üretilen toplam konut sayısının ise 1 milyon 770 bine çıktığını bildirdi.",
+      "content": "Çevre, Şehircilik ve İklim Değişikliği Bakanı Murat Kurum, bu yıl TOKİ ile 199 bin 623 konutun teslim edildiğini, üretilen toplam konut sayısının ise 1 milyon 770 bine çıktığını bildirdi.",
+      "source_name": "Anadolu Ajansı — Güncel",
+      "source_url": "https://www.aa.com.tr/tr/gundem/toki-bu-sene-199-bin-623-konutu-teslim-etti/4172365",
+      "source_hash": "84ad16d571ce0d63",
+      "publish_date": "2026-12-27T09:54:26",
+      "publish_date_formatted": "27 Aralık 2026",
+      "created_at": "2026-12-27T13:18:16.508599",
+      "is_verified": true
+    },
+    {
+      "id": 792,
+      "title": "Bakan Kurum duyurdu: Bir yılda 200 bine yakın yuva...",
+      "institution": "TRT Haber",
+      "category": "SOSYAL_HAK_TOKI",
+      "category_label": "📢 Resmi Açıklama",
+      "summary": "Deprem bölgesinde Asrın İnşa Seferberliği’nin tamamlanmasıyla beraber Çevre, Şehircilik ve İklim Değişikliği Bakanlığı, 2026 yılında 81 ilde sosyal konut projelerine hız vererek, 1 yılda teslim edilen konut sayısını 199 bin 623’e yükseltti.",
+      "content": "Deprem bölgesinde Asrın İnşa Seferberliği’nin tamamlanmasıyla beraber Çevre, Şehircilik ve İklim Değişikliği Bakanlığı, 2026 yılında 81 ilde sosyal konut projelerine hız vererek, 1 yılda teslim edilen konut sayısını 199 bin 623’e yükseltti.",
+      "source_name": "TRT Haber — Gündem",
+      "source_url": "https://www.trthaber.com/haber/gundem/bakan-kurum-duyurdu-bir-yilda-200-bine-yakin-yuva-968029.html",
+      "source_hash": "f8b147f14c1ac82f",
+      "publish_date": "2026-12-27T09:09:00",
+      "publish_date_formatted": "27 Aralık 2026",
+      "created_at": "2026-12-27T13:18:59.352178",
+      "is_verified": true
+    },
     {
       "id": 790,
       "title": "TBMM Adalet Komisyonu Başkanı Yüksel: Terörsüz Türkiye hedefi aynı zamanda terörsüz bölge idealinin en güçlü teminatıdır",
