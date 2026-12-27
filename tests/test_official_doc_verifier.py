@@ -116,6 +116,35 @@ class TestOfficialDocVerifierRealPdfs(unittest.TestCase):
         self.assertEqual(r["dates"]["application_start_date"], "2026-12-17")
         self.assertEqual(r["dates"]["application_end_date"], "2027-01-04")
 
+    def test_sbb_2152_weekday_dan_connector(self) -> None:
+        r = self._verify_pdf("sbb_2152.pdf")
+        self.assertTrue(r["dates"]["date_verified"])
+        self.assertEqual(r["dates"]["application_start_date"], "2026-12-28")
+        self.assertEqual(r["dates"]["application_end_date"], "2027-01-08")
+        self.assertEqual(r["dates"]["exam_date"], "2027-04-11")
+
+    def test_sbb_2148_bracketed_range(self) -> None:
+        r = self._verify_pdf("sbb_2148.pdf")
+        self.assertTrue(r["dates"]["date_verified"])
+        self.assertEqual(r["dates"]["application_start_date"], "2026-12-14")
+        self.assertEqual(r["dates"]["application_end_date"], "2026-12-29")
+
+    def test_sbb_1786_baslayip_comma_range(self) -> None:
+        r = self._verify_pdf("sbb_1786.pdf")
+        self.assertTrue(r["dates"]["date_verified"])
+        self.assertEqual(r["dates"]["application_start_date"], "2026-12-14")
+        self.assertEqual(r["dates"]["application_end_date"], "2026-12-18")
+
+    def test_sbb_1876_noterlik_non_recruitment(self) -> None:
+        r = self._verify_pdf("sbb_1876.pdf")
+        self.assertTrue(r["flags"]["is_non_recruitment"])
+
+    def test_sbb_2200_schedule_table_range(self) -> None:
+        r = self._verify_pdf("sbb_2200.pdf")
+        self.assertTrue(r["dates"]["date_verified"])
+        self.assertEqual(r["dates"]["application_start_date"], "2026-12-09")
+        self.assertEqual(r["dates"]["application_end_date"], "2026-12-23")
+
 
 class TestOfficialDocVerifierLogic(unittest.TestCase):
     def test_relative_duration_with_apostrophe_space(self) -> None:
@@ -242,6 +271,44 @@ class TestOfficialDocVerifierLogic(unittest.TestCase):
         self.assertEqual(synth2["date_interval"], "15 Şubat 2027 - 17 Şubat 2027")
         self.assertEqual(synth2["exam_date_str"], "26 Şubat 2027")
         self.assertEqual(synth2["application_method"], "Sadece Şahsen")
+
+    def test_kariyer_kapisi_hyphenated_synthetic_15d_neutralized(self) -> None:
+        kk_job = {
+            "source_name": "Kariyer Kapısı (CBİKO)",
+            "date_interval": "01 Şubat 2027 - 16 Şubat 2027",
+            "application_start_date": "2027-02-01",
+            "application_end_date": "2027-02-16",
+        }
+        synth = odv.synthesize_verified_display_fields(kk_job, {}, doc_facts=None, today=date(2026, 12, 27))
+        self.assertFalse(synth["date_verified"])
+        self.assertEqual(synth["date_source"], "neutralized_synthetic")
+        self.assertEqual(synth["application_end_date"], "")
+
+    def test_canonical_inst_key_deduplicates_variants(self) -> None:
+        self.assertEqual(
+            odv._canonical_inst_key_local("İstanbul İli Zeytinburnu Belediye Başkanlığı"),
+            odv._canonical_inst_key_local("ZEYTİNBURNU BELEDİYE BAŞKANLIĞI"),
+        )
+        self.assertEqual(
+            odv._canonical_inst_key_local("T.C. CUMHURBAŞKANLIĞI DİYANET İŞLERİ BAŞKANLIĞI"),
+            odv._canonical_inst_key_local("DİYANET İŞLERİ BAŞKANLIĞI"),
+        )
+        self.assertEqual(
+            odv._canonical_inst_key_local("ANKARA MALİYE BAKANLIĞI MUHASEBAT GENEL MÜDÜRLÜĞÜ"),
+            odv._canonical_inst_key_local("HAZİNE VE MALİYE BAKANLIĞI"),
+        )
+        self.assertEqual(
+            odv._canonical_inst_key_local("SAĞLIK BAKANLIĞI SAĞLIK BİLGİ SİSTEMLERİ GENEL MÜDÜRLÜĞÜ"),
+            odv._canonical_inst_key_local("SAĞLIK BAKANLIĞI"),
+        )
+        self.assertEqual(
+            odv._dedup_role_bucket_local({"title": "DHMİ ARFF Memuru Alımı"}),
+            "arff",
+        )
+        self.assertNotEqual(
+            odv._dedup_role_bucket_local({"title": "DHMİ ARFF Memuru Alımı"}),
+            odv._dedup_role_bucket_local({"title": "Stajyer Hava Trafik Kontrolörü Alımı"}),
+        )
 
 
 if __name__ == "__main__":

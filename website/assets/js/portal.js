@@ -90,6 +90,12 @@
       .replace(/"/g, "&quot;");
   }
 
+  function cleanPlaceholder(str, fallback) {
+    var s = String(str || "").trim();
+    if (!s || /Belirtilmiştir/i.test(s)) return fallback || "Kılavuzda";
+    return s;
+  }
+
   function norm(str) {
     return String(str || "")
       .toLocaleLowerCase("tr-TR")
@@ -201,7 +207,7 @@
       ? ("🕒 " + (startShort && endShort ? (startShort + " - " + endShort) : ("Başl: " + (startShort || "Yakında"))))
       : (job.application_end_date ? ("Son: " + String(job.end_date_str || job.date_interval).slice(0, 18)) : "Resmi Kılavuzda");
     var quota = job.quota_display || ((job.total_positions || 1) + " Kadro");
-    var kpss = job.kpss_requirement || "Kılavuzda";
+    var kpss = cleanPlaceholder(job.kpss_requirement, "Kılavuzda");
     var city = job.city || "Türkiye Geneli";
     var isKpssFree = norm(kpss).indexOf("sartsiz") !== -1;
 
@@ -466,7 +472,7 @@
         ? ("🕒 Başlangıç: " + (formatIsoShortTr(job.application_start_date) || job.start_date_str || "Yakında"))
         : (job.date_interval || job.end_date_str || "Resmi Kılavuzda");
       var city = job.city || "Türkiye Geneli";
-      var kpss = job.kpss_requirement || "Kılavuzda";
+      var kpss = cleanPlaceholder(job.kpss_requirement, "Kılavuzda");
       var rowInner =
           '<div class="job-row-main">' +
             '<div class="job-row-inst">' + esc(job.institution) + (isUpcoming ? ' <span class="badge-upcoming-inline">Yakında Başlıyor</span>' : '') + '</div>' +
@@ -545,8 +551,8 @@
       '<div class="modal-meta-grid">' +
         '<div class="modal-meta-card"><div class="modal-meta-lbl">Kontenjan</div><div class="modal-meta-val">' + esc(job.quota_display || (job.total_positions ? job.total_positions + " Kişi" : "Kılavuzda")) + '</div></div>' +
         '<div class="modal-meta-card"><div class="modal-meta-lbl">Başvuru Tarihleri</div><div class="modal-meta-val">' + esc(job.date_interval || job.end_date_str || "Kılavuzda") + '</div></div>' +
-        '<div class="modal-meta-card"><div class="modal-meta-lbl">KPSS Şartı</div><div class="modal-meta-val">' + esc(job.kpss_requirement || "Kılavuzda") + '</div></div>' +
-        '<div class="modal-meta-card"><div class="modal-meta-lbl">Şehir / Öğrenim</div><div class="modal-meta-val">' + esc(job.city || "Türkiye Geneli") + ' • ' + esc(job.education_level || "Kılavuzda") + '</div></div>' +
+        '<div class="modal-meta-card"><div class="modal-meta-lbl">KPSS Şartı</div><div class="modal-meta-val">' + esc(cleanPlaceholder(job.kpss_requirement, "Kılavuzda")) + '</div></div>' +
+        '<div class="modal-meta-card"><div class="modal-meta-lbl">Şehir / Öğrenim</div><div class="modal-meta-val">' + esc(job.city || "Türkiye Geneli") + ' • ' + esc(cleanPlaceholder(job.education_level, "Kılavuzda")) + '</div></div>' +
         (job.application_method ? '<div class="modal-meta-card"><div class="modal-meta-lbl">Başvuru Şekli</div><div class="modal-meta-val">' + esc(job.application_method) + '</div></div>' : '') +
         (job.exam_date_str ? '<div class="modal-meta-card"><div class="modal-meta-lbl">Sınav Tarihi</div><div class="modal-meta-val">' + esc(job.exam_date_str) + '</div></div>' : '') +
       '</div>' +
@@ -847,7 +853,7 @@
       .then(function (data) {
         var todayIso = getTodayIstanbulISO();
         ARCHIVE_JOBS = (data.jobs || [])
-          .filter(function (j) { return !j.is_cancellation; })
+          .filter(function (j) { return !j.is_cancellation && !j.is_non_recruitment; })
           .map(function (j) { return normalizeJobDatesClient(j, todayIso); });
         ARCHIVE_JOBS.sort(function (a, b) { return (b.sort_key || 0) - (a.sort_key || 0); });
         ALL_JOBS = ARCHIVE_JOBS.filter(function (j) { return j.status !== "SÜRESİ DOLDU"; });

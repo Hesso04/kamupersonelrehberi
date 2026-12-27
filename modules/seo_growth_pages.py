@@ -564,19 +564,32 @@ def _render_hub_job_row(job: Dict[str, Any], job_slug_map: Dict[int, str], today
     inst = str(job.get("institution") or "Kamu Kurumu")
     title = str(job.get("title") or job.get("position") or "Kamu Personel Alımı")
     quota = str(job.get("quota_display") or "Kılavuzda")
-    end_str = str(job.get("end_date_str") or job.get("application_dates") or "İlanda")
+    end_str = str(job.get("end_date_str") or job.get("application_dates") or "Resmi Kılavuzda")
     kpss_free = bool(job.get("inferred_is_kpss_free"))
-    kpss_lbl = "KPSS Şartsız" if kpss_free else str(job.get("kpss_requirement") or "KPSS Şartlı")[:36]
+    raw_kpss_lbl = str(job.get("kpss_requirement") or "").strip()
+    if kpss_free:
+        kpss_lbl = "KPSS Şartsız"
+    elif raw_kpss_lbl and "Belirtilmiştir" not in raw_kpss_lbl:
+        kpss_lbl = raw_kpss_lbl[:36]
+    else:
+        kpss_lbl = "Resmi Kılavuzda"
     city_str = str(job.get("city") or "Türkiye Geneli")[:42]
     is_urgent = False
+    is_upcoming = bool(job.get("is_upcoming") or job.get("status") == "YAKINDA BAŞLIYOR")
     end_iso = str(job.get("application_end_date") or "")[:10]
     if end_iso and today_iso and end_iso >= today_iso:
         try:
             diff_d = (datetime.strptime(end_iso, "%Y-%m-%d").date() - datetime.strptime(today_iso, "%Y-%m-%d").date()).days
-            is_urgent = diff_d <= 3
+            is_urgent = (not is_upcoming) and diff_d <= 3
         except Exception:
             pass
-    urg_badge = '<span class="hub-pill hub-pill-urgent">Son Günler</span>' if is_urgent else ""
+    if is_upcoming:
+        date_pill_html = f'<span class="hub-pill">Başlangıç: <strong>{_esc(job.get("start_date_str") or "Yakında")}</strong></span>'
+    elif end_iso and "kılavuz" not in end_str.lower():
+        date_pill_html = f'<span class="hub-pill">Son Başvuru: <strong>{_esc(end_str)}</strong></span>'
+    else:
+        date_pill_html = '<span class="hub-pill">Başvuru Takvimi: <strong>Resmi Kılavuzda</strong></span>'
+    urg_badge = '<span class="hub-pill hub-pill-urgent">Son Günler</span>' if is_urgent else ('<span class="hub-pill">Yakında Başlıyor</span>' if is_upcoming else "")
     cta_txt = "Kadro &amp; Detay →" if slug else "Resmi İlan ↗"
 
     return (
@@ -587,7 +600,7 @@ def _render_hub_job_row(job: Dict[str, Any], job_slug_map: Dict[int, str], today
         f'<a href="{_esc(href)}"{ext_attr}>{_esc(title)}</a></h3>'
         f'<div class="hub-meta-row">'
         f'<span class="hub-pill">Kontenjan: <strong>{_esc(quota)}</strong></span>'
-        f'<span class="hub-pill">Son Başvuru: <strong>{_esc(end_str)}</strong></span>'
+        f'{date_pill_html}'
         f'<span class="hub-pill">{_esc(kpss_lbl)}</span>'
         f'<span class="hub-pill">{_esc(city_str)}</span>'
         f'{urg_badge}'

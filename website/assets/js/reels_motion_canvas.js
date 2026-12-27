@@ -393,7 +393,7 @@
 
     const line1 = String(form.headline || form.institution_chip || "KAMU PERSONEL REHBERİ").toUpperCase();
     const line2 = String(form.subheadline || "RESMÎ PERSONEL ALIMI").toUpperCase();
-    const line3 = String(form.line3 || (isNews ? "DETAYLAR AÇIKLAMADA" : "BAŞVURULARI BAŞLADI")).toUpperCase();
+    const line3 = String(form.line3 || (isNews ? "DETAYLAR AÇIKLAMADA" : "RESMİ DUYURU YAYIMLANDI")).toUpperCase();
     const instChip = String(form.institution_chip || form.headline || "Kamu Kurumu").slice(0, 34);
 
     // 4. SAHNE 1 (0 -> s1End): Kanca, Nabız Halkalı Logo & Kinetik Maskeli Tipografi

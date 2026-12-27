@@ -1739,9 +1739,18 @@
       : _categoryFallbackLabel(j.category);
 
     const rawKpss = String(j.kpss_requirement || "").trim();
+    const fmtScoreType = (st) => {
+      const up = String(st || "").trim().toUpperCase();
+      if (!up) return "";
+      if (up === "KPSS_A") return "KPSS-A";
+      if (up === "KPSS_B") return "KPSS-B";
+      if (up === "OZEL") return "Özel Sınav";
+      if (/^(KPSS|EKPSS|ALES|YDS)/.test(up)) return up.replace(/_/g, "-");
+      return `KPSS ${up.replace(/_/g, "-")}`;
+    };
     const kpss = (rawKpss && !/belirtil/i.test(rawKpss))
-      ? rawKpss
-      : (j.inferred_is_kpss_free ? "KPSS Şartsız" : (j.inferred_min_kpss ? `KPSS ${j.inferred_score_type || ""} (En Az ${j.inferred_min_kpss})`.replace(/\s+/g, " ").trim() : "Resmi Kılavuzda"));
+      ? rawKpss.replace(/KPSS\s+KPSS[_\-\s]*/gi, "KPSS-").replace(/\bKPSS_([AB])\b/gi, "KPSS-$1")
+      : (j.inferred_is_kpss_free ? "KPSS Şartsız" : (j.inferred_min_kpss ? `${fmtScoreType(j.inferred_score_type) || "KPSS"} (En Az ${j.inferred_min_kpss})`.replace(/\s+/g, " ").trim() : "Resmi Kılavuzda"));
     const rawEdu = String(j.education_level || "").trim();
     const eduMap = { ilkogretim: "İlköğretim", ortaogretim: "Lise / Ortaöğretim", onlisans: "Ön Lisans", lisans: "Lisans", yukseklisans: "Yüksek Lisans", doktora: "Doktora" };
     const eduInf = Array.isArray(j.inferred_education) ? j.inferred_education.map((x) => eduMap[String(x).toLowerCase()] || "").filter(Boolean) : [];
@@ -1786,7 +1795,7 @@
       `📊 KPSS Şartı: ${kpss}\n` +
       `📍 Şehir: ${city}\n` +
       startCaptionLine +
-      `🗓 Son Başvuru: ${dl}\n` +
+      (dl === "Resmi Kılavuzda" ? `🗓 Başvuru Takvimi: Resmi Kılavuzda\n` : `🗓 Son Başvuru: ${dl}\n`) +
       methodCaptionLine +
       examCaptionLine + `\n` +
       `👉 Resmi kılavuz ve başvuru bağlantısı: ${link}\n` +
@@ -1812,6 +1821,8 @@
       raw_headline: String(j.title || j.institution || ""),
       raw_position: String(cleanPosLabel || pos || ""),
       line3: line3Text,
+      date_verified: hasVerifiedDate,
+      application_end_date: String(j.application_end_date || "").trim().slice(0, 10),
       is_upcoming: startSt.isUpcoming,
       application_start_date: startSt.startIso,
       start_date_str: startSt.startFullTr,
@@ -2152,17 +2163,19 @@
       const cleanSubRaw = sub.replace(/^['’]?(?:NDEN|NDAN|DEN|DAN|TEN|TAN)\b[\s\-–—:,.]*/i, "").trim();
       const safeSub = cleanSubRaw.length >= 4 ? cleanSubRaw : "PERSONEL ALIMI";
       const isUpcoming = Boolean(formObj.is_upcoming) || /YAKLAŞAN/.test(trUpper(formObj.top_badge || ""));
+      const hasVerifiedDate = Boolean(formObj.date_verified || (formObj.application_end_date && /^\d{4}-\d{2}-\d{2}$/.test(String(formObj.application_end_date).slice(0, 10))));
+      const neutralTail = hasVerifiedDate ? "BAŞVURULARI BAŞLADI" : "RESMİ DUYURU YAYIMLANDI";
       const upcomingTail = trUpper(formObj.line3_upcoming || "BAŞVURULARI YAKINDA");
       const m = safeSub.match(/^(.+?)\s+(BAŞLADI!?|BAŞLIYOR!?|YAKINDA!?|AÇILDI!?|YAYIMLANDI!?|YAPILACAK!?|AÇIKLANDI!?)$/);
       if (m) {
         const endW = m[2].replace(/!$/, "");
-        let tail = "BAŞVURULARI BAŞLADI";
+        let tail = neutralTail;
         if (isUpcoming || endW === "BAŞLIYOR" || endW === "YAKINDA") tail = upcomingTail;
         else if (!endW.includes("BAŞLA")) tail = `RESMEN ${endW}`;
         autoLines = [smartHead, _wordSafeTrunc(m[1].trim(), 26) || "PERSONEL ALIMI", tail];
       } else {
         const explicitL3 = trUpper(String(formObj.line3 || "").trim());
-        const fallbackTail = explicitL3 || (isUpcoming ? upcomingTail : "BAŞVURULARI BAŞLADI");
+        const fallbackTail = explicitL3 || (isUpcoming ? upcomingTail : neutralTail);
         autoLines = [smartHead, _wordSafeTrunc(safeSub, 26) || "PERSONEL ALIMI", fallbackTail];
       }
     }
@@ -2186,7 +2199,8 @@
       let kpss = map["kpss şartı"] || "RESMİ KILAVUZ";
       if (/aranmıyor|şartsız/i.test(kpss)) kpss = "KPSS ŞARTSIZ";
       else {
-        const mp = kpss.match(/(\d{2})/);
+        const kpssClean = kpss.replace(/\bP\d{1,3}\b/gi, "").replace(/\b20\d{2}\b/g, "");
+        const mp = kpssClean.match(/\b([5-9]\d)\b/);
         kpss = mp ? `KPSS ${mp[1]}+` : (kpss.length > 18 ? "KPSS / KILAVUZ" : kpss);
       }
       let dl = "";
@@ -2433,7 +2447,7 @@
       case "date_text": SS.form.date_text = ""; break;
       case "line1": SS.form.line1_manual = ""; break;
       case "line2": SS.form.line2_manual = ""; break;
-      case "line3": SS.form.line3_manual = false; SS.form.line3 = SS.form.is_upcoming ? (SS.form.line3_upcoming || "BAŞVURULARI YAKINDA") : "BAŞVURULARI BAŞLADI"; break;
+      case "line3": SS.form.line3_manual = false; SS.form.line3 = SS.form.is_upcoming ? (SS.form.line3_upcoming || "BAŞVURULARI YAKINDA") : ((SS.form.date_verified || SS.form.application_end_date) ? "BAŞVURULARI BAŞLADI" : "RESMİ DUYURU YAYIMLANDI"); break;
       case "meta0":
       case "meta1":
       case "meta2": {

@@ -418,11 +418,16 @@ def run_checks() -> int:
         if not w_f.exists() or not d_f.exists() or w_f.read_bytes() != d_f.read_bytes():
             errors.append(f"website/ <-> docs/ eşitsizliği: {check_rel}")
 
-    # 6c. Veri Tutarlılığı & Sıfır Çelişki Denetimi (docs/data/jobs.json)
+    # 6c. Veri Tutarlılığı & Sıfır Çelişki Denetimi (docs/data/jobs.json + HTML sayfaları)
+    from datetime import datetime as _dt, timedelta as _td, timezone as _tz
+    today_tsi_iso = (_dt.now(_tz.utc) + _td(hours=3)).date().isoformat()
     contradictions: List[str] = []
     date_verified_cnt = 0
+    jobs_by_id: Dict[int, Dict[str, Any]] = {}
     for j in jobs_json.get("jobs", []):
         jid = j.get("id")
+        if jid is not None:
+            jobs_by_id[int(jid)] = j
         sd = str(j.get("application_start_date") or "")[:10]
         ed = str(j.get("application_end_date") or "")[:10]
         if j.get("date_verified"):
@@ -431,12 +436,45 @@ def run_checks() -> int:
                 contradictions.append(f"ID={jid}: date_verified=True ama application_end_date boş")
         if sd and ed and ed < sd:
             contradictions.append(f"ID={jid}: bitiş ({ed}) < başlangıç ({sd})")
+        if ed and ed < today_tsi_iso and j.get("status") != "SÜRESİ DOLDU" and not j.get("is_cancellation"):
+            contradictions.append(f"ID={jid}: süresi dolmuş ({ed}) ama status={j.get('status')}")
+        if j.get("date_source") == "unverified_db" and sd and ed:
+            try:
+                span_d = (_dt.fromisoformat(ed) - _dt.fromisoformat(sd)).days
+                if span_d == 15:
+                    contradictions.append(f"ID={jid}: doğrulanmamış sentetik +15g tarih kalıntısı ({sd}..{ed})")
+            except ValueError:
+                pass
         if j.get("is_upcoming") and j.get("status") == "BAŞVURUYA AÇIK":
             contradictions.append(f"ID={jid}: is_upcoming=True ama status=BAŞVURUYA AÇIK")
         rv = j.get("req_v2") or {}
         if j.get("pdf_verified") and (rv.get("positions") or []) and (rv.get("education_allowed") or []):
             if "Belirtilmiştir" in str(j.get("education_level") or ""):
                 contradictions.append(f"ID={jid}: pdf_verified=True ve education_allowed var ama education_level placeholder")
+        if j.get("detail_url"):
+            if j.get("is_cancellation") or j.get("is_non_recruitment") or j.get("status") == "SÜRESİ DOLDU":
+                contradictions.append(f"ID={jid}: iptal/alım-dışı/süresi dolan ilanın /ilan/ sayfası var ({j.get('detail_url')})")
+
+    forbidden_html_tokens = (
+        "Son: Resmi Kılavuzda",
+        "Son: Aktif İlan",
+        "Resmi İlanda Belirtilmiştir",
+        "Resmi Kılavuzda Belirtilmiştir",
+        "pdf_explicit_range",
+        "sbb_portal_listing",
+        "neutralized_synthetic",
+    )
+    for html_p in all_html_files:
+        if "patron/" in str(html_p).replace("\\", "/"):
+            continue
+        htxt = html_p.read_text(encoding="utf-8")
+        for tok in forbidden_html_tokens:
+            if tok in htxt:
+                contradictions.append(f"{html_p.relative_to(DOCS_DIR)}: yasaklı yanıltıcı/teknik metin '{tok}'")
+                break
+        if "/ilan/" in str(html_p).replace("\\", "/") and re.search(r"münhal\s+(?:birinci|ikinci|üçüncü)\s+sınıf\s+noter", htxt, re.I):
+            contradictions.append(f"{html_p.relative_to(DOCS_DIR)}: alım-dışı noterlik nakil ilanı")
+
     if contradictions:
         errors.append(f"Veri tutarsızlığı/çelişkisi tespit edildi ({len(contradictions)}): {contradictions[:8]}")
 

@@ -1245,8 +1245,19 @@ def format_list_page_html(
         ttl = html.escape(str(item.get("title") or item.get("position") or "İlan")[:85])
         city = html.escape(str(item.get("city") or "Türkiye Geneli")[:35])
         dl = item.get("days_to_end")
-        end_str = html.escape(str(item.get("end_date_str") or item.get("application_end_date") or "-"))
-        dl_badge = "🔴 Son Gün!" if dl == 0 else (f"🟠 {dl}g" if dl is not None and dl <= 3 else f"⏳ {end_str}")
+        end_raw = str(item.get("end_date_str") or item.get("application_end_date") or "").strip()
+        start_raw = str(item.get("start_date_str") or item.get("application_start_date") or "").strip()
+        end_str = html.escape(end_raw or "Resmi Kılavuzda")
+        if item.get("is_upcoming"):
+            dl_badge = f"🕒 Başl: {html.escape(start_raw or 'Yakında')}"
+        elif dl == 0:
+            dl_badge = "🔴 Son Gün!"
+        elif dl is not None and dl <= 3:
+            dl_badge = f"🟠 {dl}g"
+        elif not end_raw or "kılavuz" in end_raw.lower():
+            dl_badge = "📅 Resmi Kılavuzda"
+        else:
+            dl_badge = f"⏳ {end_str}"
 
         if list_type == "nearmiss":
             blocker = html.escape(str(item.get("primary_blocker") or (item.get("blockers") or ["Eksik şart"])[0])[:95])
@@ -1298,17 +1309,29 @@ def format_job_detail_html(
     ttl = html.escape(str(src.get("title") or raw.get("title") or "Personel Alım İlanı"))
     city = html.escape(str(src.get("city") or raw.get("city") or "Türkiye Geneli"))
     quota = html.escape(str(src.get("quota_display") or raw.get("quota_display") or raw.get("total_positions") or "-"))
-    end_str = html.escape(str(src.get("end_date_str") or raw.get("end_date_str") or raw.get("application_end_date") or "-"))
+    end_raw = str(src.get("end_date_str") or raw.get("end_date_str") or raw.get("application_end_date") or "").strip()
+    start_raw = str(src.get("start_date_str") or raw.get("start_date_str") or raw.get("application_start_date") or "").strip()
+    end_str = html.escape(end_raw or "Resmi Kılavuzda")
     dl = src.get("days_to_end")
     dl_txt = "🔴 BUGÜN SON GÜN" if dl == 0 else (f"🟠 Son {dl} gün" if dl is not None and 0 < dl <= 3 else (f"Son {dl} gün" if dl is not None and dl >= 0 else ""))
+    is_upcoming = bool(src.get("is_upcoming") or raw.get("is_upcoming"))
 
     regime_code = str(src.get("employment_regime") or "")
     regime_txt = REGIME_LABELS.get(regime_code, "Kamu Alımı")
     interview_txt = "Mülakat / Sözlü Sınavlı" if src.get("has_interview") else ("KPSS / Puan Esaslı" if not src.get("is_kpss_free") else "KPSS'siz / Kura")
     app_ch = CHANNEL_LABELS.get(str(src.get("application_channel") or ""), "İlan Kılavuzunda")
+    app_method = str(raw.get("application_method") or src.get("application_method") or "").strip()
+    exam_date_str = str(raw.get("exam_date_str") or src.get("exam_date_str") or "").strip()
 
     verified = is_pdf_verified_match(src, raw)
     bucket = str(src.get("bucket") or "")
+
+    if is_upcoming:
+        date_line = f"🕒 <b>Başvuru Başlangıç:</b> {html.escape(start_raw or 'Yakında')}" + (f" (Son: {end_str})" if end_raw and "kılavuz" not in end_raw.lower() else "")
+    elif not end_raw or "kılavuz" in end_raw.lower():
+        date_line = "📅 <b>Başvuru Takvimi:</b> Resmi Kılavuzda"
+    else:
+        date_line = f"📅 <b>Son Başvuru:</b> {end_str}" + (f" ({dl_txt})" if dl_txt else "")
 
     lines = [
         f"🏛️ <b>{inst}</b>",
@@ -1317,8 +1340,12 @@ def format_job_detail_html(
         f"📍 <b>Şehir:</b> {city}  |  👥 <b>Kontenjan:</b> {quota}",
         f"⚖️ <b>Statü:</b> {html.escape(regime_txt)} ({html.escape(interview_txt)})",
         f"🧭 <b>Başvuru Kanalı:</b> {html.escape(app_ch)}",
-        f"📅 <b>Son Başvuru:</b> {end_str}" + (f" ({dl_txt})" if dl_txt else ""),
+        date_line,
     ]
+    if app_method:
+        lines.append(f"🖥️ <b>Başvuru Şekli:</b> {html.escape(app_method)}")
+    if exam_date_str:
+        lines.append(f"📝 <b>Sınav / Kura Tarihi:</b> {html.escape(exam_date_str)}")
 
     if match_obj:
         sc = int(match_obj.get("score") or 0)

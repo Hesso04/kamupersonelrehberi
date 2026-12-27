@@ -198,9 +198,9 @@ class TestPatronUiAndWorkflowParity(unittest.TestCase):
             'id="ss-shorts-theme-sel"',
             "/assets/js/vendor/mp4-muxer.min.js?v=5.2.2",
             "/assets/js/mp4_webcodecs_exporter.js?v=1.0.0",
-            "/assets/js/reels_motion_canvas.js?v=2.2.0",
+            "/assets/js/reels_motion_canvas.js?v=2.2.1",
             "/assets/js/yt_shorts_motion_canvas.js?v=1.1.0",
-            "/assets/js/social_studio_ui.js?v=5.2.0",
+            "/assets/js/social_studio_ui.js?v=5.2.1",
         ):
             self.assertIn(token, html_txt, f"Missing {token} in patron/index.html")
 

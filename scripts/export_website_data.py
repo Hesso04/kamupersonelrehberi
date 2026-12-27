@@ -538,9 +538,16 @@ def determine_category(inst: str, title: str, position: str, req_v2: Optional[Di
 
 
 def _canonical_inst_key(inst: str) -> str:
-    """Kaynaklar arası tekilleştirme için kanonik kurum anahtarı (önek ve iç içe son-ekleri temizler)."""
+    """Kaynaklar arası tekilleştirme için kanonik kurum anahtarı (önek, il öneki ve iç içe son-ekleri temizler)."""
     s = normalize_tr(inst)
     s = re.sub(r"^(?:t\.?\s*c\.?\s+)+", "", s).strip()
+    s = re.sub(r"^cumhurbaskanligi\s+", "", s).strip()
+    # "İstanbul İli Zeytinburnu Belediye Başkanlığı" -> "Zeytinburnu Belediye Başkanlığı"
+    m_mun = re.match(r"^([a-z]+)\s+(?:ili\s+)?(.+?(?:belediye\s+baskanlig[ia]|belediyes[ia]|il\s+ozel\s+idares[ia]))", s)
+    if m_mun and len(m_mun.group(2).strip()) >= 10:
+        inner = m_mun.group(2).strip()
+        if not inner.startswith("buyuksehir") and not inner.startswith("belediye") and not inner.startswith("il ozel"):
+            s = inner
     m_sub = re.match(
         r"^(?:icisleri|disisleri|adalet|saglik|hazine ve maliye|tarim ve orman|enerji ve tabii kaynaklar|"
         r"cevre[,\s]+sehircilik ve iklim degisikligi|ulastirma ve altyapi|kultur ve turizm|"
@@ -549,7 +556,11 @@ def _canonical_inst_key(inst: str) -> str:
         s,
     )
     if m_sub and len(m_sub.group(1).strip()) >= 8:
-        s = m_sub.group(1).strip()
+        sub_s = m_sub.group(1).strip()
+        if "saglik bilgi sistemleri" in sub_s or "hudut ve sahiller" in sub_s:
+            s = "saglik"
+        else:
+            s = sub_s
     s = re.sub(r"^\([a-z0-9\s\-]{2,15}\)\s*", "", s).strip()
     s = re.sub(r"\s*\([a-z0-9\s\-]{2,15}\)$", "", s).strip()
     suffix_rx = (
@@ -563,6 +574,10 @@ def _canonical_inst_key(inst: str) -> str:
             break
         s = nxt
     key = re.sub(r"[^a-z0-9]", "", s)
+    if "ankaramaliyebakanligimuhasebat" in key or "muhasebat" in key and "maliye" in key:
+        return "hazinevemaliye"
+    if "saglikbakanligisaglikbilgisistemleri" in key:
+        return "saglik"
     abbrev_aliases = {
         "tika": "turkisbirligivekoordinasyonajansi",
         "tcdd": "turkiyecumhuriyetidevletdemiryollariisletmesi",
@@ -579,6 +594,7 @@ def _canonical_inst_key(inst: str) -> str:
         "tuba": "turkiyebilimlerakademisi",
         "msb": "millisavunma",
         "egm": "emniyetgenel",
+        "dhmi": "devlethavameydanlariisletmesi",
     }
     return abbrev_aliases.get(key, key)
 
@@ -588,6 +604,10 @@ def _dedup_role_bucket(title: str, req_v2: Dict[str, Any]) -> str:
     pos_titles = " ".join(str(p.get("unvan") or "") for p in (req_v2.get("positions") or [])[:5])
     t = normalize_tr(f"{title} {req_v2.get('pdf_summary') or ''} {pos_titles}")
     track = req_v2.get("track") or ""
+    if "arff" in t:
+        return "arff"
+    if "hava trafik" in t:
+        return "hava_trafik"
     if req_v2.get("confidence") == "low":
         return "opaque_stub"
     if track == "AKADEMIK_YOK":
@@ -619,6 +639,8 @@ def _dedup_role_bucket(title: str, req_v2: Dict[str, Any]) -> str:
             return "ozel_hakim_savci"
         return "ozel_sinav"
     if track == "KPSS_A_KARIYER":
+        if "muhasebat" in t or "muhasebeci" in t:
+            return "muhasebe"
         if "uzman" in t:
             return "kpss_a_uzman"
         if "mufettis" in t:
@@ -630,6 +652,8 @@ def _dedup_role_bucket(title: str, req_v2: Dict[str, Any]) -> str:
         return "zabita"
     if "itfaiye" in t:
         return "itfaiye"
+    if "muhasebe" in t:
+        return "muhasebe"
     if "iptal" in t or "duzeltme" in t:
         return "iptal_duzeltme"
     return f"track_{track.lower()}"
@@ -1094,11 +1118,24 @@ def export_data(output_paths: List[Path], extract_pdfs: bool = False) -> None:
                     _flgs = _odv_flags(_pmeta["text"], title=clean_title)
                     doc_facts.update(_det)
                     doc_facts["is_scanned_pdf"] = _pmeta["is_scanned_pdf"]
+                    if _flgs.get("is_non_recruitment") and not _flgs.get("is_cancellation_or_correction"):
+                        continue
                     if _flgs.get("is_cancellation_or_correction"):
                         is_canc = True
                         doc_facts["is_cancellation_or_correction"] = True
                 except Exception:
                     pass
+            elif (
+                not doc_facts.get("date_verified")
+                and isinstance(pos_entry_cur, dict)
+                and pos_entry_cur.get("pdf_verified") is True
+                and pos_entry_cur.get("source_type") in ("ilan_gov_tr_api", "kariyer_kapisi_api", "pdf_local", "pdf_download", "resmi_gazete_pdf")
+                and str(pos_entry_cur.get("summary_tr") or "").strip()
+            ):
+                _det_sum = _odv_dates(str(pos_entry_cur["summary_tr"]), publish_date=None, title=clean_title, today=today_tsi)
+                if _det_sum.get("date_verified"):
+                    doc_facts.update(_det_sum)
+                    doc_facts["date_source"] = "verified_api_summary"
 
             synth_seed = {
                 "source_name": clean_scraped_text(j.source_name) or "Resmi Kamu İlanı",
@@ -1109,8 +1146,8 @@ def export_data(output_paths: List[Path], extract_pdfs: bool = False) -> None:
                 "total_positions": quota,
                 "is_exact_quota": is_exact,
                 "quota_display": quota_display,
-                "education_level": clean_scraped_text(j.education_level) or "Resmi Kılavuzda Belirtilmiştir",
-                "kpss_requirement": clean_scraped_text(j.kpss_requirement) or "Resmi İlanda Belirtilmiştir",
+                "education_level": clean_scraped_text(j.education_level) or "Resmi Kılavuzda",
+                "kpss_requirement": clean_scraped_text(j.kpss_requirement) or "Resmi Kılavuzda",
             }
             verified_fields = _odv_synth(synth_seed, req_v2, doc_facts, today=today_tsi)
             quota = verified_fields["total_positions"]

@@ -48,7 +48,8 @@ FAKE_OR_TEST_RX = re.compile(
 NON_HIRING_RESULT_RX = re.compile(
     r"(sınav\s+sonuç|sinav\s+sonuc|nihai\s+sonuç|yerleştirme\s+sonuç|mülakat\s+sonuç|"
     r"başvuru\s+sonuçlarına\s+ilişkin|sözlü/uygulamalı\s+sınav\s+tarih|"
-    r"kazananlar\s+listesi|aday\s+listesi|evrak\s+teslim\s+duyurusu)",
+    r"kazananlar\s+listesi|aday\s+listesi|evrak\s+teslim\s+duyurusu|"
+    r"münhal.*noterlik|birinci\s+sınıf\s+noter|noterlik\s+atama)",
     re.I,
 )
 

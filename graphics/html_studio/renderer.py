@@ -493,7 +493,9 @@ def _build_headline_lines_from_payload(tpl: str, payload: Dict[str, Any]) -> Tup
     if len(sub_u) < 4:
         sub_u = ""
     is_upcoming_p = bool(payload.get("is_upcoming")) or ("YAKLAŞAN" in tr_upper(payload.get("top_badge") or ""))
+    has_verified_p = bool(payload.get("date_verified") or str(payload.get("application_end_date") or "").strip())
     upcoming_tail = tr_upper(str(payload.get("line3_upcoming") or "BAŞVURULARI YAKINDA"))
+    neutral_tail = "BAŞVURULARI BAŞLADI" if has_verified_p else "RESMİ DUYURU YAYIMLANDI"
 
     # "1.170 PERSONEL ALIMI BAŞLADI!" veya "8 PERSONEL ALIMI YAKINDA"
     m_start = re.match(r"^(.+?)\s+(BAŞLADI!?|BAŞLIYOR!?|YAKINDA!?|AÇILDI!?|YAYIMLANDI!?|YAPILACAK!?|AÇIKLANDI!?)$", sub_u)
@@ -503,12 +505,12 @@ def _build_headline_lines_from_payload(tpl: str, payload: Dict[str, Any]) -> Tup
         if is_upcoming_p or end_word in ("BAŞLIYOR", "YAKINDA"):
             tail = upcoming_tail
         elif "BAŞLA" in end_word:
-            tail = "BAŞVURULARI BAŞLADI"
+            tail = neutral_tail
         else:
             tail = f"RESMEN {end_word}" if len(end_word) <= 12 else end_word
         return (inst_u, mid, tail)
 
-    default_tail = upcoming_tail if is_upcoming_p else "BAŞVURULARI BAŞLADI"
+    default_tail = upcoming_tail if is_upcoming_p else (tr_upper(str(payload.get("line3") or "").strip()) or neutral_tail)
     if sub_u and sub_u != inst_u:
         return (inst_u, _word_safe_trunc(sub_u, 26) or "PERSONEL ALIMI", default_tail)
     return (inst_u, "PERSONEL ALIMI", default_tail)
@@ -1081,7 +1083,8 @@ def _build_multi_rows(item: Dict[str, Any]) -> List[Dict[str, str]]:
     if len(rows) < 3:
         city = _trunc(item.get("city") or "Türkiye Geneli", 24)
         deadline = _trunc(item.get("end_date_str") or "Resmi Kılavuzda", 22)
-        rows.append({"title": f"Görev Yeri: {city}", "meta": f"Son Başvuru: {deadline}", "quota": f"{total_q} Kişi" if (SHOW_QUOTA_IN_SOCIAL_CARDS and total_q > 0) else "Aktif"})
+        dl_meta = f"Başvuru Takvimi: {deadline}" if "kılavuz" in tr_lower(deadline) else f"Son Başvuru: {deadline}"
+        rows.append({"title": f"Görev Yeri: {city}", "meta": dl_meta, "quota": f"{total_q} Kişi" if (SHOW_QUOTA_IN_SOCIAL_CARDS and total_q > 0) else "Aktif"})
         rows.append({"title": "Başvuru Kanalı & Şartlar", "meta": _trunc(item.get("source_name") or "Kariyer Kapısı / Resmi Portal", 36), "quota": "Detay"})
     return rows[:5]
 
@@ -1200,9 +1203,11 @@ def select_best_template_and_payload(item: Dict[str, Any], item_type: str = "job
     raw_deadline = re.sub(r"\s+", " ", str(item.get("end_date_str") or "")).strip()
     deadline = _trunc(raw_deadline, 30) if (raw_deadline and "belirtil" not in tr_lower(raw_deadline)) else "Resmi Kılavuzda"
     raw_edu = re.sub(r"\s+", " ", str(item.get("education_level") or "")).strip()
-    edu = _trunc(raw_edu, 44) if raw_edu else "Resmi Kılavuzda Belirtilmiştir"
+    edu = _trunc(raw_edu, 44) if (raw_edu and "belirtil" not in tr_lower(raw_edu)) else "Resmi Kılavuzda"
     kpss = _extract_kpss_line(item)
     city = _clean_city(item.get("city"))
+    app_method = str(item.get("application_method") or "").strip()
+    exam_date_str = str(item.get("exam_date_str") or "").strip()
 
     multi_parts = _split_multi_positions(str(pos), str(inst))
     use_multi = len(multi_parts) >= 3
@@ -1221,7 +1226,8 @@ def select_best_template_and_payload(item: Dict[str, Any], item_type: str = "job
         {"label": "Görev Yeri", "value": city},
     ]
     if is_upcoming and start_state["start_full_tr"]:
-        rows[2] = {"label": "Başvuru Tarihleri", "value": f"{start_state['start_full_tr']} — {deadline}"}
+        dl_range = f"{start_state['start_full_tr']} — {deadline}" if (has_verified_date and "kılavuz" not in tr_lower(deadline)) else start_state["start_full_tr"]
+        rows[2] = {"label": "Başvuru Tarihleri", "value": dl_range}
 
     def _fmt_kpss_num(val: Any) -> str:
         try:
@@ -1230,7 +1236,8 @@ def select_best_template_and_payload(item: Dict[str, Any], item_type: str = "job
         except Exception:
             return str(val)
 
-    _kpss_m = re.search(r"(\d{2})", kpss)
+    _kpss_clean_for_score = re.sub(r"\bP\d{1,3}\b|\b20\d{2}\b", "", kpss, flags=re.I)
+    _kpss_m = re.search(r"\b([5-9]\d)\b", _kpss_clean_for_score)
     if item.get("inferred_is_kpss_free"):
         kpss_short = "KPSS ŞARTSIZ"
     elif item.get("inferred_min_kpss"):
@@ -1242,19 +1249,22 @@ def select_best_template_and_payload(item: Dict[str, Any], item_type: str = "job
     if is_upcoming:
         dl_short = start_state["meta_upcoming"]
     else:
-        dl_short = f"SON: {tr_upper(deadline)}" if "kılavuz" not in tr_lower(deadline) else "BAŞVURULAR AÇIK"
+        dl_short = f"SON: {tr_upper(deadline)}" if "kılavuz" not in tr_lower(deadline) else "RESMİ KILAVUZDA"
     meta_items = [kpss_short, _trunc(dl_short, 24), tr_upper(_trunc(city, 20))]
 
+    sub_suffix = "YAKINDA" if is_upcoming else ("BAŞLADI" if has_verified_date else "DUYURUSU")
     payload = {
         "template_type": tpl,
         "top_badge": "YAKLAŞAN İLAN" if is_upcoming else ("ÇOKLU ALIM" if use_multi else "YENİ İLAN"),
         "date_text": f"{_today_tr_label()} • RESMİ",
-        "eyebrow_text": "BAŞVURU TAKVİMİ AÇIKLANDI" if is_upcoming else ("ÇOKLU KADRO DUYURUSU" if use_multi else "RESMİ PERSONEL ALIMI"),
+        "eyebrow_text": "BAŞVURU TAKVİMİ AÇIKLANDI" if is_upcoming else ("ÇOKLU KADRO DUYURUSU" if use_multi else ("RESMİ PERSONEL ALIMI" if has_verified_date else "RESMİ KILAVUZDA DETAYLAR")),
         "headline": _trunc(inst, 48),
-        "subheadline": _trunc(f"{line2} {'YAKINDA' if is_upcoming else 'BAŞLADI'}", 52),
+        "subheadline": _trunc(f"{line2} {sub_suffix}", 52),
         "line1": line1,
         "line2": line2,
         "line3": line3,
+        "date_verified": has_verified_date,
+        "application_end_date": str(item.get("application_end_date") or "").strip(),
         "is_upcoming": is_upcoming,
         "application_start_date": start_state["start_iso"],
         "start_date_str": start_state["start_full_tr"],
@@ -1283,6 +1293,13 @@ def select_best_template_and_payload(item: Dict[str, Any], item_type: str = "job
         if (is_upcoming and start_state["start_full_tr"])
         else ""
     )
+    deadline_caption_line = (
+        "🗓 Başvuru Takvimi: Resmi Kılavuzda\n"
+        if "kılavuz" in tr_lower(deadline)
+        else f"🗓 Son Başvuru: {deadline}\n"
+    )
+    method_caption_line = f"🖥️ Başvuru Şekli: {app_method}\n" if app_method else ""
+    exam_caption_line = f"📝 Sınav Tarihi: {exam_date_str}\n" if exam_date_str else ""
     cap_pos = _trunc(pos, 110) if SHOW_QUOTA_IN_SOCIAL_CARDS else _trunc(clean_pos_headline, 110)
     caption = (
         f"📢 {inst} — {quota_str}\n\n"
@@ -1291,7 +1308,9 @@ def select_best_template_and_payload(item: Dict[str, Any], item_type: str = "job
         f"📊 KPSS Şartı: {kpss}\n"
         f"📍 Şehir: {city}\n"
         f"{start_caption_line}"
-        f"🗓 Son Başvuru: {deadline}\n\n"
+        f"{deadline_caption_line}"
+        f"{method_caption_line}"
+        f"{exam_caption_line}\n"
         f"👉 Resmi kılavuz ve başvuru bağlantısı: {link}\n\n"
         f"#KamuPersoneli #MemurAlımı {kpss_tag} #Yeniİlan #İşİlanları #{inst_tag}"
     )

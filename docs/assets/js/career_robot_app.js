@@ -3273,8 +3273,10 @@
     const hasDate = Boolean(m && (m.application_end_date || m.application_start_date));
     const gUrl = (cal && m && hasDate) ? safeUrl(cal.buildGoogleCalendarUrl(m)) : "";
     const dateLabel = m
-      ? (m.is_upcoming ? `Başvuru Başlangıç: ${m.start_date_str || m.application_start_date}` : `Son Başvuru: ${m.end_date_str || m.application_end_date || "Kılavuzda"}`)
-      : "Tarih kılavuzda";
+      ? (m.is_upcoming
+          ? `Başvuru Başlangıç: ${m.start_date_str || m.application_start_date}`
+          : (m.application_end_date ? `Son Başvuru: ${m.end_date_str || m.application_end_date}` : "Başvuru Takvimi: Resmi Kılavuzda"))
+      : "Başvuru Takvimi: Resmi Kılavuzda";
 
     body.innerHTML = hasDate
       ? `<div class="profile-summary-dl" style="margin-bottom:12px;">` +
@@ -3760,7 +3762,7 @@
       : (m.job_id ? `/?ilan=${encodeURIComponent(m.job_id)}` : rawUrl);
     const dateTxt = m.is_upcoming
       ? `Başlangıç: ${m.start_date_str || m.application_start_date || "Yakında"}`
-      : `Son: ${m.end_date_str || m.application_end_date || "Kılavuzda"}`;
+      : (m.application_end_date ? `Son: ${m.end_date_str || m.application_end_date}` : "Resmi Kılavuzda");
 
     const hasCalDate = Boolean(m.application_end_date || m.application_start_date);
     const isHighlighted = STATE.highlightJobId && String(STATE.highlightJobId) === jid;

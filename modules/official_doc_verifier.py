@@ -94,6 +94,8 @@ _APP_HEADER_RX = re.compile(
     r"|BA[ŞS]VURU\s+[İI][ŞS]LEMLER[İI][^\n]{0,60}"
     r"|BA[ŞS]VURU\s+B[İI]LG[İI]LER[İI][^\n]{0,60}"
     r"|BA[ŞS]VURU\s+TAR[İI]HLER[İI]\s*:"
+    r"|SINAV\s+BA[ŞS]VURUSU[^\n]{0,40}"
+    r"|SINAV\s+BA[ŞS]VURU\s+(?:YER[İI]|TAR[İI]H[İI]|[ŞS]EKL[İI])[^\n]{0,40}"
     r")",
     re.I,
 )
@@ -351,20 +353,20 @@ def _extract_range_from_text(text: str, ref_today: date, in_app_section: bool = 
     """Verilen metinden tarih aralığı (start, end, quote) çıkarır."""
     flat = re.sub(r"\s+", " ", text or "")
 
-    time_filler = (
-        r"(?:\s+(?:günü|gunu|tarihi|tarihinde))?"
-        r"(?:\s*\(?\s*saat\s*[:.]?\s*\d{1,2}[:.]\d{2}(?:['’](?:ten|tan|den|dan|de|da|te|ta))?\s*\)?)?"
-    )
+    weekday_opt = r"(?:\s+(?:pazartesi|salı|sali|çarşamba|carsamba|perşembe|persembe|cuma|cumartesi|pazar))?"
+    time_opt = r"(?:\s*\(?\s*saat\s*[:.]?\s*\d{1,2}[:.]\d{2}(?:['’]?(?:ten|tan|den|dan|de|da|te|ta))?\s*\)?)?"
+    time_filler = rf"{weekday_opt}(?:\s+(?:günü|gunu|tarihi|tarihinde))?{time_opt}"
     range_sep = (
+        rf"(?:{weekday_opt}(?:\s+(?:günü|gunu|tarihi|tarihinde))?\s*\(?\s*saat\s*[:.]?\s*\d{{1,2}}[:.]\d{{2}}\s*['’]?(?:ten|tan|den|dan)\s*\)?\s+|"
         rf"{time_filler}\s*(?:tarihinden|tarihi\s+ile|"
-        rf"tarihinde\s+ba[şs]lay(?:ıp|ip|acak)(?:\s+olup|\s+ve)?(?:\s+ba[şs]vurular)?|"
-        rf"{_DASH_RX}|\bile\b|\bila\b)\s*(?:en\s+geç\s+)?"
+        rf"tarihinde\s+{time_opt}\s*ba[şs]lay(?:ıp|ip|acak),?(?:\s+olup|\s+ve)?(?:\s+ba[şs]vurular)?|"
+        rf"{_DASH_RX}|\bile\b|\bila\b))\s*(?:en\s+geç\s+)?"
     )
 
-    # 1. Sayısal aralık: "15/02/2027 - 17/02/2027", "01/02/2027 tarihinden 03/02/2027", "17/12/2026 tarihinde başlayacak ve başvurular 04/01/2027"
+    # 1. Sayısal aralık: "15/02/2027 - 17/02/2027", "[14.12.2026] – [29.12.2026]", "28/12/2026 Pazartesi günü saat 08.30’dan 08/01/2027", tablo başlangıç/son başvuru
     num_range_patterns = [
-        rf"{_NUM_DATE_RX}{range_sep}{_NUM_DATE_RX}",
-        rf"başlangıç\s*[:\-]?\s*{_NUM_DATE_RX}\s*[^\d]{{1,45}}(?:bitiş|bitis|son\s+başvuru|son\s+basvuru)\s*[:\-]?\s*{_NUM_DATE_RX}",
+        rf"\[?{_NUM_DATE_RX}\]?{range_sep}\[?{_NUM_DATE_RX}\]?",
+        rf"(?:başlangıç|baslangic|başlama|baslama)(?:\s+tarihi)?\s*[:\-]?\s*\[?{_NUM_DATE_RX}\]?\s*[^\d]{{1,50}}(?:bitiş|bitis|son\s+başvuru|son\s+basvuru)(?:\s+tarihi)?\s*[:\-]?\s*\[?{_NUM_DATE_RX}\]?",
     ]
     for pat in num_range_patterns:
         for m in re.finditer(pat, flat, flags=re.I):
@@ -553,10 +555,12 @@ def detect_document_flags(doc_text: str, title: str = "") -> Dict[str, bool]:
     non_rec_rx = re.compile(
         r"\b(ihale\s+ilani|acik\s+ihale|satis\s+ilani|kira\s+ilani|sinav\s+sonuc|"
         r"nihai\s+sonuc|kazananlar\s+listesi|gorevde\s+yukselme|unvan\s+degisikligi|"
-        r"evrak\s+teslim\s+duyurusu|mulakat\s+sonuc)\b",
+        r"evrak\s+teslim\s+duyurusu|mulakat\s+sonuc|"
+        r"munhal\s+(?:birinci|ikinci|ucuncu|\d+\.?)\s*sinif\s+noterlik\w*|birinci\s+sinif\s+noter\w*|"
+        r"noterlik\s+atama|noter\s+nakil)\b",
         re.I,
     )
-    has_hiring_terms = bool(re.search(
+    has_hiring_terms = bool(is_academic) or bool(re.search(
         r"\b(personel\s+alim|memur\s+alim|isci\s+alim|kadro\s+alim|sozlesmeli\s+personel|"
         r"ilk\s+defa\s+atanmak|uzman\s+yardimcisi\s+giris|mufettis\s+yardimcisi\s+giris)\b",
         head_norm,
@@ -806,7 +810,7 @@ def _derive_kpss_display(req_v2: Dict[str, Any], current_kpss: str) -> str:
         if all_free and any(str(p.get("score_type") or "").upper() == "KPSS_SIZ" for p in positions):
             return "KPSS Şartsız"
         if st_set:
-            label_st = "/".join(st_set[:3])
+            label_st = "/".join(s.replace("KPSS_A", "KPSS-A").replace("KPSS_B", "KPSS-B") for s in st_set[:3])
             if label_st == "OZEL":
                 return "Özel Sınav / Kılavuzda"
             if label_st == "ALES":
@@ -833,13 +837,13 @@ def _derive_kpss_display(req_v2: Dict[str, Any], current_kpss: str) -> str:
             if isinstance(mv, (int, float)) and mv >= 40:
                 mins.append(int(mv) if float(mv).is_integer() else round(float(mv), 1))
         if sts:
-            prefix = "/".join(sts[:3])
+            prefix = "/".join(s.replace("KPSS_A", "KPSS-A").replace("KPSS_B", "KPSS-B") for s in sts[:3])
             if not (prefix.startswith("KPSS") or prefix.startswith("EKPSS") or prefix.startswith("ALES")):
                 prefix = f"KPSS {prefix}"
             if mins:
                 return f"{prefix} (En Az {min(mins)})"
             return prefix
-    return cur or "Resmi İlanda Belirtilmiştir"
+    return cur or "Resmi Kılavuzda"
 
 
 def _derive_edu_display(req_v2: Dict[str, Any], current_edu: str) -> str:
@@ -874,11 +878,8 @@ def _is_likely_synthetic_deadline(
     if source_name not in SYNTHETIC_DEADLINE_SOURCES:
         return False
     span = (end_d - start_d).days
-    # Eski kazıyıcılarda sabit +15 gün (ÖSYM'de +12 gün) uyduruldu
+    # Eski kazıyıcılarda sabit +15 gün (ÖSYM'de +12 gün) uyduruldu; doğrulanmış PDF/API kanıtı yoksa nötralize edilir.
     if span == 15 or (source_name == "ÖSYM Merkezi Atama" and span == 12):
-        # Eğer ham aralık açıkça "15 Şubat - 02 Mart" gibi bir metin içeriyorsa uydurma değildir
-        if raw_interval and "-" in raw_interval and not raw_interval.lower().startswith("son başvuru"):
-            return False
         return True
     return False
 
@@ -1164,6 +1165,143 @@ def _heal_institution_name(inst: str, title: str) -> str:
     return cur
 
 
+_SRC_PRIORITY = {
+    "SBB Kamu İlan": 5,
+    "Resmi Gazete": 4,
+    "Kariyer Kapısı (CBİKO)": 3,
+    "İŞKUR Kamu": 3,
+    "ilan.gov.tr (BİK)": 2,
+}
+
+
+def _canonical_inst_key_local(inst: str) -> str:
+    s = tr_norm(inst)
+    s = re.sub(r"^(?:t\.?\s*c\.?\s+)+", "", s).strip()
+    s = re.sub(r"^cumhurbaskanligi\s+", "", s).strip()
+    m_mun = re.match(r"^([a-z]+)\s+(?:ili\s+)?(.+?(?:belediye\s+baskanlig[ia]|belediyes[ia]|il\s+ozel\s+idares[ia]))", s)
+    if m_mun and len(m_mun.group(2).strip()) >= 10:
+        inner = m_mun.group(2).strip()
+        if not inner.startswith("buyuksehir") and not inner.startswith("belediye") and not inner.startswith("il ozel"):
+            s = inner
+    m_sub = re.match(
+        r"^(?:icisleri|disisleri|adalet|saglik|hazine ve maliye|tarim ve orman|enerji ve tabii kaynaklar|"
+        r"cevre[,\s]+sehircilik ve iklim degisikligi|ulastirma ve altyapi|kultur ve turizm|"
+        r"milli egitim|milli savunma|aile ve sosyal hizmetler|genclik ve spor|ticaret|"
+        r"sanayi ve teknoloji|calisma ve sosyal guvenlik)\s+bakanlig[ia]\s+(.+)$",
+        s,
+    )
+    if m_sub and len(m_sub.group(1).strip()) >= 8:
+        sub_s = m_sub.group(1).strip()
+        s = "saglik" if ("saglik bilgi sistemleri" in sub_s or "hudut ve sahiller" in sub_s) else sub_s
+    s = re.sub(r"^\([a-z0-9\s\-]{2,15}\)\s*", "", s).strip()
+    s = re.sub(r"\s*\([a-z0-9\s\-]{2,15}\)$", "", s).strip()
+    suffix_rx = (
+        r"\s*(?:rektorlugunden|rektorlugu|baskanligindan|baskanligi|genel mudurlugunden|genel mudurlugu|"
+        r"bakanligindan|bakanligi|komutanligindan|komutanligi|belediye baskanligindan|belediye baskanligi|"
+        r"belediyesinden|belediyesi|mudurlugunden|mudurlugu|kurumundan|kurumu|valiliginden|valiligi|bsk\.?)$"
+    )
+    for _ in range(3):
+        nxt = re.sub(suffix_rx, "", s).strip()
+        if not nxt or nxt == s:
+            break
+        s = nxt
+    key = re.sub(r"[^a-z0-9]", "", s)
+    if "ankaramaliyebakanligimuhasebat" in key or ("muhasebat" in key and "maliye" in key):
+        return "hazinevemaliye"
+    if "saglikbakanligisaglikbilgisistemleri" in key:
+        return "saglik"
+    aliases = {
+        "tika": "turkisbirligivekoordinasyonajansi",
+        "tcdd": "turkiyecumhuriyetidevletdemiryollariisletmesi",
+        "tcddisletmesi": "turkiyecumhuriyetidevletdemiryollariisletmesi",
+        "ytb": "yurtdisiturklerveakrabatopluluklar",
+        "ndk": "nukleerduzenleme",
+        "esk": "etvesut",
+        "sgk": "sosyalguvenlik",
+        "gib": "geliridaresi",
+        "ogm": "ormangenel",
+        "kgm": "karayollari",
+        "hsk": "hakimlervesavcilar",
+        "yokak": "yuksekogretimkalite",
+        "tuba": "turkiyebilimlerakademisi",
+        "msb": "millisavunma",
+        "egm": "emniyetgenel",
+        "dhmi": "devlethavameydanlariisletmesi",
+    }
+    return aliases.get(key, key)
+
+
+def _dedup_role_bucket_local(job: Dict[str, Any]) -> str:
+    rv = job.get("req_v2") if isinstance(job.get("req_v2"), dict) else {}
+    pos_titles = " ".join(str(p.get("unvan") or "") for p in (rv.get("positions") or [])[:5])
+    verified_txt = tr_norm(f"{pos_titles} {rv.get('pdf_summary') or ''}")
+    t = tr_norm(f"{job.get('title') or ''} {job.get('position') or ''} {rv.get('pdf_summary') or ''} {pos_titles}")
+    track = str(rv.get("track") or "")
+    # Önce doğrulanmış PDF/pozisyon metnine bak (örn: #2110 başlıkta 'Zabıta' dese de PDF'i 'İtfaiye Eri')
+    for src_t in (verified_txt, t):
+        if "arff" in src_t:
+            return "arff"
+        if "hava trafik" in src_t:
+            return "hava_trafik"
+        if "zabita" in src_t:
+            return "zabita"
+        if "itfaiye" in src_t:
+            return "itfaiye"
+        if "muhasebat" in src_t or "muhasebeci" in src_t or "muhasebe" in src_t:
+            return "muhasebe"
+    # Doğrulanmamış, pozisyonsuz ve özet metni boş genel 1-kontenjanlı "İlk Defa Atanmak Üzere Memur" kayıtlarını opaque_stub say
+    if (
+        not job.get("date_verified")
+        and not pos_titles.strip()
+        and not str(rv.get("pdf_summary") or "").strip()
+        and int(job.get("total_positions") or 0) <= 1
+        and (rv.get("confidence") == "low" or "ilk defa atanmak uzere memur" in t)
+    ):
+        return "opaque_stub"
+    if track == "AKADEMIK_YOK":
+        if "ogretim uyesi" in t or "docent" in t or "profesor" in t:
+            return "akademik_uye"
+        if "ogretim elemani" in t or "ogretim gorevlisi" in t or "arastirma gorevlisi" in t:
+            return "akademik_eleman"
+        return "akademik_other"
+    if track == "ASKERI_EMNIYET":
+        for tok in ("uzman erbas", "subay", "astsubay", "pilot"):
+            if tok in t:
+                return tok.replace(" ", "_")
+        return "askeri_other"
+    if track == "BILISIM_375":
+        return "bilisim_375"
+    if track == "KPSS_B_4B":
+        return "sozlesmeli_4b"
+    if track == "ISKUR_4D_KURA":
+        return "iskur_4d"
+    if track == "KPSS_A_KARIYER":
+        if "uzman" in t:
+            return "kpss_a_uzman"
+        if "mufettis" in t:
+            return "kpss_a_mufettis"
+        if "denetci" in t or "denetmen" in t:
+            return "kpss_a_denetci"
+        return "kpss_a_other"
+    if "sozlesmeli personel" in t or "4/b" in t:
+        return "sozlesmeli_4b"
+    if "surekli isci" in t or "daimi isci" in t:
+        return "iskur_4d"
+    if "ilk defa atanmak uzere memur" in t:
+        return "memur_genel"
+    if "iptal" in t or "duzeltme" in t:
+        return "iptal_duzeltme"
+    if "memur" in t:
+        return "memur_genel"
+    return f"track_{track.lower() or 'genel'}"
+
+
+def _dates_close_local(d1: Optional[date], d2: Optional[date], max_days: int = 16) -> bool:
+    if d1 is None or d2 is None:
+        return True
+    return abs((d1 - d2).days) <= max_days
+
+
 def reconcile_local_artifacts() -> Dict[str, Any]:
     """
     Tüm yerel docs/documents/*.pdf dosyalarını deterministik olarak tarayıp
@@ -1188,14 +1326,20 @@ def reconcile_local_artifacts() -> Dict[str, Any]:
         "pdfs_parsed": 0,
         "scanned_pdfs": 0,
         "dates_verified_from_pdf": 0,
+        "dates_recovered_from_api_summary": 0,
         "dates_updated": 0,
         "synthetic_neutralized": 0,
         "cancellations_detected": 0,
+        "non_recruitment_removed": 0,
+        "duplicates_removed": 0,
         "quotas_fixed": 0,
         "kpss_fixed": 0,
         "edu_fixed": 0,
         "inst_fixed": 0,
     }
+
+    cleaned_jobs: List[Dict[str, Any]] = []
+    has_local_pdf_map: Dict[int, bool] = {}
 
     for j in jobs:
         jid = int(j.get("id") or 0)
@@ -1210,7 +1354,10 @@ def reconcile_local_artifacts() -> Dict[str, Any]:
             stats["inst_fixed"] += 1
 
         pdf_file = _find_local_pdf_for_job(jid)
+        has_local_pdf_map[jid] = bool(pdf_file)
         doc_facts: Dict[str, Any] = dict(cache_entry) if cache_entry else {}
+        is_non_rec_doc = False
+
         if pdf_file:
             stats["pdfs_parsed"] += 1
             meta = extract_pdf_text_and_meta(pdf_file.read_bytes())
@@ -1224,7 +1371,10 @@ def reconcile_local_artifacts() -> Dict[str, Any]:
                 "is_scanned_pdf": meta["is_scanned_pdf"],
                 **det,
                 "is_cancellation_or_correction": flags["is_cancellation_or_correction"],
+                "is_non_recruitment_doc": bool(flags["is_non_recruitment"] and not flags["is_cancellation_or_correction"]),
             }
+            if flags["is_non_recruitment"] and not flags["is_cancellation_or_correction"]:
+                is_non_rec_doc = True
             if flags["is_cancellation_or_correction"]:
                 j["is_cancellation"] = True
                 stats["cancellations_detected"] += 1
@@ -1235,6 +1385,28 @@ def reconcile_local_artifacts() -> Dict[str, Any]:
             elif det.get("date_verified"):
                 stats["dates_verified_from_pdf"] += 1
             cache[key] = doc_facts
+
+        # Yerel PDF yoksa (veya taranmış/tarihsizse) doğrulanmış API özetindeki açık tarihleri kurtar
+        if (
+            not is_non_rec_doc
+            and not doc_facts.get("date_verified")
+            and cache_entry.get("pdf_verified") is True
+            and cache_entry.get("source_type") in ("ilan_gov_tr_api", "kariyer_kapisi_api", "pdf_local", "pdf_download", "resmi_gazete_pdf")
+            and str(cache_entry.get("summary_tr") or "").strip()
+        ):
+            det_sum = extract_application_dates(
+                str(cache_entry["summary_tr"]), publish_date=None, title=j.get("title") or "", today=today_tsi
+            )
+            if det_sum.get("date_verified"):
+                doc_facts.update(det_sum)
+                doc_facts["date_source"] = "verified_api_summary"
+                cache[key] = {**cache_entry, **doc_facts, "version": CACHE_SCHEMA}
+                stats["dates_recovered_from_api_summary"] += 1
+
+        if is_non_rec_doc:
+            stats["non_recruitment_removed"] += 1
+            j["detail_url"] = None
+            continue
 
         old_end = j.get("application_end_date") or ""
         old_quota = j.get("total_positions")
@@ -1260,12 +1432,71 @@ def reconcile_local_artifacts() -> Dict[str, Any]:
             dg, sk = parse_date_group_and_sort(synth["date_interval"], end_dt)
             j["pub_date_group"] = dg
             j["sort_key"] = sk
+        cleaned_jobs.append(j)
+
+    # Çapraz kaynak tekilleştirme: en doğrulanmış ve zengin kaydı koru!
+    def _rank_job(x: Dict[str, Any]) -> Tuple[int, int, int, int, int, int, int]:
+        jid_x = int(x.get("id") or 0)
+        tp = int(x.get("total_positions") or 0)
+        has_real_q = 1 if (tp > 1 or bool(x.get("is_exact_quota"))) else 0
+        src_p = _SRC_PRIORITY.get(str(x.get("source_name") or ""), 1)
+        return (
+            1 if x.get("date_verified") else 0,
+            1 if has_local_pdf_map.get(jid_x) else 0,
+            has_real_q,
+            1 if x.get("pdf_verified") else 0,
+            src_p,
+            tp,
+            jid_x,
+        )
+
+    ranked_jobs = sorted(cleaned_jobs, key=_rank_job, reverse=True)
+    kept_jobs: List[Dict[str, Any]] = []
+    seen_inst_role_dates: Dict[Tuple[str, str], List[Optional[date]]] = {}
+    seen_rich_inst_dates: Dict[str, List[Optional[date]]] = {}
+
+    for j in ranked_jobs:
+        if j.get("is_cancellation"):
+            kept_jobs.append(j)
+            continue
+        inst_key = _canonical_inst_key_local(str(j.get("institution") or ""))
+        role_bkt = _dedup_role_bucket_local(j)
+        end_d = parse_iso_date(j.get("application_end_date"))
+        if inst_key and len(inst_key) >= 4:
+            if role_bkt != "opaque_stub":
+                prev_dates = seen_inst_role_dates.get((inst_key, role_bkt), [])
+                if any(_dates_close_local(end_d, pd, max_days=16) for pd in prev_dates):
+                    stats["duplicates_removed"] += 1
+                    continue
+                if role_bkt.startswith("kpss_a_") or role_bkt == "muhasebe":
+                    sib_dates: List[Optional[date]] = []
+                    for (ik, rb), d_list in seen_inst_role_dates.items():
+                        if ik == inst_key and rb == role_bkt:
+                            sib_dates.extend(d_list)
+                        elif ik == inst_key and rb.startswith("kpss_a_") and (rb == "kpss_a_other" or role_bkt == "kpss_a_other"):
+                            sib_dates.extend(d_list)
+                    if any(_dates_close_local(end_d, sd, max_days=16) for sd in sib_dates):
+                        stats["duplicates_removed"] += 1
+                        continue
+            else:
+                rich_dates = seen_rich_inst_dates.get(inst_key, [])
+                if any(_dates_close_local(end_d, rd, max_days=16) for rd in rich_dates):
+                    stats["duplicates_removed"] += 1
+                    continue
+            seen_inst_role_dates.setdefault((inst_key, role_bkt), []).append(end_d)
+            if role_bkt != "opaque_stub":
+                seen_rich_inst_dates.setdefault(inst_key, []).append(end_d)
+        kept_jobs.append(j)
+
+    # Eski sıralamayı koru (sort_key desc, id desc)
+    kept_jobs.sort(key=lambda x: (int(x.get("sort_key") or 0), int(x.get("id") or 0)), reverse=True)
+    payload["jobs"] = kept_jobs
 
     # Meta sayaçlarını güncelle
-    open_jobs = [x for x in jobs if not x.get("is_cancellation") and x.get("status") != "SÜRESİ DOLDU"]
+    open_jobs = [x for x in kept_jobs if not x.get("is_cancellation") and x.get("status") != "SÜRESİ DOLDU"]
     payload.setdefault("meta", {})["total_active_jobs"] = len(open_jobs)
     payload["meta"]["total_quotas"] = sum(int(x.get("total_positions") or 0) for x in open_jobs)
-    payload["meta"]["total_listed_quotas"] = sum(int(x.get("total_positions") or 0) for x in jobs)
+    payload["meta"]["total_listed_quotas"] = sum(int(x.get("total_positions") or 0) for x in kept_jobs)
     payload["meta"]["generated_at"] = datetime.now(timezone.utc).isoformat()
 
     _save_json(CACHE_PATH, cache)
@@ -1277,7 +1508,7 @@ def reconcile_local_artifacts() -> Dict[str, Any]:
     print("=" * 72)
     for k, v in stats.items():
         print(f"  {k}: {v}")
-    print(f"  open_jobs_after: {len(open_jobs)} / {len(jobs)}")
+    print(f"  open_jobs_after: {len(open_jobs)} / {len(kept_jobs)}")
     return stats
 
 

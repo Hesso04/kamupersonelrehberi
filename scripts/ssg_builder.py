@@ -1896,10 +1896,12 @@ def build_top_job_pages(
         and (j.get("pdf_verified") or (j.get("req_v2") or {}).get("positions"))
     ]
 
-    # Öncelik: akademik olmayan doğrulanmış + pozisyon tablosu olan + yüksek kontenjanlı + güncel ilanlar
+    # Öncelik: akademik olmayan doğrulanmış + pozisyon tablosu olan + doğrulanmış tarihli + yüksek kontenjanlı + güncel ilanlar
+    candidates = [c for c in candidates if not c.get("is_non_recruitment")]
     candidates.sort(
         key=lambda x: (
             1 if x.get("category_slug") != "akademik" else 0,
+            1 if x.get("date_verified") else 0,
             1 if (x.get("positions_count") or len((x.get("req_v2") or {}).get("positions") or [])) > 0 else 0,
             1 if x.get("pdf_verified") else 0,
             int(x.get("total_positions") or 0),
@@ -1943,8 +1945,10 @@ def build_top_job_pages(
         j_id = job.get("id")
 
         city = job.get("city") or "Türkiye Geneli"
-        edu = job.get("education_level") or "Resmi Kılavuzda Belirtilmiştir"
-        kpss = job.get("kpss_requirement") or "Kılavuza Bakınız"
+        _raw_edu = str(job.get("education_level") or "").strip()
+        edu = _raw_edu if (_raw_edu and "Belirtilmiştir" not in _raw_edu) else "Resmi Kılavuzda"
+        _raw_kpss = str(job.get("kpss_requirement") or "").strip()
+        kpss = _raw_kpss if (_raw_kpss and "Belirtilmiştir" not in _raw_kpss) else "Resmi Kılavuzda"
         dates = job.get("date_interval") or job.get("end_date_str") or "Resmi Kılavuzda"
         source_name = job.get("source_name") or "Resmi Kamu Portalı"
         pdf_url = job.get("pdf_url") or ""
@@ -2055,7 +2059,7 @@ def build_top_job_pages(
 
               <div class="callout-box">
                 <div class="callout-box-title">Adaylar İçin Kritik Editör Notu</div>
-                <p><strong>{esc(inst)}</strong> alımında başvuru penceresi (<strong>{esc(dates)}</strong>) kapanmadan önce resmi PDF kılavuzundaki özel nitelik kodlarını, belge formatlarını ve olası değişiklik duyurularını kontrol ediniz.{f' Resmi kılavuz doğrulama kaynağı: <strong>{esc({"pdf_explicit_range": "Resmi PDF İlan Kılavuzu", "pdf_explicit_deadline": "Resmi PDF İlan Kılavuzu", "pdf_relative_duration": "Resmi PDF İlan Kılavuzu", "sbb_portal_listing": "SBB Kamu İlan Portalı", "iskur_table": "İŞKUR Kamu İlan Tablosu", "llm_grounded": "Resmi Belge Metin Doğrulaması"}.get(str(job.get("date_source") or ""), "Resmi İlan Belgesi"))}</strong>.' if job.get("date_verified") else ''} Evrak hazırlığı için <a href="/rehber/e-devlet-kamu-ilan-basvuru-belgeleri-kontrol-listesi/">e-Devlet Başvuru Belgeleri Kontrol Listesi</a>’ne ve atama sonrası süreç için <a href="/rehber/guvenlik-sorusturmasi-ve-arsiv-arastirmasi-rehberi/">Güvenlik Soruşturması Rehberi</a>’ne göz atabilirsiniz.</p>
+                <p><strong>{esc(inst)}</strong> alımında {("resmi kılavuzda belirtilen başvuru süresi" if dates == "Resmi Kılavuzda" else f"başvuru penceresi (<strong>{esc(dates)}</strong>)")} kapanmadan önce resmi PDF kılavuzundaki özel nitelik kodlarını, belge formatlarını ve olası değişiklik duyurularını kontrol ediniz.{f' Resmi kılavuz doğrulama kaynağı: <strong>{esc({"pdf_explicit_range": "Resmi PDF İlan Kılavuzu", "pdf_explicit_deadline": "Resmi PDF İlan Kılavuzu", "pdf_relative_duration": "Resmi PDF İlan Kılavuzu", "sbb_portal_listing": "SBB Kamu İlan Portalı", "iskur_table": "İŞKUR Kamu İlan Tablosu", "verified_api_summary": "Resmi İlan Portalı (Doğrulanmış Özet)", "llm_grounded": "Resmi Belge Metin Doğrulaması"}.get(str(job.get("date_source") or ""), "Resmi İlan Belgesi"))}</strong>.' if job.get("date_verified") else ''} Evrak hazırlığı için <a href="/rehber/e-devlet-kamu-ilan-basvuru-belgeleri-kontrol-listesi/">e-Devlet Başvuru Belgeleri Kontrol Listesi</a>’ne ve atama sonrası süreç için <a href="/rehber/guvenlik-sorusturmasi-ve-arsiv-arastirmasi-rehberi/">Güvenlik Soruşturması Rehberi</a>’ne göz atabilirsiniz.</p>
               </div>
 
               <div class="editorial-actions">
@@ -2350,7 +2354,8 @@ def _render_ssg_visual_card(job: Dict[str, Any], job_slug_map: Dict[int, str], c
     else:
         deadline = "Resmi Kılavuzda"
     city = job.get("city") or "Türkiye Geneli"
-    kpss = job.get("kpss_requirement") or "Kılavuzda"
+    _rk = str(job.get("kpss_requirement") or "").strip()
+    kpss = _rk if (_rk and "Belirtilmiştir" not in _rk) else "Kılavuzda"
     is_kpss_free = _match_portal_cat(job, "kpss-siz")
     badge_right = "Yakında" if is_upcoming else ("KPSS'siz" if is_kpss_free else quota_disp)
     badge_right_cls = "badge-days-left urgent" if is_kpss_free else "badge-days-left"
@@ -2390,7 +2395,8 @@ def _render_ssg_main_job_row(job: Dict[str, Any], job_slug_map: Dict[int, str]) 
         else (job.get("date_interval") or job.get("end_date_str") or "Resmi Kılavuzda")
     )
     city = job.get("city") or "Türkiye Geneli"
-    kpss = job.get("kpss_requirement") or "Kılavuzda"
+    _rk2 = str(job.get("kpss_requirement") or "").strip()
+    kpss = _rk2 if (_rk2 and "Belirtilmiştir" not in _rk2) else "Kılavuzda"
     source_name = job.get("source_name") or "Resmi Kaynak"
     return (
         f'<a class="job-row-item" href="{esc(cta_href)}" style="text-decoration:none;color:inherit;">'

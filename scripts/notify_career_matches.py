@@ -159,7 +159,10 @@ def load_static_datasets() -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]], 
         ROOT_DIR / "website" / "data" / "jobs.json",
         ROOT_DIR / "docs" / "data" / "jobs.json",
     ])
-    jobs: List[Dict[str, Any]] = list((jobs_doc or {}).get("jobs") or [])
+    jobs: List[Dict[str, Any]] = [
+        j for j in list((jobs_doc or {}).get("jobs") or [])
+        if not j.get("is_cancellation") and not j.get("is_non_recruitment")
+    ]
 
     codes_doc = _read_first([
         ROOT_DIR / "website" / "data" / "osym_codes.json",
@@ -639,12 +642,13 @@ def format_telegram_digest_html(
         for item in new_matches[:6]:
             inst = html.escape(item["institution"][:90])
             ttl = html.escape(item["title"][:110])
-            end_txt = html.escape(item["end_date_str"]) if item.get("end_date_str") else "Kılavuza bakınız"
+            raw_end = str(item.get("end_date_str") or "").strip()
+            end_seg = f" | ⏳ Son: {html.escape(raw_end)}" if (raw_end and "kılavuz" not in raw_end.lower()) else " | 📅 Kılavuzda"
             s_url = item.get("site_url") or build_site_job_url(item["job_id"], item.get("detail_url") or "", utm_medium="digest")
             link_txt = f' | <a href="{html.escape(s_url)}">İlanı Sitede İncele</a>'
             lines.append(f"• <b>{inst}</b> — {ttl}")
             lines.append(
-                f"  📍 {html.escape(item['city'])} | 🎯 Uyum: <b>%{item['score']}</b> | ⏳ Son: {end_txt}{link_txt}"
+                f"  📍 {html.escape(item['city'])} | 🎯 Uyum: <b>%{item['score']}</b>{end_seg}{link_txt}"
             )
         if len(new_matches) > 6:
             lines.append(f"  <i>... ve {len(new_matches) - 6} yeni PDF-doğrulanmış ilan daha.</i>")
@@ -656,12 +660,13 @@ def format_telegram_digest_html(
         for item in review_needed[:5]:
             inst = html.escape(item["institution"][:90])
             ttl = html.escape(item["title"][:110])
-            end_txt = html.escape(item["end_date_str"]) if item.get("end_date_str") else "Kılavuza bakınız"
+            raw_end = str(item.get("end_date_str") or "").strip()
+            end_seg = f" | ⏳ Son: {html.escape(raw_end)}" if (raw_end and "kılavuz" not in raw_end.lower()) else " | 📅 Kılavuzda"
             s_url = item.get("site_url") or build_site_job_url(item["job_id"], item.get("detail_url") or "", utm_medium="digest")
             pdf_sec = f' · <a href="{html.escape(item["source_url"])}">Resmi PDF</a>' if item.get("source_url") else ""
             link_txt = f' | <a href="{html.escape(s_url)}">İlanı Sitede İncele</a>{pdf_sec}'
             lines.append(f"• <b>{inst}</b> — {ttl}")
-            lines.append(f"  📍 {html.escape(item['city'])} | ⏳ Son: {end_txt}{link_txt}")
+            lines.append(f"  📍 {html.escape(item['city'])}{end_seg}{link_txt}")
         if len(review_needed) > 5:
             lines.append(f"  <i>... ve incelenmesi gereken {len(review_needed) - 5} ilan daha (/incele yazın).</i>")
         lines.append("")

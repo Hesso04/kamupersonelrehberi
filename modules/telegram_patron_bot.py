@@ -322,7 +322,9 @@ def _format_deadline_countdown(job: Dict[str, Any], today_tsi: date) -> Tuple[Op
             return days_left, f"⏳ {days_left} gün kaldı! ({clean_end})"
         return days_left, f"⏳ {days_left} gün kaldı!"
 
-    return None, f"🗓 Son Başvuru: {clean_end or 'Resmi Kılavuzda'}"
+    if not clean_end or "kılavuz" in tr_lower(clean_end):
+        return None, "🗓 Başvuru Takvimi: Resmi Kılavuzda"
+    return None, f"🗓 Son Başvuru: {clean_end}"
 
 
 def _format_kpss_badge(job: Dict[str, Any]) -> str:
