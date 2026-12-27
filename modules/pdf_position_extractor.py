@@ -48,7 +48,7 @@ from core.models import JobAnnouncement
 from modules.career_engine import map_text_to_osym_codes, normalize_tr
 from modules.career_knowledge_base import BILISIM_375_DEPT_CODES, OSYM_CODES
 
-CACHE_VERSION = "4.0"
+CACHE_VERSION = "4.1"
 CACHE_PATH = ROOT_DIR / "data" / "pdf_positions_cache.json"
 DATA_DOCS_DIR = ROOT_DIR / "data" / "documents"
 WEBSITE_DOCS_DIR = ROOT_DIR / "website" / "documents"
@@ -332,6 +332,9 @@ def _fetch_kariyer_kapisi_text(url: str) -> str:
             f"Başlık: {d1.get('ilanBaslik') or ''}",
             f"İlan Türü: {d1.get('ilanTuru') or ''}",
             f"Toplam Kontenjan: {d1.get('kontenjan') or ''}",
+            f"Başvuru Başlangıç: {d1.get('basvuruBaslangicTarihi') or d1.get('ilanBaslangicTarihi') or ''}",
+            f"Başvuru Bitiş: {d1.get('basvuruBitisTarihi') or d1.get('ilanBitisTarihi') or ''}",
+            f"Sınav Tarihi: {d1.get('sinavTarihi') or ''}",
         ]
         parts.append("\n".join(h for h in header_bits if not h.endswith(": ")))
         metin = _clean_bbcode_and_html(d1.get("ilanMetni") or "")
@@ -579,11 +582,18 @@ KESİN KURALLAR:
     - Lisans: 4133 Psikoloji/PDR, 4155 Mütercim-Tercümanlık, 4177 Sosyal Hizmet, 4273 Halkla İlişkiler ve Reklamcılık, 4419 Hukuk, 4421 İktisat, 4429 ÇEKO, 4431 İşletme, 4453 Maliye, 4459 Kamu Yönetimi / Siyaset Bilimi, 4463 Uluslararası İlişkiler, 4469 Yerel Yönetimler, 4502 YBS, 4503 Mimarlık, 4507 Harita Müh, 4531 Bilgisayar/Yazılım Müh, 4575 Çevre Müh, 4581 Gıda Müh, 4605 Hemşirelik, 4611 Elektrik-Elektronik Müh, 4617 Veteriner, 4639 Makine Müh, 4661 İnşaat Müh, 4669 Orman Müh, 4677 Ziraat Müh, 4689 Endüstri Müh
     - Sertifika/Belge: 6225 Bilgisayar Sertifikası, 6519 B Ehliyet, 6551 C/CE Ehliyet, 6552 D/DE Ehliyet, 6555 SRC, 6556 Psikoteknik, 6506 Klavye/Daktilo, 6514 G Sınıfı İş Makinesi, 6217 Silahsız ÖGG, 6218 Silahlı ÖGG, 6229 Hijyen/Aşçılık, 6341 MYK, 6325 İlk Yardım/Cankurtaran
 
+14. BAŞVURU TARİHİ KURALI: application_start_date ve application_end_date (YYYY-MM-DD) alanlarına YALNIZCA "Başvuru Yeri, Tarihi, Şekli ve Süresi" bölümündeki veya "Başvuru Tarihleri:" satırındaki gerçek başvuru tarihlerini yaz. Kanun tarihi (örn. 13/10/1983), doğum tarihi, eski Resmî Gazete sayısı veya sınav tarihini ASLA başvuru tarihi olarak yazma! Sınav/mülakat tarihini exam_date alanına yaz; belgede başvuru tarihi yoksa null bırak.
+
 İSTENEN JSON ŞEMASI:
 {
   "pdf_verified": true,
   "is_academic_doc": false,
   "is_non_recruitment_doc": false,
+  "application_start_date": "2027-02-15",
+  "application_end_date": "2027-02-17",
+  "application_date_quote": "Başvurular 15/02/2027 - 17/02/2027 tarihleri arasında...",
+  "application_method": "E-Posta veya Şahsen / Posta",
+  "exam_date": "2027-02-26",
   "summary_tr": "Kısa, rakamlı ve net 1-2 cümlelik Türkçe özet",
   "positions": [
     {
@@ -996,6 +1006,13 @@ def normalize_llm_result(raw_json: Dict[str, Any]) -> Dict[str, Any]:
         "is_non_recruitment_doc": is_non_rec,
         "summary_tr": summary_tr,
         "positions": positions,
+        "llm_dates": {
+            "application_start_date": str(raw_json.get("application_start_date") or "").strip(),
+            "application_end_date": str(raw_json.get("application_end_date") or "").strip(),
+            "application_date_quote": str(raw_json.get("application_date_quote") or "").strip()[:240],
+            "application_method": str(raw_json.get("application_method") or "").strip()[:80],
+            "exam_date": str(raw_json.get("exam_date") or "").strip(),
+        },
     }
 
 
@@ -1128,8 +1145,57 @@ def _process_single_job(
         pdf_path=job["pdf_path"],
     )
 
+    # 0. Deterministik tarih/belge bayrak çıkarımı (her belgede sıfır halüsinasyon!)
+    from modules.official_doc_verifier import (
+        detect_document_flags,
+        extract_application_dates,
+        extract_pdf_text_and_meta,
+        parse_iso_date,
+        reconcile_verified_dates,
+    )
+    pub_d = None
+    for u_cand in (job.get("source_url") or "", job.get("official_doc_url") or ""):
+        m_rg = re.search(r"/(20\d{2})(\d{2})(\d{2})-\d+", u_cand)
+        if m_rg:
+            pub_d = parse_iso_date(f"{m_rg.group(1)}-{m_rg.group(2)}-{m_rg.group(3)}")
+            if pub_d:
+                break
+
+    is_scanned_pdf = False
+    if local_pdf_rel:
+        try:
+            p_abs = ROOT_DIR / local_pdf_rel if not Path(local_pdf_rel).is_absolute() else Path(local_pdf_rel)
+            if p_abs.exists():
+                p_meta = extract_pdf_text_and_meta(p_abs.read_bytes())
+                is_scanned_pdf = bool(p_meta.get("is_scanned_pdf"))
+        except Exception:
+            pass
+
+    det_dates = extract_application_dates(doc_text, publish_date=pub_d, title=job.get("title") or "") if len(doc_text.strip()) >= 120 and src_type != "db_raw_content" else extract_application_dates("", title=job.get("title") or "")
+    doc_flags = detect_document_flags(doc_text, title=job.get("title") or "") if src_type != "db_raw_content" else {"is_cancellation_or_correction": False, "is_non_recruitment": False, "is_academic_doc": False}
+
     # Uzak portal boş/timeout dönerse veritabanındaki raw_content metnini yedek olarak dene
+    # (Ancak asla taranmış veya kısa DB metnini pdf_verified=True gibi göstermeyiz!)
     if len(doc_text.strip()) < 120:
+        if is_scanned_pdf:
+            entry = {
+                "version": CACHE_VERSION,
+                "job_id": jid,
+                "text_sha256": "",
+                "source_type": "scanned_pdf",
+                "is_scanned_pdf": True,
+                "pdf_local_path": local_pdf_rel,
+                "extracted_at": datetime.now(timezone.utc).isoformat(),
+                "pdf_verified": False,
+                "is_academic_doc": False,
+                "is_non_recruitment_doc": False,
+                "summary_tr": "",
+                "positions": [],
+                "date_verified": False,
+                "date_source": "scanned_pdf_pending_vl",
+                "fetch_note": fetch_note,
+            }
+            return jid, f"SCANNED_PDF({fetch_note})", entry
         raw_db = _clean_bbcode_and_html(job.get("raw_content") or "")
         if len(raw_db) >= 120:
             doc_text = raw_db
@@ -1140,7 +1206,7 @@ def _process_single_job(
         # Mevcut doğrulanmış kaydı geçici ağ/portal hatası yüzünden ASLA ezme
         if (
             isinstance(existing, dict)
-            and existing.get("version") == CACHE_VERSION
+            and existing.get("version") in ("4.0", CACHE_VERSION)
             and existing.get("pdf_verified") is True
         ):
             return jid, f"CACHE_KEEP({fetch_note})", existing
@@ -1150,6 +1216,7 @@ def _process_single_job(
             "job_id": jid,
             "text_sha256": "",
             "source_type": src_type,
+            "is_scanned_pdf": is_scanned_pdf,
             "pdf_local_path": local_pdf_rel,
             "extracted_at": datetime.now(timezone.utc).isoformat(),
             "pdf_verified": False,
@@ -1157,6 +1224,7 @@ def _process_single_job(
             "is_non_recruitment_doc": False,
             "summary_tr": "",
             "positions": [],
+            **det_dates,
             "fetch_note": fetch_note,
         }
         return jid, f"SKIP({fetch_note})", entry
@@ -1168,8 +1236,8 @@ def _process_single_job(
         and existing.get("version") == CACHE_VERSION
         and existing.get("text_sha256") == text_sha
         and existing.get("pdf_verified") is True
+        and existing.get("date_verified") is not None
     ):
-        # Yerel PDF yolu yeni indiyse güncelle
         if local_pdf_rel and not existing.get("pdf_local_path"):
             existing["pdf_local_path"] = local_pdf_rel
         return jid, "CACHE_HIT", existing
@@ -1185,15 +1253,25 @@ def _process_single_job(
         return jid, f"LLM_FAIL({fetch_note})", None
 
     norm = normalize_llm_result(raw_llm)
+    llm_dates = norm.pop("llm_dates", None)
+    reconciled_dates = reconcile_verified_dates(det_dates, llm_dates, doc_text)
+    if doc_flags.get("is_cancellation_or_correction"):
+        norm["is_non_recruitment_doc"] = True
+    if src_type == "db_raw_content" and len(doc_text.strip()) < 350:
+        norm["pdf_verified"] = False
+
     entry = {
         "version": CACHE_VERSION,
         "job_id": jid,
         "text_sha256": text_sha,
         "source_type": src_type,
+        "is_scanned_pdf": is_scanned_pdf,
         "pdf_local_path": local_pdf_rel,
         "extracted_at": datetime.now(timezone.utc).isoformat(),
         "fetch_note": fetch_note,
         "model": model,
+        "is_cancellation_or_correction": bool(doc_flags.get("is_cancellation_or_correction")),
+        **reconciled_dates,
         **norm,
     }
     tag = "VERIFIED" if norm["pdf_verified"] else "UNVERIFIED"
@@ -1201,6 +1279,8 @@ def _process_single_job(
         tag += "_ACADEMIC"
     elif norm["is_non_recruitment_doc"]:
         tag += "_NONREC"
+    if reconciled_dates.get("date_verified"):
+        tag += f"_DATE({reconciled_dates.get('application_end_date')})"
     return jid, f"{tag}(rows={len(norm['positions'])}, {src_type})", entry
 
 
@@ -1260,7 +1340,7 @@ def extract_for_open_non_academic_jobs(
                         stats["academic_detected"] += 1
                     if entry.get("is_non_recruitment_doc"):
                         stats["non_recruitment_detected"] += 1
-                elif status.startswith("SKIP"):
+                elif status.startswith("SKIP") or status.startswith("SCANNED_PDF"):
                     stats["skipped_no_doc"] += 1
             else:
                 stats["llm_failed"] += 1
@@ -1270,6 +1350,11 @@ def extract_for_open_non_academic_jobs(
                 save_pdf_positions_cache(cache)
 
     save_pdf_positions_cache(cache)
+    try:
+        from modules.official_doc_verifier import sync_verified_facts_to_db
+        sync_verified_facts_to_db(cache)
+    except Exception as sync_err:
+        print(f"⚠️ Doğrulanmış DB senkronizasyon uyarısı: {sync_err}")
     elapsed = round(time.perf_counter() - t0, 1)
     stats["elapsed_sec"] = elapsed
     print(

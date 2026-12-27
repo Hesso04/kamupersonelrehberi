@@ -19,11 +19,15 @@ INSTITUTION_SUFFIXES = (
     "BELEDİYESİ",
     "ÜNİVERSİTESİ REKTÖRLÜĞÜ",
     "ÜNİVERSİTESİ",
+    "İL ÖZEL İDARESİ",
+    "ÖZEL İDARESİ",
     "GENEL MÜDÜRLÜĞÜ",
     "BAKANLIĞI",
     "KOMUTANLIĞI",
     "BAŞKANLIĞI",
     "KALKINMA AJANSI",
+    "ENSTİTÜSÜ",
+    "İDARESİ",
     "KURUMU",
     "MÜDÜRLÜĞÜ",
 )
@@ -133,6 +137,7 @@ class ScrapedJob:
     application_start_date: Optional[datetime] = None
     application_end_date: Optional[datetime] = None
     is_verified: bool = False
+    dates_verified: bool = False
 
 
 class BaseScraper(ABC):

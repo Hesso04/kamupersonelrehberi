@@ -114,9 +114,10 @@ class IskurKamuScraper(BaseScraper):
                         official_doc_url=full_doc_url,
                         raw_content=raw_content,
                         publish_date=now_dt,
-                        application_start_date=now_dt,
-                        application_end_date=deadline_dt if deadline_dt else (now_dt + timedelta(days=15)),
-                        is_verified=True
+                        application_start_date=None,
+                        application_end_date=deadline_dt,
+                        is_verified=True,
+                        dates_verified=bool(deadline_dt),
                     )
                     jobs.append(job)
 

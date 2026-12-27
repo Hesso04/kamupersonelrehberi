@@ -1190,7 +1190,8 @@ def select_best_template_and_payload(item: Dict[str, Any], item_type: str = "job
         line2 = f"{quota_num_fmt} PERSONEL ALIMI"
     else:
         line2 = _word_safe_trunc(tr_upper(clean_pos_headline), 26) or "PERSONEL ALIMI"
-    line3 = start_state["line3_upcoming"] if is_upcoming else "BAŞVURULARI BAŞLADI"
+    has_verified_date = bool(item.get("date_verified") or str(item.get("application_end_date") or "").strip())
+    line3 = start_state["line3_upcoming"] if is_upcoming else ("BAŞVURULARI BAŞLADI" if has_verified_date else "RESMİ DUYURU YAYIMLANDI")
 
     if SHOW_QUOTA_IN_SOCIAL_CARDS:
         quota_str = str(item.get("quota_display") or "").strip() or (f"{quota_num_fmt} Personel" if quota > 0 else _category_fallback_headline(cat))

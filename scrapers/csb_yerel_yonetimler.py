@@ -109,8 +109,10 @@ class CSBYerelYonetimlerScraper(BaseScraper):
                         official_doc_url=full_url,
                         raw_content=raw_content,
                         publish_date=datetime.utcnow(),
-                        application_end_date=datetime.utcnow() + timedelta(days=15),
-                        is_verified=True
+                        application_start_date=None,
+                        application_end_date=None,
+                        is_verified=True,
+                        dates_verified=False,
                     )
                     jobs.append(job)
 

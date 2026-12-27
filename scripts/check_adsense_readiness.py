@@ -418,8 +418,31 @@ def run_checks() -> int:
         if not w_f.exists() or not d_f.exists() or w_f.read_bytes() != d_f.read_bytes():
             errors.append(f"website/ <-> docs/ eşitsizliği: {check_rel}")
 
+    # 6c. Veri Tutarlılığı & Sıfır Çelişki Denetimi (docs/data/jobs.json)
+    contradictions: List[str] = []
+    date_verified_cnt = 0
+    for j in jobs_json.get("jobs", []):
+        jid = j.get("id")
+        sd = str(j.get("application_start_date") or "")[:10]
+        ed = str(j.get("application_end_date") or "")[:10]
+        if j.get("date_verified"):
+            date_verified_cnt += 1
+            if not ed:
+                contradictions.append(f"ID={jid}: date_verified=True ama application_end_date boş")
+        if sd and ed and ed < sd:
+            contradictions.append(f"ID={jid}: bitiş ({ed}) < başlangıç ({sd})")
+        if j.get("is_upcoming") and j.get("status") == "BAŞVURUYA AÇIK":
+            contradictions.append(f"ID={jid}: is_upcoming=True ama status=BAŞVURUYA AÇIK")
+        rv = j.get("req_v2") or {}
+        if j.get("pdf_verified") and (rv.get("positions") or []) and (rv.get("education_allowed") or []):
+            if "Belirtilmiştir" in str(j.get("education_level") or ""):
+                contradictions.append(f"ID={jid}: pdf_verified=True ve education_allowed var ama education_level placeholder")
+    if contradictions:
+        errors.append(f"Veri tutarsızlığı/çelişkisi tespit edildi ({len(contradictions)}): {contradictions[:8]}")
+
     print(f"[6] Hijyen & Bütünlük: kırık link={len(broken_links)}, ikonsuz TG={len(empty_tg_btns)}, HTML dosyası={len(all_html_files)}")
     print(f"[6b] Besleme & GEO: RSS={rss_items} öğe, NewsSitemap={news_sm_count} haber, llms.txt={llms_len} kar, directApply:true={len(direct_apply_true_pages)}")
+    print(f"[6c] Veri Tutarlılığı: doğrulanmış tarih={date_verified_cnt}/{len(jobs_json.get('jobs', []))}, çelişki={len(contradictions)}")
     if warnings:
         print("\nUYARILAR:")
         for w in warnings:

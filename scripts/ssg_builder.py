@@ -2040,6 +2040,8 @@ def build_top_job_pages(
                 <div class="job-meta-box"><div class="job-meta-label">Başvuru Tarihleri</div><div class="job-meta-val">{esc(dates)}</div></div>
                 <div class="job-meta-box"><div class="job-meta-label">KPSS Şartı</div><div class="job-meta-val">{esc(kpss)}</div></div>
                 <div class="job-meta-box"><div class="job-meta-label">Statü &amp; Şehir</div><div class="job-meta-val">{esc(regime_label)} • {esc(city)}</div></div>
+                {f'<div class="job-meta-box"><div class="job-meta-label">Başvuru Şekli</div><div class="job-meta-val">{esc(job.get("application_method"))}</div></div>' if job.get("application_method") else ''}
+                {f'<div class="job-meta-box"><div class="job-meta-label">Sınav / Kura Tarihi</div><div class="job-meta-val">{esc(job.get("exam_date_str"))}</div></div>' if job.get("exam_date_str") else ''}
               </div>
 
               <h2>İlan Özeti ve Resmi Kılavuz Analizi</h2>
@@ -2053,7 +2055,7 @@ def build_top_job_pages(
 
               <div class="callout-box">
                 <div class="callout-box-title">Adaylar İçin Kritik Editör Notu</div>
-                <p><strong>{esc(inst)}</strong> alımında son başvuru penceresi (<strong>{esc(dates)}</strong>) kapanmadan önce resmi PDF kılavuzundaki özel nitelik kodlarını, belge formatlarını ve olası değişiklik duyurularını kontrol ediniz. Evrak hazırlığı için <a href="/rehber/e-devlet-kamu-ilan-basvuru-belgeleri-kontrol-listesi/">e-Devlet Başvuru Belgeleri Kontrol Listesi</a>’ne ve atama sonrası süreç için <a href="/rehber/guvenlik-sorusturmasi-ve-arsiv-arastirmasi-rehberi/">Güvenlik Soruşturması Rehberi</a>’ne göz atabilirsiniz.</p>
+                <p><strong>{esc(inst)}</strong> alımında başvuru penceresi (<strong>{esc(dates)}</strong>) kapanmadan önce resmi PDF kılavuzundaki özel nitelik kodlarını, belge formatlarını ve olası değişiklik duyurularını kontrol ediniz.{f' Resmi kılavuz doğrulama kaynağı: <strong>{esc({"pdf_explicit_range": "Resmi PDF İlan Kılavuzu", "pdf_explicit_deadline": "Resmi PDF İlan Kılavuzu", "pdf_relative_duration": "Resmi PDF İlan Kılavuzu", "sbb_portal_listing": "SBB Kamu İlan Portalı", "iskur_table": "İŞKUR Kamu İlan Tablosu", "llm_grounded": "Resmi Belge Metin Doğrulaması"}.get(str(job.get("date_source") or ""), "Resmi İlan Belgesi"))}</strong>.' if job.get("date_verified") else ''} Evrak hazırlığı için <a href="/rehber/e-devlet-kamu-ilan-basvuru-belgeleri-kontrol-listesi/">e-Devlet Başvuru Belgeleri Kontrol Listesi</a>’ne ve atama sonrası süreç için <a href="/rehber/guvenlik-sorusturmasi-ve-arsiv-arastirmasi-rehberi/">Güvenlik Soruşturması Rehberi</a>’ne göz atabilirsiniz.</p>
               </div>
 
               <div class="editorial-actions">
@@ -2342,8 +2344,11 @@ def _render_ssg_visual_card(job: Dict[str, Any], job_slug_map: Dict[int, str], c
     smart_title, _, quota_disp = _smart_job_title_and_pos(job)
     if is_upcoming:
         deadline = f"Başl: {job.get('start_date_str') or 'Yakında'}"
+    elif job.get("application_end_date"):
+        end_label = str(job.get("end_date_str") or job.get("application_end_date"))[:18]
+        deadline = f"Son: {end_label}"
     else:
-        deadline = f"Son: {str(job.get('end_date_str') or job.get('date_interval') or 'Aktif İlan')[:18]}"
+        deadline = "Resmi Kılavuzda"
     city = job.get("city") or "Türkiye Geneli"
     kpss = job.get("kpss_requirement") or "Kılavuzda"
     is_kpss_free = _match_portal_cat(job, "kpss-siz")

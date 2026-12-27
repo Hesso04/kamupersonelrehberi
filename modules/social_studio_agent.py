@@ -615,7 +615,8 @@ def prepare_next_post(source_type: str = "auto", source_id: str = "", force: boo
                 except Exception:
                     pass
             fresh_b = 4000 if age_d <= 3 else (2500 if age_d <= 7 else (1000 if age_d <= 14 else 0))
-            return (fresh_b + min(quota, 1500) + (300 if j.get("inferred_is_kpss_free") else 0), int(j.get("id") or 0))
+            ver_b = 800 if j.get("date_verified") else 0
+            return (fresh_b + ver_b + min(quota, 1500) + (300 if j.get("inferred_is_kpss_free") else 0), int(j.get("id") or 0))
 
         ranked_jobs = sorted(open_jobs, key=_auto_job_rank, reverse=True)
         if source_type in ("auto", "job"):

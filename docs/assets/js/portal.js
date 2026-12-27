@@ -195,9 +195,11 @@
   function renderVisualCard(job) {
     var photo = pickCategoryPhoto(job);
     var isUpcoming = Boolean(job.is_upcoming || job.status === "YAKINDA BAŞLIYOR");
+    var startShort = formatIsoShortTr(job.application_start_date) || job.start_date_str || "";
+    var endShort = formatIsoShortTr(job.application_end_date) || "";
     var deadline = isUpcoming
-      ? ("Başl: " + (formatIsoShortTr(job.application_start_date) || job.start_date_str || "Yakında"))
-      : ("Son: " + String(job.end_date_str || job.date_interval || "Aktif İlan").slice(0, 18));
+      ? ("🕒 " + (startShort && endShort ? (startShort + " - " + endShort) : ("Başl: " + (startShort || "Yakında"))))
+      : (job.application_end_date ? ("Son: " + String(job.end_date_str || job.date_interval).slice(0, 18)) : "Resmi Kılavuzda");
     var quota = job.quota_display || ((job.total_positions || 1) + " Kadro");
     var kpss = job.kpss_requirement || "Kılavuzda";
     var city = job.city || "Türkiye Geneli";
@@ -545,6 +547,8 @@
         '<div class="modal-meta-card"><div class="modal-meta-lbl">Başvuru Tarihleri</div><div class="modal-meta-val">' + esc(job.date_interval || job.end_date_str || "Kılavuzda") + '</div></div>' +
         '<div class="modal-meta-card"><div class="modal-meta-lbl">KPSS Şartı</div><div class="modal-meta-val">' + esc(job.kpss_requirement || "Kılavuzda") + '</div></div>' +
         '<div class="modal-meta-card"><div class="modal-meta-lbl">Şehir / Öğrenim</div><div class="modal-meta-val">' + esc(job.city || "Türkiye Geneli") + ' • ' + esc(job.education_level || "Kılavuzda") + '</div></div>' +
+        (job.application_method ? '<div class="modal-meta-card"><div class="modal-meta-lbl">Başvuru Şekli</div><div class="modal-meta-val">' + esc(job.application_method) + '</div></div>' : '') +
+        (job.exam_date_str ? '<div class="modal-meta-card"><div class="modal-meta-lbl">Sınav Tarihi</div><div class="modal-meta-val">' + esc(job.exam_date_str) + '</div></div>' : '') +
       '</div>' +
       '<p style="font-size:0.9rem;color:var(--text-secondary);line-height:1.65;">Bu ilan <strong>' + esc(job.source_name || "Resmi Kaynak") + '</strong> üzerinden teyit edilmiştir. Özel başvuru şartları, nitelik kodları ve istenen belgeler için aşağıdaki resmi kılavuz bağlantısını açınız.</p>' +
       '<div class="share-btn-row">' +

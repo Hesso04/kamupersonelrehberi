@@ -94,9 +94,10 @@ class BakanlikPersonelScraper(BaseScraper):
                         total_positions=quota_info["quota"],
                         raw_content=raw_content,
                         publish_date=now,
-                        application_start_date=now,
-                        application_end_date=now + timedelta(days=15),
+                        application_start_date=None,
+                        application_end_date=None,
                         is_verified=True,
+                        dates_verified=False,
                     ))
                     portal_count += 1
                     if portal_count >= 5:
@@ -156,9 +157,10 @@ class OsymMerkeziAtamaScraper(BaseScraper):
                     total_positions=quota_info["quota"],
                     raw_content=raw_content,
                     publish_date=now,
-                    application_start_date=now,
-                    application_end_date=now + timedelta(days=12),
+                    application_start_date=None,
+                    application_end_date=None,
                     is_verified=True,
+                    dates_verified=False,
                 ))
                 if len(jobs) >= 8:
                     break

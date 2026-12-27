@@ -1,6 +1,6 @@
 {
   "1567": {
-    "version": "4.0",
+    "version": "4.1",
     "job_id": 1567,
     "text_sha256": "ef395abe4f040e829956b3aa77e09c60784d12f671df52db8ef50858131de8c9",
     "source_type": "sbb_pdf",
@@ -42,7 +42,17 @@
           "Atama esas puanı: Sınav puanı ile KPSS puanının aritmetik ortalaması"
         ]
       }
-    ]
+    ],
+    "is_scanned_pdf": false,
+    "date_verified": true,
+    "application_start_date": "2026-12-21",
+    "application_end_date": "2026-12-23",
+    "exam_date": "2027-01-07",
+    "application_date_quote": "katılabilmek için; a) Yukarıda sayılan başvuru belgelerini 21/12/2026-23/12/2026 tarihleri arasında mesai saatleri içerisinde (mesai günlerinde saat 10:00-16:00",
+    "date_source": "pdf_explicit_range",
+    "date_confidence": "high",
+    "application_method": "Şahsen Başvuru",
+    "is_cancellation_or_correction": false
   },
   "1874": {
     "version": "4.0",
@@ -75,7 +85,7 @@
     "positions": []
   },
   "1870": {
-    "version": "4.0",
+    "version": "4.1",
     "job_id": 1870,
     "text_sha256": "db0a0e339ed083c66a34cbd5b108a54c5634902c063c45298424e794e58aabc6",
     "source_type": "resmi_gazete_pdf",
@@ -124,7 +134,17 @@
           "Atama puanı: Sınav puanı ile KPSS puanının aritmetik ortalaması"
         ]
       }
-    ]
+    ],
+    "is_scanned_pdf": false,
+    "date_verified": true,
+    "application_start_date": "2027-01-06",
+    "application_end_date": "2027-01-08",
+    "exam_date": "2027-01-15",
+    "application_date_quote": ": Adaylar, sözlü ve uygulamalı sınava katılabilmek için; a) 06/01/2027 – 08/01/2027 tarihleri arasında, mesai günlerinde saat 08:30/17:30 arasında, yukarıda sayıla",
+    "date_source": "pdf_explicit_range",
+    "date_confidence": "high",
+    "application_method": "Sadece Şahsen",
+    "is_cancellation_or_correction": false
   },
   "1871": {
     "version": "4.0",
@@ -238,7 +258,7 @@
     "positions": []
   },
   "1869": {
-    "version": "4.0",
+    "version": "4.1",
     "job_id": 1869,
     "text_sha256": "97bfc8faa1ebfd694bf9152510e389aef46d9f8b5f996afdd4822e5612ea4517",
     "source_type": "resmi_gazete_pdf",
@@ -345,7 +365,17 @@
           "Kariyer Kapısı üzerinden elektronik başvuru"
         ]
       }
-    ]
+    ],
+    "is_scanned_pdf": false,
+    "date_verified": true,
+    "application_start_date": "2026-12-25",
+    "application_end_date": "2027-01-11",
+    "exam_date": null,
+    "application_date_quote": "Başvuru Tarihleri: 25.12.2026-11.01.2027 Başvuru Yeri: Adaylar, ilana Kariyer Kapısı (https://kariyerkapisi.gov.tr) adre",
+    "date_source": "pdf_explicit_range",
+    "date_confidence": "high",
+    "application_method": "Kariyer Kapısı (e-Devlet)",
+    "is_cancellation_or_correction": false
   },
   "1865": {
     "version": "4.0",
@@ -2347,7 +2377,7 @@
     ]
   },
   "1873": {
-    "version": "4.0",
+    "version": "4.1",
     "job_id": 1873,
     "text_sha256": "1c8f26482d7ad46364b34d35bc9c82d31b8536d14e25fbf96280c9b3061568b5",
     "source_type": "local_pdf",
@@ -2616,7 +2646,17 @@
           "Yazılı sınav yapılacaktır"
         ]
       }
-    ]
+    ],
+    "is_scanned_pdf": false,
+    "date_verified": true,
+    "application_start_date": "2026-12-06",
+    "application_end_date": "2026-12-20",
+    "exam_date": "2026-12-24",
+    "application_date_quote": "INAV TAKVİMİ Duyuru Başlangıç Tarihi : 06.12.2026 Son Başvuru Tarihi : 20.12.2026 Aday Başvuruları: İstanbul Beykent Üniversitesi Beylikdüzü Yerleşkesi",
+    "date_source": "pdf_explicit_deadline",
+    "date_confidence": "high",
+    "application_method": "E-Posta veya Şahsen / Posta",
+    "is_cancellation_or_correction": false
   },
   "1809": {
     "version": "4.0",
@@ -3678,7 +3718,7 @@
     ]
   },
   "1658": {
-    "version": "4.0",
+    "version": "4.1",
     "job_id": 1658,
     "text_sha256": "8d2b541ee276468a158899d16412c09b59825ea110679f549c8c7664036ed37b",
     "source_type": "local_pdf",
@@ -3894,7 +3934,17 @@
           "Sözlü sınav başarısı için ortalama en az 70 puan gerekli"
         ]
       }
-    ]
+    ],
+    "is_scanned_pdf": false,
+    "date_verified": true,
+    "application_start_date": "2026-12-09",
+    "application_end_date": "2026-12-23",
+    "exam_date": null,
+    "application_date_quote": "lar da sözlü sınava katılmaya Başvurular elektronik ortamda 09.12.2026-23.12.2026 tarihleri arasında, e-Devlet üzerinden Kültür ve Turizm Bakanlığı veya Kariyer",
+    "date_source": "pdf_explicit_range",
+    "date_confidence": "high",
+    "application_method": "Kariyer Kapısı (e-Devlet)",
+    "is_cancellation_or_correction": false
   },
   "1657": {
     "version": "4.0",
@@ -4108,7 +4158,7 @@
     ]
   },
   "1654": {
-    "version": "4.0",
+    "version": "4.1",
     "job_id": 1654,
     "text_sha256": "784d679719d15d20ba1e50d1e690c052f37966e74f695e72f5ed157004b8a23d",
     "source_type": "local_pdf",
@@ -4148,7 +4198,17 @@
           "Sözlü sınav yapılacaktır"
         ]
       }
-    ]
+    ],
+    "is_scanned_pdf": false,
+    "date_verified": true,
+    "application_start_date": "2026-11-27",
+    "application_end_date": "2026-12-27",
+    "exam_date": null,
+    "application_date_quote": "U TARİHİ, YERİ VE ŞEKLİ Adaylar, ilanın Resmî Gazete’de yayımlandığı tarihten itibaren 30 gün içerisinde e-Devlet Kapısı üzerinden “Türkiye Su Enstitüsü –",
+    "date_source": "pdf_relative_duration",
+    "date_confidence": "medium",
+    "application_method": "Kariyer Kapısı (e-Devlet)",
+    "is_cancellation_or_correction": false
   },
   "1655": {
     "version": "4.0",
@@ -4205,7 +4265,7 @@
     ]
   },
   "1656": {
-    "version": "4.0",
+    "version": "4.1",
     "job_id": 1656,
     "text_sha256": "333e5e7f0008de90874c2b2779a13de3f469c87f17f7f4a41b02e847e743512a",
     "source_type": "local_pdf",
@@ -4346,7 +4406,17 @@
           "Genel kültür/genel yetenek, alan bilgisi ve yabancı dil ağırlıklı ortalaması en az 70"
         ]
       }
-    ]
+    ],
+    "is_scanned_pdf": false,
+    "date_verified": true,
+    "application_start_date": "2026-12-07",
+    "application_end_date": "2026-12-21",
+    "exam_date": "2027-01-23",
+    "application_date_quote": "av Konuları: SINAVA BAŞVURU Sınava katılmak isteyen adaylar 07.12.2026 - 21.12.2026 tarihleri arasında e-Devlet - Rekabet Kurumu - Kariyer Kapısı Kamu İşe Alım vey",
+    "date_source": "pdf_explicit_range",
+    "date_confidence": "high",
+    "application_method": "Kariyer Kapısı (e-Devlet)",
+    "is_cancellation_or_correction": false
   },
   "1652": {
     "version": "4.0",
@@ -4813,7 +4883,7 @@
     ]
   },
   "1560": {
-    "version": "4.0",
+    "version": "4.1",
     "job_id": 1560,
     "text_sha256": "5037e9ad4647f1a380e2adf8c1f593db572a9357bef662e8f17cd9dcb493459a",
     "source_type": "db_raw_content",
@@ -4847,10 +4917,20 @@
           "Resmi Portal: https://kamuilan.sbb.gov.tr/"
         ]
       }
-    ]
+    ],
+    "is_scanned_pdf": true,
+    "date_verified": false,
+    "application_start_date": "",
+    "application_end_date": "",
+    "exam_date": null,
+    "application_date_quote": "",
+    "date_source": "scanned_pdf_pending_vl",
+    "date_confidence": "low",
+    "application_method": "",
+    "is_cancellation_or_correction": false
   },
   "1563": {
-    "version": "4.0",
+    "version": "4.1",
     "job_id": 1563,
     "text_sha256": "6565a51036f1163f37c9aed96cd55dcfcd37fa1eeae36a02bf7c85aa25097241",
     "source_type": "sbb_pdf",
@@ -4895,7 +4975,17 @@
           "Atamaya esas başvuru puanı; belediye tarafından yapılan sözlü puanı ile KPSS puanın aritmetik ortalaması alınmak suretiyle belirlenecektir"
         ]
       }
-    ]
+    ],
+    "is_scanned_pdf": false,
+    "date_verified": true,
+    "application_start_date": "2026-12-21",
+    "application_end_date": "2026-12-25",
+    "exam_date": null,
+    "application_date_quote": "sınava katılabilmek için; a) Elektronik ortamda başvurular, 21/12/2026 - 25/12/2026 tarihleri arasında istenilen belgeler eklenmek suretiyle Belediyemizin insankay",
+    "date_source": "pdf_explicit_range",
+    "date_confidence": "high",
+    "application_method": "E-Posta veya Şahsen / Posta",
+    "is_cancellation_or_correction": false
   },
   "1566": {
     "version": "4.0",
@@ -4945,7 +5035,7 @@
     ]
   },
   "1527": {
-    "version": "4.0",
+    "version": "4.1",
     "job_id": 1527,
     "text_sha256": "81e9106d5bcc441c67ea632817faaf602047387065ecfe2f718e95e2fcf6d344",
     "source_type": "sbb_pdf",
@@ -4989,7 +5079,17 @@
           "Yazılı sınav ve KPSS puanının aritmetik ortalaması ile atama yapılacaktır"
         ]
       }
-    ]
+    ],
+    "is_scanned_pdf": false,
+    "date_verified": true,
+    "application_start_date": "2026-12-14",
+    "application_end_date": "2026-12-25",
+    "exam_date": "2027-01-15",
+    "application_date_quote": "sınava katılabilmek için; a) Elektronik ortamda başvurular, 14/12/2026-25/12/2026 tarihleri arasında istenilen belgeler eklenmek suretiyle Belediyemizin mudurnu@",
+    "date_source": "pdf_explicit_range",
+    "date_confidence": "high",
+    "application_method": "E-Posta veya Şahsen / Posta",
+    "is_cancellation_or_correction": false
   },
   "1515": {
     "version": "4.0",
@@ -5472,7 +5572,7 @@
     ]
   },
   "1412": {
-    "version": "4.0",
+    "version": "4.1",
     "job_id": 1412,
     "text_sha256": "3b42488ed8bb246dffe6035afffa2caf6a3bde545aa123e2ca080b43dc4a50b8",
     "source_type": "local_pdf",
@@ -5484,7 +5584,17 @@
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
     "summary_tr": "Belge metni sadece ilan başlığı ve sayfa numarası içerir; pozisyon, adet, şart veya kadro tablosu bulunmamaktadır.",
-    "positions": []
+    "positions": [],
+    "is_scanned_pdf": true,
+    "date_verified": false,
+    "application_start_date": "",
+    "application_end_date": "",
+    "exam_date": null,
+    "application_date_quote": "",
+    "date_source": "scanned_pdf_pending_vl",
+    "date_confidence": "low",
+    "application_method": "",
+    "is_cancellation_or_correction": false
   },
   "1457": {
     "version": "4.0",
@@ -5661,7 +5771,7 @@
     ]
   },
   "1374": {
-    "version": "4.0",
+    "version": "4.1",
     "job_id": 1374,
     "text_sha256": "d3b6e209fd853e1c6605ab74aa36090e566277a4a5a02d8f48a23ecdb67e2290",
     "source_type": "iskur_pdf",
@@ -5705,10 +5815,20 @@
           "Atama için sözlü puanı ile KPSS puanının aritmetik ortalaması alınacaktır"
         ]
       }
-    ]
+    ],
+    "is_scanned_pdf": false,
+    "date_verified": true,
+    "application_start_date": "2026-12-21",
+    "application_end_date": "2026-12-25",
+    "exam_date": null,
+    "application_date_quote": "sınava katılabilmek için; a) Elektronik ortamda başvurular, 21/12/2026 - 25/12/2026 tarihleri arasında istenilen belgeler eklenmek suretiyle Belediyemizin insankay",
+    "date_source": "pdf_explicit_range",
+    "date_confidence": "high",
+    "application_method": "E-Posta veya Şahsen / Posta",
+    "is_cancellation_or_correction": false
   },
   "1375": {
-    "version": "4.0",
+    "version": "4.1",
     "job_id": 1375,
     "text_sha256": "3e9abaa9351ada4215b9b2fd5e6fb2905c1795b7fce11bb3310c9abad862c112",
     "source_type": "iskur_pdf",
@@ -5846,7 +5966,17 @@
           "Atama için KPSS puanı ile sözlü puanın aritmetik ortalaması alınacaktır"
         ]
       }
-    ]
+    ],
+    "is_scanned_pdf": false,
+    "date_verified": true,
+    "application_start_date": "2026-12-21",
+    "application_end_date": "2027-01-05",
+    "exam_date": null,
+    "application_date_quote": "sınava katılabilmek için; a) Elektronik ortamda başvurular, 21/12/2026-05/01/2027 tarihleri arasında istenilen belgeler eklenmek suretiyle Belediyemizin belediye",
+    "date_source": "pdf_explicit_range",
+    "date_confidence": "high",
+    "application_method": "E-Posta veya Şahsen / Posta",
+    "is_cancellation_or_correction": false
   },
   "1201": {
     "version": "4.0",
@@ -7316,7 +7446,7 @@
     "positions": []
   },
   "1914": {
-    "version": "4.0",
+    "version": "4.1",
     "job_id": 1914,
     "text_sha256": "248ae3e6e21c6915ab5f3f5625526be86d32c292ff178a6eb526b0135e1a68d6",
     "source_type": "iskur_pdf",
@@ -7366,7 +7496,17 @@
           "İlk veya ikinci kez sınava girmek"
         ]
       }
-    ]
+    ],
+    "is_scanned_pdf": false,
+    "date_verified": false,
+    "application_start_date": "",
+    "application_end_date": "",
+    "exam_date": null,
+    "application_date_quote": "",
+    "date_source": "none",
+    "date_confidence": "low",
+    "application_method": "Şahsen veya Posta",
+    "is_cancellation_or_correction": false
   },
   "1912": {
     "version": "4.0",
@@ -8205,7 +8345,7 @@
     ]
   },
   "1876": {
-    "version": "4.0",
+    "version": "4.1",
     "job_id": 1876,
     "text_sha256": "e456a84bc630d966d68c2e8a3833e998aae5afa4687b453860fa3f6cc274628f",
     "source_type": "resmi_gazete_pdf",
@@ -8270,7 +8410,17 @@
           "UYAP kayıtları esas alınacaktır"
         ]
       }
-    ]
+    ],
+    "is_scanned_pdf": false,
+    "date_verified": false,
+    "application_start_date": "",
+    "application_end_date": "",
+    "exam_date": null,
+    "application_date_quote": "",
+    "date_source": "none",
+    "date_confidence": "low",
+    "application_method": "E-Posta / Elektronik Başvuru",
+    "is_cancellation_or_correction": false
   },
   "1875": {
     "version": "4.0",
@@ -8681,7 +8831,7 @@
     ]
   },
   "1920": {
-    "version": "4.0",
+    "version": "4.1",
     "job_id": 1920,
     "text_sha256": "2d597f54b2c7473f25fcbe60fa595aefe6e7688b291d9fbe1d66abb6f8e1212e",
     "source_type": "resmi_gazete_pdf",
@@ -8750,7 +8900,17 @@
           "Tartılma ve ölçülme aç karnına, soyunuk ve çıplak ayakla olmak"
         ]
       }
-    ]
+    ],
+    "is_scanned_pdf": false,
+    "date_verified": true,
+    "application_start_date": "2027-01-11",
+    "application_end_date": "2027-01-13",
+    "exam_date": "2027-02-01",
+    "application_date_quote": ": Adaylar, sözlü ve uygulamalı sınava katılabilmek için; a) 11/01/2027 - 13/01/2027 tarihleri arasında, mesai saatleri içerisinde yukarıda sayılan belgeler ile bir",
+    "date_source": "pdf_explicit_range",
+    "date_confidence": "high",
+    "application_method": "Sadece Şahsen",
+    "is_cancellation_or_correction": false
   },
   "1919": {
     "version": "4.0",
@@ -9167,7 +9327,7 @@
     ]
   },
   "1938": {
-    "version": "4.0",
+    "version": "4.1",
     "job_id": 1938,
     "text_sha256": "6fbd197459e975501d496881a0c12bf2612f0050fb852c1eb81b6787c30d93fa",
     "source_type": "resmi_gazete_pdf",
@@ -9217,7 +9377,17 @@
           "Atama başarı puanı: Sınav puanı ile KPSS puanın aritmetik ortalaması"
         ]
       }
-    ]
+    ],
+    "is_scanned_pdf": false,
+    "date_verified": true,
+    "application_start_date": "2027-01-18",
+    "application_end_date": "2027-01-20",
+    "exam_date": "2027-02-04",
+    "application_date_quote": ": Adaylar, sözlü ve uygulamalı sınava katılabilmek için; a) 18/01/2027 - 20/01/2027 tarihleri arasında, mesai günlerinde saat 08:30/12:30 – 13:30/17:30 arasında, y",
+    "date_source": "pdf_explicit_range",
+    "date_confidence": "high",
+    "application_method": "Sadece Şahsen",
+    "is_cancellation_or_correction": false
   },
   "1954": {
     "version": "4.0",
@@ -9402,7 +9572,7 @@
     ]
   },
   "1937": {
-    "version": "4.0",
+    "version": "4.1",
     "job_id": 1937,
     "text_sha256": "2f45cb38a0521185533d050cab3fa7590ea6c8c35590ddece5ca83369cf691b9",
     "source_type": "resmi_gazete_pdf",
@@ -9444,7 +9614,17 @@
           "Atama başarı puanı: Sözlü sınav puanı ile KPSS puanının aritmetik ortalaması"
         ]
       }
-    ]
+    ],
+    "is_scanned_pdf": false,
+    "date_verified": true,
+    "application_start_date": "2027-01-25",
+    "application_end_date": "2027-01-27",
+    "exam_date": "2027-02-22",
+    "application_date_quote": "sınava katılabilmek için; a) Başvurular elektronik ortamda, 25/01/2027 - 27/01/2027 tarihleri arasında istenilen belgeler eklenmek suretiyle Belediyemizin basvuru@",
+    "date_source": "pdf_explicit_range",
+    "date_confidence": "high",
+    "application_method": "E-Posta veya Şahsen / Posta",
+    "is_cancellation_or_correction": false
   },
   "1935": {
     "version": "4.0",
@@ -9635,7 +9815,7 @@
     "positions": []
   },
   "1986": {
-    "version": "4.0",
+    "version": "4.1",
     "job_id": 1986,
     "text_sha256": "a1b2c72186b21d0bc6d059aaa075abc0da884cd27d1f348a2114c2fcc80c2de4",
     "source_type": "resmi_gazete_pdf",
@@ -9671,7 +9851,17 @@
           "İktisat Bölümü Lisans Mezunu Olmak"
         ]
       }
-    ]
+    ],
+    "is_scanned_pdf": false,
+    "date_verified": false,
+    "application_start_date": "",
+    "application_end_date": "",
+    "exam_date": null,
+    "application_date_quote": "",
+    "date_source": "none",
+    "date_confidence": "low",
+    "application_method": "",
+    "is_cancellation_or_correction": true
   },
   "1985": {
     "version": "4.0",
@@ -10935,7 +11125,7 @@
     "positions": []
   },
   "1958": {
-    "version": "4.0",
+    "version": "4.1",
     "job_id": 1958,
     "text_sha256": "201fb0765186692afc71f12daed76683fd9f127cc85f3552e3c338dfd3cca589",
     "source_type": "db_raw_content",
@@ -10947,7 +11137,17 @@
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
     "summary_tr": "Belge metni sadece ilan başlığı ve bağlantıyı içerir; kadro, pozisyon, adet, eğitim, bölüm, puan türü, yaş, cinsiyet veya sertifika bilgisi bulunmamaktadır.",
-    "positions": []
+    "positions": [],
+    "is_scanned_pdf": true,
+    "date_verified": false,
+    "application_start_date": "",
+    "application_end_date": "",
+    "exam_date": null,
+    "application_date_quote": "",
+    "date_source": "scanned_pdf_pending_vl",
+    "date_confidence": "low",
+    "application_method": "",
+    "is_cancellation_or_correction": false
   },
   "1952": {
     "version": "4.0",
@@ -14093,7 +14293,7 @@
     ]
   },
   "1882": {
-    "version": "4.0",
+    "version": "4.1",
     "job_id": 1882,
     "text_sha256": "bf0c33f5af4b724f45a468b0fe4d4867ae45f88538648f83a472643351244279",
     "source_type": "resmi_gazete_pdf",
@@ -14105,7 +14305,17 @@
     "is_academic_doc": true,
     "is_non_recruitment_doc": false,
     "summary_tr": "Piri Reis Üniversitesi Rektörlüğü tarafından Öğretim Elemanı Alım İlanı yayınlanmıştır.",
-    "positions": []
+    "positions": [],
+    "is_scanned_pdf": false,
+    "date_verified": false,
+    "application_start_date": "",
+    "application_end_date": "",
+    "exam_date": null,
+    "application_date_quote": "",
+    "date_source": "none",
+    "date_confidence": "low",
+    "application_method": "",
+    "is_cancellation_or_correction": false
   },
   "1881": {
     "version": "4.0",
@@ -22892,7 +23102,7 @@
     ]
   },
   "2026": {
-    "version": "4.0",
+    "version": "4.1",
     "job_id": 2026,
     "text_sha256": "be4e2850562a14e85384283fd4e7f1412a439be67939c13118f9367ddd4663cd",
     "source_type": "db_raw_content",
@@ -22904,10 +23114,20 @@
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
     "summary_tr": "İpekyolu Kalkınma Ajansı personel alım ilanı 20.01.2027'de Gaziantep'teki pozisyonlar için son başvuru tarihi 20.01.2027 18:00 olarak belirtilmiştir. Belge metninde kadro/pozisyon satırları yer almamaktadır.",
-    "positions": []
+    "positions": [],
+    "is_scanned_pdf": true,
+    "date_verified": false,
+    "application_start_date": "",
+    "application_end_date": "",
+    "exam_date": null,
+    "application_date_quote": "",
+    "date_source": "scanned_pdf_pending_vl",
+    "date_confidence": "low",
+    "application_method": "",
+    "is_cancellation_or_correction": false
   },
   "2024": {
-    "version": "4.0",
+    "version": "4.1",
     "job_id": 2024,
     "text_sha256": "81589a90a23229063b4827996815540b94526d0a46206988b99a9a9918931425",
     "source_type": "local_pdf",
@@ -22919,7 +23139,17 @@
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
     "summary_tr": "Cumhurbaşkanlığı Siber Güvenlik Başkanlığı'na yönelik 25.12.2026 tarihli sözleşmeli (4/B) personel alım ilanıdır. Belge metni sadece sayfa başlıklarını içermekte olup pozisyon, adet, şart ve bölüm bilgisi bulunmamaktadır.",
-    "positions": []
+    "positions": [],
+    "is_scanned_pdf": false,
+    "date_verified": false,
+    "application_start_date": "",
+    "application_end_date": "",
+    "exam_date": null,
+    "application_date_quote": "",
+    "date_source": "none",
+    "date_confidence": "low",
+    "application_method": "",
+    "is_cancellation_or_correction": false
   },
   "2027": {
     "version": "4.0",
@@ -25765,7 +25995,7 @@
     "positions": []
   },
   "1993": {
-    "version": "4.0",
+    "version": "4.1",
     "job_id": 1993,
     "text_sha256": "d101384d1e376bfb65ce4c75f7b85c71a4b16a6867cdbacae1fb5cdfedd0316b",
     "source_type": "db_raw_content",
@@ -25777,7 +26007,17 @@
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
     "summary_tr": "Dicle Üniversitesi Rektörlüğü ilan metni sadece kurum adı ve başlık içermektedir; herhangi bir alım kadrosu, pozisyon veya başvuru şartı bulunmamaktadır.",
-    "positions": []
+    "positions": [],
+    "is_scanned_pdf": true,
+    "date_verified": false,
+    "application_start_date": "",
+    "application_end_date": "",
+    "exam_date": null,
+    "application_date_quote": "",
+    "date_source": "scanned_pdf_pending_vl",
+    "date_confidence": "low",
+    "application_method": "",
+    "is_cancellation_or_correction": false
   },
   "1997": {
     "version": "4.0",
@@ -29834,7 +30074,7 @@
     "positions": []
   },
   "2090": {
-    "version": "4.0",
+    "version": "4.1",
     "job_id": 2090,
     "text_sha256": "3aae00630c13b5c9df43ae8f023764e0a2f567406bd653bea5f5a24c56684e83",
     "source_type": "local_pdf",
@@ -29846,7 +30086,17 @@
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
     "summary_tr": "Doğa ve Milli Parklar Genel Müdürlüğü tarafından 27.12.2026 tarihinde yayımlanan Sözleşmeli Bilişim Personeli Sınav İlanı'na ilişkin belge metni, sadece kurum adı, ilan başlığı ve 13100/1-1 referans numarasını içermektedir. Belge metninde pozisyon, adet, eğitim, bölüm, puan türü, yaş, sertifika veya başvuru şartları gibi herhangi bir kadro satırı yer almamaktadır.",
-    "positions": []
+    "positions": [],
+    "is_scanned_pdf": true,
+    "date_verified": false,
+    "application_start_date": "",
+    "application_end_date": "",
+    "exam_date": null,
+    "application_date_quote": "",
+    "date_source": "scanned_pdf_pending_vl",
+    "date_confidence": "low",
+    "application_method": "",
+    "is_cancellation_or_correction": false
   },
   "2092": {
     "version": "4.0",
@@ -31588,7 +31838,7 @@
     "positions": []
   },
   "2103": {
-    "version": "4.0",
+    "version": "4.1",
     "job_id": 2103,
     "text_sha256": "7bdb9a77113e69a34953817e06fc547f91a7495a96b4bfae1a3a05f162d3bdfd",
     "source_type": "resmi_gazete_pdf",
@@ -31634,7 +31884,17 @@
           "Yazılı ve uygulamalı sınav"
         ]
       }
-    ]
+    ],
+    "is_scanned_pdf": false,
+    "date_verified": true,
+    "application_start_date": "2027-02-15",
+    "application_end_date": "2027-02-19",
+    "exam_date": "2027-03-16",
+    "application_date_quote": "Adaylar, yazılı ve uygulamalı sınava katılabilmek için; a) 15/02/2027 tarihinden 19/02/2027 tarihi mesai bitimine kadar, www.mersin.bel.tr adresinden elektronik ortamda do",
+    "date_source": "pdf_explicit_range",
+    "date_confidence": "high",
+    "application_method": "E-Posta veya Şahsen / Posta",
+    "is_cancellation_or_correction": false
   },
   "2110": {
     "version": "4.0",
@@ -32675,7 +32935,7 @@
     ]
   },
   "2126": {
-    "version": "4.0",
+    "version": "4.1",
     "job_id": 2126,
     "text_sha256": "2116809134166b4d7bfa90230ebbe7817d0d7469dc669aa1e83cb979e936cbef",
     "source_type": "resmi_gazete_pdf",
@@ -32753,7 +33013,17 @@
           "Akıl hastalığı bulunmamak"
         ]
       }
-    ]
+    ],
+    "is_scanned_pdf": false,
+    "date_verified": true,
+    "application_start_date": "2027-01-20",
+    "application_end_date": "2027-01-22",
+    "exam_date": "2027-01-28",
+    "application_date_quote": "sınava katılabilmek için; a) Başvurular elektronik ortamda, 20/01/2027 - 22/01/2027 tarihleri arasında istenilen belgeler eklenmek suretiyle Belediyemizin info@emi",
+    "date_source": "pdf_explicit_range",
+    "date_confidence": "high",
+    "application_method": "E-Posta veya Şahsen / Posta",
+    "is_cancellation_or_correction": false
   },
   "2124": {
     "version": "4.0",
@@ -32816,7 +33086,7 @@
     "positions": []
   },
   "2220": {
-    "version": "4.0",
+    "version": "4.1",
     "job_id": 2220,
     "text_sha256": "27275be3cbef62964b83db9654f0d64e0621d9c526ba28754b9b4cc7a258a8b6",
     "source_type": "resmi_gazete_pdf",
@@ -33025,7 +33295,17 @@
           "Sözlü ve uygulamalı sınav"
         ]
       }
-    ]
+    ],
+    "is_scanned_pdf": false,
+    "date_verified": true,
+    "application_start_date": "2027-03-15",
+    "application_end_date": "2027-03-19",
+    "exam_date": "2027-04-05",
+    "application_date_quote": ": Adaylar, sözlü ve uygulamalı sınava katılabilmek için; a) 15/03/2027 - 19/03/2027 tarihleri arasında, mesai günlerinde saat 8:30-16:00 arasında, yukarıda sayılan",
+    "date_source": "pdf_explicit_range",
+    "date_confidence": "high",
+    "application_method": "Sadece Şahsen",
+    "is_cancellation_or_correction": false
   },
   "2221": {
     "version": "4.0",
@@ -33552,7 +33832,7 @@
     "positions": []
   },
   "2215": {
-    "version": "4.0",
+    "version": "4.1",
     "job_id": 2215,
     "text_sha256": "5e9b2b90298d3cd22cf0cc8a3220833225d08d450e09683785549fca8ca7b941",
     "source_type": "local_pdf",
@@ -33604,10 +33884,20 @@
           "Sözlü sınavda en az 70 puan"
         ]
       }
-    ]
+    ],
+    "is_scanned_pdf": false,
+    "date_verified": false,
+    "application_start_date": "",
+    "application_end_date": "",
+    "exam_date": "2027-01-04",
+    "application_date_quote": "",
+    "date_source": "none",
+    "date_confidence": "low",
+    "application_method": "Şahsen veya Posta",
+    "is_cancellation_or_correction": false
   },
   "2214": {
-    "version": "4.0",
+    "version": "4.1",
     "job_id": 2214,
     "text_sha256": "8a34db37d4b6971d6ac9b88c1e614c89c42dd54165c4e9174839e3b15b3f8d6e",
     "source_type": "local_pdf",
@@ -33649,10 +33939,20 @@
           "Atama esas puanı: Sözlü sınav puanı ile KPSS puanının aritmetik ortalaması"
         ]
       }
-    ]
+    ],
+    "is_scanned_pdf": false,
+    "date_verified": true,
+    "application_start_date": "2027-01-06",
+    "application_end_date": "2027-01-08",
+    "exam_date": "2027-01-19",
+    "application_date_quote": "katılabilmek için: a) Elektronik ortamda yapılan başvurular 06/01/2027 - 08/01/2027 tarihleri arasında istenilen belgeler eklenmek suretiyle Belediyemizin basyayla",
+    "date_source": "pdf_explicit_range",
+    "date_confidence": "high",
+    "application_method": "E-Posta veya Şahsen / Posta",
+    "is_cancellation_or_correction": false
   },
   "2212": {
-    "version": "4.0",
+    "version": "4.1",
     "job_id": 2212,
     "text_sha256": "b4716a31d5cdcc6fe2d800aa5338b50801448d576990b4d1db5baadf287020db",
     "source_type": "local_pdf",
@@ -33698,10 +33998,20 @@
           "Sınavda başarılı sayılmak için yazılı sınav puanının aritmetik ortalamasının en az 60 olması gerekmektedir"
         ]
       }
-    ]
+    ],
+    "is_scanned_pdf": false,
+    "date_verified": true,
+    "application_start_date": "2027-01-18",
+    "application_end_date": "2027-01-20",
+    "exam_date": "2027-02-18",
+    "application_date_quote": "sınava katılabilmek için; a) Başvurular elektronik ortamda, 18/01/2027 - 20/01/2027 tarihleri arasında istenilen belgeler eklenmek suretiyle Belediyemizin mucurins",
+    "date_source": "pdf_explicit_range",
+    "date_confidence": "high",
+    "application_method": "E-Posta veya Şahsen / Posta",
+    "is_cancellation_or_correction": false
   },
   "2211": {
-    "version": "4.0",
+    "version": "4.1",
     "job_id": 2211,
     "text_sha256": "b7bd60b6087be68cff5e3bb4401cca43c8bcb5a37b02b868aac2f646a7ab510f",
     "source_type": "local_pdf",
@@ -33746,10 +34056,20 @@
           "Sözlü ve uygulamalı sınav"
         ]
       }
-    ]
+    ],
+    "is_scanned_pdf": false,
+    "date_verified": true,
+    "application_start_date": "2027-01-06",
+    "application_end_date": "2027-01-08",
+    "exam_date": "2027-01-15",
+    "application_date_quote": ": Adaylar, sözlü ve uygulamalı sınava katılabilmek için; a) 06/01/2027 – 08/01/2027 tarihleri arasında, mesai günlerinde saat 08:30/17:30 arasında, yukarıda sayıla",
+    "date_source": "pdf_explicit_range",
+    "date_confidence": "high",
+    "application_method": "Şahsen Başvuru",
+    "is_cancellation_or_correction": false
   },
   "2210": {
-    "version": "4.0",
+    "version": "4.1",
     "job_id": 2210,
     "text_sha256": "6a1905de8cb91fd93e75e25924a266b48b140e680838c004d7cadef3c948a63e",
     "source_type": "local_pdf",
@@ -33793,10 +34113,20 @@
           "Atama başarı puanı: Sözlü sınav puanı ile KPSS puanının aritmetik ortalaması"
         ]
       }
-    ]
+    ],
+    "is_scanned_pdf": false,
+    "date_verified": true,
+    "application_start_date": "2027-01-25",
+    "application_end_date": "2027-01-27",
+    "exam_date": "2027-02-22",
+    "application_date_quote": "sınava katılabilmek için; a) Başvurular elektronik ortamda, 25/01/2027 - 27/01/2027 tarihleri arasında istenilen belgeler eklenmek suretiyle Belediyemizin basvuru@",
+    "date_source": "pdf_explicit_range",
+    "date_confidence": "high",
+    "application_method": "E-Posta veya Şahsen / Posta",
+    "is_cancellation_or_correction": false
   },
   "2213": {
-    "version": "4.0",
+    "version": "4.1",
     "job_id": 2213,
     "text_sha256": "00b5b990befb0ce2e735f5fd3e83de0fc238e60f68902f035c4bd61a6aeb0bf6",
     "source_type": "local_pdf",
@@ -33980,10 +34310,20 @@
           "Yazılı ve uygulamalı sınava katılmak zorundadır"
         ]
       }
-    ]
+    ],
+    "is_scanned_pdf": false,
+    "date_verified": true,
+    "application_start_date": "2027-01-04",
+    "application_end_date": "2027-01-08",
+    "exam_date": "2027-01-23",
+    "application_date_quote": "k için; a) Adaylar, yukarıda belirtilen başvuru belgelerini 04/01/2027 - 08/01/2027 tarihleri arasında, (mesai günlerinde saat 08:00-17:00 arasında), yukarıda sayı",
+    "date_source": "pdf_explicit_range",
+    "date_confidence": "high",
+    "application_method": "Sadece Şahsen",
+    "is_cancellation_or_correction": false
   },
   "2209": {
-    "version": "4.0",
+    "version": "4.1",
     "job_id": 2209,
     "text_sha256": "13c43b7c75b12f5cd776af3296ba8d4ff27303fb915adf8e7dd8f59eebae79ac",
     "source_type": "local_pdf",
@@ -34050,10 +34390,20 @@
           "Sözlü ve uygulamalı sınav"
         ]
       }
-    ]
+    ],
+    "is_scanned_pdf": false,
+    "date_verified": true,
+    "application_start_date": "2027-01-11",
+    "application_end_date": "2027-01-13",
+    "exam_date": "2027-02-01",
+    "application_date_quote": ": Adaylar, sözlü ve uygulamalı sınava katılabilmek için; a) 11/01/2027 - 13/01/2027 tarihleri arasında, mesai saatleri içerisinde yukarıda sayılan belgeler ile bir",
+    "date_source": "pdf_explicit_range",
+    "date_confidence": "high",
+    "application_method": "Sadece Şahsen",
+    "is_cancellation_or_correction": false
   },
   "2216": {
-    "version": "4.0",
+    "version": "4.1",
     "job_id": 2216,
     "text_sha256": "ffeba4b02d707fe233b7ac8272822bd585c3be95553e8ec71b69b59cec9c294d",
     "source_type": "local_pdf",
@@ -34187,10 +34537,20 @@
           "Sözlü sınav (100 puan üzerinden)"
         ]
       }
-    ]
+    ],
+    "is_scanned_pdf": false,
+    "date_verified": true,
+    "application_start_date": "2026-12-21",
+    "application_end_date": "2027-01-05",
+    "exam_date": null,
+    "application_date_quote": "sınava katılabilmek için; a) Elektronik ortamda başvurular, 21/12/2026-05/01/2027 tarihleri arasında istenilen belgeler eklenmek suretiyle Belediyemizin belediye",
+    "date_source": "pdf_explicit_range",
+    "date_confidence": "high",
+    "application_method": "E-Posta veya Şahsen / Posta",
+    "is_cancellation_or_correction": false
   },
   "2203": {
-    "version": "4.0",
+    "version": "4.1",
     "job_id": 2203,
     "text_sha256": "6041719893d21570b2ee1875048fbe380cfa36569c962f3a05a4eaf7522bed99",
     "source_type": "db_raw_content",
@@ -34224,10 +34584,20 @@
           "Resmi Portal: https://kamuilan.sbb.gov.tr/"
         ]
       }
-    ]
+    ],
+    "is_scanned_pdf": true,
+    "date_verified": false,
+    "application_start_date": "",
+    "application_end_date": "",
+    "exam_date": null,
+    "application_date_quote": "",
+    "date_source": "scanned_pdf_pending_vl",
+    "date_confidence": "low",
+    "application_method": "",
+    "is_cancellation_or_correction": false
   },
   "2207": {
-    "version": "4.0",
+    "version": "4.1",
     "job_id": 2207,
     "text_sha256": "43e2439d7f138978926cb3ba6654dd0b06c2e7e336a7c68c474e8c32de05a89e",
     "source_type": "local_pdf",
@@ -34363,10 +34733,20 @@
           "Adli Sicil Kaydı Belgesi"
         ]
       }
-    ]
+    ],
+    "is_scanned_pdf": false,
+    "date_verified": false,
+    "application_start_date": "",
+    "application_end_date": "",
+    "exam_date": null,
+    "application_date_quote": "",
+    "date_source": "none",
+    "date_confidence": "low",
+    "application_method": "Şahsen Başvuru",
+    "is_cancellation_or_correction": false
   },
   "2200": {
-    "version": "4.0",
+    "version": "4.1",
     "job_id": 2200,
     "text_sha256": "d5f69dce0d04f41fd006cdd984aa13e4a591ff9b885a5f0189215ae2287279f0",
     "source_type": "local_pdf",
@@ -34475,10 +34855,20 @@
           "Dil ve konuşma terapisinde tezli yüksek lisans yapmış olmak"
         ]
       }
-    ]
+    ],
+    "is_scanned_pdf": false,
+    "date_verified": true,
+    "application_start_date": "2026-12-19",
+    "application_end_date": "2026-12-23",
+    "exam_date": null,
+    "application_date_quote": "Duyuru Başlama Tarihi 09.12.2026 Son Başvuru Tarihi 23.12.2026 Ön Değerlendirme Tarihi 25.12.2026 Sınav Giriş Tarihi 28.12.2026 bir",
+    "date_source": "pdf_explicit_deadline",
+    "date_confidence": "medium",
+    "application_method": "Şahsen Başvuru",
+    "is_cancellation_or_correction": false
   },
   "2196": {
-    "version": "4.0",
+    "version": "4.1",
     "job_id": 2196,
     "text_sha256": "15d66e9b345dda7fa1c9a04a974aa27579e24b1bf0e005f807e96ae65bb13ff1",
     "source_type": "local_pdf",
@@ -34571,10 +34961,20 @@
           "Giriş sınavının yapıldığı yılın ocak ayının birinci günü itibariyle 35 yaşını doldurmamış olmak gerekir"
         ]
       }
-    ]
+    ],
+    "is_scanned_pdf": false,
+    "date_verified": true,
+    "application_start_date": "2026-12-19",
+    "application_end_date": "2026-12-24",
+    "exam_date": null,
+    "application_date_quote": "Başvuru Başlangıç Tarihi 10.12.2026 Son Başvuru Tarihi 24.12.2026 (mesai bitimine kadar) Ön Değerlendirme İlan Tarihi 30.12.2026 Giriş",
+    "date_source": "pdf_explicit_deadline",
+    "date_confidence": "medium",
+    "application_method": "Şahsen veya Posta",
+    "is_cancellation_or_correction": false
   },
   "2204": {
-    "version": "4.0",
+    "version": "4.1",
     "job_id": 2204,
     "text_sha256": "9a53aed441dada92cb68658132dfc605bdf59f3332c029f961aeae35a12c552c",
     "source_type": "local_pdf",
@@ -34671,10 +35071,20 @@
           "Merkezi sınav muafiyetinden yararlanmayı talep edenlerin ön değerlendirme ve nihai değerlendirme aşamalarında ALES puanı 70 olarak kabul edilir"
         ]
       }
-    ]
+    ],
+    "is_scanned_pdf": false,
+    "date_verified": false,
+    "application_start_date": "",
+    "application_end_date": "",
+    "exam_date": null,
+    "application_date_quote": "",
+    "date_source": "none",
+    "date_confidence": "low",
+    "application_method": "Şahsen veya Posta",
+    "is_cancellation_or_correction": false
   },
   "2199": {
-    "version": "4.0",
+    "version": "4.1",
     "job_id": 2199,
     "text_sha256": "8d60a32fb53f2334afe371e6a7ba73d97df7b2d053db7e5152eefe6893b2645b",
     "source_type": "local_pdf",
@@ -34887,10 +35297,20 @@
           "Bu alanda doktora yapıyor olmak"
         ]
       }
-    ]
+    ],
+    "is_scanned_pdf": false,
+    "date_verified": true,
+    "application_start_date": "2026-12-19",
+    "application_end_date": "2026-12-24",
+    "exam_date": "2027-01-11",
+    "application_date_quote": "10/12/2026 Başvuru Başlangıç Tarihi : 10/12/2026 Son Başvuru Tarihi : 24/12/2026 (Saat:23.59) Ön Değerlendirme İlan Tarihi : 04/01/2027 Giriş Sınav Ta",
+    "date_source": "pdf_explicit_deadline",
+    "date_confidence": "medium",
+    "application_method": "Şahsen veya Posta",
+    "is_cancellation_or_correction": false
   },
   "2193": {
-    "version": "4.0",
+    "version": "4.1",
     "job_id": 2193,
     "text_sha256": "ee5d034ff747043658da3cf7778ce7b21ab010125ddea51078ef01082219a3ba",
     "source_type": "local_pdf",
@@ -35319,10 +35739,20 @@
           "Yüksek lisans ve doktora derecelerini Mekatronik Mühendisliği programında almış olmak"
         ]
       }
-    ]
+    ],
+    "is_scanned_pdf": false,
+    "date_verified": true,
+    "application_start_date": "2026-12-12",
+    "application_end_date": "2026-12-26",
+    "exam_date": null,
+    "application_date_quote": "ligat niteliğindedir. Başvuru Başlama ve Son Başvuru Tarihi 12.12.2026 – 26.12.2026 Ön değerlendirme Sonuçlarının İlan Tarihi 30.12.2026 Sınav Giriş Tarihi 05.01.2",
+    "date_source": "pdf_explicit_range",
+    "date_confidence": "high",
+    "application_method": "e-Devlet / Online",
+    "is_cancellation_or_correction": false
   },
   "2184": {
-    "version": "4.0",
+    "version": "4.1",
     "job_id": 2184,
     "text_sha256": "c107d44778e2ea2850b804b0e10dc0a5e87ebec7ac5a8c3b52ff7ad1805caab3",
     "source_type": "db_raw_content",
@@ -35357,10 +35787,20 @@
           "Başvuru portalı: https://kamuilan.sbb.gov.tr/"
         ]
       }
-    ]
+    ],
+    "is_scanned_pdf": true,
+    "date_verified": false,
+    "application_start_date": "",
+    "application_end_date": "",
+    "exam_date": null,
+    "application_date_quote": "",
+    "date_source": "scanned_pdf_pending_vl",
+    "date_confidence": "low",
+    "application_method": "",
+    "is_cancellation_or_correction": false
   },
   "2182": {
-    "version": "4.0",
+    "version": "4.1",
     "job_id": 2182,
     "text_sha256": "6e56930bed27c75d7cf49b4e9fdbbfadaed8b4b6afbaf2b3ab357b820bf4ba61",
     "source_type": "local_pdf",
@@ -35434,10 +35874,20 @@
           "Sözlü sınavda başarılı sayılmak için aritmetik ortalamanın en az 60 olması şartı"
         ]
       }
-    ]
+    ],
+    "is_scanned_pdf": false,
+    "date_verified": false,
+    "application_start_date": "",
+    "application_end_date": "",
+    "exam_date": null,
+    "application_date_quote": "",
+    "date_source": "none",
+    "date_confidence": "low",
+    "application_method": "E-Posta veya Şahsen / Posta",
+    "is_cancellation_or_correction": false
   },
   "2181": {
-    "version": "4.0",
+    "version": "4.1",
     "job_id": 2181,
     "text_sha256": "cbff5c3f64a0ec4b91a601b5b2e6be349d50c9ef632824bac84b09b97602ef5e",
     "source_type": "local_pdf",
@@ -35477,10 +35927,20 @@
           "Lisans ve yüksek lisans derecesini birlikte veren programlardan mezun olabilir"
         ]
       }
-    ]
+    ],
+    "is_scanned_pdf": false,
+    "date_verified": true,
+    "application_start_date": "2026-12-19",
+    "application_end_date": "2026-12-30",
+    "exam_date": null,
+    "application_date_quote": "Aralık 2026 Başvuru Başlama Tarihi 16 Aralık 2026 Son Başvuru Tarihi 30 Aralık 2026 (Saat 23.59) Ön Değerlendirme Tarihi 06 Ocak 2027 Giriş Sınavları Gir",
+    "date_source": "pdf_explicit_deadline",
+    "date_confidence": "medium",
+    "application_method": "E-Posta veya Şahsen / Posta",
+    "is_cancellation_or_correction": false
   },
   "2179": {
-    "version": "4.0",
+    "version": "4.1",
     "job_id": 2179,
     "text_sha256": "23441c163b4eaa5e6c669d8be42ad8817c8a5bb5d1fca04ec8c46c1d20a9badc",
     "source_type": "local_pdf",
@@ -35523,10 +35983,20 @@
           "Atama başarı puanı sözlü sınav puanı ile KPSS puanının aritmetik ortalaması ile belirlenir"
         ]
       }
-    ]
+    ],
+    "is_scanned_pdf": false,
+    "date_verified": true,
+    "application_start_date": "2027-01-25",
+    "application_end_date": "2027-01-27",
+    "exam_date": "2027-02-22",
+    "application_date_quote": "sınava katılabilmek için; a) Başvurular elektronik ortamda, 25/01/2027- 27/01/2027 tarihleri arasında istenilen belgeler eklenmek suretiyle Belediyemizin ikaynak@",
+    "date_source": "pdf_explicit_range",
+    "date_confidence": "high",
+    "application_method": "E-Posta veya Şahsen / Posta",
+    "is_cancellation_or_correction": false
   },
   "2180": {
-    "version": "4.0",
+    "version": "4.1",
     "job_id": 2180,
     "text_sha256": "2dfaac74dd23bc25fe5a7dc29e769e10721897a69fee9f2f7f48ae10acf9344b",
     "source_type": "local_pdf",
@@ -35641,10 +36111,20 @@
           "Karayolları Trafik Kanunu kapsamında sürücü belgesi sınıfı"
         ]
       }
-    ]
+    ],
+    "is_scanned_pdf": false,
+    "date_verified": true,
+    "application_start_date": "2027-01-25",
+    "application_end_date": "2027-01-29",
+    "exam_date": "2027-02-22",
+    "application_date_quote": ": Adaylar, sözlü ve uygulamalı sınava katılabilmek için; a) 25/01/2027 tarihinden 29/01/2027 tarihi mesai bitimine kadar, yukarıda sayılan belgeler ile birlikte, boy ve kil",
+    "date_source": "pdf_explicit_range",
+    "date_confidence": "high",
+    "application_method": "Sadece Şahsen",
+    "is_cancellation_or_correction": false
   },
   "2178": {
-    "version": "4.0",
+    "version": "4.1",
     "job_id": 2178,
     "text_sha256": "466d612c12f82db127c6168470d36312c554069107d863942acf91ff0d3bdfb9",
     "source_type": "local_pdf",
@@ -35717,10 +36197,20 @@
           "Öğretim Görevlisi, İleri Teknolojiler AR-GE Merkez Laboratuvarı’nda görevlendirilecektir."
         ]
       }
-    ]
+    ],
+    "is_scanned_pdf": false,
+    "date_verified": true,
+    "application_start_date": "2026-12-19",
+    "application_end_date": "2026-12-30",
+    "exam_date": null,
+    "application_date_quote": "Duyuru Başlama Tarihi : 16.12.2026 Son Başvuru Tarihi : 30.12.2026 Ön Değerlendirme Tarihi : 05.01.2027 Sınav Giriş Tarihi : 08.01.2027",
+    "date_source": "pdf_explicit_deadline",
+    "date_confidence": "medium",
+    "application_method": "Şahsen Başvuru",
+    "is_cancellation_or_correction": false
   },
   "2173": {
-    "version": "4.0",
+    "version": "4.1",
     "job_id": 2173,
     "text_sha256": "2b9c478de1577dc2e6f887dc56f9af050258452d29375c7a7f28da49ae22a5bf",
     "source_type": "db_raw_content",
@@ -35754,10 +36244,20 @@
           "Resmi portal: https://kamuilan.sbb.gov.tr/"
         ]
       }
-    ]
+    ],
+    "is_scanned_pdf": true,
+    "date_verified": false,
+    "application_start_date": "",
+    "application_end_date": "",
+    "exam_date": null,
+    "application_date_quote": "",
+    "date_source": "scanned_pdf_pending_vl",
+    "date_confidence": "low",
+    "application_method": "",
+    "is_cancellation_or_correction": false
   },
   "2165": {
-    "version": "4.0",
+    "version": "4.1",
     "job_id": 2165,
     "text_sha256": "b0881a2439c5a1a2fca3a0247b176d1de094cb3ec78dd48d574ce536b1fa52cc",
     "source_type": "local_pdf",
@@ -35792,10 +36292,20 @@
           "Yazılı ve sözlü sınav aşamaları, sözlü sınav geçer notu 70"
         ]
       }
-    ]
+    ],
+    "is_scanned_pdf": false,
+    "date_verified": false,
+    "application_start_date": "",
+    "application_end_date": "",
+    "exam_date": null,
+    "application_date_quote": "",
+    "date_source": "none",
+    "date_confidence": "low",
+    "application_method": "",
+    "is_cancellation_or_correction": false
   },
   "2168": {
-    "version": "4.0",
+    "version": "4.1",
     "job_id": 2168,
     "text_sha256": "80adfcfee64e64dbeab483d179878baef0a675a5af8ba34eb8ebd45f33528993",
     "source_type": "local_pdf",
@@ -35885,10 +36395,20 @@
           "Yabancı dil belgesi şartı: YDS İngilizce 70 puan veya ÖSYM tarafından kabul edilen eşdeğer belge"
         ]
       }
-    ]
+    ],
+    "is_scanned_pdf": false,
+    "date_verified": false,
+    "application_start_date": "",
+    "application_end_date": "",
+    "exam_date": null,
+    "application_date_quote": "",
+    "date_source": "none",
+    "date_confidence": "low",
+    "application_method": "Kariyer Kapısı (e-Devlet)",
+    "is_cancellation_or_correction": false
   },
   "2167": {
-    "version": "4.0",
+    "version": "4.1",
     "job_id": 2167,
     "text_sha256": "c0bbfff216f7ba9224114ddbede0aa04632d3b06012f3da0b3b29d13cd2c10d4",
     "source_type": "local_pdf",
@@ -35959,10 +36479,20 @@
           "Sınavda en az 70 puan almak zorunlu"
         ]
       }
-    ]
+    ],
+    "is_scanned_pdf": false,
+    "date_verified": true,
+    "application_start_date": "2026-12-21",
+    "application_end_date": "2026-12-31",
+    "exam_date": null,
+    "application_date_quote": "bölüm için müracaatta bulunabileceklerdir. 2.2. Başvurular 21 Aralık 2026 tarihinde başlayıp 31 Aralık 2026 Perşembe günü saat 23:59’da sona İşe Alım) veya Kariyer Kapısı (https://kariyer",
+    "date_source": "pdf_explicit_range",
+    "date_confidence": "high",
+    "application_method": "Kariyer Kapısı (e-Devlet)",
+    "is_cancellation_or_correction": false
   },
   "2164": {
-    "version": "4.0",
+    "version": "4.1",
     "job_id": 2164,
     "text_sha256": "b5252e10b28c15bda11a5af0cb55b1e3fb88af9e3aefc1a3cc155c59c759deb2",
     "source_type": "local_pdf",
@@ -36090,10 +36620,20 @@
           "YDS/e-YDS İngilizce en az C düzeyi"
         ]
       }
-    ]
+    ],
+    "is_scanned_pdf": false,
+    "date_verified": true,
+    "application_start_date": "2026-12-24",
+    "application_end_date": "2027-01-14",
+    "exam_date": "2027-01-20",
+    "application_date_quote": "Tablo 1: Başvuru ve Sınav Takvimi* BAŞVURU TARİHİ 24.12.2026 – 14.01.2027 BAŞVURU YERİ Adaylar, ilana e-Devlet Kapısı üzerinden “Kuzey Anadolu Kalkınma A",
+    "date_source": "pdf_explicit_range",
+    "date_confidence": "high",
+    "application_method": "Kariyer Kapısı (e-Devlet)",
+    "is_cancellation_or_correction": false
   },
   "2162": {
-    "version": "4.0",
+    "version": "4.1",
     "job_id": 2162,
     "text_sha256": "d100257d9efbbc5af2fe29dfb89ac4f0ead824a16d7a13f02f4791201f3548af",
     "source_type": "local_pdf",
@@ -36190,10 +36730,20 @@
           "Sözlü sınav (mülakat)"
         ]
       }
-    ]
+    ],
+    "is_scanned_pdf": false,
+    "date_verified": true,
+    "application_start_date": "2026-12-25",
+    "application_end_date": "2027-01-11",
+    "exam_date": null,
+    "application_date_quote": "Başvuru Tarihleri: 25.12.2026-11.01.2027 Başvuru Yeri: Adaylar, ilana Kariyer Kapısı (https://kariyerkapisi.gov.tr) adre",
+    "date_source": "pdf_explicit_range",
+    "date_confidence": "high",
+    "application_method": "Kariyer Kapısı (e-Devlet)",
+    "is_cancellation_or_correction": false
   },
   "2163": {
-    "version": "4.0",
+    "version": "4.1",
     "job_id": 2163,
     "text_sha256": "1f88f2e5ce9d124120909b56a82035c3aef5a0c431c1e448f1534a9cf6a5f37e",
     "source_type": "local_pdf",
@@ -36321,10 +36871,20 @@
           "Üniversitemiz Tıp Fakültesi Hastanesinde görev yapacaktır"
         ]
       }
-    ]
+    ],
+    "is_scanned_pdf": false,
+    "date_verified": true,
+    "application_start_date": "2026-12-04",
+    "application_end_date": "2026-12-21",
+    "exam_date": null,
+    "application_date_quote": "bir bedel ödenmiş ise bu bedel Sayfa 3 / 3 10- Müracaatlar 04.12.2026 ile 21.12.2026 tarihleri arasında e-Devlet Kapısı ''Selçuk Üniversitesi- Kariyer Kapısı İşe Al",
+    "date_source": "pdf_explicit_range",
+    "date_confidence": "high",
+    "application_method": "",
+    "is_cancellation_or_correction": false
   },
   "2161": {
-    "version": "4.0",
+    "version": "4.1",
     "job_id": 2161,
     "text_sha256": "2b76ad7655d18ef2ccce8592d96ae5ab32b1ce04990a0d953873ec89189cfa9a",
     "source_type": "local_pdf",
@@ -36424,10 +36984,20 @@
           "Tam zamanlı çalışmaya engel sağlık sorunu bulunmamak"
         ]
       }
-    ]
+    ],
+    "is_scanned_pdf": false,
+    "date_verified": true,
+    "application_start_date": "2026-12-19",
+    "application_end_date": "2026-12-25",
+    "exam_date": null,
+    "application_date_quote": "i” dokümanını hafta içi mesai saatleri içerisinde en geç 25.12.2026 tarihi mesai bitimine kadar (saat 17.00) Üniversitemiz Personel Daire Başkanlığına şahsen teslim etmele",
+    "date_source": "pdf_explicit_deadline",
+    "date_confidence": "medium",
+    "application_method": "E-Posta / Elektronik Başvuru",
+    "is_cancellation_or_correction": false
   },
   "2159": {
-    "version": "4.0",
+    "version": "4.1",
     "job_id": 2159,
     "text_sha256": "f02f52b2eb5c3d1f91044b0b0a8e7ed40631b56f81cead0f579567cceb584f64",
     "source_type": "local_pdf",
@@ -36511,10 +37081,20 @@
           "Başvuru yöntemi: e-Devlet Kapısı / Kariyer Kapısı üzerinden online"
         ]
       }
-    ]
+    ],
+    "is_scanned_pdf": false,
+    "date_verified": false,
+    "application_start_date": "",
+    "application_end_date": "",
+    "exam_date": null,
+    "application_date_quote": "",
+    "date_source": "none",
+    "date_confidence": "low",
+    "application_method": "Kariyer Kapısı (e-Devlet)",
+    "is_cancellation_or_correction": false
   },
   "2160": {
-    "version": "4.0",
+    "version": "4.1",
     "job_id": 2160,
     "text_sha256": "fa144cb94e2c4dfe9025359c5aac4dae1d709816dfe1695dda7ada6b1028f59b",
     "source_type": "local_pdf",
@@ -36704,10 +37284,20 @@
           "YDS/e-YDS en az (D) düzeyinde puan veya ÖSYM kabulü olan belge"
         ]
       }
-    ]
+    ],
+    "is_scanned_pdf": false,
+    "date_verified": false,
+    "application_start_date": "",
+    "application_end_date": "",
+    "exam_date": "2027-02-21",
+    "application_date_quote": "",
+    "date_source": "none",
+    "date_confidence": "low",
+    "application_method": "Kariyer Kapısı (e-Devlet)",
+    "is_cancellation_or_correction": false
   },
   "2157": {
-    "version": "4.0",
+    "version": "4.1",
     "job_id": 2157,
     "text_sha256": "8fa196179146c089203acfd2021d74dd8d959cbedab4292fd4658a085bb27f7e",
     "source_type": "local_pdf",
@@ -36756,10 +37346,20 @@
           "İlk veya ikinci kez sınava girme şartı"
         ]
       }
-    ]
+    ],
+    "is_scanned_pdf": false,
+    "date_verified": false,
+    "application_start_date": "",
+    "application_end_date": "",
+    "exam_date": null,
+    "application_date_quote": "",
+    "date_source": "none",
+    "date_confidence": "low",
+    "application_method": "Şahsen veya Posta",
+    "is_cancellation_or_correction": false
   },
   "2156": {
-    "version": "4.0",
+    "version": "4.1",
     "job_id": 2156,
     "text_sha256": "c91572d2b28aca8d6e32e2ff12805c925ba5d9f776c73c2dd2bd4ddcef871e74",
     "source_type": "local_pdf",
@@ -36771,10 +37371,20 @@
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
     "summary_tr": "Munzur Üniversitesi'ne ait 657/4-B Sözleşmeli Personel Alım İlanı belgesinde pozisyon, adet, şart veya kadro tablosu bulunmamaktadır.",
-    "positions": []
+    "positions": [],
+    "is_scanned_pdf": false,
+    "date_verified": false,
+    "application_start_date": "",
+    "application_end_date": "",
+    "exam_date": null,
+    "application_date_quote": "",
+    "date_source": "none",
+    "date_confidence": "low",
+    "application_method": "",
+    "is_cancellation_or_correction": false
   },
   "2155": {
-    "version": "4.0",
+    "version": "4.1",
     "job_id": 2155,
     "text_sha256": "4ad0738ae781b61a629bc64edd600dd26c9842708c16446aab8c3e4779a9d93d",
     "source_type": "local_pdf",
@@ -36829,10 +37439,20 @@
           "2026 KPSS sonucu (B) grubuna ait herhangi bir kadro veya pozisyona yerleştirilmemiş olmak gerekir"
         ]
       }
-    ]
+    ],
+    "is_scanned_pdf": false,
+    "date_verified": false,
+    "application_start_date": "",
+    "application_end_date": "",
+    "exam_date": "2027-01-29",
+    "application_date_quote": "",
+    "date_source": "none",
+    "date_confidence": "low",
+    "application_method": "Kariyer Kapısı (e-Devlet)",
+    "is_cancellation_or_correction": false
   },
   "2153": {
-    "version": "4.0",
+    "version": "4.1",
     "job_id": 2153,
     "text_sha256": "09e1302cefd480cd22ab2e8be59a2a8f5d85cb14b9f916be72f595b5bf680098",
     "source_type": "db_raw_content",
@@ -36866,10 +37486,20 @@
           "Resmi Portal: https://kamuilan.sbb.gov.tr/"
         ]
       }
-    ]
+    ],
+    "is_scanned_pdf": true,
+    "date_verified": false,
+    "application_start_date": "",
+    "application_end_date": "",
+    "exam_date": null,
+    "application_date_quote": "",
+    "date_source": "scanned_pdf_pending_vl",
+    "date_confidence": "low",
+    "application_method": "",
+    "is_cancellation_or_correction": false
   },
   "2154": {
-    "version": "4.0",
+    "version": "4.1",
     "job_id": 2154,
     "text_sha256": "b0668ba5b478cb749fc564610f421b2d287a12db1fa81fe9be29c45ce2011360",
     "source_type": "local_pdf",
@@ -36916,10 +37546,20 @@
           "Başvuru yöntemi: Kariyer Kapısı platformu üzerinden elektronik başvuru"
         ]
       }
-    ]
+    ],
+    "is_scanned_pdf": false,
+    "date_verified": true,
+    "application_start_date": "2026-12-11",
+    "application_end_date": "2026-12-25",
+    "exam_date": null,
+    "application_date_quote": "BAŞVURU ŞEKLİ, YERİ VE ZAMANI Başvuru Tarihleri: 11.12.2026-25.12.2026 ➢ Başvurular, başlangıç tarihinde saat 09.00 itibarıyla başlayıp bitiş tarihind",
+    "date_source": "pdf_explicit_range",
+    "date_confidence": "high",
+    "application_method": "Kariyer Kapısı (e-Devlet)",
+    "is_cancellation_or_correction": false
   },
   "2152": {
-    "version": "4.0",
+    "version": "4.1",
     "job_id": 2152,
     "text_sha256": "3144d4c5e1cf417b09bdedc042dabe39339d41e697c5b47126431e7b7f79a294",
     "source_type": "local_pdf",
@@ -36966,10 +37606,20 @@
           "Adli sicil kaydı beyanı gerekli"
         ]
       }
-    ]
+    ],
+    "is_scanned_pdf": false,
+    "date_verified": true,
+    "application_start_date": "2026-12-19",
+    "application_end_date": "2027-01-08",
+    "exam_date": "2027-04-11",
+    "application_date_quote": "azanamazlar. Giriş sınavına başvuracak adayların, son başvuru tarihi 08/01/2027 itibarıyla aşağıdaki genel ve özel şartları taşımaları gerekir: a) 65",
+    "date_source": "pdf_explicit_deadline",
+    "date_confidence": "medium",
+    "application_method": "Kariyer Kapısı (e-Devlet)",
+    "is_cancellation_or_correction": false
   },
   "2150": {
-    "version": "4.0",
+    "version": "4.1",
     "job_id": 2150,
     "text_sha256": "2177b548ffcdc15e3df355938b6530b475668ea09410606d95fd83f51327c9f0",
     "source_type": "local_pdf",
@@ -36981,10 +37631,20 @@
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
     "summary_tr": "İçişleri Bakanlığı 4/B sözleşmeli personel alım ilanının başvuru süresi 18 Aralık 2026 saat 16.00'e kadar uzatılmıştır.",
-    "positions": []
+    "positions": [],
+    "is_scanned_pdf": false,
+    "date_verified": true,
+    "application_start_date": "",
+    "application_end_date": "2026-12-18",
+    "exam_date": null,
+    "application_date_quote": "sözleşmeli personel alım ilanının başvuru süresi 18 Aralık 2026 tarihi saat 16.00’ya kadar uzatılmıştır. İlanen duyurulur.",
+    "date_source": "pdf_explicit_deadline",
+    "date_confidence": "medium",
+    "application_method": "",
+    "is_cancellation_or_correction": false
   },
   "2151": {
-    "version": "4.0",
+    "version": "4.1",
     "job_id": 2151,
     "text_sha256": "a7d4d1663c02e6f778c44239665443f5586e3a2cc1a4178235ba2c61cbd4feb3",
     "source_type": "local_pdf",
@@ -37163,10 +37823,20 @@
           "Yazılı ve sözlü sınav"
         ]
       }
-    ]
+    ],
+    "is_scanned_pdf": false,
+    "date_verified": true,
+    "application_start_date": "2026-12-14",
+    "application_end_date": "2026-12-23",
+    "exam_date": null,
+    "application_date_quote": "NAV TAKVİMİ İşlem Tarih ve saat Kariyer Kapısı ön başvurusu 14 Aralık 2026 saat 09.00 – 23 Aralık 2026 saat 23.59 Ön inceleme sonuçlarının açıklanması 28 Aralık 2026 Ön inceleme sonu",
+    "date_source": "pdf_explicit_range",
+    "date_confidence": "high",
+    "application_method": "Kariyer Kapısı (e-Devlet)",
+    "is_cancellation_or_correction": false
   },
   "2147": {
-    "version": "4.0",
+    "version": "4.1",
     "job_id": 2147,
     "text_sha256": "c120bfa970f8fd71ef5eb68f3555fb10b8bdca45a1f9f30bf79ddd027504a4e4",
     "source_type": "local_pdf",
@@ -37240,10 +37910,20 @@
           "Nöbet usulü çalışmaya engel bir durumunun bulunmaması"
         ]
       }
-    ]
+    ],
+    "is_scanned_pdf": false,
+    "date_verified": true,
+    "application_start_date": "2026-12-19",
+    "application_end_date": "2026-12-28",
+    "exam_date": null,
+    "application_date_quote": "erinden 14.12.2026 tarihi Saat 09:00'dan itibaren 28.12.2026 tarihi Saat 13:00'e kadar yapılacaktır. Kariyer  Başvuru Tarihleri: [14.12.2026] – [28.12.2026",
+    "date_source": "pdf_explicit_deadline",
+    "date_confidence": "medium",
+    "application_method": "Kariyer Kapısı (e-Devlet)",
+    "is_cancellation_or_correction": false
   },
   "2148": {
-    "version": "4.0",
+    "version": "4.1",
     "job_id": 2148,
     "text_sha256": "f3cd5551138f3c46aff6031f8ba02faaa5bd6e2ae88c0335cce30ccbce649f5b",
     "source_type": "local_pdf",
@@ -37441,10 +38121,20 @@
           "Vardiyalı sistemde çalışma"
         ]
       }
-    ]
+    ],
+    "is_scanned_pdf": false,
+    "date_verified": true,
+    "application_start_date": "2026-12-19",
+    "application_end_date": "2026-12-29",
+    "exam_date": null,
+    "application_date_quote": "Başvuru Başlangıç Tarihi 14.12.2026 Son Başvuru Tarihi 29.12.2026 Başvuruların Yapılacağı İnternet Sitesi https://kariyerkapisi.gov.tr/",
+    "date_source": "pdf_explicit_deadline",
+    "date_confidence": "medium",
+    "application_method": "Kariyer Kapısı (e-Devlet)",
+    "is_cancellation_or_correction": false
   },
   "2158": {
-    "version": "4.0",
+    "version": "4.1",
     "job_id": 2158,
     "text_sha256": "516ccbb5604d805e388fff845cb54e0bcbeb5c076e1593950942f3a9ab9e21b6",
     "source_type": "local_pdf",
@@ -37711,10 +38401,20 @@
           "Yazılı ve/veya sözlü sınav yapılmayacaktır"
         ]
       }
-    ]
+    ],
+    "is_scanned_pdf": false,
+    "date_verified": true,
+    "application_start_date": "2026-12-08",
+    "application_end_date": "2026-12-22",
+    "exam_date": null,
+    "application_date_quote": "ps://kariyerkapisi.gov.tr/isealim internet adresi üzerinden 08/12/2026-22/12/2026 tarihleri arasında elektronik ortamda yapılacaktır. Başvurular, başlangıç tarih",
+    "date_source": "pdf_explicit_range",
+    "date_confidence": "high",
+    "application_method": "e-Devlet / Online",
+    "is_cancellation_or_correction": false
   },
   "2144": {
-    "version": "4.0",
+    "version": "4.1",
     "job_id": 2144,
     "text_sha256": "0cfd59e7f96d25ab58f65c003e4cf05dd6ccbfd2a463729fb8cc0460150c8876",
     "source_type": "local_pdf",
@@ -37828,10 +38528,20 @@
           "Yazılı ve sözlü sınavlarda en az 70 puan zorunlu"
         ]
       }
-    ]
+    ],
+    "is_scanned_pdf": false,
+    "date_verified": true,
+    "application_start_date": "2026-12-15",
+    "application_end_date": "2026-12-30",
+    "exam_date": "2027-01-14",
+    "application_date_quote": "ELER - BAŞVURU ŞEKLİ - YERİ – TARİHİ Adaylar, başvurularını 15.12.2026 - 30.12.2026 tarihleri arasında e-Devlet üzerinde Kariyer Kapısı https://kariyerkapisi.gov.t",
+    "date_source": "pdf_explicit_range",
+    "date_confidence": "high",
+    "application_method": "",
+    "is_cancellation_or_correction": false
   },
   "2145": {
-    "version": "4.0",
+    "version": "4.1",
     "job_id": 2145,
     "text_sha256": "c1ee63f94bb2df1ac9cc7f959fc9aa6128f760a699d195f8dc6b2dab68f7811c",
     "source_type": "local_pdf",
@@ -37897,7 +38607,17 @@
           "Yazılı ve sözlü sınav yapılmaz"
         ]
       }
-    ]
+    ],
+    "is_scanned_pdf": false,
+    "date_verified": true,
+    "application_start_date": "2026-12-15",
+    "application_end_date": "2026-12-29",
+    "exam_date": null,
+    "application_date_quote": "ps://kariyerkapisi.gov.tr/isealim internet adresi üzerinden 15/12/2026- 29/12/2026 tarihleri arasında alınacaktır.  Başvuru Tarihleri: [15/12/2026] – [29/12/2026",
+    "date_source": "pdf_explicit_range",
+    "date_confidence": "high",
+    "application_method": "Kariyer Kapısı (e-Devlet)",
+    "is_cancellation_or_correction": false
   },
   "2142": {
     "version": "4.0",
@@ -38092,7 +38812,7 @@
     ]
   },
   "2137": {
-    "version": "4.0",
+    "version": "4.1",
     "job_id": 2137,
     "text_sha256": "ca6594508fb2f32662134d79a38d2ea1ef60307dbee798d77539a922775fe02a",
     "source_type": "local_pdf",
@@ -38133,10 +38853,20 @@
           "Başvuru tarihleri: 18.12.2026 - 28.12.2026"
         ]
       }
-    ]
+    ],
+    "is_scanned_pdf": false,
+    "date_verified": true,
+    "application_start_date": "2026-12-18",
+    "application_end_date": "2026-12-28",
+    "exam_date": null,
+    "application_date_quote": "Müracaatlar, başvuru şartlarını taşıyan adaylar tarafından 18.12.2026-28.12.2026 (saat 16.30’a kadar) tarihleri arasında “sinav.diyanet.gov.tr” adresi üzerinden",
+    "date_source": "pdf_explicit_range",
+    "date_confidence": "high",
+    "application_method": "Kurum Web Portalı / Elektronik",
+    "is_cancellation_or_correction": false
   },
   "2136": {
-    "version": "4.0",
+    "version": "4.1",
     "job_id": 2136,
     "text_sha256": "3b859737311a2065890982b481d323e06c7023c513b8df917bcb75c5327a9bac",
     "source_type": "local_pdf",
@@ -38179,7 +38909,17 @@
           "7315 sayılı Güvenlik Soruşturması ve Arşiv Araştırması Kanunu gereğince güvenlik soruşturması sonucu olumlu olmak gerekmektedir"
         ]
       }
-    ]
+    ],
+    "is_scanned_pdf": false,
+    "date_verified": true,
+    "application_start_date": "2026-12-18",
+    "application_end_date": "2026-12-28",
+    "exam_date": "2027-03-20",
+    "application_date_quote": "Müracaatlar, başvuru şartlarını taşıyan adaylar tarafından 18.12.2026-28.12.2026 (saat 16.30’a kadar) tarihleri arasında “sinav.diyanet.gov.tr” adresi aracılığı",
+    "date_source": "pdf_explicit_range",
+    "date_confidence": "high",
+    "application_method": "Kurum Web Portalı / Elektronik",
+    "is_cancellation_or_correction": false
   },
   "2135": {
     "version": "4.0",
@@ -38220,7 +38960,7 @@
     ]
   },
   "2134": {
-    "version": "4.0",
+    "version": "4.1",
     "job_id": 2134,
     "text_sha256": "ef3c0a572f06bdcbce7edc7d061788bd8fd1ac7473a8ae21b81032736a7d3793",
     "source_type": "local_pdf",
@@ -38478,10 +39218,20 @@
           "Sözlü/uygulamalı sınav"
         ]
       }
-    ]
+    ],
+    "is_scanned_pdf": false,
+    "date_verified": true,
+    "application_start_date": "2026-12-19",
+    "application_end_date": "2026-12-27",
+    "exam_date": null,
+    "application_date_quote": "si üzerinden 17 Aralık 2026 tarihi saat 10:00’dan 27 Aralık 2026 tarihi saat 23:59’a kadar çevrimiçi olarak --- SAYFA 9 --- yapılacaktır. Başvuru için gerekli o",
+    "date_source": "pdf_explicit_deadline",
+    "date_confidence": "high",
+    "application_method": "Kariyer Kapısı (e-Devlet)",
+    "is_cancellation_or_correction": false
   },
   "2133": {
-    "version": "4.0",
+    "version": "4.1",
     "job_id": 2133,
     "text_sha256": "6be01f23682f60048dd3ca82a6c6772067f1e4a172483896f8e32379d3f40999",
     "source_type": "local_pdf",
@@ -38616,10 +39366,20 @@
         "gender": null,
         "special_notes": []
       }
-    ]
+    ],
+    "is_scanned_pdf": false,
+    "date_verified": false,
+    "application_start_date": "",
+    "application_end_date": "",
+    "exam_date": null,
+    "application_date_quote": "",
+    "date_source": "none",
+    "date_confidence": "low",
+    "application_method": "",
+    "is_cancellation_or_correction": false
   },
   "2131": {
-    "version": "4.0",
+    "version": "4.1",
     "job_id": 2131,
     "text_sha256": "95f0c712a062116c87811f4dc66f7a869d6fbf957bc633b0e32c03f4334b38eb",
     "source_type": "local_pdf",
@@ -38631,10 +39391,20 @@
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
     "summary_tr": "Ege Üniversitesi'ne 657 DMK 4/B kapsamında sözleşmeli personel alımına ilişkin KPSS-2026/2 merkezi yerleştirme duyurusu yayınlanmıştır. Tercihler 17-24 Aralık 2026 tarihleri arasında ÖSYM üzerinden yapılacak, yerleştirme KPSS puanı ve tercih kılavuzu esaslarına göre yazılı veya sözlü sınav yapılmaksızın gerçekleştirilecektir.",
-    "positions": []
+    "positions": [],
+    "is_scanned_pdf": false,
+    "date_verified": false,
+    "application_start_date": "",
+    "application_end_date": "",
+    "exam_date": null,
+    "application_date_quote": "",
+    "date_source": "none",
+    "date_confidence": "low",
+    "application_method": "",
+    "is_cancellation_or_correction": false
   },
   "2132": {
-    "version": "4.0",
+    "version": "4.1",
     "job_id": 2132,
     "text_sha256": "db723007367ea628c304cca2263bbbe709881d52a90d032ef3b8ca32ef972cd7",
     "source_type": "local_pdf",
@@ -38770,10 +39540,20 @@
           "Sadece bir pozisyona başvuru"
         ]
       }
-    ]
+    ],
+    "is_scanned_pdf": false,
+    "date_verified": true,
+    "application_start_date": "2026-12-17",
+    "application_end_date": "2027-01-04",
+    "exam_date": "2027-01-12",
+    "application_date_quote": "2.BAŞVURU ŞEKLİ, YERİ ve TARİHİ a) Sınav başvuruları 17/12/2026 tarihinde başlayacak ve başvurular 04/01/2027 tarihi saat 15:00’da sona erecektir. Adaylar başvurularını, e-Devlet üzerinden",
+    "date_source": "pdf_explicit_range",
+    "date_confidence": "high",
+    "application_method": "Kariyer Kapısı (e-Devlet)",
+    "is_cancellation_or_correction": false
   },
   "2130": {
-    "version": "4.0",
+    "version": "4.1",
     "job_id": 2130,
     "text_sha256": "c71811bd73a0a8ca3d18e0529db8d317e0560574dc6be22b18c9c0b0a50eaa51",
     "source_type": "local_pdf",
@@ -38785,10 +39565,20 @@
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
     "summary_tr": "Ankara Yıldırım Beyazıt Üniversitesi, 657 DMK 4/B kapsamında 15 sözleşmeli personel alım ilanı yayınladı. Pozisyonlar KPSS puan sıralamasıyla doldurulacak, tercihler 17-24 Aralık 2026 arasında yapılacak.",
-    "positions": []
+    "positions": [],
+    "is_scanned_pdf": false,
+    "date_verified": false,
+    "application_start_date": "",
+    "application_end_date": "",
+    "exam_date": null,
+    "application_date_quote": "",
+    "date_source": "none",
+    "date_confidence": "low",
+    "application_method": "",
+    "is_cancellation_or_correction": false
   },
   "2128": {
-    "version": "4.0",
+    "version": "4.1",
     "job_id": 2128,
     "text_sha256": "546d770b8e3f9b3b3c50c97c479b568871e791650ffa85ddc3b596cfeebeeb2c",
     "source_type": "local_pdf",
@@ -38828,7 +39618,17 @@
           "Bir pozisyona sadece 1 tercih"
         ]
       }
-    ]
+    ],
+    "is_scanned_pdf": false,
+    "date_verified": true,
+    "application_start_date": "2026-12-21",
+    "application_end_date": "2026-12-27",
+    "exam_date": null,
+    "application_date_quote": "üresi: A) Başvuru Şekli ve Süresi: 1) Adaylar başvurularını 21.12.2026-27.12.2026 tarihleri arasında son gün saat 23:59’a kadar Kariyer Kapısı (https://kariyerka",
+    "date_source": "pdf_explicit_range",
+    "date_confidence": "high",
+    "application_method": "Kariyer Kapısı (e-Devlet)",
+    "is_cancellation_or_correction": false
   },
   "2129": {
     "version": "4.0",
@@ -39194,7 +39994,7 @@
     ]
   },
   "2190": {
-    "version": "4.0",
+    "version": "4.1",
     "job_id": 2190,
     "text_sha256": "c97edc815a17c95a30807bac7328479a7c2024953e6076572b64a79ff9d4037c",
     "source_type": "local_pdf",
@@ -39386,10 +40186,20 @@
           "Felsefe ve Din Bilimleri (Mantık) alanında doktora yapıyor olmak"
         ]
       }
-    ]
+    ],
+    "is_scanned_pdf": false,
+    "date_verified": false,
+    "application_start_date": "",
+    "application_end_date": "",
+    "exam_date": null,
+    "application_date_quote": "",
+    "date_source": "none",
+    "date_confidence": "low",
+    "application_method": "Sadece Şahsen",
+    "is_cancellation_or_correction": false
   },
   "2166": {
-    "version": "4.0",
+    "version": "4.1",
     "job_id": 2166,
     "text_sha256": "c725674b93f442376e3e661da9ca258fedd7e42bc7e248b9a96e071feaa16e7a",
     "source_type": "local_pdf",
@@ -39432,10 +40242,20 @@
           "Sözlü sınavda en az 70 puan şartı"
         ]
       }
-    ]
+    ],
+    "is_scanned_pdf": false,
+    "date_verified": true,
+    "application_start_date": "2027-01-13",
+    "application_end_date": "2027-01-20",
+    "exam_date": null,
+    "application_date_quote": "IV- SINAV BAŞVURUSU - Sınava ön başvurular 13-20 Ocak 2027 tarihleri arasında, nihai başvurular ise 29 Ocak - 3 Şubat 2027 tarihleri arası",
+    "date_source": "pdf_explicit_range",
+    "date_confidence": "high",
+    "application_method": "",
+    "is_cancellation_or_correction": false
   },
   "2149": {
-    "version": "4.0",
+    "version": "4.1",
     "job_id": 2149,
     "text_sha256": "0e98ba51eecf635776335189ee1f59d2d52b8231f436f3dc4ecdd2457a9c81e2",
     "source_type": "local_pdf",
@@ -39530,10 +40350,20 @@
           "Askerlik şartı (erkekler için)"
         ]
       }
-    ]
+    ],
+    "is_scanned_pdf": false,
+    "date_verified": true,
+    "application_start_date": "2026-12-19",
+    "application_end_date": "2027-01-20",
+    "exam_date": null,
+    "application_date_quote": "YERİ Başvurular, 06/01/2027 tarihinden başlayarak 20/01/2027 tarihi saat 23.59'a kadar e-Devlet Kapısı “İpekyolu Kalkınma Ajansı –Kamu İşe Alım” hizmeti ara",
+    "date_source": "pdf_explicit_deadline",
+    "date_confidence": "high",
+    "application_method": "Kariyer Kapısı (e-Devlet)",
+    "is_cancellation_or_correction": false
   },
   "2143": {
-    "version": "4.0",
+    "version": "4.1",
     "job_id": 2143,
     "text_sha256": "1aecf28fb6b1556bb3207d7f3125af0d9483f569f98dadbee6595dcd69033a0d",
     "source_type": "local_pdf",
@@ -39952,7 +40782,17 @@
           "Sözlü sınav"
         ]
       }
-    ]
+    ],
+    "is_scanned_pdf": false,
+    "date_verified": true,
+    "application_start_date": "2026-12-15",
+    "application_end_date": "2026-12-21",
+    "exam_date": null,
+    "application_date_quote": "ve Türkiye İş Kurumu web sitesi www.iskur.gov.tr üzerinden 15.12.2026 – 21.12.2026 tarihleri arasında Genel Şartlar: - İŞKUR'da ilan edilen işgücü talebinde belir",
+    "date_source": "pdf_explicit_range",
+    "date_confidence": "high",
+    "application_method": "İŞKUR (e-Şube / ALO 170)",
+    "is_cancellation_or_correction": false
   },
   "2255": {
     "version": "4.0",
@@ -40827,7 +41667,7 @@
     "positions": []
   },
   "2231": {
-    "version": "4.0",
+    "version": "4.1",
     "job_id": 2231,
     "text_sha256": "059018b97437a45b1fa8161fbd5b8456908028cee526029c524ad71d7cd14c40",
     "source_type": "resmi_gazete_pdf",
@@ -40839,7 +41679,17 @@
     "is_academic_doc": true,
     "is_non_recruitment_doc": false,
     "summary_tr": "Tarsus Üniversitesi Rektörlüğü tarafından Öğretim Üyesi Alım İlanı yayınlanmıştır.",
-    "positions": []
+    "positions": [],
+    "is_scanned_pdf": false,
+    "date_verified": false,
+    "application_start_date": "",
+    "application_end_date": "",
+    "exam_date": null,
+    "application_date_quote": "",
+    "date_source": "none",
+    "date_confidence": "low",
+    "application_method": "",
+    "is_cancellation_or_correction": false
   },
   "2230": {
     "version": "4.0",
@@ -41899,7 +42749,7 @@
     ]
   },
   "2223": {
-    "version": "4.0",
+    "version": "4.1",
     "job_id": 2223,
     "text_sha256": "62601a83f8f63ad44289ef6e4072985e2823a4e03a2c703c9475815cc84bf558",
     "source_type": "resmi_gazete_pdf",
@@ -41962,7 +42812,17 @@
           "657 Sayılı Devlet Memurları Kanunu 48. Maddesindeki genel şartları sağlamak"
         ]
       }
-    ]
+    ],
+    "is_scanned_pdf": false,
+    "date_verified": true,
+    "application_start_date": "2026-12-21",
+    "application_end_date": "2027-01-05",
+    "exam_date": null,
+    "application_date_quote": "aşvuru yapmalıdırlar. Başvurular ilanın Resmî Gazete ’de yayınlandığı tarihten itibaren 15 (on beş) gündür. İlanda belirtilen kadrolara başvuru için gerekli",
+    "date_source": "pdf_relative_duration",
+    "date_confidence": "medium",
+    "application_method": "Şahsen Başvuru",
+    "is_cancellation_or_correction": false
   },
   "2228": {
     "version": "4.0",
@@ -42157,7 +43017,7 @@
     ]
   },
   "2222": {
-    "version": "4.0",
+    "version": "4.1",
     "job_id": 2222,
     "text_sha256": "1cdce930136ebcf3e139410a2c3a9205ceff89f0563c2658528174f52a6575f4",
     "source_type": "local_pdf",
@@ -42169,7 +43029,17 @@
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
     "summary_tr": "Cumhurbaşkanlığı Devlet Arşivleri Başkanlığı tarafından 4/B Sözleşmeli Personel Alım İlanı yayımlanmıştır. Belge metninde pozisyon, adet, şartlar veya KPSS puan türü gibi alım kadro bilgileri yer almamaktadır.",
-    "positions": []
+    "positions": [],
+    "is_scanned_pdf": true,
+    "date_verified": false,
+    "application_start_date": "",
+    "application_end_date": "",
+    "exam_date": null,
+    "application_date_quote": "",
+    "date_source": "scanned_pdf_pending_vl",
+    "date_confidence": "low",
+    "application_method": "",
+    "is_cancellation_or_correction": false
   },
   "2258": {
     "version": "4.0",
@@ -43270,7 +44140,7 @@
     ]
   },
   "2259": {
-    "version": "4.0",
+    "version": "4.1",
     "job_id": 2259,
     "text_sha256": "56b5e237a807c1be68a59523d422f09831c39a2aa2997af30c3312e098edebf6",
     "source_type": "resmi_gazete_pdf",
@@ -43341,10 +44211,20 @@
           "65 70 (SAY/ SÖZ/ EA)"
         ]
       }
-    ]
+    ],
+    "is_scanned_pdf": false,
+    "date_verified": false,
+    "application_start_date": "",
+    "application_end_date": "",
+    "exam_date": null,
+    "application_date_quote": "",
+    "date_source": "none",
+    "date_confidence": "low",
+    "application_method": "",
+    "is_cancellation_or_correction": true
   },
   "2264": {
-    "version": "4.0",
+    "version": "4.1",
     "job_id": 2264,
     "text_sha256": "4e915bf19d84a1eee91f0d5b5cc6b45221b5a954ffb0148dcf31f84ec01a7bf7",
     "source_type": "resmi_gazete_pdf",
@@ -43472,7 +44352,17 @@
           "4 adet dijital dosya (Flashdisk) şartı"
         ]
       }
-    ]
+    ],
+    "is_scanned_pdf": false,
+    "date_verified": true,
+    "application_start_date": "2026-12-22",
+    "application_end_date": "2027-01-06",
+    "exam_date": null,
+    "application_date_quote": "tibaren başlamaktadır. Başvuru Tarihi: 22.12.2026 Son başvuru tarihi: 06.01.2027 Çarşamba günü mesai bitimi. İlanla ilgili tüm bilgilere Üniversitemiz",
+    "date_source": "pdf_explicit_deadline",
+    "date_confidence": "medium",
+    "application_method": "",
+    "is_cancellation_or_correction": false
   },
   "2225": {
     "version": "4.0",
@@ -43957,7 +44847,7 @@
     ]
   },
   "2278": {
-    "version": "4.0",
+    "version": "4.1",
     "job_id": 2278,
     "text_sha256": "6ae85e3b12ab88f3ce2f80af033cbdfaca9a744cc93aaab8167f6de97f096c96",
     "source_type": "resmi_gazete_pdf",
@@ -44020,7 +44910,17 @@
           "Başvuru Yeri: Tıp Fakültesi"
         ]
       }
-    ]
+    ],
+    "is_scanned_pdf": false,
+    "date_verified": false,
+    "application_start_date": "",
+    "application_end_date": "",
+    "exam_date": null,
+    "application_date_quote": "",
+    "date_source": "none",
+    "date_confidence": "low",
+    "application_method": "",
+    "is_cancellation_or_correction": true
   },
   "2285": {
     "version": "4.0",
@@ -45817,7 +46717,7 @@
     "positions": []
   },
   "2304": {
-    "version": "4.0",
+    "version": "4.1",
     "job_id": 2304,
     "text_sha256": "051a86d9dd1a3ceeb868fc81e95087d4dfa51de8aa92736ef092874f60df7018",
     "source_type": "db_raw_content",
@@ -45829,7 +46729,17 @@
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
     "summary_tr": "Belge metni sadece ilan başlığı ve bağlantıyı içerir; kadro/pozisyon satırı bulunmamaktadır.",
-    "positions": []
+    "positions": [],
+    "is_scanned_pdf": true,
+    "date_verified": false,
+    "application_start_date": "",
+    "application_end_date": "",
+    "exam_date": null,
+    "application_date_quote": "",
+    "date_source": "scanned_pdf_pending_vl",
+    "date_confidence": "low",
+    "application_method": "",
+    "is_cancellation_or_correction": false
   },
   "2303": {
     "version": "4.0",
@@ -46095,7 +47005,7 @@
     "positions": []
   },
   "2334": {
-    "version": "4.0",
+    "version": "4.1",
     "job_id": 2334,
     "text_sha256": "004b204996fdeb0e08bab89a9e3224c47381af93b147b006de5bf038e10b6e76",
     "source_type": "resmi_gazete_pdf",
@@ -46107,10 +47017,20 @@
     "is_academic_doc": true,
     "is_non_recruitment_doc": false,
     "summary_tr": "Avrasya Üniversitesi Rektörlüğü tarafından Öğretim Üyesi ve Öğretim Elemanı alım ilanı yayınlanmıştır. Belge metninde pozisyon, adet, bölüm, puan türü, yaş ve sertifika gibi detaylı alım şartları yer almamaktadır.",
-    "positions": []
+    "positions": [],
+    "is_scanned_pdf": false,
+    "date_verified": false,
+    "application_start_date": "",
+    "application_end_date": "",
+    "exam_date": null,
+    "application_date_quote": "",
+    "date_source": "none",
+    "date_confidence": "low",
+    "application_method": "",
+    "is_cancellation_or_correction": false
   },
   "2332": {
-    "version": "4.0",
+    "version": "4.1",
     "job_id": 2332,
     "text_sha256": "a25b8e0f3a5f14c7c7b2c0fcf01c649a5b4ec253a5c4f7c5687effcf084e1da6",
     "source_type": "resmi_gazete_pdf",
@@ -46179,10 +47099,20 @@
           "KPSS puanı ile sözlü sınav puanının aritmetik ortalaması alınacaktır"
         ]
       }
-    ]
+    ],
+    "is_scanned_pdf": false,
+    "date_verified": true,
+    "application_start_date": "2027-02-08",
+    "application_end_date": "2027-02-10",
+    "exam_date": "2027-02-25",
+    "application_date_quote": "sınava katılabilmek için; a) Başvurular elektronik ortamda, 08/02/2027-10/02/2027 tarihleri arasında istenilen belgeler eklenmek suretiyle Belediyemizin personel",
+    "date_source": "pdf_explicit_range",
+    "date_confidence": "high",
+    "application_method": "E-Posta veya Şahsen / Posta",
+    "is_cancellation_or_correction": false
   },
   "2331": {
-    "version": "4.0",
+    "version": "4.1",
     "job_id": 2331,
     "text_sha256": "fc823112813d63f0f8f35f2a112bf067a07450c4d1a6e672d2c0ed1adbca55e6",
     "source_type": "resmi_gazete_pdf",
@@ -46224,10 +47154,20 @@
           "Sözlü sınav (Anayasa, Atatürk İlkeleri ve İnkılâp Tarihi, 657 Sayılı Devlet Memurları Kanunu, Mahalli İdareler ile ilgili temel mevzuat, mesleki ve uygulamalı bilgi)"
         ]
       }
-    ]
+    ],
+    "is_scanned_pdf": false,
+    "date_verified": true,
+    "application_start_date": "2027-02-01",
+    "application_end_date": "2027-02-03",
+    "exam_date": "2027-02-23",
+    "application_date_quote": "sınava katılabilmek için; a) Başvurular elektronik ortamda, 01/02/2027 - 03/02/2027 tarihleri arasında istenilen belgeler eklenmek suretiyle Belediyemizin iletisim",
+    "date_source": "pdf_explicit_range",
+    "date_confidence": "high",
+    "application_method": "E-Posta veya Şahsen / Posta",
+    "is_cancellation_or_correction": false
   },
   "2333": {
-    "version": "4.0",
+    "version": "4.1",
     "job_id": 2333,
     "text_sha256": "d4e1bc13457360271b9c610e891e24013f72f3a6b28ec358e9f1141d795082c7",
     "source_type": "resmi_gazete_pdf",
@@ -46324,10 +47264,20 @@
           "KPSS (B) grubu"
         ]
       }
-    ]
+    ],
+    "is_scanned_pdf": false,
+    "date_verified": true,
+    "application_start_date": "2027-02-01",
+    "application_end_date": "2027-02-05",
+    "exam_date": null,
+    "application_date_quote": "4. BAŞVURU YERİ, TARİHİ VE ŞEKLİ: a) Başvurular, 01/02/2027 – 05/02/2027 tarihleri arasında e-Devlet Kapısı Tekirdağ Büyükşehir Belediyesi – Kariyer Kap",
+    "date_source": "pdf_explicit_range",
+    "date_confidence": "high",
+    "application_method": "Kariyer Kapısı (e-Devlet)",
+    "is_cancellation_or_correction": false
   },
   "2330": {
-    "version": "4.0",
+    "version": "4.1",
     "job_id": 2330,
     "text_sha256": "6b5d0fd26a5ddb8136cc4b6b937d9e8ef4dcb42088a4775f2e5ec728b8a9fdfe",
     "source_type": "resmi_gazete_pdf",
@@ -46427,10 +47377,20 @@
           "Son başvuru tarihi: 11 Ocak 2027"
         ]
       }
-    ]
+    ],
+    "is_scanned_pdf": false,
+    "date_verified": false,
+    "application_start_date": "",
+    "application_end_date": "",
+    "exam_date": null,
+    "application_date_quote": "",
+    "date_source": "none",
+    "date_confidence": "low",
+    "application_method": "E-Posta / Elektronik Başvuru",
+    "is_cancellation_or_correction": false
   },
   "2337": {
-    "version": "4.0",
+    "version": "4.1",
     "job_id": 2337,
     "text_sha256": "e1836028f20d85d2a95fc9a71c2c906deab26eaad1377a38f5ff8a3616dc1570",
     "source_type": "resmi_gazete_pdf",
@@ -46540,10 +47500,20 @@
           "Sözlü ve uygulamalı sınav"
         ]
       }
-    ]
+    ],
+    "is_scanned_pdf": false,
+    "date_verified": true,
+    "application_start_date": "2027-02-15",
+    "application_end_date": "2027-02-17",
+    "exam_date": "2027-02-26",
+    "application_date_quote": "sınava katılabilmek için; a) Başvurular elektronik ortamda, 15/02/2027 - 17/02/2027 tarihleri arasında istenilen belgeler eklenmek suretiyle Belediyemizin insankay",
+    "date_source": "pdf_explicit_range",
+    "date_confidence": "high",
+    "application_method": "E-Posta veya Şahsen / Posta",
+    "is_cancellation_or_correction": false
   },
   "2338": {
-    "version": "4.0",
+    "version": "4.1",
     "job_id": 2338,
     "text_sha256": "7926c33f2da7014ebd6092ef07b30235e648138eee4735d6e3a1be8761efdafe",
     "source_type": "resmi_gazete_pdf",
@@ -46623,10 +47593,20 @@
           "Itfaiye teşkilatının çalışma şartlarına uygun olmak"
         ]
       }
-    ]
+    ],
+    "is_scanned_pdf": false,
+    "date_verified": true,
+    "application_start_date": "2027-02-01",
+    "application_end_date": "2027-02-03",
+    "exam_date": "2027-02-16",
+    "application_date_quote": ": Adaylar, sözlü ve uygulamalı sınava katılabilmek için; a) 01/02/2027 tarihinden 03/02/2027 tarihi mesai bitimine kadar, yukarıda sayılan belgeler ile birlikte, boy ve kil",
+    "date_source": "pdf_explicit_range",
+    "date_confidence": "high",
+    "application_method": "Sadece Şahsen",
+    "is_cancellation_or_correction": false
   },
   "2336": {
-    "version": "4.0",
+    "version": "4.1",
     "job_id": 2336,
     "text_sha256": "3b986a8d6868ffa6841c7164cf6abff1d5fac6b75fb9ed45db8921d3beedad9c",
     "source_type": "resmi_gazete_pdf",
@@ -46711,10 +47691,20 @@
           "Sözlü sınav konuları: Türkiye Cumhuriyeti Anayasası, Atatürk İlkeleri ve İnkılâp Tarihi, 657 sayılı Devlet Memurları Kanunu, Mahalli idarelerle ilgili Temel Mevzuat konuları ile kadro unvanına ilişkin mesleki ve uygulama"
         ]
       }
-    ]
+    ],
+    "is_scanned_pdf": false,
+    "date_verified": true,
+    "application_start_date": "2027-02-08",
+    "application_end_date": "2027-02-12",
+    "exam_date": "2027-03-05",
+    "application_date_quote": "sınava katılabilmek için; a. Elektronik ortamda başvurular, 08/02/2027 – 12/02/2027 tarihleri arasında istenilen belgeler eklenmek suretiyle Bilecik İl Özel İdares",
+    "date_source": "pdf_explicit_range",
+    "date_confidence": "high",
+    "application_method": "E-Posta veya Şahsen / Posta",
+    "is_cancellation_or_correction": false
   },
   "2335": {
-    "version": "4.0",
+    "version": "4.1",
     "job_id": 2335,
     "text_sha256": "1c08265fecd85d8344ba042d345917eda0d015a49f9f98f991d77fdf6af5081d",
     "source_type": "db_raw_content",
@@ -46726,6 +47716,366 @@
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
     "summary_tr": "Akdeniz Üniversitesi Rektörlüğü'ne ait ilan metni, Resmi Gazete sayısı ve bağlantısı dışında herhangi bir kadro, pozisyon veya başvuru şartı içermemektedir.",
-    "positions": []
+    "positions": [],
+    "is_scanned_pdf": true,
+    "date_verified": false,
+    "application_start_date": "",
+    "application_end_date": "",
+    "exam_date": null,
+    "application_date_quote": "",
+    "date_source": "scanned_pdf_pending_vl",
+    "date_confidence": "low",
+    "application_method": "",
+    "is_cancellation_or_correction": false
+  },
+  "2308": {
+    "version": "4.1",
+    "job_id": 2308,
+    "is_scanned_pdf": false,
+    "date_verified": true,
+    "application_start_date": "2026-12-25",
+    "application_end_date": "2027-01-08",
+    "exam_date": null,
+    "application_date_quote": "1- Başvuru Tarihleri: 25.12.2026 - 08.01.2027 tarihleri arasındadır. 2- Başvurular sadece http://abas.duzce.edu.tr adresinde",
+    "date_source": "pdf_explicit_range",
+    "date_confidence": "high",
+    "application_method": "E-Posta / Elektronik Başvuru",
+    "is_cancellation_or_correction": false
+  },
+  "2306": {
+    "version": "4.1",
+    "job_id": 2306,
+    "is_scanned_pdf": false,
+    "date_verified": false,
+    "application_start_date": "",
+    "application_end_date": "",
+    "exam_date": null,
+    "application_date_quote": "",
+    "date_source": "none",
+    "date_confidence": "low",
+    "application_method": "Şahsen Başvuru",
+    "is_cancellation_or_correction": false
+  },
+  "2208": {
+    "version": "4.1",
+    "job_id": 2208,
+    "is_scanned_pdf": false,
+    "date_verified": true,
+    "application_start_date": "2026-12-19",
+    "application_end_date": "2026-12-20",
+    "exam_date": null,
+    "application_date_quote": "yayımlandığı tarih dahil) itibaren 15 gün içinde 20.12.2026 tarihi saat 23.59’a kadar) https://basvuru.atu.edu.tr Ayrıntılı bilgi ve belgelere www.atu.edu.",
+    "date_source": "pdf_explicit_deadline",
+    "date_confidence": "medium",
+    "application_method": "e-Devlet / Online",
+    "is_cancellation_or_correction": false
+  },
+  "2206": {
+    "version": "4.1",
+    "job_id": 2206,
+    "is_scanned_pdf": false,
+    "date_verified": true,
+    "application_start_date": "2026-12-19",
+    "application_end_date": "2027-01-03",
+    "exam_date": null,
+    "application_date_quote": "4- Başvuru süresi, Resmî Gazete’de yayımlandığı tarihten itibaren 15 (onbeş) gün olup mesai bitimine (17:00) kadardır. Son başvuru tari",
+    "date_source": "pdf_relative_duration",
+    "date_confidence": "medium",
+    "application_method": "Şahsen veya Posta",
+    "is_cancellation_or_correction": false
+  },
+  "2205": {
+    "version": "4.1",
+    "job_id": 2205,
+    "is_scanned_pdf": false,
+    "date_verified": true,
+    "application_start_date": "2026-12-19",
+    "application_end_date": "2026-12-21",
+    "exam_date": null,
+    "application_date_quote": "nacaktır. Adayların istenilen belgelerle birlikte 21.12.2026 tarihi mesai bitimine kadar Üniversitemiz Personel Daire Başkanlığına şahsen müracaat etmeleri ge",
+    "date_source": "pdf_explicit_deadline",
+    "date_confidence": "medium",
+    "application_method": "Şahsen Başvuru",
+    "is_cancellation_or_correction": false
+  },
+  "2202": {
+    "version": "4.1",
+    "job_id": 2202,
+    "is_scanned_pdf": false,
+    "date_verified": true,
+    "application_start_date": "2026-12-19",
+    "application_end_date": "2027-01-03",
+    "exam_date": null,
+    "application_date_quote": "3. Başvuru süresi ilanın Resmî Gazete’de yayım tarihi itibariyle 15 gündür. (Son başvuru günü saat: 17:30’da ilan başvuru si",
+    "date_source": "pdf_relative_duration",
+    "date_confidence": "medium",
+    "application_method": "e-Devlet / Online",
+    "is_cancellation_or_correction": false
+  },
+  "2201": {
+    "version": "4.1",
+    "job_id": 2201,
+    "is_scanned_pdf": false,
+    "date_verified": true,
+    "application_start_date": "2026-12-19",
+    "application_end_date": "2026-12-23",
+    "exam_date": null,
+    "application_date_quote": "apılacaktır. İlan başvuru tarihi: 09.12.2026 İlan son başvuru tarihi: 23.12.2026 İlan olunur. İlan başvuru tarihi: 09.12.2026 İlan son başvuru tarihi:",
+    "date_source": "pdf_explicit_deadline",
+    "date_confidence": "medium",
+    "application_method": "E-Posta veya Şahsen / Posta",
+    "is_cancellation_or_correction": false
+  },
+  "2198": {
+    "version": "4.1",
+    "job_id": 2198,
+    "is_scanned_pdf": false,
+    "date_verified": true,
+    "application_start_date": "2026-12-10",
+    "application_end_date": "2026-12-24",
+    "exam_date": null,
+    "application_date_quote": "1-BAŞVURU SÜRESİ: Başvurular; 10/12/2026-24/12/2026 tarihleri arasında https://personelilan.sinop.edu.tr/ adresinden yapılacaktır.",
+    "date_source": "pdf_explicit_range",
+    "date_confidence": "high",
+    "application_method": "Şahsen Başvuru",
+    "is_cancellation_or_correction": false
+  },
+  "2195": {
+    "version": "4.1",
+    "job_id": 2195,
+    "is_scanned_pdf": false,
+    "date_verified": true,
+    "application_start_date": "2026-12-19",
+    "application_end_date": "2027-01-03",
+    "exam_date": null,
+    "application_date_quote": "yesi alınacaktır. Başvuru süresi ilanın Resmi Gazete’de yayımlandığı tarihten itibaren 15 (on beş) gündür. GENEL AÇIKLAMALAR: 1- İlgililerin 657 sayılı Kan",
+    "date_source": "pdf_relative_duration",
+    "date_confidence": "medium",
+    "application_method": "Şahsen Başvuru",
+    "is_cancellation_or_correction": false
+  },
+  "2194": {
+    "version": "4.1",
+    "job_id": 2194,
+    "is_scanned_pdf": false,
+    "date_verified": true,
+    "application_start_date": "2026-12-19",
+    "application_end_date": "2027-01-03",
+    "exam_date": null,
+    "application_date_quote": "apsayan belgeleri içeren 1 adet USB ile ilanın yayım tarihinden itibaren 15 gün içinde Personel Daire Başkanlığı’na, * Doktor Öğretim Üy",
+    "date_source": "pdf_relative_duration",
+    "date_confidence": "medium",
+    "application_method": "",
+    "is_cancellation_or_correction": false
+  },
+  "2191": {
+    "version": "4.1",
+    "job_id": 2191,
+    "is_scanned_pdf": false,
+    "date_verified": false,
+    "application_start_date": "",
+    "application_end_date": "",
+    "exam_date": null,
+    "application_date_quote": "",
+    "date_source": "none",
+    "date_confidence": "low",
+    "application_method": "E-Posta veya Şahsen / Posta",
+    "is_cancellation_or_correction": false
+  },
+  "2189": {
+    "version": "4.1",
+    "job_id": 2189,
+    "is_scanned_pdf": false,
+    "date_verified": false,
+    "application_start_date": "",
+    "application_end_date": "",
+    "exam_date": null,
+    "application_date_quote": "",
+    "date_source": "none",
+    "date_confidence": "low",
+    "application_method": "Kurum Web Portalı / Elektronik",
+    "is_cancellation_or_correction": false
+  },
+  "2188": {
+    "version": "4.1",
+    "job_id": 2188,
+    "is_scanned_pdf": false,
+    "date_verified": true,
+    "application_start_date": "2026-12-19",
+    "application_end_date": "2027-01-03",
+    "exam_date": null,
+    "application_date_quote": "sayılacaktır. Son baĢvuru tarihi ilanın Resmi Gazetede yayınlandığı tarihten itibaren 15 gündür. Profesör unvanı olanlar Doçent kadrolarına, Doçe",
+    "date_source": "pdf_relative_duration",
+    "date_confidence": "medium",
+    "application_method": "E-Posta veya Şahsen / Posta",
+    "is_cancellation_or_correction": false
+  },
+  "2187": {
+    "version": "4.1",
+    "job_id": 2187,
+    "is_scanned_pdf": false,
+    "date_verified": true,
+    "application_start_date": "2026-12-19",
+    "application_end_date": "2026-12-28",
+    "exam_date": null,
+    "application_date_quote": "14.12.2026 Başvuru Başlangıç Tarihi : 14.12.2026 Son Başvuru Tarihi : 28.12.2026 Ön Değerlendirme İlan Tarihi : 31.12.2026 Sınav Giriş Tarihi : 07.01.",
+    "date_source": "pdf_explicit_deadline",
+    "date_confidence": "medium",
+    "application_method": "Şahsen veya Posta",
+    "is_cancellation_or_correction": false
+  },
+  "2186": {
+    "version": "4.1",
+    "job_id": 2186,
+    "is_scanned_pdf": false,
+    "date_verified": true,
+    "application_start_date": "2026-12-19",
+    "application_end_date": "2026-12-29",
+    "exam_date": null,
+    "application_date_quote": "n Tarihi : 15.12.2026 Başvuru Tarihi : 15.12.2026 Son Başvuru Tarihi : 29.12.2026 Başvuru Tarihi : 15.12.2026 Son Başvuru Tarihi : 29.12.2026 BİRİM BÖL",
+    "date_source": "pdf_explicit_deadline",
+    "date_confidence": "medium",
+    "application_method": "Şahsen Başvuru",
+    "is_cancellation_or_correction": false
+  },
+  "2185": {
+    "version": "4.1",
+    "job_id": 2185,
+    "is_scanned_pdf": true,
+    "date_verified": false,
+    "application_start_date": "",
+    "application_end_date": "",
+    "exam_date": null,
+    "application_date_quote": "",
+    "date_source": "scanned_pdf_pending_vl",
+    "date_confidence": "low",
+    "application_method": "",
+    "is_cancellation_or_correction": false
+  },
+  "2177": {
+    "version": "4.1",
+    "job_id": 2177,
+    "is_scanned_pdf": false,
+    "date_verified": true,
+    "application_start_date": "2026-12-19",
+    "application_end_date": "2026-12-30",
+    "exam_date": null,
+    "application_date_quote": "al edebilir. Başvuru Başlangıç Tarihi :16.12.2026 Son Başvuru Tarihi :30.12.2026 • Öğretim Üyesi kadrolarına başvurular: Üniversite Bilgi Yönetim Sist",
+    "date_source": "pdf_explicit_deadline",
+    "date_confidence": "high",
+    "application_method": "E-Posta / Elektronik Başvuru",
+    "is_cancellation_or_correction": false
+  },
+  "2175": {
+    "version": "4.1",
+    "job_id": 2175,
+    "is_scanned_pdf": false,
+    "date_verified": false,
+    "application_start_date": "",
+    "application_end_date": "",
+    "exam_date": null,
+    "application_date_quote": "",
+    "date_source": "none",
+    "date_confidence": "low",
+    "application_method": "Şahsen Başvuru",
+    "is_cancellation_or_correction": false
+  },
+  "2174": {
+    "version": "4.1",
+    "job_id": 2174,
+    "is_scanned_pdf": false,
+    "date_verified": true,
+    "application_start_date": "2026-12-19",
+    "application_end_date": "2027-01-03",
+    "exam_date": null,
+    "application_date_quote": "amalar 1. Adaylar başvurularını, ilanın Resmî Gazete’de yayımlandığı tarihten itibaren 15 gün içerisinde şahsen veya posta yoluyla yapmalıdır. 2. Üniversi",
+    "date_source": "pdf_relative_duration",
+    "date_confidence": "medium",
+    "application_method": "Şahsen veya Posta",
+    "is_cancellation_or_correction": false
+  },
+  "2172": {
+    "version": "4.1",
+    "job_id": 2172,
+    "is_scanned_pdf": false,
+    "date_verified": false,
+    "application_start_date": "",
+    "application_end_date": "",
+    "exam_date": null,
+    "application_date_quote": "",
+    "date_source": "none",
+    "date_confidence": "low",
+    "application_method": "Şahsen veya Posta",
+    "is_cancellation_or_correction": false
+  },
+  "2171": {
+    "version": "4.1",
+    "job_id": 2171,
+    "is_scanned_pdf": false,
+    "date_verified": false,
+    "application_start_date": "",
+    "application_end_date": "",
+    "exam_date": null,
+    "application_date_quote": "",
+    "date_source": "none",
+    "date_confidence": "low",
+    "application_method": "",
+    "is_cancellation_or_correction": false
+  },
+  "2170": {
+    "version": "4.1",
+    "job_id": 2170,
+    "is_scanned_pdf": false,
+    "date_verified": true,
+    "application_start_date": "2026-12-19",
+    "application_end_date": "2027-01-03",
+    "exam_date": null,
+    "application_date_quote": "yesi alınacaktır. Tüm başvurular ilanın Resmî Gazete’de yayımlandığı tarihten itibaren 15 gün içerisinde https://gaunay.gantep.edu.tr/ adresi üzerinden on",
+    "date_source": "pdf_relative_duration",
+    "date_confidence": "medium",
+    "application_method": "Şahsen Başvuru",
+    "is_cancellation_or_correction": false
+  },
+  "2169": {
+    "version": "4.1",
+    "job_id": 2169,
+    "is_scanned_pdf": false,
+    "date_verified": false,
+    "application_start_date": "",
+    "application_end_date": "",
+    "exam_date": null,
+    "application_date_quote": "",
+    "date_source": "none",
+    "date_confidence": "low",
+    "application_method": "E-Posta veya Şahsen / Posta",
+    "is_cancellation_or_correction": false
+  },
+  "2146": {
+    "version": "4.1",
+    "job_id": 2146,
+    "is_scanned_pdf": false,
+    "date_verified": true,
+    "application_start_date": "2026-12-14",
+    "application_end_date": "2026-12-25",
+    "exam_date": null,
+    "application_date_quote": "II- BAŞVURU ŞEKLİ, YERİ VE ZAMANI 1) Adaylar başvurularını, 14 Aralık 2026 - 25 Aralık 2026 tarihleri arasında e-Devlet Kapısı üzerinden “Siber Güvenlik Başkanlığı - Kariy",
+    "date_source": "pdf_explicit_range",
+    "date_confidence": "high",
+    "application_method": "",
+    "is_cancellation_or_correction": false
+  },
+  "1879": {
+    "version": "4.1",
+    "job_id": 1879,
+    "is_scanned_pdf": false,
+    "date_verified": true,
+    "application_start_date": "2026-12-08",
+    "application_end_date": "2026-12-22",
+    "exam_date": null,
+    "application_date_quote": "şime geçilebilir. İlk Başvuru Tarihi : 08.12.2026 Son Başvuru Tarihi : 22.12.2026 İlk Başvuru Tarihi : 08.12.2026 Son Başvuru Tarihi : 22.12.2026 --- S",
+    "date_source": "pdf_explicit_deadline",
+    "date_confidence": "medium",
+    "application_method": "E-Posta veya Şahsen / Posta",
+    "is_cancellation_or_correction": false
   }
 }

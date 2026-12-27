@@ -370,12 +370,16 @@ INSTITUTION_SUFFIXES = [
     "BELEDİYESİ",
     "ÜNİVERSİTESİ REKTÖRLÜĞÜ",
     "ÜNİVERSİTESİ",
+    "İL ÖZEL İDARESİ",
+    "ÖZEL İDARESİ",
     "GENEL MÜDÜRLÜĞÜ",
     "BAKANLIĞI",
     "BAŞKANLIĞI",
     "KOMUTANLIĞI",
     "KAYMAKAMLIĞI",
     "VALİLİĞİ",
+    "ENSTİTÜSÜ",
+    "İDARESİ",
     "MÜDÜRLÜĞÜ",
     "KURUMU"
 ]
@@ -959,6 +963,11 @@ def export_data(output_paths: List[Path], extract_pdfs: bool = False) -> None:
             inst_key = _canonical_inst_key(inst)
             role_bkt = _dedup_role_bucket(clean_title, req_v2)
             j_end_date = j.application_end_date.date() if j.application_end_date else None
+            if isinstance(pos_entry, dict) and pos_entry.get("date_verified") and pos_entry.get("application_end_date"):
+                try:
+                    j_end_date = date.fromisoformat(str(pos_entry["application_end_date"])[:10])
+                except ValueError:
+                    pass
 
             if inst_key and len(inst_key) >= 4:
                 # 1. Aynı kurum + aynı rol kovası + yakın son başvuru (±16 gün) -> üst öncelikli kaynak zaten eklendi!
@@ -1056,18 +1065,69 @@ def export_data(output_paths: List[Path], extract_pdfs: bool = False) -> None:
 
             date_group, sort_val = parse_date_group_and_sort(dates_interval, j.application_end_date)
 
+            from modules.official_doc_verifier import (
+                detect_document_flags as _odv_flags,
+                extract_application_dates as _odv_dates,
+                extract_pdf_text_and_meta as _odv_pdf_meta,
+                parse_iso_date as _odv_parse_iso,
+                synthesize_verified_display_fields as _odv_synth,
+            )
+
+            pos_entry_cur = pdf_positions_cache.get(str(j.id))
+            doc_facts: Dict[str, Any] = dict(pos_entry_cur) if isinstance(pos_entry_cur, dict) else {}
+            _local_pdf_check = None
+            for _cand in (j.pdf_path, ROOT_DIR / "data" / "documents" / f"sbb_{j.id}.pdf", ROOT_DIR / "docs" / "documents" / f"sbb_{j.id}.pdf", ROOT_DIR / "website" / "documents" / f"sbb_{j.id}.pdf"):
+                if _cand and Path(_cand).exists() and Path(_cand).stat().st_size > 100:
+                    _local_pdf_check = Path(_cand)
+                    break
+            if _local_pdf_check and not doc_facts.get("date_verified") and not doc_facts.get("is_scanned_pdf"):
+                try:
+                    _pmeta = _odv_pdf_meta(_local_pdf_check.read_bytes())
+                    _pub_d = None
+                    for _u in (j.source_url or "", j.official_doc_url or ""):
+                        _m_rg = re.search(r"/(20\d{2})(\d{2})(\d{2})-\d+", _u)
+                        if _m_rg:
+                            _pub_d = _odv_parse_iso(f"{_m_rg.group(1)}-{_m_rg.group(2)}-{_m_rg.group(3)}")
+                            if _pub_d:
+                                break
+                    _det = _odv_dates(_pmeta["text"], publish_date=_pub_d, title=clean_title, today=today_tsi)
+                    _flgs = _odv_flags(_pmeta["text"], title=clean_title)
+                    doc_facts.update(_det)
+                    doc_facts["is_scanned_pdf"] = _pmeta["is_scanned_pdf"]
+                    if _flgs.get("is_cancellation_or_correction"):
+                        is_canc = True
+                        doc_facts["is_cancellation_or_correction"] = True
+                except Exception:
+                    pass
+
+            synth_seed = {
+                "source_name": clean_scraped_text(j.source_name) or "Resmi Kamu İlanı",
+                "date_interval": dates_interval,
+                "application_start_date": eff_start_date.isoformat() if eff_start_date else "",
+                "application_end_date": j.application_end_date.isoformat()[:10] if j.application_end_date else "",
+                "is_cancellation": is_canc,
+                "total_positions": quota,
+                "is_exact_quota": is_exact,
+                "quota_display": quota_display,
+                "education_level": clean_scraped_text(j.education_level) or "Resmi Kılavuzda Belirtilmiştir",
+                "kpss_requirement": clean_scraped_text(j.kpss_requirement) or "Resmi İlanda Belirtilmiştir",
+            }
+            verified_fields = _odv_synth(synth_seed, req_v2, doc_facts, today=today_tsi)
+            quota = verified_fields["total_positions"]
+            is_exact = verified_fields["is_exact_quota"]
+            quota_display = verified_fields["quota_display"]
+            is_canc = verified_fields["is_cancellation"]
+            is_upcoming = verified_fields["is_upcoming"]
+            dates_interval = verified_fields["date_interval"]
+            status_text = verified_fields["status"]
+            if verified_fields["application_end_date"]:
+                _ed_parsed = _odv_parse_iso(verified_fields["application_end_date"])
+                _ed_dt = datetime(_ed_parsed.year, _ed_parsed.month, _ed_parsed.day) if _ed_parsed else j.application_end_date
+                date_group, sort_val = parse_date_group_and_sort(dates_interval, _ed_dt)
+
             total_quotas += quota
             category_counts[cat_name] = category_counts.get(cat_name, 0) + 1
             date_groups_dict[date_group] = date_groups_dict.get(date_group, 0) + 1
-
-            # Durum Tespiti (TSİ bugüne göre: Süresi doldu / Henüz başlamadı / Başvuruya açık)
-            status_text = "BAŞVURUYA AÇIK"
-            if is_canc:
-                status_text = "İPTAL / DÜZELTME"
-            elif j.application_end_date and j.application_end_date.date() < today_tsi:
-                status_text = "SÜRESİ DOLDU"
-            elif is_upcoming:
-                status_text = "YAKINDA BAŞLIYOR"
 
             if not is_canc and status_text != "SÜRESİ DOLDU":
                 open_jobs_count += 1
@@ -1117,8 +1177,8 @@ def export_data(output_paths: List[Path], extract_pdfs: bool = False) -> None:
             else:
                 real_source_url = "https://kamuilan.sbb.gov.tr/"
 
-            edu_req = clean_scraped_text(j.education_level) or "Resmi Kılavuzda Belirtilmiştir"
-            kpss_req = clean_scraped_text(j.kpss_requirement) or "Resmi İlanda Belirtilmiştir"
+            edu_req = verified_fields["education_level"]
+            kpss_req = verified_fields["kpss_requirement"]
             sort_ts = (j.created_at or j.application_start_date or j.application_end_date or now_naive_utc).isoformat()
             inst_norm_feat = normalize_tr(inst)
 
@@ -1172,14 +1232,21 @@ def export_data(output_paths: List[Path], extract_pdfs: bool = False) -> None:
                 "sort_key": sort_val,
                 "created_at": j.created_at.isoformat() if j.created_at else "",
                 "created_date_str": format_tr_date(j.created_at),
-                "application_start_date": eff_start_date.isoformat() if eff_start_date else "",
-                "start_date_str": format_tr_date(eff_start_dt) if eff_start_dt else "",
+                "application_start_date": verified_fields["application_start_date"],
+                "start_date_str": verified_fields["start_date_str"],
                 "is_upcoming": is_upcoming,
-                "application_end_date": j.application_end_date.isoformat()[:10] if j.application_end_date else "",
+                "application_end_date": verified_fields["application_end_date"],
                 "sort_timestamp": sort_ts,
-                "end_date_str": format_tr_date(j.application_end_date),
+                "end_date_str": verified_fields["end_date_str"],
                 "is_cancellation": is_canc,
                 "status": status_text,
+                "date_verified": verified_fields["date_verified"],
+                "date_source": verified_fields["date_source"],
+                "date_confidence": verified_fields["date_confidence"],
+                "application_date_quote": verified_fields["application_date_quote"],
+                "application_method": verified_fields["application_method"],
+                "exam_date": verified_fields["exam_date"],
+                "exam_date_str": verified_fields["exam_date_str"],
                 "education_level": edu_req,
                 "kpss_requirement": kpss_req,
                 "city": city_name,

@@ -1738,10 +1738,19 @@
       ? (j.quota_display || (quota > 0 ? `${quotaFmt} Personel Alımı` : _categoryFallbackLabel(j.category)))
       : _categoryFallbackLabel(j.category);
 
-    const kpss = j.kpss_requirement || (j.inferred_is_kpss_free ? "KPSS Şartsız" : (j.inferred_min_kpss ? `En Az ${j.inferred_min_kpss} Puan` : "KPSS / Kılavuz"));
-    const edu = j.education_level || "Resmi Kılavuzda";
+    const rawKpss = String(j.kpss_requirement || "").trim();
+    const kpss = (rawKpss && !/belirtil/i.test(rawKpss))
+      ? rawKpss
+      : (j.inferred_is_kpss_free ? "KPSS Şartsız" : (j.inferred_min_kpss ? `KPSS ${j.inferred_score_type || ""} (En Az ${j.inferred_min_kpss})`.replace(/\s+/g, " ").trim() : "Resmi Kılavuzda"));
+    const rawEdu = String(j.education_level || "").trim();
+    const eduMap = { ilkogretim: "İlköğretim", ortaogretim: "Lise / Ortaöğretim", onlisans: "Ön Lisans", lisans: "Lisans", yukseklisans: "Yüksek Lisans", doktora: "Doktora" };
+    const eduInf = Array.isArray(j.inferred_education) ? j.inferred_education.map((x) => eduMap[String(x).toLowerCase()] || "").filter(Boolean) : [];
+    const edu = (rawEdu && !/belirtil/i.test(rawEdu)) ? rawEdu : (eduInf.length ? eduInf.join(", ") : "Resmi Kılavuzda");
     const dl = j.end_date_str || "Resmi Kılavuzda";
     const city = j.city || "Türkiye Geneli";
+    const hasVerifiedDate = Boolean(j.date_verified || (j.application_end_date && /^\d{4}-\d{2}-\d{2}$/.test(String(j.application_end_date).slice(0, 10))));
+    const appMethod = String(j.application_method || "").trim();
+    const examDateStr = String(j.exam_date_str || "").trim();
 
     const rows = isMulti
       ? parts.slice(0, 5).map((p, idx) => ({
@@ -1754,7 +1763,7 @@
             : { label: "Kadro / Pozisyon", value: cleanPosLabel.slice(0, 38) },
           { label: "KPSS Şartı", value: String(kpss).slice(0, 40) },
           startSt.isUpcoming && startSt.startFullTr
-            ? { label: "Başvuru Başlangıcı", value: `${startSt.startFullTr} (Son: ${dl})`.slice(0, 38) }
+            ? { label: "Başvuru Tarihleri", value: ((hasVerifiedDate && dl && dl !== "Resmi Kılavuzda") ? `${startSt.startFullTr} - ${dl}` : startSt.startFullTr).slice(0, 38) }
             : { label: "Son Başvuru", value: String(dl).slice(0, 32) },
           { label: "Öğrenim Düzeyi", value: String(edu).slice(0, 38) },
           { label: "Görev Yeri", value: String(city).slice(0, 34) }
@@ -1767,6 +1776,8 @@
     const startCaptionLine = startSt.isUpcoming && startSt.startFullTr
       ? `🕒 Başvuru Başlangıcı: ${startSt.startFullTr} (Henüz başlamadı)\n`
       : ``;
+    const methodCaptionLine = appMethod ? `🖥️ Başvuru Şekli: ${appMethod}\n` : ``;
+    const examCaptionLine = examDateStr ? `📝 Sınav Tarihi: ${examDateStr}\n` : ``;
     const capPos = (SHOW_QUOTA_IN_SOCIAL_CARDS ? pos : cleanPosLabel).slice(0, 110);
     const caption =
       `📢 ${j.institution} — ${quotaStr}\n\n` +
@@ -1775,27 +1786,32 @@
       `📊 KPSS Şartı: ${kpss}\n` +
       `📍 Şehir: ${city}\n` +
       startCaptionLine +
-      `🗓 Son Başvuru: ${dl}\n\n` +
+      `🗓 Son Başvuru: ${dl}\n` +
+      methodCaptionLine +
+      examCaptionLine + `\n` +
       `👉 Resmi kılavuz ve başvuru bağlantısı: ${link}\n` +
       `${dmLine}\n` +
       `#KamuPersoneli #MemurAlımı #KPSS #Yeniİlan #İşİlanları #${(brand?.abbr || "KAMU").replace(/\W+/g, "")}`;
 
     const autoBg = matchStockThemeClient(j.institution, j.title, pos, j.category, "job");
     const coreSub = trUpper((SHOW_QUOTA_IN_SOCIAL_CARDS && quota > 0) ? `${quotaFmt} PERSONEL ALIMI` : cleanPosLabel).slice(0, 50);
+    const line3Text = startSt.isUpcoming
+      ? startSt.line3Upcoming
+      : (hasVerifiedDate ? "BAŞVURULARI BAŞLADI" : "RESMİ DUYURU YAYIMLANDI");
     return Object.assign(_defaultStudioOverrides(), {
       source_type: "job",
       source_id: String(j.id || ""),
       template_type: isMulti ? "coklu_kadro" : "kurumsal_ilan",
       institution_slug: brand ? brand.slug : "tc_genel",
       top_badge: startSt.isUpcoming ? "YAKLAŞAN İLAN" : (isMulti ? "ÇOKLU ALIM" : "YENİ İLAN"),
-      top_right_tag: startSt.isUpcoming ? "BAŞVURU TAKVİMİ AÇIKLANDI" : (isMulti ? "ÇOKLU KADRO DUYURUSU" : "RESMİ PERSONEL ALIMI"),
+      top_right_tag: startSt.isUpcoming ? "BAŞVURU TAKVİMİ AÇIKLANDI" : (hasVerifiedDate ? (isMulti ? "ÇOKLU KADRO DUYURUSU" : "RESMİ PERSONEL ALIMI") : "RESMİ KILAVUZDA DETAYLAR"),
       institution_chip: brand ? brand.short_name : (j.institution || "T.C. Kamu Kurumu"),
       headline: trUpper(j.institution || "KAMU KURUMU").slice(0, 48),
       subheadline: startSt.isUpcoming ? `${coreSub} YAKINDA`.slice(0, 56) : coreSub,
       raw_institution: String(j.institution || ""),
       raw_headline: String(j.title || j.institution || ""),
       raw_position: String(cleanPosLabel || pos || ""),
-      line3: startSt.isUpcoming ? startSt.line3Upcoming : "BAŞVURULARI BAŞLADI",
+      line3: line3Text,
       is_upcoming: startSt.isUpcoming,
       application_start_date: startSt.startIso,
       start_date_str: startSt.startFullTr,

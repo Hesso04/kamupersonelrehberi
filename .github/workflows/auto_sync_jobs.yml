@@ -108,6 +108,7 @@ jobs:
             run_step "İlan Tarayıcı (8 Resmi Kaynak)" 0 python -m scrapers.manager
             run_step "İçerik Hijyen & Eski Kayıt Temizliği" 0 python modules/content_hygiene.py --prune
             run_step "PDF Kadro Satırı Çıkarıcı" 0 python modules/pdf_position_extractor.py --workers 3
+            run_step "Resmi PDF Tarih & Veri Doğrulayıcı" 0 python modules/official_doc_verifier.py --sync-db
             run_step "JSON Veri İhracı" 1 python scripts/export_website_data.py
             run_step "ÖSYM Bilgi Tabanı Eşitleme" 0 python modules/career_knowledge_base.py
             run_step "AI Editör & Görsel Ajanı" 0 python modules/editorial_pipeline.py
@@ -120,6 +121,7 @@ jobs:
             run_step "İlan Tarayıcı (8 Resmi Kaynak)" 1 python -m scrapers.manager
             run_step "İçerik Hijyen & Eski Kayıt Temizliği" 0 python modules/content_hygiene.py --prune
             run_step "PDF Kadro Satırı Çıkarıcı" 0 python modules/pdf_position_extractor.py --workers 3
+            run_step "Resmi PDF Tarih & Veri Doğrulayıcı" 0 python modules/official_doc_verifier.py --sync-db
             run_step "JSON Veri İhracı" 1 python scripts/export_website_data.py
             run_step "SSG Statik Site Derleyici" 1 python scripts/ssg_builder.py
             run_step "AdSense & SEO Hazırlık Denetimi" 0 python scripts/check_adsense_readiness.py

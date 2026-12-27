@@ -162,9 +162,39 @@ class ScraperManager:
                             src_dups += 1
                             continue
 
-                        # SBB ilanı ise ve PDF henüz yoksa sadece bu yeni ilan için lazy indir
+                        # 2b. Tarih doğrulanmadıysa resmi belgeyi (PDF / HTML) indirip deterministik olarak doğrula
                         pdf_path = job.pdf_path
-                        if not pdf_path and hasattr(scraper, "download_pdf") and job.official_doc_url:
+                        start_dt = getattr(job, "application_start_date", None)
+                        end_dt = getattr(job, "application_end_date", None)
+                        if start_dt and getattr(start_dt, "tzinfo", None) is not None:
+                            start_dt = start_dt.replace(tzinfo=None)
+                        if end_dt and getattr(end_dt, "tzinfo", None) is not None:
+                            end_dt = end_dt.replace(tzinfo=None)
+
+                        if not getattr(job, "dates_verified", False):
+                            try:
+                                from modules.official_doc_verifier import enrich_scraped_job, parse_iso_date
+                                enriched = enrich_scraped_job(job, scraper=scraper)
+                                if enriched.get("pdf_path"):
+                                    pdf_path = enriched["pdf_path"]
+                                flg = enriched.get("flags") or {}
+                                if flg.get("is_cancellation_or_correction") or flg.get("is_non_recruitment"):
+                                    logger.info(f"🧹 [BELGE RED] '{(job.title or '')[:55]}' -> iptal/alım-dışı belge")
+                                    continue
+                                dt_info = enriched.get("dates") or {}
+                                if dt_info.get("date_verified"):
+                                    sd_v = parse_iso_date(dt_info.get("application_start_date"))
+                                    ed_v = parse_iso_date(dt_info.get("application_end_date"))
+                                    if sd_v:
+                                        start_dt = datetime(sd_v.year, sd_v.month, sd_v.day)
+                                    if ed_v:
+                                        end_dt = datetime(ed_v.year, ed_v.month, ed_v.day)
+                                        if ed_v < today_start.date():
+                                            logger.info(f"🧹 [SÜRESİ DOLDU] '{(job.title or '')[:55]}' -> PDF bitiş: {ed_v.isoformat()}")
+                                            continue
+                            except Exception as enr_err:
+                                logger.debug(f"Belge ön doğrulama uyarısı: {enr_err}")
+                        elif not pdf_path and hasattr(scraper, "download_pdf") and job.official_doc_url:
                             try:
                                 dl_path, _ = scraper.download_pdf(job.official_doc_url)
                                 if dl_path:
@@ -173,19 +203,7 @@ class ScraperManager:
                                 pass
 
                         # 3. Yeni ilanı veritabanına ekle (Onay Bekliyor statüsünde)
-                        start_dt = getattr(job, "application_start_date", None)
-                        if not start_dt and getattr(job, "publish_date", None):
-                            start_dt = job.publish_date.replace(tzinfo=None)
-                        elif start_dt and getattr(start_dt, "tzinfo", None) is not None:
-                            start_dt = start_dt.replace(tzinfo=None)
-
-                        end_dt = getattr(job, "application_end_date", None)
-                        if end_dt is not None and getattr(end_dt, "tzinfo", None) is not None:
-                            end_dt = end_dt.replace(tzinfo=None)
-                        if not end_dt:
-                            base_dt = job.publish_date.replace(tzinfo=None) if getattr(job, "publish_date", None) else datetime.utcnow()
-                            end_dt = base_dt + timedelta(days=15)
-
+                        # KRİTİK: Doğrulanamayan tarihler için ASLA sabit +15 gün uydurulmaz (None bırakılır).
                         clean_title = clean_scraped_text(job.title)
                         clean_inst = clean_scraped_text(job.institution) or "Kamu Kurumu"
                         clean_pos = clean_scraped_text(job.position)

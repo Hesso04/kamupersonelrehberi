@@ -82,9 +82,44 @@ class KariyerKapisiScraper(BaseScraper):
                 from core.quota_validator import extract_verified_quota
                 quota_info = extract_verified_quota(raw_title, raw_content)
 
-                # Resmi alım ilanlarında başvuru süresi yasal olarak açılıştan itibaren en az 15 gündür
                 calc_pub_date = pub_date or datetime.utcnow()
-                calc_end_date = calc_pub_date + timedelta(days=15)
+                app_start_dt = None
+                app_end_dt = None
+                dates_verified = False
+
+                # Kariyer Kapısı önizleme API'sinden gerçek başvuru tarihlerini dene
+                try:
+                    import re as _re
+                    m_guid = _re.search(r"[?&]i=([0-9a-fA-F-]+)", link)
+                    if m_guid:
+                        ar = self.session.post(
+                            "https://api.kariyerkapisi.gov.tr/api/ilan/GetIlanPreviewPublic",
+                            json={"ilanGuid": m_guid.group(1)},
+                            headers={
+                                "Accept": "application/json, text/plain, */*",
+                                "Origin": "https://kariyerkapisi.gov.tr",
+                                "Referer": "https://kariyerkapisi.gov.tr/",
+                            },
+                            verify=False,
+                            timeout=6,
+                        )
+                        if ar.status_code == 200 and ar.text.strip():
+                            d_api = ar.json()
+                            if isinstance(d_api, dict):
+                                for sk in ("basvuruBaslangicTarihi", "ilanBaslangicTarihi"):
+                                    sv = d_api.get(sk)
+                                    if sv:
+                                        app_start_dt = datetime.fromisoformat(str(sv).replace("Z", "+00:00")).replace(tzinfo=None)
+                                        break
+                                for ek in ("basvuruBitisTarihi", "ilanBitisTarihi"):
+                                    ev = d_api.get(ek)
+                                    if ev:
+                                        app_end_dt = datetime.fromisoformat(str(ev).replace("Z", "+00:00")).replace(tzinfo=None)
+                                        break
+                                if app_end_dt and (not app_start_dt or app_end_dt >= app_start_dt):
+                                    dates_verified = True
+                except Exception:
+                    pass
 
                 job = ScrapedJob(
                     title=raw_title[:340],
@@ -96,9 +131,10 @@ class KariyerKapisiScraper(BaseScraper):
                     official_doc_url=link,
                     raw_content=raw_content,
                     publish_date=calc_pub_date,
-                    application_start_date=calc_pub_date,
-                    application_end_date=calc_end_date,
-                    is_verified=True
+                    application_start_date=app_start_dt,
+                    application_end_date=app_end_dt,
+                    is_verified=True,
+                    dates_verified=dates_verified,
                 )
                 jobs.append(job)
 

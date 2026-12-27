@@ -90,8 +90,20 @@ class IlanGovTrScraper(BaseScraper):
                     f"Resmi Bağlantı: {ad_url}"
                 )
 
-                # Son başvuru tarihi: Resmi İlanlarda genel kural 15 günlük başvuru süresidir
-                app_end = (pub_date if pub_date else datetime.now()) + timedelta(days=15)
+                # Son başvuru tarihi: sabit +15 gün uydurulmaz; sadece API'deki gerçek bitiş alanı alınır
+                app_end = None
+                dates_verified = False
+                for end_key in ("applicationDeadline", "adEndDate", "publishEndDate"):
+                    ev = item.get(end_key)
+                    if ev:
+                        try:
+                            cand_end = datetime.fromisoformat(str(ev).replace("Z", "+00:00")).replace(tzinfo=None)
+                            if not pub_date or cand_end.date() != pub_date.date():
+                                app_end = cand_end
+                                dates_verified = True
+                                break
+                        except Exception:
+                            pass
 
                 from core.quota_validator import extract_verified_quota
                 quota_info = extract_verified_quota(title, raw_content)
@@ -106,9 +118,10 @@ class IlanGovTrScraper(BaseScraper):
                     official_doc_url=ad_url,
                     raw_content=raw_content,
                     publish_date=pub_date,
-                    application_start_date=pub_date,
+                    application_start_date=pub_date if dates_verified else None,
                     application_end_date=app_end,
-                    is_verified=True
+                    is_verified=True,
+                    dates_verified=dates_verified,
                 )
                 jobs.append(job)
 

@@ -32,23 +32,32 @@ def parse_turkish_date_range(date_str: str) -> Tuple[Optional[datetime], Optiona
 
     def parse_single(p_str: str) -> Optional[datetime]:
         p_str = p_str.strip().lower()
-        match = re.search(r"(\d+)\s+([a-zçşğüöı]+)", p_str)
+        match = re.search(r"(\d+)\s+([a-zçşğüöı]+)(?:\s+(20\d{2}))?", p_str)
         if match:
             day = int(match.group(1))
             month_name = match.group(2)
             month = TURKISH_MONTHS.get(month_name)
             if month:
-                year = now.year
-                # Yıl sonu / başlangıcı geçiş kontrolü
-                if now.month == 12 and month == 1:
-                    year += 1
+                if match.group(3):
+                    year = int(match.group(3))
+                else:
+                    year = now.year
+                    if now.month >= 10 and month <= 4:
+                        year += 1
                 try:
                     return datetime(year, month, day)
                 except ValueError:
                     return None
         return None
 
-    return parse_single(parts[0]), parse_single(parts[1])
+    start_dt = parse_single(parts[0])
+    end_dt = parse_single(parts[1])
+    if start_dt and end_dt and end_dt < start_dt:
+        try:
+            end_dt = end_dt.replace(year=end_dt.year + 1)
+        except ValueError:
+            pass
+    return start_dt, end_dt
 
 
 class SBBKamuIlanScraper(BaseScraper):
@@ -297,7 +306,8 @@ class SBBKamuIlanScraper(BaseScraper):
                     publish_date=start_dt or datetime.utcnow(),
                     application_start_date=start_dt,
                     application_end_date=end_dt,
-                    is_verified=True  # kamuilan.sbb.gov.tr resmi devlet portalıdır
+                    is_verified=True,  # kamuilan.sbb.gov.tr resmi devlet portalıdır
+                    dates_verified=bool(start_dt and end_dt),
                 )
                 jobs.append(job)
 

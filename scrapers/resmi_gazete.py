@@ -98,9 +98,7 @@ class ResmiGazeteScraper(BaseScraper):
                     # Kurum adını başlıktan akıllıca ayıkla ve -ndan/-nden eklerini temizle
                     institution = extract_institution_from_title(clean_title, fallback="T.C. Resmi Kurumu")
 
-                    # İlanın başvuru süresi Resmi Gazete'de genel kural olarak 15 gündür
-                    app_end_date = target_date + timedelta(days=15)
-
+                    # Başvuru tarihleri sabit +15 gün olarak uydurulmaz; resmi PDF doğrulayıcı doldurur
                     raw_content = (
                         f"Resmi Gazete Yayım Tarihi: {target_date.strftime('%d.%m.%Y')}\n"
                         f"Kurum: {institution}\n"
@@ -122,9 +120,10 @@ class ResmiGazeteScraper(BaseScraper):
                         official_doc_url=full_url,
                         raw_content=raw_content,
                         publish_date=target_date,
-                        application_start_date=target_date,
-                        application_end_date=app_end_date,
-                        is_verified=True
+                        application_start_date=None,
+                        application_end_date=None,
+                        is_verified=True,
+                        dates_verified=False,
                     )
                     jobs.append(job)
 
