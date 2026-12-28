@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-27T13:38:09.823268+00:00",
-  "generated_at_tr": "27.12.2026 16:38 TSİ",
+  "generated_at": "2026-12-28T00:44:34.840678+00:00",
+  "generated_at_tr": "28.12.2026 03:44 TSİ",
   "model": "local_analytics",
   "briefing": {
     "model": "local_analytics",
@@ -15,134 +15,142 @@
   "snapshot": {
     "total_events_analyzed": 1000,
     "event_counts": {
-      "PAGEVIEW": 588,
-      "APPLY_CLICK": 85,
-      "JOB_VIEW": 247,
-      "SEARCH": 47,
-      "PDF_DOWNLOAD": 33
+      "PAGEVIEW": 622,
+      "JOB_VIEW": 239,
+      "APPLY_CLICK": 54,
+      "PDF_DOWNLOAD": 21,
+      "SEARCH": 64
     },
     "last_24h_counts": {
-      "PAGEVIEW": 588,
-      "APPLY_CLICK": 85,
-      "JOB_VIEW": 247,
-      "SEARCH": 47,
-      "PDF_DOWNLOAD": 33
+      "PAGEVIEW": 622,
+      "JOB_VIEW": 239,
+      "APPLY_CLICK": 54,
+      "PDF_DOWNLOAD": 21,
+      "SEARCH": 64
     },
     "top_referrers": [
       [
         "Doğrudan (Direct)",
-        388
-      ],
-      [
-        "Google Arama",
-        312
+        530
       ],
       [
         "Instagram",
-        286
+        239
+      ],
+      [
+        "Google Arama",
+        190
       ],
       [
         "Facebook",
-        9
+        29
       ],
       [
-        "l.threads.com",
-        5
+        "linktr.ee",
+        12
       ]
     ],
     "device_breakdown": [
       [
         "Instagram Uygulama İçi",
-        329
-      ],
-      [
-        "Mobil (Android)",
-        306
+        272
       ],
       [
         "Mobil (iOS)",
-        239
+        263
+      ],
+      [
+        "Mobil (Android)",
+        250
       ],
       [
         "Masaüstü",
-        70
+        138
       ],
       [
         "Diğer",
-        56
+        77
       ]
     ],
     "top_jobs": [
       [
         "2026–2027 Memur Alımları ve Kamu İlanları — Kamu Personel Rehberi",
-        277
+        297
       ],
       [
         "2027 Memur Maaş ve Zam Hesaplama Robotu | Kamu Personel Rehberi",
-        107
+        64
       ],
       [
         "Tekirdağ Büyükşehir Belediye Başkanlığından",
-        54
-      ],
-      [
-        "Erzurum İli Pazaryolu Belediye Başkanlığından",
         45
       ],
       [
-        "TEKİRDAĞ BÜYÜKŞEHİR BELEDİYE BAŞKANLIĞI - İLK DEFA ATANMAK ÜZERE MEMUR ALIM İLANI",
-        27
+        "Bilecik İl Özel İdaresinden",
+        33
       ],
       [
-        "BALIKESİR ÜNİVERSİTESİ REKTÖRLÜĞÜ - SÖZLEŞMELİ PERSONEL ALIM İLANI",
-        27
+        "Tekirdağ Büyükşehir Belediye Başkanlığı — Mühendis İlanı | KPR",
+        26
       ],
       [
-        "Tekirdağ Namık Kemal Üniversitesi Rektörlüğünden",
+        "Yozgat İli Saraykent Belediye Başkanlığından",
+        23
+      ],
+      [
+        "İllere ve Kategorilere Göre Kamu İlanları — Kamu Personel Rehberi",
         21
       ],
       [
-        "İzmir İli Dikili Belediye Başkanlığından",
-        19
+        "Rize İli Pazar Belediye Başkanlığından",
+        17
       ]
     ],
     "top_categories": [
       [
         "Ana Sayfa",
-        283
+        298
       ],
       [
         "Belediye Başkanlıkları",
-        174
-      ],
-      [
-        "Maaş Hesaplama Aracı",
-        107
-      ],
-      [
-        "Sözleşmeli Personel",
-        88
+        108
       ],
       [
         "İlan Detay",
-        86
+        102
       ],
       [
-        "Akademik Kadrolar",
-        55
+        "Sözleşmeli Personel",
+        98
+      ],
+      [
+        "İl & Kategori Dizini",
+        90
+      ],
+      [
+        "Maaş Hesaplama Aracı",
+        64
       ]
     ],
     "top_searches": [
       [
-        "Konya",
-        3
+        "Tekirdağ",
+        5
       ],
       [
-        "Kırklareli",
+        "Tekirda",
         2
       ],
       [
-        "Makin",
+        "Teki",
+        2
+      ],
+      [
+        "İzmir",
+        2
+      ],
+      [
+        "Bursa",
         2
       ],
       [
@@ -150,31 +158,23 @@
         2
       ],
       [
-        "Kony",
+        "Kırklareli",
         2
       ],
       [
-        "Erzurum",
-        2
-      ],
-      [
-        "Necmettin",
-        2
-      ],
-      [
-        "Nec",
-        2
+        "Çanakkale",
+        1
       ]
     ],
     "jobs_meta": {
-      "total_jobs": 172,
-      "total_archive_jobs": 246,
-      "total_quota": 10090,
-      "generated_at": "2026-12-27T13:37:07.228232+00:00"
+      "total_jobs": 186,
+      "total_archive_jobs": 231,
+      "total_quota": 10353,
+      "generated_at": "2026-12-28T00:43:27.117932+00:00"
     },
     "news_meta": {
-      "total_approved_news": 22,
-      "generated_at": "2026-12-27T13:38:03.667408+00:00"
+      "total_approved_news": 24,
+      "generated_at": "2026-12-28T00:44:27.268902+00:00"
     }
   }
 }

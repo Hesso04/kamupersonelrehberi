@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T13:21:19.833864Z",
+  "generated_at": "2026-12-27T21:03:29.012959Z",
   "total_sources": 8,
   "sources": [
     {
@@ -14,8 +14,8 @@
       "source_name": "Resmi Gazete",
       "status": "ok",
       "found": 9,
-      "added": 4,
-      "duplicates": 5,
+      "added": 0,
+      "duplicates": 9,
       "error": ""
     },
     {
@@ -23,7 +23,7 @@
       "status": "ok",
       "found": 20,
       "added": 0,
-      "duplicates": 20,
+      "duplicates": 19,
       "error": ""
     },
     {
@@ -31,15 +31,15 @@
       "status": "ok",
       "found": 40,
       "added": 0,
-      "duplicates": 35,
+      "duplicates": 40,
       "error": ""
     },
     {
       "source_name": "İŞKUR Kamu",
       "status": "ok",
-      "found": 18,
+      "found": 17,
       "added": 0,
-      "duplicates": 18,
+      "duplicates": 17,
       "error": ""
     },
     {

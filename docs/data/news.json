@@ -1,9 +1,73 @@
 {
   "meta": {
-    "generated_at": "2026-12-27T13:37:40.877458+00:00",
-    "total_news": 109
+    "generated_at": "2026-12-28T00:44:09.499124+00:00",
+    "total_news": 113
   },
   "news": [
+    {
+      "id": 795,
+      "title": "Türkşeker 259 sürekli işçi alacak",
+      "institution": "TRT Haber",
+      "category": "ISCI_SOZLESMELI",
+      "category_label": "📢 Resmi Açıklama",
+      "summary": "Türkiye Şeker Fabrikaları AŞ (Türkşeker), bünyesindeki şeker ve makine fabrikalarında istihdam edilmek üzere 259 sürekli işçi alımı yapacak.",
+      "content": "Türkiye Şeker Fabrikaları AŞ (Türkşeker), bünyesindeki şeker ve makine fabrikalarında istihdam edilmek üzere 259 sürekli işçi alımı yapacak.",
+      "source_name": "TRT Haber — Ekonomi & Maliye",
+      "source_url": "https://www.trthaber.com/haber/ekonomi/turkseker-259-surekli-isci-alacak-968051.html",
+      "source_hash": "778737a98c5af172",
+      "publish_date": "2026-12-27T16:34:00",
+      "publish_date_formatted": "27 Aralık 2026",
+      "created_at": "2026-12-27T20:41:57.752146",
+      "is_verified": true
+    },
+    {
+      "id": 793,
+      "title": "Türkiye Şeker Fabrikaları AŞ 259 sürekli işçi alacak",
+      "institution": "Anadolu Ajansı",
+      "category": "ISCI_SOZLESMELI",
+      "category_label": "📢 Resmi Açıklama",
+      "summary": "Türkiye Şeker Fabrikaları AŞ (Türkşeker), bünyesindeki şeker ve makine fabrikalarında istihdam edilmek üzere 259 sürekli işçi alımı yapacak.",
+      "content": "Türkiye Şeker Fabrikaları AŞ (Türkşeker), bünyesindeki şeker ve makine fabrikalarında istihdam edilmek üzere 259 sürekli işçi alımı yapacak.",
+      "source_name": "Anadolu Ajansı — Ekonomi & Maliye",
+      "source_url": "https://www.aa.com.tr/tr/ekonomi/turkiye-seker-fabrikalari-as-259-surekli-isci-alacak/4172584",
+      "source_hash": "10797225514f29a9",
+      "publish_date": "2026-12-27T15:47:12",
+      "publish_date_formatted": "27 Aralık 2026",
+      "created_at": "2026-12-27T20:41:30.092953",
+      "is_verified": true
+    },
+    {
+      "id": 796,
+      "title": "Sağlık filosuna dev takviye: 600 ambulans ve UMKE aracı",
+      "institution": "TRT Haber",
+      "category": "MEVZUAT",
+      "category_label": "📜 Mevzuat Değişikliği",
+      "summary": "Sağlık Bakanlığı, yarın Cumhurbaşkanı Recep Tayyip Erdoğan'ın katılımıyla Ankara'da gerçekleştirilecek törenle 600 yeni kara ambulansı ve Ulusal Medikal Kurtarma Ekibi (UMKE) aracının envantere dahil edileceğini duyurdu.",
+      "content": "Sağlık Bakanlığı, yarın Cumhurbaşkanı Recep Tayyip Erdoğan'ın katılımıyla Ankara'da gerçekleştirilecek törenle 600 yeni kara ambulansı ve Ulusal Medikal Kurtarma Ekibi (UMKE) aracının envantere dahil edileceğini duyurdu.",
+      "source_name": "TRT Haber — Gündem",
+      "source_url": "https://www.trthaber.com/haber/gundem/saglik-filosuna-dev-takviye-600-ambulans-ve-umke-araci-968045.html",
+      "source_hash": "7d465b305c74cd16",
+      "publish_date": "2026-12-27T14:12:00",
+      "publish_date_formatted": "27 Aralık 2026",
+      "created_at": "2026-12-27T20:42:33.415023",
+      "is_verified": true
+    },
+    {
+      "id": 794,
+      "title": "10 milyondan fazla vatandaş TOKİ ile güvenli yuvalarına kavuştu",
+      "institution": "TOKİ",
+      "category": "SOSYAL_HAK_TOKI",
+      "category_label": "📢 Resmi Açıklama",
+      "summary": "Çevre, Şehircilik ve İklim Değişikliği Bakanı Murat Kurum, İstanbul'un Tuzla ilçesinde TOKİ tarafından inşası tamamlanarak hak sahiplerine teslim edilen sosyal konutları paylaştı.",
+      "content": "Çevre, Şehircilik ve İklim Değişikliği Bakanı Murat Kurum, İstanbul'un Tuzla ilçesinde TOKİ tarafından inşası tamamlanarak hak sahiplerine teslim edilen sosyal konutları paylaştı.",
+      "source_name": "TRT Haber — Türkiye",
+      "source_url": "https://www.trthaber.com/haber/turkiye/10-milyondan-fazla-vatandas-toki-ile-guvenli-yuvalarina-kavustu-968044.html",
+      "source_hash": "934999a55668ac6f",
+      "publish_date": "2026-12-27T13:46:00",
+      "publish_date_formatted": "27 Aralık 2026",
+      "created_at": "2026-12-27T20:41:46.471967",
+      "is_verified": true
+    },
     {
       "id": 791,
       "title": "TOKİ, bu sene 199 bin 623 konutu teslim etti",

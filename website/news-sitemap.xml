@@ -1,6 +1,39 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://kamupersonelrehberiniz.me/haber/turkseker-259-surekli-isci-alacak/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Kamu Personel Rehberi</news:name>
+        <news:language>tr</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-27T16:34:00+03:00</news:publication_date>
+      <news:title>Türkşeker 259 sürekli işçi alacak</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://kamupersonelrehberiniz.me/haber/saglik-filosuna-dev-takviye-600-ambulans-ve-umke-araci/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Kamu Personel Rehberi</news:name>
+        <news:language>tr</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-27T14:12:00+03:00</news:publication_date>
+      <news:title>Sağlık filosuna dev takviye: 600 ambulans ve UMKE aracı</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://kamupersonelrehberiniz.me/haber/10-milyondan-fazla-vatandas-toki-ile-guvenli-yuvalarina-kavustu/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Kamu Personel Rehberi</news:name>
+        <news:language>tr</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-27T13:46:00+03:00</news:publication_date>
+      <news:title>10 milyondan fazla vatandaş TOKİ ile güvenli yuvalarına kavuştu</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://kamupersonelrehberiniz.me/haber/bakan-kurum-duyurdu-bir-yilda-200-bine-yakin-yuva/</loc>
     <news:news>
       <news:publication>
@@ -42,17 +75,6 @@
       </news:publication>
       <news:publication_date>2026-12-26T06:30:00+03:00</news:publication_date>
       <news:title>2027 yılı bilirkişilik ücretleri belli oldu</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://kamupersonelrehberiniz.me/haber/bakan-gurlek-denizli-adliyesi-nde-yargi-mensuplariyla-degerlendirme/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Kamu Personel Rehberi</news:name>
-        <news:language>tr</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-25T21:19:00+03:00</news:publication_date>
-      <news:title>Bakan Gürlek, Denizli Adliyesi&#x27;nde yargı mensuplarıyla değerlendirme toplantısı yaptı</news:title>
     </news:news>
   </url>
 </urlset>

@@ -1,30 +1,30 @@
 {
-  "generated_at": "2026-12-27T13:37:07.597863+00:00",
-  "total_open_jobs": 172,
-  "non_academic_open_jobs": 106,
-  "pdf_verified_open_jobs": 71,
-  "pdf_verified_coverage_pct": 67.0,
-  "total_open_quotas": 10090,
+  "generated_at": "2026-12-28T00:43:27.570647+00:00",
+  "total_open_jobs": 186,
+  "non_academic_open_jobs": 102,
+  "pdf_verified_open_jobs": 53,
+  "pdf_verified_coverage_pct": 52.0,
+  "total_open_quotas": 10353,
   "education_distribution": {
-    "onlisans": 50,
-    "lisans": 162,
-    "ortaogretim": 32,
+    "onlisans": 54,
+    "lisans": 179,
+    "ortaogretim": 41,
     "ilkogretim": 4
   },
   "score_band_distribution": {
-    "KPSS_SIZ": 71,
-    "60_69": 23,
-    "70_79": 33,
-    "80_PLUS": 5,
-    "BELIRTILMEMIS": 40
+    "KPSS_SIZ": 91,
+    "60_69": 17,
+    "70_79": 29,
+    "80_PLUS": 6,
+    "BELIRTILMEMIS": 43
   },
   "top_dept_codes": [
     [
-      "4431",
-      29
+      "4421",
+      27
     ],
     [
-      "4421",
+      "4431",
       26
     ],
     [
@@ -33,60 +33,56 @@
     ],
     [
       "4611",
-      17
-    ],
-    [
-      "4689",
-      17
-    ],
-    [
-      "4409",
       16
     ],
     [
-      "4453",
+      "4419",
+      16
+    ],
+    [
+      "4689",
       15
     ],
     [
-      "4661",
+      "4125",
       13
     ],
     [
-      "4419",
+      "4409",
       13
     ],
     [
-      "4459",
+      "4453",
+      12
+    ],
+    [
+      "4503",
       11
     ]
   ],
   "top_cert_codes": [
     [
       "6519",
-      28
+      21
     ],
     [
       "6551",
-      7
+      4
     ],
     [
       "6218",
-      4
+      3
     ],
     [
       "6552",
-      4
+      3
     ],
     [
       "6225",
-      2
-    ],
-    [
-      "6229",
       1
     ],
     [
-      "6506",
+      "6229",
       1
     ]
   ],
@@ -96,7 +92,7 @@
       "institution": "SAĞLIK BAKANLIĞI",
       "title": "Sağlık Bakanlığı 8.939 Sürekli İşçi Alacak",
       "quota_display": "8.939 Kişi",
-      "end_date_str": "05 Ocak 2027"
+      "end_date_str": "28 Aralık 2026"
     },
     {
       "id": 2180,
@@ -117,14 +113,14 @@
       "institution": "TÜRKİYE CUMHURİYETİ DEVLET DEMİRYOLLARI İŞLETMESİ GENEL MÜDÜRLÜĞÜ",
       "title": "TÜRKİYE CUMHURİYETİ DEVLET DEMİRYOLLARI İŞLETMESİ GENEL MÜDÜRLÜĞÜ - 77 SÜREKLİ İŞÇİ ALIMI",
       "quota_display": "77 Kişi",
-      "end_date_str": "04 Ocak 2027"
+      "end_date_str": "Resmi Kılavuzda"
     },
     {
       "id": 2019,
       "institution": "ORMAN GENEL MÜDÜRLÜĞÜ",
       "title": "ORMAN GENEL MÜDÜRLÜĞÜ - 2026 YILI 76 ADET SÖZLEŞMELİ KORUMA VE GÜVENLİK GÖREVLİSİ (SİLAHLI) ALIM İLANI",
       "quota_display": "76 Kişi",
-      "end_date_str": "28 Aralık 2026"
+      "end_date_str": "Resmi Kılavuzda"
     }
   ],
   "member_aggregate": {

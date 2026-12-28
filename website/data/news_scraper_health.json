@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T13:19:16.289789Z",
+  "generated_at": "2026-12-27T20:42:53.585595Z",
   "total_sources": 16,
   "sources": [
     {
@@ -75,7 +75,7 @@
     {
       "source_name": "Anadolu Ajansı",
       "status": "ok",
-      "found": 60,
+      "found": 58,
       "saved": 1,
       "error": ""
     },
@@ -83,14 +83,14 @@
       "source_name": "TRT Haber Türkiye",
       "status": "ok",
       "found": 35,
-      "saved": 0,
+      "saved": 1,
       "error": ""
     },
     {
       "source_name": "TRT Haber Ekonomi",
       "status": "ok",
       "found": 35,
-      "saved": 0,
+      "saved": 1,
       "error": ""
     },
     {
