@@ -43,7 +43,7 @@ class BakanlikPersonelScraper(BaseScraper):
     ]
 
     def __init__(self):
-        super().__init__(source_name="Bakanlık Personel Portalları", timeout=12)
+        super().__init__(source_name="Bakanlık Personel Portalları", timeout=(6, 10), max_retries=1)
 
     def fetch_jobs(self) -> List[ScrapedJob]:
         jobs: List[ScrapedJob] = []
@@ -114,7 +114,7 @@ class OsymMerkeziAtamaScraper(BaseScraper):
     OSYM_HIRING_HINTS = ("tercih", "yerleştirme", "yerlestirme", "atama", "tercih kılavuz", "yerleştirme kılavuz")
 
     def __init__(self):
-        super().__init__(source_name="ÖSYM Merkezi Atama", timeout=12)
+        super().__init__(source_name="ÖSYM Merkezi Atama", timeout=(6, 10), max_retries=1)
 
     def fetch_jobs(self) -> List[ScrapedJob]:
         jobs: List[ScrapedJob] = []

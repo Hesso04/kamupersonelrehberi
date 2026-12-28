@@ -1376,6 +1376,8 @@ def extract_for_open_non_academic_jobs(
     force: bool = False,
     only_ids: Optional[List[int]] = None,
     skip_sync_db: bool = False,
+    max_seconds: Optional[int] = None,
+    max_llm: Optional[int] = None,
 ) -> Dict[str, Any]:
     """Açık/yaklaşan akademik-dışı tüm ilanlar için paralel PDF + belge ayrıştırmasını yürütür."""
     api_key = _resolve_nvidia_api_key()
@@ -1383,7 +1385,11 @@ def extract_for_open_non_academic_jobs(
     cache = load_pdf_positions_cache()
     targets = _select_target_jobs(only_ids=only_ids)
 
-    print(f"🔎 PDF/Belge Pozisyon Çıkarıcı v{CACHE_VERSION}: {len(targets)} hedef ilan, max_workers={max_workers}, model={model}")
+    print(
+        f"🔎 PDF/Belge Pozisyon Çıkarıcı v{CACHE_VERSION}: {len(targets)} hedef ilan, "
+        f"max_workers={max_workers}, max_llm={max_llm or 'sınırsız'}, "
+        f"max_seconds={max_seconds or 'sınırsız'}, model={model}"
+    )
     if not api_key:
         print("⚠️ NVIDIA_API_KEY bulunamadı; yalnızca mevcut önbellek kullanılabilir.")
         return {"total": len(targets), "verified": 0, "failed": len(targets), "cache_hits": 0}
@@ -1398,15 +1404,62 @@ def extract_for_open_non_academic_jobs(
         "cache_hits": 0,
         "skipped_no_doc": 0,
         "llm_failed": 0,
+        "deferred": 0,
     }
 
+    pending_targets: List[Dict[str, Any]] = []
+    if not force:
+        for job in targets:
+            existing = cache.get(str(job["id"]))
+            if (
+                isinstance(existing, dict)
+                and existing.get("version") == CACHE_VERSION
+                and (existing.get("pdf_verified") or existing.get("is_non_recruitment_doc") or existing.get("is_academic_doc"))
+            ):
+                stats["cache_hits"] += 1
+                if existing.get("pdf_verified"):
+                    stats["verified"] += 1
+                    stats["verified_positions"] += len(existing.get("positions") or [])
+                    if existing.get("is_academic_doc"):
+                        stats["academic_detected"] += 1
+                    if existing.get("is_non_recruitment_doc"):
+                        stats["non_recruitment_detected"] += 1
+                continue
+            pending_targets.append(job)
+    else:
+        pending_targets = list(targets)
+
+    if max_llm and max_llm > 0 and len(pending_targets) > max_llm:
+        stats["deferred"] = len(pending_targets) - max_llm
+        print(
+            f"⏱️ --max-llm={max_llm}: {stats['cache_hits']} cache-hit, "
+            f"{max_llm} yeni ilan bu döngüde işlenecek, {stats['deferred']} ilan sonraki döngüye ertelendi.",
+            flush=True,
+        )
+        pending_targets = pending_targets[:max_llm]
+
     completed = 0
-    with ThreadPoolExecutor(max_workers=max_workers) as pool:
+    budget_hit = False
+    pool = ThreadPoolExecutor(max_workers=max_workers)
+    try:
         futures = {
             pool.submit(_process_single_job, job, cache, api_key, model, force): job
-            for job in targets
+            for job in pending_targets
         }
         for fut in as_completed(futures):
+            if max_seconds and max_seconds > 0 and (time.perf_counter() - t0) >= max_seconds:
+                budget_hit = True
+                for f in futures:
+                    if not f.done():
+                        if f.cancel():
+                            stats["deferred"] += 1
+                print(
+                    f"⏱️ --max-seconds={max_seconds} bütçesi doldu; "
+                    f"kalan işler sonraki döngüye ertelendi (ertelenen={stats['deferred']}).",
+                    flush=True,
+                )
+                break
+
             job = futures[fut]
             completed += 1
             try:
@@ -1433,9 +1486,11 @@ def extract_for_open_non_academic_jobs(
             else:
                 stats["llm_failed"] += 1
 
-            print(f"  [{completed:03d}/{len(targets):03d}] ID={jid} -> {status} | {job['title'][:52]}", flush=True)
+            print(f"  [{completed:03d}/{len(pending_targets):03d}] ID={jid} -> {status} | {job['title'][:52]}", flush=True)
             if completed % 5 == 0:
                 save_pdf_positions_cache(cache)
+    finally:
+        pool.shutdown(wait=not budget_hit, cancel_futures=budget_hit)
 
     save_pdf_positions_cache(cache)
     if not skip_sync_db:
@@ -1450,7 +1505,8 @@ def extract_for_open_non_academic_jobs(
         f"✅ Tamamlandı ({elapsed}s): {stats['verified']}/{stats['total']} pdf_verified=True "
         f"({stats['verified_positions']} kadro satırı, {stats['academic_detected']} akademik, "
         f"{stats['non_recruitment_detected']} alım-dışı, {stats['cache_hits']} cache, "
-        f"{stats['skipped_no_doc']} belge-yok, {stats['llm_failed']} llm-hata)"
+        f"{stats['skipped_no_doc']} belge-yok, {stats['llm_failed']} llm-hata, "
+        f"{stats['deferred']} ertelendi)"
     )
     return stats
 
@@ -1461,6 +1517,8 @@ def main() -> None:
     parser.add_argument("--force", action="store_true", help="Önbelleği yoksayıp yeniden ayrıştır")
     parser.add_argument("--ids", type=str, default="", help="Yalnızca belirli ilan ID'leri (virgülle ayrılmış, örn: 1190,1567)")
     parser.add_argument("--skip-sync-db", action="store_true", help="Bitişte official_doc_verifier.sync_verified_facts_to_db çağrısını atla (çift çalışmayı önler)")
+    parser.add_argument("--max-seconds", type=int, default=0, help="Yeni LLM/PDF işleri için maksimum süre bütçesi (saniye, 0=sınırsız)")
+    parser.add_argument("--max-llm", type=int, default=0, help="Döngü başına maksimum yeni PDF/LLM ilanı (0=sınırsız)")
     args = parser.parse_args()
 
     only_ids: Optional[List[int]] = None
@@ -1472,6 +1530,8 @@ def main() -> None:
         force=args.force,
         only_ids=only_ids,
         skip_sync_db=args.skip_sync_db,
+        max_seconds=args.max_seconds or None,
+        max_llm=args.max_llm or None,
     )
 
 

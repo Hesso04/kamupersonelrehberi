@@ -96,9 +96,9 @@ class SBBKamuIlanScraper(BaseScraper):
     def __init__(self):
         super().__init__(
             source_name="SBB Kamu İlan",
-            timeout=(8, 25),
+            timeout=(6, 15),
             use_tr_proxy=True,
-            max_retries=2,
+            max_retries=1,
         )
         self.session.headers.update({
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36",

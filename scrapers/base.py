@@ -157,7 +157,7 @@ class BaseScraper(ABC):
         source_name: str,
         timeout: Any = 15,
         use_tr_proxy: bool = False,
-        max_retries: int = 3,
+        max_retries: int = 1,
     ):
         self.source_name = source_name
         self.timeout = timeout
@@ -166,7 +166,7 @@ class BaseScraper(ABC):
             max_retries=Retry(
                 total=max_retries,
                 connect=max_retries,
-                backoff_factor=0.6,
+                backoff_factor=0.3,
                 status_forcelist=[429, 500, 502, 503, 504],
             )
         )

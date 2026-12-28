@@ -242,8 +242,9 @@ class OfficialNewsScraper:
         self.session = requests.Session()
         adapter = HTTPAdapter(
             max_retries=Retry(
-                total=3,
-                backoff_factor=0.6,
+                total=1,
+                connect=1,
+                backoff_factor=0.3,
                 status_forcelist=[429, 500, 502, 503, 504],
             )
         )
