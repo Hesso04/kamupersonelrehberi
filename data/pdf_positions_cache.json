@@ -47216,7 +47216,7 @@
     "job_id": 2304,
     "text_sha256": "051a86d9dd1a3ceeb868fc81e95087d4dfa51de8aa92736ef092874f60df7018",
     "source_type": "db_raw_content",
-    "is_scanned_pdf": false,
+    "is_scanned_pdf": true,
     "pdf_local_path": null,
     "extracted_at": "2026-12-28T17:02:37.254032+00:00",
     "fetch_note": "db_raw:269c",
@@ -47227,7 +47227,7 @@
     "application_end_date": "",
     "exam_date": null,
     "application_date_quote": "",
-    "date_source": "none",
+    "date_source": "scanned_pdf_pending_vl",
     "date_confidence": "low",
     "application_method": "",
     "pdf_verified": false,
@@ -48768,7 +48768,7 @@
     "job_id": 2335,
     "text_sha256": "1c08265fecd85d8344ba042d345917eda0d015a49f9f98f991d77fdf6af5081d",
     "source_type": "db_raw_content",
-    "is_scanned_pdf": false,
+    "is_scanned_pdf": true,
     "pdf_local_path": null,
     "extracted_at": "2026-12-28T16:59:05.312905+00:00",
     "fetch_note": "db_raw:256c",
@@ -48779,7 +48779,7 @@
     "application_end_date": "",
     "exam_date": null,
     "application_date_quote": "",
-    "date_source": "none",
+    "date_source": "scanned_pdf_pending_vl",
     "date_confidence": "low",
     "application_method": "",
     "pdf_verified": false,
@@ -50290,12 +50290,13 @@
       "residence_city": null,
       "shift_work": false,
       "requires_physical_exam": false,
-      "evidence_quotes": {
-        "kpss_years": "nimle ilgili olarak 2026 yılı Kamu Personel Seçme Sınavından (KPSS) alım yapılacak pozisyonları"
-      }
+      "evidence_quotes": {}
     },
     "kpss_years": [
       2026
+    ],
+    "kpss_score_types": [
+      "P3"
     ]
   },
   "2359": {
@@ -50448,11 +50449,11 @@
     "personal_conditions": {
       "min_birth_date": null,
       "max_birth_date": null,
-      "max_age": 30,
-      "age_basis": "exam_date",
-      "height_min_male_cm": 167,
-      "height_min_female_cm": 160,
-      "weight_tolerance_kg": 10,
+      "max_age": null,
+      "age_basis": null,
+      "height_min_male_cm": null,
+      "height_min_female_cm": null,
+      "weight_tolerance_kg": null,
       "min_experience_years": null,
       "kpss_years": [
         2026
@@ -50463,15 +50464,14 @@
       "requires_military_completed": false,
       "residence_city": null,
       "shift_work": false,
-      "requires_physical_exam": true,
-      "evidence_quotes": {
-        "max_age": "tır), c) Sınavın yapıldığı tarihte 30 yaşını doldurmamış olmak, d) 13/10/1983 tarihli ve 2918 sayılı",
-        "height_weight": "ak ayakla olmak kaydıyla erkeklerde en az 1.67 metre, kadınlarda en az 1.60 metre boyunda olmak ve boyun 1 metreden fazla olan k",
-        "kpss_years": "nimle ilgili olarak 2026 yılı Kamu Personel Seçme Sınavından (KPSS) alım yapılacak kadroların k"
-      }
+      "requires_physical_exam": false,
+      "evidence_quotes": {}
     },
     "kpss_years": [
       2026
+    ],
+    "kpss_score_types": [
+      "P3"
     ]
   },
   "2358": {
@@ -50601,11 +50601,11 @@
     "personal_conditions": {
       "min_birth_date": null,
       "max_birth_date": null,
-      "max_age": 30,
-      "age_basis": "exam_date",
-      "height_min_male_cm": 167,
-      "height_min_female_cm": 160,
-      "weight_tolerance_kg": 10,
+      "max_age": null,
+      "age_basis": null,
+      "height_min_male_cm": null,
+      "height_min_female_cm": null,
+      "weight_tolerance_kg": null,
       "min_experience_years": null,
       "kpss_years": [
         2026
@@ -50617,15 +50617,15 @@
       "requires_military_completed": false,
       "residence_city": null,
       "shift_work": false,
-      "requires_physical_exam": true,
-      "evidence_quotes": {
-        "max_age": "tır), c) Sınavın yapıldığı tarihte 30 yaşını doldurmamış olmak, ç) Sağlık açısından kapalı mekân, dar",
-        "height_weight": "ak ayakla olmak kaydıyla erkeklerde en az 1.67 metre, kadınlarda en az 1.60 metre boyunda olmak ve boyun 1 metreden fazla olan k",
-        "kpss_years": "nimle ilgili olarak 2026 yılı Kamu Personel Seçme Sınavından (KPSS) alım yapılacak kadroların k"
-      }
+      "requires_physical_exam": false,
+      "evidence_quotes": {}
     },
     "kpss_years": [
       2026
+    ],
+    "kpss_score_types": [
+      "P3",
+      "P93"
     ]
   },
   "2356": {
@@ -50941,7 +50941,8 @@
       "requires_physical_exam": false,
       "evidence_quotes": {}
     },
-    "kpss_years": []
+    "kpss_years": [],
+    "kpss_score_types": []
   },
   "2357": {
     "version": "4.2",
@@ -51417,12 +51418,13 @@
       "residence_city": null,
       "shift_work": false,
       "requires_physical_exam": false,
-      "evidence_quotes": {
-        "kpss_years": "nimle ilgili olarak 2026 yılı Kamu Personel Seçme Sınavından (KPSS) alım yapılacak kadroların k"
-      }
+      "evidence_quotes": {}
     },
     "kpss_years": [
       2026
+    ],
+    "kpss_score_types": [
+      "P3"
     ]
   },
   "2353": {
@@ -51848,12 +51850,13 @@
       "residence_city": null,
       "shift_work": false,
       "requires_physical_exam": false,
-      "evidence_quotes": {
-        "kpss_years": "nimle ilgili olarak 2026 yılı Kamu Personel Seçme Sınavından (KPSS) alım yapılacak kadroların k"
-      }
+      "evidence_quotes": {}
     },
     "kpss_years": [
       2026
+    ],
+    "kpss_score_types": [
+      "P3"
     ]
   },
   "2343": {

@@ -4490,6 +4490,11 @@ html[data-theme="dark"] .pricing-card.featured {
     padding: 6px 12px;
     font-size: 12.5px;
   }
+
+  .manual-verify-strip .btn-robot-secondary {
+    width: 100%;
+    justify-content: center;
+  }
 }
 
 /* ==========================================================================

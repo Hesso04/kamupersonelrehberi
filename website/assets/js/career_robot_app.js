@@ -1071,7 +1071,7 @@
       await root.KPRFirebase.sendPasswordReset(email);
       setAuthMsg("Şifre sıfırlama bağlantısı e-postanıza gönderildi.", "ok");
     } catch (e) {
-      setAuthMsg(e.message || "Sıfırlama maili gönderilemedi.");
+      setAuthMsg(e.message || "Sıfırlama e-postası gönderilemedi.");
     }
   }
 
@@ -2365,6 +2365,8 @@
 
   function renderWorkspace() {
     hideAllViews();
+    const cmdBar = document.getElementById("robot-command-bar");
+    if (cmdBar) cmdBar.style.display = "";
     const previewBanner = document.getElementById("patron-preview-banner");
     const verifyBanner = document.getElementById("email-verify-banner");
     if (previewBanner) {
@@ -2377,6 +2379,7 @@
 
     // 1. Pasif / Bakım modu (Yönetici önizlemesi hariç)
     if (!STATE.flag.enabled && !STATE.isPatronPreview) {
+      if (cmdBar) cmdBar.style.display = "none";
       const pv = document.getElementById("robot-passive-view");
       const pm = document.getElementById("robot-passive-msg");
       if (pm && STATE.flag.maintenance_message) pm.textContent = STATE.flag.maintenance_message;
@@ -3118,7 +3121,8 @@
      ===================================================================== */
   function renderOsymCodeChip(code) {
     const info = STATE.osymMap[String(code)];
-    const shortLbl = info ? `${code} ${info.title.slice(0, 22)}` : String(code);
+    const titleTxt = info ? (info.title.length > 26 ? `${info.title.slice(0, 25).trimEnd()}…` : info.title) : "";
+    const shortLbl = info ? `${code} ${titleTxt}` : String(code);
     return `<button type="button" class="osym-code-btn" onclick="openOsymPopover('${escHtml(code)}')" title="Nitelik kodu detayını gör">${escHtml(shortLbl)}</button>`;
   }
 
@@ -3552,7 +3556,7 @@
         ? `<div style="margin-top:4px;"><span class="ms-pill ms-pass">✓ Eşleşen Kod: ${escHtml(row.matched_codes.join(", "))}</span></div>`
         : "";
       const warnHtml = (st !== "eliminated" && Array.isArray(row.row_warnings) && row.row_warnings.length)
-        ? `<div class="pdf-pos-warn">◐ ${escHtml(row.row_warnings.slice(0, 2).join(" • "))}</div>`
+        ? `<div class="pdf-pos-warn">ⓘ ${escHtml(row.row_warnings.slice(0, 2).join(" • "))}</div>`
         : "";
 
       return (
@@ -3782,7 +3786,7 @@
     const pdfSealHtml = vLevel === "PDF_FULL"
       ? `<span class="ms-pill ms-pdf-verified" title="Resmî PDF kadro tablosu ve profilinizdeki tüm kişisel şartlar doğrulandı">✓ Tam PDF &amp; Kişisel Şart Doğrulandı</span>`
       : (vLevel === "PDF_PARTIAL"
-        ? `<span class="ms-pill ms-pdf-partial" title="Resmî PDF doğrulandı; bazı kişisel şartlar için profil veya kılavuz kontrolü önerilir">◐ PDF Doğrulandı • Kişisel Kontrol</span>`
+        ? `<span class="ms-pill ms-pdf-partial" title="Resmî PDF doğrulandı; bazı kişisel şartlar için profil veya kılavuz kontrolü önerilir">ⓘ PDF Doğrulandı • Kişisel Kontrol</span>`
         : `<span class="ms-pill ms-pdf-guide" title="Kadro tablosu veya tarih bilgisi kılavuzdan manuel teyit edilmelidir">⚠ Kılavuz Kontrolü Gerekli</span>`);
 
     const manualItems = (mode !== "eliminated" && Array.isArray(m.manual_verify_items)) ? m.manual_verify_items : [];

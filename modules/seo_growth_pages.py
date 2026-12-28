@@ -439,9 +439,9 @@ EDUCATION_HUB_SPECS: List[Dict[str, Any]] = [
     {
         "slug": "onlisans-memur-alimlari",
         "edu_key": "onlisans",
-        "name": "Önlisans Memur ve Tekniker Alımları",
-        "short_name": "Önlisans (MYO)",
-        "h1": "2026–2027 Önlisans Mezunu Memur, Tekniker ve 4/B İlanları",
+        "name": "Ön Lisans Memur ve Tekniker Alımları",
+        "short_name": "Ön Lisans (MYO)",
+        "h1": "2026–2027 Ön Lisans Mezunu Memur, Tekniker ve 4/B İlanları",
         "kicker": "ÖN LİSANS (KPSS P93 & 3001)",
         "meta_desc": "2 yıllık ön lisans (MYO) mezunları için güncel KPSS P93 memur, büro personeli, tekniker, sağlık teknikeri ve 4/B sözleşmeli kamu alım ilanları.",
         "intro": (
@@ -670,9 +670,9 @@ def build_salary_calculator_page(
           <div style="margin-bottom:14px;">
             <label for="sal-period" style="display:block;font-size:0.85rem;font-weight:600;margin-bottom:6px;">Hesaplama Dönemi / Ocak 2027 Zam Senaryosu</label>
             <select id="sal-period" class="calc-input">
-              <option value="2027_tcmb" selected>Ocak 2027 — TCMB Beklenti Senaryosu (%8,34 Tahmini Zam)</option>
-              <option value="2027_5ay">Ocak 2027 — 5 Aylık Kesinleşen TÜİK Verisi (%7,44 Taban Zam)</option>
-              <option value="2026_h2">Temmuz – Aralık 2026 (Resmi HMB Genelgesi — Mevcut)</option>
+              <option value="2027_tcmb" selected>Ocak 2027 — TCMB Beklentisi (%8,34 Zam)</option>
+              <option value="2027_5ay">Ocak 2027 — 5 Aylık TÜİK Tabanı (%7,44)</option>
+              <option value="2026_h2">Temmuz–Aralık 2026 (Mevcut HMB Katsayısı)</option>
               <option value="custom">Özel Zam Oranı Gir (%)</option>
             </select>
           </div>

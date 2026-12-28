@@ -856,7 +856,7 @@
           .filter(function (j) { return !j.is_cancellation && !j.is_non_recruitment; })
           .map(function (j) { return normalizeJobDatesClient(j, todayIso); });
         ARCHIVE_JOBS.sort(function (a, b) { return (b.sort_key || 0) - (a.sort_key || 0); });
-        ALL_JOBS = ARCHIVE_JOBS.filter(function (j) { return j.status !== "SÜRESİ DOLDU"; });
+        ALL_JOBS = ARCHIVE_JOBS.filter(function (j) { return j.status !== "SÜRESİ DOLDU" && j.status !== "İPTAL / DÜZELTME"; });
         if (!ALL_JOBS.length) ALL_JOBS = ARCHIVE_JOBS;
         var trustEl = document.getElementById("trust-meta-updated");
         if (trustEl) {

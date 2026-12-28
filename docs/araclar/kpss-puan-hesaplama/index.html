@@ -35,8 +35,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/portal.css?v=9.0.0">
-  <link rel="stylesheet" href="/assets/css/editorial.css?v=9.0.0">
+  <link rel="stylesheet" href="/assets/css/portal.css?v=9.1.0">
+  <link rel="stylesheet" href="/assets/css/editorial.css?v=9.1.0">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -138,7 +138,7 @@
     <div class="portal-container top-ticker-inner">
       <span class="ticker-badge"><span class="ticker-dot"></span> GÜNCEL MEMUR ALIMLARI</span>
       <div class="ticker-viewport">
-        <span class="ticker-item ticker-static-item">T.C. Resmi Gazete, SBB Kamu İlan Portalı ve Kariyer Kapısı teyitli güncel alım duyuruları</span>
+        <span class="ticker-item ticker-static-item">T.C. Resmî Gazete, SBB Kamu İlan Portalı ve Kariyer Kapısı teyitli güncel alım duyuruları</span>
       </div>
       <span class="ticker-date">28.12.2026</span>
     </div>
@@ -208,14 +208,26 @@
             </select>
           </div>
           <div class="calc-field-row">
-            <label style="font-weight:600;font-size:0.92rem;">Genel Yetenek (60 Soru)</label>
-            <input type="number" id="gy-d" class="calc-input" min="0" max="60" value="42" placeholder="Doğru">
-            <input type="number" id="gy-y" class="calc-input" min="0" max="60" value="8" placeholder="Yanlış">
+            <span style="font-weight:600;font-size:0.92rem;align-self:center;">Genel Yetenek (60 Soru)</span>
+            <div class="calc-input-group">
+              <label for="gy-d" class="calc-sublabel">Doğru</label>
+              <input type="number" id="gy-d" class="calc-input" min="0" max="60" value="42" placeholder="Doğru">
+            </div>
+            <div class="calc-input-group">
+              <label for="gy-y" class="calc-sublabel">Yanlış</label>
+              <input type="number" id="gy-y" class="calc-input" min="0" max="60" value="8" placeholder="Yanlış">
+            </div>
           </div>
           <div class="calc-field-row">
-            <label style="font-weight:600;font-size:0.92rem;">Genel Kültür (60 Soru)</label>
-            <input type="number" id="gk-d" class="calc-input" min="0" max="60" value="38" placeholder="Doğru">
-            <input type="number" id="gk-y" class="calc-input" min="0" max="60" value="10" placeholder="Yanlış">
+            <span style="font-weight:600;font-size:0.92rem;align-self:center;">Genel Kültür (60 Soru)</span>
+            <div class="calc-input-group">
+              <label for="gk-d" class="calc-sublabel">Doğru</label>
+              <input type="number" id="gk-d" class="calc-input" min="0" max="60" value="38" placeholder="Doğru">
+            </div>
+            <div class="calc-input-group">
+              <label for="gk-y" class="calc-sublabel">Yanlış</label>
+              <input type="number" id="gk-y" class="calc-input" min="0" max="60" value="10" placeholder="Yanlış">
+            </div>
           </div>
           <p id="kpss-warn" style="color:var(--warning-text);font-size:0.84rem;min-height:20px;margin-top:6px;"></p>
         </div>
@@ -353,7 +365,7 @@
             <div class="footer-brand" style="margin-bottom:0;">Kamu Personel Rehberi</div>
           </div>
           <p class="footer-desc">
-            T.C. Resmi Gazete, SBB Kamu İlan Portalı, Kariyer Kapısı ve resmi bakanlık duyurularını tek merkezde sunan bağımsız kamu istihdam ve kariyer rehberlik portalı.
+            T.C. Resmî Gazete, SBB Kamu İlan Portalı, Kariyer Kapısı ve resmi bakanlık duyurularını tek merkezde sunan bağımsız kamu istihdam ve kariyer rehberlik portalı.
           </p>
         </div>
         <div>
@@ -391,7 +403,7 @@
       </div>
       <div class="footer-bottom">
         <div>© 2026 Kamu Personel Rehberi (kamupersonelrehberiniz.me) — Tüm Hakları Saklıdır.</div>
-        <div>Resmi Gazete &amp; SBB Kamu İlan Portalı teyitli bağımsız bilgilendirme platformu.</div>
+        <div>Resmî Gazete &amp; SBB Kamu İlan Portalı teyitli bağımsız bilgilendirme platformu.</div>
       </div>
     </div>
   </footer>

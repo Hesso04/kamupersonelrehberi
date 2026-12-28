@@ -68,7 +68,7 @@ TR_MONTHS_LIST = [
 ]
 _OSYM_TITLE_BY_CODE: Dict[str, str] = {c["code"]: c["title"] for c in OSYM_CODES}
 _VAGUE_TITLE_RE = re.compile(
-    r"(Rektörlüğünden|Bakanlığından|Başkanlığından|Müdürlüğünden|Genel Müdürlüğünden|Valiliğinden|Kaymakamlığından)\.?$",
+    r"(Rektörlüğünden|Bakanlığından|Başkanlığından|Müdürlüğünden|Genel Müdürlüğünden|Valiliğinden|Kaymakamlığından|İdaresinden|Kurumundan|Ajansından|Komutanlığından|Belediyesinden|Dairesinden|Genel Sekreterliğinden|Enstitüsünden)\.?$",
     re.I,
 )
 _EDU_LABEL_TR = {
@@ -176,7 +176,7 @@ def render_page_shell(
     def mob_cls(key: str) -> str:
         return ' class="mob-nav-btn active"' if active_nav == key else ' class="mob-nav-btn"'
 
-    kpss_mob_cls = ' class="mob-nav-btn active"' if active_nav in ("kpss", "maas") else ' class="mob-nav-btn"'
+    kpss_mob_cls = mob_cls("kpss")
 
     return f"""<!DOCTYPE html>
 <html lang="tr" prefix="og: https://ogp.me/ns#">
@@ -213,8 +213,8 @@ def render_page_shell(
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/portal.css?v=9.0.0">
-  <link rel="stylesheet" href="/assets/css/editorial.css?v=9.0.0">
+  <link rel="stylesheet" href="/assets/css/portal.css?v=9.1.0">
+  <link rel="stylesheet" href="/assets/css/editorial.css?v=9.1.0">
   {ld_script}
   <script>
     (function(){{
@@ -231,7 +231,7 @@ def render_page_shell(
     <div class="portal-container top-ticker-inner">
       <span class="ticker-badge"><span class="ticker-dot"></span> GÜNCEL MEMUR ALIMLARI</span>
       <div class="ticker-viewport">
-        <span class="ticker-item ticker-static-item">T.C. Resmi Gazete, SBB Kamu İlan Portalı ve Kariyer Kapısı teyitli güncel alım duyuruları</span>
+        <span class="ticker-item ticker-static-item">T.C. Resmî Gazete, SBB Kamu İlan Portalı ve Kariyer Kapısı teyitli güncel alım duyuruları</span>
       </div>
       <span class="ticker-date">{datetime.now().strftime("%d.%m.%Y")}</span>
     </div>
@@ -293,7 +293,7 @@ def render_page_shell(
             <div class="footer-brand" style="margin-bottom:0;">Kamu Personel Rehberi</div>
           </div>
           <p class="footer-desc">
-            T.C. Resmi Gazete, SBB Kamu İlan Portalı, Kariyer Kapısı ve resmi bakanlık duyurularını tek merkezde sunan bağımsız kamu istihdam ve kariyer rehberlik portalı.
+            T.C. Resmî Gazete, SBB Kamu İlan Portalı, Kariyer Kapısı ve resmi bakanlık duyurularını tek merkezde sunan bağımsız kamu istihdam ve kariyer rehberlik portalı.
           </p>
         </div>
         <div>
@@ -331,7 +331,7 @@ def render_page_shell(
       </div>
       <div class="footer-bottom">
         <div>© 2026 Kamu Personel Rehberi (kamupersonelrehberiniz.me) — Tüm Hakları Saklıdır.</div>
-        <div>Resmi Gazete &amp; SBB Kamu İlan Portalı teyitli bağımsız bilgilendirme platformu.</div>
+        <div>Resmî Gazete &amp; SBB Kamu İlan Portalı teyitli bağımsız bilgilendirme platformu.</div>
       </div>
     </div>
   </footer>
@@ -482,7 +482,7 @@ def build_static_core_pages(website_dir: Path) -> List[Tuple[str, str, str]]:
       <h2>4 Aşamalı Veri Doğrulama ve Editoryal Metodolojimiz</h2>
       <p>Sitemizde yayımlanan her ilan, istihdam rehberi ve haber bülteni yalnızca Türkiye Cumhuriyeti’nin yetkili resmi kaynakları esas alınarak 4 aşamalı kontrol hattından geçirilir:</p>
       <ol>
-        <li><strong>Resmi Kaynak Tarama:</strong> İlanlar ve bültenler yalnızca <em>T.C. Resmi Gazete</em> (resmigazete.gov.tr), <em>Cumhurbaşkanlığı Strateji ve Bütçe Başkanlığı Kamu İlan Portalı</em> (kamuilan.sbb.gov.tr), <em>Cumhurbaşkanlığı Kariyer Kapısı</em> (isealimkariyerkapisi.cbiko.gov.tr), <em>ÖSYM</em>, <em>İŞKUR</em>, <em>Basın İlan Kurumu</em> (ilan.gov.tr) ve T.C. bakanlık resmi portallarından derlenir. İkinci el dedikodu, teyitsiz sosyal medya söylentisi veya spekülatif kontenjan tahmini kesinlikle yayınlanmaz.</li>
+        <li><strong>Resmi Kaynak Tarama:</strong> İlanlar ve bültenler yalnızca <em>T.C. Resmî Gazete</em> (resmigazete.gov.tr), <em>Cumhurbaşkanlığı Strateji ve Bütçe Başkanlığı Kamu İlan Portalı</em> (kamuilan.sbb.gov.tr), <em>Cumhurbaşkanlığı Kariyer Kapısı</em> (isealimkariyerkapisi.cbiko.gov.tr), <em>ÖSYM</em>, <em>İŞKUR</em>, <em>Basın İlan Kurumu</em> (ilan.gov.tr) ve T.C. bakanlık resmi portallarından derlenir. İkinci el dedikodu, teyitsiz sosyal medya söylentisi veya spekülatif kontenjan tahmini kesinlikle yayınlanmaz.</li>
         <li><strong>PDF Kılavuz ve Nitelik Kodu Ayrıştırması:</strong> Her ilanın resmi PDF kılavuzu veya API detay metni incelenerek unvan bazlı kadro sayıları, 4 haneli ÖSYM mezuniyet/sertifika kodları (4001, 3001, 6225, 6519 vb.) ve taban KPSS puan şartları yapısal olarak çıkarılır.</li>
         <li><strong>İçerik Hijyeni ve Mükerrer Temizliği:</strong> Aynı kurumun farklı portallarda yayımlanan kopya duyuruları birleştirilir; protokol ziyaretleri, ihale/satış ilanları ve geçersiz kaynaklar yayına alınmaz.</li>
         <li><strong>Günlük Güncelleme ve Süresi Dolan İlan Arşivleme:</strong> Başvuru süresi dolan ilanlar günde birkaç kez güncellenerek açık ilan listelerinden ayrıştırılır ve adayların süresi geçmiş ilanlara yanlışlıkla başvurması engellenir.</li>
@@ -552,7 +552,7 @@ def build_static_core_pages(website_dir: Path) -> List[Tuple[str, str, str]]:
       <p>Yayımlanan herhangi bir kamu ilanında kontenjan, son başvuru tarihi, öğrenim/KPSS şartı, PDF bağlantısı veya kurum bilgisinde eksiklik ya da sonradan yapılmış bir değişiklik fark ederseniz ilgili sayfa adresini (URL) ve resmi kaynak bağlantısını e-posta ile iletmeniz yeterlidir. Editoryal ekibimiz gelen düzeltme ve tekzip bildirimlerini mesai günlerinde en geç <strong>24 saat içinde</strong> inceleyerek gerekli güncellemeyi gerçekleştirir.</p>
 
       <h2>Resmi Kurumlar İçin Duyuru Paylaşımı</h2>
-      <p>Belediyeler, devlet üniversiteleri, kalkınma ajansları ve kamu iktisadi teşebbüsleri; Resmi Gazete veya kendi resmi portallarında yayımladıkları güncel personel alım duyurularının daha hızlı arşivlenmesi için duyuru bağlantılarını e-posta adresimize gönderebilirler.</p>
+      <p>Belediyeler, devlet üniversiteleri, kalkınma ajansları ve kamu iktisadi teşebbüsleri; Resmî Gazete veya kendi resmi portallarında yayımladıkları güncel personel alım duyurularının daha hızlı arşivlenmesi için duyuru bağlantılarını e-posta adresimize gönderebilirler.</p>
 
       <h2>Adaylar İçin Hızlı Yardım Kaynakları</h2>
       <p>Başvuru süreci, belge temini veya KPSS puan hesaplama konularında sık sorulan soruların yanıtlarına aşağıdaki rehberlerden anında ulaşabilirsiniz:</p>
@@ -611,7 +611,7 @@ def build_static_core_pages(website_dir: Path) -> List[Tuple[str, str, str]]:
       <p>Sitemizde reklam hizmetleri sunmak amacıyla <strong>Google AdSense</strong> kullanılabilir. Google dahil üçüncü taraf satıcılar, kullanıcının bu web sitesine veya diğer web sitelerine yaptığı önceki ziyaretlere dayalı olarak reklam yayınlamak için çerezler (DART çerezi dahil) kullanır.</p>
       <p>Kullanıcılar, <a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer">Google Reklam Ayarları</a> sayfasını ziyaret ederek kişiselleştirilmiş reklamcılığı devre dışı bırakabilirler.</p>
       <h2>4. Dış Bağlantılar</h2>
-      <p>İlan ve haber sayfalarımızda T.C. Resmi Gazete, Kariyer Kapısı, İŞKUR ve ilgili bakanlıkların resmi internet sitelerine yönlendiren dış bağlantılar yer almaktadır. Bu dış sitelerin gizlilik uygulamalarından ilgili kurumlar sorumludur.</p>
+      <p>İlan ve haber sayfalarımızda T.C. Resmî Gazete, Kariyer Kapısı, İŞKUR ve ilgili bakanlıkların resmi internet sitelerine yönlendiren dış bağlantılar yer almaktadır. Bu dış sitelerin gizlilik uygulamalarından ilgili kurumlar sorumludur.</p>
       <h2>5. KVKK Kapsamındaki Haklarınız ve Verilerinizi Silme</h2>
       <p>6698 sayılı Kişisel Verilerin Korunması Kanunu’nun 11. maddesi uyarınca verilerinize erişme, düzeltme ve kalıcı olarak silinmesini isteme hakkına sahipsiniz. Kayıtlı üyelerimiz <strong>Kariyer Robotu &rarr; Aday Profili &amp; Kariyer Dosyası</strong> sekmesindeki <em>&ldquo;Hesabımı ve Verilerimi Kalıcı Olarak Sil&rdquo;</em> butonuyla tüm bulut kayıtlarını anında silebilir veya diğer tüm talepleriniz için <a href="/iletisim/">İletişim</a> sayfamız üzerinden bize ulaşabilirsiniz.</p>
     </article>
@@ -709,7 +709,7 @@ def build_static_core_pages(website_dir: Path) -> List[Tuple[str, str, str]]:
       <p><strong>kamupersonelrehberiniz.me</strong> üzerinde yayımlanan tüm kamu alım ilanları, haber bültenleri, mevzuat rehberleri ve KPSS puan hesaplama araçları yalnızca genel bilgilendirme ve adaylara yol gösterme amacıyla hazırlanmıştır. Sitemiz herhangi bir devlet kurumunun resmi yayın organı değildir; platform üzerinden iş başvurusu, evrak kabulü veya yerleştirme işlemi yürütülmez.</p>
 
       <h2>2. Resmi Kaynak Önceliği ve Aday Teyit Sorumluluğu</h2>
-      <p>Sitemizdeki tüm özetler ve tablolar <strong>T.C. Resmi Gazete</strong>, SBB Kamu İlan Portalı, Kariyer Kapısı, ÖSYM ve İŞKUR resmi kaynaklarından derlenmektedir. Ancak ilgili kamu kurumları tarafından yapılabilecek ilan iptali, başvuru süresi uzatımı, ek kontenjan veya nitelik kodu değişikliklerinde her zaman ilgili kurumun resmi başvuru kılavuzu ve T.C. Resmi Gazete yayımı esastır. Adayların başvuru işlemini tamamlamadan önce ilanda yer alan resmi PDF kılavuzunu incelemesi kendi sorumluluğundadır.</p>
+      <p>Sitemizdeki tüm özetler ve tablolar <strong>T.C. Resmî Gazete</strong>, SBB Kamu İlan Portalı, Kariyer Kapısı, ÖSYM ve İŞKUR resmi kaynaklarından derlenmektedir. Ancak ilgili kamu kurumları tarafından yapılabilecek ilan iptali, başvuru süresi uzatımı, ek kontenjan veya nitelik kodu değişikliklerinde her zaman ilgili kurumun resmi başvuru kılavuzu ve T.C. Resmî Gazete yayımı esastır. Adayların başvuru işlemini tamamlamadan önce ilanda yer alan resmi PDF kılavuzunu incelemesi kendi sorumluluğundadır.</p>
 
       <h2>3. Sorumluluk Sınırları</h2>
       <p>Editoryal ekibimiz ve otomatik doğrulama sistemlerimiz verilerin güncelliği ve doğruluğu için azami özen göstermekle birlikte; internet altyapısından, kaynak kurum portallarındaki anlık kesintilerden veya kurum kaynaklı son dakika değişikliklerinden doğabilecek doğrudan ya da dolaylı hak kayıplarından Kamu Personel Rehberi sorumlu tutulamaz. KPSS puan hesaplama aracında üretilen skorlar son dönem ÖSYM standart sapma ortalamalarına dayalı tahmini değerlerdir; resmi sonuç yerine geçmez.</p>
@@ -739,7 +739,7 @@ def build_static_core_pages(website_dir: Path) -> List[Tuple[str, str, str]]:
 
     # 5. SIKÇA SORULAN SORULAR (FAQPage JSON-LD)
     faq_items = [
-        ("Kamu Personel Rehberi resmi bir devlet kurumu mudur?", "Hayır. Kamu Personel Rehberi, T.C. Resmi Gazete, SBB Kamu İlan Portalı, Kariyer Kapısı ve resmi bakanlık portallarında yayımlanan duyuruları tek çatı altında toplayan bağımsız bir bilgilendirme ve kariyer rehberliği platformudur."),
+        ("Kamu Personel Rehberi resmi bir devlet kurumu mudur?", "Hayır. Kamu Personel Rehberi, T.C. Resmî Gazete, SBB Kamu İlan Portalı, Kariyer Kapısı ve resmi bakanlık portallarında yayımlanan duyuruları tek çatı altında toplayan bağımsız bir bilgilendirme ve kariyer rehberliği platformudur."),
         ("İlanlara bu site üzerinden mi başvuru yapılıyor?", "Hayır. Sitemiz üzerinden başvuru veya kişisel evrak alınmaz. Her ilanın sayfasında yer alan 'Resmi Başvuru / Kılavuz' bağlantısı üzerinden doğrudan ilgili kamu kurumunun veya Kariyer Kapısı'nın resmi ekranına yönlendirilirsiniz."),
         ("4/B sözleşmeli personel kaç yıl sonra kadroya geçer?", "7433 sayılı Kanun ile kalıcı hale getirilen 3+1 modeli uyarınca, 4/B sözleşmeli personel aynı kurumda 3 yıl fiilen görev yaptıktan sonra talebi halinde 657 4/A memur kadrosuna atanır; ardından 1 yıl daha aynı görev yerinde çalışır."),
         ("4/B sözleşmeli personelin 1 yıl bekleme cezası nedir?", "Kendi isteğiyle 4/B sözleşmesini fesheden personel, unvan değişikliği veya mevzuattaki özel mazeret istisnaları hariç olmak üzere fesih tarihinden itibaren 1 yıl geçmeden başka bir 4/B pozisyonuna atanamaz."),
@@ -837,14 +837,26 @@ def build_kpss_calculator_page(website_dir: Path, today: Optional[str] = None) -
             </select>
           </div>
           <div class="calc-field-row">
-            <label style="font-weight:600;font-size:0.92rem;">Genel Yetenek (60 Soru)</label>
-            <input type="number" id="gy-d" class="calc-input" min="0" max="60" value="42" placeholder="Doğru">
-            <input type="number" id="gy-y" class="calc-input" min="0" max="60" value="8" placeholder="Yanlış">
+            <span style="font-weight:600;font-size:0.92rem;align-self:center;">Genel Yetenek (60 Soru)</span>
+            <div class="calc-input-group">
+              <label for="gy-d" class="calc-sublabel">Doğru</label>
+              <input type="number" id="gy-d" class="calc-input" min="0" max="60" value="42" placeholder="Doğru">
+            </div>
+            <div class="calc-input-group">
+              <label for="gy-y" class="calc-sublabel">Yanlış</label>
+              <input type="number" id="gy-y" class="calc-input" min="0" max="60" value="8" placeholder="Yanlış">
+            </div>
           </div>
           <div class="calc-field-row">
-            <label style="font-weight:600;font-size:0.92rem;">Genel Kültür (60 Soru)</label>
-            <input type="number" id="gk-d" class="calc-input" min="0" max="60" value="38" placeholder="Doğru">
-            <input type="number" id="gk-y" class="calc-input" min="0" max="60" value="10" placeholder="Yanlış">
+            <span style="font-weight:600;font-size:0.92rem;align-self:center;">Genel Kültür (60 Soru)</span>
+            <div class="calc-input-group">
+              <label for="gk-d" class="calc-sublabel">Doğru</label>
+              <input type="number" id="gk-d" class="calc-input" min="0" max="60" value="38" placeholder="Doğru">
+            </div>
+            <div class="calc-input-group">
+              <label for="gk-y" class="calc-sublabel">Yanlış</label>
+              <input type="number" id="gk-y" class="calc-input" min="0" max="60" value="10" placeholder="Yanlış">
+            </div>
           </div>
           <p id="kpss-warn" style="color:var(--warning-text);font-size:0.84rem;min-height:20px;margin-top:6px;"></p>
         </div>
@@ -1705,10 +1717,11 @@ def _build_positions_table_html(positions: List[Dict[str, Any]], inst: str) -> s
             dept_txt = ", ".join(depts[:5]) + (" vd." if len(depts) > 5 else "")
         else:
             dept_txt = "Kılavuzdaki ilgili bölümler"
+        dept_html = esc(dept_txt)
         osym_codes = [str(c).strip() for c in (p.get("osym_codes") or []) if str(c).strip()]
         osym_labels = [f"{c} ({_OSYM_TITLE_BY_CODE[c]})" if c in _OSYM_TITLE_BY_CODE else c for c in osym_codes[:3]]
         if osym_labels:
-            dept_txt += f"<br><small>ÖSYM Kodu: {esc(', '.join(osym_labels))}</small>"
+            dept_html += f'<span class="pos-osym-sub">ÖSYM Kodu: {esc(", ".join(osym_labels))}</span>'
 
         score_parts: List[str] = []
         st = p.get("score_type")
@@ -1728,10 +1741,10 @@ def _build_positions_table_html(positions: List[Dict[str, Any]], inst: str) -> s
 
         rows_html.append(
             f"<tr>"
-            f"<td><strong>{idx}. {esc(unvan)}</strong></td>"
-            f"<td>{esc(adet_str)}</td>"
-            f"<td><strong>{esc(edu_str)}</strong><br><small>{dept_txt}</small></td>"
-            f"<td>{note_html}</td>"
+            f'<td data-label="Kadro / Unvan"><strong>{idx}. {esc(unvan)}</strong></td>'
+            f'<td data-label="Kontenjan">{esc(adet_str)}</td>'
+            f'<td data-label="Öğrenim &amp; Bölüm / Kod"><strong>{esc(edu_str)}</strong><br><small>{dept_html}</small></td>'
+            f'<td data-label="Puan &amp; Özel Koşullar">{note_html}</td>'
             f"</tr>"
         )
     extra_note = (
@@ -1743,7 +1756,7 @@ def _build_positions_table_html(positions: List[Dict[str, Any]], inst: str) -> s
     return f"""
     <h2>Kadro Dağılımı ve Nitelik Tablosu</h2>
     <p><strong>{esc(inst)}</strong> resmi PDF kılavuzundan ayrıştırılan verilere göre bu alımda {f'toplam <strong>{total_cnt}</strong> kontenjan için ' if total_cnt > 0 else ''}<strong>{len(positions)}</strong> kadro grubu ({intro_names}) yer almaktadır:</p>
-    <div style="overflow-x:auto;">
+    <div class="table-scroll-wrap">
       <table class="comparison-table">
         <thead>
           <tr>
@@ -1840,10 +1853,21 @@ def _build_eligibility_and_certs_html(job: Dict[str, Any], edu_disp: str, kpss_d
 
 def _build_channel_steps_html(channel: str, dates: str, source_name: str, inst: str) -> str:
     ch = (channel or "").lower().strip()
+    is_guide_dates = (dates or "").strip() == "Resmi Kılavuzda"
+    dates_phrase = (
+        "resmî kılavuzda belirtilen başvuru tarihleri arasında"
+        if is_guide_dates
+        else f"<strong>{esc(dates)}</strong> tarihleri arasında"
+    )
+    dates_range_phrase = (
+        "resmî kılavuzda belirtilen başvuru aralığında"
+        if is_guide_dates
+        else f"<strong>{esc(dates)}</strong> aralığında"
+    )
     if ch == "kariyer_kapisi":
         return (
             "<h2>Kariyer Kapısı Üzerinden Adım Adım Başvuru Süreci</h2>"
-            f"<p><strong>{esc(inst)}</strong> ilanına başvurular <strong>{esc(dates)}</strong> tarihleri arasında yalnızca dijital ortamda <strong>e-Devlet / Kariyer Kapısı Kamu İşe Alım Platformu</strong> üzerinden alınmaktadır. Şahsen, kargo veya e-posta yoluyla gönderilen evraklar işleme alınmaz.</p>"
+            f"<p><strong>{esc(inst)}</strong> ilanına başvurular {dates_phrase} yalnızca dijital ortamda <strong>e-Devlet / Kariyer Kapısı Kamu İşe Alım Platformu</strong> üzerinden alınmaktadır. Şahsen, kargo veya e-posta yoluyla gönderilen evraklar işleme alınmaz.</p>"
             "<ol>"
             "<li><strong>e-Devlet Girişi:</strong> <em>isealimkariyerkapisi.cbiko.gov.tr</em> adresine T.C. Kimlik Numaranız ve e-Devlet şifrenizle oturum açın.</li>"
             "<li><strong>Otomatik Veri Teyidi:</strong> Sistem; mezuniyet (YÖKSİS), KPSS puanı, askerlik ve adli sicil kayıtlarınızı otomatik çeker. Bilgilerinizde eksiklik varsa ilgili kurumdan güncelleme yaptırın.</li>"
@@ -1853,7 +1877,7 @@ def _build_channel_steps_html(channel: str, dates: str, source_name: str, inst: 
     if ch == "iskur":
         return (
             "<h2>İŞKUR Üzerinden İşçi Alımı Başvuru Süreci</h2>"
-            f"<p>Bu alım <strong>{esc(dates)}</strong> tarihleri arasında Türkiye İş Kurumu (İŞKUR) e-Şube portalı veya ALO 170 / İŞKUR il müdürlükleri aracılığıyla yürütülmektedir.</p>"
+            f"<p>Bu alım {dates_phrase} Türkiye İş Kurumu (İŞKUR) e-Şube portalı veya ALO 170 / İŞKUR il müdürlükleri aracılığıyla yürütülmektedir.</p>"
             "<ol>"
             "<li><strong>İŞKUR Kaydı:</strong> <em>esube.iskur.gov.tr</em> adresinden İş Arayan girişi yaparak öğrenim ve iletişim bilgilerinizi güncelleyin.</li>"
             "<li><strong>İlan Arama ve Başvuru:</strong> Kamu İş İlanları sekmesinden ilanı bularak ikamet veya öğrenim şartını sağladığınız tek meslek koluna başvurun.</li>"
@@ -1863,11 +1887,11 @@ def _build_channel_steps_html(channel: str, dates: str, source_name: str, inst: 
     if ch == "osym_ais":
         return (
             "<h2>ÖSYM Aday İşlemleri Sistemi (AİS) Tercih Süreci</h2>"
-            f"<p>Merkezi yerleştirme veya ÖSYM üzerinden yürütülen bu süreçte işlemler <strong>{esc(dates)}</strong> aralığında <em>ais.osym.gov.tr</em> adresi üzerinden yapılır. Adayların tercih yapmadan önce <a href=\"/rehber/osym-merkezi-atama-tercih-stratejisi-ve-nitelik-kodlari/\">ÖSYM Nitelik Kodları ve Tercih Rehberi</a> içeriğini incelemeleri önerilir.</p>"
+            f"<p>Merkezi yerleştirme veya ÖSYM üzerinden yürütülen bu süreçte işlemler {dates_range_phrase} <em>ais.osym.gov.tr</em> adresi üzerinden yapılır. Adayların tercih yapmadan önce <a href=\"/rehber/osym-merkezi-atama-tercih-stratejisi-ve-nitelik-kodlari/\">ÖSYM Nitelik Kodları ve Tercih Rehberi</a> içeriğini incelemeleri önerilir.</p>"
         )
     return (
         "<h2>Resmi Başvuru Kanalı ve Evrak Hazırlığı</h2>"
-        f"<p>Adayların başvurularını <strong>{esc(dates)}</strong> tarihleri arasında <strong>{esc(inst)}</strong> resmi internet sitesi veya <strong>{esc(source_name)}</strong> ilan metninde belirtilen başvuru adresi üzerinden tamamlamaları gerekmektedir. Başvuru dilekçesi, nüfus kimlik belgesi fotokopisi, barkodlu e-Devlet mezuniyet belgesi, KPSS sonuç çıktısı (ilgiliyse) ve adli sicil kaydı gibi evrakların tarihinden önce hazır edilmesi gecikmeleri önler.</p>"
+        f"<p>Adayların başvurularını {dates_phrase} <strong>{esc(inst)}</strong> resmi internet sitesi veya <strong>{esc(source_name)}</strong> duyuru metninde belirtilen başvuru adresi üzerinden tamamlamaları gerekmektedir. Başvuru dilekçesi, nüfus kimlik belgesi fotokopisi, barkodlu e-Devlet mezuniyet belgesi, KPSS sonuç çıktısı (ilgiliyse) ve adli sicil kaydı gibi evrakların son başvuru tarihinden önce hazır edilmesi gecikmeleri önler.</p>"
     )
 
 
@@ -2035,7 +2059,7 @@ def build_top_job_pages(
             <section class="page-hero-card apple-glass">
               <span class="page-kicker">{esc(cat)} • TEYİTLİ RESMİ İLAN</span>
               <h1 class="page-h1">{esc(title)}</h1>
-              <p class="page-lead"><strong>{esc(inst)}</strong> bünyesinde istihdam edilmek üzere yayımlanan <strong>{esc(pos)}</strong> alımına ilişkin kadro dağılımı, öğrenim ve KPSS şartları ile adım adım başvuru rehberi.</p>
+              <p class="page-lead"><strong>{esc(inst)}</strong> bünyesinde istihdam edilmek üzere yayımlanan <strong>{esc(pos)}</strong> {"kapsamındaki" if re.search(r"(duyurusu|ilan[ıi]|al[ıi]m[ıi]|s[ıi]nav[ıi])\.?$", pos.strip(), re.I) else "alımına ilişkin"} kadro dağılımı, öğrenim ve KPSS şartları ile adım adım başvuru rehberi.</p>
             </section>
 
             <section class="article-body-card apple-glass prose">
@@ -2589,7 +2613,7 @@ def build_homepage_ssg(
 
     html_text = index_path.read_text(encoding="utf-8")
     replacements = {
-        "TICKER_TRACK": ("".join(ticker_parts) * 2) if ticker_parts else '<span class="ticker-item">Resmi Gazete ve Kamu İlanları Güncel Arşivi</span>',
+        "TICKER_TRACK": ("".join(ticker_parts) * 2) if ticker_parts else '<span class="ticker-item">Resmî Gazete ve Kamu İlanları Güncel Arşivi</span>',
         "TODAY_DATE": today_tr,
         "CNT_KPSS_SIZ": _fmt_cnt(cnt_kpss_siz),
         "CNT_ALL_JOBS": _fmt_cnt(cnt_all),
