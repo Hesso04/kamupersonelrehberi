@@ -1375,6 +1375,7 @@ def extract_for_open_non_academic_jobs(
     max_workers: int = 4,
     force: bool = False,
     only_ids: Optional[List[int]] = None,
+    skip_sync_db: bool = False,
 ) -> Dict[str, Any]:
     """Açık/yaklaşan akademik-dışı tüm ilanlar için paralel PDF + belge ayrıştırmasını yürütür."""
     api_key = _resolve_nvidia_api_key()
@@ -1437,11 +1438,12 @@ def extract_for_open_non_academic_jobs(
                 save_pdf_positions_cache(cache)
 
     save_pdf_positions_cache(cache)
-    try:
-        from modules.official_doc_verifier import sync_verified_facts_to_db
-        sync_verified_facts_to_db(cache)
-    except Exception as sync_err:
-        print(f"⚠️ Doğrulanmış DB senkronizasyon uyarısı: {sync_err}")
+    if not skip_sync_db:
+        try:
+            from modules.official_doc_verifier import sync_verified_facts_to_db
+            sync_verified_facts_to_db(cache)
+        except Exception as sync_err:
+            print(f"⚠️ Doğrulanmış DB senkronizasyon uyarısı: {sync_err}")
     elapsed = round(time.perf_counter() - t0, 1)
     stats["elapsed_sec"] = elapsed
     print(
@@ -1458,13 +1460,19 @@ def main() -> None:
     parser.add_argument("--workers", type=int, default=4, help="Eşzamanlı iş parçacığı sayısı (varsayılan: 4)")
     parser.add_argument("--force", action="store_true", help="Önbelleği yoksayıp yeniden ayrıştır")
     parser.add_argument("--ids", type=str, default="", help="Yalnızca belirli ilan ID'leri (virgülle ayrılmış, örn: 1190,1567)")
+    parser.add_argument("--skip-sync-db", action="store_true", help="Bitişte official_doc_verifier.sync_verified_facts_to_db çağrısını atla (çift çalışmayı önler)")
     args = parser.parse_args()
 
     only_ids: Optional[List[int]] = None
     if args.ids.strip():
         only_ids = [int(x.strip()) for x in args.ids.split(",") if x.strip().isdigit()]
 
-    extract_for_open_non_academic_jobs(max_workers=max(1, args.workers), force=args.force, only_ids=only_ids)
+    extract_for_open_non_academic_jobs(
+        max_workers=max(1, args.workers),
+        force=args.force,
+        only_ids=only_ids,
+        skip_sync_db=args.skip_sync_db,
+    )
 
 
 if __name__ == "__main__":

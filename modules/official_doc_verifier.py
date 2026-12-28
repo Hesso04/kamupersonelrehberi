@@ -2318,12 +2318,24 @@ def reconcile_local_artifacts() -> Dict[str, Any]:
     return stats
 
 
-def sync_verified_facts_to_db(cache: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+def sync_verified_facts_to_db(
+    cache: Optional[Dict[str, Any]] = None,
+    negative_cache_ttl_hours: int = 24,
+    max_fetch_seconds: int = 900,
+) -> Dict[str, Any]:
     """
     DATABASE_URL tanımlıysa doğrulanmış PDF/API tarih, kontenjan, KPSS, öğrenim ve kurum
     bilgilerini doğrudan PostgreSQL `job_announcements` tablosuna işler.
+
+    Performans / takılma korumaları:
+    - Negatif cache: `date_verified=False` dönen kayıtlar `sync_checked_at` + `sync_check_version`
+      ile işaretlenir ve `negative_cache_ttl_hours` boyunca yeniden indirilmez.
+    - İptal / alım-dışı kayıtlar için ağ isteği atlanılır.
+    - `max_fetch_seconds` bütçesi aşılırsa yeni ağ indirmeleri durdurulur; önbellekteki tüm
+      güncellemeler yine de DB'ye yazılır.
     """
     import os
+    import time
     if not (os.getenv("DATABASE_URL") or "").strip():
         print("ℹ️ DATABASE_URL tanımlı değil; --sync-db atlandı.")
         return {"skipped": True}
@@ -2334,11 +2346,31 @@ def sync_verified_facts_to_db(cache: Optional[Dict[str, Any]] = None) -> Dict[st
 
     loaded_cache = cache if isinstance(cache, dict) else _load_json(CACHE_PATH)
     today_tsi = _today_tsi()
+    now_utc = datetime.now(timezone.utc)
     updated = 0
     checked = 0
+    fetched = 0
+    skipped_neg_cache = 0
+    budget_exhausted = False
+    t0 = time.monotonic()
+
+    def _is_recently_checked(entry_obj: Dict[str, Any]) -> bool:
+        if entry_obj.get("sync_check_version") != CACHE_SCHEMA:
+            return False
+        ts_raw = entry_obj.get("sync_checked_at")
+        if not ts_raw or not isinstance(ts_raw, str):
+            return False
+        try:
+            ts = datetime.fromisoformat(ts_raw.replace("Z", "+00:00"))
+            if ts.tzinfo is None:
+                ts = ts.replace(tzinfo=timezone.utc)
+            return (now_utc - ts) < timedelta(hours=negative_cache_ttl_hours)
+        except Exception:
+            return False
 
     with get_db() as db:
         rows = db.query(JobAnnouncement).order_by(JobAnnouncement.id.desc()).all()
+        total_rows = len(rows)
         for r in rows:
             if r.application_end_date and (today_tsi - r.application_end_date.date()).days > 14:
                 continue
@@ -2346,32 +2378,67 @@ def sync_verified_facts_to_db(cache: Optional[Dict[str, Any]] = None) -> Dict[st
             key = str(r.id)
             entry = loaded_cache.get(key) if isinstance(loaded_cache.get(key), dict) else {}
 
-            if not entry.get("date_verified") or entry.get("version") != CACHE_SCHEMA:
-                doc_text, src_type, local_pdf_rel, _ = fetch_official_document_text(
-                    job_id=int(r.id),
-                    source_name=r.source_name or "",
-                    official_doc_url=r.official_doc_url,
-                    source_url=r.source_url,
-                    pdf_path=r.pdf_path,
-                )
-                if doc_text and len(doc_text) >= 120:
-                    pub_d = _parse_pub_date_from_job({
-                        "source_url": r.source_url,
-                        "official_doc_url": r.official_doc_url,
-                        "created_at": r.created_at.isoformat() if r.created_at else "",
-                    })
-                    det = extract_application_dates(doc_text, publish_date=pub_d, title=r.title or "", today=today_tsi)
-                    flags = detect_document_flags(doc_text, title=r.title or "")
-                    entry = {
-                        **entry,
-                        "version": CACHE_SCHEMA,
-                        "job_id": int(r.id),
-                        "source_type": src_type,
-                        "pdf_local_path": local_pdf_rel or entry.get("pdf_local_path"),
-                        **det,
-                        "is_cancellation_or_correction": flags["is_cancellation_or_correction"],
-                    }
+            needs_fetch = (
+                (not entry.get("date_verified") or entry.get("version") != CACHE_SCHEMA)
+                and not entry.get("is_cancellation_or_correction")
+                and not entry.get("is_non_recruitment_doc")
+            )
+            if needs_fetch and _is_recently_checked(entry):
+                skipped_neg_cache += 1
+                needs_fetch = False
+
+            if needs_fetch and not budget_exhausted:
+                if (time.monotonic() - t0) >= max_fetch_seconds:
+                    budget_exhausted = True
+                    print(
+                        f"⏱️ --sync-db ağ bütçesi doldu ({max_fetch_seconds}s); "
+                        f"kalan kayıtlar sadece önbellekten işlenecek (fetched={fetched}).",
+                        flush=True,
+                    )
+                else:
+                    fetched += 1
+                    doc_text, src_type, local_pdf_rel, _ = fetch_official_document_text(
+                        job_id=int(r.id),
+                        source_name=r.source_name or "",
+                        official_doc_url=r.official_doc_url,
+                        source_url=r.source_url,
+                        pdf_path=r.pdf_path,
+                    )
+                    if doc_text and len(doc_text) >= 120:
+                        pub_d = _parse_pub_date_from_job({
+                            "source_url": r.source_url,
+                            "official_doc_url": r.official_doc_url,
+                            "created_at": r.created_at.isoformat() if r.created_at else "",
+                        })
+                        det = extract_application_dates(doc_text, publish_date=pub_d, title=r.title or "", today=today_tsi)
+                        flags = detect_document_flags(doc_text, title=r.title or "")
+                        entry = {
+                            **entry,
+                            "version": CACHE_SCHEMA,
+                            "job_id": int(r.id),
+                            "source_type": src_type,
+                            "pdf_local_path": local_pdf_rel or entry.get("pdf_local_path"),
+                            **det,
+                            "is_cancellation_or_correction": flags["is_cancellation_or_correction"],
+                            "sync_checked_at": now_utc.isoformat(),
+                            "sync_check_version": CACHE_SCHEMA,
+                        }
+                    else:
+                        entry = {
+                            **entry,
+                            "job_id": int(r.id),
+                            "sync_checked_at": now_utc.isoformat(),
+                            "sync_check_version": CACHE_SCHEMA,
+                        }
                     loaded_cache[key] = entry
+                    if fetched % 25 == 0:
+                        _save_json(CACHE_PATH, loaded_cache)
+                        elapsed = round(time.monotonic() - t0, 1)
+                        print(
+                            f"  … --sync-db ilerleme: checked={checked}/{total_rows}, "
+                            f"fetched={fetched}, neg_cache={skipped_neg_cache}, elapsed={elapsed}s",
+                            flush=True,
+                        )
 
             changed = False
             new_inst = _heal_institution_name(r.institution or "", r.title or "")
@@ -2415,8 +2482,19 @@ def sync_verified_facts_to_db(cache: Optional[Dict[str, Any]] = None) -> Dict[st
             db.commit()
 
     _save_json(CACHE_PATH, loaded_cache)
-    print(f"✅ --sync-db tamamlandı: {checked} ilan kontrol edildi, {updated} veritabanı kaydı doğrulanan verilerle güncellendi.")
-    return {"checked": checked, "updated": updated}
+    elapsed_total = round(time.monotonic() - t0, 1)
+    print(
+        f"✅ --sync-db tamamlandı ({elapsed_total}s): {checked} ilan kontrol edildi, "
+        f"{updated} güncellendi, {fetched} ağdan çekildi, {skipped_neg_cache} negatif-cache atlandı"
+        f"{' (bütçe sınırı)' if budget_exhausted else ''}."
+    )
+    return {
+        "checked": checked,
+        "updated": updated,
+        "fetched": fetched,
+        "skipped_neg_cache": skipped_neg_cache,
+        "budget_exhausted": budget_exhausted,
+    }
 
 
 def main() -> None:
