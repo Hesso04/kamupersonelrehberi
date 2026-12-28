@@ -37,7 +37,7 @@ try:
 except Exception:
     pass
 
-CACHE_SCHEMA = "4.1"
+CACHE_SCHEMA = "4.2"
 CACHE_PATH = ROOT_DIR / "data" / "pdf_positions_cache.json"
 DATA_DOCS_DIR = ROOT_DIR / "data" / "documents"
 WEBSITE_DOCS_DIR = ROOT_DIR / "website" / "documents"
@@ -884,6 +884,697 @@ def _is_likely_synthetic_deadline(
     return False
 
 
+_TR_WORD_NUMBERS: Dict[str, int] = {
+    "on sekiz": 18, "onsekiz": 18,
+    "yirmi": 20, "yirmi bes": 25, "yirmibes": 25, "yirmi alti": 26, "yirmialti": 26,
+    "yirmi yedi": 27, "yirmiyedi": 27, "yirmi sekiz": 28, "yirmisekiz": 28,
+    "yirmi dokuz": 29, "yirmidokuz": 29,
+    "otuz": 30, "otuz bir": 31, "otuzbir": 31, "otuz iki": 32, "otuziki": 32,
+    "otuz uc": 33, "otuzuc": 33, "otuz dort": 34, "otuzdort": 34,
+    "otuz bes": 35, "otuzbes": 35, "kirk": 40, "kirk bes": 45, "elli": 50,
+}
+
+_UNIFORMED_TITLE_RX = re.compile(
+    r"\b(?:zabita|itfaiye|koruma\s+ve\s+guvenlik|guvenlik\s+gorevlisi|infaz|"
+    r"polis|komiser|bekci|subay|astsubay|uzman\s+erbas|jandarma|arff)\b",
+    re.I,
+)
+
+_AGE_FAMILY_TITLE_RX = re.compile(
+    r"\b(?:zabita|itfaiye|uzman\s+yardimcisi|mufettis|denetmen|denetci|"
+    r"kontrolor|polis|komiser|kaymakam|hakim|savci|subay|astsubay|uzman\s+erbas|bekci|arff)\b",
+    re.I,
+)
+
+_HYGIENE_ALLOWED_RX = re.compile(
+    r"\b(?:hijyen|asci|gida|mutfak|yemek|garson|temizlik|berber|firin|kasap|pastaci|servis\s+elemani)\b",
+    re.I,
+)
+
+_MILITARY_EXEMPT_CLAUSE_RX = re.compile(
+    r"ertelenmis|tecil|yedek\s+sinif|cagina\s+gelmemis|ilisigi\s+bulunmamak|erteleme",
+    re.I,
+)
+
+_CITY_NORM_LIST: Optional[List[str]] = None
+
+
+def _get_city_norm_list() -> List[str]:
+    global _CITY_NORM_LIST
+    if _CITY_NORM_LIST is not None:
+        return _CITY_NORM_LIST
+    cities: List[str] = []
+    try:
+        from modules.career_knowledge_base import TURKISH_CITIES_81
+        cities = sorted({str(c["norm"]) for c in TURKISH_CITIES_81 if c.get("norm")}, key=len, reverse=True)
+    except Exception:
+        cities = []
+    _CITY_NORM_LIST = cities
+    return cities
+
+
+def _parse_birth_date_token(raw: str) -> Optional[str]:
+    s = (raw or "").strip()
+    m_num = re.match(r"^(\d{1,2})\s*[./]\s*(\d{1,2})\s*[./]\s*((?:19|20)\d{2})$", s)
+    if m_num:
+        d = _safe_date(int(m_num.group(3)), int(m_num.group(2)), int(m_num.group(1)))
+        if d and 1955 <= d.year <= 2012:
+            return d.isoformat()
+        return None
+    m_tr = re.match(rf"^(\d{{1,2}})\s+({_TR_MONTH_PATTERN})\s+((?:19|20)\d{{2}})$", s, re.I)
+    if m_tr:
+        mon = _parse_tr_month(m_tr.group(2))
+        if mon:
+            d = _safe_date(int(m_tr.group(3)), mon, int(m_tr.group(1)))
+            if d and 1955 <= d.year <= 2012:
+                return d.isoformat()
+    return None
+
+
+def _parse_height_cm_val(raw: str, is_male: bool) -> Optional[int]:
+    s = (raw or "").strip().replace(",", ".")
+    try:
+        v = float(s)
+    except ValueError:
+        return None
+    if 1.3 <= v <= 2.2:
+        cm = int(round(v * 100))
+    elif 130 <= v <= 220:
+        cm = int(round(v))
+    else:
+        return None
+    if is_male and 150 <= cm <= 210:
+        return cm
+    if not is_male and 140 <= cm <= 200:
+        return cm
+    return None
+
+
+def _extract_kpss_score_types_from_text(text: str) -> List[str]:
+    """PDF veya kadro notundan yalnızca KPSS/puan bağlamındaki geçerli ÖSYM P-puan türlerini (P1..P48, P93, P94) çıkarır."""
+    if not text:
+        return []
+    raw = _normalize_doc_text(text)
+    flat = re.sub(r"\s+", " ", raw).strip()
+    norm = tr_norm(flat)
+    if "kpss" not in norm and "puan" not in norm:
+        return []
+
+    found: Set[int] = set()
+    # 1. Açık KPSSP48 / KPSS P48 / KPSS-P3 vb. her yerde kabul
+    for m in re.finditer(r"\bKPSS\s*[-]?\s*P(\d{1,2})\b", flat, re.I):
+        num = int(m.group(1))
+        if (1 <= num <= 48) or num in (93, 94):
+            found.add(num)
+
+    # 2. Yalnızca "kpss" veya "puan" kelimesinin ±180 karakter yakınındaki büyük harfli Pxx kodları
+    ctx_spans = [m.span() for m in re.finditer(r"kpss|puan", flat, re.I)]
+    for m in re.finditer(r"\bP(9[34]|[1-4]\d|[1-9])\b", flat):
+        pos = m.start()
+        if any((s - 180) <= pos <= (e + 180) for s, e in ctx_spans):
+            num = int(m.group(1))
+            if (1 <= num <= 48) or num in (93, 94):
+                found.add(num)
+
+    return [f"P{n}" for n in sorted(found)]
+
+
+def extract_personal_conditions_from_text(text: str, is_job_level: bool = True) -> Dict[str, Any]:
+    """
+    Resmi PDF veya kadro satırı notlarından deterministik (sıfır halüsinasyon)
+    kişisel başvuru şartlarını çıkarır.
+    """
+    raw = _normalize_doc_text(text or "")
+    flat = re.sub(r"\s+", " ", raw).strip()
+    norm = tr_norm(flat)
+
+    out: Dict[str, Any] = {
+        "min_birth_date": None,
+        "max_birth_date": None,
+        "max_age": None,
+        "age_basis": None,
+        "height_min_male_cm": None,
+        "height_min_female_cm": None,
+        "height_min_unisex_cm": None,
+        "weight_tolerance_kg": None,
+        "min_experience_years": None,
+        "kpss_years": [],
+        "kpss_score_types": [],
+        "requires_military_completed": False,
+        "residence_city": None,
+        "driver_license_min_code": None,
+        "shift_work": False,
+        "requires_physical_exam": False,
+        "evidence_quotes": {},
+    }
+    if not flat:
+        return out
+    out["kpss_score_types"] = _extract_kpss_score_types_from_text(flat)
+
+    # 1. Doğum tarihi kesme noktası (aralık & alt/üst sınır)
+    birth_date_tok = rf"(?:\d{{1,2}}\s*[./]\s*\d{{1,2}}\s*[./]\s*(?:19|20)\d{{2}}|\d{{1,2}}\s+{_TR_MONTH_PATTERN}\s+(?:19|20)\d{{2}})"
+    m_brng = re.search(
+        rf"({birth_date_tok})\s*(?:[\-–—]|\bile\b|\bila\b)\s*({birth_date_tok})\s*(?:tarihleri\s+aras[ıi]nda\s+do[ğg]|do[ğg]umlu)",
+        flat,
+        re.I,
+    )
+    if m_brng:
+        b1 = _parse_birth_date_token(m_brng.group(1))
+        b2 = _parse_birth_date_token(m_brng.group(2))
+        if b1 and b2 and b1 <= b2:
+            out["min_birth_date"] = b1
+            out["max_birth_date"] = b2
+            out["evidence_quotes"]["birth_date"] = _collapse_for_quote(flat[max(0, m_brng.start() - 20):min(len(flat), m_brng.end() + 40)])
+
+    if not out["min_birth_date"]:
+        m_bmin = re.search(
+            rf"({birth_date_tok})\s*(?:tarih(?:i|inde)?\s*(?:ve(?:ya)?\s+(?:bu\s+tarihten\s+)?(?:daha\s+)?)?(?:sonra(?:ki|s[ıi](?:nda)?)?)|ve\s+(?:daha\s+)?sonra(?:ki|s[ıi])?)\s*(?:do[ğg](?:um(?:lular)?|mu[şs]|an(?:lar)?))",
+            flat,
+            re.I,
+        )
+        if not m_bmin:
+            birth_date_norm_tok = r"(?:\d{1,2}\s*[./]\s*\d{1,2}\s*[./]\s*(?:19|20)\d{2}|\d{1,2}\s+(?:ocak|subat|mart|nisan|mayis|haziran|temmuz|agustos|eylul|ekim|kasim|aralik)\s+(?:19|20)\d{2})"
+            m_bmin = re.search(
+                rf"({birth_date_norm_tok})\s*(?:tarih(?:i|inde)?\s*(?:ve(?:ya)?\s+(?:bu\s+tarihten\s+)?(?:daha\s+)?)?(?:sonra(?:ki|si(?:nda)?)?)|ve\s+(?:daha\s+)?sonra(?:ki|si)?)\s*(?:dog(?:um(?:lular)?|mus|an(?:lar)?))",
+                norm,
+                re.I,
+            )
+        if m_bmin:
+            bmin = _parse_birth_date_token(m_bmin.group(1))
+            if bmin:
+                out["min_birth_date"] = bmin
+                out["evidence_quotes"]["birth_date"] = _collapse_for_quote(flat[max(0, m_bmin.start() - 25):min(len(flat), m_bmin.end() + 35)])
+
+    # 2. Üst yaş sınırı (sayısal veya Türkçe yazı) & baz tarih
+    word_alt = "|".join(sorted(_TR_WORD_NUMBERS.keys(), key=len, reverse=True))
+    m_age = re.search(
+        rf"(?:(?P<num>\d{{2}})\s*(?:\([^)]+\)\s*)?|(?P<word>{word_alt})\s+)ya[şs](?:[ıi]n[ıi]\s+(?:doldurmam[ıi][şs]|bitirmemi[şs]|a[şs]mam[ıi][şs])|[ıi]ndan\s+g[üu]n\s+almam[ıi][şs])",
+        norm,
+        re.I,
+    )
+    if m_age:
+        age_val: Optional[int] = None
+        if m_age.group("num"):
+            cand = int(m_age.group("num"))
+            if 18 <= cand <= 65:
+                age_val = cand
+        elif m_age.group("word"):
+            age_val = _TR_WORD_NUMBERS.get(re.sub(r"\s+", " ", m_age.group("word").lower()).strip())
+        if age_val:
+            out["max_age"] = age_val
+            ctx_age = norm[max(0, m_age.start() - 80):min(len(norm), m_age.end() + 80)]
+            if "ocak" in ctx_age or "01.01" in ctx_age or "01/01" in ctx_age or "1 ocak" in ctx_age:
+                out["age_basis"] = "jan1"
+            elif "sinavin yapildigi" in ctx_age or "sinav tarih" in ctx_age or "mulakat tarih" in ctx_age:
+                out["age_basis"] = "exam_date"
+            elif "basvuru" in ctx_age:
+                out["age_basis"] = "application_date"
+            out["evidence_quotes"]["max_age"] = _collapse_for_quote(flat[max(0, m_age.start() - 35):min(len(flat), m_age.end() + 45)])
+
+    # 3. Boy & Kilo toleransı
+    m_hm = re.search(r"erkek(?:ler)?de\s+en\s+az\s+(1[.,]\d{2}|1\d{2})\s*(?:m|metre|cm)?", norm, re.I)
+    if m_hm:
+        hm = _parse_height_cm_val(m_hm.group(1), True)
+        if hm:
+            out["height_min_male_cm"] = hm
+            out["evidence_quotes"]["height_weight"] = _collapse_for_quote(flat[max(0, m_hm.start() - 25):min(len(flat), m_hm.end() + 80)])
+
+    m_hf = re.search(r"kadin(?:lar)?da\s+en\s+az\s+(1[.,]\d{2}|1\d{2})\s*(?:m|metre|cm)?", norm, re.I)
+    if m_hf:
+        hf = _parse_height_cm_val(m_hf.group(1), False)
+        if hf:
+            out["height_min_female_cm"] = hf
+            out["evidence_quotes"].setdefault("height_weight", _collapse_for_quote(flat[max(0, m_hf.start() - 25):min(len(flat), m_hf.end() + 60)]))
+
+    if not out["height_min_male_cm"] and not out["height_min_female_cm"]:
+        m_hu = re.search(r"boy(?:unun|u)?\s*(?:en\s+az\s+|(?:1[.,]\d{2}|1\d{2})\s*(?:m|cm)['’]?den\s+kisa\s+olma)(1[.,]\d{2}|1\d{2})?", norm, re.I)
+        if m_hu:
+            h_raw = m_hu.group(1)
+            if not h_raw:
+                m_inner = re.search(r"(1[.,]\d{2}|1\d{2})", m_hu.group(0))
+                h_raw = m_inner.group(1) if m_inner else ""
+            if h_raw:
+                hu = _parse_height_cm_val(h_raw, True)
+                if hu:
+                    out["height_min_unisex_cm"] = hu
+                    out["evidence_quotes"]["height_weight"] = _collapse_for_quote(flat[max(0, m_hu.start() - 20):min(len(flat), m_hu.end() + 60)])
+
+    m_wt = re.search(
+        r"(?:\(\s*\+\s*[,/\s]*-\s*\)|±|\+\s*/\s*-)\s*(\d{1,2})\s*(?:kg|kilogram)"
+        r"|(\d{1,2})\s*(?:kg|kilogram)['’]?(?:dan|den)\s+fazla\s+fark",
+        norm,
+        re.I,
+    )
+    if m_wt:
+        w_tok = m_wt.group(1) or m_wt.group(2)
+        if w_tok:
+            wv = int(w_tok)
+            if 5 <= wv <= 25:
+                out["weight_tolerance_kg"] = wv
+
+    # 4. Mesleki tecrübe / deneyim yılı (yalnızca tecrübe bağlamı; "4 yıllık fakülte" veya "1 yıl fesih" hariç!)
+    exp_vals: List[int] = []
+    for m_de in re.finditer(
+        r"en\s+az\s+(\d{1,2})\s*[,/]\s*digerleri\s+icin\s+en\s+az\s+(\d{1,2})\s*yil(?:lik)?\s+(?:mesleki\s+)?(?:tecrube|deneyim)",
+        norm,
+        re.I,
+    ):
+        for grp in (m_de.group(1), m_de.group(2)):
+            yv_d = int(grp)
+            if 1 <= yv_d <= 20:
+                exp_vals.append(yv_d)
+        out["evidence_quotes"].setdefault(
+            "experience",
+            _collapse_for_quote(flat[max(0, m_de.start() - 20):min(len(flat), m_de.end() + 25)]),
+        )
+    for m_exp in re.finditer(
+        r"en\s+az\s+(\d{1,2})\s*(?:\([^)]+\)\s*)?(?:yil(?:lik)?)\s+(?!fakulte|onlisans|yuksekokul|lise|egitim|ogrenim|fesih|sozlesme|yas|kpss)([^\n.;]{0,75})",
+        norm,
+        re.I,
+    ):
+        tail = m_exp.group(2)
+        if re.search(r"tecrube|deneyim|hizmet|calismis|calisma\s+belgesi|sgk", tail, re.I):
+            yv = int(m_exp.group(1))
+            if 1 <= yv <= 20:
+                exp_vals.append(yv)
+                out["evidence_quotes"].setdefault(
+                    "experience",
+                    _collapse_for_quote(flat[max(0, m_exp.start() - 20):min(len(flat), m_exp.end() + 25)]),
+                )
+    if exp_vals:
+        out["min_experience_years"] = min(exp_vals) if is_job_level else max(exp_vals)
+
+    # 5. KPSS sınav yılları
+    kpss_yr_set = set()
+    kpss_clause_pats = [
+        r"\b(202[2-7])(?:\s*(?:ve|veya|,|/|-|ila)\s*(202[2-7]))?(?:\s*(?:ve|veya|,|/|-)\s*(202[2-7]))?\s*(?:yili\s*)?(?:kpss|kamu\s+personel\s+secme\s+sinav)",
+        r"\bkpss\s*[\-\s]?\(?\s*(202[2-7])(?:\s*(?:ve|veya|,|/|-)\s*(202[2-7]))?",
+    ]
+    for pat in kpss_clause_pats:
+        for m_ky in re.finditer(pat, norm, re.I):
+            # "2024 yılında mezun" gibi eşleşmeleri değil sadece KPSS grubunu al
+            for grp in m_ky.groups():
+                if grp and grp.isdigit():
+                    yr = int(grp)
+                    if 2022 <= yr <= 2027:
+                        kpss_yr_set.add(yr)
+            out["evidence_quotes"].setdefault(
+                "kpss_years",
+                _collapse_for_quote(flat[max(0, m_ky.start() - 20):min(len(flat), m_ky.end() + 40)]),
+            )
+    if kpss_yr_set:
+        out["kpss_years"] = sorted(kpss_yr_set)
+
+    # 6. Sıkı askerlik (yalnızca tecil/erteleme/yedek sınıf kabul edilmeyen maddeler!)
+    mil_strict_pats = [
+        r"terhis\s+veya\s+askerlikten\s+muaf",
+        r"askerlik\s+hizmetini\s+(?:fiilen\s+)?(?:yapmis|tamamlamis)(?:\s+veya\s+muaf)?",
+        r"askerlik\s+gorevini\s+(?:fiilen\s+)?(?:yapmis|tamamlamis)(?:\s+veya\s+muaf)?",
+        r"fiilen\s+(?:yapmis|tamamlamis)\s+veya\s+muaf",
+    ]
+    for pat in mil_strict_pats:
+        for m_ms in re.finditer(pat, norm, re.I):
+            clause = norm[max(0, m_ms.start() - 40):min(len(norm), m_ms.end() + 120)]
+            if _MILITARY_EXEMPT_CLAUSE_RX.search(clause):
+                continue
+            out["requires_military_completed"] = True
+            out["evidence_quotes"]["military"] = _collapse_for_quote(flat[max(0, m_ms.start() - 25):min(len(flat), m_ms.end() + 45)])
+            break
+        if out["requires_military_completed"]:
+            break
+
+    # 7. Açık şehir sınırlı ADNKS ikamet şartı
+    city_norms = _get_city_norm_list()
+    if city_norms and "ikamet" in norm:
+        city_alt = "|".join(re.escape(c) for c in city_norms)
+        m_res = re.search(
+            rf"\b({city_alt})\s+(?:ili?\s+(?:sinirlari\s+(?:icerisinde|icinde)\s+)?ikamet|ilinde\s+ikamet\s+(?:etmek|ediyor))",
+            norm,
+            re.I,
+        )
+        if m_res:
+            out["residence_city"] = m_res.group(1).lower()
+            out["evidence_quotes"]["residence"] = _collapse_for_quote(flat[max(0, m_res.start() - 20):min(len(flat), m_res.end() + 35)])
+
+    # 8. Minimum sürücü belgesi sınıfı
+    m_dl = re.search(r"en\s+az\s+\(?([bcde])[1e]?\)?\s+sinifi\s+surucu\s+belge", norm, re.I)
+    if m_dl:
+        cls_ch = m_dl.group(1).lower()
+        dl_map = {"b": "6519", "c": "6551", "d": "6552", "e": "6551"}
+        out["driver_license_min_code"] = dl_map.get(cls_ch)
+
+    # 9. Vardiya & fiziki/uygulamalı sınav bayrakları
+    if re.search(r"\bvardiya|24\s*saat\s*esas|gece\s+calisma|nobet\s+usul", norm, re.I):
+        out["shift_work"] = True
+    if re.search(r"uygulamali\s+sinav|fiziki\s+yeterlilik|parkur|dayaniklilik\s+sinav|spor\s+sinav", norm, re.I):
+        out["requires_physical_exam"] = True
+
+    return out
+
+
+def _fix_row_cert_codes(row: Dict[str, Any], doc_text: str, is_single_row: bool) -> List[str]:
+    """Deterministik sertifika/ehliyet kodu düzeltmeleri (çift ehliyet, silahlı/silahsız ÖGG, yanlış 6229)."""
+    certs = [str(c).strip() for c in (row.get("cert_codes") or []) if str(c).strip()]
+    unvan_norm = tr_norm(str(row.get("unvan") or ""))
+    notes_blob = " ".join(str(x) for x in (list(row.get("cert_notes") or []) + list(row.get("special_notes") or [])))
+    notes_norm = tr_norm(notes_blob)
+    combined_norm = f"{unvan_norm} {notes_norm}"
+
+    # 1. Çift ehliyet düzeltmesi (#2103 Mersin İtfaiye, #2180 Konya İtfaiye: "En az (C)" -> sadece 6551!)
+    if "6551" in certs and "6552" in certs:
+        has_d = bool(re.search(r"\(\s*d\s*\)|\bd\s+sinifi|\bde\s+sinifi|\bd1\s+sinifi", notes_norm))
+        has_c = bool(re.search(r"\(\s*c\s*\)|\bc\s+sinifi|\bce\s+sinifi|\bc1\s+sinifi", notes_norm))
+        if has_c and not has_d:
+            certs = [c for c in certs if c != "6552"]
+        elif has_d and not has_c:
+            certs = [c for c in certs if c != "6551"]
+
+    # 2. Silahlı/Silahsız ÖGG düzeltmesi (#2280: silahlı/silahsız -> 6217; 6218->6217 DAG zaten silahlıyı kabul eder!)
+    if "6218" in certs and re.search(r"silahli\s*/\s*silahsiz|silahli\s+veya\s+silahsiz|silahsiz\s+veya\s+silahli|silahsiz\s*/\s*silahli", notes_norm):
+        certs = [("6217" if c == "6218" else c) for c in certs]
+        dedup_c: List[str] = []
+        for c in certs:
+            if c not in dedup_c:
+                dedup_c.append(c)
+        certs = dedup_c
+
+    # 3. Yanlış 6229 Hijyen düzeltmesi (#2145 Tespihçi vb.)
+    if "6229" in certs and not _HYGIENE_ALLOWED_RX.search(combined_norm):
+        certs = [c for c in certs if c != "6229"]
+
+    # 4. Eksik ehliyet / ÖGG tespiti (satır notları veya tek satırlı ilanın PDF metninden)
+    src_for_add = notes_norm
+    if is_single_row and doc_text:
+        src_for_add = f"{notes_norm} {tr_norm(doc_text[:12000])}"
+    if not any(c in ("6519", "6551", "6552") for c in certs):
+        if re.search(r"en\s+az\s+\(?d[e1]?\)?\s+sinifi\s+surucu", src_for_add):
+            certs.append("6552")
+        elif re.search(r"en\s+az\s+\(?c[e1]?\)?\s+sinifi\s+surucu", src_for_add):
+            certs.append("6551")
+        elif re.search(r"en\s+az\s+\(?b\)?\s+sinifi\s+surucu", src_for_add):
+            certs.append("6519")
+    if "6217" not in certs and "6218" not in certs and ("guvenlik" in unvan_norm or "koruma" in unvan_norm):
+        if "5188" in src_for_add or "ozel guvenlik gorevlisi kimlik" in src_for_add:
+            if "silahli/silahsiz" in src_for_add or "silahli veya silahsiz" in src_for_add or "silahsiz" in src_for_add:
+                certs.append("6217")
+            else:
+                certs.append("6218")
+
+    # Üst-kapsanan tekrarları sadeleştir
+    if "6218" in certs and "6217" in certs:
+        certs = [c for c in certs if c != "6217"]
+    if ("6551" in certs or "6552" in certs) and "6519" in certs:
+        certs = [c for c in certs if c != "6519"]
+    return certs
+
+
+def enrich_positions_with_pdf_conditions(
+    positions: List[Dict[str, Any]],
+    doc_text: str = "",
+    job_meta: Optional[Dict[str, Any]] = None,
+) -> Tuple[List[Dict[str, Any]], Dict[str, Any]]:
+    """
+    positions[] satırlarını deterministik kişisel şart çıkarımı ve kapsam güvenliğiyle
+    (scoping guard) zenginleştirir; hatalı sertifika/ehliyet kodlarını düzeltir.
+    Dönüş: (enriched_positions, job_summary_dict)
+    """
+    meta = job_meta if isinstance(job_meta, dict) else {}
+    track = str(meta.get("track") or "")
+    doc_conds = extract_personal_conditions_from_text(doc_text, is_job_level=True) if doc_text and len(doc_text.strip()) >= 80 else extract_personal_conditions_from_text("", is_job_level=True)
+
+    n_rows = len(positions or [])
+    is_single = n_rows == 1
+    row_titles_norm = [tr_norm(str(p.get("unvan") or "")) for p in (positions or []) if isinstance(p, dict)]
+    all_same_age_family = bool(row_titles_norm) and all(bool(_AGE_FAMILY_TITLE_RX.search(t)) for t in row_titles_norm)
+    # Çok satırlı üniversite 4/B ilanlarında bir unvanın doğum/boy şartını başka unvana yayma!
+    has_mixed_roles = len(row_titles_norm) > 1 and not all_same_age_family
+    age_is_doc_general = bool(doc_conds.get("max_age") and (is_single or all_same_age_family or doc_conds.get("age_basis") in ("jan1", "exam_date")))
+
+    doc_flat = re.sub(r"\s+", " ", _normalize_doc_text(doc_text or "")).strip()
+    doc_norm_flat = tr_norm(doc_flat)
+    doc_p_types = list(doc_conds.get("kpss_score_types") or [])
+    doc_a_codes = [p_tok for p_tok in doc_p_types if p_tok not in ("P3", "P93", "P94")]
+    doc_b_codes = [p_tok for p_tok in doc_p_types if p_tok in ("P3", "P93", "P94")]
+
+    enriched: List[Dict[str, Any]] = []
+    special_tags: List[str] = []
+    job_kpss_years: List[int] = list(doc_conds.get("kpss_years") or [])
+    job_kpss_score_types: Set[str] = set()
+
+    def _add_tag(tag: str) -> None:
+        if tag not in special_tags:
+            special_tags.append(tag)
+
+    for raw_p in (positions or []):
+        if not isinstance(raw_p, dict):
+            continue
+        p = dict(raw_p)
+        p["cert_codes"] = _fix_row_cert_codes(p, doc_text, is_single)
+
+        unvan_norm = tr_norm(str(p.get("unvan") or ""))
+        is_uniformed_row = bool(_UNIFORMED_TITLE_RX.search(unvan_norm))
+        row_st = str(p.get("score_type") or "").upper().strip()
+        row_text = " | ".join(
+            [str(p.get("unvan") or "")]
+            + [str(x) for x in (p.get("cert_notes") or [])]
+            + [str(x) for x in (p.get("special_notes") or [])]
+        )
+        rc = extract_personal_conditions_from_text(row_text, is_job_level=False)
+
+        # Kesin KPSS puan türü (P1..P48, P93, P94) çıkarımı ve #2152 tipi P3 -> KPSS_A düzeltmesi
+        existing_row_kst: List[str] = []
+        for kt in (p.get("kpss_score_types") or []):
+            m_kt = re.match(r"^(?:KPSS\s*[-]?\s*)?P(\d{1,2})$", str(kt or "").strip().upper())
+            if m_kt:
+                num = int(m_kt.group(1))
+                if (1 <= num <= 48) or num in (93, 94):
+                    tok = f"P{num}"
+                    if tok not in existing_row_kst:
+                        existing_row_kst.append(tok)
+        row_p_types = sorted(
+            set(existing_row_kst) | set(rc.get("kpss_score_types") or []),
+            key=lambda s: int(s[1:]),
+        )
+        if doc_a_codes and not doc_b_codes and (row_st == "P3" or (row_st == "OZEL" and p.get("min_kpss") is not None)):
+            p["score_type"] = "KPSS_A"
+            row_st = "KPSS_A"
+            row_kpss_types = list(doc_a_codes)
+        elif row_st == "KPSS_A" and (not row_p_types or set(row_p_types) == set(doc_a_codes)) and doc_a_codes:
+            if n_rows > 1 and len(doc_a_codes) > 1 and doc_flat:
+                doc_lines = [_normalize_doc_text(ln).strip() for ln in (doc_text or "").splitlines() if ln.strip()]
+                line_hits: Set[str] = set()
+                for d_name in (p.get("departments") or [])[:3]:
+                    d_norm = tr_norm(str(d_name or "")).strip()
+                    if len(d_norm) < 4:
+                        continue
+                    for ln in doc_lines:
+                        if d_norm in tr_norm(ln):
+                            for wc in _extract_kpss_score_types_from_text(ln):
+                                if wc in doc_a_codes:
+                                    line_hits.add(wc)
+                if line_hits:
+                    row_kpss_types = sorted(line_hits, key=lambda s: int(s[1:]))
+                else:
+                    dept_hits: Set[str] = set()
+                    for d_name in (p.get("departments") or [])[:3]:
+                        d_norm = tr_norm(str(d_name or "")).strip()
+                        if len(d_norm) < 4:
+                            continue
+                        pos_idx = doc_norm_flat.find(d_norm)
+                        while pos_idx != -1:
+                            w_start = max(0, pos_idx - 140)
+                            w_end = min(len(doc_flat), pos_idx + len(d_norm) + 140)
+                            win_codes = _extract_kpss_score_types_from_text(doc_flat[w_start:w_end])
+                            for wc in win_codes:
+                                if wc in doc_a_codes:
+                                    dept_hits.add(wc)
+                            pos_idx = doc_norm_flat.find(d_norm, pos_idx + len(d_norm))
+                    if dept_hits:
+                        row_kpss_types = sorted(dept_hits, key=lambda s: int(s[1:]))
+                    else:
+                        row_kpss_types = list(doc_a_codes)
+            else:
+                row_kpss_types = list(doc_a_codes)
+        elif row_st in ("P3", "P93", "P94"):
+            if row_st == "P3" and "P3" in doc_p_types and doc_a_codes and n_rows <= 3:
+                row_kpss_types = ["P3"] + doc_a_codes[:8]
+            else:
+                row_kpss_types = [row_st]
+        else:
+            row_kpss_types = row_p_types
+        p["kpss_score_types"] = row_kpss_types
+        for kt in row_kpss_types:
+            job_kpss_score_types.add(kt)
+
+        # Doğum tarihi aralığı & yaş sınırı
+        min_bd = p.get("min_birth_date") or rc.get("min_birth_date")
+        max_bd = p.get("max_birth_date") or rc.get("max_birth_date")
+        max_age = p.get("max_age") if isinstance(p.get("max_age"), int) and 18 <= p["max_age"] <= 65 else rc.get("max_age")
+        age_basis = p.get("age_basis") or rc.get("age_basis")
+
+        if not has_mixed_roles or is_single or all_same_age_family:
+            if not min_bd and doc_conds.get("min_birth_date"):
+                min_bd = doc_conds["min_birth_date"]
+            if not max_bd and doc_conds.get("max_birth_date"):
+                max_bd = doc_conds["max_birth_date"]
+            if max_age is None and age_is_doc_general:
+                max_age = doc_conds["max_age"]
+            if not age_basis and doc_conds.get("age_basis"):
+                age_basis = doc_conds["age_basis"]
+        elif age_is_doc_general and track in ("KPSS_A_KARIYER", "ASKERI_EMNIYET"):
+            if max_age is None:
+                max_age = doc_conds["max_age"]
+            if not age_basis:
+                age_basis = doc_conds["age_basis"]
+            if not min_bd and doc_conds.get("min_birth_date"):
+                min_bd = doc_conds["min_birth_date"]
+
+        # Boy / Kilo (kapsam güvenliği: sadece satır notu veya üniformalı/fiziki unvan!)
+        h_male = p.get("height_min_male_cm") or rc.get("height_min_male_cm")
+        h_female = p.get("height_min_female_cm") or rc.get("height_min_female_cm")
+        w_tol = p.get("weight_tolerance_kg") or rc.get("weight_tolerance_kg")
+        row_gender = tr_norm(str(p.get("gender") or ""))
+
+        if rc.get("height_min_unisex_cm"):
+            if row_gender == "erkek" and not h_male:
+                h_male = rc["height_min_unisex_cm"]
+            elif row_gender == "kadin" and not h_female:
+                h_female = rc["height_min_unisex_cm"]
+            else:
+                if not h_male:
+                    h_male = rc["height_min_unisex_cm"]
+                if not h_female:
+                    h_female = rc["height_min_unisex_cm"]
+
+        if is_uniformed_row or is_single:
+            if not h_male and doc_conds.get("height_min_male_cm"):
+                h_male = doc_conds["height_min_male_cm"]
+            if not h_female and doc_conds.get("height_min_female_cm"):
+                h_female = doc_conds["height_min_female_cm"]
+            if not h_male and not h_female and doc_conds.get("height_min_unisex_cm"):
+                if row_gender == "erkek":
+                    h_male = doc_conds["height_min_unisex_cm"]
+                elif row_gender == "kadin":
+                    h_female = doc_conds["height_min_unisex_cm"]
+                else:
+                    h_male = doc_conds["height_min_unisex_cm"]
+                    h_female = doc_conds["height_min_unisex_cm"]
+            if not w_tol and doc_conds.get("weight_tolerance_kg"):
+                w_tol = doc_conds["weight_tolerance_kg"]
+
+        # Cinsiyete özel satırsa karşı cinsiyetin boy şartını temiz tut
+        if row_gender == "erkek":
+            h_female = None
+        elif row_gender == "kadin":
+            h_male = None
+
+        # Mesleki tecrübe yılı
+        min_exp = p.get("min_experience_years")
+        if not (isinstance(min_exp, int) and 1 <= min_exp <= 20):
+            min_exp = rc.get("min_experience_years")
+        if min_exp is None and (is_single or track == "BILISIM_375"):
+            if doc_conds.get("min_experience_years"):
+                min_exp = doc_conds["min_experience_years"]
+
+        # KPSS sınav yılları (KPSS gerektiren satırlara yay)
+        row_kpss_years = list(p.get("kpss_years") or []) or list(rc.get("kpss_years") or [])
+        if not row_kpss_years and doc_conds.get("kpss_years") and row_st not in ("KPSS_SIZ", "ALES", "ALES_YOK", "TUS_DUS", "EKPSS"):
+            row_kpss_years = list(doc_conds["kpss_years"])
+        for ky in row_kpss_years:
+            if ky not in job_kpss_years:
+                job_kpss_years.append(ky)
+
+        # Sıkı askerlik (yalnızca satır notu veya tek satırlı/üniformalı unvan)
+        mil_strict = bool(p.get("requires_military_completed")) or bool(rc.get("requires_military_completed"))
+        if not mil_strict and doc_conds.get("requires_military_completed") and (is_single or is_uniformed_row):
+            mil_strict = True
+
+        # İkamet ili
+        res_city = p.get("residence_city") or rc.get("residence_city") or doc_conds.get("residence_city")
+
+        # Vardiya
+        shift_w = bool(p.get("shift_work")) or bool(rc.get("shift_work"))
+
+        p["max_age"] = max_age
+        p["min_birth_date"] = min_bd or None
+        p["max_birth_date"] = max_bd or None
+        p["age_basis"] = age_basis or None
+        p["height_min_male_cm"] = h_male or None
+        p["height_min_female_cm"] = h_female or None
+        p["weight_tolerance_kg"] = w_tol or None
+        p["min_experience_years"] = min_exp if isinstance(min_exp, int) else None
+        p["kpss_years"] = sorted({int(y) for y in row_kpss_years if isinstance(y, int) and 2022 <= y <= 2027})
+        p["requires_military_completed"] = mil_strict
+        p["residence_city"] = res_city or None
+        p["shift_work"] = shift_w
+
+        if h_male or h_female:
+            _add_tag("boy_kilo")
+        if isinstance(min_exp, int) and min_exp >= 1:
+            _add_tag("tecrube")
+        if shift_w:
+            _add_tag("vardiya")
+        if p["kpss_years"]:
+            _add_tag("kpss_yili")
+        if min_bd or max_bd:
+            _add_tag("dogum_tarihi")
+        if mil_strict:
+            _add_tag("askerlik_tam")
+        if res_city:
+            _add_tag("ikamet")
+        if doc_conds.get("requires_physical_exam") and is_uniformed_row:
+            _add_tag("uygulamali_sinav")
+
+        enriched.append(p)
+
+    # Job-level özet
+    job_kpss_years = sorted({int(y) for y in job_kpss_years if isinstance(y, int) and 2022 <= y <= 2027})
+    if not enriched and doc_p_types:
+        job_kpss_score_types.update(doc_p_types)
+    job_kpss_score_types_sorted = sorted(job_kpss_score_types, key=lambda s: int(s[1:]))
+    if not enriched:
+        if doc_conds.get("height_min_male_cm") or doc_conds.get("height_min_female_cm") or doc_conds.get("height_min_unisex_cm"):
+            _add_tag("boy_kilo")
+        if doc_conds.get("min_experience_years"):
+            _add_tag("tecrube")
+        if doc_conds.get("shift_work"):
+            _add_tag("vardiya")
+        if doc_conds.get("kpss_years"):
+            _add_tag("kpss_yili")
+        if doc_conds.get("min_birth_date") or doc_conds.get("max_birth_date"):
+            _add_tag("dogum_tarihi")
+        if doc_conds.get("requires_military_completed"):
+            _add_tag("askerlik_tam")
+        if doc_conds.get("residence_city"):
+            _add_tag("ikamet")
+        if doc_conds.get("requires_physical_exam"):
+            _add_tag("uygulamali_sinav")
+
+    summary = {
+        "personal_conditions": {
+            "min_birth_date": doc_conds.get("min_birth_date") if (is_single or all_same_age_family or not enriched) else None,
+            "max_birth_date": doc_conds.get("max_birth_date") if (is_single or all_same_age_family or not enriched) else None,
+            "max_age": doc_conds.get("max_age") if (is_single or all_same_age_family or not enriched) else None,
+            "age_basis": doc_conds.get("age_basis") if (is_single or all_same_age_family or not enriched) else None,
+            "height_min_male_cm": doc_conds.get("height_min_male_cm") or (doc_conds.get("height_min_unisex_cm") if not enriched else None),
+            "height_min_female_cm": doc_conds.get("height_min_female_cm"),
+            "weight_tolerance_kg": doc_conds.get("weight_tolerance_kg"),
+            "min_experience_years": doc_conds.get("min_experience_years") if (is_single or track == "BILISIM_375" or not enriched) else None,
+            "kpss_years": job_kpss_years,
+            "kpss_score_types": job_kpss_score_types_sorted,
+            "requires_military_completed": bool(doc_conds.get("requires_military_completed")) if (is_single or not enriched) else False,
+            "residence_city": doc_conds.get("residence_city"),
+            "shift_work": bool(doc_conds.get("shift_work")),
+            "requires_physical_exam": bool(doc_conds.get("requires_physical_exam")),
+            "evidence_quotes": doc_conds.get("evidence_quotes") or {},
+        },
+        "special_conditions": special_tags,
+        "kpss_years": job_kpss_years,
+        "kpss_score_types": job_kpss_score_types_sorted,
+    }
+    return enriched, summary
+
+
 def synthesize_verified_display_fields(
     job_dict: Dict[str, Any],
     req_v2: Dict[str, Any],
@@ -1336,6 +2027,10 @@ def reconcile_local_artifacts() -> Dict[str, Any]:
         "kpss_fixed": 0,
         "edu_fixed": 0,
         "inst_fixed": 0,
+        "personal_conditions_enriched": 0,
+        "rows_enriched": 0,
+        "cert_codes_fixed": 0,
+        "db_stubs_neutralized": 0,
     }
 
     cleaned_jobs: List[Dict[str, Any]] = []
@@ -1357,10 +2052,13 @@ def reconcile_local_artifacts() -> Dict[str, Any]:
         has_local_pdf_map[jid] = bool(pdf_file)
         doc_facts: Dict[str, Any] = dict(cache_entry) if cache_entry else {}
         is_non_rec_doc = False
+        pdf_doc_text = ""
 
         if pdf_file:
             stats["pdfs_parsed"] += 1
             meta = extract_pdf_text_and_meta(pdf_file.read_bytes())
+            if not meta["is_scanned_pdf"]:
+                pdf_doc_text = meta["text"]
             pub_d = _parse_pub_date_from_job(j)
             det = extract_application_dates(meta["text"], publish_date=pub_d, title=j.get("title") or "", today=today_tsi)
             flags = detect_document_flags(meta["text"], title=j.get("title") or "")
@@ -1382,9 +2080,39 @@ def reconcile_local_artifacts() -> Dict[str, Any]:
                 stats["scanned_pdfs"] += 1
                 doc_facts["date_verified"] = False
                 doc_facts["date_source"] = "scanned_pdf_pending_vl"
+                cand_pos = list(req_v2.get("positions") or doc_facts.get("positions") or [])
+                all_empty_stubs = bool(cand_pos) and all(
+                    isinstance(p, dict)
+                    and not (p.get("departments") or [])
+                    and not (p.get("osym_codes") or [])
+                    and not p.get("accepts_any_department")
+                    and str(p.get("score_type") or "").upper() == "OZEL"
+                    for p in cand_pos
+                )
+                if all_empty_stubs or not cand_pos:
+                    doc_facts["pdf_verified"] = False
+                    req_v2["pdf_verified"] = False
+                    j["pdf_verified"] = False
+                    if all_empty_stubs:
+                        req_v2["positions"] = []
+                        doc_facts["positions"] = []
+                    j["req_v2"] = req_v2
             elif det.get("date_verified"):
                 stats["dates_verified_from_pdf"] += 1
             cache[key] = doc_facts
+
+        # Sahte db_raw_content özet tablolarını sıfırla (yerel PDF yoksa ASLA pdf_verified=True kalamaz!)
+        if cache_entry.get("source_type") == "db_raw_content" and not pdf_doc_text:
+            was_ver = bool(req_v2.get("pdf_verified") or j.get("pdf_verified") or doc_facts.get("pdf_verified") or req_v2.get("positions"))
+            doc_facts["pdf_verified"] = False
+            doc_facts["positions"] = []
+            req_v2["pdf_verified"] = False
+            req_v2["positions"] = []
+            j["pdf_verified"] = False
+            j["req_v2"] = req_v2
+            cache[key] = {**doc_facts, "version": CACHE_SCHEMA}
+            if was_ver:
+                stats["db_stubs_neutralized"] += 1
 
         # Yerel PDF yoksa (veya taranmış/tarihsizse) doğrulanmış API özetindeki açık tarihleri kurtar
         if (
@@ -1407,6 +2135,84 @@ def reconcile_local_artifacts() -> Dict[str, Any]:
             stats["non_recruitment_removed"] += 1
             j["detail_url"] = None
             continue
+
+        # Deterministik kişisel şart zenginleştirme (yerel PDF'i veya positions[] önbelleği olan tüm akademik-dışı ilanlar)
+        raw_pos_src = list(req_v2.get("positions") or doc_facts.get("positions") or [])
+        is_acad_job = str(req_v2.get("track") or "") == "AKADEMIK_YOK" or bool(cache_entry.get("is_academic_doc"))
+        if not is_acad_job and (pdf_doc_text or raw_pos_src):
+            old_certs_list = [list(p.get("cert_codes") or []) for p in raw_pos_src if isinstance(p, dict)]
+            enriched_pos, enrich_meta = enrich_positions_with_pdf_conditions(
+                raw_pos_src,
+                doc_text=pdf_doc_text,
+                job_meta={"track": req_v2.get("track")},
+            )
+            new_certs_list = [list(p.get("cert_codes") or []) for p in enriched_pos]
+            if old_certs_list != new_certs_list:
+                stats["cert_codes_fixed"] += sum(1 for o, n in zip(old_certs_list, new_certs_list) if o != n)
+            if enriched_pos:
+                req_v2["positions"] = enriched_pos
+                stats["rows_enriched"] += len(enriched_pos)
+                # Tüm satırların ortak sertifikalarını yeniden hesapla (yanlış 6552/6218/6229'u temizle!)
+                row_cert_sets = [set(p.get("cert_codes") or []) for p in enriched_pos]
+                common_certs = sorted(set.intersection(*row_cert_sets)) if row_cert_sets else []
+                try:
+                    from modules.career_knowledge_base import CERT_6225_EXEMPT_DEPT_CODES
+                    exempt_6225 = list(CERT_6225_EXEMPT_DEPT_CODES)
+                except Exception:
+                    exempt_6225 = []
+                req_v2["certs_required"] = [
+                    {
+                        "code": cc,
+                        "optional_by_transcript": (cc == "6225"),
+                        "exempt_dept_codes": (exempt_6225 if cc == "6225" else []),
+                    }
+                    for cc in common_certs
+                ]
+                # Ortak max_age güncelle (tüm satırlarda max_age varsa en geniş sınırı koru)
+                ages = [p.get("max_age") for p in enriched_pos]
+                if ages and all(isinstance(a, (int, float)) and 18 <= a <= 65 for a in ages):
+                    req_v2["age_rule"] = {
+                        **(req_v2.get("age_rule") or {"min_age": None, "basis": "jan1"}),
+                        "max_age": int(max(ages)),
+                    }
+                # Ortak cinsiyet güncelle
+                genders = {p.get("gender") for p in enriched_pos}
+                if len(genders) == 1:
+                    g_only = next(iter(genders))
+                    if g_only in ("erkek", "kadin", None):
+                        req_v2["gender"] = g_only
+
+            pc_obj = enrich_meta["personal_conditions"]
+            has_any_pc = any([
+                pc_obj.get("min_birth_date"), pc_obj.get("max_birth_date"), pc_obj.get("max_age"),
+                pc_obj.get("height_min_male_cm"), pc_obj.get("height_min_female_cm"),
+                pc_obj.get("min_experience_years"), pc_obj.get("kpss_years"),
+                pc_obj.get("requires_military_completed"), pc_obj.get("residence_city"),
+                pc_obj.get("shift_work"), pc_obj.get("requires_physical_exam"),
+            ]) or bool(enrich_meta["special_conditions"])
+            if has_any_pc or enriched_pos:
+                stats["personal_conditions_enriched"] += 1
+                req_v2["personal_conditions"] = pc_obj
+                req_v2["kpss_years"] = enrich_meta["kpss_years"]
+                req_v2["kpss_score_types"] = list(enrich_meta.get("kpss_score_types") or [])
+                existing_sc = list(req_v2.get("special_conditions") or [])
+                for tag in enrich_meta["special_conditions"]:
+                    if tag not in existing_sc:
+                        existing_sc.append(tag)
+                req_v2["special_conditions"] = existing_sc
+                if pc_obj.get("requires_military_completed"):
+                    req_v2["requires_military_completed"] = True
+                j["req_v2"] = req_v2
+                if key in cache or pdf_doc_text or enriched_pos:
+                    cache[key] = {
+                        **(cache.get(key) if isinstance(cache.get(key), dict) else {}),
+                        "version": CACHE_SCHEMA,
+                        "job_id": jid,
+                        **({"positions": enriched_pos} if enriched_pos else {}),
+                        "personal_conditions": pc_obj,
+                        "kpss_years": enrich_meta["kpss_years"],
+                        "kpss_score_types": list(enrich_meta.get("kpss_score_types") or []),
+                    }
 
         old_end = j.get("application_end_date") or ""
         old_quota = j.get("total_positions")

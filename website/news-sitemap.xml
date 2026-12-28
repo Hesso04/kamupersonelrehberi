@@ -44,37 +44,4 @@
       <news:title>Bakan Kurum duyurdu: Bir yılda 200 bine yakın yuva</news:title>
     </news:news>
   </url>
-  <url>
-    <loc>https://kamupersonelrehberiniz.me/haber/cumhuriyet-tarihinin-en-kapsamli-tarim-sayimi-sonuclari-aciklanacak/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Kamu Personel Rehberi</news:name>
-        <news:language>tr</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-26T08:35:00+03:00</news:publication_date>
-      <news:title>Cumhuriyet tarihinin en kapsamlı tarım sayımı sonuçları açıklanacak</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://kamupersonelrehberiniz.me/haber/uluslararasi-seviyede-aranan-sahis-antalya-da-yakalandi/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Kamu Personel Rehberi</news:name>
-        <news:language>tr</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-26T08:10:00+03:00</news:publication_date>
-      <news:title>Uluslararası seviyede aranan şahıs Antalya&#x27;da yakalandı</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://kamupersonelrehberiniz.me/haber/2027-yili-bilirkisilik-ucretleri-belli-oldu/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Kamu Personel Rehberi</news:name>
-        <news:language>tr</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-26T06:30:00+03:00</news:publication_date>
-      <news:title>2027 yılı bilirkişilik ücretleri belli oldu</news:title>
-    </news:news>
-  </url>
 </urlset>

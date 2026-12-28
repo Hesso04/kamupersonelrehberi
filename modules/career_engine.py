@@ -32,7 +32,7 @@ from modules.career_knowledge_base import (
     VAKIF_UNIVERSITY_KEYWORDS,
 )
 
-VERSION = "4.0"
+VERSION = "4.2"
 
 _CODE_BY_ID: Dict[str, Dict[str, Any]] = {c["code"]: c for c in OSYM_CODES}
 _CERT_6225_EXEMPT_SET: Set[str] = set(CERT_6225_EXEMPT_DEPT_CODES)
@@ -101,12 +101,17 @@ _LANG_DEPT_CODES: Set[str] = {"3163", "4155", "4135", "4137"}
 _ROW_ELIM_PRIORITY: Dict[str, int] = {
     "certs": 1,
     "yds": 2,
-    "kpss_score": 3,
-    "kpss_expired": 4,
-    "age": 5,
-    "gender": 6,
-    "department": 7,
-    "education": 8,
+    "experience": 3,
+    "kpss_score": 4,
+    "kpss_year": 5,
+    "kpss_expired": 6,
+    "height_weight": 7,
+    "age": 8,
+    "gender": 9,
+    "military": 10,
+    "residence": 11,
+    "department": 12,
+    "education": 13,
 }
 
 YDS_LEVEL_ORDER: Dict[str, int] = {"": 0, "E": 1, "D": 2, "C": 3, "B": 4, "A": 5}
@@ -1579,6 +1584,255 @@ def _parse_optional_float(val: Any) -> Optional[float]:
         return None
 
 
+def _parse_optional_nonneg_float(val: Any) -> Optional[float]:
+    """0 / '0' değerini 0.0 olarak koruyan güvenli float ayrıştırıcı (deneyim yılı için)."""
+    if val is None or isinstance(val, bool):
+        return None
+    s = str(val).strip().replace(",", ".")
+    if not s:
+        return None
+    try:
+        fv = float(s)
+        return fv if (fv >= 0 and fv < 1e9) else None
+    except Exception:
+        return None
+
+
+def _parse_optional_int_range(val: Any, min_v: int, max_v: int) -> Optional[int]:
+    if val is None or isinstance(val, bool):
+        return None
+    s = str(val).strip().replace(",", ".")
+    if not s:
+        return None
+    try:
+        iv = int(_js_round(float(s)))
+        return iv if min_v <= iv <= max_v else None
+    except Exception:
+        return None
+
+
+def _parse_birth_date_iso(val: Any) -> Optional[str]:
+    if val is None or val == "":
+        return None
+    s = str(val).strip()
+    m = re.match(r"^((?:19|20)\d{2})-(\d{2})-(\d{2})", s)
+    if not m:
+        return None
+    try:
+        d = date(int(m.group(1)), int(m.group(2)), int(m.group(3)))
+        if 1950 <= d.year <= 2012:
+            return d.isoformat()
+    except ValueError:
+        return None
+    return None
+
+
+def _compute_exact_age_on_date(birth_date_iso: str, ref_iso: str) -> Optional[int]:
+    bd = _parse_iso_date(birth_date_iso)
+    rd = _parse_iso_date(ref_iso)
+    if not bd or not rd:
+        return None
+    age = rd.year - bd.year - (1 if (rd.month, rd.day) < (bd.month, bd.day) else 0)
+    return age if 15 <= age <= 80 else None
+
+
+def _extract_user_kpss_year(profile: Dict[str, Any]) -> Optional[int]:
+    raw_d = str(profile.get("kpss_exam_date") or "").strip()
+    m = re.match(r"^(20\d{2})", raw_d)
+    if m:
+        yr = int(m.group(1))
+        if 2018 <= yr <= 2030:
+            return yr
+    raw_yr = _parse_optional_int_range(profile.get("kpss_exam_year"), 2018, 2030)
+    return raw_yr
+
+
+def _normalize_city_name(raw: Any) -> Optional[str]:
+    s = normalize_tr(raw)
+    if not s or "turkiye" in s or "belirtil" in s:
+        return None
+    mapped = CITY_ALIASES.get(s, s)
+    return mapped if mapped else None
+
+
+def _eval_personal_conditions(
+    *,
+    label_prefix: str,
+    min_birth_date: Optional[str],
+    max_birth_date: Optional[str],
+    max_age: Optional[int],
+    age_basis: Optional[str],
+    height_min_male_cm: Optional[int],
+    height_min_female_cm: Optional[int],
+    weight_tolerance_kg: Optional[int],
+    min_experience_years: Optional[float],
+    kpss_years: List[int],
+    requires_military_completed: bool,
+    residence_city: Optional[str],
+    check_kpss_year: bool,
+    profile: Dict[str, Any],
+    user_age: Optional[int],
+    user_gender: str,
+    ref_date_iso: str,
+    exam_date_iso: Optional[str],
+    row_gender: Optional[str] = None,
+) -> Tuple[List[Tuple[str, str]], List[str], List[Tuple[str, str, str]]]:
+    """
+    v4.2 kişisel şart değerlendirici.
+    Dönüş: (hard_fails[(cat, msg)], warnings[msg], warn_checks[(gate, label, msg)])
+    """
+    fails: List[Tuple[str, str]] = []
+    warns: List[str] = []
+    warn_checks: List[Tuple[str, str, str]] = []
+
+    def _add_warn(gate: str, label: str, msg: str) -> None:
+        if msg not in warns:
+            warns.append(msg)
+            warn_checks.append((gate, label, msg))
+
+    user_birth_iso = _parse_birth_date_iso(profile.get("birth_date"))
+    user_birth_year = _parse_optional_int_range(profile.get("birth_year"), 1950, 2012)
+    if user_birth_iso and not user_birth_year:
+        user_birth_year = int(user_birth_iso[:4])
+    user_height = _parse_optional_int_range(profile.get("height_cm"), 130, 230)
+    user_weight = _parse_optional_nonneg_float(profile.get("weight_kg"))
+    if user_weight is not None and not (30.0 <= user_weight <= 250.0):
+        user_weight = None
+    user_exp = _parse_optional_nonneg_float(profile.get("experience_years"))
+    if user_exp is not None and user_exp > 50.0:
+        user_exp = None
+    user_kpss_year = _extract_user_kpss_year(profile)
+    user_res_city = _normalize_city_name(profile.get("residence_city"))
+    user_mil = normalize_tr(profile.get("military_status") or "")
+
+    # A. Doğum tarihi kesme noktası & yaş (tam doğum tarihi öncelikli)
+    if min_birth_date:
+        min_yr = int(min_birth_date[:4])
+        if user_birth_iso:
+            if user_birth_iso < min_birth_date:
+                fails.append(("age", f"{label_prefix} {min_birth_date} ve sonrası doğum şartı arıyor (profiliniz: {user_birth_iso})"))
+        elif user_birth_year is not None:
+            if user_birth_year < min_yr:
+                fails.append(("age", f"{label_prefix} {min_birth_date} ve sonrası doğum şartı arıyor (doğum yılınız: {user_birth_year})"))
+            elif user_birth_year == min_yr and min_birth_date[5:] != "01-01":
+                _add_warn("G6", "Doğum Tarihi Şartı", f"{min_birth_date} ve sonrası doğum şartı var; tam doğum tarihinizi profilinize ekleyin")
+        else:
+            _add_warn("G6", "Doğum Tarihi Şartı", f"{min_birth_date} ve sonrası doğum şartı var; profilinizde doğum tarihi girilmedi")
+
+    if max_birth_date:
+        max_yr = int(max_birth_date[:4])
+        if user_birth_iso:
+            if user_birth_iso > max_birth_date:
+                fails.append(("age", f"{label_prefix} en geç {max_birth_date} doğumlulara açıktır (profiliniz: {user_birth_iso})"))
+        elif user_birth_year is not None:
+            if user_birth_year > max_yr:
+                fails.append(("age", f"{label_prefix} en geç {max_birth_date} doğumlulara açıktır (doğum yılınız: {user_birth_year})"))
+            elif user_birth_year == max_yr and max_birth_date[5:] != "12-31":
+                _add_warn("G6", "Doğum Tarihi Şartı", f"En geç {max_birth_date} doğum şartı var; tam doğum tarihinizi profilinize ekleyin")
+
+    if max_age:
+        eff_age: Optional[int] = user_age
+        basis_ref_iso = ref_date_iso
+        if age_basis == "jan1":
+            basis_ref_iso = f"{ref_date_iso[:4]}-01-01"
+        elif age_basis == "exam_date" and exam_date_iso:
+            basis_ref_iso = exam_date_iso
+        if user_birth_iso:
+            exact_a = _compute_exact_age_on_date(user_birth_iso, basis_ref_iso)
+            if exact_a is not None:
+                eff_age = exact_a
+        if eff_age is not None:
+            if eff_age > max_age:
+                fails.append(("age", f"{label_prefix} için {max_age} yaş sınırı aşılmış (yaşınız: {eff_age})"))
+        else:
+            _add_warn("G6", "Yaş Şartı", f"{max_age} yaş sınırı bulunuyor; profilinizde doğum tarihi/yılı girilmedi")
+
+    # B. Boy / Kilo toleransı
+    req_h: Optional[int] = None
+    h_desc = ""
+    if user_gender == "erkek" and height_min_male_cm:
+        req_h = height_min_male_cm
+        h_desc = f"erkeklerde en az {req_h} cm"
+    elif user_gender == "kadin" and height_min_female_cm:
+        req_h = height_min_female_cm
+        h_desc = f"kadınlarda en az {req_h} cm"
+    elif row_gender == "erkek" and height_min_male_cm:
+        req_h = height_min_male_cm
+        h_desc = f"en az {req_h} cm"
+    elif row_gender == "kadin" and height_min_female_cm:
+        req_h = height_min_female_cm
+        h_desc = f"en az {req_h} cm"
+    elif height_min_male_cm or height_min_female_cm:
+        parts_h: List[str] = []
+        if height_min_male_cm:
+            parts_h.append(f"E≥{height_min_male_cm} cm")
+        if height_min_female_cm:
+            parts_h.append(f"K≥{height_min_female_cm} cm")
+        h_desc = " / ".join(parts_h)
+
+    if req_h or height_min_male_cm or height_min_female_cm:
+        if req_h and user_height is not None:
+            if user_height < req_h:
+                fails.append(("height_weight", f"{label_prefix} için boy şartı sağlanmıyor ({h_desc}, profiliniz: {user_height} cm)"))
+        elif user_height is None:
+            _add_warn("G6", "Boy & Kilo Şartı", f"Boy şartı ({h_desc}) bulunuyor; profilinizde boy bilgisi girilmedi")
+        elif not req_h:
+            _add_warn("G6", "Boy & Kilo Şartı", f"Boy şartı ({h_desc}) cinsiyete bağlıdır; profilinizde cinsiyet belirtilmedi")
+
+    if weight_tolerance_kg:
+        if user_height is not None and user_weight is not None:
+            ideal = user_height - 100
+            diff = abs(user_weight - ideal)
+            if diff > weight_tolerance_kg:
+                w_disp = int(user_weight) if float(user_weight).is_integer() else round(user_weight, 1)
+                fails.append((
+                    "height_weight",
+                    f"{label_prefix} boy-kilo şartı (±{weight_tolerance_kg} kg) aşılmış ({user_height} cm için ideal {ideal} kg, sizin: {w_disp} kg)",
+                ))
+        elif user_height is not None or user_weight is not None or height_min_male_cm or height_min_female_cm:
+            _add_warn("G6", "Boy & Kilo Şartı", f"Kilo toleransı (±{weight_tolerance_kg} kg) bulunuyor; profilinize boy/kilo ekleyin")
+
+    # C. Mesleki tecrübe yılı
+    if min_experience_years is not None and min_experience_years > 0:
+        exp_lbl = int(min_experience_years) if float(min_experience_years).is_integer() else min_experience_years
+        if user_exp is not None:
+            if user_exp < min_experience_years:
+                u_exp_lbl = int(user_exp) if float(user_exp).is_integer() else user_exp
+                fails.append(("experience", f"{label_prefix} en az {exp_lbl} yıl mesleki tecrübe istiyor (profiliniz: {u_exp_lbl} yıl)"))
+        else:
+            _add_warn("G8", "Mesleki Tecrübe", f"En az {exp_lbl} yıl mesleki tecrübe şartı var; profilinizde deneyim yılı girilmedi")
+
+    # D. KPSS sınav yılı (örn. sadece 2026)
+    if check_kpss_year and kpss_years:
+        yrs_txt = "/".join(str(y) for y in kpss_years)
+        if user_kpss_year is not None:
+            if user_kpss_year not in kpss_years:
+                fails.append(("kpss_year", f"{label_prefix} {yrs_txt} KPSS puanı istiyor (profilinizdeki KPSS yılı: {user_kpss_year})"))
+        else:
+            _add_warn("G5", "KPSS Sınav Yılı", f"İlan {yrs_txt} KPSS sınav yılı istiyor; KPSS sınav tarihinizi profilinize ekleyin")
+
+    # E. Sıkı askerlik şartı (yalnızca terhis / muaf; tecilli elenir!)
+    if requires_military_completed and user_gender == "erkek":
+        if user_mil == "tecilli":
+            fails.append(("military", f"{label_prefix} fiilen askerlik tamamlamış veya muaf olma şartı arıyor (profiliniz: tecilli)"))
+        elif not user_mil:
+            _add_warn("G6", "Askerlik Şartı", "İlanda terhis veya muaf şartı var; askerlik durumunuzu profilinizde teyit edin")
+
+    # F. Açık il sınırlı ADNKS ikamet şartı
+    if residence_city:
+        norm_target = _normalize_city_name(residence_city) or normalize_tr(residence_city)
+        city_names = {str(c["norm"]): str(c["name"]) for c in TURKISH_CITIES_81 if c.get("norm") and c.get("name")}
+        city_disp = city_names.get(norm_target, norm_target.capitalize())
+        if user_res_city:
+            if user_res_city != norm_target:
+                u_city_disp = city_names.get(user_res_city, user_res_city.capitalize())
+                fails.append(("residence", f"{label_prefix} {city_disp} ilinde ikamet şartı arıyor (profiliniz: {u_city_disp})"))
+        else:
+            _add_warn("G2", "İkamet Şartı", f"{city_disp} il sınırları içinde ikamet şartı var; ikamet ilinizi profilinize ekleyin")
+
+    return fails, warns, warn_checks
+
+
 def _clean_dept_phrase(raw: Any) -> str:
     """Bölüm metnini karşılaştırma için normalize eder ve son ek gürültüsünü temizler."""
     s = normalize_tr(raw)
@@ -1885,6 +2139,8 @@ def _evaluate_position_rows(
     codes_list: List[Dict[str, Any]],
     code_by_id: Dict[str, Dict[str, Any]],
     action_guides: Dict[str, Any],
+    job_date_verified: Optional[bool] = None,
+    job_exam_date_iso: Optional[str] = None,
 ) -> Dict[str, Any]:
     """v4.0 PDF kadro satırı (req_v2.positions[]) değerlendiricisi ve agregatörü."""
     track = req_v2.get("track") or "KPSS_B_MERKEZI"
@@ -1967,6 +2223,24 @@ def _evaluate_position_rows(
             if cc not in row_missing_certs:
                 row_missing_certs.append(cc)
 
+        row_min_bd = _parse_birth_date_iso(row.get("min_birth_date"))
+        row_max_bd = _parse_birth_date_iso(row.get("max_birth_date"))
+        row_age_basis = str(row.get("age_basis") or "").strip() or None
+        row_h_male = _parse_optional_int_range(row.get("height_min_male_cm"), 150, 210)
+        row_h_female = _parse_optional_int_range(row.get("height_min_female_cm"), 140, 200)
+        row_w_tol = _parse_optional_int_range(row.get("weight_tolerance_kg"), 5, 25)
+        row_min_exp = _parse_optional_nonneg_float(row.get("min_experience_years"))
+        if row_min_exp is not None and not (1.0 <= row_min_exp <= 20.0):
+            row_min_exp = None
+        row_kpss_years = sorted({
+            int(y) for y in (row.get("kpss_years") or [])
+            if isinstance(y, (int, float)) and 2022 <= int(y) <= 2027
+        })
+        row_mil_strict = bool(row.get("requires_military_completed"))
+        row_res_city = _normalize_city_name(row.get("residence_city")) if row.get("residence_city") else None
+        row_shift_w = bool(row.get("shift_work"))
+        row_kpss_types = [str(x).upper().strip() for x in (row.get("kpss_score_types") or []) if str(x).strip()]
+
         if job_hard_failed:
             pub_row = {
                 "sira": sira,
@@ -1976,17 +2250,31 @@ def _evaluate_position_rows(
                 "accepts_any_department": bool(row.get("accepts_any_department")),
                 "departments": list(row.get("departments") or []),
                 "osym_codes": list(row.get("osym_codes") or []),
+                "matched_codes": [],
                 "score_type": row.get("score_type"),
+                "kpss_score_types": row_kpss_types,
                 "min_kpss": row.get("min_kpss"),
                 "cert_codes": list(row.get("cert_codes") or []),
                 "cert_notes": list(row.get("cert_notes") or []),
                 "yds_min_score": row.get("yds_min_score"),
                 "max_age": row.get("max_age"),
+                "min_birth_date": row_min_bd,
+                "max_birth_date": row_max_bd,
+                "age_basis": row_age_basis,
+                "height_min_male_cm": row_h_male,
+                "height_min_female_cm": row_h_female,
+                "weight_tolerance_kg": row_w_tol,
+                "min_experience_years": int(row_min_exp) if (row_min_exp is not None and float(row_min_exp).is_integer()) else row_min_exp,
+                "kpss_years": row_kpss_years,
+                "requires_military_completed": row_mil_strict,
+                "residence_city": row_res_city,
+                "shift_work": row_shift_w,
                 "gender": row.get("gender"),
                 "special_notes": list(row.get("special_notes") or []),
                 "row_status": "eliminated",
                 "blocker_category": base_blocker_cat,
                 "missing_certs": row_missing_certs,
+                "row_warnings": [],
                 "reason": base_blockers[0] if base_blockers else "İlan genel şartları sağlanmıyor",
             }
             all_positions.append(pub_row)
@@ -2048,6 +2336,8 @@ def _evaluate_position_rows(
         row_is_kpss_free = (track == "ISKUR_4D_KURA") or (row_st in ("KPSS_SIZ", "ALES", "ALES_YOK", "TUS_DUS"))
         row_is_ozel_no_kpss = (track == "OZEL_SINAV") or (row_st == "OZEL" and row_min_kpss is None)
         row_score_delta: Optional[float] = None
+        is_kpss_a_row = False
+        kpss_a_num: Optional[float] = None
         if not row_is_kpss_free and not row_is_ozel_no_kpss:
             is_ekpss_row = (track == "EKPSS") or (row_st == "EKPSS")
             is_kpss_a_row = (track == "KPSS_A_KARIYER") or (row_st == "KPSS_A")
@@ -2092,9 +2382,47 @@ def _evaluate_position_rows(
                             ("kpss_score", f"Sıra {sira} ({unvan}) için KPSS puanınız ({u_score:.2f}) yasal barajın ({row_min_kpss:.0f}) altında")
                         )
 
-        # 4. Yaş & Cinsiyet
-        if row_max_age and user_age is not None and user_age > row_max_age:
-            hard_fails.append(("age", f"Sıra {sira} ({unvan}) için {row_max_age} yaş sınırı aşılmış (yaşınız: {user_age})"))
+        # 4. v4.2 Kişisel Şartlar (doğum kesimi, yaş, boy/kilo, deneyim, KPSS yılı, sıkı askerlik, ikamet)
+        ref_date_iso = _today_tsi(kpss_status.get("ref_date")).isoformat()
+        check_ky = (not row_is_kpss_free) and (not row_is_ozel_no_kpss) and (track != "EKPSS") and (row_st != "EKPSS")
+        pc_fails, pc_warns, pc_warn_checks = _eval_personal_conditions(
+            label_prefix=f"Sıra {sira} ({unvan})",
+            min_birth_date=row_min_bd,
+            max_birth_date=row_max_bd,
+            max_age=row_max_age,
+            age_basis=row_age_basis,
+            height_min_male_cm=row_h_male,
+            height_min_female_cm=row_h_female,
+            weight_tolerance_kg=row_w_tol,
+            min_experience_years=row_min_exp,
+            kpss_years=row_kpss_years,
+            requires_military_completed=row_mil_strict,
+            residence_city=row_res_city,
+            check_kpss_year=check_ky,
+            profile=profile,
+            user_age=user_age,
+            user_gender=user_gender,
+            ref_date_iso=ref_date_iso,
+            exam_date_iso=job_exam_date_iso,
+            row_gender=row_gender,
+        )
+        hard_fails.extend(pc_fails)
+        row_warnings: List[str] = list(pc_warns)
+
+        k_lbl = "/".join(row_kpss_types[:6]) if row_kpss_types else "KPSS A"
+        if is_kpss_a_row:
+            if kpss_a_num is None:
+                w_kpss_a = f"İlan KPSS A ({k_lbl}) puan türü + kurum sınavı ister; profilinizde P3 ön referans alındı — kendi {k_lbl} puanınızı teyit edin."
+                if w_kpss_a not in row_warnings:
+                    row_warnings.append(w_kpss_a)
+            elif row_kpss_types:
+                w_kpss_a = f"KPSS A alan puanınız barajı geçiyor; geçerli puan türünün {k_lbl} olduğunu ÖSYM belgenizden teyit edin."
+                if w_kpss_a not in row_warnings:
+                    row_warnings.append(w_kpss_a)
+        elif row_is_ozel_no_kpss and track != "ISKUR_4D_KURA":
+            w_ozel = "İlan özel kurum/yarışma sınavı şartı içerir; puan ve sınav koşullarını resmî kılavuzdan doğrulayın."
+            if w_ozel not in row_warnings:
+                row_warnings.append(w_ozel)
 
         row_gender_warn: Optional[str] = None
         if row_gender in ("erkek", "kadin"):
@@ -2103,6 +2431,8 @@ def _evaluate_position_rows(
                 hard_fails.append(("gender", f"Sıra {sira} ({unvan}) yalnızca {g_lbl} adaylara açıktır"))
             elif user_gender not in ("erkek", "kadin"):
                 row_gender_warn = f"Sıra {sira} kadrosunda {g_lbl} şartı bulunuyor; profilinizde cinsiyet belirtilmedi"
+                if row_gender_warn not in row_warnings:
+                    row_warnings.append(row_gender_warn)
 
         # 5. YDS kontrolü (girilmiş ve 10+ puan fark varsa elenir; girilmemiş veya <=10 farksa near_miss)
         row_missing_dil: Optional[str] = None
@@ -2147,17 +2477,31 @@ def _evaluate_position_rows(
             "accepts_any_department": bool(row.get("accepts_any_department")),
             "departments": list(row.get("departments") or []),
             "osym_codes": list(row.get("osym_codes") or []),
+            "matched_codes": list(dept_res["matched_codes"]),
             "score_type": row.get("score_type"),
+            "kpss_score_types": row_kpss_types,
             "min_kpss": row.get("min_kpss"),
             "cert_codes": list(row.get("cert_codes") or []),
             "cert_notes": list(row.get("cert_notes") or []),
             "yds_min_score": row.get("yds_min_score"),
             "max_age": row.get("max_age"),
+            "min_birth_date": row_min_bd,
+            "max_birth_date": row_max_bd,
+            "age_basis": row_age_basis,
+            "height_min_male_cm": row_h_male,
+            "height_min_female_cm": row_h_female,
+            "weight_tolerance_kg": row_w_tol,
+            "min_experience_years": int(row_min_exp) if (row_min_exp is not None and float(row_min_exp).is_integer()) else row_min_exp,
+            "kpss_years": row_kpss_years,
+            "requires_military_completed": row_mil_strict,
+            "residence_city": row_res_city,
+            "shift_work": row_shift_w,
             "gender": row.get("gender"),
             "special_notes": list(row.get("special_notes") or []),
             "row_status": row_status,
             "blocker_category": row_blocker_cat,
             "missing_certs": row_missing_certs,
+            "row_warnings": row_warnings,
             "reason": row_reason,
         }
         meta_row = {
@@ -2168,12 +2512,17 @@ def _evaluate_position_rows(
             "score_delta": row_score_delta,
             "row_min_kpss": row_min_kpss,
             "row_st": row_st,
+            "kpss_score_types": row_kpss_types,
+            "is_kpss_a_row": is_kpss_a_row,
+            "kpss_a_used_p3_ref": bool(is_kpss_a_row and kpss_a_num is None),
             "row_is_kpss_free": row_is_kpss_free,
             "row_is_ozel_no_kpss": row_is_ozel_no_kpss,
             "row_certs_eff": row_certs_eff,
             "missing_dil": row_missing_dil,
             "used_6225_exemption": used_6225_exemption,
             "gender_warn": row_gender_warn,
+            "pc_warn_checks": pc_warn_checks,
+            "row_warnings": row_warnings,
             "gap_count": row_gap_count,
         }
 
@@ -2185,6 +2534,18 @@ def _evaluate_position_rows(
             near_miss_positions.append(pub_row)
         else:
             rejected_positions.append(pub_row)
+
+    def _build_verify_meta(row_warns: List[str]) -> Tuple[List[str], str]:
+        mv_items: List[str] = list(row_warns or [])
+        if job_date_verified is False:
+            d_note = "Başvuru tarihleri resmî PDF'den doğrulanamadı; kılavuzdan son günü teyit edin."
+            if d_note not in mv_items:
+                mv_items.append(d_note)
+        if pdf_verified and len(all_positions) > 0:
+            if len(mv_items) == 0 and job_date_verified is not False:
+                return mv_items, "PDF_FULL"
+            return mv_items, "PDF_PARTIAL"
+        return mv_items, "GUIDE_REQUIRED"
 
     # İlan düzeyinde G1 / G2 / şehir / G7 engeli varsa -> doğrudan ELIMINATED
     if job_hard_failed:
@@ -2200,6 +2561,7 @@ def _evaluate_position_rows(
             market_role_key=market_role_key,
             user_score=kpss_status.get("user_score"),
         )
+        _, v_lvl_fail = _build_verify_meta([])
         return {
             "bucket": "ELIMINATED",
             "eligible": False,
@@ -2226,6 +2588,8 @@ def _evaluate_position_rows(
             "city_matched": city_matched,
             "pdf_verified": pdf_verified,
             "pdf_summary": pdf_summary,
+            "verification_level": v_lvl_fail,
+            "manual_verify_items": [],
             "matched_positions": [],
             "near_miss_positions": [],
             "rejected_positions": rejected_positions,
@@ -2254,11 +2618,13 @@ def _evaluate_position_rows(
         elif meta["row_is_kpss_free"]:
             c_list.append({"gate": "G5", "label": "KPSS Şartı", "state": "PASS", "detail": "KPSS B puanı gerektirmez (Kura / Doğrudan / Özel Sınav)"})
         elif track == "KPSS_A_KARIYER" or meta["row_st"] == "KPSS_A":
+            meta_kst = meta.get("kpss_score_types") or []
+            k_lbl_chk = "/".join(meta_kst[:6]) if meta_kst else "KPSS A"
             c_list.append({
                 "gate": "G5",
                 "label": "KPSS A Puan Türü",
                 "state": "WARN",
-                "detail": f"İlan KPSS A puan türü + kurum sınavı ister; P3 puanınız ({u_score:.2f}) ön referans alınmıştır" if u_score is not None else "İlan KPSS A puan türü + kurum sınavı ister",
+                "detail": f"İlan {k_lbl_chk} puan türü + kurum sınavı ister; P3 puanınız ({u_score:.2f}) ön referans alınmıştır" if u_score is not None else f"İlan {k_lbl_chk} puan türü + kurum sınavı ister",
             })
         elif meta["score_delta"] is not None:
             if k_code in ("EXPIRING_SOON", "ASSUMED_VALID_NO_DATE"):
@@ -2286,6 +2652,9 @@ def _evaluate_position_rows(
             c_list.append({"gate": "G8", "label": "Belge & Yabancı Dil", "state": "FAIL", "detail": pub["reason"]})
         else:
             c_list.append({"gate": "G8", "label": "Belge & Yabancı Dil", "state": "PASS", "detail": "İstenen sertifika ve yabancı dil şartları eksiksiz"})
+
+        for wg, wl, wd in (meta.get("pc_warn_checks") or []):
+            c_list.append({"gate": wg, "label": wl, "state": "WARN", "detail": wd})
         return c_list
 
     # --- DURUM 1: En az 1 uygun satır -> ELIGIBLE ---
@@ -2344,6 +2713,7 @@ def _evaluate_position_rows(
         if city_matched:
             reasons.append(f"Tercih ettiğiniz şehir ({rec_city_display}) ile uyumlu")
 
+        mv_elig, v_lvl_elig = _build_verify_meta(best_meta.get("row_warnings") or [])
         return {
             "bucket": "ELIGIBLE",
             "eligible": True,
@@ -2370,6 +2740,8 @@ def _evaluate_position_rows(
             "city_matched": city_matched,
             "pdf_verified": pdf_verified,
             "pdf_summary": pdf_summary,
+            "verification_level": v_lvl_elig,
+            "manual_verify_items": mv_elig,
             "matched_positions": matched_positions,
             "near_miss_positions": near_miss_positions,
             "rejected_positions": rejected_positions,
@@ -2440,6 +2812,7 @@ def _evaluate_position_rows(
         nm_missing_certs = list(best_pub["missing_certs"])
         nm_missing_dil = best_meta["missing_dil"]
         nm_bcat = "certs" if nm_missing_certs else "yds"
+        mv_nm, v_lvl_nm = _build_verify_meta(best_meta.get("row_warnings") or [])
 
         return {
             "bucket": "NEAR_MISS",
@@ -2467,6 +2840,8 @@ def _evaluate_position_rows(
             "city_matched": city_matched,
             "pdf_verified": pdf_verified,
             "pdf_summary": pdf_summary,
+            "verification_level": v_lvl_nm,
+            "manual_verify_items": mv_nm,
             "matched_positions": matched_positions,
             "near_miss_positions": near_miss_positions,
             "rejected_positions": rejected_positions,
@@ -2502,10 +2877,15 @@ def _evaluate_position_rows(
         gate_map = {
             "department": ("G4", "Bölüm Kodu"),
             "kpss_score": ("G5", "KPSS Barajı"),
+            "kpss_year": ("G5", "KPSS Sınav Yılı"),
             "kpss_expired": ("G5", "KPSS Geçerliliği"),
             "age": ("G6", "Yaş Şartı"),
+            "height_weight": ("G6", "Boy & Kilo Şartı"),
+            "military": ("G6", "Askerlik Şartı"),
             "gender": ("G6", "Cinsiyet Şartı"),
+            "residence": ("G2", "İkamet Şartı"),
             "certs": ("G8", "Belge & Yabancı Dil"),
+            "experience": ("G8", "Mesleki Tecrübe"),
             "yds": ("G8", "Yabancı Dil (YDS)"),
         }
         g_code, g_lbl = gate_map.get(blocker_cat, ("G4", "Kadro Şartı"))
@@ -2541,6 +2921,7 @@ def _evaluate_position_rows(
         market_role_key=market_role_key,
         user_score=u_score,
     )
+    _, v_lvl_elim = _build_verify_meta([])
 
     return {
         "bucket": "ELIMINATED",
@@ -2568,6 +2949,8 @@ def _evaluate_position_rows(
         "city_matched": city_matched,
         "pdf_verified": pdf_verified,
         "pdf_summary": pdf_summary,
+        "verification_level": v_lvl_elim,
+        "manual_verify_items": [],
         "matched_positions": matched_positions,
         "near_miss_positions": near_miss_positions,
         "rejected_positions": rejected_positions,
@@ -2600,6 +2983,8 @@ def _evaluate_record_v2(
     user_dept_phrases: Optional[List[str]] = None,
     user_yds_num: Optional[float] = None,
     job_is_kpss_free: bool = False,
+    job_date_verified: Optional[bool] = None,
+    job_exam_date_iso: Optional[str] = None,
 ) -> Dict[str, Any]:
     """Tek bir aktif ilan veya geçmiş yerleştirmeyi G1–G8 (ve v4.0 PDF kadro satırları) ile değerlendirir."""
     codes_list = osym_codes if osym_codes is not None else OSYM_CODES
@@ -2738,6 +3123,7 @@ def _evaluate_record_v2(
 
     if (
         is_active_job
+        and (not positions)
         and req_v2.get("requires_military_completed")
         and user_gender == "erkek"
         and normalize_tr(profile.get("military_status") or "") == "tecilli"
@@ -2779,6 +3165,8 @@ def _evaluate_record_v2(
             codes_list=codes_list,
             code_by_id=c_by_id,
             action_guides=guides_map,
+            job_date_verified=job_date_verified,
+            job_exam_date_iso=job_exam_date_iso,
         )
 
     # --- G3: Öğrenim Düzeyi ---
@@ -2967,6 +3355,60 @@ def _evaluate_record_v2(
     else:
         add_pass("G7", "4/B Durumu", "4/B sözleşmeli fesih engeli bulunmuyor")
 
+    # v4.2 Fallback kişisel şartlar (positions[] yoksa req_v2.personal_conditions / kpss_years)
+    fb_warnings: List[str] = []
+    if is_active_job:
+        pc_fb = req_v2.get("personal_conditions") if isinstance(req_v2.get("personal_conditions"), dict) else {}
+        fb_ky = sorted({
+            int(y) for y in (pc_fb.get("kpss_years") or req_v2.get("kpss_years") or [])
+            if isinstance(y, (int, float)) and 2022 <= int(y) <= 2027
+        })
+        if pc_fb or fb_ky:
+            fb_ref_iso = _today_tsi(kpss_status.get("ref_date")).isoformat()
+            fb_check_ky = (not is_kpss_free) and (track != "OZEL_SINAV") and (track != "EKPSS") and (rec_score_type not in ("KPSS_SIZ", "ALES_YOK", "TUS_DUS", "EKPSS"))
+            fb_exp_raw = _parse_optional_nonneg_float(pc_fb.get("min_experience_years"))
+            if fb_exp_raw is not None and not (1.0 <= fb_exp_raw <= 20.0):
+                fb_exp_raw = None
+            fb_fails, fb_warns, fb_wchecks = _eval_personal_conditions(
+                label_prefix="İlan",
+                min_birth_date=_parse_birth_date_iso(pc_fb.get("min_birth_date")),
+                max_birth_date=_parse_birth_date_iso(pc_fb.get("max_birth_date")),
+                max_age=None if max_age else _parse_optional_int_range(pc_fb.get("max_age"), 18, 65),
+                age_basis=str(pc_fb.get("age_basis") or "").strip() or None,
+                height_min_male_cm=_parse_optional_int_range(pc_fb.get("height_min_male_cm"), 150, 210),
+                height_min_female_cm=_parse_optional_int_range(pc_fb.get("height_min_female_cm"), 140, 200),
+                weight_tolerance_kg=_parse_optional_int_range(pc_fb.get("weight_tolerance_kg"), 5, 25),
+                min_experience_years=fb_exp_raw,
+                kpss_years=fb_ky,
+                requires_military_completed=False,
+                residence_city=_normalize_city_name(pc_fb.get("residence_city")) if pc_fb.get("residence_city") else None,
+                check_kpss_year=fb_check_ky,
+                profile=profile,
+                user_age=user_age,
+                user_gender=user_gender,
+                ref_date_iso=fb_ref_iso,
+                exam_date_iso=job_exam_date_iso,
+                row_gender=req_gender if req_gender in ("erkek", "kadin") else None,
+            )
+            fb_gate_map = {
+                "age": ("G6", "Yaş Şartı"),
+                "height_weight": ("G6", "Boy & Kilo Şartı"),
+                "military": ("G6", "Askerlik Şartı"),
+                "residence": ("G2", "İkamet Şartı"),
+                "kpss_year": ("G5", "KPSS Sınav Yılı"),
+                "experience": ("G8", "Mesleki Tecrübe"),
+            }
+            for f_cat, f_msg in fb_fails:
+                fg, fl = fb_gate_map.get(f_cat, ("G6", "Kişisel Şart"))
+                add_fail(fg, fl, f_msg, f_cat)
+            fb_warnings.extend(fb_warns)
+            for wg, wl, wd in fb_wchecks:
+                add_warn(wg, wl, wd)
+        if job_date_verified is False:
+            d_note_fb = "Başvuru tarihleri resmî PDF'den doğrulanamadı; kılavuzdan son günü teyit edin."
+            if d_note_fb not in fb_warnings:
+                fb_warnings.append(d_note_fb)
+
     # G1–G7 arasında herhangi bir FAIL varsa doğrudan ELIMINATED (ASLA NEAR_MISS olamaz!)
     hard_g1_g7_failed = any(c["state"] == "FAIL" for c in checks)
 
@@ -3033,6 +3475,8 @@ def _evaluate_record_v2(
     empty_pos_meta = {
         "pdf_verified": pdf_verified,
         "pdf_summary": pdf_summary,
+        "verification_level": "GUIDE_REQUIRED",
+        "manual_verify_items": fb_warnings,
         "matched_positions": [],
         "near_miss_positions": [],
         "rejected_positions": [],
@@ -3065,7 +3509,7 @@ def _evaluate_record_v2(
             "missing_certs": missing_certs,
             "missing_dil": missing_dil,
             "city_matched": city_matched,
-            **empty_pos_meta,
+            **{**empty_pos_meta, "manual_verify_items": []},
         }
 
     # 2. Altın Sıfır-Halüsinasyon Dürüstlük Kapısı + Opak Resmi Gazete -> VERIFY_GUIDE (max 55 skor)
@@ -3227,7 +3671,7 @@ def _evaluate_record_v2(
         "missing_certs": missing_certs,
         "missing_dil": missing_dil,
         "city_matched": city_matched,
-        **empty_pos_meta,
+        **{**empty_pos_meta, "manual_verify_items": []},
     }
 
 
@@ -3343,16 +3787,21 @@ def _resolve_user_cert_codes(profile: Dict[str, Any], osym_codes: List[Dict[str,
 _ELIM_PRIORITY: Dict[str, int] = {
     "certs": 1,
     "yds": 2,
-    "kpss_score": 3,
-    "kpss_expired": 4,
-    "age": 5,
-    "gender": 6,
-    "city": 7,
-    "ban_4b": 8,
-    "department": 9,
-    "education": 10,
-    "track": 11,
-    "status": 12,
+    "experience": 3,
+    "kpss_score": 4,
+    "kpss_year": 5,
+    "kpss_expired": 6,
+    "height_weight": 7,
+    "age": 8,
+    "gender": 9,
+    "military": 10,
+    "residence": 11,
+    "city": 12,
+    "ban_4b": 13,
+    "department": 14,
+    "education": 15,
+    "track": 16,
+    "status": 17,
 }
 
 
@@ -3775,6 +4224,8 @@ def evaluate_profile_matches(
             user_dept_phrases=dept_phrases,
             user_yds_num=user_yds_num,
             job_is_kpss_free=job_kpss_free,
+            job_date_verified=job.get("date_verified"),
+            job_exam_date_iso=(job.get("exam_date") or None),
         )
 
         record_base = {
@@ -3791,6 +4242,9 @@ def evaluate_profile_matches(
             "application_end_date": urg["application_end_date"],
             "start_date_str": job.get("start_date_str") or "",
             "end_date_str": job.get("end_date_str") or "",
+            "date_verified": bool(job.get("date_verified")),
+            "application_method": job.get("application_method") or "",
+            "exam_date_str": job.get("exam_date_str") or "",
             "is_upcoming": urg["is_upcoming"],
             "days_to_end": urg["days_to_end"],
             "days_to_start": urg["days_to_start"],

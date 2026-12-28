@@ -843,6 +843,39 @@ def _apply_verified_positions_to_extracted(
         elif g_only is None:
             req_v2["gender"] = None
 
+    # Deterministik kişisel şart zenginleştirme & hatalı sertifika kodu temizliği (v4.2)
+    try:
+        from modules.official_doc_verifier import enrich_positions_with_pdf_conditions
+        enriched_pos, enrich_meta = enrich_positions_with_pdf_conditions(
+            positions,
+            doc_text="",
+            job_meta={"track": req_v2.get("track")},
+        )
+        if enriched_pos:
+            req_v2["positions"] = enriched_pos
+            row_cert_sets_e = [set(p.get("cert_codes") or []) for p in enriched_pos]
+            common_certs_e = sorted(set.intersection(*row_cert_sets_e)) if row_cert_sets_e else []
+            req_v2["certs_required"] = [
+                {
+                    "code": cc,
+                    "optional_by_transcript": (cc == "6225"),
+                    "exempt_dept_codes": (list(CERT_6225_EXEMPT_DEPT_CODES) if cc == "6225" else []),
+                }
+                for cc in common_certs_e
+            ]
+            extracted_v2["inferred_cert_codes"] = list(common_certs_e)
+        req_v2["personal_conditions"] = enrich_meta["personal_conditions"]
+        req_v2["kpss_years"] = enrich_meta["kpss_years"]
+        existing_sc = list(req_v2.get("special_conditions") or [])
+        for tag in enrich_meta["special_conditions"]:
+            if tag not in existing_sc:
+                existing_sc.append(tag)
+        req_v2["special_conditions"] = existing_sc
+        if enrich_meta["personal_conditions"].get("requires_military_completed"):
+            req_v2["requires_military_completed"] = True
+    except Exception:
+        pass
+
 
 def export_data(output_paths: List[Path], extract_pdfs: bool = False) -> None:
     """Veritabanından tüm ilanları çekip v4.0 jobs.json + bilgi tabanı dosyalarını oluşturur."""

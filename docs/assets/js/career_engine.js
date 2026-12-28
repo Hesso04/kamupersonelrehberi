@@ -6,7 +6,7 @@
 (function (root) {
   "use strict";
 
-  var VERSION = "4.0";
+  var VERSION = "4.2";
 
   var GENERIC_EDU_CODE = { ortaogretim: "2001", onlisans: "3001", lisans: "4001" };
   var EDU_TO_SCORE_TYPE = { ilkogretim: "KPSS_SIZ", ortaogretim: "P94", onlisans: "P93", lisans: "P3" };
@@ -52,12 +52,17 @@
   var ROW_ELIM_PRIORITY = {
     certs: 1,
     yds: 2,
-    kpss_score: 3,
-    kpss_expired: 4,
-    age: 5,
-    gender: 6,
-    department: 7,
-    education: 8
+    experience: 3,
+    kpss_score: 4,
+    kpss_year: 5,
+    kpss_expired: 6,
+    height_weight: 7,
+    age: 8,
+    gender: 9,
+    military: 10,
+    residence: 11,
+    department: 12,
+    education: 13
   };
   var YDS_LEVEL_ORDER = { "": 0, E: 1, D: 2, C: 3, B: 4, A: 5 };
   var YDS_LEVEL_TO_CODE = { E: "7100", D: "7101", C: "7103", B: "7107", A: "7109" };
@@ -629,16 +634,21 @@
   var ELIM_PRIORITY = {
     certs: 1,
     yds: 2,
-    kpss_score: 3,
-    kpss_expired: 4,
-    age: 5,
-    gender: 6,
-    city: 7,
-    ban_4b: 8,
-    department: 9,
-    education: 10,
-    track: 11,
-    status: 12
+    experience: 3,
+    kpss_score: 4,
+    kpss_year: 5,
+    kpss_expired: 6,
+    height_weight: 7,
+    age: 8,
+    gender: 9,
+    military: 10,
+    residence: 11,
+    city: 12,
+    ban_4b: 13,
+    department: 14,
+    education: 15,
+    track: 16,
+    status: 17
   };
 
   function round2(val) {
@@ -1707,6 +1717,262 @@
     return (!isNaN(fv) && fv > 0) ? fv : null;
   }
 
+  function parseOptionalNonNegFloat(val) {
+    if (val === undefined || val === null || typeof val === "boolean") return null;
+    var s = String(val).trim().replace(",", ".");
+    if (!s) return null;
+    var fv = Number(s);
+    return (isFinite(fv) && fv >= 0 && fv < 1e9) ? fv : null;
+  }
+
+  function parseOptionalIntRange(val, minV, maxV) {
+    if (val === undefined || val === null || typeof val === "boolean") return null;
+    var s = String(val).trim().replace(",", ".");
+    if (!s) return null;
+    var fv = Number(s);
+    if (!isFinite(fv)) return null;
+    var iv = Math.round(fv);
+    return (iv >= minV && iv <= maxV) ? iv : null;
+  }
+
+  function parseBirthDateIso(val) {
+    if (val === undefined || val === null || val === "") return null;
+    var s = String(val).trim();
+    var m = /^((?:19|20)\d{2})-(\d{2})-(\d{2})/.exec(s);
+    if (!m) return null;
+    var y = parseInt(m[1], 10);
+    var mo = parseInt(m[2], 10);
+    var d = parseInt(m[3], 10);
+    if (y < 1950 || y > 2012 || mo < 1 || mo > 12 || d < 1 || d > 31) return null;
+    var dt = new Date(Date.UTC(y, mo - 1, d));
+    if (dt.getUTCFullYear() !== y || dt.getUTCMonth() + 1 !== mo || dt.getUTCDate() !== d) return null;
+    return m[1] + "-" + m[2] + "-" + m[3];
+  }
+
+  function computeExactAgeOnDate(birthDateIso, refIso) {
+    var bd = parseIsoDateUtc(birthDateIso);
+    var rd = parseIsoDateUtc(refIso);
+    if (!bd || !rd) return null;
+    var age = rd.y - bd.y - ((rd.m < bd.m || (rd.m === bd.m && rd.d < bd.d)) ? 1 : 0);
+    return (age >= 15 && age <= 80) ? age : null;
+  }
+
+  function extractUserKpssYear(profile) {
+    var rawD = String((profile && profile.kpss_exam_date) || "").trim();
+    var m = /^(20\d{2})/.exec(rawD);
+    if (m) {
+      var yr = parseInt(m[1], 10);
+      if (yr >= 2018 && yr <= 2030) return yr;
+    }
+    return parseOptionalIntRange(profile && profile.kpss_exam_year, 2018, 2030);
+  }
+
+  function normalizeCityName(raw) {
+    var s = normalizeTr(raw);
+    if (!s || s.indexOf("turkiye") !== -1 || s.indexOf("belirtil") !== -1) return null;
+    var mapped = CITY_ALIASES[s] || s;
+    return mapped || null;
+  }
+
+  function cityNameFromNorm(normStr) {
+    for (var i = 0; i < TURKISH_CITIES_81.length; i++) {
+      if (TURKISH_CITIES_81[i].norm === normStr) return TURKISH_CITIES_81[i].name;
+    }
+    return normStr ? (normStr.charAt(0).toUpperCase() + normStr.slice(1)) : "";
+  }
+
+  function evalPersonalConditions(opts) {
+    var fails = [];
+    var warns = [];
+    var warnChecks = [];
+    function addWarnLocal(gate, label, msg) {
+      if (warns.indexOf(msg) === -1) {
+        warns.push(msg);
+        warnChecks.push([gate, label, msg]);
+      }
+    }
+
+    var profile = opts.profile || {};
+    var labelPrefix = opts.labelPrefix;
+    var minBirth = opts.minBirthDate || null;
+    var maxBirth = opts.maxBirthDate || null;
+    var maxAge = opts.maxAge || null;
+    var ageBasis = opts.ageBasis || null;
+    var hMale = opts.heightMinMaleCm || null;
+    var hFemale = opts.heightMinFemaleCm || null;
+    var wTol = opts.weightToleranceKg || null;
+    var minExp = (opts.minExperienceYears !== undefined && opts.minExperienceYears !== null) ? Number(opts.minExperienceYears) : null;
+    var kpssYears = Array.isArray(opts.kpssYears) ? opts.kpssYears : [];
+    var reqMilStrict = Boolean(opts.requiresMilitaryCompleted);
+    var resCity = opts.residenceCity || null;
+    var checkKpssYear = Boolean(opts.checkKpssYear);
+    var userAge = (opts.userAge !== undefined) ? opts.userAge : null;
+    var userGender = opts.userGender || "belirtilmedi";
+    var refDateIso = opts.refDateIso || "";
+    var examDateIso = opts.examDateIso || null;
+    var rowGender = opts.rowGender || null;
+
+    var userBirthIso = parseBirthDateIso(profile.birth_date);
+    var userBirthYear = parseOptionalIntRange(profile.birth_year, 1950, 2012);
+    if (userBirthIso && !userBirthYear) userBirthYear = parseInt(userBirthIso.slice(0, 4), 10);
+    var userHeight = parseOptionalIntRange(profile.height_cm, 130, 230);
+    var userWeight = parseOptionalNonNegFloat(profile.weight_kg);
+    if (userWeight !== null && (userWeight < 30.0 || userWeight > 250.0)) userWeight = null;
+    var userExp = parseOptionalNonNegFloat(profile.experience_years);
+    if (userExp !== null && userExp > 50.0) userExp = null;
+    var userKpssYear = extractUserKpssYear(profile);
+    var userResCity = normalizeCityName(profile.residence_city);
+    var userMil = normalizeTr(profile.military_status || "");
+
+    // A. Doğum tarihi kesme noktası & yaş
+    if (minBirth) {
+      var minYr = parseInt(minBirth.slice(0, 4), 10);
+      if (userBirthIso) {
+        if (userBirthIso < minBirth) {
+          fails.push(["age", labelPrefix + " " + minBirth + " ve sonrası doğum şartı arıyor (profiliniz: " + userBirthIso + ")"]);
+        }
+      } else if (userBirthYear !== null) {
+        if (userBirthYear < minYr) {
+          fails.push(["age", labelPrefix + " " + minBirth + " ve sonrası doğum şartı arıyor (doğum yılınız: " + userBirthYear + ")"]);
+        } else if (userBirthYear === minYr && minBirth.slice(5) !== "01-01") {
+          addWarnLocal("G6", "Doğum Tarihi Şartı", minBirth + " ve sonrası doğum şartı var; tam doğum tarihinizi profilinize ekleyin");
+        }
+      } else {
+        addWarnLocal("G6", "Doğum Tarihi Şartı", minBirth + " ve sonrası doğum şartı var; profilinizde doğum tarihi girilmedi");
+      }
+    }
+
+    if (maxBirth) {
+      var maxYr = parseInt(maxBirth.slice(0, 4), 10);
+      if (userBirthIso) {
+        if (userBirthIso > maxBirth) {
+          fails.push(["age", labelPrefix + " en geç " + maxBirth + " doğumlulara açıktır (profiliniz: " + userBirthIso + ")"]);
+        }
+      } else if (userBirthYear !== null) {
+        if (userBirthYear > maxYr) {
+          fails.push(["age", labelPrefix + " en geç " + maxBirth + " doğumlulara açıktır (doğum yılınız: " + userBirthYear + ")"]);
+        } else if (userBirthYear === maxYr && maxBirth.slice(5) !== "12-31") {
+          addWarnLocal("G6", "Doğum Tarihi Şartı", "En geç " + maxBirth + " doğum şartı var; tam doğum tarihinizi profilinize ekleyin");
+        }
+      }
+    }
+
+    if (maxAge) {
+      var effAge = userAge;
+      var basisRefIso = refDateIso;
+      if (ageBasis === "jan1") basisRefIso = refDateIso.slice(0, 4) + "-01-01";
+      else if (ageBasis === "exam_date" && examDateIso) basisRefIso = examDateIso;
+      if (userBirthIso) {
+        var exactA = computeExactAgeOnDate(userBirthIso, basisRefIso);
+        if (exactA !== null) effAge = exactA;
+      }
+      if (effAge !== null) {
+        if (effAge > maxAge) {
+          fails.push(["age", labelPrefix + " için " + maxAge + " yaş sınırı aşılmış (yaşınız: " + effAge + ")"]);
+        }
+      } else {
+        addWarnLocal("G6", "Yaş Şartı", maxAge + " yaş sınırı bulunuyor; profilinizde doğum tarihi/yılı girilmedi");
+      }
+    }
+
+    // B. Boy / Kilo toleransı
+    var reqH = null;
+    var hDesc = "";
+    if (userGender === "erkek" && hMale) {
+      reqH = hMale;
+      hDesc = "erkeklerde en az " + reqH + " cm";
+    } else if (userGender === "kadin" && hFemale) {
+      reqH = hFemale;
+      hDesc = "kadınlarda en az " + reqH + " cm";
+    } else if (rowGender === "erkek" && hMale) {
+      reqH = hMale;
+      hDesc = "en az " + reqH + " cm";
+    } else if (rowGender === "kadin" && hFemale) {
+      reqH = hFemale;
+      hDesc = "en az " + reqH + " cm";
+    } else if (hMale || hFemale) {
+      var pH = [];
+      if (hMale) pH.push("E≥" + hMale + " cm");
+      if (hFemale) pH.push("K≥" + hFemale + " cm");
+      hDesc = pH.join(" / ");
+    }
+
+    if (reqH || hMale || hFemale) {
+      if (reqH && userHeight !== null) {
+        if (userHeight < reqH) {
+          fails.push(["height_weight", labelPrefix + " için boy şartı sağlanmıyor (" + hDesc + ", profiliniz: " + userHeight + " cm)"]);
+        }
+      } else if (userHeight === null) {
+        addWarnLocal("G6", "Boy & Kilo Şartı", "Boy şartı (" + hDesc + ") bulunuyor; profilinizde boy bilgisi girilmedi");
+      } else if (!reqH) {
+        addWarnLocal("G6", "Boy & Kilo Şartı", "Boy şartı (" + hDesc + ") cinsiyete bağlıdır; profilinizde cinsiyet belirtilmedi");
+      }
+    }
+
+    if (wTol) {
+      if (userHeight !== null && userWeight !== null) {
+        var ideal = userHeight - 100;
+        var diff = Math.abs(userWeight - ideal);
+        if (diff > wTol) {
+          var wDisp = (userWeight === Math.floor(userWeight)) ? Math.floor(userWeight) : Math.round(userWeight * 10) / 10;
+          fails.push(["height_weight", labelPrefix + " boy-kilo şartı (±" + wTol + " kg) aşılmış (" + userHeight + " cm için ideal " + ideal + " kg, sizin: " + wDisp + " kg)"]);
+        }
+      } else if (userHeight !== null || userWeight !== null || hMale || hFemale) {
+        addWarnLocal("G6", "Boy & Kilo Şartı", "Kilo toleransı (±" + wTol + " kg) bulunuyor; profilinize boy/kilo ekleyin");
+      }
+    }
+
+    // C. Mesleki tecrübe yılı
+    if (minExp !== null && minExp > 0) {
+      var expLbl = (minExp === Math.floor(minExp)) ? Math.floor(minExp) : minExp;
+      if (userExp !== null) {
+        if (userExp < minExp) {
+          var uExpLbl = (userExp === Math.floor(userExp)) ? Math.floor(userExp) : userExp;
+          fails.push(["experience", labelPrefix + " en az " + expLbl + " yıl mesleki tecrübe istiyor (profiliniz: " + uExpLbl + " yıl)"]);
+        }
+      } else {
+        addWarnLocal("G8", "Mesleki Tecrübe", "En az " + expLbl + " yıl mesleki tecrübe şartı var; profilinizde deneyim yılı girilmedi");
+      }
+    }
+
+    // D. KPSS sınav yılı
+    if (checkKpssYear && kpssYears.length) {
+      var yrsTxt = kpssYears.join("/");
+      if (userKpssYear !== null) {
+        if (kpssYears.indexOf(userKpssYear) === -1) {
+          fails.push(["kpss_year", labelPrefix + " " + yrsTxt + " KPSS puanı istiyor (profilinizdeki KPSS yılı: " + userKpssYear + ")"]);
+        }
+      } else {
+        addWarnLocal("G5", "KPSS Sınav Yılı", "İlan " + yrsTxt + " KPSS sınav yılı istiyor; KPSS sınav tarihinizi profilinize ekleyin");
+      }
+    }
+
+    // E. Sıkı askerlik şartı
+    if (reqMilStrict && userGender === "erkek") {
+      if (userMil === "tecilli") {
+        fails.push(["military", labelPrefix + " fiilen askerlik tamamlamış veya muaf olma şartı arıyor (profiliniz: tecilli)"]);
+      } else if (!userMil) {
+        addWarnLocal("G6", "Askerlik Şartı", "İlanda terhis veya muaf şartı var; askerlik durumunuzu profilinizde teyit edin");
+      }
+    }
+
+    // F. İl sınırlı ADNKS ikamet şartı
+    if (resCity) {
+      var normTarget = normalizeCityName(resCity) || normalizeTr(resCity);
+      var cityDisp = cityNameFromNorm(normTarget);
+      if (userResCity) {
+        if (userResCity !== normTarget) {
+          var uCityDisp = cityNameFromNorm(userResCity);
+          fails.push(["residence", labelPrefix + " " + cityDisp + " ilinde ikamet şartı arıyor (profiliniz: " + uCityDisp + ")"]);
+        }
+      } else {
+        addWarnLocal("G2", "İkamet Şartı", cityDisp + " il sınırları içinde ikamet şartı var; ikamet ilinizi profilinize ekleyin");
+      }
+    }
+
+    return { fails: fails, warns: warns, warnChecks: warnChecks };
+  }
+
   function cleanDeptPhrase(raw) {
     var s = normalizeTr(raw);
     if (!s) return "";
@@ -2046,6 +2312,30 @@
         if (rowMissingCerts.indexOf(cc) === -1) rowMissingCerts.push(cc);
       });
 
+      var rowMinBd = parseBirthDateIso(row.min_birth_date);
+      var rowMaxBd = parseBirthDateIso(row.max_birth_date);
+      var rowAgeBasis = String(row.age_basis || "").trim() || null;
+      var rowHMale = parseOptionalIntRange(row.height_min_male_cm, 150, 210);
+      var rowHFemale = parseOptionalIntRange(row.height_min_female_cm, 140, 200);
+      var rowWTol = parseOptionalIntRange(row.weight_tolerance_kg, 5, 25);
+      var rowMinExp = parseOptionalNonNegFloat(row.min_experience_years);
+      if (rowMinExp !== null && (rowMinExp < 1.0 || rowMinExp > 20.0)) rowMinExp = null;
+      var rowKpssYearsSet = new Set();
+      (Array.isArray(row.kpss_years) ? row.kpss_years : []).forEach(function (y) {
+        if (typeof y === "number" && isFinite(y)) {
+          var yi = Math.trunc(y);
+          if (yi >= 2022 && yi <= 2027) rowKpssYearsSet.add(yi);
+        }
+      });
+      var rowKpssYears = Array.from(rowKpssYearsSet).sort(function (a, b) { return a - b; });
+      var rowMilStrict = Boolean(row.requires_military_completed);
+      var rowResCity = row.residence_city ? normalizeCityName(row.residence_city) : null;
+      var rowShiftW = Boolean(row.shift_work);
+      var rowMinExpOut = (rowMinExp !== null && rowMinExp === Math.floor(rowMinExp)) ? Math.floor(rowMinExp) : rowMinExp;
+      var rowKpssTypes = (Array.isArray(row.kpss_score_types) ? row.kpss_score_types : [])
+        .map(function (x) { return String(x || "").toUpperCase().trim(); })
+        .filter(Boolean);
+
       if (ctx.jobHardFailed) {
         var pubJobFail = {
           sira: sira,
@@ -2055,17 +2345,31 @@
           accepts_any_department: Boolean(row.accepts_any_department),
           departments: (row.departments || []).slice(),
           osym_codes: (row.osym_codes || []).slice(),
+          matched_codes: [],
           score_type: row.score_type !== undefined ? row.score_type : null,
+          kpss_score_types: rowKpssTypes,
           min_kpss: row.min_kpss !== undefined ? row.min_kpss : null,
           cert_codes: (row.cert_codes || []).slice(),
           cert_notes: (row.cert_notes || []).slice(),
           yds_min_score: row.yds_min_score !== undefined ? row.yds_min_score : null,
           max_age: row.max_age !== undefined ? row.max_age : null,
+          min_birth_date: rowMinBd,
+          max_birth_date: rowMaxBd,
+          age_basis: rowAgeBasis,
+          height_min_male_cm: rowHMale,
+          height_min_female_cm: rowHFemale,
+          weight_tolerance_kg: rowWTol,
+          min_experience_years: rowMinExpOut,
+          kpss_years: rowKpssYears,
+          requires_military_completed: rowMilStrict,
+          residence_city: rowResCity,
+          shift_work: rowShiftW,
           gender: row.gender !== undefined ? row.gender : null,
           special_notes: (row.special_notes || []).slice(),
           row_status: "eliminated",
           blocker_category: ctx.baseBlockerCat,
           missing_certs: rowMissingCerts,
+          row_warnings: [],
           reason: ctx.baseBlockers.length ? ctx.baseBlockers[0] : "İlan genel şartları sağlanmıyor"
         };
         allPositions.push(pubJobFail);
@@ -2119,11 +2423,13 @@
       var rowIsKpssFree = (track === "ISKUR_4D_KURA") || (rowSt === "KPSS_SIZ" || rowSt === "ALES" || rowSt === "ALES_YOK" || rowSt === "TUS_DUS");
       var rowIsOzelNoKpss = (track === "OZEL_SINAV") || (rowSt === "OZEL" && rowMinKpss === null);
       var rowScoreDelta = null;
+      var isKpssARow = false;
+      var kpssANum = null;
       if (!rowIsKpssFree && !rowIsOzelNoKpss) {
         var isEkpssRow = (track === "EKPSS") || (rowSt === "EKPSS");
-        var isKpssARow = (track === "KPSS_A_KARIYER") || (rowSt === "KPSS_A");
+        isKpssARow = (track === "KPSS_A_KARIYER") || (rowSt === "KPSS_A");
         var ekpssSt = isEkpssRow ? computeEkpssStatus(ctx.profile, ctx.kpssStatus.ref_date) : null;
-        var kpssANum = isKpssARow ? getKpssAScore(ctx.profile) : null;
+        kpssANum = isKpssARow ? getKpssAScore(ctx.profile) : null;
 
         if (ekpssSt !== null) {
           var uScoreE = ekpssSt.user_score;
@@ -2164,9 +2470,45 @@
         }
       }
 
-      // 4. Yaş & Cinsiyet
-      if (rowMaxAge && ctx.userAge !== null && ctx.userAge > rowMaxAge) {
-        hardFails.push(["age", "Sıra " + sira + " (" + unvan + ") için " + rowMaxAge + " yaş sınırı aşılmış (yaşınız: " + ctx.userAge + ")"]);
+      // 4. v4.2 Kişisel Şartlar
+      var refDateIso = todayTsiUtc(ctx.kpssStatus.ref_date).iso;
+      var checkKy = !rowIsKpssFree && !rowIsOzelNoKpss && track !== "EKPSS" && rowSt !== "EKPSS";
+      var pcRes = evalPersonalConditions({
+        labelPrefix: "Sıra " + sira + " (" + unvan + ")",
+        minBirthDate: rowMinBd,
+        maxBirthDate: rowMaxBd,
+        maxAge: rowMaxAge,
+        ageBasis: rowAgeBasis,
+        heightMinMaleCm: rowHMale,
+        heightMinFemaleCm: rowHFemale,
+        weightToleranceKg: rowWTol,
+        minExperienceYears: rowMinExp,
+        kpssYears: rowKpssYears,
+        requiresMilitaryCompleted: rowMilStrict,
+        residenceCity: rowResCity,
+        checkKpssYear: checkKy,
+        profile: ctx.profile,
+        userAge: ctx.userAge,
+        userGender: ctx.userGender,
+        refDateIso: refDateIso,
+        examDateIso: ctx.jobExamDateIso || null,
+        rowGender: rowGender
+      });
+      pcRes.fails.forEach(function (f) { hardFails.push(f); });
+      var rowWarnings = pcRes.warns.slice();
+
+      var kLbl = rowKpssTypes.length ? rowKpssTypes.slice(0, 6).join("/") : "KPSS A";
+      if (isKpssARow) {
+        if (kpssANum === null) {
+          var wKpssA = "İlan KPSS A (" + kLbl + ") puan türü + kurum sınavı ister; profilinizde P3 ön referans alındı — kendi " + kLbl + " puanınızı teyit edin.";
+          if (rowWarnings.indexOf(wKpssA) === -1) rowWarnings.push(wKpssA);
+        } else if (rowKpssTypes.length) {
+          var wKpssA2 = "KPSS A alan puanınız barajı geçiyor; geçerli puan türünün " + kLbl + " olduğunu ÖSYM belgenizden teyit edin.";
+          if (rowWarnings.indexOf(wKpssA2) === -1) rowWarnings.push(wKpssA2);
+        }
+      } else if (rowIsOzelNoKpss && track !== "ISKUR_4D_KURA") {
+        var wOzel = "İlan özel kurum/yarışma sınavı şartı içerir; puan ve sınav koşullarını resmî kılavuzdan doğrulayın.";
+        if (rowWarnings.indexOf(wOzel) === -1) rowWarnings.push(wOzel);
       }
 
       var rowGenderWarn = null;
@@ -2176,6 +2518,7 @@
           hardFails.push(["gender", "Sıra " + sira + " (" + unvan + ") yalnızca " + gLbl + " adaylara açıktır"]);
         } else if (ctx.userGender !== "erkek" && ctx.userGender !== "kadin") {
           rowGenderWarn = "Sıra " + sira + " kadrosunda " + gLbl + " şartı bulunuyor; profilinizde cinsiyet belirtilmedi";
+          if (rowWarnings.indexOf(rowGenderWarn) === -1) rowWarnings.push(rowGenderWarn);
         }
       }
 
@@ -2223,17 +2566,31 @@
         accepts_any_department: Boolean(row.accepts_any_department),
         departments: (row.departments || []).slice(),
         osym_codes: (row.osym_codes || []).slice(),
+        matched_codes: (deptRes.matched_codes || []).slice(),
         score_type: row.score_type !== undefined ? row.score_type : null,
+        kpss_score_types: rowKpssTypes,
         min_kpss: row.min_kpss !== undefined ? row.min_kpss : null,
         cert_codes: (row.cert_codes || []).slice(),
         cert_notes: (row.cert_notes || []).slice(),
         yds_min_score: row.yds_min_score !== undefined ? row.yds_min_score : null,
         max_age: row.max_age !== undefined ? row.max_age : null,
+        min_birth_date: rowMinBd,
+        max_birth_date: rowMaxBd,
+        age_basis: rowAgeBasis,
+        height_min_male_cm: rowHMale,
+        height_min_female_cm: rowHFemale,
+        weight_tolerance_kg: rowWTol,
+        min_experience_years: rowMinExpOut,
+        kpss_years: rowKpssYears,
+        requires_military_completed: rowMilStrict,
+        residence_city: rowResCity,
+        shift_work: rowShiftW,
         gender: row.gender !== undefined ? row.gender : null,
         special_notes: (row.special_notes || []).slice(),
         row_status: rowStatus,
         blocker_category: rowBlockerCat,
         missing_certs: rowMissingCerts,
+        row_warnings: rowWarnings,
         reason: rowReason
       };
       var metaRow = {
@@ -2244,12 +2601,17 @@
         score_delta: rowScoreDelta,
         row_min_kpss: rowMinKpss,
         row_st: rowSt,
+        kpss_score_types: rowKpssTypes,
+        is_kpss_a_row: isKpssARow,
+        kpss_a_used_p3_ref: Boolean(isKpssARow && kpssANum === null),
         row_is_kpss_free: rowIsKpssFree,
         row_is_ozel_no_kpss: rowIsOzelNoKpss,
         row_certs_eff: rowCertsEff,
         missing_dil: rowMissingDil,
         used_6225_exemption: used6225Exemption,
         gender_warn: rowGenderWarn,
+        pc_warn_checks: pcRes.warnChecks,
+        row_warnings: rowWarnings,
         gap_count: rowGapCount
       };
 
@@ -2260,12 +2622,28 @@
       else rejectedPositions.push(pubRow);
     });
 
+    function buildVerifyMeta(rowWarns) {
+      var mvItems = Array.isArray(rowWarns) ? rowWarns.slice() : [];
+      if (ctx.jobDateVerified === false) {
+        var dNote = "Başvuru tarihleri resmî PDF'den doğrulanamadı; kılavuzdan son günü teyit edin.";
+        if (mvItems.indexOf(dNote) === -1) mvItems.push(dNote);
+      }
+      if (pdfVerified && allPositions.length > 0) {
+        if (mvItems.length === 0 && ctx.jobDateVerified !== false) {
+          return { items: mvItems, level: "PDF_FULL" };
+        }
+        return { items: mvItems, level: "PDF_PARTIAL" };
+      }
+      return { items: mvItems, level: "GUIDE_REQUIRED" };
+    }
+
     if (ctx.jobHardFailed) {
       var isKuraJob = (track === "ISKUR_4D_KURA") || (track !== "OZEL_SINAV" && ctx.jobIsKpssFree);
       if (marketRoleKey === null && (track === "KPSS_B_MERKEZI" || track === "KPSS_B_4B" || track === "BILISIM_375" || track === "KPSS_A_KARIYER")) {
         marketRoleKey = resolveMarketRoleKey(track, "", false);
       }
       var mktFail = computeMarketPosition(true, confidence, track, isKuraJob, null, marketRoleKey, ctx.kpssStatus.user_score);
+      var vmFail = buildVerifyMeta([]);
       return {
         bucket: "ELIMINATED",
         eligible: false,
@@ -2292,6 +2670,8 @@
         city_matched: ctx.cityMatched,
         pdf_verified: pdfVerified,
         pdf_summary: pdfSummary,
+        verification_level: vmFail.level,
+        manual_verify_items: [],
         matched_positions: [],
         near_miss_positions: [],
         rejected_positions: rejectedPositions,
@@ -2316,13 +2696,15 @@
       } else if (meta.row_is_kpss_free) {
         cList.push({ gate: "G5", label: "KPSS Şartı", state: "PASS", detail: "KPSS B puanı gerektirmez (Kura / Doğrudan / Özel Sınav)" });
       } else if (track === "KPSS_A_KARIYER" || meta.row_st === "KPSS_A") {
+        var metaKst = meta.kpss_score_types || [];
+        var kLblChk = metaKst.length ? metaKst.slice(0, 6).join("/") : "KPSS A";
         cList.push({
           gate: "G5",
           label: "KPSS A Puan Türü",
           state: "WARN",
           detail: uScore2 !== null
-            ? ("İlan KPSS A puan türü + kurum sınavı ister; P3 puanınız (" + uScore2.toFixed(2) + ") ön referans alınmıştır")
-            : "İlan KPSS A puan türü + kurum sınavı ister"
+            ? ("İlan " + kLblChk + " puan türü + kurum sınavı ister; P3 puanınız (" + uScore2.toFixed(2) + ") ön referans alınmıştır")
+            : ("İlan " + kLblChk + " puan türü + kurum sınavı ister")
         });
       } else if (meta.score_delta !== null) {
         if (kCode2 === "EXPIRING_SOON" || kCode2 === "ASSUMED_VALID_NO_DATE") {
@@ -2355,6 +2737,9 @@
       } else {
         cList.push({ gate: "G8", label: "Belge & Yabancı Dil", state: "PASS", detail: "İstenen sertifika ve yabancı dil şartları eksiksiz" });
       }
+      (meta.pc_warn_checks || []).forEach(function (wc) {
+        cList.push({ gate: wc[0], label: wc[1], state: "WARN", detail: wc[2] });
+      });
       return cList;
     }
 
@@ -2413,6 +2798,7 @@
         eligReasons.push("Tercih ettiğiniz şehir (" + ctx.recCityDisplay + ") ile uyumlu");
       }
 
+      var vmElig = buildVerifyMeta(bestMeta.row_warnings || []);
       return {
         bucket: "ELIGIBLE",
         eligible: true,
@@ -2439,6 +2825,8 @@
         city_matched: ctx.cityMatched,
         pdf_verified: pdfVerified,
         pdf_summary: pdfSummary,
+        verification_level: vmElig.level,
+        manual_verify_items: vmElig.items,
         matched_positions: matchedPositions,
         near_miss_positions: nearMissPositions,
         rejected_positions: rejectedPositions,
@@ -2508,6 +2896,7 @@
       var nmMissingCerts = nmPub.missing_certs.slice();
       var nmMissingDil = nmMeta.missing_dil;
       var nmBcat = nmMissingCerts.length ? "certs" : "yds";
+      var vmNm = buildVerifyMeta(nmMeta.row_warnings || []);
 
       return {
         bucket: "NEAR_MISS",
@@ -2535,6 +2924,8 @@
         city_matched: ctx.cityMatched,
         pdf_verified: pdfVerified,
         pdf_summary: pdfSummary,
+        verification_level: vmNm.level,
+        manual_verify_items: vmNm.items,
         matched_positions: matchedPositions,
         near_miss_positions: nearMissPositions,
         rejected_positions: rejectedPositions,
@@ -2573,10 +2964,15 @@
       var gateMap = {
         department: ["G4", "Bölüm Kodu"],
         kpss_score: ["G5", "KPSS Barajı"],
+        kpss_year: ["G5", "KPSS Sınav Yılı"],
         kpss_expired: ["G5", "KPSS Geçerliliği"],
         age: ["G6", "Yaş Şartı"],
+        height_weight: ["G6", "Boy & Kilo Şartı"],
+        military: ["G6", "Askerlik Şartı"],
         gender: ["G6", "Cinsiyet Şartı"],
+        residence: ["G2", "İkamet Şartı"],
         certs: ["G8", "Belge & Yabancı Dil"],
+        experience: ["G8", "Mesleki Tecrübe"],
         yds: ["G8", "Yabancı Dil (YDS)"]
       };
       var gPair = gateMap[blockerCat] || ["G4", "Kadro Şartı"];
@@ -2605,6 +3001,7 @@
       marketRoleKey = resolveMarketRoleKey(track, "", false);
     }
     var mktElim = computeMarketPosition(true, confidence, track, isKuraJob3, primMinKpss, marketRoleKey, uScore2);
+    var vmElim = buildVerifyMeta([]);
 
     return {
       bucket: "ELIMINATED",
@@ -2632,6 +3029,8 @@
       city_matched: ctx.cityMatched,
       pdf_verified: pdfVerified,
       pdf_summary: pdfSummary,
+      verification_level: vmElim.level,
+      manual_verify_items: [],
       matched_positions: matchedPositions,
       near_miss_positions: nearMissPositions,
       rejected_positions: rejectedPositions,
@@ -2798,6 +3197,7 @@
     if (
       opts.isActiveJob &&
       reqV2.requires_military_completed &&
+      !positions.length &&
       opts.userGender === "erkek" &&
       normalizeTr(profile.military_status || "") === "tecilli"
     ) {
@@ -2832,6 +3232,8 @@
         cityMatched: cityMatched,
         quotaVal: Number(opts.quotaVal || 0),
         jobIsKpssFree: Boolean(opts.jobIsKpssFree),
+        jobDateVerified: opts.jobDateVerified,
+        jobExamDateIso: opts.jobExamDateIso || null,
         codesList: codesList,
         codeById: codeById,
         actionGuides: actionGuides
@@ -3025,6 +3427,69 @@
       addPass("G7", "4/B Durumu", "4/B sözleşmeli fesih engeli bulunmuyor");
     }
 
+    // v4.2 Fallback kişisel şartlar (positions[] yoksa req_v2.personal_conditions / kpss_years)
+    var fbWarnings = [];
+    if (opts.isActiveJob) {
+      var pcFb = (reqV2.personal_conditions && typeof reqV2.personal_conditions === "object" && !Array.isArray(reqV2.personal_conditions))
+        ? reqV2.personal_conditions
+        : {};
+      var fbKySet = {};
+      var rawFbKy = Array.isArray(pcFb.kpss_years) ? pcFb.kpss_years : (Array.isArray(reqV2.kpss_years) ? reqV2.kpss_years : []);
+      rawFbKy.forEach(function (y) {
+        if (typeof y === "number" && isFinite(y)) {
+          var yi = Math.trunc(y);
+          if (yi >= 2022 && yi <= 2027) fbKySet[yi] = true;
+        }
+      });
+      var fbKy = Object.keys(fbKySet).map(function (k) { return parseInt(k, 10); }).sort(function (a, b) { return a - b; });
+      if (Object.keys(pcFb).length || fbKy.length) {
+        var fbRefIso = todayTsiUtc(kpssStatus.ref_date).iso;
+        var fbCheckKy = !isKpssFree && track !== "OZEL_SINAV" && track !== "EKPSS" &&
+          recScoreType !== "KPSS_SIZ" && recScoreType !== "ALES_YOK" && recScoreType !== "TUS_DUS" && recScoreType !== "EKPSS";
+        var fbExpRaw = parseOptionalNonNegFloat(pcFb.min_experience_years);
+        if (fbExpRaw !== null && !(fbExpRaw >= 1.0 && fbExpRaw <= 20.0)) fbExpRaw = null;
+        var fbPc = evalPersonalConditions({
+          labelPrefix: "İlan",
+          minBirthDate: parseBirthDateIso(pcFb.min_birth_date),
+          maxBirthDate: parseBirthDateIso(pcFb.max_birth_date),
+          maxAge: maxAge ? null : parseOptionalIntRange(pcFb.max_age, 18, 65),
+          ageBasis: String(pcFb.age_basis || "").trim() || null,
+          heightMinMaleCm: parseOptionalIntRange(pcFb.height_min_male_cm, 150, 210),
+          heightMinFemaleCm: parseOptionalIntRange(pcFb.height_min_female_cm, 140, 200),
+          weightToleranceKg: parseOptionalIntRange(pcFb.weight_tolerance_kg, 5, 25),
+          minExperienceYears: fbExpRaw,
+          kpssYears: fbKy,
+          requiresMilitaryCompleted: false,
+          residenceCity: pcFb.residence_city ? normalizeCityName(pcFb.residence_city) : null,
+          checkKpssYear: fbCheckKy,
+          profile: profile,
+          userAge: opts.userAge,
+          userGender: opts.userGender,
+          refDateIso: fbRefIso,
+          examDateIso: opts.jobExamDateIso || null,
+          rowGender: (reqGender === "erkek" || reqGender === "kadin") ? reqGender : null
+        });
+        var fbGateMap = {
+          age: ["G6", "Yaş Şartı"],
+          height_weight: ["G6", "Boy & Kilo Şartı"],
+          military: ["G6", "Askerlik Şartı"],
+          residence: ["G2", "İkamet Şartı"],
+          kpss_year: ["G5", "KPSS Sınav Yılı"],
+          experience: ["G8", "Mesleki Tecrübe"]
+        };
+        fbPc.fails.forEach(function (pair) {
+          var fg = fbGateMap[pair[0]] || ["G6", "Kişisel Şart"];
+          addFail(fg[0], fg[1], pair[1], pair[0]);
+        });
+        fbPc.warns.forEach(function (wMsg) { fbWarnings.push(wMsg); });
+        fbPc.warnChecks.forEach(function (wc) { addWarn(wc[0], wc[1], wc[2]); });
+      }
+      if (opts.jobDateVerified === false) {
+        var dNoteFb = "Başvuru tarihleri resmî PDF'den doğrulanamadı; kılavuzdan son günü teyit edin.";
+        if (fbWarnings.indexOf(dNoteFb) === -1) fbWarnings.push(dNoteFb);
+      }
+    }
+
     var hardG1G7Failed = checks.some(function (c) { return c.state === "FAIL"; });
 
     // --- G8: Sertifikalar (6xxx) & YDS (71xx) ---
@@ -3076,6 +3541,8 @@
     var emptyPosMeta = {
       pdf_verified: pdfVerified,
       pdf_summary: pdfSummary,
+      verification_level: "GUIDE_REQUIRED",
+      manual_verify_items: fbWarnings,
       matched_positions: [],
       near_miss_positions: [],
       rejected_positions: [],
@@ -3108,7 +3575,7 @@
         missing_certs: missingCerts,
         missing_dil: missingDil,
         city_matched: cityMatched
-      }, emptyPosMeta);
+      }, emptyPosMeta, { manual_verify_items: [] });
     }
 
     // 2. Altın Sıfır-Halüsinasyon Dürüstlük Kapısı + Opak Resmi Gazete -> VERIFY_GUIDE
@@ -3265,7 +3732,7 @@
       missing_certs: missingCerts,
       missing_dil: missingDil,
       city_matched: cityMatched
-    }, emptyPosMeta);
+    }, emptyPosMeta, { manual_verify_items: [] });
   }
 
   function buildHistoricalReqV2(hp) {
@@ -3819,7 +4286,9 @@
         actionGuides: actionGuides,
         userDeptPhrases: userDeptPhrases,
         userYdsNum: userYdsNum,
-        jobIsKpssFree: jobKpssFree
+        jobIsKpssFree: jobKpssFree,
+        jobDateVerified: job.date_verified,
+        jobExamDateIso: job.exam_date || null
       });
 
       var recBase = Object.assign({
@@ -3836,6 +4305,9 @@
         application_end_date: urg.application_end_date,
         start_date_str: job.start_date_str || "",
         end_date_str: job.end_date_str || "",
+        date_verified: Boolean(job.date_verified),
+        application_method: job.application_method || "",
+        exam_date_str: job.exam_date_str || "",
         is_upcoming: urg.is_upcoming,
         days_to_end: urg.days_to_end,
         days_to_start: urg.days_to_start,

@@ -48,7 +48,7 @@ from core.models import JobAnnouncement
 from modules.career_engine import map_text_to_osym_codes, normalize_tr
 from modules.career_knowledge_base import BILISIM_375_DEPT_CODES, OSYM_CODES
 
-CACHE_VERSION = "4.1"
+CACHE_VERSION = "4.2"
 CACHE_PATH = ROOT_DIR / "data" / "pdf_positions_cache.json"
 DATA_DOCS_DIR = ROOT_DIR / "data" / "documents"
 WEBSITE_DOCS_DIR = ROOT_DIR / "website" / "documents"
@@ -583,6 +583,10 @@ KESİN KURALLAR:
     - Sertifika/Belge: 6225 Bilgisayar Sertifikası, 6519 B Ehliyet, 6551 C/CE Ehliyet, 6552 D/DE Ehliyet, 6555 SRC, 6556 Psikoteknik, 6506 Klavye/Daktilo, 6514 G Sınıfı İş Makinesi, 6217 Silahsız ÖGG, 6218 Silahlı ÖGG, 6229 Hijyen/Aşçılık, 6341 MYK, 6325 İlk Yardım/Cankurtaran
 
 14. BAŞVURU TARİHİ KURALI: application_start_date ve application_end_date (YYYY-MM-DD) alanlarına YALNIZCA "Başvuru Yeri, Tarihi, Şekli ve Süresi" bölümündeki veya "Başvuru Tarihleri:" satırındaki gerçek başvuru tarihlerini yaz. Kanun tarihi (örn. 13/10/1983), doğum tarihi, eski Resmî Gazete sayısı veya sınav tarihini ASLA başvuru tarihi olarak yazma! Sınav/mülakat tarihini exam_date alanına yaz; belgede başvuru tarihi yoksa null bırak.
+15. KESİN SERTİFİKA VE KİŞİSEL ŞART KURALI:
+    - "En az (C) sınıfı sürücü belgesi" yazıyorsa cert_codes YALNIZCA ["6551"] olsun (6552 ekleme!). "En az (D) sınıfı" ise ["6552"]. "En az (B) sınıfı" ise ["6519"].
+    - "Silahlı/silahsız özel güvenlik" veya "silahlı veya silahsız" yazıyorsa cert_codes YALNIZCA ["6217"] olsun (6218 ekleme!). Yalnızca "silahlı" zorunluysa ["6218"].
+    - Doğum tarihi sınırı (min_birth_date / max_birth_date YYYY-MM-DD), boy şartı (height_min_male_cm / height_min_female_cm cm cinsinden), kilo toleransı (weight_tolerance_kg), en az mesleki tecrübe yılı (min_experience_years), KPSS sınav yılları (kpss_years örn. [2026]), sıkı askerlik (yalnızca tecil kabul edilmeyen terhis/muaf şartında requires_military_completed: true), il sınırlı ikamet (residence_city) ve vardiya (shift_work) bilgilerini SADECE belgede açıkça yazıyorsa doldur.
 
 İSTENEN JSON ŞEMASI:
 {
@@ -610,6 +614,16 @@ KESİN KURALLAR:
       "cert_notes": ["En az (B) sınıfı sürücü belgesi"],
       "yds_min_score": null,
       "max_age": 30,
+      "min_birth_date": null,
+      "max_birth_date": null,
+      "height_min_male_cm": 167,
+      "height_min_female_cm": 160,
+      "weight_tolerance_kg": 10,
+      "min_experience_years": null,
+      "kpss_years": [2026],
+      "requires_military_completed": false,
+      "residence_city": null,
+      "shift_work": false,
       "gender": null,
       "special_notes": ["Boy-kilo şartı", "Sözlü ve uygulamalı sınav"]
     }
@@ -870,7 +884,7 @@ def _ground_position_row(raw_pos: Dict[str, Any], idx: int) -> Optional[Dict[str
         if ("(d)" in cb_norm or "d sinifi" in cb_norm or "de sinifi" in cb_norm) and "6552" not in cert_codes:
             cert_codes.append("6552")
 
-    # Üst-kapsanan sertifikaları sadeleştir
+    # Üst-kapsanan sertifikaları sadeleştir + v4.2 deterministik hatalı kod temizliği
     if "6218" in cert_codes and "6217" in cert_codes:
         cert_codes = [c for c in cert_codes if c != "6217"]
     if ("6551" in cert_codes or "6552" in cert_codes) and "6519" in cert_codes:
@@ -890,7 +904,47 @@ def _ground_position_row(raw_pos: Dict[str, Any], idx: int) -> Optional[Dict[str
                 seen_sn.add(normalize_tr(sns))
                 special_notes.append(sns[:220])
 
-    return {
+    # Doğum tarihi, boy/kilo, tecrübe, KPSS yılı, askerlik, ikamet, vardiya doğrulaması
+    def _coerce_iso_birth(v: Any) -> Optional[str]:
+        s = str(v or "").strip()
+        if re.match(r"^(?:19|20)\d{2}-\d{2}-\d{2}$", s):
+            yr = int(s[:4])
+            if 1955 <= yr <= 2012:
+                return s
+        return None
+
+    min_bd = _coerce_iso_birth(raw_pos.get("min_birth_date"))
+    max_bd = _coerce_iso_birth(raw_pos.get("max_birth_date"))
+    h_male = _coerce_int(raw_pos.get("height_min_male_cm"), 150, 210)
+    h_female = _coerce_int(raw_pos.get("height_min_female_cm"), 140, 200)
+    w_tol = _coerce_int(raw_pos.get("weight_tolerance_kg"), 5, 25)
+    min_exp = _coerce_int(raw_pos.get("min_experience_years"), 1, 20)
+    kpss_years: List[int] = []
+    if isinstance(raw_pos.get("kpss_years"), list):
+        for ky in raw_pos["kpss_years"]:
+            ky_i = _coerce_int(ky, 2022, 2027)
+            if ky_i is not None and ky_i not in kpss_years:
+                kpss_years.append(ky_i)
+        kpss_years.sort()
+    req_mil_strict = bool(raw_pos.get("requires_military_completed"))
+    res_city_raw = normalize_tr(str(raw_pos.get("residence_city") or "")).strip()
+    res_city = res_city_raw if res_city_raw and len(res_city_raw) >= 3 else None
+    shift_w = bool(raw_pos.get("shift_work"))
+
+    kpss_score_types: List[str] = []
+    raw_kst = raw_pos.get("kpss_score_types")
+    if isinstance(raw_kst, list):
+        for kt in raw_kst:
+            m_kt = re.match(r"^(?:KPSS\s*[-]?\s*)?P(\d{1,2})$", str(kt or "").strip().upper())
+            if m_kt:
+                num = int(m_kt.group(1))
+                if (1 <= num <= 48) or num in (93, 94):
+                    tok = f"P{num}"
+                    if tok not in kpss_score_types:
+                        kpss_score_types.append(tok)
+        kpss_score_types.sort(key=lambda s: int(s[1:]))
+
+    row_out = {
         "sira": idx,
         "unvan": unvan[:160],
         "adet": adet,
@@ -899,14 +953,32 @@ def _ground_position_row(raw_pos: Dict[str, Any], idx: int) -> Optional[Dict[str
         "departments": departments[:40],
         "osym_codes": osym_codes,
         "score_type": score_type,
+        "kpss_score_types": kpss_score_types,
         "min_kpss": min_kpss,
         "cert_codes": cert_codes,
         "cert_notes": cert_notes[:12],
         "yds_min_score": yds_min,
         "max_age": max_age,
+        "min_birth_date": min_bd,
+        "max_birth_date": max_bd,
+        "age_basis": str(raw_pos.get("age_basis") or "").strip() or None,
+        "height_min_male_cm": h_male,
+        "height_min_female_cm": h_female,
+        "weight_tolerance_kg": w_tol,
+        "min_experience_years": min_exp,
+        "kpss_years": kpss_years,
+        "requires_military_completed": req_mil_strict,
+        "residence_city": res_city,
+        "shift_work": shift_w,
         "gender": gender,
         "special_notes": special_notes[:10],
     }
+    try:
+        from modules.official_doc_verifier import _fix_row_cert_codes
+        row_out["cert_codes"] = _fix_row_cert_codes(row_out, "", False)
+    except Exception:
+        pass
+    return row_out
 
 
 def extract_positions_with_llm(
@@ -1257,8 +1329,22 @@ def _process_single_job(
     reconciled_dates = reconcile_verified_dates(det_dates, llm_dates, doc_text)
     if doc_flags.get("is_cancellation_or_correction"):
         norm["is_non_recruitment_doc"] = True
-    if src_type == "db_raw_content" and len(doc_text.strip()) < 350:
+    if src_type == "db_raw_content":
         norm["pdf_verified"] = False
+        norm["positions"] = []
+
+    personal_meta: Dict[str, Any] = {}
+    if not norm["is_academic_doc"] and not norm["is_non_recruitment_doc"] and (norm["positions"] or len(doc_text.strip()) >= 120):
+        try:
+            from modules.official_doc_verifier import enrich_positions_with_pdf_conditions
+            enr_pos, enr_summary = enrich_positions_with_pdf_conditions(norm["positions"], doc_text=doc_text)
+            norm["positions"] = enr_pos
+            personal_meta = {
+                "personal_conditions": enr_summary["personal_conditions"],
+                "kpss_years": enr_summary["kpss_years"],
+            }
+        except Exception:
+            pass
 
     entry = {
         "version": CACHE_VERSION,
@@ -1273,6 +1359,7 @@ def _process_single_job(
         "is_cancellation_or_correction": bool(doc_flags.get("is_cancellation_or_correction")),
         **reconciled_dates,
         **norm,
+        **personal_meta,
     }
     tag = "VERIFIED" if norm["pdf_verified"] else "UNVERIFIED"
     if norm["is_academic_doc"]:

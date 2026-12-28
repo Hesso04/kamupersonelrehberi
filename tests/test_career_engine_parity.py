@@ -340,6 +340,8 @@ def _compact_eval(res: Dict[str, Any]) -> Dict[str, Any]:
                 "application_channel": r.get("application_channel"),
                 "special_conditions": r.get("special_conditions"),
                 "pdf_verified": bool(r.get("pdf_verified")),
+                "verification_level": r.get("verification_level"),
+                "manual_verify_items": r.get("manual_verify_items") or [],
                 "needs_guide_verification": bool(r.get("needs_guide_verification")),
                 "matched_positions": r.get("matched_positions") or [],
                 "near_miss_positions": r.get("near_miss_positions") or [],
@@ -399,6 +401,8 @@ function compactRecs(lst) {
     application_channel: r.application_channel,
     special_conditions: r.special_conditions || [],
     pdf_verified: Boolean(r.pdf_verified),
+    verification_level: r.verification_level === undefined ? null : r.verification_level,
+    manual_verify_items: r.manual_verify_items || [],
     needs_guide_verification: Boolean(r.needs_guide_verification),
     matched_positions: r.matched_positions || [],
     near_miss_positions: r.near_miss_positions || [],
@@ -1006,6 +1010,8 @@ function compactRecs(lst) {
     application_channel: r.application_channel,
     special_conditions: r.special_conditions || [],
     pdf_verified: Boolean(r.pdf_verified),
+    verification_level: r.verification_level === undefined ? null : r.verification_level,
+    manual_verify_items: r.manual_verify_items || [],
     needs_guide_verification: Boolean(r.needs_guide_verification),
     matched_positions: r.matched_positions || [],
     near_miss_positions: r.near_miss_positions || [],
@@ -1367,8 +1373,329 @@ process.stdout.write(JSON.stringify(out));
     print("✅ P0+P1 Yeni Kural Parite Süiti (%100 Python <-> Node.js bit-exact) BAŞARILI!")
 
 
+def test_v42_personal_conditions_and_pdf_verification_parity() -> None:
+    """v4.2 kişisel şartlar (boy/kilo, tecrübe=0, tam doğum tarihi, KPSS yılı, satır-bazlı askerlik, ikamet) ve 3 kademeli doğrulama paritesi."""
+    synth_jobs = [
+        {
+            "id": 9201,
+            "institution": "Örnek Belediye Başkanlığı",
+            "title": "Zabıta Memuru Alımı (Boy/Kilo + KPSS 2026)",
+            "position": "Zabıta Memuru",
+            "city": "Ankara",
+            "application_end_date": "2026-12-28",
+            "exam_date": "2027-02-15",
+            "date_verified": True,
+            "req_v2": {
+                "track": "KPSS_B_MERKEZI",
+                "confidence": "high",
+                "pdf_verified": True,
+                "education_allowed": ["lisans"],
+                "score_by_edu": {"lisans": {"score_type": "P3", "min_score": 60, "is_kpss_free": False}},
+                "dept_by_edu": {"lisans": ["4001"]},
+                "certs_required": [],
+                "yds": {"required": False, "min_level": None, "min_score": None},
+                "age_rule": {"max_age": 30, "min_age": None, "basis": "exam_date"},
+                "is_nationwide": True,
+                "positions": [
+                    {
+                        "sira": 1,
+                        "unvan": "Zabıta Memuru",
+                        "adet": 2,
+                        "education_level": "lisans",
+                        "accepts_any_department": True,
+                        "osym_codes": ["4001"],
+                        "score_type": "P3",
+                        "min_kpss": 60,
+                        "max_age": 30,
+                        "age_basis": "exam_date",
+                        "height_min_male_cm": 167,
+                        "height_min_female_cm": 160,
+                        "weight_tolerance_kg": 10,
+                        "kpss_years": [2026],
+                    }
+                ],
+            },
+        },
+        {
+            "id": 9202,
+            "institution": "Örnek Üniversite Rektörlüğü",
+            "title": "4/B Bilgisayar Mühendisi ve Koruma Görevlisi Alımı",
+            "position": "Çoklu Kadro",
+            "city": "Ankara",
+            "application_end_date": "2026-12-28",
+            "date_verified": True,
+            "req_v2": {
+                "track": "KPSS_B_4B",
+                "confidence": "high",
+                "pdf_verified": True,
+                "is_4b": True,
+                "education_allowed": ["lisans"],
+                "score_by_edu": {"lisans": {"score_type": "P3", "min_score": None, "is_kpss_free": False}},
+                "dept_by_edu": {"lisans": ["4001"]},
+                "certs_required": [],
+                "yds": {"required": False, "min_level": None, "min_score": None},
+                "age_rule": {"max_age": None, "min_age": None},
+                "is_nationwide": True,
+                "positions": [
+                    {
+                        "sira": 1,
+                        "unvan": "Bilgisayar Mühendisi",
+                        "adet": 1,
+                        "education_level": "lisans",
+                        "accepts_any_department": True,
+                        "osym_codes": ["4001"],
+                        "score_type": "P3",
+                        "min_experience_years": 3,
+                    },
+                    {
+                        "sira": 2,
+                        "unvan": "Koruma ve Güvenlik Görevlisi",
+                        "adet": 1,
+                        "education_level": "lisans",
+                        "accepts_any_department": True,
+                        "osym_codes": ["4001"],
+                        "score_type": "P3",
+                        "requires_military_completed": True,
+                        "residence_city": "Ankara",
+                        "min_birth_date": "1992-01-01",
+                    },
+                ],
+            },
+        },
+        {
+            "id": 9203,
+            "institution": "Örnek Bakanlık",
+            "title": "Tarih Doğrulanmamış Genel Memur Alımı",
+            "position": "Memur",
+            "city": "Türkiye Geneli",
+            "application_end_date": "2026-12-28",
+            "date_verified": False,
+            "req_v2": {
+                "track": "KPSS_B_MERKEZI",
+                "confidence": "high",
+                "pdf_verified": True,
+                "education_allowed": ["lisans"],
+                "score_by_edu": {"lisans": {"score_type": "P3", "min_score": 60, "is_kpss_free": False}},
+                "dept_by_edu": {"lisans": ["4001"]},
+                "certs_required": [],
+                "yds": {"required": False, "min_level": None, "min_score": None},
+                "age_rule": {"max_age": None, "min_age": None},
+                "is_nationwide": True,
+                "positions": [
+                    {
+                        "sira": 1,
+                        "unvan": "Büro Personeli",
+                        "adet": 1,
+                        "education_level": "lisans",
+                        "accepts_any_department": True,
+                        "osym_codes": ["4001"],
+                        "score_type": "P3",
+                        "min_kpss": 60,
+                    }
+                ],
+            },
+        },
+        {
+            "id": 9204,
+            "institution": "Örnek Belediye (Taranmış PDF)",
+            "title": "Memur Alım İlanı",
+            "position": "Memur",
+            "city": "Türkiye Geneli",
+            "application_end_date": "2026-12-28",
+            "date_verified": False,
+            "req_v2": {
+                "track": "KPSS_B_MERKEZI",
+                "confidence": "medium",
+                "pdf_verified": False,
+                "education_allowed": ["lisans"],
+                "score_by_edu": {"lisans": {"score_type": "P3", "min_score": None, "is_kpss_free": False}},
+                "dept_by_edu": {"lisans": []},
+                "certs_required": [],
+                "yds": {"required": False, "min_level": None, "min_score": None},
+                "age_rule": {"max_age": None, "min_age": None},
+                "is_nationwide": True,
+                "positions": [],
+            },
+        },
+        {
+            "id": 9205,
+            "institution": "Örnek Bakanlık (KPSS A)",
+            "title": "Müfettiş Yardımcısı Giriş Sınavı",
+            "position": "Müfettiş Yardımcısı",
+            "city": "Ankara",
+            "application_end_date": "2026-12-28",
+            "date_verified": True,
+            "req_v2": {
+                "track": "KPSS_A_KARIYER",
+                "confidence": "high",
+                "pdf_verified": True,
+                "education_allowed": ["lisans"],
+                "score_by_edu": {"lisans": {"score_type": "KPSS_A", "min_score": 80, "is_kpss_free": False}},
+                "dept_by_edu": {"lisans": ["4001"]},
+                "certs_required": [],
+                "yds": {"required": False, "min_level": None, "min_score": None},
+                "age_rule": {"max_age": 35, "min_age": None, "basis": "jan1"},
+                "is_nationwide": True,
+                "positions": [
+                    {
+                        "sira": 1,
+                        "unvan": "Müfettiş Yardımcısı",
+                        "adet": 5,
+                        "education_level": "lisans",
+                        "accepts_any_department": True,
+                        "osym_codes": ["4001"],
+                        "score_type": "KPSS_A",
+                        "kpss_score_types": ["P48"],
+                        "min_kpss": 80,
+                        "max_age": 35,
+                        "age_basis": "jan1",
+                    }
+                ],
+            },
+        },
+        {
+            "id": 9206,
+            "institution": "Örnek Kurum (Özel Sınav)",
+            "title": "Özel Yarışma Sınavı ile Personel Alımı",
+            "position": "Uzman",
+            "city": "Ankara",
+            "application_end_date": "2026-12-28",
+            "date_verified": True,
+            "req_v2": {
+                "track": "BILISIM_375",
+                "confidence": "high",
+                "pdf_verified": True,
+                "education_allowed": ["lisans"],
+                "score_by_edu": {"lisans": {"score_type": "OZEL", "min_score": None, "is_kpss_free": False}},
+                "dept_by_edu": {"lisans": ["4001"]},
+                "certs_required": [],
+                "yds": {"required": False, "min_level": None, "min_score": None},
+                "age_rule": {"max_age": None, "min_age": None},
+                "is_nationwide": True,
+                "positions": [
+                    {
+                        "sira": 1,
+                        "unvan": "Kıdemli Uzman",
+                        "adet": 2,
+                        "education_level": "lisans",
+                        "accepts_any_department": True,
+                        "osym_codes": ["4001"],
+                        "score_type": "OZEL",
+                        "min_kpss": None,
+                    }
+                ],
+            },
+        },
+    ]
+
+    cases = [
+        ("FullPass", {"education_level": "lisans", "graduation_status": "mezun", "dept_osym_codes": ["4001"], "kpss_scores": {"P3": 80.0}, "kpss_exam_date": "2026-09-06", "gender": "erkek", "birth_year": 1998, "birth_date": "1998-06-15", "height_cm": 175, "weight_kg": 75, "experience_years": 4, "military_status": "yapildi", "residence_city": "Ankara", "preferred_cities": ["Türkiye Geneli"]}),
+        ("KpssA_Explicit", {"education_level": "lisans", "graduation_status": "mezun", "dept_osym_codes": ["4001"], "kpss_scores": {"P3": 75.0}, "kpss_a_score": 84.0, "kpss_exam_date": "2026-09-06", "gender": "erkek", "birth_year": 1998, "birth_date": "1998-06-15", "height_cm": 175, "weight_kg": 75, "experience_years": 4, "military_status": "yapildi", "residence_city": "Ankara", "preferred_cities": ["Türkiye Geneli"]}),
+        ("ShortMale", {"education_level": "lisans", "graduation_status": "mezun", "dept_osym_codes": ["4001"], "kpss_scores": {"P3": 80.0}, "kpss_exam_date": "2026-09-06", "gender": "erkek", "birth_year": 1998, "height_cm": 162, "weight_kg": 62, "experience_years": 0, "military_status": "yapildi", "residence_city": "Ankara", "preferred_cities": ["Türkiye Geneli"]}),
+        ("OverWeight", {"education_level": "lisans", "graduation_status": "mezun", "dept_osym_codes": ["4001"], "kpss_scores": {"P3": 80.0}, "kpss_exam_date": "2026-09-06", "gender": "erkek", "birth_year": 1998, "height_cm": 175, "weight_kg": 92, "experience_years": 0, "military_status": "yapildi", "residence_city": "Ankara", "preferred_cities": ["Türkiye Geneli"]}),
+        ("OmitHW_Partial", {"education_level": "lisans", "graduation_status": "mezun", "dept_osym_codes": ["4001"], "kpss_scores": {"P3": 80.0}, "kpss_exam_date": "2026-09-06", "gender": "erkek", "birth_year": 1998, "experience_years": 0, "military_status": "yapildi", "preferred_cities": ["Türkiye Geneli"]}),
+        ("OldKpss2025", {"education_level": "lisans", "graduation_status": "mezun", "dept_osym_codes": ["4001"], "kpss_scores": {"P3": 80.0}, "kpss_exam_date": "2025-09-07", "gender": "erkek", "birth_year": 1998, "height_cm": 175, "weight_kg": 75, "experience_years": 0, "military_status": "yapildi", "residence_city": "Ankara", "preferred_cities": ["Türkiye Geneli"]}),
+        ("TecilliMale_Exp0", {"education_level": "lisans", "graduation_status": "mezun", "dept_osym_codes": ["4001"], "kpss_scores": {"P3": 80.0}, "kpss_exam_date": "2026-09-06", "gender": "erkek", "birth_year": 1998, "height_cm": 175, "weight_kg": 75, "experience_years": 0, "military_status": "tecilli", "residence_city": "Ankara", "preferred_cities": ["Türkiye Geneli"]}),
+        ("DiffResidence", {"education_level": "lisans", "graduation_status": "mezun", "dept_osym_codes": ["4001"], "kpss_scores": {"P3": 80.0}, "kpss_exam_date": "2026-09-06", "gender": "erkek", "birth_year": 1998, "height_cm": 175, "weight_kg": 75, "experience_years": 0, "military_status": "yapildi", "residence_city": "İzmir", "preferred_cities": ["Türkiye Geneli"]}),
+        ("AgeCutoffExact", {"education_level": "lisans", "graduation_status": "mezun", "dept_osym_codes": ["4001"], "kpss_scores": {"P3": 80.0}, "kpss_exam_date": "2026-09-06", "gender": "erkek", "birth_year": 1996, "birth_date": "1996-02-01", "height_cm": 175, "weight_kg": 75, "experience_years": 0, "military_status": "yapildi", "residence_city": "Ankara", "preferred_cities": ["Türkiye Geneli"]}),
+        ("BirthCutoff1991", {"education_level": "lisans", "graduation_status": "mezun", "dept_osym_codes": ["4001"], "kpss_scores": {"P3": 80.0}, "kpss_exam_date": "2026-09-06", "gender": "erkek", "birth_year": 1991, "birth_date": "1991-12-31", "height_cm": 175, "weight_kg": 75, "experience_years": 4, "military_status": "yapildi", "residence_city": "Ankara", "preferred_cities": ["Türkiye Geneli"]}),
+    ]
+
+    def _pack(res: Dict[str, Any]) -> Dict[str, Any]:
+        by_id: Dict[str, Any] = {}
+        for bk in ("active_matches", "verify_guide_jobs", "near_miss_jobs", "eliminated_jobs"):
+            for r in res[bk]:
+                by_id[str(r["id"])] = {
+                    "bucket": r["bucket"],
+                    "verification_level": r.get("verification_level"),
+                    "manual_verify_items": r.get("manual_verify_items") or [],
+                    "blocker_category": r.get("blocker_category"),
+                    "primary_blocker": r.get("primary_blocker"),
+                    "rows": [(p.get("sira"), p.get("row_status"), p.get("reason") or "") for p in (r.get("all_positions") or [])],
+                }
+        return by_id
+
+    py_out = {cname: _pack(evaluate_profile_matches(prof, synth_jobs, [], OSYM_CODES, ref_date=REF_DATE)) for cname, prof in cases}
+
+    js_driver = r"""
+const fs = require("fs");
+const engine = require("./website/assets/js/career_engine.js");
+const inp = JSON.parse(fs.readFileSync(0, "utf8"));
+const out = {};
+for (const [cname, prof] of inp.cases) {
+  const res = engine.evaluateAll(prof, inp.jobs, [], inp.osym_codes, { refDate: inp.ref_date });
+  const byId = {};
+  for (const bk of ["active_matches", "verify_guide_jobs", "near_miss_jobs", "eliminated_jobs"]) {
+    for (const r of res[bk]) {
+      byId[String(r.id)] = {
+        bucket: r.bucket,
+        verification_level: r.verification_level === undefined ? null : r.verification_level,
+        manual_verify_items: r.manual_verify_items || [],
+        blocker_category: r.blocker_category || null,
+        primary_blocker: r.primary_blocker || null,
+        rows: (r.all_positions || []).map(p => [p.sira, p.row_status, p.reason || ""])
+      };
+    }
+  }
+  out[cname] = byId;
+}
+process.stdout.write(JSON.stringify(out));
+"""
+    proc = subprocess.run(
+        ["node", "-e", js_driver],
+        input=json.dumps({"cases": cases, "jobs": synth_jobs, "osym_codes": OSYM_CODES, "ref_date": str(REF_DATE)}, ensure_ascii=False),
+        text=True, encoding="utf-8", capture_output=True, check=True, cwd=str(ROOT_DIR),
+    )
+    js_out = json.loads(proc.stdout)
+
+    for cname, _ in cases:
+        for jid in ("9201", "9202", "9203", "9204", "9205", "9206"):
+            py_j = py_out[cname][jid]
+            js_j = js_out[cname][jid]
+            # Convert tuples to lists for JSON comparison
+            py_norm = {**py_j, "rows": [list(x) for x in py_j["rows"]]}
+            assert py_norm == js_j, f"v4.2 parity mismatch [{cname} #{jid}]: PY={py_norm} vs JS={js_j}"
+
+    def _rstat(cname: str, jid: str):
+        return [(x[0], x[1]) for x in py_out[cname][jid]["rows"]]
+
+    # Domain assertions
+    assert py_out["FullPass"]["9201"]["bucket"] == "ELIGIBLE" and py_out["FullPass"]["9201"]["verification_level"] == "PDF_FULL"
+    assert py_out["FullPass"]["9202"]["bucket"] == "ELIGIBLE" and _rstat("FullPass", "9202") == [(1, "eligible"), (2, "eligible")]
+    assert py_out["FullPass"]["9203"]["verification_level"] == "PDF_PARTIAL" and any("tarih" in x.lower() for x in py_out["FullPass"]["9203"]["manual_verify_items"])
+    assert py_out["FullPass"]["9204"]["bucket"] == "VERIFY_GUIDE" and py_out["FullPass"]["9204"]["verification_level"] == "GUIDE_REQUIRED"
+    assert py_out["FullPass"]["9205"]["verification_level"] == "PDF_PARTIAL" and any("P48" in x and "P3" in x for x in py_out["FullPass"]["9205"]["manual_verify_items"])
+    assert py_out["KpssA_Explicit"]["9205"]["verification_level"] == "PDF_PARTIAL" and any("P48" in x and "ÖSYM" in x for x in py_out["KpssA_Explicit"]["9205"]["manual_verify_items"])
+    assert py_out["FullPass"]["9206"]["verification_level"] == "PDF_PARTIAL" and any("özel" in x.lower() for x in py_out["FullPass"]["9206"]["manual_verify_items"])
+
+    assert py_out["ShortMale"]["9201"]["bucket"] == "ELIMINATED" and py_out["ShortMale"]["9201"]["blocker_category"] == "height_weight"
+    assert py_out["ShortMale"]["9201"]["manual_verify_items"] == []
+    assert py_out["OverWeight"]["9201"]["bucket"] == "ELIMINATED" and py_out["OverWeight"]["9201"]["blocker_category"] == "height_weight"
+    assert py_out["OmitHW_Partial"]["9201"]["bucket"] == "ELIGIBLE" and py_out["OmitHW_Partial"]["9201"]["verification_level"] == "PDF_PARTIAL"
+    assert _rstat("OmitHW_Partial", "9202") == [(1, "eliminated"), (2, "eligible")]
+    assert py_out["OmitHW_Partial"]["9202"]["verification_level"] == "PDF_PARTIAL"
+
+    assert py_out["OldKpss2025"]["9201"]["bucket"] == "ELIMINATED" and py_out["OldKpss2025"]["9201"]["blocker_category"] == "kpss_year"
+    assert py_out["TecilliMale_Exp0"]["9202"]["bucket"] == "ELIMINATED"
+    assert _rstat("TecilliMale_Exp0", "9202") == [(1, "eliminated"), (2, "eliminated")]
+    assert "askerlik" in py_out["TecilliMale_Exp0"]["9202"]["rows"][1][2].lower()
+    assert py_out["DiffResidence"]["9202"]["bucket"] == "ELIMINATED"
+    assert _rstat("DiffResidence", "9202") == [(1, "eliminated"), (2, "eliminated")]
+    assert py_out["DiffResidence"]["9202"]["blocker_category"] == "experience"
+    assert "ikamet" in py_out["DiffResidence"]["9202"]["rows"][1][2].lower()
+
+    # 1996-02-01 on exam_date=2027-02-15 -> exact age 31 (> 30) -> ELIMINATED
+    assert py_out["AgeCutoffExact"]["9201"]["bucket"] == "ELIMINATED" and py_out["AgeCutoffExact"]["9201"]["blocker_category"] == "age"
+    # 1991-12-31 on min_birth_date=1992-01-01 -> s2 eliminated, s1 (exp=4>=3) eligible!
+    assert py_out["BirthCutoff1991"]["9202"]["bucket"] == "ELIGIBLE"
+    assert _rstat("BirthCutoff1991", "9202") == [(1, "eligible"), (2, "eliminated")]
+
+    print("✅ v4.2 Kişisel Şartlar + 3 Kademeli Doğrulama Parite Süiti (%100 Python <-> Node.js bit-exact) BAŞARILI!")
+
+
 if __name__ == "__main__":
     test_unit_domain_rules()
     test_full_parity_and_invariants()
     test_v4_zero_hallucination_and_coaching_parity()
     test_p0_p1_rules_parity()
+    test_v42_personal_conditions_and_pdf_verification_parity()

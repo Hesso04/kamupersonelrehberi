@@ -315,6 +315,11 @@
       cert_osym_codes: [],
       has_6225_transcript_exemption: false,
       birth_year: 1998,
+      birth_date: "",
+      height_cm: null,
+      weight_kg: null,
+      experience_years: null,
+      residence_city: "",
       gender: "belirtilmedi",
       military_status: "muaf",
       employment_4b_status: "",
@@ -1927,6 +1932,21 @@
     p.has_6225_transcript_exemption = Boolean(raw.has_6225_transcript_exemption);
     const by = parseInt(raw.birth_year, 10);
     p.birth_year = (Number.isFinite(by) && by >= 1955 && by <= 2012) ? by : base.birth_year;
+    if (typeof raw.birth_date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(raw.birth_date.trim())) {
+      p.birth_date = raw.birth_date.trim();
+    }
+    const parseOptRange = (v, minV, maxV, isInt) => {
+      if (v === null || v === undefined || v === "") return null;
+      const n = parseFloat(String(v).replace(",", "."));
+      if (!Number.isFinite(n) || n < minV || n > maxV) return null;
+      return isInt ? Math.round(n) : Math.round(n * 100) / 100;
+    };
+    p.height_cm = parseOptRange(raw.height_cm, 130, 230, true);
+    p.weight_kg = parseOptRange(raw.weight_kg, 35, 200, false);
+    p.experience_years = parseOptRange(raw.experience_years, 0, 45, false);
+    if (typeof raw.residence_city === "string") {
+      p.residence_city = raw.residence_city.trim().slice(0, 40);
+    }
     if (["belirtilmedi", "erkek", "kadin"].includes(raw.gender)) p.gender = raw.gender;
     if (["muaf", "yapildi", "tecilli"].includes(raw.military_status)) p.military_status = raw.military_status;
     if (["", "active", "resigned_lt_1y", "resigned_gt_1y"].includes(raw.employment_4b_status)) {
@@ -1972,6 +1992,11 @@
       ct: String(prof.certificates_text || "").slice(0, 100),
       tx: prof.has_6225_transcript_exemption ? 1 : 0,
       by: prof.birth_year || null,
+      bd: prof.birth_date || "",
+      hc: prof.height_cm ?? null,
+      wk: prof.weight_kg ?? null,
+      ex: prof.experience_years ?? null,
+      rc: String(prof.residence_city || "").slice(0, 40),
       gn: prof.gender || "belirtilmedi",
       ms: prof.military_status || "muaf",
       b4: prof.employment_4b_status || "",
@@ -2009,6 +2034,11 @@
         certificates_text: c.ct,
         has_6225_transcript_exemption: Boolean(c.tx),
         birth_year: c.by,
+        birth_date: c.bd,
+        height_cm: c.hc,
+        weight_kg: c.wk,
+        experience_years: c.ex,
+        residence_city: c.rc,
         gender: c.gn,
         military_status: c.ms,
         employment_4b_status: c.b4,
@@ -3202,6 +3232,9 @@
     if (!m) return CHECKLIST_ITEMS.slice();
     const conds = Array.isArray(m.special_conditions) ? m.special_conditions : [];
     const checks = Array.isArray(m.checks) ? m.checks : [];
+    const posPool = (Array.isArray(m.matched_positions) && m.matched_positions.length)
+      ? m.matched_positions
+      : (Array.isArray(m.all_positions) ? m.all_positions : []);
 
     if (m.is_4b || m.employment_regime === "4B_SOZLESMELI") {
       items.push({ key: "status_4b", label: "657/4-B 1 yıl fesih kuralı & 3+1 kadro şartları teyidi" });
@@ -3216,14 +3249,21 @@
     if (needsYds) {
       items.push({ key: "yds_doc", label: "Geçerli YDS / YÖKDİL sonuç belgesi (son 5 yıl)" });
     }
-    if (m.application_channel === "iskur" || conds.includes("ikamet")) {
+    if (m.application_channel === "iskur" || conds.includes("ikamet") || posPool.some((r) => Boolean(r && r.residence_city))) {
       items.push({ key: "adnks_ikamet", label: "e-Devlet ADNKS İkametgah (Adres Kayıt) il/ilçe uyumu" });
     }
-    if (conds.includes("boy_kilo")) {
+    if (conds.includes("boy_kilo") || posPool.some((r) => r && (r.height_min_male_cm != null || r.height_min_female_cm != null))) {
       items.push({ key: "boy_kilo", label: "Boy / kilo (VKİ) ve sağlık kurulu ön şart kontrolü" });
     }
-    if (conds.includes("tecrube")) {
+    if (conds.includes("tecrube") || posPool.some((r) => r && r.min_experience_years != null)) {
       items.push({ key: "tecrube_sgk", label: "SGK Hizmet Dökümü & mesleki tecrübe belgesi (ıslak/e-imzalı)" });
+    }
+    const kyRow = posPool.find((r) => r && Array.isArray(r.kpss_years) && r.kpss_years.length);
+    if (kyRow) {
+      items.push({ key: "kpss_year_doc", label: `KPSS sınav yılı uyumu (${kyRow.kpss_years.join("/")} yılı KPSS sonuç belgesi)` });
+    }
+    if (posPool.some((r) => r && (r.min_birth_date || r.max_birth_date))) {
+      items.push({ key: "birth_date_check", label: "T.C. Kimlik doğum tarihi (gün/ay/yıl) yaş sınırı teyidi" });
     }
     if (conds.includes("mulakat") || m.has_interview) {
       items.push({ key: "mulakat_prep", label: "Sözlü / uygulamalı sınav (mülakat) hazırlık ve kurum duyuru takibi" });
@@ -3480,25 +3520,48 @@
       const codeChips = (Array.isArray(row.osym_codes) ? row.osym_codes : []).slice(0, 4).map((c) => renderOsymCodeChip(c)).join(" ");
 
       const reqParts = [];
-      if (row.score_type) {
+      const rowKst = Array.isArray(row.kpss_score_types) ? row.kpss_score_types.filter(Boolean) : [];
+      if (rowKst.length && (row.score_type === "KPSS_A" || rowKst.length > 1 || (row.score_type && rowKst[0] !== row.score_type))) {
+        const kLbl = row.score_type === "KPSS_A" ? `KPSS A (${rowKst.slice(0, 6).join("/")})` : rowKst.slice(0, 6).join("/");
+        reqParts.push(`${kLbl}${row.min_kpss != null ? " ≥ " + row.min_kpss : ""}`);
+      } else if (row.score_type) {
         reqParts.push(`${row.score_type}${row.min_kpss != null ? " ≥ " + row.min_kpss : ""}`);
       } else if (row.min_kpss != null) {
         reqParts.push(`KPSS ≥ ${row.min_kpss}`);
       }
       if (row.yds_min_score != null) reqParts.push(`YDS ≥ ${row.yds_min_score}`);
       if (row.max_age != null) reqParts.push(`Yaş ≤ ${row.max_age}`);
+      if (row.min_birth_date) reqParts.push(`Doğum ≥ ${row.min_birth_date}`);
+      if (row.max_birth_date) reqParts.push(`Doğum ≤ ${row.max_birth_date}`);
+      if (row.height_min_male_cm != null || row.height_min_female_cm != null) {
+        const hw = [];
+        if (row.height_min_male_cm != null) hw.push(`E≥${row.height_min_male_cm}`);
+        if (row.height_min_female_cm != null) hw.push(`K≥${row.height_min_female_cm}`);
+        const tol = row.weight_tolerance_kg != null ? ` ±${row.weight_tolerance_kg}kg` : "";
+        reqParts.push(`Boy: ${hw.join("/")}${tol}`);
+      }
+      if (row.min_experience_years != null) reqParts.push(`Tecrübe ≥ ${row.min_experience_years} yıl`);
+      if (Array.isArray(row.kpss_years) && row.kpss_years.length) reqParts.push(`KPSS Yıl: ${row.kpss_years.join("/")}`);
+      if (row.requires_military_completed) reqParts.push("Askerlik: Terhis/Muaf");
+      if (row.residence_city) reqParts.push(`İkamet: ${row.residence_city}`);
       if (row.gender === "erkek" || row.gender === "kadin") reqParts.push(row.gender === "erkek" ? "Erkek" : "Kadın");
       if (Array.isArray(row.cert_codes) && row.cert_codes.length) reqParts.push(`Belge: ${row.cert_codes.join(", ")}`);
       else if (Array.isArray(row.cert_notes) && row.cert_notes.length) reqParts.push(row.cert_notes[0]);
       if (!reqParts.length) reqParts.push("Genel şartlar");
+      const matchedCodeHtml = (st === "eligible" && Array.isArray(row.matched_codes) && row.matched_codes.length)
+        ? `<div style="margin-top:4px;"><span class="ms-pill ms-pass">✓ Eşleşen Kod: ${escHtml(row.matched_codes.join(", "))}</span></div>`
+        : "";
+      const warnHtml = (st !== "eliminated" && Array.isArray(row.row_warnings) && row.row_warnings.length)
+        ? `<div class="pdf-pos-warn">◐ ${escHtml(row.row_warnings.slice(0, 2).join(" • "))}</div>`
+        : "";
 
       return (
         `<tr class="${rowCls}">` +
           `<td><strong>${escHtml(row.sira ?? "-")}</strong></td>` +
           `<td><div class="pdf-pos-unvan">${escHtml(row.unvan || "Kadro")}</div>${row.adet ? `<span class="pdf-pos-adet">${escHtml(row.adet)} kişi</span>` : ""}</td>` +
-          `<td><div><strong>${escHtml(eduLbl)}</strong></div><div style="font-size:11.5px;color:var(--text-secondary);">${escHtml(deptStr)}</div>${codeChips ? `<div class="osym-chip-list" style="margin-top:4px;">${codeChips}</div>` : ""}</td>` +
+          `<td><div><strong>${escHtml(eduLbl)}</strong></div><div style="font-size:11.5px;color:var(--text-secondary);">${escHtml(deptStr)}</div>${codeChips ? `<div class="osym-chip-list" style="margin-top:4px;">${codeChips}</div>` : ""}${matchedCodeHtml}</td>` +
           `<td>${escHtml(reqParts.join(" • "))}</td>` +
-          `<td>${statusBadge}${row.reason ? `<div class="pdf-pos-reason">${escHtml(row.reason)}</div>` : ""}</td>` +
+          `<td>${statusBadge}${row.reason ? `<div class="pdf-pos-reason">${escHtml(row.reason)}</div>` : ""}${warnHtml}</td>` +
         `</tr>`
       );
     }).join("");
@@ -3715,8 +3778,21 @@
     const scoreLabel = mode === "nearmiss"
       ? `Kıl Payı • Potansiyel %${m.potential_score ?? m.score}`
       : `${m.band} • %${m.score}`;
-    const pdfSealHtml = m.pdf_verified === true
-      ? `<span class="ms-pill ms-pdf-verified" title="Kadro ve nitelik tablosu resmî PDF kılavuzdan doğrulandı">✓ PDF Kılavuz Doğrulandı</span>`
+    const vLevel = m.verification_level || (m.pdf_verified === true ? "PDF_PARTIAL" : "GUIDE_REQUIRED");
+    const pdfSealHtml = vLevel === "PDF_FULL"
+      ? `<span class="ms-pill ms-pdf-verified" title="Resmî PDF kadro tablosu ve profilinizdeki tüm kişisel şartlar doğrulandı">✓ Tam PDF &amp; Kişisel Şart Doğrulandı</span>`
+      : (vLevel === "PDF_PARTIAL"
+        ? `<span class="ms-pill ms-pdf-partial" title="Resmî PDF doğrulandı; bazı kişisel şartlar için profil veya kılavuz kontrolü önerilir">◐ PDF Doğrulandı • Kişisel Kontrol</span>`
+        : `<span class="ms-pill ms-pdf-guide" title="Kadro tablosu veya tarih bilgisi kılavuzdan manuel teyit edilmelidir">⚠ Kılavuz Kontrolü Gerekli</span>`);
+
+    const manualItems = (mode !== "eliminated" && Array.isArray(m.manual_verify_items)) ? m.manual_verify_items : [];
+    const manualVerifyHtml = manualItems.length
+      ? `<div class="manual-verify-strip">` +
+          `<div><strong>🔎 Manuel / Profil Kontrolü Önerilen Maddeler:</strong>` +
+            `<ul class="manual-verify-list">${manualItems.slice(0, 3).map((it) => `<li>${escHtml(it)}</li>`).join("")}</ul>` +
+          `</div>` +
+          `<button type="button" class="btn-robot-secondary btn-xs" onclick="openProfileModal()">Profili Tamamla</button>` +
+        `</div>`
       : "";
 
     // v2.5 Yüksek Sinyalli Rozet Seçici (En fazla 3 anlamlı rozet — tekrarlayan 5 yeşil rozet yok!)
@@ -3793,9 +3869,12 @@
           `<span>📍 ${escHtml(m.city || "Türkiye Geneli")}</span>` +
           `<span>👥 ${escHtml(m.quota_display || (m.total_positions ? m.total_positions + " Kişi" : "Resmi Kılavuzda"))}</span>` +
           `<span>🗓 ${escHtml(dateTxt)}</span>` +
+          (m.application_method ? `<span>🖥️ ${escHtml(m.application_method)}</span>` : "") +
+          (m.exam_date_str ? `<span>📝 Sınav: ${escHtml(m.exam_date_str)}</span>` : "") +
         `</div>` +
         (stripChecks ? `<div class="breakdown-strip">${stripChecks}</div>` : "") +
         (missingHtml ? `<div class="breakdown-strip">${missingHtml}</div>` : "") +
+        manualVerifyHtml +
         coachingHtml +
         pdfPositionsHtml +
         `<details class="match-accordion">` +
@@ -3809,7 +3888,9 @@
             `<button type="button" class="btn-robot-secondary btn-sm ${inShortlist ? "btn-shortlist-active" : ""}" onclick="toggleShortlistJob('${escHtml(jid)}')">${inShortlist ? "★ Sepette" : "☆ Sepet"}</button>` +
             `<button type="button" class="btn-robot-secondary btn-sm" onclick="openChecklistModal('${escHtml(jid)}')">📋 Evrak (${chkDone}/${dynChecklist.length})</button>` +
             (hasCalDate ? `<button type="button" class="btn-robot-secondary btn-sm" onclick="openCalendarPopover('${escHtml(jid)}')" title="Google Takvim veya .ics indir">📅 Takvim</button>` : "") +
-            (pdfDirectUrl ? `<a href="${escHtml(pdfDirectUrl)}" target="_blank" rel="noopener noreferrer" class="btn-robot-secondary btn-sm">📄 PDF</a>` : "") +
+            (pdfDirectUrl
+              ? `<a href="${escHtml(pdfDirectUrl)}" target="_blank" rel="noopener noreferrer" class="btn-robot-secondary btn-sm">📄 Resmî PDF</a>`
+              : (rawUrl ? `<a href="${escHtml(rawUrl)}" target="_blank" rel="noopener noreferrer" class="btn-robot-secondary btn-sm">📄 Kılavuz / Kaynak ↗</a>` : "")) +
           `</div>` +
           `<div class="match-actions-right">` +
             (portalDetailUrl ? `<a href="${escHtml(portalDetailUrl)}" target="_blank" rel="noopener noreferrer" class="btn-robot-primary btn-sm">İlan ↗</a>` : "") +
@@ -5394,6 +5475,11 @@
     setC("prof-6225-transcript", p.has_6225_transcript_exemption);
     setV("prof-certs-text", p.certificates_text || "");
     setV("prof-birth", p.birth_year ?? "");
+    setV("prof-birth-date", p.birth_date || "");
+    setV("prof-height", p.height_cm ?? "");
+    setV("prof-weight", p.weight_kg ?? "");
+    setV("prof-experience", p.experience_years ?? "");
+    setV("prof-residence-city", p.residence_city || "");
     setV("prof-gender", p.gender || "belirtilmedi");
     setV("prof-military", p.military_status || "muaf");
     setV("prof-4b-status", p.employment_4b_status || "");
@@ -5502,6 +5588,12 @@
       const n = parseFloat(v);
       return Number.isFinite(n) ? n : null;
     };
+    const parseOptNonNegNum = (id) => {
+      const v = String(g(id)?.value ?? "").replace(",", ".").trim();
+      if (!v) return null;
+      const n = parseFloat(v);
+      return (Number.isFinite(n) && n >= 0) ? n : null;
+    };
 
     const p = STATE.profile;
     p.full_name = (g("prof-fullname")?.value || "").trim();
@@ -5524,8 +5616,17 @@
     p.ekpss_exam_date = g("prof-ekpss-date")?.value || "";
     p.has_6225_transcript_exemption = Boolean(g("prof-6225-transcript")?.checked);
     p.certificates_text = (g("prof-certs-text")?.value || "").trim();
+    const rawBirthDate = String(g("prof-birth-date")?.value || "").trim();
+    p.birth_date = /^\d{4}-\d{2}-\d{2}$/.test(rawBirthDate) ? rawBirthDate : "";
     const by = parseInt(g("prof-birth")?.value || "", 10);
-    p.birth_year = Number.isFinite(by) ? by : null;
+    p.birth_year = Number.isFinite(by) ? by : (p.birth_date ? parseInt(p.birth_date.slice(0, 4), 10) : null);
+    const hCm = parseOptNonNegNum("prof-height");
+    p.height_cm = (hCm !== null && hCm >= 130 && hCm <= 230) ? Math.round(hCm) : null;
+    const wKg = parseOptNonNegNum("prof-weight");
+    p.weight_kg = (wKg !== null && wKg >= 35 && wKg <= 200) ? wKg : null;
+    const expY = parseOptNonNegNum("prof-experience");
+    p.experience_years = (expY !== null && expY <= 45) ? expY : null;
+    p.residence_city = String(g("prof-residence-city")?.value || "").trim();
     p.gender = g("prof-gender")?.value || "belirtilmedi";
     p.military_status = g("prof-military")?.value || "muaf";
     p.employment_4b_status = g("prof-4b-status")?.value || "";

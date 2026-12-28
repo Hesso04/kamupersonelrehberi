@@ -105,6 +105,18 @@ def _safe_https_url(raw_url: Any) -> str:
     return ""
 
 
+def resolve_official_doc_url(pdf_url: Any, source_url: Any = "") -> str:
+    """Göreceli 'documents/...' yerel PDF yollarını tam kamupersonelrehberiniz.me HTTPS bağlantısına çevirir."""
+    if isinstance(pdf_url, str):
+        pu = pdf_url.strip()
+        if pu and ".." not in pu and re.match(r"^/?documents/[A-Za-z0-9._/-]+$", pu, re.I):
+            return f"https://kamupersonelrehberiniz.me/{pu.lstrip('/')}"
+    safe_pdf = _safe_https_url(pdf_url)
+    if safe_pdf:
+        return safe_pdf
+    return _safe_https_url(source_url)
+
+
 def build_site_job_url(job_id: Any, detail_url: Any = "", utm_medium: str = "digest") -> str:
     """Kullanıcıyı trafiği web sitemize çekecek en doğru ilan sayfasına yönlendirir."""
     jid = re.sub(r"^job-", "", str(job_id or "").strip())
@@ -438,6 +450,24 @@ def detect_member_alerts(
                 continue
             if is_already_sent(state, uid, jid, "new_pdf_match", today_iso):
                 continue
+            matched_rows_brief: List[Dict[str, str]] = []
+            for p_row in list(m.get("matched_positions") or [])[:2]:
+                r_unvan = str(p_row.get("unvan") or "Kadro")[:55]
+                r_st = str(p_row.get("score_type") or "").upper().strip()
+                r_kst = [str(x).upper().strip() for x in (p_row.get("kpss_score_types") or []) if str(x).strip()]
+                r_min = p_row.get("min_kpss")
+                if r_kst and (r_st == "KPSS_A" or len(r_kst) > 1 or (r_st and r_kst[0] != r_st)):
+                    st_disp = f"KPSS A ({'/'.join(r_kst[:4])})" if r_st == "KPSS_A" else "/".join(r_kst[:4])
+                elif r_st == "KPSS_SIZ":
+                    st_disp = "KPSS'siz"
+                elif r_st == "OZEL":
+                    st_disp = "Özel Sınav"
+                else:
+                    st_disp = r_st or "KPSS"
+                score_lbl = f"{st_disp} ≥ {r_min}" if (r_min is not None and r_st != "KPSS_SIZ") else st_disp
+                r_codes = list(p_row.get("matched_codes") or []) or list(p_row.get("osym_codes") or [])
+                codes_lbl = f"Kod: {','.join(str(c) for c in r_codes[:3])}" if r_codes else ("Genel" if p_row.get("accepts_any_department") else "")
+                matched_rows_brief.append({"unvan": r_unvan, "score_label": score_lbl, "codes_label": codes_lbl})
             new_pdf_alerts.append({
                 "alert_type": "new_pdf_match",
                 "job_id": jid,
@@ -446,9 +476,15 @@ def detect_member_alerts(
                 "city": str(m.get("city") or "Türkiye Geneli"),
                 "score": int(m.get("score") or 0),
                 "band": str(m.get("band") or ""),
+                "verification_level": str(m.get("verification_level") or ""),
+                "manual_verify_items": [str(x)[:140] for x in (m.get("manual_verify_items") or [])[:2]],
+                "matched_rows": matched_rows_brief,
                 "end_date_str": str(m.get("end_date_str") or m.get("application_end_date") or ""),
                 "days_left": days_to_end,
-                "source_url": _safe_https_url(m.get("pdf_url") or m.get("source_url") or (raw_job or {}).get("pdf_url") or (raw_job or {}).get("source_url")),
+                "source_url": resolve_official_doc_url(
+                    m.get("pdf_url") or (raw_job or {}).get("pdf_url"),
+                    m.get("source_url") or (raw_job or {}).get("source_url"),
+                ),
                 "detail_url": _full_detail_url(m, raw_job),
                 "site_url": build_site_job_url(jid, m.get("detail_url") or (raw_job or {}).get("detail_url") or "", utm_medium="digest"),
             })
@@ -477,7 +513,10 @@ def detect_member_alerts(
                 "score": int(m.get("score") or 0),
                 "end_date_str": str(m.get("end_date_str") or m.get("application_end_date") or ""),
                 "days_left": days_to_end,
-                "source_url": _safe_https_url(m.get("pdf_url") or m.get("source_url") or (raw_job or {}).get("pdf_url") or (raw_job or {}).get("source_url")),
+                "source_url": resolve_official_doc_url(
+                    m.get("pdf_url") or (raw_job or {}).get("pdf_url"),
+                    m.get("source_url") or (raw_job or {}).get("source_url"),
+                ),
                 "detail_url": _full_detail_url(m, raw_job),
                 "site_url": build_site_job_url(jid, m.get("detail_url") or (raw_job or {}).get("detail_url") or "", utm_medium="digest"),
                 "review_reason": "PDF metni okunamadı veya ek kılavuz içeriyor — profilinle uyumlu görünüyor, resmi ilanı incele",
@@ -645,11 +684,23 @@ def format_telegram_digest_html(
             raw_end = str(item.get("end_date_str") or "").strip()
             end_seg = f" | ⏳ Son: {html.escape(raw_end)}" if (raw_end and "kılavuz" not in raw_end.lower()) else " | 📅 Kılavuzda"
             s_url = item.get("site_url") or build_site_job_url(item["job_id"], item.get("detail_url") or "", utm_medium="digest")
-            link_txt = f' | <a href="{html.escape(s_url)}">İlanı Sitede İncele</a>'
+            pdf_sec = f' · <a href="{html.escape(item["source_url"])}">📄 Resmi PDF</a>' if item.get("source_url") else ""
+            link_txt = f' | <a href="{html.escape(s_url)}">İlanı Sitede İncele</a>{pdf_sec}'
+            v_lvl = str(item.get("verification_level") or "")
+            v_badge = "✓ Tam PDF" if v_lvl == "PDF_FULL" else ("◐ PDF • Kontrol" if v_lvl == "PDF_PARTIAL" else "")
+            v_seg = f" | {v_badge}" if v_badge else ""
             lines.append(f"• <b>{inst}</b> — {ttl}")
             lines.append(
-                f"  📍 {html.escape(item['city'])} | 🎯 Uyum: <b>%{item['score']}</b>{end_seg}{link_txt}"
+                f"  📍 {html.escape(item['city'])} | 🎯 Uyum: <b>%{item['score']}</b>{v_seg}{end_seg}{link_txt}"
             )
+            for mr in list(item.get("matched_rows") or [])[:2]:
+                mr_meta = mr.get("score_label") or ""
+                if mr.get("codes_label"):
+                    mr_meta = f"{mr_meta} • {mr['codes_label']}" if mr_meta else mr["codes_label"]
+                lines.append(f"  📋 {html.escape(str(mr.get('unvan') or 'Kadro'))} <i>({html.escape(mr_meta)})</i>")
+            mv_list = list(item.get("manual_verify_items") or [])
+            if mv_list:
+                lines.append(f"  🔎 <i>Kontrol: {html.escape(str(mv_list[0])[:140])}</i>")
         if len(new_matches) > 6:
             lines.append(f"  <i>... ve {len(new_matches) - 6} yeni PDF-doğrulanmış ilan daha.</i>")
         lines.append("")

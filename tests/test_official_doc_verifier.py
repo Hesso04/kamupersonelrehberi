@@ -311,6 +311,195 @@ class TestOfficialDocVerifierLogic(unittest.TestCase):
         )
 
 
+class TestOfficialDocVerifierV42Conditions(unittest.TestCase):
+    def _load_pdf_text(self, filename: str) -> str:
+        pdf_path = DOCS_DIR / filename
+        self.assertTrue(pdf_path.exists(), f"Missing fixture PDF: {pdf_path}")
+        meta = odv.extract_pdf_text_and_meta(pdf_path.read_bytes())
+        return meta["text"]
+
+    def test_657_dmk_military_safety_guard(self) -> None:
+        safe_cases = [
+            "Erkek adaylar için askerlik durumu itibarıyla; askerlikle ilgisi bulunmamak, askerlik çağına gelmemiş bulunmak, veya askerlik hizmetini yapmış yahut ertelenmiş veya yedek sınıfa geçirilmiş olmak.",
+            "Erkek adaylar için askerliğini yapmış, muaf veya tecilli olmak.",
+            "Askerlik durumu bakımından ilişiği bulunmamak.",
+        ]
+        for txt in safe_cases:
+            pc = odv.extract_personal_conditions_from_text(txt)
+            self.assertFalse(pc["requires_military_completed"], f"False positive on: {txt}")
+
+        strict_txt = "Erkek adaylar için fiilen askerlik hizmetini yapmış veya muaf olmak şartı aranmaktadır."
+        pc_strict = odv.extract_personal_conditions_from_text(strict_txt)
+        self.assertTrue(pc_strict["requires_military_completed"])
+
+    def test_zabita_itfaiye_height_weight_and_mimar_scoping_guard(self) -> None:
+        txt_2220 = self._load_pdf_text("sbb_2220.pdf")
+        pc_2220 = odv.extract_personal_conditions_from_text(txt_2220)
+        self.assertEqual(pc_2220["height_min_male_cm"], 167)
+        self.assertEqual(pc_2220["height_min_female_cm"], 160)
+        self.assertEqual(pc_2220["weight_tolerance_kg"], 10)
+        self.assertEqual(pc_2220["max_age"], 30)
+        self.assertEqual(pc_2220["kpss_years"], [2026])
+
+        txt_2337 = self._load_pdf_text("sbb_2337.pdf")
+        rows_2337 = [
+            {"sira": 1, "unvan": "Mimar", "education_level": "lisans", "osym_codes": ["4503"], "cert_codes": ["6519"]},
+            {"sira": 2, "unvan": "Zabıta Memuru", "education_level": "lisans", "gender": "kadin", "osym_codes": ["4431"], "cert_codes": ["6519"]},
+            {"sira": 3, "unvan": "Zabıta Memuru", "education_level": "lisans", "gender": "erkek", "osym_codes": ["4431"], "cert_codes": ["6519"]},
+        ]
+        enriched, _ = odv.enrich_positions_with_pdf_conditions(rows_2337, doc_text=txt_2337)
+        self.assertIsNone(enriched[0].get("height_min_male_cm"))
+        self.assertIsNone(enriched[0].get("height_min_female_cm"))
+        self.assertIsNone(enriched[0].get("max_age"))
+        self.assertEqual(enriched[1].get("height_min_female_cm"), 160)
+        self.assertIsNone(enriched[1].get("height_min_male_cm"))
+        self.assertEqual(enriched[2].get("height_min_male_cm"), 167)
+        self.assertIsNone(enriched[2].get("height_min_female_cm"))
+
+    def test_dual_license_ogg_and_hygiene_cert_fixes(self) -> None:
+        # #2103 Mersin İtfaiye: dual ['6552','6551'] -> ['6551']
+        row_2103 = [{"sira": 1, "unvan": "İtfaiye Eri", "cert_codes": ["6552", "6551"], "special_notes": ["En az (C) sınıfı sürücü belgesine sahip olmak"]}]
+        en_2103, _ = odv.enrich_positions_with_pdf_conditions(row_2103, doc_text=self._load_pdf_text("sbb_2103.pdf"))
+        self.assertEqual(en_2103[0]["cert_codes"], ["6551"])
+
+        # #2180 Konya İtfaiye s1: dual ['6552','6551'] -> ['6551']
+        row_2180 = [{"sira": 1, "unvan": "İtfaiye Eri", "cert_codes": ["6552", "6551"], "special_notes": ["En az (C) sınıfı sürücü belgesi"]}]
+        en_2180, _ = odv.enrich_positions_with_pdf_conditions(row_2180, doc_text=self._load_pdf_text("sbb_2180.pdf"))
+        self.assertEqual(en_2180[0]["cert_codes"], ["6551"])
+
+        # #2280 Balıkesir Üni. (yerel PDF yok, önbellek/not metni): silahlı/silahsız ÖGG ['6218'] -> ['6217']
+        row_2280 = [{"sira": 1, "unvan": "Koruma ve Güvenlik Görevlisi", "cert_codes": ["6218"], "special_notes": ["Silahlı/silahsız özel güvenlik görevlisi kimlik kartı"]}]
+        en_2280, _ = odv.enrich_positions_with_pdf_conditions(row_2280, doc_text="Silahlı/silahsız özel güvenlik görevlisi kimlik kartına sahip olmak.")
+        self.assertEqual(en_2280[0]["cert_codes"], ["6217"])
+
+        # #2145 Tespihçi: bogus hygiene 6229 stripped
+        row_2145 = [{"sira": 2, "unvan": "Destek Personeli (Tespihçi)", "cert_codes": ["6229"], "special_notes": ["En az 3 yıl mesleki tecrübe"]}]
+        en_2145, _ = odv.enrich_positions_with_pdf_conditions(row_2145, doc_text=self._load_pdf_text("sbb_2145.pdf"))
+        self.assertNotIn("6229", en_2145[0]["cert_codes"])
+
+    def test_2148_multirow_scoping_guard(self) -> None:
+        txt_2148 = self._load_pdf_text("sbb_2148.pdf")
+        rows_2148 = [
+            {"sira": 1, "unvan": "Destek Personeli (Hastane Temizlik Hizmetleri)", "education_level": "ortaogretim", "osym_codes": ["2001"], "special_notes": ["01.01.1991 ve sonrası doğumlu olmak"]},
+            {"sira": 2, "unvan": "Destek Personeli (Temizlik Hizmetleri)", "education_level": "ortaogretim", "osym_codes": ["2001"], "special_notes": ["01.01.1991 ve sonrası doğumlu olmak"]},
+            {"sira": 4, "unvan": "Mühendis (Bilgisayar)", "education_level": "lisans", "osym_codes": ["4531"], "special_notes": []},
+            {"sira": 5, "unvan": "Koruma ve Güvenlik Görevlisi", "education_level": "onlisans", "osym_codes": ["3389"], "cert_codes": ["6217"], "special_notes": ["En az 175 cm boy", "Askerliğini yapmış veya muaf olmak"]},
+        ]
+        en, _ = odv.enrich_positions_with_pdf_conditions(rows_2148, doc_text=txt_2148)
+        self.assertEqual(en[0].get("min_birth_date"), "1991-01-01")
+        self.assertEqual(en[1].get("min_birth_date"), "1991-01-01")
+        # Mühendis (Bilgisayar) must stay clean (only kpss_years=[2026])
+        self.assertIsNone(en[2].get("min_birth_date"))
+        self.assertIsNone(en[2].get("height_min_male_cm"))
+        self.assertFalse(bool(en[2].get("requires_military_completed")))
+        self.assertEqual(en[2].get("kpss_years"), [2026])
+        # Koruma ve Güvenlik Görevlisi keeps strict rules
+        self.assertEqual(en[3].get("height_min_male_cm"), 175)
+        self.assertTrue(bool(en[3].get("requires_military_completed")))
+        self.assertEqual(en[3].get("cert_codes"), ["6217"])
+
+    def test_2152_birth_cutoff_and_2144_dual_experience(self) -> None:
+        pc_2152 = odv.extract_personal_conditions_from_text(self._load_pdf_text("sbb_2152.pdf"))
+        self.assertEqual(pc_2152["min_birth_date"], "1992-01-01")
+        self.assertEqual(pc_2152["max_age"], 35)
+        self.assertEqual(pc_2152["age_basis"], "jan1")
+
+        txt_2144 = self._load_pdf_text("sbb_2144.pdf")
+        pc_2144 = odv.extract_personal_conditions_from_text(txt_2144)
+        self.assertEqual(pc_2144["min_experience_years"], 3)
+        rows_2144 = [
+            {"sira": 1, "unvan": "Kıdemli Yazılım Geliştirme Uzmanı (Java)", "special_notes": ["En az 5 yıl mesleki tecrübe"]},
+            {"sira": 2, "unvan": "Frontend Yazılım Geliştirme Uzmanı", "special_notes": ["En az 3 yıl mesleki tecrübe"]},
+            {"sira": 3, "unvan": "Sistem Uzmanı", "special_notes": ["En az 3 yıl mesleki tecrübe"]},
+        ]
+        en_2144, _ = odv.enrich_positions_with_pdf_conditions(rows_2144, doc_text=txt_2144)
+        self.assertEqual(en_2144[0]["min_experience_years"], 5)
+        self.assertEqual(en_2144[1]["min_experience_years"], 3)
+        self.assertEqual(en_2144[2]["min_experience_years"], 3)
+
+    def test_2152_p48_autofix_and_2167_row_split(self) -> None:
+        # #2152: PDF exclusively uses KPSSP48 -> P3 auto-corrected to KPSS_A + ["P48"]
+        rows_2152 = [{"sira": 1, "unvan": "Stajyer Muhasebat Kontrolörü", "score_type": "P3", "min_kpss": 80, "departments": ["İktisat"]}]
+        en_2152, meta_2152 = odv.enrich_positions_with_pdf_conditions(rows_2152, doc_text=self._load_pdf_text("sbb_2152.pdf"))
+        self.assertEqual(en_2152[0]["score_type"], "KPSS_A")
+        self.assertEqual(en_2152[0]["kpss_score_types"], ["P48"])
+        self.assertEqual(meta_2152["kpss_score_types"], ["P48"])
+
+        # #2167: s1 İİBF -> P48, s2 Hukuk -> P4
+        rows_2167 = [
+            {"sira": 1, "unvan": "Müfettiş Yardımcısı", "score_type": "KPSS_A", "min_kpss": 80, "departments": ["İktisadi ve İdari Bilimler", "Siyasal Bilgiler", "İktisat"]},
+            {"sira": 2, "unvan": "Müfettiş Yardımcısı", "score_type": "KPSS_A", "min_kpss": 80, "departments": ["Hukuk"]},
+        ]
+        en_2167, meta_2167 = odv.enrich_positions_with_pdf_conditions(rows_2167, doc_text=self._load_pdf_text("sbb_2167.pdf"))
+        self.assertEqual(en_2167[0]["kpss_score_types"], ["P48"])
+        self.assertEqual(en_2167[1]["kpss_score_types"], ["P4"])
+        self.assertEqual(meta_2167["kpss_score_types"], ["P4", "P48"])
+
+    def test_resolve_official_doc_url_and_telegram_digest(self) -> None:
+        import html as html_mod
+        from typing import List
+
+        src_path = ROOT_DIR / "scripts" / "notify_career_matches.py"
+        tree = ast.parse(src_path.read_text(encoding="utf-8"), filename=str(src_path))
+        want_fns = {
+            "_safe_https_url",
+            "resolve_official_doc_url",
+            "build_site_job_url",
+            "_shortlist_badge_tr",
+            "format_telegram_digest_html",
+        }
+        nodes = [n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name in want_fns]
+        ns: Dict[str, Any] = {
+            "re": re,
+            "html": html_mod,
+            "date": date,
+            "Any": Any,
+            "Dict": Dict,
+            "List": List,
+            "MAX_TELEGRAM_CHARS": 3900,
+        }
+        exec(compile(ast.Module(body=nodes, type_ignores=[]), str(src_path), "exec"), ns)
+        resolve_official_doc_url = ns["resolve_official_doc_url"]
+        format_telegram_digest_html = ns["format_telegram_digest_html"]
+
+        self.assertEqual(
+            resolve_official_doc_url("documents/sbb_2220.pdf", "https://kamuilan.sbb.gov.tr/"),
+            "https://kamupersonelrehberiniz.me/documents/sbb_2220.pdf",
+        )
+        self.assertEqual(
+            resolve_official_doc_url("documents/../secret.pdf", "https://kamuilan.sbb.gov.tr/"),
+            "https://kamuilan.sbb.gov.tr/",
+        )
+        msg = format_telegram_digest_html(
+            full_name="Test Aday",
+            today_tsi=date(2026, 12, 27),
+            alerts={
+                "new_pdf_matches": [
+                    {
+                        "job_id": "2152",
+                        "institution": "Hazine ve Maliye Bakanlığı",
+                        "title": "Stajyer Muhasebat Kontrolörü",
+                        "city": "Ankara",
+                        "score": 82,
+                        "verification_level": "PDF_PARTIAL",
+                        "end_date_str": "08 Ocak 2027",
+                        "source_url": "https://kamupersonelrehberiniz.me/documents/sbb_2152.pdf",
+                        "matched_rows": [{"unvan": "Stajyer Muhasebat Kontrolörü", "score_label": "KPSS A (P48) ≥ 80", "codes_label": "Kod: 4421"}],
+                        "manual_verify_items": ["İlan KPSS A (P48) puan türü ister; kendi P48 puanınızı teyit edin."],
+                    }
+                ],
+                "review_needed_matches": [],
+                "deadline_urgent": [],
+                "applied_expired": [],
+            },
+        )
+        self.assertIn("KPSS A (P48) ≥ 80", msg)
+        self.assertIn("Kod: 4421", msg)
+        self.assertIn("https://kamupersonelrehberiniz.me/documents/sbb_2152.pdf", msg)
+        self.assertIn("PDF • Kontrol", msg)
+        self.assertIn("Resmi PDF", msg)
+
+
 if __name__ == "__main__":
     suite = unittest.defaultTestLoader.loadTestsFromModule(sys.modules[__name__])
     runner = unittest.TextTestRunner(verbosity=2)

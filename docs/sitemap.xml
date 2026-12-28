@@ -325,12 +325,6 @@
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://kamupersonelrehberiniz.me/ilan/mersin-buyuksehir-belediye-baskanligi-mersin-buyuksehir-belediye-baskanligi/</loc>
-    <lastmod>2027-02-15</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
     <loc>https://kamupersonelrehberiniz.me/ilan/mersin-buyuksehir-belediye-baskanligi-itfaiye-eri-2103/</loc>
     <lastmod>2027-02-15</lastmod>
     <changefreq>daily</changefreq>
@@ -541,8 +535,14 @@
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://kamupersonelrehberiniz.me/ilan/bozkoy-belediye-baskanligi-zabita-memuru-2203/</loc>
+    <loc>https://kamupersonelrehberiniz.me/ilan/bozkoy-belediye-bsk-nigde-ili-bozkoy-belediye-baskanligindan-zabita-memuru/</loc>
     <lastmod>2027-01-18</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://kamupersonelrehberiniz.me/ilan/basyayla-belediye-baskanligi-sozlesmeli-personel-2214/</loc>
+    <lastmod>2027-01-06</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.75</priority>
   </url>
@@ -673,12 +673,6 @@
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://kamupersonelrehberiniz.me/ilanlar/antalya/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
     <loc>https://kamupersonelrehberiniz.me/ilanlar/duzce/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>daily</changefreq>
@@ -686,12 +680,6 @@
   </url>
   <url>
     <loc>https://kamupersonelrehberiniz.me/ilanlar/gaziantep/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://kamupersonelrehberiniz.me/ilanlar/mersin/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>

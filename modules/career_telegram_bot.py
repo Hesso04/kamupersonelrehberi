@@ -68,6 +68,7 @@ from scripts.notify_career_matches import (
     is_pdf_verified_match,
     load_static_datasets,
     resolve_notification_channels,
+    resolve_official_doc_url,
 )
 
 TSI_TZ = timezone(timedelta(hours=3))
@@ -1350,13 +1351,22 @@ def format_job_detail_html(
     if match_obj:
         sc = int(match_obj.get("score") or 0)
         band = html.escape(str(match_obj.get("band") or ""))
+        v_lvl = str(match_obj.get("verification_level") or "")
         if bucket == "ELIGIBLE" and verified:
             lines.append(f"🎯 <b>Uyum Skoru:</b> {_score_bar(sc)} ({band})")
+            if v_lvl == "PDF_FULL":
+                lines.append("🛡️ <b>Doğrulama:</b> ✓ Tam PDF &amp; Kişisel Şart Doğrulandı")
+            elif v_lvl == "PDF_PARTIAL":
+                lines.append("🛡️ <b>Doğrulama:</b> ◐ PDF Doğrulandı • Kişisel Kontrol")
         elif not verified or bucket == "VERIFY_GUIDE":
             lines.append("🔍 <b>Durum:</b> PDF okunamadı / İncelenmesi Gereken İlan")
             lines.append("<i>Ön şartların profilinle uyuşuyor ancak PDF kadro tablosu otomatik çözülemedi. Başvuru öncesi sitemizdeki ilandan bölüm ve özel şartları incele.</i>")
         elif bucket == "NEAR_MISS":
             lines.append(f"⚡ <b>Durum:</b> Kıl Payı Fırsat ({_score_bar(sc)})")
+            if v_lvl == "PDF_FULL":
+                lines.append("🛡️ <b>Doğrulama:</b> ✓ Tam PDF &amp; Kişisel Şart Doğrulandı")
+            elif v_lvl == "PDF_PARTIAL":
+                lines.append("🛡️ <b>Doğrulama:</b> ◐ PDF Doğrulandı • Kişisel Kontrol")
         elif bucket == "ELIMINATED":
             lines.append("❌ <b>Durum:</b> Elenen İlan")
 
@@ -1368,8 +1378,22 @@ def format_job_detail_html(
                 unvan = html.escape(str(p.get("unvan") or "Kadro")[:70])
                 adet = p.get("adet") or "-"
                 min_k = p.get("min_kpss")
-                st = p.get("score_type") or ""
-                kpss_info = f" • {st} ≥ {min_k}" if min_k else " • KPSS'siz"
+                st = str(p.get("score_type") or "").upper().strip()
+                kst = [str(x).upper().strip() for x in (p.get("kpss_score_types") or []) if str(x).strip()]
+                if kst and (st == "KPSS_A" or len(kst) > 1 or (st and kst[0] != st)):
+                    st_lbl = f"KPSS A ({'/'.join(kst[:4])})" if st == "KPSS_A" else "/".join(kst[:4])
+                elif st == "KPSS_SIZ":
+                    st_lbl = "KPSS'siz"
+                elif st == "OZEL":
+                    st_lbl = "Özel Sınav"
+                else:
+                    st_lbl = st or "KPSS"
+                kpss_info = f" • {st_lbl} ≥ {min_k}" if (min_k is not None and st != "KPSS_SIZ") else f" • {st_lbl}"
+                r_codes = list(p.get("matched_codes") or []) or list(p.get("osym_codes") or [])
+                if r_codes:
+                    kpss_info += f" • Kod: {','.join(str(c) for c in r_codes[:3])}"
+                elif p.get("accepts_any_department"):
+                    kpss_info += " • Genel"
                 lines.append(f"  • <b>{unvan}</b> ({adet} adet{html.escape(kpss_info)})")
 
         reasons = list(match_obj.get("reasons") or [])
@@ -1378,6 +1402,13 @@ def format_job_detail_html(
             lines.append("💡 <b>Neden Uygun?</b>")
             for r in reasons[:3]:
                 lines.append(f"  • {html.escape(str(r)[:140])}")
+
+        mv_items = list(match_obj.get("manual_verify_items") or [])
+        if mv_items and bucket != "ELIMINATED":
+            lines.append("")
+            lines.append("🔎 <b>Profil/Kılavuz Kontrolü:</b>")
+            for mv in mv_items[:2]:
+                lines.append(f"  • {html.escape(str(mv)[:150])}")
 
         blockers = list(match_obj.get("blockers") or [])
         if blockers:
@@ -1393,7 +1424,10 @@ def format_job_detail_html(
 
     detail_path = str(src.get("detail_url") or raw.get("detail_url") or "").strip()
     site_url = build_site_job_url(job_id, detail_path, utm_medium="bot_card")
-    pdf_or_src = _safe_https_url(raw.get("pdf_url") or src.get("pdf_url") or raw.get("source_url") or src.get("source_url"))
+    pdf_or_src = resolve_official_doc_url(
+        raw.get("pdf_url") or src.get("pdf_url"),
+        raw.get("source_url") or src.get("source_url"),
+    )
 
     keyboard: List[List[Dict[str, str]]] = [
         [{"text": "🌐 İlanı Sitemizde İncele & Başvur →", "url": site_url}],
