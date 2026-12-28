@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-28T00:44:34.840678+00:00",
-  "generated_at_tr": "28.12.2026 03:44 TSİ",
+  "generated_at": "2026-12-28T17:20:17.522731+00:00",
+  "generated_at_tr": "28.12.2026 20:20 TSİ",
   "model": "local_analytics",
   "briefing": {
     "model": "local_analytics",
@@ -15,166 +15,162 @@
   "snapshot": {
     "total_events_analyzed": 1000,
     "event_counts": {
-      "PAGEVIEW": 622,
-      "JOB_VIEW": 239,
-      "APPLY_CLICK": 54,
-      "PDF_DOWNLOAD": 21,
-      "SEARCH": 64
+      "PAGEVIEW": 600,
+      "APPLY_CLICK": 88,
+      "JOB_VIEW": 246,
+      "PDF_DOWNLOAD": 35,
+      "SEARCH": 31
     },
     "last_24h_counts": {
-      "PAGEVIEW": 622,
-      "JOB_VIEW": 239,
-      "APPLY_CLICK": 54,
-      "PDF_DOWNLOAD": 21,
-      "SEARCH": 64
+      "PAGEVIEW": 600,
+      "APPLY_CLICK": 88,
+      "JOB_VIEW": 246,
+      "PDF_DOWNLOAD": 35,
+      "SEARCH": 31
     },
     "top_referrers": [
       [
         "Doğrudan (Direct)",
-        530
-      ],
-      [
-        "Instagram",
-        239
+        586
       ],
       [
         "Google Arama",
-        190
+        286
+      ],
+      [
+        "Instagram",
+        121
       ],
       [
         "Facebook",
-        29
-      ],
-      [
-        "linktr.ee",
-        12
+        7
       ]
     ],
     "device_breakdown": [
       [
-        "Instagram Uygulama İçi",
-        272
+        "Mobil (Android)",
+        378
       ],
       [
         "Mobil (iOS)",
-        263
-      ],
-      [
-        "Mobil (Android)",
-        250
+        291
       ],
       [
         "Masaüstü",
-        138
+        174
+      ],
+      [
+        "Instagram Uygulama İçi",
+        147
       ],
       [
         "Diğer",
-        77
+        10
       ]
     ],
     "top_jobs": [
       [
         "2026–2027 Memur Alımları ve Kamu İlanları — Kamu Personel Rehberi",
-        297
-      ],
-      [
-        "2027 Memur Maaş ve Zam Hesaplama Robotu | Kamu Personel Rehberi",
-        64
-      ],
-      [
-        "Tekirdağ Büyükşehir Belediye Başkanlığından",
-        45
+        343
       ],
       [
         "Bilecik İl Özel İdaresinden",
-        33
+        116
       ],
       [
-        "Tekirdağ Büyükşehir Belediye Başkanlığı — Mühendis İlanı | KPR",
-        26
+        "TEKİRDAĞ BÜYÜKŞEHİR BELEDİYE BAŞKANLIĞI - İLK DEFA ATANMAK ÜZERE MEMUR ALIM İLANI",
+        62
       ],
       [
-        "Yozgat İli Saraykent Belediye Başkanlığından",
-        23
+        "2027 Memur Maaş ve Zam Hesaplama Robotu | Kamu Personel Rehberi",
+        57
+      ],
+      [
+        "Bilecik İl Özel İdaresinden — Kamu Personel Rehberi",
+        56
+      ],
+      [
+        "BALIKESİR ÜNİVERSİTESİ REKTÖRLÜĞÜ - SÖZLEŞMELİ PERSONEL ALIM İLANI",
+        30
+      ],
+      [
+        "Tekirdağ Namık Kemal Üniversitesi Rektörlüğünden",
+        24
       ],
       [
         "İllere ve Kategorilere Göre Kamu İlanları — Kamu Personel Rehberi",
-        21
-      ],
-      [
-        "Rize İli Pazar Belediye Başkanlığından",
-        17
+        16
       ]
     ],
     "top_categories": [
       [
         "Ana Sayfa",
-        298
-      ],
-      [
-        "Belediye Başkanlıkları",
-        108
-      ],
-      [
-        "İlan Detay",
-        102
+        344
       ],
       [
         "Sözleşmeli Personel",
+        188
+      ],
+      [
+        "İlan Detay",
         98
       ],
       [
-        "İl & Kategori Dizini",
-        90
+        "Belediye Başkanlıkları",
+        82
       ],
       [
         "Maaş Hesaplama Aracı",
-        64
+        57
+      ],
+      [
+        "İl & Kategori Dizini",
+        51
       ]
     ],
     "top_searches": [
       [
-        "Tekirdağ",
-        5
+        "Bilecik",
+        6
       ],
       [
-        "Tekirda",
+        "Tekirdağ",
+        3
+      ],
+      [
+        "teki",
         2
+      ],
+      [
+        "Bil",
+        1
+      ],
+      [
+        "tekirsğa",
+        1
       ],
       [
         "Teki",
-        2
+        1
       ],
       [
-        "İzmir",
-        2
+        "İnşaat mühendisi",
+        1
       ],
       [
-        "Bursa",
-        2
-      ],
-      [
-        "Balıkesir",
-        2
-      ],
-      [
-        "Kırklareli",
-        2
-      ],
-      [
-        "Çanakkale",
+        "İnşaat",
         1
       ]
     ],
     "jobs_meta": {
-      "total_jobs": 186,
-      "total_archive_jobs": 231,
-      "total_quota": 10353,
-      "generated_at": "2026-12-28T00:43:27.117932+00:00"
+      "total_jobs": 194,
+      "total_archive_jobs": 239,
+      "total_quota": 10395,
+      "generated_at": "2026-12-28T17:19:31.164279+00:00"
     },
     "news_meta": {
-      "total_approved_news": 24,
-      "generated_at": "2026-12-28T00:44:27.268902+00:00"
+      "total_approved_news": 28,
+      "generated_at": "2026-12-28T17:20:12.311577+00:00"
     }
   }
 }

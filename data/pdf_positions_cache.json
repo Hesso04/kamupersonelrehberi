@@ -44553,10 +44553,12 @@
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
     "summary_tr": "Balıkesir Üniversitesi Rektörlüğü tarafından sözleşmeli personel alım ilanı yayımlandı. Belge metninde pozisyon, adet, eğitim, bölüm, puan türü, yaş, başvuru tarihi gibi herhangi bir kadro detayı yer almamaktadır.",
-    "positions": []
+    "positions": [],
+    "sync_checked_at": "2026-12-28T17:04:00.593748+00:00",
+    "sync_check_version": "4.2"
   },
   "2298": {
-    "version": "4.1",
+    "version": "4.2",
     "job_id": 2298,
     "text_sha256": "cd72a700f7fbc7ef3b2cac221c2d0a7d4a48461c861a50d49d9951f02072f78d",
     "source_type": "official_html",
@@ -44566,19 +44568,21 @@
     "fetch_note": "official_html:1786c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "is_cancellation_or_correction": false,
-    "date_verified": true,
-    "application_start_date": "2026-12-17",
-    "application_end_date": "2026-12-24",
+    "date_verified": false,
+    "application_start_date": "",
+    "application_end_date": "",
     "exam_date": null,
-    "application_date_quote": "Adaylar tercihlerini, 17-24 Aralık 2026 tarihleri arasında yapabilecektir. Tercih işlemleri 17 Aralık 2026 tarihinde saat 14.45’te başlayacak ve 24 Aralık 2026 tarihinde saat 23.59'da sona erecektir.",
-    "date_source": "llm_grounded",
-    "date_confidence": "medium",
-    "application_method": "https://ais.osym.gov.tr adresinden T.C. kimlik numaraları ve aday şifreleriyle b",
+    "application_date_quote": "",
+    "date_source": "none",
+    "date_confidence": "low",
+    "application_method": "",
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
     "summary_tr": "ÖSYM tarafından KPSS-2026/2 ile bazı kamu kurum ve kuruluşlarının kadro ve pozisyonlarına tercih alınması için duyuru yapılmıştır. Tercih işlemleri 17-24 Aralık 2026 tarihleri arasında https://ais.osym.gov.tr adresinden yapılacaktır.",
-    "positions": []
+    "positions": [],
+    "sync_checked_at": "2026-12-28T17:04:00.593748+00:00",
+    "sync_check_version": "4.2"
   },
   "2297": {
     "version": "4.2",
@@ -44603,7 +44607,9 @@
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
     "summary_tr": "Samsun Üniversitesi Rektörlüğü tarafından sözleşmeli personel alım ilanı (2026-2) yayımlanmıştır. Belge metninde pozisyon, adet, eğitim, bölüm, KPSS türü, yaş, sertifika ve başvuru tarihi gibi detaylar yer almamaktadır.",
-    "positions": []
+    "positions": [],
+    "sync_checked_at": "2026-12-28T17:04:00.593748+00:00",
+    "sync_check_version": "4.2"
   },
   "2296": {
     "version": "4.2",
@@ -44628,7 +44634,9 @@
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
     "summary_tr": "Ankara Hacı Bayram Veli Üniversitesi Rektörlüğü tarafından sözleşmeli personel (4/B) alım ilanı yayınlanmıştır. Detaylı kadro ve şartlar Kariyer Kapısı portalında yer almaktadır.",
-    "positions": []
+    "positions": [],
+    "sync_checked_at": "2026-12-28T17:04:00.593748+00:00",
+    "sync_check_version": "4.2"
   },
   "2295": {
     "version": "4.2",
@@ -44653,10 +44661,12 @@
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
     "summary_tr": "Çevre, Şehircilik ve İklim Değişikliği Bakanlığı'na bağlı Kariyer Kapısı üzerinden A Grubu Memur (Kariyer Meslek) kategorisinde Çevre ve Şehircilik Uzman Yardımcılığı alım ilanı yayınlanmıştır.",
-    "positions": []
+    "positions": [],
+    "sync_checked_at": "2026-12-28T17:04:00.593748+00:00",
+    "sync_check_version": "4.2"
   },
   "2294": {
-    "version": "4.1",
+    "version": "4.2",
     "job_id": 2294,
     "text_sha256": "ce55decfdff376f18baad9b3c13d54003cb2087e50f5789af0fd22a5ef6f0309",
     "source_type": "ilan_gov_tr_api",
@@ -44710,10 +44720,12 @@
           "Herhangi bir sosyal güvenlik kurumundan emeklilik veya yaşlılık aylığı almıyor olmak"
         ]
       }
-    ]
+    ],
+    "sync_checked_at": "2026-12-28T17:04:00.593748+00:00",
+    "sync_check_version": "4.2"
   },
   "2287": {
-    "version": "4.1",
+    "version": "4.2",
     "job_id": 2287,
     "text_sha256": "cadbc6384e78f8d407bcad7fdccfd3ea0057e4e91744b444a0e67bd85a7476ef",
     "source_type": "local_pdf",
@@ -44735,10 +44747,12 @@
     "is_academic_doc": true,
     "is_non_recruitment_doc": false,
     "summary_tr": "Iğdır Üniversitesi Rektörlüğü tarafından Öğretim Üyesi ve Öğretim Görevlisi alım ilanları yayınlanmıştır.",
-    "positions": []
+    "positions": [],
+    "sync_checked_at": "2026-12-28T17:04:00.593748+00:00",
+    "sync_check_version": "4.2"
   },
   "2293": {
-    "version": "4.1",
+    "version": "4.2",
     "job_id": 2293,
     "text_sha256": "df8913f356c273dcedeadf68d53d5d745ea46274da3bfd8e2ec565fb3ccd90b2",
     "source_type": "ilan_gov_tr_api",
@@ -44748,13 +44762,13 @@
     "fetch_note": "igt_api:7828c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "is_cancellation_or_correction": false,
-    "date_verified": true,
-    "application_start_date": "2026-12-24",
-    "application_end_date": "2027-01-07",
+    "date_verified": false,
+    "application_start_date": "",
+    "application_end_date": "",
     "exam_date": null,
-    "application_date_quote": "Başlangıç Tarihi: 24.12.2026 / Bitiş Tarihi: 07.01.2027",
-    "date_source": "llm_grounded",
-    "date_confidence": "medium",
+    "application_date_quote": "",
+    "date_source": "none",
+    "date_confidence": "low",
     "application_method": "e-Devlet / Online",
     "pdf_verified": true,
     "is_academic_doc": false,
@@ -44873,10 +44887,12 @@
           "Üniversite yönetiminin belirleyeceği yerlerde görevlendirilebilir"
         ]
       }
-    ]
+    ],
+    "sync_checked_at": "2026-12-28T17:04:00.593748+00:00",
+    "sync_check_version": "4.2"
   },
   "2291": {
-    "version": "4.1",
+    "version": "4.2",
     "job_id": 2291,
     "text_sha256": "9778090c18f3f7ad19e709dfafc8608d91eef03494d50fbc4ff3003d0dde9b71",
     "source_type": "ilan_gov_tr_api",
@@ -44886,13 +44902,13 @@
     "fetch_note": "igt_api:21150c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "is_cancellation_or_correction": false,
-    "date_verified": true,
-    "application_start_date": "2026-12-24",
-    "application_end_date": "2026-12-31",
-    "exam_date": "2027-03-27",
-    "application_date_quote": "Başvurular 24 Aralık 2026 Perşembe günü başlayıp 31 Aralık 2026 Perşembe günü saat 23:59:59’a kadar e-Devlet üzerinden ... Kariyer Kapısı ... üzerinden giriş yaparak gerçekleştirilecektir.",
-    "date_source": "llm_grounded",
-    "date_confidence": "medium",
+    "date_verified": false,
+    "application_start_date": "",
+    "application_end_date": "",
+    "exam_date": null,
+    "application_date_quote": "",
+    "date_source": "none",
+    "date_confidence": "low",
     "application_method": "Kariyer Kapısı (e-Devlet)",
     "pdf_verified": true,
     "is_academic_doc": false,
@@ -45077,10 +45093,12 @@
           "01.01.1992 ve daha sonra doğmuş olmak"
         ]
       }
-    ]
+    ],
+    "sync_checked_at": "2026-12-28T17:04:00.593748+00:00",
+    "sync_check_version": "4.2"
   },
   "2286": {
-    "version": "4.1",
+    "version": "4.2",
     "job_id": 2286,
     "text_sha256": "13f4043055fb0d99120160bdbd411a60f4e81c4a1e4df525b88bb90ef5250745",
     "source_type": "local_pdf",
@@ -45090,13 +45108,13 @@
     "fetch_note": "local_pdf:20511c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "is_cancellation_or_correction": false,
-    "date_verified": true,
-    "application_start_date": "2026-12-24",
-    "application_end_date": "2026-12-31",
-    "exam_date": "2027-03-27",
-    "application_date_quote": "Adaylar başvurularını 24 Aralık 2026 Perşembe günü başlayıp 31 Aralık 2026 Perşembe günü saat 23:59:59’a kadar e-Devlet üzerinden ... gerçekleştirebileceklerdir.",
-    "date_source": "llm_grounded",
-    "date_confidence": "medium",
+    "date_verified": false,
+    "application_start_date": "",
+    "application_end_date": "",
+    "exam_date": null,
+    "application_date_quote": "",
+    "date_source": "none",
+    "date_confidence": "low",
     "application_method": "Kariyer Kapısı (e-Devlet)",
     "pdf_verified": true,
     "is_academic_doc": false,
@@ -45281,7 +45299,9 @@
           "01.01.1992 ve sonrası doğmuş olmak"
         ]
       }
-    ]
+    ],
+    "sync_checked_at": "2026-12-28T17:04:00.593748+00:00",
+    "sync_check_version": "4.2"
   },
   "2069": {
     "version": "4.1",
@@ -45315,7 +45335,7 @@
     "source_type": "db_raw_content",
     "is_scanned_pdf": false,
     "pdf_local_path": null,
-    "extracted_at": "2026-12-27T21:05:53.346964+00:00",
+    "extracted_at": "2026-12-28T17:00:16.953293+00:00",
     "fetch_note": "db_raw:497c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "is_cancellation_or_correction": false,
@@ -45331,7 +45351,27 @@
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
     "summary_tr": "Kültür ve Turizm Bakanlığı Döner Sermaye İşletmesi Merkez Müdürlüğü tarafından 7 sözleşmeli personel alımı duyurulmuştur.",
-    "positions": []
+    "positions": [],
+    "personal_conditions": {
+      "min_birth_date": null,
+      "max_birth_date": null,
+      "max_age": null,
+      "age_basis": null,
+      "height_min_male_cm": null,
+      "height_min_female_cm": null,
+      "weight_tolerance_kg": null,
+      "min_experience_years": null,
+      "kpss_years": [],
+      "kpss_score_types": [],
+      "requires_military_completed": false,
+      "residence_city": null,
+      "shift_work": false,
+      "requires_physical_exam": false,
+      "evidence_quotes": {}
+    },
+    "kpss_years": [],
+    "sync_checked_at": "2026-12-28T17:04:00.593748+00:00",
+    "sync_check_version": "4.2"
   },
   "2328": {
     "version": "4.2",
@@ -45340,7 +45380,7 @@
     "source_type": "db_raw_content",
     "is_scanned_pdf": false,
     "pdf_local_path": null,
-    "extracted_at": "2026-12-27T21:05:30.664165+00:00",
+    "extracted_at": "2026-12-28T17:00:11.027840+00:00",
     "fetch_note": "db_raw:377c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "is_cancellation_or_correction": false,
@@ -45355,8 +45395,28 @@
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
-    "summary_tr": "Şırnak Üniversitesi Rektörlüğü tarafından 657 Sayılı Kanun'un 4/B maddesi kapsamında sözleşmeli personel alım ilanı yayınlanmıştır. İlan metninde pozisyon, adet, eğitim, bölüm, puan türü, yaş, sertifika ve başvuru tarihleri gibi detaylar yer almamaktadır.",
-    "positions": []
+    "summary_tr": "Şırnak Üniversitesi Rektörlüğü'ne bağlı 657 Sayılı Kanun'un 4/B maddesi kapsamında sözleşmeli personel alım ilanı.",
+    "positions": [],
+    "personal_conditions": {
+      "min_birth_date": null,
+      "max_birth_date": null,
+      "max_age": null,
+      "age_basis": null,
+      "height_min_male_cm": null,
+      "height_min_female_cm": null,
+      "weight_tolerance_kg": null,
+      "min_experience_years": null,
+      "kpss_years": [],
+      "kpss_score_types": [],
+      "requires_military_completed": false,
+      "residence_city": null,
+      "shift_work": false,
+      "requires_physical_exam": false,
+      "evidence_quotes": {}
+    },
+    "kpss_years": [],
+    "sync_checked_at": "2026-12-28T17:04:00.593748+00:00",
+    "sync_check_version": "4.2"
   },
   "2329": {
     "version": "4.2",
@@ -45365,7 +45425,7 @@
     "source_type": "db_raw_content",
     "is_scanned_pdf": false,
     "pdf_local_path": null,
-    "extracted_at": "2026-12-27T21:05:30.695797+00:00",
+    "extracted_at": "2026-12-28T17:00:09.106971+00:00",
     "fetch_note": "db_raw:377c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "is_cancellation_or_correction": false,
@@ -45380,8 +45440,28 @@
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
-    "summary_tr": "Tekirdağ Büyükşehir Belediye Başkanlığı tarafından ilk defa atanmak üzere memur alım ilanı yayınlanmıştır. Belge metninde pozisyon, adet, eğitim, bölüm, puan türü, yaş, başvuru tarihi gibi detaylar yer almamaktadır.",
-    "positions": []
+    "summary_tr": "Tekirdağ Büyükşehir Belediye Başkanlığı tarafından ilk defa atanmak üzere memur alım ilanı yayınlanmıştır. Belge metninde pozisyon, adet, başvuru tarihi ve şartlar yer almamaktadır.",
+    "positions": [],
+    "personal_conditions": {
+      "min_birth_date": null,
+      "max_birth_date": null,
+      "max_age": null,
+      "age_basis": null,
+      "height_min_male_cm": null,
+      "height_min_female_cm": null,
+      "weight_tolerance_kg": null,
+      "min_experience_years": null,
+      "kpss_years": [],
+      "kpss_score_types": [],
+      "requires_military_completed": false,
+      "residence_city": null,
+      "shift_work": false,
+      "requires_physical_exam": false,
+      "evidence_quotes": {}
+    },
+    "kpss_years": [],
+    "sync_checked_at": "2026-12-28T17:04:00.593748+00:00",
+    "sync_check_version": "4.2"
   },
   "2324": {
     "version": "4.2",
@@ -45510,13 +45590,13 @@
     ]
   },
   "2323": {
-    "version": "4.1",
+    "version": "4.2",
     "job_id": 2323,
     "text_sha256": "f699e0d65817b05526611589b48cb28c328c05322e3374ba57fa131d5024a378",
     "source_type": "ilan_gov_tr_api",
     "is_scanned_pdf": false,
     "pdf_local_path": null,
-    "extracted_at": "2026-12-27T21:06:08.908613+00:00",
+    "extracted_at": "2026-12-28T17:00:38.475779+00:00",
     "fetch_note": "igt_api:13230c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "is_cancellation_or_correction": false,
@@ -45531,7 +45611,7 @@
     "pdf_verified": true,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
-    "summary_tr": "İçişleri Bakanlığı Genel İdare Hizmetleri Sınıfında 10 Stajyer Kontrolör kadrosu için stajyer kontrolör giriş (sözlü) sınavı ilan edilmiştir. Başvurular 22-26 Mart 2027 tarihleri arasında e-Devlet üzerinden yapılacak, sınav 05 Mayıs 2027 tarihinde Ankara’da yapılacaktır.",
+    "summary_tr": "İçişleri Bakanlığı merkez teşkilatında Genel İdare Hizmetleri Sınıfında boş bulunan 10 Stajyer Kontrolör kadrosu için 22-26 Mart 2027 tarihleri arasında e-Devlet üzerinden başvuru alınacak, 05 Mayıs 2027 tarihinde Ankara’da giriş (sözlü) sınavı yapılacaktır.",
     "positions": [
       {
         "sira": 1,
@@ -45552,20 +45632,65 @@
           "4431"
         ],
         "score_type": "P3",
+        "kpss_score_types": [
+          "P3"
+        ],
         "min_kpss": 70,
         "cert_codes": [],
         "cert_notes": [],
         "yds_min_score": null,
         "max_age": 35,
+        "min_birth_date": "1992-01-02",
+        "max_birth_date": null,
+        "age_basis": "jan1",
+        "height_min_male_cm": null,
+        "height_min_female_cm": null,
+        "weight_tolerance_kg": null,
+        "min_experience_years": null,
+        "kpss_years": [
+          2025,
+          2026
+        ],
+        "requires_military_completed": false,
+        "residence_city": null,
+        "shift_work": false,
         "gender": null,
         "special_notes": [
           "657 sayılı Devlet Memurları Kanunu 48. madde (A) fıkrası şartları",
-          "01.01.1992 tarihinden sonra doğanlar",
+          "Giriş (sözlü) sınavı",
           "KPSSP(9) puan türünden en az 70 puan",
-          "İlan edilen kadro sayısının en fazla dört katı adaya giriş (sözlü) sınavına alınacak",
-          "Giriş (sözlü) sınavı tek aşamalı, 100 puan üzerinden değerlendirilir, en az 70 puan başarılı sayılır"
+          "Kadro sayısının en fazla dört katı aday sınava alınacak",
+          "Sözlü sınavda en az 70 puan alınması gerekmektedir"
         ]
       }
+    ],
+    "personal_conditions": {
+      "min_birth_date": null,
+      "max_birth_date": null,
+      "max_age": 35,
+      "age_basis": "jan1",
+      "height_min_male_cm": null,
+      "height_min_female_cm": null,
+      "weight_tolerance_kg": null,
+      "min_experience_years": null,
+      "kpss_years": [
+        2025,
+        2026
+      ],
+      "kpss_score_types": [
+        "P3"
+      ],
+      "requires_military_completed": false,
+      "residence_city": null,
+      "shift_work": false,
+      "requires_physical_exam": false,
+      "evidence_quotes": {
+        "max_age": "cak ayının birinci günü itibarıyla otuz beş yaşını doldurmamış olmak (01.01.1992 tarihinden sonra doğanlar)"
+      }
+    },
+    "kpss_years": [
+      2025,
+      2026
     ]
   },
   "2326": {
@@ -45575,7 +45700,7 @@
     "source_type": "db_raw_content",
     "is_scanned_pdf": false,
     "pdf_local_path": null,
-    "extracted_at": "2026-12-27T21:06:35.749868+00:00",
+    "extracted_at": "2026-12-28T17:01:34.978332+00:00",
     "fetch_note": "db_raw:399c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "is_cancellation_or_correction": false,
@@ -45590,28 +45715,58 @@
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
-    "summary_tr": "Devlet Hava Meydanları İşletmesi Genel Müdürlüğü ARFF Memuru alım ilanı başlığı ve açıklaması dışında kadro, pozisyon, adet, eğitim, bölüm, puan, yaş, sertifika ve başvuru tarihi gibi herhangi bir detay içermemektedir.",
-    "positions": []
+    "summary_tr": "Devlet Hava Meydanları İşletmesi Genel Müdürlüğü ARFF Memuru alım ilanı başlığı ve açıklaması mevcuttur ancak belge metninde kadro sayısı, unvan, başvuru tarihi ve şartlar bulunmamaktadır.",
+    "positions": [],
+    "personal_conditions": {
+      "min_birth_date": null,
+      "max_birth_date": null,
+      "max_age": null,
+      "age_basis": null,
+      "height_min_male_cm": null,
+      "height_min_female_cm": null,
+      "weight_tolerance_kg": null,
+      "min_experience_years": null,
+      "kpss_years": [],
+      "kpss_score_types": [],
+      "requires_military_completed": false,
+      "residence_city": null,
+      "shift_work": false,
+      "requires_physical_exam": false,
+      "evidence_quotes": {}
+    },
+    "kpss_years": [],
+    "sync_checked_at": "2026-12-28T17:04:00.593748+00:00",
+    "sync_check_version": "4.2"
   },
   "2320": {
-    "version": "4.1",
+    "version": "4.2",
     "job_id": 2320,
     "text_sha256": "925c543d993f3247fbc08e1a0f0c8626b91b56f344f7785aa626e0d1a3654c1c",
     "source_type": "ilan_gov_tr_api",
+    "is_scanned_pdf": false,
     "pdf_local_path": null,
-    "extracted_at": "2026-12-25T13:55:14.209516+00:00",
+    "extracted_at": "2026-12-28T17:01:07.947687+00:00",
     "fetch_note": "igt_api:3411c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "is_cancellation_or_correction": false,
+    "date_verified": true,
+    "application_start_date": "2026-12-25",
+    "application_end_date": "2027-01-08",
+    "exam_date": "2027-01-18",
+    "application_date_quote": "1- Başvuru Tarihleri: 25.12.2026 - 08.01.2027 tarihleri arasındadır. 2- Başvurular sadece http://abas.duzce.edu.tr adresinde",
+    "date_source": "pdf_explicit_range",
+    "date_confidence": "high",
+    "application_method": "E-Posta / Elektronik Başvuru",
     "pdf_verified": true,
     "is_academic_doc": true,
     "is_non_recruitment_doc": false,
-    "summary_tr": "Düzce Üniversitesi Rektörlüğü tarafından 6 farklı birimde toplam 6 adet Araştırma Görevlisi ve Öğretim Görevlisi kadrosu ilan edilmiştir. Başvurular 25.12.2026 - 08.01.2027 tarihleri arasında elektronik ortamda yapılacaktır.",
+    "summary_tr": "Düzce Üniversitesi Rektörlüğü tarafından 6 farklı birimde toplam 6 Araştırma Görevlisi ve 1 Öğretim Görevlisi kadro ilanı açılmıştır. Başvurular 25.12.2026 - 08.01.2027 tarihleri arasında elektronik ortamda yapılacaktır.",
     "positions": [
       {
         "sira": 1,
         "unvan": "Araştırma Görevlisi",
         "adet": 1,
-        "education_level": "yukseklisans",
+        "education_level": "lisans",
         "accepts_any_department": false,
         "departments": [
           "Endüstri Mühendisliği"
@@ -45619,19 +45774,30 @@
         "osym_codes": [
           "4689"
         ],
-        "score_type": "ALES",
+        "score_type": "OZEL",
+        "kpss_score_types": [],
         "min_kpss": null,
         "cert_codes": [],
-        "cert_notes": [],
+        "cert_notes": [
+          "Endüstri Mühendisliği lisans mezunu, aynı alanda tezli yüksek lisans yapıyor olmak"
+        ],
         "yds_min_score": 50,
         "max_age": null,
+        "min_birth_date": null,
+        "max_birth_date": null,
+        "age_basis": null,
+        "height_min_male_cm": null,
+        "height_min_female_cm": null,
+        "weight_tolerance_kg": null,
+        "min_experience_years": null,
+        "kpss_years": [],
+        "requires_military_completed": false,
+        "residence_city": null,
+        "shift_work": false,
         "gender": null,
         "special_notes": [
-          "Endüstri Mühendisliği lisans mezunu, aynı alanda tezli yüksek lisans yapıyor olmak",
           "ALES puan barajı: 70",
           "Yabancı dil puan barajı: 50",
-          "Birim: Mühendislik Fakültesi - Endüstri Mühendisliği",
-          "Anabilim Dalı: Yöneylem Araştırması",
           "Derece: 4"
         ]
       },
@@ -45639,7 +45805,7 @@
         "sira": 2,
         "unvan": "Araştırma Görevlisi",
         "adet": 1,
-        "education_level": "yukseklisans",
+        "education_level": "lisans",
         "accepts_any_department": false,
         "departments": [
           "Bilgisayar Mühendisliği"
@@ -45647,19 +45813,30 @@
         "osym_codes": [
           "4531"
         ],
-        "score_type": "ALES",
+        "score_type": "OZEL",
+        "kpss_score_types": [],
         "min_kpss": null,
         "cert_codes": [],
-        "cert_notes": [],
+        "cert_notes": [
+          "Bilgisayar Mühendisliği lisans mezunu, aynı alanda tezli yüksek lisans yapıyor olmak"
+        ],
         "yds_min_score": 50,
         "max_age": null,
+        "min_birth_date": null,
+        "max_birth_date": null,
+        "age_basis": null,
+        "height_min_male_cm": null,
+        "height_min_female_cm": null,
+        "weight_tolerance_kg": null,
+        "min_experience_years": null,
+        "kpss_years": [],
+        "requires_military_completed": false,
+        "residence_city": null,
+        "shift_work": false,
         "gender": null,
         "special_notes": [
-          "Bilgisayar Mühendisliği lisans mezunu, aynı alanda tezli yüksek lisans yapıyor olmak",
           "ALES puan barajı: 70",
           "Yabancı dil puan barajı: 50",
-          "Birim: Mühendislik Fakültesi - Bilgisayar Mühendisliği",
-          "Anabilim Dalı: Bilgisayar Yazılımı",
           "Derece: 4"
         ]
       },
@@ -45667,7 +45844,7 @@
         "sira": 3,
         "unvan": "Araştırma Görevlisi",
         "adet": 1,
-        "education_level": "yukseklisans",
+        "education_level": "lisans",
         "accepts_any_department": false,
         "departments": [
           "Makine Mühendisliği"
@@ -45675,19 +45852,30 @@
         "osym_codes": [
           "4639"
         ],
-        "score_type": "ALES",
+        "score_type": "OZEL",
+        "kpss_score_types": [],
         "min_kpss": null,
         "cert_codes": [],
-        "cert_notes": [],
+        "cert_notes": [
+          "Makine Mühendisliği lisans mezunu, aynı alanda tezli yüksek lisans yapıyor olmak"
+        ],
         "yds_min_score": 50,
         "max_age": null,
+        "min_birth_date": null,
+        "max_birth_date": null,
+        "age_basis": null,
+        "height_min_male_cm": null,
+        "height_min_female_cm": null,
+        "weight_tolerance_kg": null,
+        "min_experience_years": null,
+        "kpss_years": [],
+        "requires_military_completed": false,
+        "residence_city": null,
+        "shift_work": false,
         "gender": null,
         "special_notes": [
-          "Makine Mühendisliği lisans mezunu, aynı alanda tezli yüksek lisans yapıyor olmak",
           "ALES puan barajı: 70",
           "Yabancı dil puan barajı: 50",
-          "Birim: Mühendislik Fakültesi - Makine Mühendisliği",
-          "Anabilim Dalı: Makine Teorisi ve Dinamiği",
           "Derece: 4"
         ]
       },
@@ -45695,7 +45883,7 @@
         "sira": 4,
         "unvan": "Araştırma Görevlisi",
         "adet": 1,
-        "education_level": "yukseklisans",
+        "education_level": "lisans",
         "accepts_any_department": false,
         "departments": [
           "Elektrik-Elektronik Mühendisliği",
@@ -45704,19 +45892,30 @@
         "osym_codes": [
           "4611"
         ],
-        "score_type": "ALES",
+        "score_type": "OZEL",
+        "kpss_score_types": [],
         "min_kpss": null,
         "cert_codes": [],
-        "cert_notes": [],
+        "cert_notes": [
+          "Elektrik-Elektronik Mühendisliği veya Elektrik Mühendisliği Bölümü lisans mezunu, aynı alanlardan birinde tezli yüksek lisans yapıyor olmak"
+        ],
         "yds_min_score": 50,
         "max_age": null,
+        "min_birth_date": null,
+        "max_birth_date": null,
+        "age_basis": null,
+        "height_min_male_cm": null,
+        "height_min_female_cm": null,
+        "weight_tolerance_kg": null,
+        "min_experience_years": null,
+        "kpss_years": [],
+        "requires_military_completed": false,
+        "residence_city": null,
+        "shift_work": false,
         "gender": null,
         "special_notes": [
-          "Elektrik-Elektronik Mühendisliği veya Elektrik Mühendisliği Bölümü lisans mezunu, aynı alanlardan birinde tezli yüksek lisans yapıyor olmak",
           "ALES puan barajı: 70",
           "Yabancı dil puan barajı: 50",
-          "Birim: Mühendislik Fakültesi - Elektrik-Elektronik Mühendisliği",
-          "Anabilim Dalı: Elektrik Tesisleri",
           "Derece: 4"
         ]
       },
@@ -45724,7 +45923,7 @@
         "sira": 5,
         "unvan": "Araştırma Görevlisi",
         "adet": 1,
-        "education_level": "yukseklisans",
+        "education_level": "lisans",
         "accepts_any_department": false,
         "departments": [
           "Elektrik-Elektronik Mühendisliği",
@@ -45733,19 +45932,30 @@
         "osym_codes": [
           "4611"
         ],
-        "score_type": "ALES",
+        "score_type": "OZEL",
+        "kpss_score_types": [],
         "min_kpss": null,
         "cert_codes": [],
-        "cert_notes": [],
+        "cert_notes": [
+          "Elektrik-Elektronik Mühendisliği veya Elektronik ve Haberleşme Mühendisliği Bölümü lisans mezunu, aynı alanlardan birinde tezli yüksek lisans yapıyor olmak"
+        ],
         "yds_min_score": 50,
         "max_age": null,
+        "min_birth_date": null,
+        "max_birth_date": null,
+        "age_basis": null,
+        "height_min_male_cm": null,
+        "height_min_female_cm": null,
+        "weight_tolerance_kg": null,
+        "min_experience_years": null,
+        "kpss_years": [],
+        "requires_military_completed": false,
+        "residence_city": null,
+        "shift_work": false,
         "gender": null,
         "special_notes": [
-          "Elektrik-Elektronik Mühendisliği veya Elektronik ve Haberleşme Mühendisliği Bölümü lisans mezunu, aynı alanlardan birinde tezli yüksek lisans yapıyor olmak",
           "ALES puan barajı: 70",
           "Yabancı dil puan barajı: 50",
-          "Birim: Mühendislik Fakültesi - Elektrik-Elektronik Mühendisliği",
-          "Anabilim Dalı: Telekomünikasyon",
           "Derece: 4"
         ]
       },
@@ -45753,7 +45963,7 @@
         "sira": 6,
         "unvan": "Öğretim Görevlisi (Uygulamalı Birim)",
         "adet": 1,
-        "education_level": "yukseklisans",
+        "education_level": "lisans",
         "accepts_any_department": false,
         "departments": [
           "Bilgisayar Mühendisliği",
@@ -45762,30 +45972,35 @@
         "osym_codes": [
           "4531"
         ],
-        "score_type": "ALES",
+        "score_type": "OZEL",
+        "kpss_score_types": [],
         "min_kpss": null,
         "cert_codes": [],
-        "cert_notes": [],
+        "cert_notes": [
+          "Bilgisayar Mühendisliği veya Yazılım Mühendisliği lisans mezunu, aynı alanlardan birinde tezli yüksek lisans yapmış olmak"
+        ],
         "yds_min_score": 50,
         "max_age": null,
+        "min_birth_date": null,
+        "max_birth_date": null,
+        "age_basis": null,
+        "height_min_male_cm": null,
+        "height_min_female_cm": null,
+        "weight_tolerance_kg": null,
+        "min_experience_years": null,
+        "kpss_years": [],
+        "requires_military_completed": false,
+        "residence_city": null,
+        "shift_work": false,
         "gender": null,
         "special_notes": [
-          "Bilgisayar Mühendisliği veya Yazılım Mühendisliği lisans mezunu, aynı alanlardan birinde tezli yüksek lisans yapmış olmak",
           "ALES puan barajı: 70",
           "Yabancı dil puan barajı: 50",
-          "Birim: Rektörlük - Bilgi İşlem Daire Başkanlığı",
-          "Derece: 1"
+          "Derece: 1",
+          "Birim: Rektörlük / Bilgi İşlem Daire Başkanlığı"
         ]
       }
-    ],
-    "date_verified": true,
-    "application_start_date": "2026-12-25",
-    "application_end_date": "2027-01-08",
-    "exam_date": null,
-    "application_date_quote": "si ve Öğretim Görevlisi kadrosu ilan edilmiştir. Başvurular 25.12.2026 - 08.01.2027 tarihleri arasında elektronik ortamda yapılacaktır.",
-    "date_source": "verified_api_summary",
-    "date_confidence": "high",
-    "application_method": "E-Posta / Elektronik Başvuru"
+    ]
   },
   "2325": {
     "version": "4.2",
@@ -45794,7 +46009,7 @@
     "source_type": "db_raw_content",
     "is_scanned_pdf": false,
     "pdf_local_path": null,
-    "extracted_at": "2026-12-27T21:06:34.723301+00:00",
+    "extracted_at": "2026-12-28T17:01:15.256149+00:00",
     "fetch_note": "db_raw:533c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "is_cancellation_or_correction": false,
@@ -45809,17 +46024,37 @@
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
-    "summary_tr": "Devlet Hava Meydanları İşletmesi Genel Müdürlüğü'ne bağlı olarak Stajyer Hava Trafik Kontrolörü ve Asistan Hava Trafik Kontrolörü pozisyonları için Aralık 2026 tarihli alım ilanı yayımlanmıştır.",
-    "positions": []
+    "summary_tr": "Devlet Hava Meydanları İşletmesi Genel Müdürlüğü'ne bağlı Kariyer Kapısı portalında Aralık 2026 tarihli Stajyer Hava Trafik Kontrolörü ve Asistan Hava Trafik Kontrolörü alım ilanı yayımlanmıştır.",
+    "positions": [],
+    "personal_conditions": {
+      "min_birth_date": null,
+      "max_birth_date": null,
+      "max_age": null,
+      "age_basis": null,
+      "height_min_male_cm": null,
+      "height_min_female_cm": null,
+      "weight_tolerance_kg": null,
+      "min_experience_years": null,
+      "kpss_years": [],
+      "kpss_score_types": [],
+      "requires_military_completed": false,
+      "residence_city": null,
+      "shift_work": false,
+      "requires_physical_exam": false,
+      "evidence_quotes": {}
+    },
+    "kpss_years": [],
+    "sync_checked_at": "2026-12-28T17:04:00.593748+00:00",
+    "sync_check_version": "4.2"
   },
   "2316": {
-    "version": "4.1",
+    "version": "4.2",
     "job_id": 2316,
     "text_sha256": "adfdecf24cd3b8671850ccaf854c11b9883a3a273d2121f14de7e15bf79c0431",
     "source_type": "ilan_gov_tr_api",
     "is_scanned_pdf": false,
     "pdf_local_path": null,
-    "extracted_at": "2026-12-27T21:06:30.666788+00:00",
+    "extracted_at": "2026-12-28T17:01:24.284059+00:00",
     "fetch_note": "igt_api:15433c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "is_cancellation_or_correction": false,
@@ -45834,7 +46069,7 @@
     "pdf_verified": true,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
-    "summary_tr": "DHMI'de Asistan Hava Trafik Kontrolörü (11) ve Stajyer Hava Trafik Kontrolörü (19) olmak üzere toplam 30 pozisyon için KPSS P3 (en az 70) ve İngilizce C düzeyi şartıyla alım yapılacaktır.",
+    "summary_tr": "DHMI'de Asistan Hava Trafik Kontrolörü (11) ve Stajyer Hava Trafik Kontrolörü (19) olmak üzere toplam 30 pozisyon için KPSS P3 en az 70 puan ile başvuru kabul edilecektir. Başvurular 30.12.2026-06.01.2027 tarihleri arasında e-Devlet üzerinden yapılacaktır.",
     "positions": [
       {
         "sira": 1,
@@ -45847,17 +46082,33 @@
           "4001"
         ],
         "score_type": "P3",
+        "kpss_score_types": [
+          "P3"
+        ],
         "min_kpss": 70,
         "cert_codes": [],
         "cert_notes": [
-          "Geçerli hava trafik kontrolör lisansı"
+          "Geçerli hava trafik kontrolör lisansı (SHY 65-01)"
         ],
         "yds_min_score": null,
         "max_age": null,
+        "min_birth_date": null,
+        "max_birth_date": null,
+        "age_basis": null,
+        "height_min_male_cm": null,
+        "height_min_female_cm": null,
+        "weight_tolerance_kg": null,
+        "min_experience_years": null,
+        "kpss_years": [
+          2026
+        ],
+        "requires_military_completed": false,
+        "residence_city": null,
+        "shift_work": false,
         "gender": null,
         "special_notes": [
-          "Sınıf 3 Sağlık Sertifikası",
-          "Sözlü ve bilgisayar destekli sınav"
+          "Sınıf 3 Sağlık Sertifikası (SHT-MED)",
+          "İngilizce en az C düzeyi (06.01.2022 sonrası)"
         ]
       },
       {
@@ -45871,27 +46122,69 @@
           "4001"
         ],
         "score_type": "P3",
+        "kpss_score_types": [
+          "P3"
+        ],
         "min_kpss": 70,
         "cert_codes": [],
         "cert_notes": [],
         "yds_min_score": null,
         "max_age": 27,
+        "min_birth_date": "2001-05-03",
+        "max_birth_date": null,
+        "age_basis": null,
+        "height_min_male_cm": null,
+        "height_min_female_cm": null,
+        "weight_tolerance_kg": null,
+        "min_experience_years": null,
+        "kpss_years": [
+          2026
+        ],
+        "requires_military_completed": false,
+        "residence_city": null,
+        "shift_work": false,
         "gender": null,
         "special_notes": [
-          "Sınıf 3 Sağlık Sertifikası",
-          "Sözlü ve bilgisayar destekli sınav"
+          "Sınıf 3 Sağlık Sertifikası (SHT-MED)",
+          "İngilizce en az C düzeyi (06.01.2022 sonrası)"
         ]
       }
+    ],
+    "personal_conditions": {
+      "min_birth_date": null,
+      "max_birth_date": null,
+      "max_age": null,
+      "age_basis": null,
+      "height_min_male_cm": null,
+      "height_min_female_cm": null,
+      "weight_tolerance_kg": null,
+      "min_experience_years": null,
+      "kpss_years": [
+        2026
+      ],
+      "kpss_score_types": [
+        "P3"
+      ],
+      "requires_military_completed": false,
+      "residence_city": null,
+      "shift_work": false,
+      "requires_physical_exam": false,
+      "evidence_quotes": {
+        "max_age": "cağı 03/05/2027 tarihi itibariyle, 27 yaşından gün almamış olmak (03/05/2001 ve sonrasında doğmuş olmak"
+      }
+    },
+    "kpss_years": [
+      2026
     ]
   },
   "2319": {
-    "version": "4.1",
+    "version": "4.2",
     "job_id": 2319,
     "text_sha256": "798eca169e148d41ffc22fc4cab911543b0b31ad5453673739a8945353d18107",
     "source_type": "ilan_gov_tr_api",
     "is_scanned_pdf": false,
     "pdf_local_path": null,
-    "extracted_at": "2026-12-27T21:06:23.631456+00:00",
+    "extracted_at": "2026-12-28T17:01:25.238486+00:00",
     "fetch_note": "igt_api:13648c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "is_cancellation_or_correction": false,
@@ -45906,7 +46199,7 @@
     "pdf_verified": true,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
-    "summary_tr": "DHMİ bünyesinde 52 ARFF Memuru pozisyonu için KPSS P93 puan türünden en az 70 puan ve İtfaiyecilik/Yangın Güvenliği ön lisans mezuniyeti gerektiren giriş sınavı ilan edilmiştir. Başvurular 30.12.2026-06.01.2027 tarihleri arasında Kariyer Kapısı üzerinden yapılacaktır.",
+    "summary_tr": "DHMİ bünyesinde 52 ARFF Memuru pozisyonu için KPSS P93 puan türünden en az 70 puan ile başvuru yapılacaktır. Başvurular 30.12.2026-06.01.2027 tarihleri arasında Kariyer Kapısı üzerinden yapılacak, sınav yazılı ve uygulamalı olmak üzere iki aşamalıdır.",
     "positions": [
       {
         "sira": 1,
@@ -45923,35 +46216,76 @@
           "3005"
         ],
         "score_type": "P93",
+        "kpss_score_types": [
+          "P93"
+        ],
         "min_kpss": 70,
         "cert_codes": [
           "6551"
         ],
         "cert_notes": [
-          "C veya CE sınıfı sürücü belgesi"
+          "C veya CE sınıfı sürücü belgesine sahip olmak"
         ],
         "yds_min_score": null,
         "max_age": 30,
+        "min_birth_date": "1997-01-07",
+        "max_birth_date": null,
+        "age_basis": null,
+        "height_min_male_cm": 165,
+        "height_min_female_cm": 160,
+        "weight_tolerance_kg": 10,
+        "min_experience_years": null,
+        "kpss_years": [
+          2026
+        ],
+        "requires_military_completed": false,
+        "residence_city": null,
+        "shift_work": false,
         "gender": null,
         "special_notes": [
-          "Erkekler için en az 1.65 metre, kadınlar için en az 1.60 metre boy",
-          "Boyun 1 metreden fazla olan kısmı ile kilo arasında (+,-) 10 kilogramdan fazla fark olmamak",
-          "07.01.1997 tarihinde veya bu tarihten sonra doğmuş olmak",
-          "Yazılı ve uygulamalı sınav",
-          "Sağlık kurulu raporu (uygulamalı sınav sırasında istenecektir)",
-          "Kariyer Kapısı üzerinden başvuru, şahsen ve posta başvuru kabul edilmeyecektir"
+          "Boy-kilo ve vücut kitle endeksi değerlendirmesi",
+          "Kapalı alan, yükseklik ve kan korkusu değerlendirmesi",
+          "Fiziksel dayanıklılık ve parkur uygulaması",
+          "Sağlık kurulu raporu gereklidir",
+          "Yazılı ve uygulamalı sınav"
         ]
       }
+    ],
+    "personal_conditions": {
+      "min_birth_date": "1997-01-07",
+      "max_birth_date": null,
+      "max_age": null,
+      "age_basis": null,
+      "height_min_male_cm": null,
+      "height_min_female_cm": null,
+      "weight_tolerance_kg": 10,
+      "min_experience_years": null,
+      "kpss_years": [
+        2026
+      ],
+      "kpss_score_types": [
+        "P93"
+      ],
+      "requires_military_completed": false,
+      "residence_city": null,
+      "shift_work": false,
+      "requires_physical_exam": true,
+      "evidence_quotes": {
+        "birth_date": "aşını doldurmuş olmamak (07.01.1997 tarihinde veya bu tarihten sonra doğmuş olmak), h) C veya CE sınıfı sürücü"
+      }
+    },
+    "kpss_years": [
+      2026
     ]
   },
   "2315": {
-    "version": "4.1",
+    "version": "4.2",
     "job_id": 2315,
     "text_sha256": "0276d8172efc469a6a0c171a16fa471c58413ef7acad3c6744acc8bd396a6500",
     "source_type": "ilan_gov_tr_api",
     "is_scanned_pdf": false,
     "pdf_local_path": null,
-    "extracted_at": "2026-12-27T21:06:46.459533+00:00",
+    "extracted_at": "2026-12-28T17:01:43.662458+00:00",
     "fetch_note": "igt_api:8688c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "is_cancellation_or_correction": false,
@@ -45959,14 +46293,14 @@
     "application_start_date": "2026-12-25",
     "application_end_date": "2027-01-08",
     "exam_date": "2027-01-15",
-    "application_date_quote": "İlan Tarihi: 25.12.2026, Son Başvuru Tarihi: 08.01.2027",
+    "application_date_quote": "Müracaat süresi ilanın yayım tarihinden itibaren 15 gün olup, başvurular kadro alımı yapacak olan ilgili Fakültelerin Dekanlığına ve Meslek Yüksekokullarının Müdürlüğüne istenen belgeler ile birlikte şahsen veya posta yoluyla yapılacaktır.",
     "date_source": "llm_grounded",
     "date_confidence": "medium",
     "application_method": "Şahsen veya Posta",
     "pdf_verified": true,
     "is_academic_doc": true,
     "is_non_recruitment_doc": false,
-    "summary_tr": "İstanbul Kültür Üniversitesi’nde 2 farklı akademik birimde toplam 2 kadro (Öğr. Gör. ve Arş. Gör.) ilan edilmiştir. Başvurular 25.12.2026 ile 08.01.2027 tarihleri arasında şahsen veya posta ile yapılacak, giriş sınavı 15.01.2027 tarihinde yapılacaktır.",
+    "summary_tr": "İstanbul Kültür Üniversitesi, 2547 sayılı Yükseköğretim Kanunu ve ilgili yönetmelik uyarınca Meslek Yüksekokulu ve Mühendislik Fakültesi'ne toplam 2 akademik kadro (Öğr. Gör. ve Arş. Gör.) alım ilanı çıkarmıştır. Başvurular 25.12.2026 - 08.01.2027 tarihleri arasında şahsen veya posta yoluyla yapılacaktır.",
     "positions": [
       {
         "sira": 1,
@@ -45979,21 +46313,32 @@
         ],
         "osym_codes": [],
         "score_type": "OZEL",
+        "kpss_score_types": [],
         "min_kpss": null,
         "cert_codes": [],
         "cert_notes": [
           "Tezli Yüksek Lisans Mezunu Olmak",
-          "Belgelendirmek Kaydıyla, Lisans Mezuniyeti Sonrasında Sivil Havacılık Kabin Hizmetleri Alanında En Az 15 Yıl Mesleki Çalışma Tecrübesine Sahip Olmak"
+          "Lisans Mezuniyeti Sonrasında Sivil Havacılık Kabin Hizmetleri Alanında En Az 15 Yıl Mesleki Çalışma Tecrübesine Sahip Olmak"
         ],
         "yds_min_score": null,
         "max_age": null,
+        "min_birth_date": null,
+        "max_birth_date": null,
+        "age_basis": null,
+        "height_min_male_cm": null,
+        "height_min_female_cm": null,
+        "weight_tolerance_kg": null,
+        "min_experience_years": 15,
+        "kpss_years": [],
+        "requires_military_completed": false,
+        "residence_city": null,
+        "shift_work": false,
         "gender": null,
         "special_notes": [
-          "657 Sayılı Kanun’un 48 İnci Maddesinde Belirtilen Şartları Taşımak Gerekmektedir",
-          "Disiplin cezası almamış olmak",
-          "Adli sicil kaydı ve arşiv kayıtlarının bulunmaması",
-          "Askerlik yönünden mahkeme veya bakaya durumunda olmamak",
-          "Sınavların aynı gün yapılacağından dolayı tek bir kadro ilanına müracaat etmek gerekmektedir"
+          "ALES Muaf",
+          "YDS / Eşdeğeri Aranmıyor",
+          "657 Sayılı Kanun'un 48 İnci Maddesinde Belirtilen Şartları Taşımak Gerekmektedir",
+          "Askerlik yönünden mahkeme veya bakaya durumunda olmamak gerekmektedir"
         ]
       },
       {
@@ -46003,11 +46348,12 @@
         "education_level": "yukseklisans",
         "accepts_any_department": false,
         "departments": [
-          "Bilgisayar Mühendisliği Bölümü, Bilgisayar Mühendisliği Programı (Eğitim Dili: İngilizce)"
+          "Bilgisayar Mühendisliği Bölümü, Bilgisayar Mühendisliği Programı"
         ],
         "osym_codes": [],
-        "score_type": "OZEL",
-        "min_kpss": 70,
+        "score_type": "ALES",
+        "kpss_score_types": [],
+        "min_kpss": null,
         "cert_codes": [],
         "cert_notes": [
           "Bilgisayar Mühendisliği Bölümü Lisans Mezunu Olmak",
@@ -46015,14 +46361,24 @@
         ],
         "yds_min_score": 50,
         "max_age": 35,
+        "min_birth_date": null,
+        "max_birth_date": null,
+        "age_basis": null,
+        "height_min_male_cm": null,
+        "height_min_female_cm": null,
+        "weight_tolerance_kg": null,
+        "min_experience_years": null,
+        "kpss_years": [],
+        "requires_military_completed": false,
+        "residence_city": null,
+        "shift_work": false,
         "gender": null,
         "special_notes": [
+          "ALES Puan Şartı Türü: SAY, Puan Şartı: 70",
+          "YDS / Eşdeğeri Puan Şartı: 50",
+          "657 Sayılı Kanun'un 48 İnci Maddesinde Belirtilen Şartları Taşımak Gerekmektedir",
           "Araştırma Görevlisi kadrosuna başvurabilmek için giriş sınavının yapıldığı yılın ocak ayının birinci günü itibarıyla otuz beş yaşını doldurmamış olmak gerekir",
-          "657 Sayılı Kanun’un 48 İnci Maddesinde Belirtilen Şartları Taşımak Gerekmektedir",
-          "Disiplin cezası almamış olmak",
-          "Adli sicil kaydı ve arşiv kayıtlarının bulunmaması",
-          "Askerlik yönünden mahkeme veya bakaya durumunda olmamak",
-          "Sınavların aynı gün yapılacağından dolayı tek bir kadro ilanına müracaat etmek gerekmektedir"
+          "Askerlik yönünden mahkeme veya bakaya durumunda olmamak gerekmektedir"
         ]
       }
     ]
@@ -46166,13 +46522,13 @@
     ]
   },
   "2309": {
-    "version": "4.1",
+    "version": "4.2",
     "job_id": 2309,
     "text_sha256": "8ac5470bc5d7d5973f42cde0c1ac4a1cc0f4dfb84f1eb755a4ff8143e232b57a",
     "source_type": "ilan_gov_tr_api",
     "is_scanned_pdf": false,
     "pdf_local_path": null,
-    "extracted_at": "2026-12-27T21:07:06.513788+00:00",
+    "extracted_at": "2026-12-28T17:02:07.164085+00:00",
     "fetch_note": "igt_api:15107c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "is_cancellation_or_correction": false,
@@ -46187,7 +46543,7 @@
     "pdf_verified": true,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
-    "summary_tr": "Şırnak Üniversitesi Rektörlüğü, 657 S.K. 4/B kapsamında toplam 16 sözleşmeli personel alım ilan etmiştir. Mühendislik, Koruma ve Güvenlik Görevlisi, Destek Personeli ve Teknisyen pozisyonları için 25.12.2026 ile 11.01.2027 arasında Kariyer Kapısı üzerinden başvuru alınacaktır.",
+    "summary_tr": "Şırnak Üniversitesi Rektörlüğü, 657 Sayılı Kanun 4/B maddesi uyarınca toplam 16 adet sözleşmeli personel alım ilan etmiştir. Başvurular 25.12.2026 ile 11.01.2027 tarihleri arasında Kariyer Kapısı üzerinden yapılacaktır.",
     "positions": [
       {
         "sira": 1,
@@ -46204,14 +46560,31 @@
           "4639"
         ],
         "score_type": "P3",
+        "kpss_score_types": [
+          "P3"
+        ],
         "min_kpss": 70,
         "cert_codes": [],
         "cert_notes": [],
         "yds_min_score": null,
         "max_age": null,
+        "min_birth_date": null,
+        "max_birth_date": null,
+        "age_basis": null,
+        "height_min_male_cm": null,
+        "height_min_female_cm": null,
+        "weight_tolerance_kg": null,
+        "min_experience_years": null,
+        "kpss_years": [
+          2026
+        ],
+        "requires_military_completed": false,
+        "residence_city": null,
+        "shift_work": false,
         "gender": null,
         "special_notes": [
-          "2026 KPSS P3 en az 70 puan"
+          "2026 KPSS P3 puanı zorunlu",
+          "Sadece tek bir unvana başvuru yapılabilir"
         ]
       },
       {
@@ -46229,14 +46602,31 @@
           "4611"
         ],
         "score_type": "P3",
+        "kpss_score_types": [
+          "P3"
+        ],
         "min_kpss": 70,
         "cert_codes": [],
         "cert_notes": [],
         "yds_min_score": null,
         "max_age": null,
+        "min_birth_date": null,
+        "max_birth_date": null,
+        "age_basis": null,
+        "height_min_male_cm": null,
+        "height_min_female_cm": null,
+        "weight_tolerance_kg": null,
+        "min_experience_years": null,
+        "kpss_years": [
+          2026
+        ],
+        "requires_military_completed": false,
+        "residence_city": null,
+        "shift_work": false,
         "gender": null,
         "special_notes": [
-          "2026 KPSS P3 en az 70 puan"
+          "2026 KPSS P3 puanı zorunlu",
+          "Sadece tek bir unvana başvuru yapılabilir"
         ]
       },
       {
@@ -46250,20 +46640,36 @@
           "3001"
         ],
         "score_type": "P93",
+        "kpss_score_types": [
+          "P93"
+        ],
         "min_kpss": 70,
         "cert_codes": [
-          "6218"
+          "6217"
         ],
         "cert_notes": [
-          "Özel Güvenlik Görevlisi Kimlik Kartı",
-          "Sağlık kurulu raporu"
+          "Özel Güvenlik Görevlisi Kimlik Kartı (geçerlilik süresi son başvuru tarihinden itibaren en az 6 ay)",
+          "Sağlık kurulu raporu (güvenlik görevine engel sağlık sorunu bulunmaması)"
         ],
         "yds_min_score": null,
         "max_age": null,
+        "min_birth_date": null,
+        "max_birth_date": null,
+        "age_basis": null,
+        "height_min_male_cm": 170,
+        "height_min_female_cm": null,
+        "weight_tolerance_kg": null,
+        "min_experience_years": null,
+        "kpss_years": [
+          2026
+        ],
+        "requires_military_completed": false,
+        "residence_city": "sirnak",
+        "shift_work": true,
         "gender": "erkek",
         "special_notes": [
-          "Boy 170 cm ve üzeri",
-          "Vardiyalı çalışma"
+          "24 saat vardiyalı çalışma",
+          "Boy-kilo endeks şartı (170 cm ve üzeri)"
         ]
       },
       {
@@ -46277,15 +46683,31 @@
           "2001"
         ],
         "score_type": "P94",
+        "kpss_score_types": [
+          "P94"
+        ],
         "min_kpss": 60,
         "cert_codes": [],
         "cert_notes": [],
         "yds_min_score": null,
         "max_age": null,
+        "min_birth_date": null,
+        "max_birth_date": "1999-12-31",
+        "age_basis": null,
+        "height_min_male_cm": null,
+        "height_min_female_cm": null,
+        "weight_tolerance_kg": null,
+        "min_experience_years": null,
+        "kpss_years": [
+          2026
+        ],
+        "requires_military_completed": false,
+        "residence_city": "sirnak",
+        "shift_work": true,
         "gender": "erkek",
         "special_notes": [
-          "1 Ocak 2000 öncesi doğumlu",
-          "7/24 vardiyalı çalışma"
+          "7/24 vardiyalı çalışma",
+          "Sağlık raporu (solunum, cilt ve ortopedik rahatsızlık bulunmaması)"
         ]
       },
       {
@@ -46299,15 +46721,31 @@
           "2001"
         ],
         "score_type": "P94",
+        "kpss_score_types": [
+          "P94"
+        ],
         "min_kpss": 60,
         "cert_codes": [],
         "cert_notes": [],
         "yds_min_score": null,
         "max_age": null,
+        "min_birth_date": null,
+        "max_birth_date": "1999-12-31",
+        "age_basis": null,
+        "height_min_male_cm": null,
+        "height_min_female_cm": null,
+        "weight_tolerance_kg": null,
+        "min_experience_years": null,
+        "kpss_years": [
+          2026
+        ],
+        "requires_military_completed": false,
+        "residence_city": "sirnak",
+        "shift_work": true,
         "gender": "kadin",
         "special_notes": [
-          "1 Ocak 2000 öncesi doğumlu",
-          "7/24 vardiyalı çalışma"
+          "7/24 vardiyalı çalışma",
+          "Sağlık raporu (solunum, cilt ve ortopedik rahatsızlık bulunmaması)"
         ]
       },
       {
@@ -46325,26 +46763,71 @@
           "2025"
         ],
         "score_type": "P94",
+        "kpss_score_types": [
+          "P94"
+        ],
         "min_kpss": 60,
         "cert_codes": [],
         "cert_notes": [],
         "yds_min_score": null,
         "max_age": null,
+        "min_birth_date": null,
+        "max_birth_date": null,
+        "age_basis": null,
+        "height_min_male_cm": null,
+        "height_min_female_cm": null,
+        "weight_tolerance_kg": null,
+        "min_experience_years": null,
+        "kpss_years": [
+          2026
+        ],
+        "requires_military_completed": false,
+        "residence_city": null,
+        "shift_work": false,
         "gender": "erkek",
         "special_notes": [
-          "Hafta sonu ve mesai dışı çalışma"
+          "Mesai saatleri dışında ve hafta sonları çalışmaya engel durum olmaması",
+          "2026 KPSS P94 puanı zorunlu"
         ]
       }
+    ],
+    "personal_conditions": {
+      "min_birth_date": null,
+      "max_birth_date": null,
+      "max_age": null,
+      "age_basis": null,
+      "height_min_male_cm": null,
+      "height_min_female_cm": null,
+      "weight_tolerance_kg": null,
+      "min_experience_years": null,
+      "kpss_years": [
+        2026
+      ],
+      "kpss_score_types": [
+        "P3",
+        "P93",
+        "P94"
+      ],
+      "requires_military_completed": false,
+      "residence_city": null,
+      "shift_work": true,
+      "requires_physical_exam": false,
+      "evidence_quotes": {
+        "kpss_years": "ınav yapılmaksızın, 2026 KPSS (B) grubu puan sıralaması esas alınmak"
+      }
+    },
+    "kpss_years": [
+      2026
     ]
   },
   "2313": {
-    "version": "4.1",
+    "version": "4.2",
     "job_id": 2313,
     "text_sha256": "d51ee55c2f91233245cbf188e5e90beabcc6240a049ed76f65c39b5d9edac0a5",
     "source_type": "ilan_gov_tr_api",
     "is_scanned_pdf": false,
     "pdf_local_path": null,
-    "extracted_at": "2026-12-27T21:06:51.151757+00:00",
+    "extracted_at": "2026-12-28T17:01:54.029778+00:00",
     "fetch_note": "igt_api:11213c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "is_cancellation_or_correction": false,
@@ -46359,7 +46842,7 @@
     "pdf_verified": true,
     "is_academic_doc": true,
     "is_non_recruitment_doc": false,
-    "summary_tr": "Gebze Teknik Üniversitesi Rektörlüğü, Araştırma Görevlisi ve Öğretim Görevlisi olmak üzere toplam 4 kadro ilan etmiştir. Başvurular 11.01.2027 tarihine kadar şahsen veya posta ile yapılacaktır.",
+    "summary_tr": "Gebze Teknik Üniversitesi Rektörlüğü, Araştırma Görevlisi ve Öğretim Görevlisi pozisyonları için toplam 4 kadro ilan etmiştir. Başvurular 11.01.2027 tarihine kadar şahsen veya posta ile yapılacaktır.",
     "positions": [
       {
         "sira": 1,
@@ -46368,24 +46851,36 @@
         "education_level": "lisans",
         "accepts_any_department": false,
         "departments": [
-          "Kimya"
+          "Kimya Bölümü"
         ],
         "osym_codes": [
           "4559"
         ],
         "score_type": "ALES",
+        "kpss_score_types": [],
         "min_kpss": null,
         "cert_codes": [],
         "cert_notes": [],
         "yds_min_score": 65,
         "max_age": 35,
+        "min_birth_date": null,
+        "max_birth_date": null,
+        "age_basis": null,
+        "height_min_male_cm": null,
+        "height_min_female_cm": null,
+        "weight_tolerance_kg": null,
+        "min_experience_years": null,
+        "kpss_years": [],
+        "requires_military_completed": false,
+        "residence_city": null,
+        "shift_work": false,
         "gender": null,
         "special_notes": [
           "Kimya Bölümü lisans mezunu olmak",
           "Anorganik Kimya alanında tezli yüksek lisans ya da doktora öğrencisi olmak",
           "Doktora öğrencisi ise eğitiminin ilk yılında olmak",
           "ALES en az 70 puan",
-          "Merkezi yabancı dil sınavından en az 65 puan"
+          "Yabancı dil en az 65 puan"
         ]
       },
       {
@@ -46395,21 +46890,35 @@
         "education_level": "lisans",
         "accepts_any_department": false,
         "departments": [
-          "Moleküler Biyoloji Genetik"
+          "Moleküler Biyoloji ve Genetik Bölümü"
         ],
         "osym_codes": [
           "4535"
         ],
         "score_type": "ALES",
+        "kpss_score_types": [],
         "min_kpss": null,
         "cert_codes": [],
         "cert_notes": [],
         "yds_min_score": 65,
         "max_age": 35,
+        "min_birth_date": null,
+        "max_birth_date": null,
+        "age_basis": null,
+        "height_min_male_cm": null,
+        "height_min_female_cm": null,
+        "weight_tolerance_kg": null,
+        "min_experience_years": null,
+        "kpss_years": [],
+        "requires_military_completed": false,
+        "residence_city": null,
+        "shift_work": false,
         "gender": null,
         "special_notes": [
           "Moleküler Biyoloji ve Genetik Bölümü lisans mezunu olmak",
-          "Moleküler Biyoloji ve Genetik Anabilim Dalı'nda tezli yüksek lisans öğrencisi olup eğitiminin en fazla 3. döneminde olmak"
+          "Moleküler Biyoloji ve Genetik Anabilim Dalı'nda tezli yüksek lisans öğrencisi olup eğitiminin en fazla 3. döneminde olmak",
+          "ALES en az 70 puan",
+          "Yabancı dil en az 65 puan"
         ]
       },
       {
@@ -46419,21 +46928,35 @@
         "education_level": "lisans",
         "accepts_any_department": false,
         "departments": [
-          "Moleküler Biyoloji Genetik"
+          "Moleküler Biyoloji ve Genetik Bölümü"
         ],
         "osym_codes": [
           "4535"
         ],
         "score_type": "ALES",
+        "kpss_score_types": [],
         "min_kpss": null,
         "cert_codes": [],
         "cert_notes": [],
         "yds_min_score": 65,
         "max_age": 35,
+        "min_birth_date": null,
+        "max_birth_date": null,
+        "age_basis": null,
+        "height_min_male_cm": null,
+        "height_min_female_cm": null,
+        "weight_tolerance_kg": null,
+        "min_experience_years": null,
+        "kpss_years": [],
+        "requires_military_completed": false,
+        "residence_city": null,
+        "shift_work": false,
         "gender": null,
         "special_notes": [
           "Moleküler Biyoloji ve Genetik Bölümü lisans mezunu olmak",
-          "Moleküler Biyoloji ve Genetik Anabilim Dalı'nda tezli yüksek lisans öğrencisi olup eğitiminin en fazla 3. döneminde olmak"
+          "Moleküler Biyoloji ve Genetik Anabilim Dalı'nda tezli yüksek lisans öğrencisi olup eğitiminin en fazla 3. döneminde olmak",
+          "ALES en az 70 puan",
+          "Yabancı dil en az 65 puan"
         ]
       },
       {
@@ -46451,58 +46974,93 @@
           "4611"
         ],
         "score_type": "ALES",
+        "kpss_score_types": [],
         "min_kpss": null,
         "cert_codes": [],
         "cert_notes": [],
         "yds_min_score": 65,
         "max_age": 35,
+        "min_birth_date": null,
+        "max_birth_date": null,
+        "age_basis": null,
+        "height_min_male_cm": null,
+        "height_min_female_cm": null,
+        "weight_tolerance_kg": null,
+        "min_experience_years": null,
+        "kpss_years": [],
+        "requires_military_completed": false,
+        "residence_city": null,
+        "shift_work": false,
         "gender": null,
         "special_notes": [
           "Elektronik Mühendisliği, Elektrik-Elektronik Mühendisliği veya Elektronik ve Haberleşme Mühendisliği bölümlerinin birinden lisans mezunu olmak",
-          "Bu alanlardan birinde veya Savunma Teknolojileri Anabilim Dalında tezli yüksek lisans öğrencisi olmak"
+          "Bu alanlardan birinde veya Savunma Teknolojileri Anabilim Dalında tezli yüksek lisans öğrencisi olmak",
+          "ALES en az 70 puan",
+          "Yabancı dil en az 65 puan"
         ]
       },
       {
         "sira": 5,
         "unvan": "Öğretim Görevlisi",
         "adet": 1,
-        "education_level": "lisans",
+        "education_level": "doktora",
         "accepts_any_department": false,
         "departments": [
-          "İnşaat Mühendisliği"
+          "İnşaat Mühendisliği Bölümü"
         ],
-        "osym_codes": [
-          "4661"
-        ],
+        "osym_codes": [],
         "score_type": "ALES",
+        "kpss_score_types": [],
         "min_kpss": null,
         "cert_codes": [],
         "cert_notes": [],
         "yds_min_score": 85,
         "max_age": null,
+        "min_birth_date": null,
+        "max_birth_date": null,
+        "age_basis": null,
+        "height_min_male_cm": null,
+        "height_min_female_cm": null,
+        "weight_tolerance_kg": null,
+        "min_experience_years": 1,
+        "kpss_years": [],
+        "requires_military_completed": false,
+        "residence_city": null,
+        "shift_work": false,
         "gender": null,
         "special_notes": [
           "İnşaat Mühendisliği Bölümü lisans mezunu olmak",
           "Herhangi bir mühendislik alanında doktora mezunu olmak",
-          "Doktora mezuniyetinden sonra en az 1 yıl mühendislik alanında laboratuvar tecrübesine sahip olmak",
-          "Bilimsel Araştırma Projeleri Koordinatörlüğü’nde görevlendirilmek üzere"
+          "Doktora mezuniyetinden sonra en az 1 (bir) yıl mühendislik alanında laboratuvar tecrübesine sahip olmak",
+          "ALES en az 70 puan",
+          "Yabancı dil en az 85 puan"
         ]
       }
     ]
   },
   "2307": {
-    "version": "4.1",
+    "version": "4.2",
     "job_id": 2307,
     "text_sha256": "f3e023d36550da1c1548626f1cab3c4df4bfe7a02f652861cc30df7dbcb55730",
     "source_type": "local_pdf",
+    "is_scanned_pdf": false,
     "pdf_local_path": "data/documents/sbb_2307.pdf",
-    "extracted_at": "2026-12-25T13:55:50.707861+00:00",
-    "fetch_note": "resmi_gazete_pdf:16205c",
+    "extracted_at": "2026-12-28T17:02:16.964054+00:00",
+    "fetch_note": "local_pdf:16205c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "is_cancellation_or_correction": false,
+    "date_verified": true,
+    "application_start_date": "2026-12-25",
+    "application_end_date": "2027-01-08",
+    "exam_date": "2027-01-15",
+    "application_date_quote": "cak başvurular kabul edilmeyecektir. --- SAYFA 4 --- Duyuru Başlama Tarihi 25.12.2026 Son Başvuru Tarihi 08.01.2027 Akademik 4. Erkek adaylar için askerlik hizmetini tamamlamış olması, 5. Eğitim",
+    "date_source": "pdf_explicit_range",
+    "date_confidence": "high",
+    "application_method": "Şahsen veya Posta",
     "pdf_verified": true,
     "is_academic_doc": true,
     "is_non_recruitment_doc": false,
-    "summary_tr": "İstanbul Kültür Üniversitesi Rektörlüğü tarafından 2 akademik birimde toplam 4 kadro ilan edilmiştir. Meslek Yüksekokulu Ulaştırma Hizmetleri Bölümü Sivil Havacılık Kabin Hizmetleri Programında 1 Öğr. Gör. (Ders Verecek), Mühendislik Fakültesi Bilgisayar Mühendisliği Bölümünde 1 Arş. Gör., Meslek Yüksekokulu Uçuş Harekât Yöneticiliği Programında 1 Doktor Öğretim Üyesi ve Elektrik ve Elektronik Mühendisliği Bölümünde 1 Profesör kadrosu bulunmaktadır. Başvuru süresi 25.12.2026 - 08.01.2027 tarihle",
+    "summary_tr": "İstanbul Kültür Üniversitesi Rektörlüğü tarafından 25.12.2026 tarihinde yayımlanan ilan ile akademik birimlerde Öğretim Görevlisi, Araştırma Görevlisi ve Doktor Öğretim Üyesi kadroları için başvurular alınmaktadır. Başvuru süresi 08.01.2027'de sona eriyor, giriş sınavı 15.01.2027 tarihinde yapılacak.",
     "positions": [
       {
         "sira": 1,
@@ -46515,11 +47073,23 @@
         ],
         "osym_codes": [],
         "score_type": "OZEL",
+        "kpss_score_types": [],
         "min_kpss": null,
         "cert_codes": [],
         "cert_notes": [],
         "yds_min_score": null,
         "max_age": null,
+        "min_birth_date": null,
+        "max_birth_date": null,
+        "age_basis": null,
+        "height_min_male_cm": null,
+        "height_min_female_cm": null,
+        "weight_tolerance_kg": null,
+        "min_experience_years": 15,
+        "kpss_years": [],
+        "requires_military_completed": false,
+        "residence_city": null,
+        "shift_work": false,
         "gender": null,
         "special_notes": [
           "Tezli Yüksek Lisans Mezunu Olmak",
@@ -46530,22 +47100,30 @@
         "sira": 2,
         "unvan": "Arş. Gör.",
         "adet": 1,
-        "education_level": "lisans",
+        "education_level": "yukseklisans",
         "accepts_any_department": false,
         "departments": [
-          "Bilgisayar Mühendisliği",
-          "Kontrol ve Otomasyon Mühendisliği"
+          "Bilgisayar Mühendisliği"
         ],
-        "osym_codes": [
-          "4531",
-          "4611"
-        ],
-        "score_type": "P3",
+        "osym_codes": [],
+        "score_type": "OZEL",
+        "kpss_score_types": [],
         "min_kpss": 70,
         "cert_codes": [],
         "cert_notes": [],
         "yds_min_score": 50,
         "max_age": null,
+        "min_birth_date": null,
+        "max_birth_date": null,
+        "age_basis": null,
+        "height_min_male_cm": null,
+        "height_min_female_cm": null,
+        "weight_tolerance_kg": null,
+        "min_experience_years": null,
+        "kpss_years": [],
+        "requires_military_completed": false,
+        "residence_city": null,
+        "shift_work": false,
         "gender": null,
         "special_notes": [
           "Bilgisayar Mühendisliği Bölümü Lisans Mezunu Olmak",
@@ -46559,70 +47137,43 @@
         "education_level": "doktora",
         "accepts_any_department": false,
         "departments": [
-          "Uçuş Harekât Yöneticiliği",
-          "İşletme Yönetimi",
-          "Sağlık Yönetimi"
+          "Uçuş Harekât Yöneticiliği"
         ],
         "osym_codes": [],
         "score_type": "OZEL",
+        "kpss_score_types": [],
         "min_kpss": null,
         "cert_codes": [],
         "cert_notes": [],
         "yds_min_score": null,
         "max_age": null,
+        "min_birth_date": null,
+        "max_birth_date": null,
+        "age_basis": null,
+        "height_min_male_cm": null,
+        "height_min_female_cm": null,
+        "weight_tolerance_kg": null,
+        "min_experience_years": null,
+        "kpss_years": [],
+        "requires_military_completed": false,
+        "residence_city": null,
+        "shift_work": false,
         "gender": null,
         "special_notes": [
           "Havacılık Yönetimi Bölümü Lisans Mezunu Olmak",
-          "İşletme Alanında Tezli Yüksek Lisans Yapmış Olmak"
-        ]
-      },
-      {
-        "sira": 4,
-        "unvan": "Profesör",
-        "adet": 1,
-        "education_level": "doktora",
-        "accepts_any_department": false,
-        "departments": [
-          "Elektrik ve Elektronik Mühendisliği",
-          "Biyomedikal Mühendisliği",
-          "Özel Hukuk",
-          "Medeni Hukuk"
-        ],
-        "osym_codes": [
-          "4611",
-          "4419"
-        ],
-        "score_type": "OZEL",
-        "min_kpss": null,
-        "cert_codes": [],
-        "cert_notes": [],
-        "yds_min_score": 85,
-        "max_age": null,
-        "gender": null,
-        "special_notes": [
-          "Elektrik ve Elektronik Mühendisliği Bölümü Lisans Mezunu Olmak",
-          "Biyomedikal Mühendisliği Alanlarından Birinden Lisans Mezun Olmak"
+          "İşletme Yönetimi Alanında Tezli Yüksek Lisans Yapmış Olmak"
         ]
       }
-    ],
-    "date_verified": true,
-    "application_start_date": "2026-12-25",
-    "application_end_date": "2027-01-08",
-    "exam_date": null,
-    "application_date_quote": "cak başvurular kabul edilmeyecektir. --- SAYFA 4 --- Duyuru Başlama Tarihi 25.12.2026 Son Başvuru Tarihi 08.01.2027 Akademik 4. Erkek adaylar için askerlik hizmetini tamamlamış olması, 5. Eğitim",
-    "date_source": "pdf_explicit_range",
-    "date_confidence": "high",
-    "application_method": "Şahsen veya Posta",
-    "is_cancellation_or_correction": false
+    ]
   },
   "2305": {
-    "version": "4.1",
+    "version": "4.2",
     "job_id": 2305,
     "text_sha256": "59589eb98087bcb089e40fc9b13bc373421024dab721edda98c0dd5acebff8a8",
     "source_type": "local_pdf",
     "is_scanned_pdf": true,
     "pdf_local_path": "data/documents/sbb_2305.pdf",
-    "extracted_at": "2026-12-27T21:07:08.920576+00:00",
+    "extracted_at": "2026-12-28T17:02:18.834290+00:00",
     "fetch_note": "local_pdf:125c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "is_cancellation_or_correction": false,
@@ -46637,41 +47188,82 @@
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
-    "summary_tr": "Şırnak Üniversitesi Rektörlüğü tarafından 657 Sayılı Kanun'un 4/B maddesi kapsamında sözleşmeli personel alım ilanı yayımlanmıştır.",
-    "positions": []
+    "summary_tr": "Şırnak Üniversitesi Rektörlüğü'ne bağlı 657 Sayılı Kanun'un 4/B maddesi kapsamında sözleşmeli personel alım ilanı duyurulmuştur.",
+    "positions": [],
+    "personal_conditions": {
+      "min_birth_date": null,
+      "max_birth_date": null,
+      "max_age": null,
+      "age_basis": null,
+      "height_min_male_cm": null,
+      "height_min_female_cm": null,
+      "weight_tolerance_kg": null,
+      "min_experience_years": null,
+      "kpss_years": [],
+      "kpss_score_types": [],
+      "requires_military_completed": false,
+      "residence_city": null,
+      "shift_work": false,
+      "requires_physical_exam": false,
+      "evidence_quotes": {}
+    },
+    "kpss_years": [],
+    "sync_checked_at": "2026-12-28T17:04:00.593748+00:00",
+    "sync_check_version": "4.2"
   },
   "2304": {
     "version": "4.2",
     "job_id": 2304,
-    "text_sha256": "",
-    "source_type": "scanned_pdf",
-    "is_scanned_pdf": true,
-    "pdf_local_path": "data/documents/sbb_2304.pdf",
-    "extracted_at": "2026-12-27T21:07:17.709979+00:00",
-    "pdf_verified": false,
-    "is_academic_doc": false,
-    "is_non_recruitment_doc": false,
-    "summary_tr": "",
-    "positions": [],
+    "text_sha256": "051a86d9dd1a3ceeb868fc81e95087d4dfa51de8aa92736ef092874f60df7018",
+    "source_type": "db_raw_content",
+    "is_scanned_pdf": false,
+    "pdf_local_path": null,
+    "extracted_at": "2026-12-28T17:02:37.254032+00:00",
+    "fetch_note": "db_raw:269c",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "is_cancellation_or_correction": false,
     "date_verified": false,
-    "date_source": "scanned_pdf_pending_vl",
-    "fetch_note": "resmi_gazete_pdf_low_text:93c",
     "application_start_date": "",
     "application_end_date": "",
     "exam_date": null,
     "application_date_quote": "",
+    "date_source": "none",
     "date_confidence": "low",
     "application_method": "",
-    "is_cancellation_or_correction": false
+    "pdf_verified": false,
+    "is_academic_doc": false,
+    "is_non_recruitment_doc": false,
+    "summary_tr": "Belge metni sadece ilan başlığı ve kurum bilgisini içeriyor; pozisyon, adet, şart ve tarih bilgisi bulunmuyor.",
+    "positions": [],
+    "personal_conditions": {
+      "min_birth_date": null,
+      "max_birth_date": null,
+      "max_age": null,
+      "age_basis": null,
+      "height_min_male_cm": null,
+      "height_min_female_cm": null,
+      "weight_tolerance_kg": null,
+      "min_experience_years": null,
+      "kpss_years": [],
+      "kpss_score_types": [],
+      "requires_military_completed": false,
+      "residence_city": null,
+      "shift_work": false,
+      "requires_physical_exam": false,
+      "evidence_quotes": {}
+    },
+    "kpss_years": [],
+    "sync_checked_at": "2026-12-28T17:04:00.593748+00:00",
+    "sync_check_version": "4.2"
   },
   "2303": {
-    "version": "4.1",
+    "version": "4.2",
     "job_id": 2303,
     "text_sha256": "541d29105e121c5dc28536a2c078a03c6b548b66d3965a9d054cd3702e1ae341",
     "source_type": "local_pdf",
     "is_scanned_pdf": true,
     "pdf_local_path": "data/documents/sbb_2303.pdf",
-    "extracted_at": "2026-12-27T21:07:19.354096+00:00",
+    "extracted_at": "2026-12-28T17:02:39.592734+00:00",
     "fetch_note": "local_pdf:150c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "is_cancellation_or_correction": false,
@@ -46686,17 +47278,37 @@
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
-    "summary_tr": "Kültür ve Turizm Bakanlığı Döner Sermaye İşletmesi Merkez Müdürlüğü'ne bağlı 7 sözleşmeli personel alımı ilanı.",
-    "positions": []
+    "summary_tr": "Kültür ve Turizm Bakanlığı Döner Sermaye İşletmesi Merkez Müdürlüğü'ne bağlı 7 Sözleşmeli Personel Alımı İlanı (13348/1-1) belgesinde pozisyon, adet, şartlar ve başvuru tarihleri bulunmamaktadır.",
+    "positions": [],
+    "personal_conditions": {
+      "min_birth_date": null,
+      "max_birth_date": null,
+      "max_age": null,
+      "age_basis": null,
+      "height_min_male_cm": null,
+      "height_min_female_cm": null,
+      "weight_tolerance_kg": null,
+      "min_experience_years": null,
+      "kpss_years": [],
+      "kpss_score_types": [],
+      "requires_military_completed": false,
+      "residence_city": null,
+      "shift_work": false,
+      "requires_physical_exam": false,
+      "evidence_quotes": {}
+    },
+    "kpss_years": [],
+    "sync_checked_at": "2026-12-28T17:04:00.593748+00:00",
+    "sync_check_version": "4.2"
   },
   "2302": {
-    "version": "4.1",
+    "version": "4.2",
     "job_id": 2302,
     "text_sha256": "bc17e35eb11a9868c1bbb69b10a08edaa96318acad49c415dd87658fed168705",
     "source_type": "local_pdf",
     "is_scanned_pdf": false,
     "pdf_local_path": "data/documents/sbb_2302.pdf",
-    "extracted_at": "2026-12-27T21:07:22.368558+00:00",
+    "extracted_at": "2026-12-28T17:02:41.469086+00:00",
     "fetch_note": "local_pdf:317c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "is_cancellation_or_correction": false,
@@ -46711,22 +47323,52 @@
     "pdf_verified": false,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
-    "summary_tr": "Belge metni sadece ilan başlıklarını içerir; kadro, pozisyon, adet, eğitim, bölüm, puan türü, yaş, sertifika veya başvuru tarihi gibi detaylar bulunmamaktadır.",
-    "positions": []
+    "summary_tr": "Belge metni yalnızca ilan başlıklarını içerir; kadro, pozisyon, adet, eğitim, bölüm, puan türü, yaş, sertifika ve başvuru tarihi gibi detaylar bulunmamaktadır.",
+    "positions": [],
+    "personal_conditions": {
+      "min_birth_date": null,
+      "max_birth_date": null,
+      "max_age": null,
+      "age_basis": null,
+      "height_min_male_cm": null,
+      "height_min_female_cm": null,
+      "weight_tolerance_kg": null,
+      "min_experience_years": null,
+      "kpss_years": [],
+      "kpss_score_types": [],
+      "requires_military_completed": false,
+      "residence_city": null,
+      "shift_work": false,
+      "requires_physical_exam": false,
+      "evidence_quotes": {}
+    },
+    "kpss_years": [],
+    "sync_checked_at": "2026-12-28T17:04:00.593748+00:00",
+    "sync_check_version": "4.2"
   },
   "2301": {
-    "version": "4.1",
+    "version": "4.2",
     "job_id": 2301,
     "text_sha256": "396a16fa3d9f8446d869c3b8c06e32c8d5715516e3d88fa9d053b7b88da05b9c",
     "source_type": "local_pdf",
+    "is_scanned_pdf": false,
     "pdf_local_path": "data/documents/sbb_2301.pdf",
-    "extracted_at": "2026-12-25T13:56:15.660880+00:00",
-    "fetch_note": "resmi_gazete_pdf:16096c",
+    "extracted_at": "2026-12-28T17:02:52.344097+00:00",
+    "fetch_note": "local_pdf:16096c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "is_cancellation_or_correction": false,
+    "date_verified": true,
+    "application_start_date": "2027-03-29",
+    "application_end_date": "2027-04-02",
+    "exam_date": "2027-05-06",
+    "application_date_quote": "imliğini ibraz ederek temin edebileceklerdir. 2- Başvurular 29 Mart – 02 Nisan 2027 tarihleri arasında Bakanlığımızın ibraz ederek temin edebileceklerdir. 2-",
+    "date_source": "pdf_explicit_range",
+    "date_confidence": "high",
+    "application_method": "E-Posta veya Şahsen / Posta",
     "pdf_verified": true,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
-    "summary_tr": "İçişleri Bakanlığı, 20 İl Planlama Uzman Yardımcısı kadrosu için KPSS P3 ve KPSS P4 puan türleriyle giriş (sözlü) sınavı yapacak. Hukuk Fakültesi için 5, Siyasal Bilgiler/İktisat/İşletme/İktisadi ve İdari Bilimler Fakülteleri için 15 kadro mevcuttur. Yaş sınırı 35, KPSS barajı 70, sözlü sınav barajı 70 puandır.",
+    "summary_tr": "İçişleri Bakanlığı'na 20 İl Planlama Uzman Yardımcısı kadrosu için başvuru alınır. KPSS P3/P4 puan türleri ile Hukuk ve Siyasal Bilgiler/İktisat/İşletme/İktisadi ve İdari Bilimler fakülteleri mezunları başvurabilir. Sözlü sınav 06-07 Mayıs 2027'de Ankara'da yapılır.",
     "positions": [
       {
         "sira": 1,
@@ -46735,21 +47377,39 @@
         "education_level": "lisans",
         "accepts_any_department": false,
         "departments": [
-          "Hukuk"
+          "Hukuk Fakültesi"
         ],
         "osym_codes": [
           "4419"
         ],
-        "score_type": "P3",
+        "score_type": "KPSS_A",
+        "kpss_score_types": [
+          "P4",
+          "P33"
+        ],
         "min_kpss": 70,
         "cert_codes": [],
         "cert_notes": [],
         "yds_min_score": null,
         "max_age": 35,
+        "min_birth_date": "1992-01-02",
+        "max_birth_date": null,
+        "age_basis": "jan1",
+        "height_min_male_cm": null,
+        "height_min_female_cm": null,
+        "weight_tolerance_kg": null,
+        "min_experience_years": null,
+        "kpss_years": [
+          2025,
+          2026
+        ],
+        "requires_military_completed": false,
+        "residence_city": null,
+        "shift_work": false,
         "gender": null,
         "special_notes": [
-          "Sözlü sınav barajı 70",
-          "En fazla 3 il/fakülte-bölüm tercihi"
+          "En fazla 3 il/fakülte-bölüm tercihi",
+          "Sözlü sınav en az 70 puan"
         ]
       },
       {
@@ -46762,43 +47422,81 @@
           "Siyasal Bilgiler",
           "İktisat",
           "İşletme",
-          "İktisadi ve İdari Bilimler"
+          "İktisadi ve İdari Bilimler Fakülteleri"
         ],
         "osym_codes": [
           "4421",
           "4431"
         ],
         "score_type": "KPSS_A",
+        "kpss_score_types": [
+          "P4",
+          "P33"
+        ],
         "min_kpss": 70,
         "cert_codes": [],
         "cert_notes": [],
         "yds_min_score": null,
         "max_age": 35,
+        "min_birth_date": "1992-01-02",
+        "max_birth_date": null,
+        "age_basis": "jan1",
+        "height_min_male_cm": null,
+        "height_min_female_cm": null,
+        "weight_tolerance_kg": null,
+        "min_experience_years": null,
+        "kpss_years": [
+          2025,
+          2026
+        ],
+        "requires_military_completed": false,
+        "residence_city": null,
+        "shift_work": false,
         "gender": null,
         "special_notes": [
-          "Sözlü sınav barajı 70",
-          "En fazla 3 il/fakülte-bölüm tercihi"
+          "En fazla 3 il/fakülte-bölüm tercihi",
+          "Sözlü sınav en az 70 puan"
         ]
       }
     ],
-    "date_verified": true,
-    "application_start_date": "2027-03-29",
-    "application_end_date": "2027-04-02",
-    "exam_date": null,
-    "application_date_quote": "imliğini ibraz ederek temin edebileceklerdir. 2- Başvurular 29 Mart – 02 Nisan 2027 tarihleri arasında Bakanlığımızın ibraz ederek temin edebileceklerdir. 2-",
-    "date_source": "pdf_explicit_range",
-    "date_confidence": "high",
-    "application_method": "E-Posta veya Şahsen / Posta",
-    "is_cancellation_or_correction": false
+    "personal_conditions": {
+      "min_birth_date": null,
+      "max_birth_date": null,
+      "max_age": 35,
+      "age_basis": "jan1",
+      "height_min_male_cm": null,
+      "height_min_female_cm": null,
+      "weight_tolerance_kg": null,
+      "min_experience_years": null,
+      "kpss_years": [
+        2025,
+        2026
+      ],
+      "kpss_score_types": [
+        "P4",
+        "P33"
+      ],
+      "requires_military_completed": false,
+      "residence_city": null,
+      "shift_work": false,
+      "requires_physical_exam": false,
+      "evidence_quotes": {
+        "max_age": "cak ayının birinci günü itibarıyla otuz beş yaşını doldurmamış olmak (01.01.1992 tarihinden sonra doğanlar)"
+      }
+    },
+    "kpss_years": [
+      2025,
+      2026
+    ]
   },
   "2300": {
-    "version": "4.1",
+    "version": "4.2",
     "job_id": 2300,
     "text_sha256": "a6235ab0cd6b74a2cf23af16e22d3b1bfdb1786ad7c50d5e7a5d1cd76d3ea334",
     "source_type": "local_pdf",
     "is_scanned_pdf": true,
     "pdf_local_path": "data/documents/sbb_2300.pdf",
-    "extracted_at": "2026-12-27T21:07:33.930029+00:00",
+    "extracted_at": "2026-12-28T17:02:54.278700+00:00",
     "fetch_note": "local_pdf:121c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "is_cancellation_or_correction": false,
@@ -46813,18 +47511,18 @@
     "pdf_verified": true,
     "is_academic_doc": false,
     "is_non_recruitment_doc": true,
-    "summary_tr": "Eskişehir Osmangazi Üniversitesi Rektörlüğü'ne ait 13408/1-1 numaralı ihale katılım yasağı kararıdır. Bu belge personel alım ilanı değildir.",
+    "summary_tr": "Eskişehir Osmangazi Üniversitesi Rektörlüğü tarafından 13408/1-1 numaralı ihale katılım yasağı kararı duyurulmuştur. Bu belge personel alım ilanı değildir.",
     "positions": []
   },
   "2299": {
-    "version": "4.1",
+    "version": "4.2",
     "job_id": 2299,
-    "text_sha256": "baa079c9df7f126a1dd47713054dbe2acd33d54437d775cf484eaaa3e383335e",
-    "source_type": "local_pdf",
+    "text_sha256": "6de30bc6cc1d1f36e7c8b4c5f02ef5d50c6280d3ecd97bd09996e9e34aac9907",
+    "source_type": "db_raw_content",
     "is_scanned_pdf": false,
-    "pdf_local_path": "data/documents/sbb_2299.pdf",
-    "extracted_at": "2026-12-27T21:08:17.197268+00:00",
-    "fetch_note": "resmi_gazete_pdf:2332c",
+    "pdf_local_path": null,
+    "extracted_at": "2026-12-28T17:03:11.816894+00:00",
+    "fetch_note": "db_raw:346c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "is_cancellation_or_correction": false,
     "date_verified": false,
@@ -46835,11 +47533,31 @@
     "date_source": "none",
     "date_confidence": "low",
     "application_method": "",
-    "pdf_verified": true,
+    "pdf_verified": false,
     "is_academic_doc": false,
-    "is_non_recruitment_doc": true,
-    "summary_tr": "Bu belge bir ilan değildir; Çevre, Şehircilik ve İklim Değişikliği Bakanlığı Milli Emlak Genel Müdürlüğü'ne ait 15 sayfalık ihalelere katılma yasağı kararlarıdır.",
-    "positions": []
+    "is_non_recruitment_doc": false,
+    "summary_tr": "Belge metni sadece ilan başlığı, kurum, yayın tarihi ve PDF bağlantısını içerir; kadro, pozisyon, başvuru tarihi veya şart bilgisi bulunmamaktadır.",
+    "positions": [],
+    "personal_conditions": {
+      "min_birth_date": null,
+      "max_birth_date": null,
+      "max_age": null,
+      "age_basis": null,
+      "height_min_male_cm": null,
+      "height_min_female_cm": null,
+      "weight_tolerance_kg": null,
+      "min_experience_years": null,
+      "kpss_years": [],
+      "kpss_score_types": [],
+      "requires_military_completed": false,
+      "residence_city": null,
+      "shift_work": false,
+      "requires_physical_exam": false,
+      "evidence_quotes": {}
+    },
+    "kpss_years": [],
+    "sync_checked_at": "2026-12-28T17:04:00.593748+00:00",
+    "sync_check_version": "4.2"
   },
   "2322": {
     "version": "4.2",
@@ -46978,7 +47696,9 @@
     "date_source": "none",
     "date_confidence": "low",
     "application_method": "",
-    "is_cancellation_or_correction": false
+    "is_cancellation_or_correction": false,
+    "sync_checked_at": "2026-12-28T17:04:00.593748+00:00",
+    "sync_check_version": "4.2"
   },
   "2332": {
     "version": "4.2",
@@ -47224,18 +47944,28 @@
     ]
   },
   "2333": {
-    "version": "4.1",
+    "version": "4.2",
     "job_id": 2333,
     "text_sha256": "d4e1bc13457360271b9c610e891e24013f72f3a6b28ec358e9f1141d795082c7",
-    "source_type": "resmi_gazete_pdf",
+    "source_type": "local_pdf",
+    "is_scanned_pdf": false,
     "pdf_local_path": "data/documents/sbb_2333.pdf",
-    "extracted_at": "2026-12-26T13:07:50.716248+00:00",
-    "fetch_note": "resmi_gazete_pdf:12141c",
+    "extracted_at": "2026-12-28T16:59:13.361242+00:00",
+    "fetch_note": "local_pdf:12141c",
     "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "is_cancellation_or_correction": false,
+    "date_verified": true,
+    "application_start_date": "2027-02-01",
+    "application_end_date": "2027-02-05",
+    "exam_date": "2027-03-01",
+    "application_date_quote": "4. BAŞVURU YERİ, TARİHİ VE ŞEKLİ: a) Başvurular, 01/02/2027 – 05/02/2027 tarihleri arasında e-Devlet Kapısı Tekirdağ Büyükşehir Belediyesi – Kariyer Kap",
+    "date_source": "pdf_explicit_range",
+    "date_confidence": "high",
+    "application_method": "Kariyer Kapısı (e-Devlet)",
     "pdf_verified": true,
     "is_academic_doc": false,
     "is_non_recruitment_doc": false,
-    "summary_tr": "Tekirdağ Büyükşehir Belediyesi, Elektrik, Makine ve İnşaat Mühendisliği bölümlerinden mezun olmak ve en az B sınıfı sürücü belgesine sahip olmak şartıyla toplam 12 adet TH sınıfı Mühendis kadrosu için KPSS P3 taban puanı 70 ile ilan açmıştır.",
+    "summary_tr": "Tekirdağ Büyükşehir Belediyesi, Elektrik, Makine ve İnşaat Mühendisliği mezunları için toplam 12 Mühendis kadrosu ilan etmiştir. Başvurular 01-05 Şubat 2027 tarihleri arasında Kariyer Kapısı üzerinden yapılacaktır.",
     "positions": [
       {
         "sira": 1,
@@ -47250,6 +47980,9 @@
           "4611"
         ],
         "score_type": "P3",
+        "kpss_score_types": [
+          "P3"
+        ],
         "min_kpss": 70,
         "cert_codes": [
           "6519"
@@ -47259,6 +47992,19 @@
         ],
         "yds_min_score": null,
         "max_age": null,
+        "min_birth_date": null,
+        "max_birth_date": null,
+        "age_basis": null,
+        "height_min_male_cm": null,
+        "height_min_female_cm": null,
+        "weight_tolerance_kg": null,
+        "min_experience_years": null,
+        "kpss_years": [
+          2026
+        ],
+        "requires_military_completed": false,
+        "residence_city": null,
+        "shift_work": false,
         "gender": null,
         "special_notes": [
           "Sözlü sınav",
@@ -47278,6 +48024,9 @@
           "4639"
         ],
         "score_type": "P3",
+        "kpss_score_types": [
+          "P3"
+        ],
         "min_kpss": 70,
         "cert_codes": [
           "6519"
@@ -47287,6 +48036,19 @@
         ],
         "yds_min_score": null,
         "max_age": null,
+        "min_birth_date": null,
+        "max_birth_date": null,
+        "age_basis": null,
+        "height_min_male_cm": null,
+        "height_min_female_cm": null,
+        "weight_tolerance_kg": null,
+        "min_experience_years": null,
+        "kpss_years": [
+          2026
+        ],
+        "requires_military_completed": false,
+        "residence_city": null,
+        "shift_work": false,
         "gender": null,
         "special_notes": [
           "Sözlü sınav",
@@ -47306,6 +48068,9 @@
           "4661"
         ],
         "score_type": "P3",
+        "kpss_score_types": [
+          "P3"
+        ],
         "min_kpss": 70,
         "cert_codes": [
           "6519"
@@ -47315,6 +48080,19 @@
         ],
         "yds_min_score": null,
         "max_age": null,
+        "min_birth_date": null,
+        "max_birth_date": null,
+        "age_basis": null,
+        "height_min_male_cm": null,
+        "height_min_female_cm": null,
+        "weight_tolerance_kg": null,
+        "min_experience_years": null,
+        "kpss_years": [
+          2026
+        ],
+        "requires_military_completed": false,
+        "residence_city": null,
+        "shift_work": false,
         "gender": null,
         "special_notes": [
           "Sözlü sınav",
@@ -47322,16 +48100,30 @@
         ]
       }
     ],
-    "is_scanned_pdf": false,
-    "date_verified": true,
-    "application_start_date": "2027-02-01",
-    "application_end_date": "2027-02-05",
-    "exam_date": null,
-    "application_date_quote": "4. BAŞVURU YERİ, TARİHİ VE ŞEKLİ: a) Başvurular, 01/02/2027 – 05/02/2027 tarihleri arasında e-Devlet Kapısı Tekirdağ Büyükşehir Belediyesi – Kariyer Kap",
-    "date_source": "pdf_explicit_range",
-    "date_confidence": "high",
-    "application_method": "Kariyer Kapısı (e-Devlet)",
-    "is_cancellation_or_correction": false
+    "personal_conditions": {
+      "min_birth_date": null,
+      "max_birth_date": null,
+      "max_age": null,
+      "age_basis": null,
+      "height_min_male_cm": null,
+      "height_min_female_cm": null,
+      "weight_tolerance_kg": null,
+      "min_experience_years": null,
+      "kpss_years": [
+        2026
+      ],
+      "kpss_score_types": [
+        "P3"
+      ],
+      "requires_military_completed": false,
+      "residence_city": null,
+      "shift_work": false,
+      "requires_physical_exam": false,
+      "evidence_quotes": {}
+    },
+    "kpss_years": [
+      2026
+    ]
   },
   "2330": {
     "version": "4.2",
@@ -47444,7 +48236,9 @@
     "date_source": "none",
     "date_confidence": "low",
     "application_method": "E-Posta / Elektronik Başvuru",
-    "is_cancellation_or_correction": false
+    "is_cancellation_or_correction": false,
+    "sync_checked_at": "2026-12-28T17:04:00.593748+00:00",
+    "sync_check_version": "4.2"
   },
   "2337": {
     "version": "4.2",
@@ -47972,26 +48766,47 @@
   "2335": {
     "version": "4.2",
     "job_id": 2335,
-    "text_sha256": "",
-    "source_type": "scanned_pdf",
-    "is_scanned_pdf": true,
-    "pdf_local_path": "data/documents/sbb_2335.pdf",
-    "extracted_at": "2026-12-27T21:04:49.104107+00:00",
-    "pdf_verified": false,
-    "is_academic_doc": false,
-    "is_non_recruitment_doc": false,
-    "summary_tr": "",
-    "positions": [],
+    "text_sha256": "1c08265fecd85d8344ba042d345917eda0d015a49f9f98f991d77fdf6af5081d",
+    "source_type": "db_raw_content",
+    "is_scanned_pdf": false,
+    "pdf_local_path": null,
+    "extracted_at": "2026-12-28T16:59:05.312905+00:00",
+    "fetch_note": "db_raw:256c",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "is_cancellation_or_correction": false,
     "date_verified": false,
-    "date_source": "scanned_pdf_pending_vl",
-    "fetch_note": "resmi_gazete_pdf_low_text:66c",
     "application_start_date": "",
     "application_end_date": "",
     "exam_date": null,
     "application_date_quote": "",
+    "date_source": "none",
     "date_confidence": "low",
     "application_method": "",
-    "is_cancellation_or_correction": false
+    "pdf_verified": false,
+    "is_academic_doc": false,
+    "is_non_recruitment_doc": false,
+    "summary_tr": "Akdeniz Üniversitesi Rektörlüğü'ne ait 27.12.2026 tarihli Resmi Gazete'de yer alan duyuru metni, ilan metni ve belge bağlantısı dışında herhangi bir alım kadrosu, pozisyon veya başvuru şartı içermemektedir.",
+    "positions": [],
+    "personal_conditions": {
+      "min_birth_date": null,
+      "max_birth_date": null,
+      "max_age": null,
+      "age_basis": null,
+      "height_min_male_cm": null,
+      "height_min_female_cm": null,
+      "weight_tolerance_kg": null,
+      "min_experience_years": null,
+      "kpss_years": [],
+      "kpss_score_types": [],
+      "requires_military_completed": false,
+      "residence_city": null,
+      "shift_work": false,
+      "requires_physical_exam": false,
+      "evidence_quotes": {}
+    },
+    "kpss_years": [],
+    "sync_checked_at": "2026-12-28T17:04:00.593748+00:00",
+    "sync_check_version": "4.2"
   },
   "2308": {
     "version": "4.2",
@@ -48023,7 +48838,9 @@
     "is_cancellation_or_correction": false,
     "is_non_recruitment_doc": false,
     "source_type": "local_pdf",
-    "pdf_local_path": "data/documents/sbb_2306.pdf"
+    "pdf_local_path": "data/documents/sbb_2306.pdf",
+    "sync_checked_at": "2026-12-28T17:04:00.593748+00:00",
+    "sync_check_version": "4.2"
   },
   "2208": {
     "version": "4.1",
@@ -48419,7 +49236,7 @@
     "is_non_recruitment_doc": false
   },
   "2321": {
-    "version": "4.1",
+    "version": "4.2",
     "job_id": 2321,
     "source_type": "ilan_gov_tr_api",
     "pdf_local_path": null,
@@ -48431,10 +49248,12 @@
     "date_source": "pdf_explicit_range",
     "date_confidence": "high",
     "application_method": "Şahsen Başvuru",
-    "is_cancellation_or_correction": false
+    "is_cancellation_or_correction": false,
+    "sync_checked_at": "2026-12-28T17:04:00.593748+00:00",
+    "sync_check_version": "4.2"
   },
   "2318": {
-    "version": "4.1",
+    "version": "4.2",
     "job_id": 2318,
     "source_type": "ilan_gov_tr_api",
     "pdf_local_path": null,
@@ -48446,10 +49265,12 @@
     "date_source": "pdf_relative_duration",
     "date_confidence": "medium",
     "application_method": "Şahsen veya Posta",
-    "is_cancellation_or_correction": false
+    "is_cancellation_or_correction": false,
+    "sync_checked_at": "2026-12-28T17:04:00.593748+00:00",
+    "sync_check_version": "4.2"
   },
   "2317": {
-    "version": "4.1",
+    "version": "4.2",
     "job_id": 2317,
     "source_type": "ilan_gov_tr_api",
     "pdf_local_path": null,
@@ -48461,10 +49282,12 @@
     "date_source": "pdf_explicit_range",
     "date_confidence": "high",
     "application_method": "E-Posta / Elektronik Başvuru",
-    "is_cancellation_or_correction": false
+    "is_cancellation_or_correction": false,
+    "sync_checked_at": "2026-12-28T17:04:00.593748+00:00",
+    "sync_check_version": "4.2"
   },
   "2314": {
-    "version": "4.1",
+    "version": "4.2",
     "job_id": 2314,
     "source_type": "ilan_gov_tr_api",
     "pdf_local_path": null,
@@ -48476,10 +49299,12 @@
     "date_source": "none",
     "date_confidence": "low",
     "application_method": "Şahsen Başvuru",
-    "is_cancellation_or_correction": false
+    "is_cancellation_or_correction": false,
+    "sync_checked_at": "2026-12-28T17:04:00.593748+00:00",
+    "sync_check_version": "4.2"
   },
   "2312": {
-    "version": "4.1",
+    "version": "4.2",
     "job_id": 2312,
     "source_type": "ilan_gov_tr_api",
     "pdf_local_path": null,
@@ -48491,10 +49316,12 @@
     "date_source": "pdf_explicit_range",
     "date_confidence": "high",
     "application_method": "E-Posta veya Şahsen / Posta",
-    "is_cancellation_or_correction": false
+    "is_cancellation_or_correction": false,
+    "sync_checked_at": "2026-12-28T17:04:00.593748+00:00",
+    "sync_check_version": "4.2"
   },
   "2310": {
-    "version": "4.1",
+    "version": "4.2",
     "job_id": 2310,
     "source_type": "ilan_gov_tr_api",
     "pdf_local_path": null,
@@ -48506,10 +49333,12 @@
     "date_source": "none",
     "date_confidence": "low",
     "application_method": "Şahsen Başvuru",
-    "is_cancellation_or_correction": false
+    "is_cancellation_or_correction": false,
+    "sync_checked_at": "2026-12-28T17:04:00.593748+00:00",
+    "sync_check_version": "4.2"
   },
   "2292": {
-    "version": "4.1",
+    "version": "4.2",
     "job_id": 2292,
     "source_type": "ilan_gov_tr_api",
     "pdf_local_path": null,
@@ -48521,10 +49350,12 @@
     "date_source": "pdf_explicit_range",
     "date_confidence": "high",
     "application_method": "",
-    "is_cancellation_or_correction": false
+    "is_cancellation_or_correction": false,
+    "sync_checked_at": "2026-12-28T17:04:00.593748+00:00",
+    "sync_check_version": "4.2"
   },
   "2290": {
-    "version": "4.1",
+    "version": "4.2",
     "job_id": 2290,
     "source_type": "ilan_gov_tr_api",
     "pdf_local_path": null,
@@ -48536,10 +49367,12 @@
     "date_source": "none",
     "date_confidence": "low",
     "application_method": "Şahsen Başvuru",
-    "is_cancellation_or_correction": false
+    "is_cancellation_or_correction": false,
+    "sync_checked_at": "2026-12-28T17:04:00.593748+00:00",
+    "sync_check_version": "4.2"
   },
   "2289": {
-    "version": "4.1",
+    "version": "4.2",
     "job_id": 2289,
     "source_type": "ilan_gov_tr_api",
     "pdf_local_path": null,
@@ -48551,7 +49384,9 @@
     "date_source": "pdf_explicit_range",
     "date_confidence": "high",
     "application_method": "E-Posta / Elektronik Başvuru",
-    "is_cancellation_or_correction": false
+    "is_cancellation_or_correction": false,
+    "sync_checked_at": "2026-12-28T17:04:00.593748+00:00",
+    "sync_check_version": "4.2"
   },
   "2288": {
     "version": "4.1",
@@ -49227,5 +50062,2225 @@
     "date_confidence": "high",
     "application_method": "E-Posta veya Şahsen / Posta",
     "is_cancellation_or_correction": false
+  },
+  "2364": {
+    "version": "4.2",
+    "job_id": 2364,
+    "text_sha256": "43148dc5f3b51c71646c1d7cef18880b6dc0c51057699edc274f531fc605de7a",
+    "source_type": "db_raw_content",
+    "is_scanned_pdf": false,
+    "pdf_local_path": null,
+    "extracted_at": "2026-12-28T16:56:37.546289+00:00",
+    "fetch_note": "db_raw:351c",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "is_cancellation_or_correction": false,
+    "date_verified": false,
+    "application_start_date": "",
+    "application_end_date": "",
+    "exam_date": null,
+    "application_date_quote": "",
+    "date_source": "none",
+    "date_confidence": "low",
+    "application_method": "",
+    "pdf_verified": false,
+    "is_academic_doc": false,
+    "is_non_recruitment_doc": false,
+    "summary_tr": "Vakıflar Genel Müdürlüğü Müfettiş Yardımcılığı Giriş Sınavı ilanı için belge metninde kadro/pozisyon satırı veya başvuru şartı bulunmamaktadır.",
+    "positions": [],
+    "personal_conditions": {
+      "min_birth_date": null,
+      "max_birth_date": null,
+      "max_age": null,
+      "age_basis": null,
+      "height_min_male_cm": null,
+      "height_min_female_cm": null,
+      "weight_tolerance_kg": null,
+      "min_experience_years": null,
+      "kpss_years": [],
+      "kpss_score_types": [],
+      "requires_military_completed": false,
+      "residence_city": null,
+      "shift_work": false,
+      "requires_physical_exam": false,
+      "evidence_quotes": {}
+    },
+    "kpss_years": [],
+    "sync_checked_at": "2026-12-28T17:04:00.593748+00:00",
+    "sync_check_version": "4.2"
+  },
+  "2362": {
+    "version": "4.2",
+    "job_id": 2362,
+    "text_sha256": "3a8b28ece5fde32f7c6e39a0e38eaf2795512354f101f5db78a029567ec4dd32",
+    "source_type": "db_raw_content",
+    "is_scanned_pdf": false,
+    "pdf_local_path": null,
+    "extracted_at": "2026-12-28T16:56:37.573634+00:00",
+    "fetch_note": "db_raw:367c",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "is_cancellation_or_correction": false,
+    "date_verified": false,
+    "application_start_date": "",
+    "application_end_date": "",
+    "exam_date": null,
+    "application_date_quote": "",
+    "date_source": "none",
+    "date_confidence": "low",
+    "application_method": "",
+    "pdf_verified": false,
+    "is_academic_doc": false,
+    "is_non_recruitment_doc": false,
+    "summary_tr": "Uşak Üniversitesi Rektörlüğü tarafından 28.12.2026 tarihinde yayımlanan sözleşmeli personel alım ilanı. Belge metninde pozisyon, adet, eğitim, bölüm, KPSS, yaş, sertifika ve başvuru tarihi gibi herhangi bir kadro satırı veya şart bulunmamaktadır.",
+    "positions": [],
+    "personal_conditions": {
+      "min_birth_date": null,
+      "max_birth_date": null,
+      "max_age": null,
+      "age_basis": null,
+      "height_min_male_cm": null,
+      "height_min_female_cm": null,
+      "weight_tolerance_kg": null,
+      "min_experience_years": null,
+      "kpss_years": [],
+      "kpss_score_types": [],
+      "requires_military_completed": false,
+      "residence_city": null,
+      "shift_work": false,
+      "requires_physical_exam": false,
+      "evidence_quotes": {}
+    },
+    "kpss_years": [],
+    "sync_checked_at": "2026-12-28T17:04:00.593748+00:00",
+    "sync_check_version": "4.2"
+  },
+  "2363": {
+    "version": "4.2",
+    "job_id": 2363,
+    "text_sha256": "29f27eee3cc16e0b624d2f25fc7ec67ac874126653075cb92696e6f664c93547",
+    "source_type": "db_raw_content",
+    "is_scanned_pdf": false,
+    "pdf_local_path": null,
+    "extracted_at": "2026-12-28T16:56:37.841727+00:00",
+    "fetch_note": "db_raw:383c",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "is_cancellation_or_correction": false,
+    "date_verified": false,
+    "application_start_date": "",
+    "application_end_date": "",
+    "exam_date": null,
+    "application_date_quote": "",
+    "date_source": "none",
+    "date_confidence": "low",
+    "application_method": "",
+    "pdf_verified": false,
+    "is_academic_doc": false,
+    "is_non_recruitment_doc": false,
+    "summary_tr": "Gebze Teknik Üniversitesi Rektörlüğü'ne ait sözleşmeli personel alım ilanı 2026/02 başlığıyla Kariyer Kapısı portalında paylaşılmıştır. Belge metninde pozisyon, adet, başvuru tarihi ve şartlar gibi detaylar yer almamaktadır.",
+    "positions": [],
+    "personal_conditions": {
+      "min_birth_date": null,
+      "max_birth_date": null,
+      "max_age": null,
+      "age_basis": null,
+      "height_min_male_cm": null,
+      "height_min_female_cm": null,
+      "weight_tolerance_kg": null,
+      "min_experience_years": null,
+      "kpss_years": [],
+      "kpss_score_types": [],
+      "requires_military_completed": false,
+      "residence_city": null,
+      "shift_work": false,
+      "requires_physical_exam": false,
+      "evidence_quotes": {}
+    },
+    "kpss_years": [],
+    "sync_checked_at": "2026-12-28T17:04:00.593748+00:00",
+    "sync_check_version": "4.2"
+  },
+  "2360": {
+    "version": "4.2",
+    "job_id": 2360,
+    "text_sha256": "1cf7479bcd78fd7a81f1c7c86a81e01f3fea83418434a63ef9ab7e81304f71b2",
+    "source_type": "ilan_gov_tr_api",
+    "is_scanned_pdf": false,
+    "pdf_local_path": null,
+    "extracted_at": "2026-12-28T16:56:52.461741+00:00",
+    "fetch_note": "igt_api:8898c",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "is_cancellation_or_correction": false,
+    "date_verified": true,
+    "application_start_date": "2027-02-15",
+    "application_end_date": "2027-02-17",
+    "exam_date": "2027-02-26",
+    "application_date_quote": "sınava katılabilmek için; a) Başvurular elektronik ortamda, 15/02/2027 - 17/02/2027 tarihleri arasında istenilen belgeler eklenmek suretiyle Belediyemizin insankay",
+    "date_source": "pdf_explicit_range",
+    "date_confidence": "high",
+    "application_method": "E-Posta veya Şahsen / Posta",
+    "pdf_verified": true,
+    "is_academic_doc": false,
+    "is_non_recruitment_doc": false,
+    "summary_tr": "Pazar Belediye Başkanlığı tarafından 1 adet Mimar pozisyonu için sözleşmeli personel alımı yapılacaktır. Başvurular 15-17 Şubat 2027 tarihleri arasında e-posta veya şahsen/posta ile yapılacak, yazılı sınav 26 Şubat 2027 tarihinde yapılacaktır.",
+    "positions": [
+      {
+        "sira": 1,
+        "unvan": "Mimar",
+        "adet": 1,
+        "education_level": "lisans",
+        "accepts_any_department": false,
+        "departments": [
+          "Mimarlık"
+        ],
+        "osym_codes": [
+          "4503"
+        ],
+        "score_type": "P3",
+        "kpss_score_types": [
+          "P3"
+        ],
+        "min_kpss": 80,
+        "cert_codes": [
+          "6519"
+        ],
+        "cert_notes": [
+          "En az (B) sınıfı sürücü belgesine sahip olmak"
+        ],
+        "yds_min_score": null,
+        "max_age": null,
+        "min_birth_date": null,
+        "max_birth_date": null,
+        "age_basis": null,
+        "height_min_male_cm": null,
+        "height_min_female_cm": null,
+        "weight_tolerance_kg": null,
+        "min_experience_years": null,
+        "kpss_years": [
+          2026
+        ],
+        "requires_military_completed": false,
+        "residence_city": null,
+        "shift_work": false,
+        "gender": null,
+        "special_notes": [
+          "Lisans düzeyinde eğitim veren fakültelerin mimarlık programından mezun olmak",
+          "Türk vatandaşı olmak",
+          "Kamu haklarından mahrum bulunmamak",
+          "Erkek adaylar için askerlik durumu itibariyle; askerlikle ilgisi bulunmamak veya askerlik çağına gelmemiş bulunmak ya da askerlik çağına gelmiş ise muvazzaf askerlik hizmetini yapmış yahut ertelenmiş veya yedek sınıfa ge",
+          "Görevini devamlı yapmasına engel olabilecek akıl hastalığı bulunmamak",
+          "Yazılı sınav puanı ile KPSS puanının aritmetik ortalaması alınarak atama yapılacak"
+        ]
+      }
+    ],
+    "personal_conditions": {
+      "min_birth_date": null,
+      "max_birth_date": null,
+      "max_age": null,
+      "age_basis": null,
+      "height_min_male_cm": null,
+      "height_min_female_cm": null,
+      "weight_tolerance_kg": null,
+      "min_experience_years": null,
+      "kpss_years": [
+        2026
+      ],
+      "kpss_score_types": [
+        "P3"
+      ],
+      "requires_military_completed": false,
+      "residence_city": null,
+      "shift_work": false,
+      "requires_physical_exam": false,
+      "evidence_quotes": {
+        "kpss_years": "nimle ilgili olarak 2026 yılı Kamu Personel Seçme Sınavından (KPSS) alım yapılacak pozisyonları"
+      }
+    },
+    "kpss_years": [
+      2026
+    ]
+  },
+  "2359": {
+    "version": "4.2",
+    "job_id": 2359,
+    "text_sha256": "ce4bee14267f086d1f57985840c2e108d7ce28e7cd27ccbba2938cb5365967b5",
+    "source_type": "ilan_gov_tr_api",
+    "is_scanned_pdf": false,
+    "pdf_local_path": null,
+    "extracted_at": "2026-12-28T16:56:55.649955+00:00",
+    "fetch_note": "igt_api:10242c",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "is_cancellation_or_correction": false,
+    "date_verified": true,
+    "application_start_date": "2027-01-27",
+    "application_end_date": "2027-01-29",
+    "exam_date": "2027-02-09",
+    "application_date_quote": ": Adaylar, sözlü ve uygulamalı sınava katılabilmek için; a) 27/01/2027 - 29/01/2027 tarihleri arasında , (mesai günlerinde saat 08:00-16:00 arasında) yukarıda sayı",
+    "date_source": "pdf_explicit_range",
+    "date_confidence": "high",
+    "application_method": "Sadece Şahsen",
+    "pdf_verified": true,
+    "is_academic_doc": false,
+    "is_non_recruitment_doc": false,
+    "summary_tr": "Pazar Belediye Başkanlığı tarafından 4 adet Zabıta Memuru kadrosu için açık atama alımı yapılıyor. Başvurular 27-29 Ocak 2027 tarihleri arasında şahsen yapılacak, sınav 9 Şubat 2027'de.",
+    "positions": [
+      {
+        "sira": 1,
+        "unvan": "Zabıta Memuru",
+        "adet": 1,
+        "education_level": "lisans",
+        "accepts_any_department": false,
+        "departments": [
+          "İşletme",
+          "İktisat",
+          "Maliye",
+          "Kamu Yönetimi",
+          "Siyaset Bilimi",
+          "Ekonometri",
+          "Çalışma Ekonomisi ve Endüstri İlişkileri",
+          "Uluslararası İlişkiler",
+          "Yönetim Bilişim Sistemleri"
+        ],
+        "osym_codes": [
+          "4431",
+          "4421",
+          "4453",
+          "4459",
+          "4425",
+          "4429",
+          "4463",
+          "4502",
+          "4531"
+        ],
+        "score_type": "P3",
+        "kpss_score_types": [
+          "P3"
+        ],
+        "min_kpss": 70,
+        "cert_codes": [
+          "6519"
+        ],
+        "cert_notes": [
+          "En az (B) sınıfı sürücü belgesine sahip olmak"
+        ],
+        "yds_min_score": null,
+        "max_age": 30,
+        "min_birth_date": null,
+        "max_birth_date": null,
+        "age_basis": "exam_date",
+        "height_min_male_cm": null,
+        "height_min_female_cm": 160,
+        "weight_tolerance_kg": 10,
+        "min_experience_years": null,
+        "kpss_years": [
+          2026
+        ],
+        "requires_military_completed": false,
+        "residence_city": null,
+        "shift_work": false,
+        "gender": "kadin",
+        "special_notes": [
+          "Boy ve kilo ölçümü başvuru sırasında yapılacaktır",
+          "Sözlü ve uygulamalı sınav",
+          "Tartılma ve ölçülme aç karnına, soyunuk ve çıplak ayakla olmak"
+        ]
+      },
+      {
+        "sira": 2,
+        "unvan": "Zabıta Memuru",
+        "adet": 3,
+        "education_level": "lisans",
+        "accepts_any_department": false,
+        "departments": [
+          "İşletme",
+          "İktisat",
+          "Maliye",
+          "Kamu Yönetimi",
+          "Siyaset Bilimi",
+          "Ekonometri",
+          "Çalışma Ekonomisi ve Endüstri İlişkileri",
+          "Uluslararası İlişkiler",
+          "Yönetim Bilişim Sistemleri"
+        ],
+        "osym_codes": [
+          "4431",
+          "4421",
+          "4453",
+          "4459",
+          "4425",
+          "4429",
+          "4463",
+          "4502",
+          "4531"
+        ],
+        "score_type": "P3",
+        "kpss_score_types": [
+          "P3"
+        ],
+        "min_kpss": 70,
+        "cert_codes": [
+          "6519"
+        ],
+        "cert_notes": [
+          "En az (B) sınıfı sürücü belgesine sahip olmak"
+        ],
+        "yds_min_score": null,
+        "max_age": 30,
+        "min_birth_date": null,
+        "max_birth_date": null,
+        "age_basis": "exam_date",
+        "height_min_male_cm": 167,
+        "height_min_female_cm": null,
+        "weight_tolerance_kg": 10,
+        "min_experience_years": null,
+        "kpss_years": [
+          2026
+        ],
+        "requires_military_completed": false,
+        "residence_city": null,
+        "shift_work": false,
+        "gender": "erkek",
+        "special_notes": [
+          "Boy ve kilo ölçümü başvuru sırasında yapılacaktır",
+          "Sözlü ve uygulamalı sınav",
+          "Tartılma ve ölçülme aç karnına, soyunuk ve çıplak ayakla olmak"
+        ]
+      }
+    ],
+    "personal_conditions": {
+      "min_birth_date": null,
+      "max_birth_date": null,
+      "max_age": 30,
+      "age_basis": "exam_date",
+      "height_min_male_cm": 167,
+      "height_min_female_cm": 160,
+      "weight_tolerance_kg": 10,
+      "min_experience_years": null,
+      "kpss_years": [
+        2026
+      ],
+      "kpss_score_types": [
+        "P3"
+      ],
+      "requires_military_completed": false,
+      "residence_city": null,
+      "shift_work": false,
+      "requires_physical_exam": true,
+      "evidence_quotes": {
+        "max_age": "tır), c) Sınavın yapıldığı tarihte 30 yaşını doldurmamış olmak, d) 13/10/1983 tarihli ve 2918 sayılı",
+        "height_weight": "ak ayakla olmak kaydıyla erkeklerde en az 1.67 metre, kadınlarda en az 1.60 metre boyunda olmak ve boyun 1 metreden fazla olan k",
+        "kpss_years": "nimle ilgili olarak 2026 yılı Kamu Personel Seçme Sınavından (KPSS) alım yapılacak kadroların k"
+      }
+    },
+    "kpss_years": [
+      2026
+    ]
+  },
+  "2358": {
+    "version": "4.2",
+    "job_id": 2358,
+    "text_sha256": "7735869600b71d237c1311ab2c6506000f8842db6cba1fee0ba21e70240537e2",
+    "source_type": "ilan_gov_tr_api",
+    "is_scanned_pdf": false,
+    "pdf_local_path": null,
+    "extracted_at": "2026-12-28T16:57:07.718359+00:00",
+    "fetch_note": "igt_api:10175c",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "is_cancellation_or_correction": false,
+    "date_verified": true,
+    "application_start_date": "2027-02-01",
+    "application_end_date": "2027-02-03",
+    "exam_date": "2027-02-16",
+    "application_date_quote": ": Adaylar, sözlü ve uygulamalı sınava katılabilmek için; a) 01/02/2027 tarihinden 03/02/2027 tarihi mesai bitimine kadar, yukarıda sayılan belgeler ile birlikte, boy ve kil",
+    "date_source": "pdf_explicit_range",
+    "date_confidence": "high",
+    "application_method": "Sadece Şahsen",
+    "pdf_verified": true,
+    "is_academic_doc": false,
+    "is_non_recruitment_doc": false,
+    "summary_tr": "Saraykent Belediye Başkanlığı İtfaiye Eri pozisyonları için toplam 5 kadro ilan edilmiştir. Başvurular 01/02/2027 - 03/02/2027 tarihleri arasında şahsen yapılacak, sınav 16/02/2027 tarihinde yapılacaktır.",
+    "positions": [
+      {
+        "sira": 1,
+        "unvan": "İtfaiye Eri",
+        "adet": 2,
+        "education_level": "lisans",
+        "accepts_any_department": false,
+        "departments": [
+          "siyaset bilimi ve kamu yönetimi",
+          "çalışma ekonomisi",
+          "çalışma ekonomisi ve endüstri ilişkileri"
+        ],
+        "osym_codes": [
+          "4459",
+          "4429"
+        ],
+        "score_type": "P3",
+        "kpss_score_types": [
+          "P3"
+        ],
+        "min_kpss": 55,
+        "cert_codes": [
+          "6519"
+        ],
+        "cert_notes": [
+          "En az (B) sınıfı sürücü belgesine sahip olmak"
+        ],
+        "yds_min_score": null,
+        "max_age": 30,
+        "min_birth_date": null,
+        "max_birth_date": null,
+        "age_basis": "exam_date",
+        "height_min_male_cm": 167,
+        "height_min_female_cm": null,
+        "weight_tolerance_kg": 10,
+        "min_experience_years": null,
+        "kpss_years": [
+          2026
+        ],
+        "requires_military_completed": false,
+        "residence_city": null,
+        "shift_work": false,
+        "gender": "erkek",
+        "special_notes": [
+          "Sözlü ve uygulamalı sınav",
+          "Boy ve kilo ölçümü başvuru sırasında yapılacaktır",
+          "Kapalı mekân, dar alan ve yükseklik fobisi olmamak",
+          "Itfaiye teşkilatının çalışma şartlarına uygun olmak"
+        ]
+      },
+      {
+        "sira": 2,
+        "unvan": "İtfaiye Eri",
+        "adet": 3,
+        "education_level": "onlisans",
+        "accepts_any_department": false,
+        "departments": [
+          "harita ve kadastro",
+          "adalet",
+          "sivil savunma ve itfaiyecilik"
+        ],
+        "osym_codes": [
+          "3327",
+          "3003",
+          "3005"
+        ],
+        "score_type": "P93",
+        "kpss_score_types": [
+          "P93"
+        ],
+        "min_kpss": 60,
+        "cert_codes": [
+          "6519"
+        ],
+        "cert_notes": [
+          "En az (B) sınıfı sürücü belgesine sahip olmak"
+        ],
+        "yds_min_score": null,
+        "max_age": 30,
+        "min_birth_date": null,
+        "max_birth_date": null,
+        "age_basis": "exam_date",
+        "height_min_male_cm": 167,
+        "height_min_female_cm": null,
+        "weight_tolerance_kg": 10,
+        "min_experience_years": null,
+        "kpss_years": [
+          2026
+        ],
+        "requires_military_completed": false,
+        "residence_city": null,
+        "shift_work": false,
+        "gender": "erkek",
+        "special_notes": [
+          "Sözlü ve uygulamalı sınav",
+          "Boy ve kilo ölçümü başvuru sırasında yapılacaktır",
+          "Kapalı mekân, dar alan ve yükseklik fobisi olmamak",
+          "Itfaiye teşkilatının çalışma şartlarına uygun olmak"
+        ]
+      }
+    ],
+    "personal_conditions": {
+      "min_birth_date": null,
+      "max_birth_date": null,
+      "max_age": 30,
+      "age_basis": "exam_date",
+      "height_min_male_cm": 167,
+      "height_min_female_cm": 160,
+      "weight_tolerance_kg": 10,
+      "min_experience_years": null,
+      "kpss_years": [
+        2026
+      ],
+      "kpss_score_types": [
+        "P3",
+        "P93"
+      ],
+      "requires_military_completed": false,
+      "residence_city": null,
+      "shift_work": false,
+      "requires_physical_exam": true,
+      "evidence_quotes": {
+        "max_age": "tır), c) Sınavın yapıldığı tarihte 30 yaşını doldurmamış olmak, ç) Sağlık açısından kapalı mekân, dar",
+        "height_weight": "ak ayakla olmak kaydıyla erkeklerde en az 1.67 metre, kadınlarda en az 1.60 metre boyunda olmak ve boyun 1 metreden fazla olan k",
+        "kpss_years": "nimle ilgili olarak 2026 yılı Kamu Personel Seçme Sınavından (KPSS) alım yapılacak kadroların k"
+      }
+    },
+    "kpss_years": [
+      2026
+    ]
+  },
+  "2356": {
+    "version": "4.2",
+    "job_id": 2356,
+    "text_sha256": "329ab6ce50f8cc13f394f60b6bd426d43045e191e998c855968396e9c902c51a",
+    "source_type": "ilan_gov_tr_api",
+    "is_scanned_pdf": false,
+    "pdf_local_path": null,
+    "extracted_at": "2026-12-28T16:57:18.736606+00:00",
+    "fetch_note": "igt_api:18454c",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "is_cancellation_or_correction": false,
+    "date_verified": true,
+    "application_start_date": "2027-02-03",
+    "application_end_date": "2027-02-04",
+    "exam_date": "2027-02-04",
+    "application_date_quote": "rihi | 27 Ocak 2027 (Çarşamba) Sözlü Sınav Tarihi ve Yeri | 03-04 Şubat 2027 GTÜ Kongre ve Kültür Merkezi Binası Sözlü Sınav Sonuç Açıklama Tarihi | 10 Şuba",
+    "date_source": "pdf_explicit_range",
+    "date_confidence": "high",
+    "application_method": "Kariyer Kapısı (e-Devlet)",
+    "pdf_verified": true,
+    "is_academic_doc": false,
+    "is_non_recruitment_doc": false,
+    "summary_tr": "Gebze Teknik Üniversitesi Rektörlüğü, sözleşmeli personel alımı için toplam 6 pozisyon ilan etmiştir. Destek Personeli (Kadın) 2 adet, Destek Personeli (Erkek) 3 adet ve Büro Personeli (Erkek/Kadın) 1 adet olmak üzere sözlü sınav ile alım yapılacaktır.",
+    "positions": [
+      {
+        "sira": 1,
+        "unvan": "Destek Personeli (Kadın)",
+        "adet": 2,
+        "education_level": "ortaogretim",
+        "accepts_any_department": false,
+        "departments": [],
+        "osym_codes": [
+          "2001"
+        ],
+        "score_type": "P94",
+        "kpss_score_types": [
+          "P94"
+        ],
+        "min_kpss": 60,
+        "cert_codes": [],
+        "cert_notes": [],
+        "yds_min_score": null,
+        "max_age": 25,
+        "min_birth_date": null,
+        "max_birth_date": "2002-01-13",
+        "age_basis": null,
+        "height_min_male_cm": null,
+        "height_min_female_cm": null,
+        "weight_tolerance_kg": null,
+        "min_experience_years": null,
+        "kpss_years": [
+          2026
+        ],
+        "requires_military_completed": false,
+        "residence_city": null,
+        "shift_work": true,
+        "gender": "kadin",
+        "special_notes": [
+          "Yükseköğretim mezunu olmamalı ve kayıtlı öğrenci olmamalı",
+          "Sağlık kurulu raoru istenecek"
+        ]
+      },
+      {
+        "sira": 2,
+        "unvan": "Destek Personeli (Erkek)",
+        "adet": 3,
+        "education_level": "ortaogretim",
+        "accepts_any_department": false,
+        "departments": [],
+        "osym_codes": [
+          "2001"
+        ],
+        "score_type": "P94",
+        "kpss_score_types": [
+          "P94"
+        ],
+        "min_kpss": 60,
+        "cert_codes": [
+          "6341"
+        ],
+        "cert_notes": [
+          "Bina boyacılığı (boya ve badana) MEB onaylı kurs bitirme belgesi veya MYK mesleki yeterlilik belgesi (SP 202610 için)"
+        ],
+        "yds_min_score": null,
+        "max_age": 25,
+        "min_birth_date": null,
+        "max_birth_date": "2002-01-13",
+        "age_basis": null,
+        "height_min_male_cm": null,
+        "height_min_female_cm": null,
+        "weight_tolerance_kg": null,
+        "min_experience_years": null,
+        "kpss_years": [
+          2026
+        ],
+        "requires_military_completed": false,
+        "residence_city": null,
+        "shift_work": true,
+        "gender": "erkek",
+        "special_notes": [
+          "Yükseköğretim mezunu olmamalı ve kayıtlı öğrenci olmamalı",
+          "Sağlık kurulu raoru istenecek"
+        ]
+      },
+      {
+        "sira": 3,
+        "unvan": "Büro Personeli (Erkek/Kadın)",
+        "adet": 1,
+        "education_level": "lisans",
+        "accepts_any_department": false,
+        "departments": [
+          "Uluslararası İlişkiler",
+          "Siyaset Bilimi",
+          "Siyaset Bilimi ve Uluslararası İlişkiler",
+          "Siyaset Bilimi ve Kamu Yönetimi",
+          "Kamu Yönetimi",
+          "İktisat",
+          "Ekonomi",
+          "İşletme",
+          "Maliye",
+          "Çalışma Ekonomisi ve Endüstri İlişkileri"
+        ],
+        "osym_codes": [
+          "4463",
+          "4459",
+          "4421",
+          "4431",
+          "4453",
+          "4429"
+        ],
+        "score_type": "P3",
+        "kpss_score_types": [
+          "P3"
+        ],
+        "min_kpss": 70,
+        "cert_codes": [],
+        "cert_notes": [],
+        "yds_min_score": null,
+        "max_age": 35,
+        "min_birth_date": "1992-01-14",
+        "max_birth_date": null,
+        "age_basis": null,
+        "height_min_male_cm": null,
+        "height_min_female_cm": null,
+        "weight_tolerance_kg": null,
+        "min_experience_years": null,
+        "kpss_years": [
+          2026
+        ],
+        "requires_military_completed": false,
+        "residence_city": null,
+        "shift_work": false,
+        "gender": null,
+        "special_notes": [
+          "Sözlü sınavda en az 60 puan alınmalı",
+          "Arşiv araştırması sonucu olumlu olmalı"
+        ]
+      }
+    ],
+    "personal_conditions": {
+      "min_birth_date": null,
+      "max_birth_date": null,
+      "max_age": null,
+      "age_basis": null,
+      "height_min_male_cm": null,
+      "height_min_female_cm": null,
+      "weight_tolerance_kg": null,
+      "min_experience_years": null,
+      "kpss_years": [
+        2026
+      ],
+      "kpss_score_types": [
+        "P3",
+        "P94"
+      ],
+      "requires_military_completed": false,
+      "residence_city": null,
+      "shift_work": true,
+      "requires_physical_exam": false,
+      "evidence_quotes": {
+        "birth_date": "mektedir. Bu doğrultuda, 14 Ocak 1992 ve sonrası doğumlu adaylar başvuruda bulunabilecekt",
+        "max_age": "arın son başvuru tarihi itibarıyla 35 yaşını doldurmamış olması gerekmektedir. Bu doğrultuda, 14 Ocak",
+        "kpss_years": "aktarılacaktır.) - 2026 KPSS Sonuç Belgesi, (*Kariyer Kapısı tarafın"
+      }
+    },
+    "kpss_years": [
+      2026
+    ]
+  },
+  "2361": {
+    "version": "4.2",
+    "job_id": 2361,
+    "text_sha256": "5f99bd4c9521a25da50ef12e2199091f5d3dc1596b4694fbaceec752b8829ef7",
+    "source_type": "db_raw_content",
+    "is_scanned_pdf": false,
+    "pdf_local_path": null,
+    "extracted_at": "2026-12-28T16:57:42.991562+00:00",
+    "fetch_note": "db_raw:328c",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "is_cancellation_or_correction": false,
+    "date_verified": false,
+    "application_start_date": "",
+    "application_end_date": "",
+    "exam_date": null,
+    "application_date_quote": "",
+    "date_source": "none",
+    "date_confidence": "low",
+    "application_method": "",
+    "pdf_verified": false,
+    "is_academic_doc": false,
+    "is_non_recruitment_doc": false,
+    "summary_tr": "Kıyı Emniyeti Genel Müdürlüğü'ne 96 kişilik sürekli işçi personel alımı yapılacak.",
+    "positions": [],
+    "personal_conditions": {
+      "min_birth_date": null,
+      "max_birth_date": null,
+      "max_age": null,
+      "age_basis": null,
+      "height_min_male_cm": null,
+      "height_min_female_cm": null,
+      "weight_tolerance_kg": null,
+      "min_experience_years": null,
+      "kpss_years": [],
+      "kpss_score_types": [],
+      "requires_military_completed": false,
+      "residence_city": null,
+      "shift_work": false,
+      "requires_physical_exam": false,
+      "evidence_quotes": {}
+    },
+    "kpss_years": [],
+    "sync_checked_at": "2026-12-28T17:04:00.593748+00:00",
+    "sync_check_version": "4.2"
+  },
+  "2354": {
+    "version": "4.2",
+    "job_id": 2354,
+    "text_sha256": "7644d3ea8b0c59d14ea596d0c5237a2f7716138b190d9f27426656988d16d0a8",
+    "source_type": "ilan_gov_tr_api",
+    "is_scanned_pdf": false,
+    "pdf_local_path": null,
+    "extracted_at": "2026-12-28T16:57:58.393171+00:00",
+    "fetch_note": "igt_api:3131c",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "is_cancellation_or_correction": false,
+    "date_verified": true,
+    "application_start_date": "2026-12-28",
+    "application_end_date": "2027-01-11",
+    "exam_date": null,
+    "application_date_quote": "Başvuru Başlangıç Tarihi | Başvuru Bitiş Tarihi 28.12.2026 | 11.01.2027 (Mesai bitimine kadar)",
+    "date_source": "llm_grounded",
+    "date_confidence": "medium",
+    "application_method": "Şahsen veya Posta",
+    "pdf_verified": true,
+    "is_academic_doc": false,
+    "is_non_recruitment_doc": false,
+    "summary_tr": "Hakkari Üniversitesi Rektörlüğü, Güzel Sanatlar Fakültesi'nde çalışmak üzere 1 adet sözleşmeli canlı model alım ilanı açmıştır. Başvurular 28.12.2026 - 11.01.2027 tarihleri arasında fakülte yazı işleri bürosuna şahsen yapılacaktır.",
+    "positions": [
+      {
+        "sira": 1,
+        "unvan": "Canlı Model",
+        "adet": 1,
+        "education_level": "ortaogretim",
+        "accepts_any_department": true,
+        "departments": [],
+        "osym_codes": [
+          "2001"
+        ],
+        "score_type": "OZEL",
+        "kpss_score_types": [],
+        "min_kpss": null,
+        "cert_codes": [],
+        "cert_notes": [],
+        "yds_min_score": null,
+        "max_age": null,
+        "min_birth_date": null,
+        "max_birth_date": null,
+        "age_basis": null,
+        "height_min_male_cm": null,
+        "height_min_female_cm": null,
+        "weight_tolerance_kg": null,
+        "min_experience_years": null,
+        "kpss_years": [],
+        "requires_military_completed": false,
+        "residence_city": null,
+        "shift_work": false,
+        "gender": null,
+        "special_notes": [
+          "Sözlü sınav sonucuna göre belirlenecektir",
+          "KPSS şartı aranmamaktadır",
+          "Tam Teşekküllü Devlet Hastanelerinden sağlık raporu gerekmektedir",
+          "Vücut bütünlüğüne sahip olmak gerekmektedir",
+          "Uzun ve hareketsiz duruşlar için elverişli sağlık durumu ve dayanıklılık gerekmektedir"
+        ]
+      }
+    ],
+    "personal_conditions": {
+      "min_birth_date": null,
+      "max_birth_date": null,
+      "max_age": null,
+      "age_basis": null,
+      "height_min_male_cm": null,
+      "height_min_female_cm": null,
+      "weight_tolerance_kg": null,
+      "min_experience_years": null,
+      "kpss_years": [],
+      "kpss_score_types": [],
+      "requires_military_completed": false,
+      "residence_city": null,
+      "shift_work": false,
+      "requires_physical_exam": false,
+      "evidence_quotes": {}
+    },
+    "kpss_years": []
+  },
+  "2357": {
+    "version": "4.2",
+    "job_id": 2357,
+    "text_sha256": "fe1192fddad16e7de4fe3cf3add584e956bfdc27032c01a58cb48143b87ea56f",
+    "source_type": "ilan_gov_tr_api",
+    "is_scanned_pdf": false,
+    "pdf_local_path": null,
+    "extracted_at": "2026-12-28T16:58:07.720476+00:00",
+    "fetch_note": "igt_api:10020c",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "is_cancellation_or_correction": false,
+    "date_verified": true,
+    "application_start_date": "2026-12-28",
+    "application_end_date": "2027-01-11",
+    "exam_date": null,
+    "application_date_quote": "Başvuru tarihleri 28/12/2026 09.00 - 11/01/2027 13.00",
+    "date_source": "llm_grounded",
+    "date_confidence": "medium",
+    "application_method": "E-devlet Kapısı üzerinden Uşak Üniversitesi - Kariyer Kapısı Kamu İşe Alım hizme",
+    "pdf_verified": true,
+    "is_academic_doc": false,
+    "is_non_recruitment_doc": false,
+    "summary_tr": "Uşak Üniversitesi Rektörlüğü, 657 DMK 4/B maddesi uyarınca KPSS (B) grubu puan sıralaması ile toplam 15 adet sözleşmeli personel alım yapacaktır. Başvurular 28/12/2026 - 11/01/2027 tarihleri arasında Kariyer Kapısı platformu üzerinden yapılacaktır.",
+    "positions": [
+      {
+        "sira": 1,
+        "unvan": "Büro Personeli",
+        "adet": 3,
+        "education_level": "lisans",
+        "accepts_any_department": true,
+        "departments": [],
+        "osym_codes": [
+          "4001"
+        ],
+        "score_type": "P3",
+        "kpss_score_types": [
+          "P3"
+        ],
+        "min_kpss": 70,
+        "cert_codes": [],
+        "cert_notes": [],
+        "yds_min_score": null,
+        "max_age": null,
+        "min_birth_date": null,
+        "max_birth_date": null,
+        "age_basis": null,
+        "height_min_male_cm": null,
+        "height_min_female_cm": null,
+        "weight_tolerance_kg": null,
+        "min_experience_years": null,
+        "kpss_years": [
+          2026
+        ],
+        "requires_military_completed": false,
+        "residence_city": null,
+        "shift_work": true,
+        "gender": null,
+        "special_notes": [
+          "Yükseköğretim kurumlarının herhangi bir lisans programından mezun olmak.",
+          "657 sayılı Devlet Memurları Kanunu'nun 48 inci maddesinde belirtilen şartları taşımak.",
+          "7315 sayılı Güvenlik Soruşturması ve Arşiv Araştırması Kanunu uyarınca arşiv araştırmasının olumlu sonuçlanmış olması.",
+          "Tam teşekküllü sağlık raporu ile belgelendirilmesi.",
+          "Herhangi bir Sosyal Güvenlik Kurumundan emeklilik veya yaşlılık aylığı almamak.",
+          "Sadece bir kadroya başvuru yapmak.",
+          "Seyahate ve/veya arazide çalışmaya elverişli olmak, tüm yerleşkelerde, kampüs dışında, mesai saatleri dışında ve vardiyalı çalışmaya engeli olmamak."
+        ]
+      },
+      {
+        "sira": 2,
+        "unvan": "Destek Personeli",
+        "adet": 1,
+        "education_level": "ortaogretim",
+        "accepts_any_department": true,
+        "departments": [],
+        "osym_codes": [
+          "2001"
+        ],
+        "score_type": "P94",
+        "kpss_score_types": [
+          "P94"
+        ],
+        "min_kpss": 70,
+        "cert_codes": [
+          "6229",
+          "6341"
+        ],
+        "cert_notes": [
+          "3308 sayılı Mesleki Eğitim Kanunu'na göre alınmış Kazan Yakma ve Bakımı Ustalık Belgesine sahip olmak."
+        ],
+        "yds_min_score": null,
+        "max_age": null,
+        "min_birth_date": null,
+        "max_birth_date": null,
+        "age_basis": null,
+        "height_min_male_cm": null,
+        "height_min_female_cm": null,
+        "weight_tolerance_kg": null,
+        "min_experience_years": null,
+        "kpss_years": [
+          2026
+        ],
+        "requires_military_completed": false,
+        "residence_city": null,
+        "shift_work": true,
+        "gender": null,
+        "special_notes": [
+          "Ortaöğretim (Lise) kurumlarının herhangi bir alanından mezun olmak.",
+          "Yardımcı hizmetler sınıfına ait görevlerin (temizlik/basit bakım ve onarım/bahçe bakımı ve düzenlemesi evrak taşıma/içecek hazırlama ve servis yapma/bulaşık yıkama/dağıtım ve taşıma, kömür veya doğalgaz kalorifer ateşçil",
+          "657 sayılı Devlet Memurları Kanunu'nun 48 inci maddesinde belirtilen şartları taşımak.",
+          "7315 sayılı Güvenlik Soruşturması ve Arşiv Araştırması Kanunu uyarınca arşiv araştırmasının olumlu sonuçlanmış olması.",
+          "Tam teşekküllü sağlık raporu ile belgelendirilmesi.",
+          "Herhangi bir Sosyal Güvenlik Kurumundan emeklilik veya yaşlılık aylığı almamak.",
+          "Sadece bir kadroya başvuru yapmak.",
+          "Seyahate ve/veya arazide çalışmaya elverişli olmak, tüm yerleşkelerde, kampüs dışında, mesai saatleri dışında ve vardiyalı çalışmaya engeli olmamak."
+        ]
+      },
+      {
+        "sira": 3,
+        "unvan": "Destek Personeli (Şoför)",
+        "adet": 1,
+        "education_level": "ortaogretim",
+        "accepts_any_department": true,
+        "departments": [],
+        "osym_codes": [
+          "2001"
+        ],
+        "score_type": "P94",
+        "kpss_score_types": [
+          "P94"
+        ],
+        "min_kpss": 70,
+        "cert_codes": [
+          "6552"
+        ],
+        "cert_notes": [
+          "Geçerlilik süresi dolmamış D sınıfı sürücü belgesine sahip olmak."
+        ],
+        "yds_min_score": null,
+        "max_age": null,
+        "min_birth_date": null,
+        "max_birth_date": null,
+        "age_basis": null,
+        "height_min_male_cm": null,
+        "height_min_female_cm": null,
+        "weight_tolerance_kg": null,
+        "min_experience_years": 2,
+        "kpss_years": [
+          2026
+        ],
+        "requires_military_completed": false,
+        "residence_city": null,
+        "shift_work": true,
+        "gender": null,
+        "special_notes": [
+          "Ortaöğretim (Lise) kurumlarının herhangi bir alanından mezun olmak.",
+          "SGK Hizmet Dökümü ile belgelendirmek kaydıyla en az 2 (iki) yıl şoför olarak mesleki tecrübeye sahip olmak.",
+          "657 sayılı Devlet Memurları Kanunu'nun 48 inci maddesinde belirtilen şartları taşımak.",
+          "7315 sayılı Güvenlik Soruşturması ve Arşiv Araştırması Kanunu uyarınca arşiv araştırmasının olumlu sonuçlanmış olması.",
+          "Tam teşekküllü sağlık raporu ile belgelendirilmesi.",
+          "Herhangi bir Sosyal Güvenlik Kurumundan emeklilik veya yaşlılık aylığı almamak.",
+          "Sadece bir kadroya başvuru yapmak.",
+          "Seyahate ve/veya arazide çalışmaya elverişli olmak, tüm yerleşkelerde, kampüs dışında, mesai saatleri dışında ve vardiyalı çalışmaya engeli olmamak."
+        ]
+      },
+      {
+        "sira": 4,
+        "unvan": "Sağlık Teknikeri",
+        "adet": 5,
+        "education_level": "onlisans",
+        "accepts_any_department": false,
+        "departments": [
+          "Ağız ve Diş Sağlığı"
+        ],
+        "osym_codes": [
+          "3007"
+        ],
+        "score_type": "P93",
+        "kpss_score_types": [
+          "P93"
+        ],
+        "min_kpss": 70,
+        "cert_codes": [],
+        "cert_notes": [],
+        "yds_min_score": null,
+        "max_age": null,
+        "min_birth_date": null,
+        "max_birth_date": null,
+        "age_basis": null,
+        "height_min_male_cm": null,
+        "height_min_female_cm": null,
+        "weight_tolerance_kg": null,
+        "min_experience_years": null,
+        "kpss_years": [
+          2026
+        ],
+        "requires_military_completed": false,
+        "residence_city": null,
+        "shift_work": true,
+        "gender": null,
+        "special_notes": [
+          "Yükseköğretim kurumlarının Ağız ve Diş Sağlığı ön lisans programından mezun olmak.",
+          "Üniversitemiz Diş Hekimliği Fakültesinde çalıştırılacaktır.",
+          "657 sayılı Devlet Memurları Kanunu'nun 48 inci maddesinde belirtilen şartları taşımak.",
+          "7315 sayılı Güvenlik Soruşturması ve Arşiv Araştırması Kanunu uyarınca arşiv araştırmasının olumlu sonuçlanmış olması.",
+          "Tam teşekküllü sağlık raporu ile belgelendirilmesi.",
+          "Herhangi bir Sosyal Güvenlik Kurumundan emeklilik veya yaşlılık aylığı almamak.",
+          "Sadece bir kadroya başvuru yapmak.",
+          "Seyahate ve/veya arazide çalışmaya elverişli olmak, tüm yerleşkelerde, kampüs dışında, mesai saatleri dışında ve vardiyalı çalışmaya engeli olmamak."
+        ]
+      },
+      {
+        "sira": 5,
+        "unvan": "Sağlık Teknikeri",
+        "adet": 1,
+        "education_level": "onlisans",
+        "accepts_any_department": false,
+        "departments": [
+          "Radyoloji, Tıbbi Görüntüleme Teknikleri"
+        ],
+        "osym_codes": [
+          "3017"
+        ],
+        "score_type": "P93",
+        "kpss_score_types": [
+          "P93"
+        ],
+        "min_kpss": 70,
+        "cert_codes": [],
+        "cert_notes": [],
+        "yds_min_score": null,
+        "max_age": null,
+        "min_birth_date": null,
+        "max_birth_date": null,
+        "age_basis": null,
+        "height_min_male_cm": null,
+        "height_min_female_cm": null,
+        "weight_tolerance_kg": null,
+        "min_experience_years": null,
+        "kpss_years": [
+          2026
+        ],
+        "requires_military_completed": false,
+        "residence_city": null,
+        "shift_work": true,
+        "gender": null,
+        "special_notes": [
+          "Yükseköğretim kurumlarının Radyoloji, Tıbbi Görüntüleme Teknikleri ön lisans programından mezun olmak.",
+          "Üniversitemiz Diş Hekimliği Fakültesinde çalıştırılacaktır.",
+          "657 sayılı Devlet Memurları Kanunu'nun 48 inci maddesinde belirtilen şartları taşımak.",
+          "7315 sayılı Güvenlik Soruşturması ve Arşiv Araştırması Kanunu uyarınca arşiv araştırmasının olumlu sonuçlanmış olması.",
+          "Tam teşekküllü sağlık raporu ile belgelendirilmesi.",
+          "Herhangi bir Sosyal Güvenlik Kurumundan emeklilik veya yaşlılık aylığı almamak.",
+          "Sadece bir kadroya başvuru yapmak.",
+          "Seyahate ve/veya arazide çalışmaya elverişli olmak, tüm yerleşkelerde, kampüs dışında, mesai saatleri dışında ve vardiyalı çalışmaya engeli olmamak."
+        ]
+      },
+      {
+        "sira": 6,
+        "unvan": "Tekniker",
+        "adet": 2,
+        "education_level": "onlisans",
+        "accepts_any_department": false,
+        "departments": [
+          "Bilgisayar Programcılığı",
+          "Siber Güvenlik Analistliği ve Operatörlüğü",
+          "Bilişim Güvenliği Teknolojisi",
+          "Büyük Veri Analistliği",
+          "Bilgisayar Teknolojisi",
+          "Arka-Yüz Yazılım Geliştirme"
+        ],
+        "osym_codes": [
+          "3249"
+        ],
+        "score_type": "P93",
+        "kpss_score_types": [
+          "P93"
+        ],
+        "min_kpss": 70,
+        "cert_codes": [],
+        "cert_notes": [],
+        "yds_min_score": null,
+        "max_age": null,
+        "min_birth_date": null,
+        "max_birth_date": null,
+        "age_basis": null,
+        "height_min_male_cm": null,
+        "height_min_female_cm": null,
+        "weight_tolerance_kg": null,
+        "min_experience_years": null,
+        "kpss_years": [
+          2026
+        ],
+        "requires_military_completed": false,
+        "residence_city": null,
+        "shift_work": true,
+        "gender": null,
+        "special_notes": [
+          "Yükseköğretim kurumlarının Bilgisayar Programcılığı, Siber Güvenlik Analistliği ve Operatörlüğü, Bilişim Güvenliği Teknolojisi, Büyük Veri Analistliği, Bilgisayar Teknolojisi veya Arka-Yüz Yazılım Geliştirme ön lisans pr",
+          "657 sayılı Devlet Memurları Kanunu'nun 48 inci maddesinde belirtilen şartları taşımak.",
+          "7315 sayılı Güvenlik Soruşturması ve Arşiv Araştırması Kanunu uyarınca arşiv araştırmasının olumlu sonuçlanmış olması.",
+          "Tam teşekküllü sağlık raporu ile belgelendirilmesi.",
+          "Herhangi bir Sosyal Güvenlik Kurumundan emeklilik veya yaşlılık aylığı almamak.",
+          "Sadece bir kadroya başvuru yapmak.",
+          "Seyahate ve/veya arazide çalışmaya elverişli olmak, tüm yerleşkelerde, kampüs dışında, mesai saatleri dışında ve vardiyalı çalışmaya engeli olmamak."
+        ]
+      },
+      {
+        "sira": 7,
+        "unvan": "Teknisyen",
+        "adet": 2,
+        "education_level": "ortaogretim",
+        "accepts_any_department": false,
+        "departments": [
+          "İnşaat Teknolojisi"
+        ],
+        "osym_codes": [
+          "2047"
+        ],
+        "score_type": "P94",
+        "kpss_score_types": [
+          "P94"
+        ],
+        "min_kpss": 70,
+        "cert_codes": [],
+        "cert_notes": [],
+        "yds_min_score": null,
+        "max_age": null,
+        "min_birth_date": null,
+        "max_birth_date": null,
+        "age_basis": null,
+        "height_min_male_cm": null,
+        "height_min_female_cm": null,
+        "weight_tolerance_kg": null,
+        "min_experience_years": null,
+        "kpss_years": [
+          2026
+        ],
+        "requires_military_completed": false,
+        "residence_city": null,
+        "shift_work": true,
+        "gender": null,
+        "special_notes": [
+          "Mesleki ve teknik ortaöğretim kurumlarının İnşaat Teknolojisi alanının İnşaat Altyapı, İnşaat Üstyapı, Yapı Duvar ve Sıva Sistemleri, Yapı Duvarcılığı, Yapı Yüzey Kaplama, Betonarme Yapı Sistemleri dallarının herhangi bi",
+          "Inşaat alanında bakım, onarım ve tadilat işlerini ve hizmet alanıyla ilgili diğer işlerin tamamını yürüteceklerdir.",
+          "Üniversitemiz Yapı İşleri ve Teknik Daire Başkanlığında çalıştırılacaktır.",
+          "657 sayılı Devlet Memurları Kanunu'nun 48 inci maddesinde belirtilen şartları taşımak.",
+          "7315 sayılı Güvenlik Soruşturması ve Arşiv Araştırması Kanunu uyarınca arşiv araştırmasının olumlu sonuçlanmış olması.",
+          "Tam teşekküllü sağlık raporu ile belgelendirilmesi.",
+          "Herhangi bir Sosyal Güvenlik Kurumundan emeklilik veya yaşlılık aylığı almamak.",
+          "Sadece bir kadroya başvuru yapmak.",
+          "Seyahate ve/veya arazide çalışmaya elverişli olmak, tüm yerleşkelerde, kampüs dışında, mesai saatleri dışında ve vardiyalı çalışmaya engeli olmamak."
+        ]
+      }
+    ],
+    "personal_conditions": {
+      "min_birth_date": null,
+      "max_birth_date": null,
+      "max_age": null,
+      "age_basis": null,
+      "height_min_male_cm": null,
+      "height_min_female_cm": null,
+      "weight_tolerance_kg": null,
+      "min_experience_years": null,
+      "kpss_years": [
+        2026
+      ],
+      "kpss_score_types": [
+        "P3",
+        "P93",
+        "P94"
+      ],
+      "requires_military_completed": false,
+      "residence_city": null,
+      "shift_work": true,
+      "requires_physical_exam": false,
+      "evidence_quotes": {
+        "experience": "elendirmek kaydıyla en az 2 (iki) yıl şoför olarak mesleki tecrübeye sahip olmak. SP2026-8 | Sağlık Tekni",
+        "kpss_years": "Personeli | Lisans 2026 KPSS P3 (en az 70 puan) | 3 | -Yükseköğretim"
+      }
+    },
+    "kpss_years": [
+      2026
+    ]
+  },
+  "2348": {
+    "version": "4.2",
+    "job_id": 2348,
+    "text_sha256": "497f744fa751a6fca98078476d6ea8f6054368d4c7379105e4ef78dbdde4aa69",
+    "source_type": "ilan_gov_tr_api",
+    "is_scanned_pdf": false,
+    "pdf_local_path": null,
+    "extracted_at": "2026-12-28T16:58:15.600473+00:00",
+    "fetch_note": "igt_api:9241c",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "is_cancellation_or_correction": false,
+    "date_verified": true,
+    "application_start_date": "2027-02-01",
+    "application_end_date": "2027-02-03",
+    "exam_date": "2027-02-23",
+    "application_date_quote": "sınava katılabilmek için; a) Başvurular elektronik ortamda, 01/02/2027-03/02/2027 tarihleri arasında istenilen belgeler eklenmek suretiyle Belediyemizin iletisim",
+    "date_source": "pdf_explicit_range",
+    "date_confidence": "high",
+    "application_method": "E-Posta veya Şahsen / Posta",
+    "pdf_verified": true,
+    "is_academic_doc": false,
+    "is_non_recruitment_doc": false,
+    "summary_tr": "Pazaryolu Belediye Başkanlığı, 657 sayılı Kanun kapsamında 1 adet Şehir Plancısı kadrosu için açık atama ile memur alımı yapmaktadır. Başvurular 01/02/2027-03/02/2027 tarihleri arasında elektronik ortamda veya şahsen/posta ile yapılacak; KPSS P3 taban puanı 70, İngilizce YDS (D) düzeyi ve en az (B) sınıfı sürücü belgesi şartı aranmaktadır. Sözlü sınav 23/02/2027 tarihinde yapılacaktır.",
+    "positions": [
+      {
+        "sira": 1,
+        "unvan": "Şehir Plancısı",
+        "adet": 1,
+        "education_level": "lisans",
+        "accepts_any_department": false,
+        "departments": [
+          "Şehir ve Bölge Planlama"
+        ],
+        "osym_codes": [
+          "4509"
+        ],
+        "score_type": "P3",
+        "kpss_score_types": [
+          "P3"
+        ],
+        "min_kpss": 70,
+        "cert_codes": [
+          "6519"
+        ],
+        "cert_notes": [
+          "En az (B) sınıfı sürücü belgesine sahip olmak"
+        ],
+        "yds_min_score": null,
+        "max_age": null,
+        "min_birth_date": null,
+        "max_birth_date": null,
+        "age_basis": null,
+        "height_min_male_cm": null,
+        "height_min_female_cm": null,
+        "weight_tolerance_kg": null,
+        "min_experience_years": null,
+        "kpss_years": [
+          2026
+        ],
+        "requires_military_completed": false,
+        "residence_city": null,
+        "shift_work": false,
+        "gender": null,
+        "special_notes": [
+          "Lisans düzeyinde eğitim veren fakültelerin şehir ve bölge planlama programından mezun olmak",
+          "İngilizce YDS'de en az (D) düzeyde puan almış olmak",
+          "Sözlü sınav",
+          "Atama için KPSS puanı ile sözlü sınav puanının aritmetik ortalaması alınacaktır"
+        ]
+      }
+    ],
+    "personal_conditions": {
+      "min_birth_date": null,
+      "max_birth_date": null,
+      "max_age": null,
+      "age_basis": null,
+      "height_min_male_cm": null,
+      "height_min_female_cm": null,
+      "weight_tolerance_kg": null,
+      "min_experience_years": null,
+      "kpss_years": [
+        2026
+      ],
+      "kpss_score_types": [
+        "P3"
+      ],
+      "requires_military_completed": false,
+      "residence_city": null,
+      "shift_work": false,
+      "requires_physical_exam": false,
+      "evidence_quotes": {
+        "kpss_years": "nimle ilgili olarak 2026 yılı Kamu Personel Seçme Sınavından (KPSS) alım yapılacak kadroların k"
+      }
+    },
+    "kpss_years": [
+      2026
+    ]
+  },
+  "2353": {
+    "version": "4.2",
+    "job_id": 2353,
+    "text_sha256": "34585a84ff310dc270b832e65ef5c1eab6f0e836b23e27912b323ea7a19c8f6e",
+    "source_type": "ilan_gov_tr_api",
+    "is_scanned_pdf": false,
+    "pdf_local_path": null,
+    "extracted_at": "2026-12-28T16:58:19.068536+00:00",
+    "fetch_note": "igt_api:10462c",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "is_cancellation_or_correction": false,
+    "date_verified": false,
+    "application_start_date": "",
+    "application_end_date": "",
+    "exam_date": null,
+    "application_date_quote": "",
+    "date_source": "none",
+    "date_confidence": "low",
+    "application_method": "İŞKUR (e-Şube / ALO 170)",
+    "pdf_verified": true,
+    "is_academic_doc": false,
+    "is_non_recruitment_doc": false,
+    "summary_tr": "Kıyı Emniyeti Genel Müdürlüğü, 96 kişilik daimi işçi statüsünde personel alım ilanı yayınladı. İkinci Kaptan ve İkinci Mühendis için KPSS P3 ile sözlü sınav, Gemici ve Yağcı için noter kurası ile tespit yapılacak.",
+    "positions": [
+      {
+        "sira": 1,
+        "unvan": "İkinci Kaptan",
+        "adet": 24,
+        "education_level": "lisans",
+        "accepts_any_department": false,
+        "departments": [
+          "Denizcilikle ilgili fakültelerin güverte bölümü",
+          "Denizcilikle ilgili fakültelerin deniz ulaştırma işletme mühendisliği bölümü"
+        ],
+        "osym_codes": [
+          "4621",
+          "4689"
+        ],
+        "score_type": "P3",
+        "kpss_score_types": [
+          "P3"
+        ],
+        "min_kpss": null,
+        "cert_codes": [],
+        "cert_notes": [
+          "En az Uzakyol Birinci Zabiti yeterliliğine sahip olmak",
+          "STCW vb. sertifikalara ve belgelere sahip olmak"
+        ],
+        "yds_min_score": null,
+        "max_age": null,
+        "min_birth_date": null,
+        "max_birth_date": null,
+        "age_basis": null,
+        "height_min_male_cm": null,
+        "height_min_female_cm": null,
+        "weight_tolerance_kg": null,
+        "min_experience_years": null,
+        "kpss_years": [],
+        "requires_military_completed": false,
+        "residence_city": null,
+        "shift_work": false,
+        "gender": null,
+        "special_notes": [
+          "Herhangi bir sosyal güvenlik Kurumundan emekliye ayrılmış olmamak",
+          "Güvenlik soruşturması ve arşiv araştırmasının olumlu gelmesi gerekmektedir",
+          "1 aylık deneme süresi bulunmaktadır",
+          "Sözlü sınav ve KPSS puanının aritmetik ortalaması ile atanmaya esas başarı puanı belirlenecektir",
+          "Sözlü sınavda en az 60 puan alınması şartı vardır"
+        ]
+      },
+      {
+        "sira": 2,
+        "unvan": "İkinci Mühendis",
+        "adet": 24,
+        "education_level": "lisans",
+        "accepts_any_department": false,
+        "departments": [
+          "Denizcilikle ilgili fakültelerin gemi makineleri işletme mühendisliği bölümü",
+          "Denizcilikle ilgili fakültelerin gemi inşaatı ve gemi makineleri mühendisliği bölümü",
+          "Denizcilikle ilgili fakültelerin gemi inşaat mühendisliği bölümü",
+          "Denizcilikle ilgili fakültelerin makine mühendisliği bölümü"
+        ],
+        "osym_codes": [
+          "4621",
+          "4689",
+          "4661",
+          "4639"
+        ],
+        "score_type": "P3",
+        "kpss_score_types": [
+          "P3"
+        ],
+        "min_kpss": null,
+        "cert_codes": [],
+        "cert_notes": [
+          "En az Uzakyol 2.Mühendis yeterliliğine sahip olmak",
+          "STCW vb. sertifikalara ve belgelere sahip olmak"
+        ],
+        "yds_min_score": null,
+        "max_age": null,
+        "min_birth_date": null,
+        "max_birth_date": null,
+        "age_basis": null,
+        "height_min_male_cm": null,
+        "height_min_female_cm": null,
+        "weight_tolerance_kg": null,
+        "min_experience_years": null,
+        "kpss_years": [],
+        "requires_military_completed": false,
+        "residence_city": null,
+        "shift_work": false,
+        "gender": null,
+        "special_notes": [
+          "Herhangi bir sosyal güvenlik Kurumundan emekliye ayrılmış olmamak",
+          "Güvenlik soruşturması ve arşiv araştırmasının olumlu gelmesi gerekmektedir",
+          "1 aylık deneme süresi bulunmaktadır",
+          "Sözlü sınav ve KPSS puanının aritmetik ortalaması ile atanmaya esas başarı puanı belirlenecektir",
+          "Sözlü sınavda en az 60 puan alınması şartı vardır"
+        ]
+      },
+      {
+        "sira": 3,
+        "unvan": "Gemici",
+        "adet": 24,
+        "education_level": "ortaogretim",
+        "accepts_any_department": true,
+        "departments": [],
+        "osym_codes": [
+          "2001"
+        ],
+        "score_type": "OZEL",
+        "kpss_score_types": [],
+        "min_kpss": null,
+        "cert_codes": [],
+        "cert_notes": [
+          "Geçerliliği devam eden en az Usta Gemici ya da üst yeterliliğe sahip olmak",
+          "STCW vb. sertifikalara ve belgelere sahip olmak"
+        ],
+        "yds_min_score": null,
+        "max_age": 36,
+        "min_birth_date": null,
+        "max_birth_date": null,
+        "age_basis": "application_date",
+        "height_min_male_cm": null,
+        "height_min_female_cm": null,
+        "weight_tolerance_kg": null,
+        "min_experience_years": 3,
+        "kpss_years": [],
+        "requires_military_completed": false,
+        "residence_city": null,
+        "shift_work": false,
+        "gender": null,
+        "special_notes": [
+          "En az 3 yıl deniz hizmeti tecrübesine sahip olmak ve bunu belgelemek",
+          "İŞKUR’da ilan edilen iş gücü talebinin son başvuru tarihi itibariyle 36 yaşından gün almamış olmak",
+          "Doğrudan noter kurası ile tespit edilecektir",
+          "Kur'a işlemi 17 Nisan 2027 Cumartesi saat 10:00'da Beylerbeyi Mahallesi Abdullahağa Caddesi No:16/A Üsküdar/İSTANBUL adresinde yapılacaktır"
+        ]
+      },
+      {
+        "sira": 4,
+        "unvan": "Yağcı",
+        "adet": 24,
+        "education_level": "ortaogretim",
+        "accepts_any_department": true,
+        "departments": [],
+        "osym_codes": [
+          "2001"
+        ],
+        "score_type": "OZEL",
+        "kpss_score_types": [],
+        "min_kpss": null,
+        "cert_codes": [],
+        "cert_notes": [
+          "Geçerliliği devam eden en az Yağcı ya da üst yeterliliğe sahip olmak",
+          "STCW vb. sertifikalara ve belgelere sahip olmak"
+        ],
+        "yds_min_score": null,
+        "max_age": 36,
+        "min_birth_date": null,
+        "max_birth_date": null,
+        "age_basis": "application_date",
+        "height_min_male_cm": null,
+        "height_min_female_cm": null,
+        "weight_tolerance_kg": null,
+        "min_experience_years": 3,
+        "kpss_years": [],
+        "requires_military_completed": false,
+        "residence_city": null,
+        "shift_work": false,
+        "gender": null,
+        "special_notes": [
+          "En az 3 yıl deniz hizmeti tecrübesine sahip olmak ve bunu belgelemek",
+          "İŞKUR’da ilan edilen iş gücü talebinin son başvuru tarihi itibariyle 36 yaşından gün almamış olmak",
+          "Doğrudan noter kurası ile tespit edilecektir",
+          "Kur'a işlemi 17 Nisan 2027 Cumartesi saat 10:00'da Beylerbeyi Mahallesi Abdullahağa Caddesi No:16/A Üsküdar/İSTANBUL adresinde yapılacaktır"
+        ]
+      }
+    ],
+    "personal_conditions": {
+      "min_birth_date": null,
+      "max_birth_date": null,
+      "max_age": null,
+      "age_basis": null,
+      "height_min_male_cm": null,
+      "height_min_female_cm": null,
+      "weight_tolerance_kg": null,
+      "min_experience_years": null,
+      "kpss_years": [],
+      "kpss_score_types": [
+        "P3"
+      ],
+      "requires_military_completed": false,
+      "residence_city": null,
+      "shift_work": false,
+      "requires_physical_exam": false,
+      "evidence_quotes": {
+        "max_age": "inin son başvuru tarihi itibariyle 36 yaşından gün almamış olmak. • Başvuru yapan ve/veya işe girmeye h",
+        "experience": "lere sahip olmak. • En az 3 (üç) yıl deniz hizmeti tecrübesine sahip olmak ve bunu belgelemek. • İŞKUR’da ilan edilen"
+      }
+    },
+    "kpss_years": [],
+    "sync_checked_at": "2026-12-28T17:04:00.593748+00:00",
+    "sync_check_version": "4.2"
+  },
+  "2347": {
+    "version": "4.2",
+    "job_id": 2347,
+    "text_sha256": "6a501bd1aafc81624aaefc79d0fea1e19fba33c87f0be4b374c780c09a5cdd75",
+    "source_type": "ilan_gov_tr_api",
+    "is_scanned_pdf": false,
+    "pdf_local_path": null,
+    "extracted_at": "2026-12-28T16:58:22.821538+00:00",
+    "fetch_note": "igt_api:5096c",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "is_cancellation_or_correction": false,
+    "date_verified": true,
+    "application_start_date": "",
+    "application_end_date": "2027-01-11",
+    "exam_date": "2027-01-21",
+    "application_date_quote": "Son Başvuru Tarihi | 11.01.2027 (mesai bitimine kadar)",
+    "date_source": "llm_grounded",
+    "date_confidence": "medium",
+    "application_method": "Şahsen veya Posta",
+    "pdf_verified": true,
+    "is_academic_doc": true,
+    "is_non_recruitment_doc": false,
+    "summary_tr": "Türk-Alman Üniversitesi Rektörlüğü, Yabancı Diller Yüksekokulu birimine 1 adet Öğretim Görevlisi (Ders Verecek) kadrosu için açık ilan yapmıştır. Başvurular 11.01.2027 mesai bitimine kadar şahsen veya posta ile yapılacaktır.",
+    "positions": [
+      {
+        "sira": 1,
+        "unvan": "Öğretim Görevlisi (Ders Verecek)",
+        "adet": 1,
+        "education_level": "yukseklisans",
+        "accepts_any_department": false,
+        "departments": [
+          "Almanca Öğretmenliği",
+          "Alman Dili ve Edebiyatı",
+          "Almanca Mütercim Tercümanlık"
+        ],
+        "osym_codes": [],
+        "score_type": "ALES",
+        "kpss_score_types": [],
+        "min_kpss": null,
+        "cert_codes": [],
+        "cert_notes": [
+          "Yükseköğretim Kurulu tarafından kabul edilen merkezi yabancı dil sınavından en az 85 puan veya eşdeğerliği kabul edilen bir sınavdan bu puan muadili bir puan almış olmak gerekir"
+        ],
+        "yds_min_score": 85,
+        "max_age": null,
+        "min_birth_date": null,
+        "max_birth_date": null,
+        "age_basis": null,
+        "height_min_male_cm": null,
+        "height_min_female_cm": null,
+        "weight_tolerance_kg": null,
+        "min_experience_years": null,
+        "kpss_years": [],
+        "requires_military_completed": false,
+        "residence_city": null,
+        "shift_work": false,
+        "gender": null,
+        "special_notes": [
+          "ALES puanı en az 70",
+          "Lisans mezuniyeti notunun 100'lü sisteme eşdeğerliği Yükseköğretim Kurulu Kararıyla belirlenir",
+          "657 Sayılı Kanunun 48. maddesindeki şartları taşımak gerekmektedir",
+          "Erkek adaylar askerlikle ilgili terhis, tecil veya muaf olduklarını gösteren belge sunmalıdır"
+        ]
+      }
+    ]
+  },
+  "2345": {
+    "version": "4.2",
+    "job_id": 2345,
+    "text_sha256": "1f4ce68b35dd62a0806ac439d21bbb3f8d8367c72200d34a1921370dfcdca9ce",
+    "source_type": "ilan_gov_tr_api",
+    "is_scanned_pdf": false,
+    "pdf_local_path": null,
+    "extracted_at": "2026-12-28T16:58:29.028666+00:00",
+    "fetch_note": "igt_api:9610c",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "is_cancellation_or_correction": false,
+    "date_verified": true,
+    "application_start_date": "2027-02-08",
+    "application_end_date": "2027-02-10",
+    "exam_date": "2027-02-25",
+    "application_date_quote": "sınava katılabilmek için; a) Başvurular elektronik ortamda, 08/02/2027-10/02/2027 tarihleri arasında istenilen belgeler eklenmek suretiyle Belediyemizin personel",
+    "date_source": "pdf_explicit_range",
+    "date_confidence": "high",
+    "application_method": "E-Posta veya Şahsen / Posta",
+    "pdf_verified": true,
+    "is_academic_doc": false,
+    "is_non_recruitment_doc": false,
+    "summary_tr": "Dikili Belediye Başkanlığı tarafından Mühendis (2 adet) ve Mimar (1 adet) olmak üzere toplam 3 kadro için memur alımı yapılacaktır. Başvurular 08-10 Şubat 2027 tarihleri arasında e-posta veya şahsen/postal yöntemle yapılacak, sözlü sınav 25 Şubat 2027 tarihinde yapılacaktır.",
+    "positions": [
+      {
+        "sira": 1,
+        "unvan": "Mühendis",
+        "adet": 2,
+        "education_level": "lisans",
+        "accepts_any_department": false,
+        "departments": [
+          "İnşaat Mühendisliği"
+        ],
+        "osym_codes": [
+          "4661"
+        ],
+        "score_type": "P3",
+        "kpss_score_types": [
+          "P3"
+        ],
+        "min_kpss": 70,
+        "cert_codes": [
+          "6519"
+        ],
+        "cert_notes": [
+          "En az (B) sınıfı sürücü belgesine sahip olmak"
+        ],
+        "yds_min_score": null,
+        "max_age": null,
+        "min_birth_date": null,
+        "max_birth_date": null,
+        "age_basis": null,
+        "height_min_male_cm": null,
+        "height_min_female_cm": null,
+        "weight_tolerance_kg": null,
+        "min_experience_years": null,
+        "kpss_years": [
+          2026
+        ],
+        "requires_military_completed": false,
+        "residence_city": null,
+        "shift_work": false,
+        "gender": null,
+        "special_notes": [
+          "Sözlü sınav",
+          "657 sayılı Devlet Memurları Kanunu 40. ve 48. maddesi (A) bendinde belirtilen genel şartlar"
+        ]
+      },
+      {
+        "sira": 2,
+        "unvan": "Mimar",
+        "adet": 1,
+        "education_level": "lisans",
+        "accepts_any_department": false,
+        "departments": [
+          "Mimarlık"
+        ],
+        "osym_codes": [
+          "4503"
+        ],
+        "score_type": "P3",
+        "kpss_score_types": [
+          "P3"
+        ],
+        "min_kpss": 70,
+        "cert_codes": [
+          "6519"
+        ],
+        "cert_notes": [
+          "En az (B) sınıfı sürücü belgesine sahip olmak"
+        ],
+        "yds_min_score": null,
+        "max_age": null,
+        "min_birth_date": null,
+        "max_birth_date": null,
+        "age_basis": null,
+        "height_min_male_cm": null,
+        "height_min_female_cm": null,
+        "weight_tolerance_kg": null,
+        "min_experience_years": null,
+        "kpss_years": [
+          2026
+        ],
+        "requires_military_completed": false,
+        "residence_city": null,
+        "shift_work": false,
+        "gender": null,
+        "special_notes": [
+          "Sözlü sınav",
+          "657 sayılı Devlet Memurları Kanunu 40. ve 48. maddesi (A) bendinde belirtilen genel şartlar"
+        ]
+      }
+    ],
+    "personal_conditions": {
+      "min_birth_date": null,
+      "max_birth_date": null,
+      "max_age": null,
+      "age_basis": null,
+      "height_min_male_cm": null,
+      "height_min_female_cm": null,
+      "weight_tolerance_kg": null,
+      "min_experience_years": null,
+      "kpss_years": [
+        2026
+      ],
+      "kpss_score_types": [
+        "P3"
+      ],
+      "requires_military_completed": false,
+      "residence_city": null,
+      "shift_work": false,
+      "requires_physical_exam": false,
+      "evidence_quotes": {
+        "kpss_years": "nimle ilgili olarak 2026 yılı Kamu Personel Seçme Sınavından (KPSS) alım yapılacak kadroların k"
+      }
+    },
+    "kpss_years": [
+      2026
+    ]
+  },
+  "2343": {
+    "version": "4.2",
+    "job_id": 2343,
+    "text_sha256": "148a259587ff91d57059b61161dc8935dbe1161c2a1a7883dedf77bd51674122",
+    "source_type": "ilan_gov_tr_api",
+    "is_scanned_pdf": false,
+    "pdf_local_path": null,
+    "extracted_at": "2026-12-28T16:58:42.737128+00:00",
+    "fetch_note": "igt_api:12050c",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "is_cancellation_or_correction": false,
+    "date_verified": true,
+    "application_start_date": "2027-02-01",
+    "application_end_date": "2027-02-05",
+    "exam_date": "2027-03-01",
+    "application_date_quote": "4. BAŞVURU YERİ, TARİHİ VE ŞEKLİ: a) Başvurular, 01/02/2027–05/02/2027 tarihleri arasında e-Devlet Kapısı Tekirdağ Büyükşehir Belediyesi – Kariyer Kap",
+    "date_source": "pdf_explicit_range",
+    "date_confidence": "high",
+    "application_method": "Kariyer Kapısı (e-Devlet)",
+    "pdf_verified": true,
+    "is_academic_doc": false,
+    "is_non_recruitment_doc": false,
+    "summary_tr": "Tekirdağ Büyükşehir Belediyesi, Elektrik, Makine ve İnşaat Mühendisliği mezunları için toplam 12 kadro (her unvan 4 adet) ilan etmiştir. KPSS P3 taban puanı 70, en az (B) sınıfı sürücü belgesi ve sözlü sınav şartı aranmaktadır. Başvurular 01-05 Şubat 2027 tarihleri arasında Kariyer Kapısı üzerinden yapılacaktır.",
+    "positions": [
+      {
+        "sira": 1,
+        "unvan": "Mühendis",
+        "adet": 4,
+        "education_level": "lisans",
+        "accepts_any_department": false,
+        "departments": [
+          "Elektrik Mühendisliği"
+        ],
+        "osym_codes": [
+          "4611"
+        ],
+        "score_type": "P3",
+        "kpss_score_types": [
+          "P3"
+        ],
+        "min_kpss": 70,
+        "cert_codes": [
+          "6519"
+        ],
+        "cert_notes": [
+          "En az (B) sınıfı sürücü belgesine sahip olmak"
+        ],
+        "yds_min_score": null,
+        "max_age": null,
+        "min_birth_date": null,
+        "max_birth_date": null,
+        "age_basis": null,
+        "height_min_male_cm": null,
+        "height_min_female_cm": null,
+        "weight_tolerance_kg": null,
+        "min_experience_years": null,
+        "kpss_years": [
+          2026
+        ],
+        "requires_military_completed": false,
+        "residence_city": null,
+        "shift_work": false,
+        "gender": null,
+        "special_notes": [
+          "Sözlü sınav",
+          "KPSS (B) grubu"
+        ]
+      },
+      {
+        "sira": 2,
+        "unvan": "Mühendis",
+        "adet": 4,
+        "education_level": "lisans",
+        "accepts_any_department": false,
+        "departments": [
+          "Makine Mühendisliği"
+        ],
+        "osym_codes": [
+          "4639"
+        ],
+        "score_type": "P3",
+        "kpss_score_types": [
+          "P3"
+        ],
+        "min_kpss": 70,
+        "cert_codes": [
+          "6519"
+        ],
+        "cert_notes": [
+          "En az (B) sınıfı sürücü belgesine sahip olmak"
+        ],
+        "yds_min_score": null,
+        "max_age": null,
+        "min_birth_date": null,
+        "max_birth_date": null,
+        "age_basis": null,
+        "height_min_male_cm": null,
+        "height_min_female_cm": null,
+        "weight_tolerance_kg": null,
+        "min_experience_years": null,
+        "kpss_years": [
+          2026
+        ],
+        "requires_military_completed": false,
+        "residence_city": null,
+        "shift_work": false,
+        "gender": null,
+        "special_notes": [
+          "Sözlü sınav",
+          "KPSS (B) grubu"
+        ]
+      },
+      {
+        "sira": 3,
+        "unvan": "Mühendis",
+        "adet": 4,
+        "education_level": "lisans",
+        "accepts_any_department": false,
+        "departments": [
+          "İnşaat Mühendisliği"
+        ],
+        "osym_codes": [
+          "4661"
+        ],
+        "score_type": "P3",
+        "kpss_score_types": [
+          "P3"
+        ],
+        "min_kpss": 70,
+        "cert_codes": [
+          "6519"
+        ],
+        "cert_notes": [
+          "En az (B) sınıfı sürücü belgesine sahip olmak"
+        ],
+        "yds_min_score": null,
+        "max_age": null,
+        "min_birth_date": null,
+        "max_birth_date": null,
+        "age_basis": null,
+        "height_min_male_cm": null,
+        "height_min_female_cm": null,
+        "weight_tolerance_kg": null,
+        "min_experience_years": null,
+        "kpss_years": [
+          2026
+        ],
+        "requires_military_completed": false,
+        "residence_city": null,
+        "shift_work": false,
+        "gender": null,
+        "special_notes": [
+          "Sözlü sınav",
+          "KPSS (B) grubu"
+        ]
+      }
+    ],
+    "personal_conditions": {
+      "min_birth_date": null,
+      "max_birth_date": null,
+      "max_age": null,
+      "age_basis": null,
+      "height_min_male_cm": null,
+      "height_min_female_cm": null,
+      "weight_tolerance_kg": null,
+      "min_experience_years": null,
+      "kpss_years": [
+        2026
+      ],
+      "kpss_score_types": [
+        "P3"
+      ],
+      "requires_military_completed": false,
+      "residence_city": null,
+      "shift_work": false,
+      "requires_physical_exam": false,
+      "evidence_quotes": {}
+    },
+    "kpss_years": [
+      2026
+    ]
+  },
+  "2342": {
+    "version": "4.2",
+    "job_id": 2342,
+    "text_sha256": "9300ea102bad242dc997c49d1172b875c3d0ae6a809f95e7f0ba579c765234bf",
+    "source_type": "db_raw_content",
+    "is_scanned_pdf": false,
+    "pdf_local_path": null,
+    "extracted_at": "2026-12-28T16:58:46.770267+00:00",
+    "fetch_note": "db_raw:256c",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "is_cancellation_or_correction": false,
+    "date_verified": false,
+    "application_start_date": "",
+    "application_end_date": "",
+    "exam_date": null,
+    "application_date_quote": "",
+    "date_source": "none",
+    "date_confidence": "low",
+    "application_method": "",
+    "pdf_verified": false,
+    "is_academic_doc": false,
+    "is_non_recruitment_doc": false,
+    "summary_tr": "Belge metni sadece ilan başlığı ve bağlantıyı içerir; kadro, pozisyon, başvuru tarihi veya şart bilgisi bulunmamaktadır.",
+    "positions": [],
+    "personal_conditions": {
+      "min_birth_date": null,
+      "max_birth_date": null,
+      "max_age": null,
+      "age_basis": null,
+      "height_min_male_cm": null,
+      "height_min_female_cm": null,
+      "weight_tolerance_kg": null,
+      "min_experience_years": null,
+      "kpss_years": [],
+      "kpss_score_types": [],
+      "requires_military_completed": false,
+      "residence_city": null,
+      "shift_work": false,
+      "requires_physical_exam": false,
+      "evidence_quotes": {}
+    },
+    "kpss_years": [],
+    "sync_checked_at": "2026-12-28T17:04:00.593748+00:00",
+    "sync_check_version": "4.2"
+  },
+  "2341": {
+    "version": "4.2",
+    "job_id": 2341,
+    "text_sha256": "450aea82918f985abcd60d63f8e63eb58264f56c86283563bb36ea85d3374bbf",
+    "source_type": "db_raw_content",
+    "is_scanned_pdf": false,
+    "pdf_local_path": null,
+    "extracted_at": "2026-12-28T16:58:48.012717+00:00",
+    "fetch_note": "db_raw:250c",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "is_cancellation_or_correction": false,
+    "date_verified": false,
+    "application_start_date": "",
+    "application_end_date": "",
+    "exam_date": null,
+    "application_date_quote": "",
+    "date_source": "none",
+    "date_confidence": "low",
+    "application_method": "",
+    "pdf_verified": false,
+    "is_academic_doc": false,
+    "is_non_recruitment_doc": false,
+    "summary_tr": "Uşak Üniversitesi Rektörlüğü'ne ait ilan metni, Resmi Gazete yayım tarihi ve sayısı dışında herhangi bir kadro, pozisyon, başvuru tarihi veya şart içermemektedir.",
+    "positions": [],
+    "personal_conditions": {
+      "min_birth_date": null,
+      "max_birth_date": null,
+      "max_age": null,
+      "age_basis": null,
+      "height_min_male_cm": null,
+      "height_min_female_cm": null,
+      "weight_tolerance_kg": null,
+      "min_experience_years": null,
+      "kpss_years": [],
+      "kpss_score_types": [],
+      "requires_military_completed": false,
+      "residence_city": null,
+      "shift_work": false,
+      "requires_physical_exam": false,
+      "evidence_quotes": {}
+    },
+    "kpss_years": [],
+    "sync_checked_at": "2026-12-28T17:04:00.593748+00:00",
+    "sync_check_version": "4.2"
+  },
+  "2340": {
+    "version": "4.2",
+    "job_id": 2340,
+    "text_sha256": "ecf8affe7557077c2370170dfa3fbff24c85a01828f15e6c180af2fe957dd419",
+    "source_type": "db_raw_content",
+    "is_scanned_pdf": false,
+    "pdf_local_path": null,
+    "extracted_at": "2026-12-28T16:59:00.572927+00:00",
+    "fetch_note": "db_raw:256c",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "is_cancellation_or_correction": false,
+    "date_verified": false,
+    "application_start_date": "",
+    "application_end_date": "",
+    "exam_date": null,
+    "application_date_quote": "",
+    "date_source": "none",
+    "date_confidence": "low",
+    "application_method": "",
+    "pdf_verified": false,
+    "is_academic_doc": false,
+    "is_non_recruitment_doc": true,
+    "summary_tr": "Sabancı Üniversitesi Rektörlüğü'ne ait 28.12.2026 tarihli Resmi Gazete'de yayınlanan duyuru, bir ilan metni içermeyen ve kadro/pozisyon satırı bulunmayan bir belge bağlantısı içermektedir.",
+    "positions": []
+  },
+  "2339": {
+    "version": "4.2",
+    "job_id": 2339,
+    "text_sha256": "1a1c8cce9e58b720fe795b37ff80ee785dc45ccaa380755450ff824d8f2286fe",
+    "source_type": "db_raw_content",
+    "is_scanned_pdf": false,
+    "pdf_local_path": null,
+    "extracted_at": "2026-12-28T16:59:04.041397+00:00",
+    "fetch_note": "db_raw:284c",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "is_cancellation_or_correction": false,
+    "date_verified": false,
+    "application_start_date": "",
+    "application_end_date": "",
+    "exam_date": null,
+    "application_date_quote": "",
+    "date_source": "none",
+    "date_confidence": "low",
+    "application_method": "",
+    "pdf_verified": false,
+    "is_academic_doc": false,
+    "is_non_recruitment_doc": false,
+    "summary_tr": "Belge metni sadece ilan başlığı ve kurum bilgisini içerir; kadro, pozisyon, başvuru tarihi ve şartlar bulunmamaktadır.",
+    "positions": [],
+    "personal_conditions": {
+      "min_birth_date": null,
+      "max_birth_date": null,
+      "max_age": null,
+      "age_basis": null,
+      "height_min_male_cm": null,
+      "height_min_female_cm": null,
+      "weight_tolerance_kg": null,
+      "min_experience_years": null,
+      "kpss_years": [],
+      "kpss_score_types": [],
+      "requires_military_completed": false,
+      "residence_city": null,
+      "shift_work": false,
+      "requires_physical_exam": false,
+      "evidence_quotes": {}
+    },
+    "kpss_years": [],
+    "sync_checked_at": "2026-12-28T17:04:00.593748+00:00",
+    "sync_check_version": "4.2"
+  },
+  "2355": {
+    "version": "4.2",
+    "job_id": 2355,
+    "source_type": "ilan_gov_tr_api",
+    "pdf_local_path": null,
+    "date_verified": false,
+    "application_start_date": "",
+    "application_end_date": "",
+    "exam_date": "2027-02-14",
+    "application_date_quote": "",
+    "date_source": "none",
+    "date_confidence": "low",
+    "application_method": "E-Posta / Elektronik Başvuru",
+    "is_cancellation_or_correction": false,
+    "sync_checked_at": "2026-12-28T17:04:00.593748+00:00",
+    "sync_check_version": "4.2"
+  },
+  "2352": {
+    "version": "4.2",
+    "job_id": 2352,
+    "source_type": "ilan_gov_tr_api",
+    "pdf_local_path": null,
+    "date_verified": true,
+    "application_start_date": "2026-12-28",
+    "application_end_date": "2027-01-11",
+    "exam_date": null,
+    "application_date_quote": "28 Aralık 2026 İlan Tarihi : 28 Aralık 2026 İlana Son Başvuru Tarihi : 11 Ocak 2027 FAKÜLTE | UZMANLIK ALANI | ÜNVANI | ADET | ARANAN NİTELİKLER Mühendis",
+    "date_source": "pdf_explicit_deadline",
+    "date_confidence": "medium",
+    "application_method": "",
+    "is_cancellation_or_correction": false,
+    "sync_checked_at": "2026-12-28T17:04:00.593748+00:00",
+    "sync_check_version": "4.2"
+  },
+  "2351": {
+    "version": "4.2",
+    "job_id": 2351,
+    "source_type": "ilan_gov_tr_api",
+    "pdf_local_path": null,
+    "date_verified": true,
+    "application_start_date": "2026-12-28",
+    "application_end_date": "2027-01-12",
+    "exam_date": "2027-01-19",
+    "application_date_quote": "im Elemanı alınacaktır. Müracaat süresi ilanın yayım tarihinden itibaren 15 gün olup, başvurular kadro alımı yapacak olan ilgili birim",
+    "date_source": "pdf_relative_duration",
+    "date_confidence": "medium",
+    "application_method": "E-Posta veya Şahsen / Posta",
+    "is_cancellation_or_correction": false,
+    "sync_checked_at": "2026-12-28T17:04:00.593748+00:00",
+    "sync_check_version": "4.2"
+  },
+  "2346": {
+    "version": "4.2",
+    "job_id": 2346,
+    "source_type": "ilan_gov_tr_api",
+    "pdf_local_path": null,
+    "date_verified": true,
+    "application_start_date": "2026-12-28",
+    "application_end_date": "2027-01-12",
+    "exam_date": null,
+    "application_date_quote": "i kabul edilen sınav sonuç belgesi), bu ilanın yayım tarihinden itibaren 15 gün içerisinde Bilkent Üniversitesi Hukuk Fakültesi Dekanlığına",
+    "date_source": "pdf_relative_duration",
+    "date_confidence": "medium",
+    "application_method": "Şahsen veya Posta",
+    "is_cancellation_or_correction": false,
+    "sync_checked_at": "2026-12-28T17:04:00.593748+00:00",
+    "sync_check_version": "4.2"
+  },
+  "2344": {
+    "version": "4.2",
+    "job_id": 2344,
+    "source_type": "ilan_gov_tr_api",
+    "pdf_local_path": null,
+    "date_verified": false,
+    "application_start_date": "",
+    "application_end_date": "",
+    "exam_date": null,
+    "application_date_quote": "",
+    "date_source": "none",
+    "date_confidence": "low",
+    "application_method": "E-Posta / Elektronik Başvuru",
+    "is_cancellation_or_correction": false,
+    "sync_checked_at": "2026-12-28T17:04:00.593748+00:00",
+    "sync_check_version": "4.2"
   }
 }

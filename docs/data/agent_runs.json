@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-28T00:44:40.908935+00:00",
-  "generated_at_tr": "28.12.2026 03:44 TSİ",
+  "generated_at": "2026-12-28T17:20:22.221872+00:00",
+  "generated_at_tr": "28.12.2026 20:20 TSİ",
   "schedule": "Günde 3 kez otomatik (09:17 / 14:17 / 19:17 TSİ — GitHub Actions)",
   "agents": [
     {
@@ -9,10 +9,10 @@
       "module": "ArticleFetcherAgent",
       "role": "Resmi kurumlardan tam metin çekimi ve mükerrer kayıt eleme",
       "status": "active",
-      "last_run": "2026-12-28T00:44:09.499124+00:00",
+      "last_run": "2026-12-28T17:19:58.235274+00:00",
       "metrics": {
-        "Taranan Ham Bülten": 113,
-        "Benzersiz Kaynak": 113,
+        "Taranan Ham Bülten": 124,
+        "Benzersiz Kaynak": 124,
         "Elenen Mükerrer": 0
       }
     },
@@ -23,11 +23,11 @@
       "role": "NVIDIA Nemotron-3-Ultra-550B ile özgün Türkçe haber üretimi",
       "status": "active",
       "model": "nvidia/nemotron-3-ultra-550b-a55b",
-      "last_run": "2026-12-28T00:44:27.268902+00:00",
+      "last_run": "2026-12-28T17:20:12.311577+00:00",
       "metrics": {
-        "Üretilen Makale": 24,
-        "Ort. Kelime": 398,
-        "Min / Max Kelime": "280 / 684"
+        "Üretilen Makale": 28,
+        "Ort. Kelime": 395,
+        "Min / Max Kelime": "280 / 626"
       }
     },
     {
@@ -36,11 +36,11 @@
       "module": "VisualCuratorAgent",
       "role": "Stok kütüphanesi + blur/karartma ile 1200x675 WebP dergi kapağı üretimi",
       "status": "active",
-      "last_run": "2026-12-28T00:44:27.268902+00:00",
+      "last_run": "2026-12-28T17:20:12.311577+00:00",
       "metrics": {
-        "WebP Kapak": 237,
+        "WebP Kapak": 250,
         "Stok Havuzu": 16,
-        "Ort. Boyut": "49.1 KB"
+        "Ort. Boyut": "49.3 KB"
       }
     },
     {
@@ -49,11 +49,11 @@
       "module": "QualityGateAgent",
       "role": "Kelime, kesik metin ([...]), encoding ve görsel yayın denetimi",
       "status": "active",
-      "last_run": "2026-12-28T00:44:27.268902+00:00",
+      "last_run": "2026-12-28T17:20:12.311577+00:00",
       "metrics": {
-        "Onaylanan": 24,
-        "Reddedilen": 16,
-        "Onay Oranı": "%60.0"
+        "Onaylanan": 28,
+        "Reddedilen": 12,
+        "Onay Oranı": "%70.0"
       }
     },
     {
@@ -62,10 +62,10 @@
       "module": "SSGBuilder + PatronAIBriefing",
       "role": "Statik HTML derleme, temiz sitemap ve NVIDIA yönetici brifingi",
       "status": "active",
-      "last_run": "2026-12-28T00:44:34.840678+00:00",
+      "last_run": "2026-12-28T17:20:17.522731+00:00",
       "metrics": {
-        "Statik Sayfa": 117,
-        "Aktif İlan": 186,
+        "Statik Sayfa": 121,
+        "Aktif İlan": 194,
         "Brifing": "Yerel Analitik"
       }
     },
@@ -75,16 +75,104 @@
       "module": "GrowthStrategistAgent",
       "role": "Canlı analitik + rakip analizi (memurlar.net, isinolsa) ile SEO, Discover ve ürün büyüme önerileri üretir",
       "status": "active",
-      "last_run": "2026-12-28T00:44:40.790973+00:00",
+      "last_run": "2026-12-28T17:20:22.100993+00:00",
       "metrics": {
-        "Google Payı": "%17.4",
-        "Mobil Oranı": "%87.4",
+        "Google Payı": "%17.8",
+        "Mobil Oranı": "%87.2",
         "Öneri / Fırsat": 8,
         "Motor": "Yerel Analitik"
       }
     }
   ],
   "recent_outputs": [
+    {
+      "headline": "Kahramanmaraş'ta 7 bin 655 konutun hak sahipleri belirlendi",
+      "institution": "Anadolu Ajansı",
+      "slug": "kahramanmaras-ta-7-bin-655-konutun-hak-sahipleri-belirlendi",
+      "word_count": 281,
+      "generated_by": "structured_source_agent",
+      "publish_date": "28 Aralık 2026"
+    },
+    {
+      "headline": "Navigasyona uydular, çamura saplandılar",
+      "institution": "TRT Haber",
+      "slug": "navigasyona-uydular-camura-saplandilar",
+      "word_count": 406,
+      "generated_by": "structured_source_agent",
+      "publish_date": "28 Aralık 2026"
+    },
+    {
+      "headline": "Kamu kurumlarına yerleştirilen adaylar belli oldu",
+      "institution": "TRT Haber",
+      "slug": "kamu-kurumlarina-yerlestirilen-adaylar-belli-oldu",
+      "word_count": 281,
+      "generated_by": "structured_source_agent",
+      "publish_date": "28 Aralık 2026"
+    },
+    {
+      "headline": "THY'den avantajlı bilet kampanyası",
+      "institution": "TRT Haber",
+      "slug": "thy-den-avantajli-bilet-kampanyasi",
+      "word_count": 301,
+      "generated_by": "structured_source_agent",
+      "publish_date": "28 Aralık 2026"
+    },
+    {
+      "headline": "Bakan Işıkhan duyurdu: İŞKUR programlarındaki günlük ödeme yüzde 30 arttı",
+      "institution": "Çalışma ve Sosyal Güvenlik Bakanlığı",
+      "slug": "bakan-isikhan-duyurdu-iskur-programlarindaki-gunluk-odeme-yuzde-30-artti",
+      "word_count": 626,
+      "generated_by": "structured_source_agent",
+      "publish_date": "28 Aralık 2026"
+    },
+    {
+      "headline": "16 ilde siber suç operasyonu: 80 tutuklama",
+      "institution": "TRT Haber",
+      "slug": "16-ilde-siber-suc-operasyonu-80-tutuklama",
+      "word_count": 374,
+      "generated_by": "structured_source_agent",
+      "publish_date": "28 Aralık 2026"
+    },
+    {
+      "headline": "Asrın inşa seferberliğinde bağımsız bölüm sayısı 670 bine ulaştı",
+      "institution": "TRT Haber",
+      "slug": "asrin-insa-seferberliginde-bagimsiz-bolum-sayisi-670-bine-ulasti",
+      "word_count": 441,
+      "generated_by": "structured_source_agent",
+      "publish_date": "28 Aralık 2026"
+    },
+    {
+      "headline": "İstanbul'da 1 milyon 65 bin bağımsız bölümün dönüşümü tamamlandı",
+      "institution": "TRT Haber",
+      "slug": "istanbul-da-1-milyon-65-bin-bagimsiz-bolumun-donusumu-tamamlandi",
+      "word_count": 393,
+      "generated_by": "structured_source_agent",
+      "publish_date": "28 Aralık 2026"
+    },
+    {
+      "headline": "Ekonomi Koordinasyon Kurulu toplandı",
+      "institution": "TRT Haber",
+      "slug": "ekonomi-koordinasyon-kurulu-toplandi",
+      "word_count": 514,
+      "generated_by": "structured_source_agent",
+      "publish_date": "28 Aralık 2026"
+    },
+    {
+      "headline": "Cumhurbaşkanlığı Strateji ve Bütçe Başkanlığı 38 uzman yardımcısı alacak",
+      "institution": "Hazine ve Maliye Bakanlığı",
+      "slug": "cumhurbaskanligi-strateji-ve-butce-baskanligi-38-uzman-yardimcisi-alacak",
+      "word_count": 400,
+      "generated_by": "structured_source_agent",
+      "publish_date": "28 Aralık 2026"
+    },
+    {
+      "headline": "Ticaret Bakanlığından AVMlere ibadet genelgesi",
+      "institution": "TRT Haber",
+      "slug": "ticaret-bakanligindan-avmlere-ibadet-genelgesi",
+      "word_count": 442,
+      "generated_by": "structured_source_agent",
+      "publish_date": "28 Aralık 2026"
+    },
     {
       "headline": "Türkşeker 259 sürekli işçi alacak",
       "institution": "TRT Haber",
@@ -154,94 +242,6 @@
       "institution": "Yükseköğretim & Üniversiteler",
       "slug": "yok-baskani-ozvar-mehmet-akif-ersoy-hic-suphesiz-tarihimizin-bizlere",
       "word_count": 281,
-      "generated_by": "structured_source_agent",
-      "publish_date": "25 Aralık 2026"
-    },
-    {
-      "headline": "MEB 2'nci ortak sınavlara ilişkin kılavuz yayımladı",
-      "institution": "Milli Eğitim Bakanlığı",
-      "slug": "meb-2-nci-ortak-sinavlara-iliskin-kilavuz-yayimladi",
-      "word_count": 402,
-      "generated_by": "structured_source_agent",
-      "publish_date": "25 Aralık 2026"
-    },
-    {
-      "headline": "Akran zorbalığıyla mücadele çalışmalarında 6,2 milyon öğrenciye ulaşıldı",
-      "institution": "TRT Haber",
-      "slug": "akran-zorbaligiyla-mucadele-calismalarinda-6-2-milyon-ogrenciye-ulasildi",
-      "word_count": 410,
-      "generated_by": "structured_source_agent",
-      "publish_date": "25 Aralık 2026"
-    },
-    {
-      "headline": "Mali suçlarla mücadelede 8 ilde operasyon: 55 tutuklama",
-      "institution": "TRT Haber",
-      "slug": "mali-suclarla-mucadelede-8-ilde-operasyon-55-tutuklama",
-      "word_count": 360,
-      "generated_by": "structured_source_agent",
-      "publish_date": "25 Aralık 2026"
-    },
-    {
-      "headline": "TOKİ, bu yıl 200 bine yakın konutu sahiplerine teslim etti",
-      "institution": "TOKİ",
-      "slug": "toki-bu-yil-200-bine-yakin-konutu-sahiplerine-teslim-etti",
-      "word_count": 430,
-      "generated_by": "structured_source_agent",
-      "publish_date": "25 Aralık 2026"
-    },
-    {
-      "headline": "SGK, 66 ilacı daha geri ödeme listesine ekledi",
-      "institution": "Sosyal Güvenlik Kurumu",
-      "slug": "sgk-66-ilaci-daha-geri-odeme-listesine-ekledi",
-      "word_count": 372,
-      "generated_by": "structured_source_agent",
-      "publish_date": "25 Aralık 2026"
-    },
-    {
-      "headline": "İkinci el araç ticaretinde 6 bin kilometre şartı kaldırıldı",
-      "institution": "TRT Haber",
-      "slug": "ikinci-el-arac-ticaretinde-6-bin-kilometre-sarti-kaldirildi",
-      "word_count": 469,
-      "generated_by": "structured_source_agent",
-      "publish_date": "25 Aralık 2026"
-    },
-    {
-      "headline": "İçişleri Bakanlığından 12 il için 'sarı' kodlu uyarı",
-      "institution": "TRT Haber",
-      "slug": "icisleri-bakanligindan-12-il-icin-sari-kodlu-uyari",
-      "word_count": 355,
-      "generated_by": "structured_source_agent",
-      "publish_date": "25 Aralık 2026"
-    },
-    {
-      "headline": "Sosyal Güvenlik Kurumu 2027 Yılı Tıbbi Malzeme Sözleşmeleri Hakkında GENEL SAĞLIK SİGORTASI GENEL",
-      "institution": "T.C. Sosyal Güvenlik Kurumu Başkanlığı (SGK)",
-      "slug": "sosyal-guvenlik-kurumu-2027-yili-tibbi-malzeme-sozlesmeleri-hakkinda",
-      "word_count": 280,
-      "generated_by": "structured_source_agent",
-      "publish_date": "25 Aralık 2026"
-    },
-    {
-      "headline": "Sosyal Güvenlik Kurumu ile Resmî Kurumlar/Resmi Sağlık Kurumları Arasında Ismarlama Protez Ve Ortez",
-      "institution": "T.C. Sosyal Güvenlik Kurumu Başkanlığı (SGK)",
-      "slug": "sosyal-guvenlik-kurumu-ile-resmi-kurumlar-resmi-saglik-kurumlari",
-      "word_count": 296,
-      "generated_by": "structured_source_agent",
-      "publish_date": "25 Aralık 2026"
-    },
-    {
-      "headline": "2026/2. Dönem Tıbbi Ve Ekonomik Değerlendirme Komisyonu Kararlarına İstinaden Bedeli Ödenecek İlaçlar",
-      "institution": "T.C. Sosyal Güvenlik Kurumu Başkanlığı (SGK)",
-      "slug": "2026-2-donem-tibbi-ve-ekonomik-degerlendirme-komisyonu-kararlarina",
-      "word_count": 296,
-      "generated_by": "structured_source_agent",
-      "publish_date": "25 Aralık 2026"
-    },
-    {
-      "headline": "Asgari Ücret Tespit Komisyonu kararı Resmi Gazete'de",
-      "institution": "Resmi Gazete",
-      "slug": "asgari-ucret-tespit-komisyonu-karari-resmi-gazete-de",
-      "word_count": 401,
       "generated_by": "structured_source_agent",
       "publish_date": "25 Aralık 2026"
     }
