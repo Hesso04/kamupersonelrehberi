@@ -2501,12 +2501,27 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Resmi PDF & Belge Tarih/Veri Doğrulayıcı (v4.1)")
     parser.add_argument("--reconcile-local", action="store_true", help="Yerel PDF + cache + jobs.json doğrula ve onar")
     parser.add_argument("--sync-db", action="store_true", help="Açık ilanların doğrulanmış bilgilerini PostgreSQL DB'ye işle")
+    parser.add_argument(
+        "--max-fetch-seconds",
+        type=int,
+        default=900,
+        help="Ağ üzerinden yeni PDF/HTML doğrulama süre bütçesi (saniye)",
+    )
+    parser.add_argument(
+        "--negative-cache-hours",
+        type=int,
+        default=24,
+        help="Doğrulanamayan kayıtları yeniden deneme süresi (saat)",
+    )
     args = parser.parse_args()
 
     if args.reconcile_local:
         reconcile_local_artifacts()
     if args.sync_db:
-        sync_verified_facts_to_db()
+        sync_verified_facts_to_db(
+            negative_cache_ttl_hours=max(1, args.negative_cache_hours),
+            max_fetch_seconds=max(0, args.max_fetch_seconds),
+        )
     if not args.reconcile_local and not args.sync_db:
         reconcile_local_artifacts()
 

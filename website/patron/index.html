@@ -1349,6 +1349,7 @@
         <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
           <button class="btn-white" onclick="triggerWorkflow('full_sync')">Tam Tarama + Yayın Çalıştır</button>
           <button class="btn-outline" onclick="triggerWorkflow('jobs_only')">🔍 Sadece İlan Tara (8 Kaynak)</button>
+          <button class="btn-outline" onclick="triggerWorkflow('robot_sync')">🤖 Atama Robotu PDF &amp; Kadro Tara</button>
           <button class="btn-outline" onclick="triggerWorkflow('news_only')">📰 Sadece Haber Tara &amp; Yaz</button>
           <button class="btn-outline" onclick="triggerWorkflow('hygiene_only')">🧹 Eski/Sahte İlan &amp; Haber Temizle</button>
           <button class="btn-outline" onclick="triggerWorkflow('editorial_only')">Sadece AI Haber/Görsel Üret</button>
@@ -1680,6 +1681,22 @@
           </div>
         </div>
         <div id="rb-health-box" style="font-size:12px;color:var(--text-2);">Veri kalitesi metrikleri yükleniyor...</div>
+      </div>
+
+      <div class="card" id="rb-manual-sync-card" style="margin-bottom:16px;">
+        <div class="card-head">
+          <div>
+            <div class="card-title">Atama Robotu Manuel PDF &amp; Kadro Taraması</div>
+            <div class="card-sub">Normal site taramaları hızlı (~5 dk) çalışması için ayrıştırıldı. Atama Robotu’nun derin PDF/AI kadro satırı ve nitelik kodu taramasını buradan dilediğiniz zaman manuel başlatabilirsiniz.</div>
+          </div>
+          <span class="badge">Bulut Ajanı</span>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+          <button type="button" class="btn-white" id="rb-sync-btn" onclick="triggerRobotSync('robot_sync')">🤖 Atama Robotu PDF &amp; Kadro Taraması Başlat</button>
+          <button type="button" class="btn-outline" onclick="triggerRobotSync('jobs_only')">⚡ Hızlı İlan Taraması (8 Kaynak)</button>
+          <button type="button" class="btn-outline" onclick="switchTabById('tab-agents'); fetchGitHubRuns();">📊 İşlem Geçmişini Gör</button>
+        </div>
+        <div id="rb-sync-status" style="margin-top:10px;font-size:12px;color:var(--text-3);"></div>
       </div>
 
       <div class="card" style="margin-bottom:16px;">
@@ -3962,15 +3979,23 @@
       }
     }
 
-    async function triggerWorkflow(mode, extraInputs = {}) {
+    async function triggerWorkflow(mode, extraInputs = {}, statusElId = 'cmd-status') {
       const tok = localStorage.getItem('kpr_gh_token');
-      const st = document.getElementById('cmd-status');
+      const setStatus = (msg) => {
+        const elMain = document.getElementById('cmd-status');
+        if (elMain) elMain.textContent = msg;
+        if (statusElId && statusElId !== 'cmd-status') {
+          const elAlt = document.getElementById(statusElId);
+          if (elAlt) elAlt.textContent = msg;
+        }
+      };
       if (!tok) {
+        setStatus('Önce Sistem & Ayarlar sekmesinden GitHub Token bağlayın.');
         toast('Önce Sistem & Ayarlar sekmesinden GitHub Token bağlayın.');
         switchTabById('tab-system');
         return;
       }
-      st.textContent = `Buluta komut gönderiliyor (${mode})...`;
+      setStatus(`Buluta komut gönderiliyor (${mode})...`);
       try {
         const r = await fetch(`https://api.github.com/repos/${GH_REPO}/actions/workflows/${GH_WORKFLOW}/dispatches`, {
           method: 'POST',
@@ -3978,12 +4003,12 @@
           body: JSON.stringify({ ref: 'main', inputs: { mode, ...extraInputs } })
         });
         if (r.status === 204 || r.ok) {
-          st.textContent = `Komut başarıyla kuyruğa alındı (${mode}). GitHub Actions birkaç saniye içinde başlayacak.`;
+          setStatus(`Komut başarıyla kuyruğa alındı (${mode}). GitHub Actions birkaç saniye içinde başlayacak.`);
           toast('Ajanlara komut gönderildi!');
           setTimeout(fetchGitHubRuns, 4000);
         } else if (r.status === 401) {
           const msg401 = 'GitHub Token süresi dolmuş veya iptal edilmiş (HTTP 401). Sistem & Ayarlar sekmesinden yeni token bağlayın.';
-          st.textContent = '🔑 ' + msg401;
+          setStatus('🔑 ' + msg401);
           toast(msg401);
           switchTabById('tab-system');
           setTimeout(() => document.getElementById('gh-token-inp')?.focus(), 150);
@@ -3995,9 +4020,13 @@
           throw new Error(`HTTP ${r.status} ${errTxt.slice(0, 80)}`);
         }
       } catch (e) {
-        st.textContent = 'Komut gönderilemedi: ' + e.message;
+        setStatus('Komut gönderilemedi: ' + e.message);
         toast('GitHub dispatch hatası.');
       }
+    }
+
+    function triggerRobotSync(mode) {
+      return triggerWorkflow(mode || 'robot_sync', {}, 'rb-sync-status');
     }
 
     function triggerCustomArticle() {

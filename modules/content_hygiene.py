@@ -35,9 +35,18 @@ except Exception:
     pass
 
 TR_MONTH_MAP = {
-    "ocak": 1, "şubat": 2, "subat": 2, "mart": 3, "nisan": 4, "mayıs": 5, "mayis": 5,
-    "haziran": 6, "temmuz": 7, "ağustos": 8, "agustos": 8, "eylül": 9, "eylul": 9,
-    "ekim": 10, "kasım": 11, "kasim": 11, "aralık": 12, "aralik": 12,
+    "ocak": 1, "oca": 1,
+    "şubat": 2, "subat": 2, "şub": 2, "sub": 2,
+    "mart": 3, "mar": 3,
+    "nisan": 4, "nis": 4,
+    "mayıs": 5, "mayis": 5, "may": 5,
+    "haziran": 6, "haz": 6,
+    "temmuz": 7, "tem": 7,
+    "ağustos": 8, "agustos": 8, "ağu": 8, "agu": 8,
+    "eylül": 9, "eylul": 9, "eyl": 9,
+    "ekim": 10, "eki": 10,
+    "kasım": 11, "kasim": 11, "kas": 11,
+    "aralık": 12, "aralik": 12, "ara": 12,
 }
 
 FAKE_OR_TEST_RX = re.compile(

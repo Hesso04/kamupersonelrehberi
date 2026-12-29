@@ -1,55 +1,97 @@
 {
-  "generated_at": "2026-12-29T16:26:39.384643Z",
-  "total_sources": 16,
+  "generated_at": "2026-12-29T17:23:51.590390Z",
+  "total_sources": 22,
   "sources": [
     {
       "source_name": "ÖSYM Duyuruları",
-      "status": "error",
-      "found": 0,
-      "saved": 0,
-      "error": "HTTPSConnectionPool(host='www.osym.gov.tr', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.osym.gov.tr', port=443) at 0x7f0f46f8c950>, 'Connectio"
+      "status": "ok",
+      "found": 10,
+      "saved": 10,
+      "error": ""
+    },
+    {
+      "source_name": "MEB Personel RSS",
+      "status": "ok",
+      "found": 15,
+      "saved": 9,
+      "error": ""
+    },
+    {
+      "source_name": "Sağlık Bakanlığı YHGM",
+      "status": "ok",
+      "found": 12,
+      "saved": 4,
+      "error": ""
+    },
+    {
+      "source_name": "İŞKUR Duyuruları",
+      "status": "ok",
+      "found": 10,
+      "saved": 2,
+      "error": ""
+    },
+    {
+      "source_name": "YÖK Duyuruları",
+      "status": "ok",
+      "found": 6,
+      "saved": 3,
+      "error": ""
+    },
+    {
+      "source_name": "AFAD Duyuruları",
+      "status": "ok",
+      "found": 8,
+      "saved": 2,
+      "error": ""
+    },
+    {
+      "source_name": "Resmî Gazete Fihrist",
+      "status": "ok",
+      "found": 7,
+      "saved": 5,
+      "error": ""
     },
     {
       "source_name": "TOKİ Haber Portalı",
-      "status": "error",
-      "found": 0,
+      "status": "ok",
+      "found": 8,
       "saved": 0,
-      "error": "HTTPSConnectionPool(host='www.toki.gov.tr', port=443): Max retries exceeded with url: /haberler (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.toki.gov.tr', port=443) at 0x7f0f46f8e450>, 'C"
+      "error": ""
     },
     {
       "source_name": "MEB Haber Portalı",
-      "status": "error",
-      "found": 0,
+      "status": "ok",
+      "found": 8,
       "saved": 0,
-      "error": "HTTPSConnectionPool(host='www.meb.gov.tr', port=443): Max retries exceeded with url: / (Caused by ReadTimeoutError(\"HTTPSConnectionPool(host='www.meb.gov.tr', port=443): Read timed out. (read timeout="
+      "error": ""
     },
     {
       "source_name": "İletişim Başkanlığı",
-      "status": "error",
-      "found": 0,
+      "status": "ok",
+      "found": 8,
       "saved": 0,
-      "error": "HTTPSConnectionPool(host='www.iletisim.gov.tr', port=443): Max retries exceeded with url: /turkce/haberler (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.iletisim.gov.tr', port=443) at 0x7f"
+      "error": ""
     },
     {
       "source_name": "Dezenformasyonla Mücadele Merkezi",
-      "status": "error",
-      "found": 0,
-      "saved": 0,
-      "error": "HTTPSConnectionPool(host='www.iletisim.gov.tr', port=443): Max retries exceeded with url: /turkce/dezenformasyon-bulteni (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.iletisim.gov.tr', por"
+      "status": "ok",
+      "found": 6,
+      "saved": 1,
+      "error": ""
     },
     {
       "source_name": "ÇSGB Duyuruları",
-      "status": "error",
-      "found": 0,
-      "saved": 0,
-      "error": "HTTPSConnectionPool(host='www.csgb.gov.tr', port=443): Max retries exceeded with url: /duyurular/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.csgb.gov.tr', port=443) at 0x7f0f46f57110>, "
+      "status": "ok",
+      "found": 8,
+      "saved": 1,
+      "error": ""
     },
     {
       "source_name": "Hazine ve Maliye Bakanlığı",
-      "status": "error",
+      "status": "blocked_waf",
       "found": 0,
       "saved": 0,
-      "error": "HTTPSConnectionPool(host='www.hmb.gov.tr', port=443): Max retries exceeded with url: /bakanlik-duyurulari (Caused by ReadTimeoutError(\"HTTPSConnectionPool(host='www.hmb.gov.tr', port=443): Read timed "
+      "error": "HMB portalı WAF/JS korumalı (statik duyuru linki yok)"
     },
     {
       "source_name": "Aile ve Sosyal Hizmetler Bakanlığı",
@@ -59,51 +101,51 @@
       "error": ""
     },
     {
-      "source_name": "Mevzuat Bilgi Sistemi",
-      "status": "empty",
-      "found": 0,
-      "saved": 0,
-      "error": ""
-    },
-    {
-      "source_name": "Kamu Gündem Akışı",
-      "status": "ok",
-      "found": 21,
-      "saved": 0,
-      "error": ""
-    },
-    {
       "source_name": "Anadolu Ajansı",
       "status": "ok",
-      "found": 53,
+      "found": 140,
       "saved": 0,
       "error": ""
     },
     {
       "source_name": "TRT Haber Türkiye",
       "status": "ok",
-      "found": 35,
-      "saved": 1,
+      "found": 60,
+      "saved": 3,
       "error": ""
     },
     {
       "source_name": "TRT Haber Ekonomi",
       "status": "ok",
-      "found": 35,
-      "saved": 0,
+      "found": 60,
+      "saved": 9,
       "error": ""
     },
     {
       "source_name": "TRT Haber Eğitim",
       "status": "ok",
-      "found": 35,
-      "saved": 0,
+      "found": 60,
+      "saved": 9,
       "error": ""
     },
     {
       "source_name": "TRT Haber Gündem",
       "status": "ok",
-      "found": 35,
+      "found": 60,
+      "saved": 2,
+      "error": ""
+    },
+    {
+      "source_name": "TRT Haber Sağlık",
+      "status": "ok",
+      "found": 60,
+      "saved": 1,
+      "error": ""
+    },
+    {
+      "source_name": "TRT Haber Son Dakika",
+      "status": "ok",
+      "found": 60,
       "saved": 0,
       "error": ""
     },
@@ -111,7 +153,7 @@
       "source_name": "SGK Duyuruları",
       "status": "ok",
       "found": 8,
-      "saved": 0,
+      "saved": 6,
       "error": ""
     }
   ]

@@ -156,10 +156,22 @@ def render_page_shell(
     extra_script: str = "",
     include_adsense: bool = True,
     robots_meta: str = "index, follow, max-image-preview:large, max-snippet:-1",
+    article_meta: Optional[Dict[str, str]] = None,
 ) -> str:
     canonical_url = f"{BASE_URL}{canonical_path}"
     full_og_image = og_image if og_image.startswith("http") else f"{BASE_URL}{og_image}"
     og_img_h = "630" if "og-banner.png" in full_og_image else "675"
+    article_meta_tags = ""
+    if og_type == "article" and article_meta:
+        am_lines: List[str] = []
+        if article_meta.get("published_time"):
+            am_lines.append(f'  <meta property="article:published_time" content="{esc(article_meta["published_time"])}">')
+        if article_meta.get("modified_time"):
+            am_lines.append(f'  <meta property="article:modified_time" content="{esc(article_meta["modified_time"])}">')
+        if article_meta.get("section"):
+            am_lines.append(f'  <meta property="article:section" content="{esc(article_meta["section"])}">')
+        if am_lines:
+            article_meta_tags = "\n".join(am_lines) + "\n"
     ld_script = ""
     if json_ld:
         ld_items = json_ld if isinstance(json_ld, list) else [json_ld]
@@ -207,7 +219,7 @@ def render_page_shell(
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="{og_img_h}">
   <meta property="og:image:alt" content="{esc(title)}">
-  <meta name="twitter:card" content="summary_large_image">
+{article_meta_tags}  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{esc(title)}">
   <meta name="twitter:description" content="{esc(description)}">
   <meta name="twitter:image" content="{esc(full_og_image)}">
@@ -1308,13 +1320,100 @@ def build_guides_pages(website_dir: Path, curator: VisualCuratorAgent, rebuild_c
 # =============================================================================
 # 3. OTONOM HABER MERKEZİ SAYFALARI (/haberler/ + /haber/<slug>/)
 # =============================================================================
-def build_news_pages(website_dir: Path, cfg: Optional[Dict[str, Any]] = None) -> List[Tuple[str, str, str]]:
+def _pick_related_jobs_for_news(
+    article: Dict[str, Any],
+    open_jobs: List[Dict[str, Any]],
+    job_slug_map: Dict[int, str],
+    limit: int = 4,
+) -> List[Tuple[str, str, str]]:
+    """Haberle aynı kurum/kategori/anahtar kelimelere sahip aktif /ilan/ sayfalarını (kırık-link sıfır) seçer."""
+    from modules.content_hygiene import tr_lower
+
+    hay = tr_lower(f"{article.get('headline', '')} {article.get('institution', '')} {article.get('category', '')}")
+    tokens = {w for w in re.findall(r"[a-zçğıöşü]{4,}", hay) if w not in ("kamu", "resmi", "bakanlığı", "başkanlığı", "tarihinde", "olarak", "ilgili", "duyuru", "haber", "yeni")}
+
+    scored: List[Tuple[int, int, str, str, str]] = []
+    for j in open_jobs:
+        jid = j.get("id")
+        if jid is None or int(jid) not in job_slug_map:
+            continue
+        href = job_slug_map[int(jid)]
+        if not href.startswith("/"):
+            href = "/" + href
+        j_hay = tr_lower(f"{j.get('institution', '')} {j.get('title', '')} {j.get('position', '')} {j.get('category', '')}")
+        sc = 0
+        if any(k in hay for k in ("sağlık", "saglik", "hemşire", "hekim")) and ("sağlık" in j_hay or "hastane" in j_hay):
+            sc += 5
+        if any(k in hay for k in ("işçi", "isci", "işkur", "iskur", "4/d")) and ("işçi" in j_hay or "sürekli" in j_hay):
+            sc += 5
+        if any(k in hay for k in ("sözleşmeli", "4/b", "kpss")) and ("sözleşmeli" in j_hay or "4/b" in j_hay):
+            sc += 4
+        if any(k in hay for k in ("üniversite", "akademik", "yök", "öğretim")) and ("üniversite" in j_hay or "öğretim" in j_hay):
+            sc += 5
+        if any(k in hay for k in ("uzman yardımcısı", "müfettiş", "denetçi")) and ("uzman" in j_hay or "müfettiş" in j_hay):
+            sc += 5
+        if any(k in hay for k in ("belediye", "zabıta")) and "belediye" in j_hay:
+            sc += 5
+        overlap = sum(1 for t in tokens if t in j_hay)
+        sc += min(6, overlap * 2)
+        inst = str(j.get("institution") or "Kamu Kurumu").strip()
+        smart_title, smart_pos, quota_disp = _smart_job_title_and_pos(j)
+        label = f"{inst} — {smart_pos} ({quota_disp})"
+        meta = f"{j.get('city') or 'Türkiye Geneli'} • {j.get('date_interval') or 'Güncel'}"
+        scored.append((sc, int(j.get("total_positions") or 0), href, label, meta))
+
+    scored.sort(key=lambda x: (x[0], x[1]), reverse=True)
+    out: List[Tuple[str, str, str]] = []
+    seen_hrefs: Set[str] = set()
+    for _, _, href, label, meta in scored:
+        if href in seen_hrefs:
+            continue
+        seen_hrefs.add(href)
+        out.append((href, label, meta))
+        if len(out) >= limit:
+            break
+    return out
+
+
+def _pick_related_tools_for_news(article: Dict[str, Any]) -> List[Tuple[str, str, str]]:
+    from modules.content_hygiene import tr_lower
+
+    hay = tr_lower(f"{article.get('headline', '')} {article.get('category', '')} {article.get('institution', '')}")
+    tools: List[Tuple[str, str, str]] = []
+    if any(k in hay for k in ("maaş", "zam", "enflasyon", "ücret", "kira", "lojman", "sgk", "emekli", "ikramiye")):
+        tools.append(("/araclar/memur-maas-hesaplama/", "2027 Memur Maaş Hesaplama", "Unvan & derece bazlı net maaş tahmini"))
+        tools.append(("/araclar/emekli-ikramiyesi-ve-kidem-tazminati/", "Emekli İkramiyesi & Kıdem", "5434/5510 ve 4/D işçi tazminat hesabı"))
+    if any(k in hay for k in ("kpss", "ösym", "tercih", "sınav", "puan", "yerleştirme")):
+        tools.append(("/araclar/kpss-puan-hesaplama/", "KPSS Puan Hesaplama", "P3, P93 ve P94 puanınızı hemen görün"))
+    if any(k in hay for k in ("4/b", "sözleşmeli", "45/a", "işçi", "işkur")):
+        tools.append(("/araclar/4b-kadro-ve-bekleme-suresi/", "4/B 3+1 & 1 Yıl Bekleme", "Kadroya geçiş ve bekleme süresi hesabı"))
+    if len(tools) < 2:
+        for t in [
+            ("/araclar/derece-kademe-hesaplama/", "Derece & Kademe Hesaplama", "657 DMK başlangıç ve ilerleme"),
+            ("/araclar/kpss-puan-hesaplama/", "KPSS Puan Hesaplama", "Ücretsiz puan robotu"),
+            ("/araclar/memur-maas-hesaplama/", "2027 Memur Maaş Hesaplama", "HMB katsayıları ve zam senaryosu"),
+        ]:
+            if all(existing[0] != t[0] for existing in tools):
+                tools.append(t)
+            if len(tools) >= 2:
+                break
+    return tools[:2]
+
+
+def build_news_pages(
+    website_dir: Path,
+    cfg: Optional[Dict[str, Any]] = None,
+    open_jobs: Optional[List[Dict[str, Any]]] = None,
+    job_slug_map: Optional[Dict[int, str]] = None,
+) -> List[Tuple[str, str, str]]:
     cfg = cfg or load_patron_config()
     hidden_slugs = set(cfg.get("hidden_news_slugs") or [])
     featured_slugs = list(cfg.get("featured_news_slugs") or [])
     editorial_path = website_dir / "data" / "editorial_news.json"
     today = datetime.now().strftime("%Y-%m-%d")
     urls: List[Tuple[str, str, str]] = []
+    open_jobs = open_jobs or []
+    job_slug_map = job_slug_map or {}
 
     articles: List[Dict[str, Any]] = []
     if editorial_path.exists():
@@ -1345,6 +1444,7 @@ def build_news_pages(website_dir: Path, cfg: Optional[Dict[str, Any]] = None) ->
         alt = a.get("cover_alt") or a["headline"]
         pub_iso = (a.get("publish_date") or today)[:10]
         cat_label = str(a.get("category_label") or "Resmi Duyuru").strip()
+        cat_code = str(a.get("category") or "RESMI_HABER").strip()
         cat_counts[cat_label] = cat_counts.get(cat_label, 0) + 1
 
         from modules.content_hygiene import sanitize_public_source
@@ -1401,11 +1501,38 @@ def build_news_pages(website_dir: Path, cfg: Optional[Dict[str, Any]] = None) ->
             </article>
             """)
 
-        related_news = [x for x in articles if x["slug"] != slug][:5]
+        # Önce aynı kategori / category_label haberleri, sonra en güncellerle 5'e tamamla
+        same_cat_news = [
+            x for x in articles
+            if x["slug"] != slug and (x.get("category") == cat_code or x.get("category_label") == cat_label)
+        ]
+        other_news = [x for x in articles if x["slug"] != slug and x not in same_cat_news]
+        related_news = (same_cat_news + other_news)[:5]
         rel_list = "".join(
             f'<li><a href="/haber/{esc(r["slug"])}/">{esc(r["headline"])}<small>{esc(sanitize_public_source(r.get("source_name",""), r.get("institution",""), r.get("source_url",""), r.get("headline",""))[1])} • {esc(r.get("publish_date_formatted",""))}</small></a></li>'
             for r in related_news
         )
+
+        # Bağlamsal aktif ilanlar ve hesaplama araçları
+        rel_jobs = _pick_related_jobs_for_news(a, open_jobs, job_slug_map, limit=4) if open_jobs and job_slug_map else []
+        rel_tools = _pick_related_tools_for_news(a)
+        related_block_html = ""
+        rel_cards: List[str] = []
+        for j_href, j_lbl, j_meta in rel_jobs:
+            rel_cards.append(
+                f'<li><a href="{esc(j_href)}"><strong>{esc(j_lbl)}</strong> — <small>{esc(j_meta)}</small></a></li>'
+            )
+        for t_href, t_lbl, t_desc in rel_tools:
+            rel_cards.append(
+                f'<li><a href="{esc(t_href)}"><strong>[ARAÇ] {esc(t_lbl)}</strong> — <small>{esc(t_desc)}</small></a></li>'
+            )
+        if rel_cards:
+            related_block_html = (
+                '<section class="callout-box" style="margin-top:22px;">'
+                '<div class="callout-box-title">İlgili Aktif Kamu İlanları &amp; Hesaplama Araçları</div>'
+                f'<ul>{"".join(rel_cards)}</ul>'
+                '</section>'
+            )
 
         src_btn = ""
         if pub_url:
@@ -1437,6 +1564,7 @@ def build_news_pages(website_dir: Path, cfg: Optional[Dict[str, Any]] = None) ->
 
             <article class="article-body-card apple-glass prose">
               {a['body_html']}
+              {related_block_html}
               <div class="callout-box" style="margin-top:24px;">
                 <div class="callout-box-title">Editoryal Doğrulama ve Kaynak Notu</div>
                 <p>Bu haber <strong>Kamu Personel Rehberi Editoryal Kurulu</strong> tarafından <strong>{esc(pub_sn)}</strong> ({esc(pub_inst)}) kaynaklı resmi bülten esas alınarak {esc(a.get('publish_date_formatted', pub_iso))} tarihinde teyit edilmiştir. İçerik yalnızca bilgilendirme amaçlıdır; maddi hata veya güncelleme bildirimi için <a href="/iletisim/">İletişim</a> ve yayın ilkelerimiz için <a href="/hakkimizda/">Hakkımızda</a> sayfalarını ziyaret edebilirsiniz.</p>
@@ -1450,7 +1578,7 @@ def build_news_pages(website_dir: Path, cfg: Optional[Dict[str, Any]] = None) ->
 
           <aside class="editorial-sidebar">
             <div class="sidebar-card apple-glass">
-              <h3 class="sidebar-card-title">Son Resmi Duyurular</h3>
+              <h3 class="sidebar-card-title">İlgili Resmi Duyurular</h3>
               <ul class="sidebar-list">{rel_list}</ul>
             </div>
             <div class="sidebar-card apple-glass">
@@ -1473,6 +1601,14 @@ def build_news_pages(website_dir: Path, cfg: Optional[Dict[str, Any]] = None) ->
         else:
             pub_date_iso = pub_date_raw
 
+        kw_parts: List[str] = [cat_label, pub_inst, "kamu haberleri"]
+        for tok in re.findall(r"[A-Za-zÇĞİÖŞÜçğıöşü0-9/-]{4,}", a["headline"]):
+            if tok.lower() not in ("için", "olan", "olarak", "yılı", "dair", "hakkında", "göre"):
+                kw_parts.append(tok)
+            if len(kw_parts) >= 10:
+                break
+        wc_val = int(a.get("word_count") or 0) or len(re.sub(r"<[^>]+>", " ", a.get("body_html") or "").split())
+
         news_ld = {
             "@context": "https://schema.org",
             "@type": "NewsArticle",
@@ -1480,6 +1616,16 @@ def build_news_pages(website_dir: Path, cfg: Optional[Dict[str, Any]] = None) ->
             "description": a.get("meta_description") or a.get("excerpt") or a["headline"],
             "inLanguage": "tr-TR",
             "articleSection": cat_label,
+            "keywords": ", ".join(dict.fromkeys(kw_parts)),
+            "wordCount": wc_val,
+            "about": {
+                "@type": "Thing",
+                "name": pub_inst,
+            },
+            "speakable": {
+                "@type": "SpeakableSpecification",
+                "cssSelector": [".page-h1", ".article-body-card > p:first-of-type"],
+            },
             "isAccessibleForFree": True,
             "image": [
                 {
@@ -1513,6 +1659,11 @@ def build_news_pages(website_dir: Path, cfg: Optional[Dict[str, Any]] = None) ->
             ("Kamu Haberleri", "/haberler/"),
             (a["headline"][:70], f"/haber/{slug}/"),
         ])
+        article_meta = {
+            "published_time": pub_date_iso,
+            "modified_time": pub_date_iso,
+            "section": cat_label,
+        }
         write_html(
             website_dir,
             f"haber/{slug}/index.html",
@@ -1525,6 +1676,7 @@ def build_news_pages(website_dir: Path, cfg: Optional[Dict[str, Any]] = None) ->
                 og_image=cover,
                 json_ld=[news_ld, news_breadcrumb_ld],
                 active_nav="haberler",
+                article_meta=article_meta,
             ),
         )
         urls.append((f"/haber/{slug}/", pub_iso, "0.8"))
@@ -1567,7 +1719,7 @@ def build_news_pages(website_dir: Path, cfg: Optional[Dict[str, Any]] = None) ->
     <section class="page-hero-card apple-glass">
       <span class="page-kicker">TEYİTLİ KAMU HABER ODASI • {len(articles)} GÜNCEL HABER</span>
       <h1 class="page-h1">Güncel Kamu Haberleri ve Resmi Duyurular</h1>
-      <p class="page-lead">ÖSYM, Millî Eğitim Bakanlığı, SGK, TOKİ, bakanlıklar ve kamu kurumlarının memur, sözleşmeli personel, işçi ile adayları ilgilendiren doğrulanmış haber arşivi.</p>
+      <p class="page-lead">ÖSYM, Millî Eğitim Bakanlığı, Sağlık Bakanlığı, İŞKUR, YÖK, SGK, TOKİ ve Resmî Gazete kaynaklarından derlenen; yalnızca memur, sözleşmeli personel, kamu işçisi ve adayları ilgilendiren doğrulanmış haber arşivi.</p>
     </section>
     {lead_card_html}
     <div class="news-filter-bar" role="tablist" aria-label="Haber Kategorileri">
@@ -1583,7 +1735,7 @@ def build_news_pages(website_dir: Path, cfg: Optional[Dict[str, Any]] = None) ->
             "@context": "https://schema.org",
             "@type": "CollectionPage",
             "name": "Güncel Kamu Haberleri ve Resmi Duyurular",
-            "description": "ÖSYM, MEB, bakanlıklar ve kamu kurumlarının teyitli atama, sınav ve personel haberleri.",
+            "description": "ÖSYM, MEB, Sağlık Bakanlığı, İŞKUR, YÖK, SGK, TOKİ ve Resmî Gazete kaynaklı teyitli atama, sınav ve personel haberleri.",
             "url": f"{BASE_URL}/haberler/",
             "inLanguage": "tr-TR",
             "dateModified": today,
@@ -1596,7 +1748,7 @@ def build_news_pages(website_dir: Path, cfg: Optional[Dict[str, Any]] = None) ->
         "haberler/index.html",
         render_page_shell(
             title="Güncel Kamu Haberleri ve Resmi Duyurular | KPR",
-            description="ÖSYM, MEB, bakanlıklar ve kamu kurumlarının teyitli atama, sınav ve personel haberleri.",
+            description="ÖSYM, MEB, Sağlık Bakanlığı, İŞKUR, YÖK, SGK, TOKİ ve Resmî Gazete kaynaklı teyitli atama, sınav ve personel haberleri.",
             canonical_path="/haberler/",
             body_html=news_index_body,
             json_ld=news_index_ld,
@@ -3067,8 +3219,7 @@ def build_all(sync_docs: bool = True, rebuild_covers: bool = False) -> None:
         all_urls.append(("/kariyer-robotu/", datetime.now().strftime("%Y-%m-%d"), "0.95"))
     all_urls.extend(build_static_core_pages(website_dir))
     all_urls.extend(build_guides_pages(website_dir, curator, rebuild_covers=rebuild_covers))
-    all_urls.extend(build_news_pages(website_dir, cfg))
-    # Açık ilanları önceden yükle (ilan detay breadcrumb/hub linkleri + SEO hub + RSS + llms.txt için)
+    # Açık ilanları önceden yükle (ilan detay breadcrumb/hub linkleri + haber içi ilgili ilanlar + SEO hub + RSS + llms.txt için)
     open_jobs_for_hubs: List[Dict[str, Any]] = []
     active_city_slugs: Set[str] = set()
     active_cat_slugs: Set[str] = set()
@@ -3098,6 +3249,14 @@ def build_all(sync_docs: bool = True, rebuild_covers: bool = False) -> None:
         active_cat_slugs=active_cat_slugs,
     )
     all_urls.extend(job_urls)
+    all_urls.extend(
+        build_news_pages(
+            website_dir,
+            cfg,
+            open_jobs=open_jobs_for_hubs,
+            job_slug_map=job_slug_map,
+        )
+    )
 
     # Programmatik İl, Kategori & Mezuniyet SEO Hub sayfaları (min >= 3 açık ilan)
     hub_meta: Optional[Dict[str, Any]] = None

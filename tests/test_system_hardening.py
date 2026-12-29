@@ -141,8 +141,28 @@ class TestWorkflowHardening(unittest.TestCase):
         self.assertIn("fetch-depth: 10", auto_wf)
         self.assertIn("TR_SCRAPER_PROXY", auto_wf)
         self.assertIn("- jobs_only", auto_wf)
+        self.assertIn("- robot_sync", auto_wf)
         self.assertIn("- news_only", auto_wf)
+        self.assertIn('elif [ "$RUN_MODE" = "robot_sync" ]; then', auto_wf)
         self.assertIn("for attempt in 1 2 3; do", auto_wf)
+
+        # pdf_position_extractor.py yalnızca robot_sync bloğunda yer almalı
+        m_full = re.search(r'if \[ "\$RUN_MODE" = "full_sync" \]; then(.*?)elif \[ "\$RUN_MODE" = "jobs_only" \]; then', auto_wf, re.S)
+        m_jobs = re.search(r'elif \[ "\$RUN_MODE" = "jobs_only" \]; then(.*?)elif \[ "\$RUN_MODE" = "robot_sync" \]; then', auto_wf, re.S)
+        m_robot = re.search(r'elif \[ "\$RUN_MODE" = "robot_sync" \]; then(.*?)elif \[ "\$RUN_MODE" = "news_only" \]; then', auto_wf, re.S)
+        self.assertIsNotNone(m_full)
+        self.assertIsNotNone(m_jobs)
+        self.assertIsNotNone(m_robot)
+        self.assertNotIn("pdf_position_extractor.py", m_full.group(1))
+        self.assertNotIn("pdf_position_extractor.py", m_jobs.group(1))
+        self.assertIn("pdf_position_extractor.py", m_robot.group(1))
+
+        w_patron = ROOT_DIR / "website" / "patron" / "index.html"
+        d_patron = ROOT_DIR / "docs" / "patron" / "index.html"
+        self.assertEqual(w_patron.read_bytes(), d_patron.read_bytes(), "website/docs patron/index.html mismatch")
+        p_txt = w_patron.read_text(encoding="utf-8")
+        self.assertIn("triggerRobotSync('robot_sync')", p_txt)
+        self.assertIn("rb-sync-status", p_txt)
 
         social_wf = (wf_dir / "social_studio_autopilot.yml").read_text(encoding="utf-8")
         self.assertIn("for attempt in 1 2 3; do", social_wf)

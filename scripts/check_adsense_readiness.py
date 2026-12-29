@@ -276,6 +276,8 @@ def run_checks() -> int:
     haber_files = sorted((DOCS_DIR / "haber").glob("*/index.html")) if (DOCS_DIR / "haber").exists() else []
     short_news: List[str] = []
     bad_news_h1: List[str] = []
+    boilerplate_news: List[str] = []
+    offtopic_news: List[str] = []
     news_wcs: List[int] = []
     for hf in haber_files:
         raw = hf.read_text(encoding="utf-8")
@@ -286,13 +288,42 @@ def run_checks() -> int:
         h1 = extract_h1(raw)
         if h1.endswith("...") or h1.endswith("…") or "Açladı" in h1:
             bad_news_h1.append(f"{hf.parent.name}: {h1}")
-    if not haber_files:
-        errors.append("Hiç /haber/ detay sayfası bulunamadı.")
+        if "önemli detaylar netleşti" in raw.lower():
+            boilerplate_news.append(hf.parent.name)
+
+    from scrapers.content_filter import ContentFilterEngine as _CFE
+    ed_news_path = DOCS_DIR / "data" / "editorial_news.json"
+    if ed_news_path.exists():
+        ed_payload = json.loads(ed_news_path.read_text(encoding="utf-8"))
+        for art in ed_payload.get("articles", []):
+            art_hl = str(art.get("headline") or "").strip()
+            art_ex = str(art.get("excerpt") or "").strip()
+            art_inst = str(art.get("institution") or "").strip()
+            f_res = _CFE.filter_item(
+                title=art_hl,
+                summary=art_ex,
+                content=re.sub(r"<[^>]+>", " ", str(art.get("body_html") or ""))[:1400],
+                institution=art_inst,
+                strict_mode=True,
+            )
+            if not f_res.is_allowed:
+                offtopic_news.append(f"{art.get('slug')}: {art_hl[:55]} ({f_res.reject_reason})")
+
+    if len(haber_files) < 12:
+        errors.append(f"Yetersiz kamu haberi sayısı: {len(haber_files)} (beklenen >= 12)")
     if short_news:
         errors.append(f"350 kelimenin altında kalan haber(ler): {short_news}")
     if bad_news_h1:
         errors.append(f"Kusurlu haber başlıkları: {bad_news_h1}")
-    print(f"[5] Haberler ({len(haber_files)} adet): min={min(news_wcs) if news_wcs else 0}w, ort={statistics.mean(news_wcs) if news_wcs else 0:.0f}w, kusurlu başlık={len(bad_news_h1)}")
+    if boilerplate_news:
+        errors.append(f"Eski klişe şablon ('önemli detaylar netleşti') kalan haber(ler): {boilerplate_news[:6]}")
+    if offtopic_news:
+        errors.append(f"Alakasız/kamu-dışı haber tespit edildi ({len(offtopic_news)}): {offtopic_news[:6]}")
+    print(
+        f"[5] Haberler ({len(haber_files)} adet): min={min(news_wcs) if news_wcs else 0}w, "
+        f"ort={statistics.mean(news_wcs) if news_wcs else 0:.0f}w, kusurlu başlık={len(bad_news_h1)}, "
+        f"klişe={len(boilerplate_news)}, alakasız={len(offtopic_news)}"
+    )
 
     # 6. Güvenlik, Hijyen, Seçici AdSense, Link Bütünlüğü & Sitemap
     if (WEBSITE_DIR / "admin").exists() or (DOCS_DIR / "admin").exists():

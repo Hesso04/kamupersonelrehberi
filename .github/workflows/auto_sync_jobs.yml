@@ -15,6 +15,7 @@ on:
         options:
           - full_sync
           - jobs_only
+          - robot_sync
           - news_only
           - hygiene_only
           - editorial_only
@@ -75,7 +76,7 @@ jobs:
           CUSTOM_TOPIC: ${{ github.event.inputs.custom_topic || '' }}
           CUSTOM_CATEGORY: ${{ github.event.inputs.custom_category || 'RESMI_HABER' }}
         run: |
-          if [ "$RUN_MODE" = "full_sync" ] || [ "$RUN_MODE" = "jobs_only" ] || [ "$RUN_MODE" = "news_only" ] || [ "$RUN_MODE" = "hygiene_only" ]; then
+          if [ "$RUN_MODE" = "full_sync" ] || [ "$RUN_MODE" = "jobs_only" ] || [ "$RUN_MODE" = "robot_sync" ] || [ "$RUN_MODE" = "news_only" ] || [ "$RUN_MODE" = "hygiene_only" ]; then
             if [ -z "$DATABASE_URL" ]; then
               echo "❌ DATABASE_URL GitHub Secret tanımlı değil! Settings > Secrets and variables > Actions altından ekleyin."
               exit 1
@@ -108,8 +109,7 @@ jobs:
             run_step "Resmi Haber Tarayıcı" 0 python scrapers/official_news.py
             run_step "İlan Tarayıcı (8 Resmi Kaynak)" 0 python -m scrapers.manager
             run_step "İçerik Hijyen & Eski Kayıt Temizliği" 0 python modules/content_hygiene.py --prune
-            run_step "PDF Kadro Satırı Çıkarıcı" 0 python modules/pdf_position_extractor.py --workers 3 --skip-sync-db --max-seconds 480 --max-llm 45
-            run_step "Resmi PDF Tarih & Veri Doğrulayıcı" 0 python modules/official_doc_verifier.py --sync-db
+            run_step "Resmi PDF Tarih & Veri Doğrulayıcı (Hızlı)" 0 python modules/official_doc_verifier.py --sync-db --max-fetch-seconds 90
             run_step "JSON Veri İhracı" 1 python scripts/export_website_data.py
             run_step "ÖSYM Bilgi Tabanı Eşitleme" 0 python modules/career_knowledge_base.py
             run_step "AI Editör & Görsel Ajanı" 0 python modules/editorial_pipeline.py
@@ -121,9 +121,16 @@ jobs:
           elif [ "$RUN_MODE" = "jobs_only" ]; then
             run_step "İlan Tarayıcı (8 Resmi Kaynak)" 1 python -m scrapers.manager
             run_step "İçerik Hijyen & Eski Kayıt Temizliği" 0 python modules/content_hygiene.py --prune
-            run_step "PDF Kadro Satırı Çıkarıcı" 0 python modules/pdf_position_extractor.py --workers 3 --skip-sync-db --max-seconds 480 --max-llm 45
-            run_step "Resmi PDF Tarih & Veri Doğrulayıcı" 0 python modules/official_doc_verifier.py --sync-db
+            run_step "Resmi PDF Tarih & Veri Doğrulayıcı (Hızlı)" 0 python modules/official_doc_verifier.py --sync-db --max-fetch-seconds 90
             run_step "JSON Veri İhracı" 1 python scripts/export_website_data.py
+            run_step "SSG Statik Site Derleyici" 1 python scripts/ssg_builder.py
+            run_step "AdSense & SEO Hazırlık Denetimi" 0 python scripts/check_adsense_readiness.py
+            run_step "Ajan Telemetri Raporu" 0 python modules/agent_telemetry.py
+          elif [ "$RUN_MODE" = "robot_sync" ]; then
+            run_step "PDF Kadro Satırı Çıkarıcı (Atama Robotu)" 0 python modules/pdf_position_extractor.py --workers 3 --skip-sync-db --max-seconds 600 --max-llm 60
+            run_step "Resmi PDF Tarih & Veri Doğrulayıcı (Derin)" 0 python modules/official_doc_verifier.py --sync-db --max-fetch-seconds 420
+            run_step "JSON Veri İhracı" 1 python scripts/export_website_data.py
+            run_step "ÖSYM Bilgi Tabanı Eşitleme" 0 python modules/career_knowledge_base.py
             run_step "SSG Statik Site Derleyici" 1 python scripts/ssg_builder.py
             run_step "AdSense & SEO Hazırlık Denetimi" 0 python scripts/check_adsense_readiness.py
             run_step "Ajan Telemetri Raporu" 0 python modules/agent_telemetry.py

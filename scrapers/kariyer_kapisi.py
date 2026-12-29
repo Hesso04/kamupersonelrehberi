@@ -35,6 +35,9 @@ class KariyerKapisiScraper(BaseScraper):
             items = soup.find_all("item")
             logger.info(f"Kariyer Kapısı üzerinden toplam {len(items)} adet ham kayıt okundu.")
 
+            api_consecutive_failures = 0
+            api_circuit_open = False
+
             for it in items:
                 raw_title = clean_scraped_text(it.find("title").text) if it.find("title") else ""
                 link = clean_scraped_text(it.find("link").text) if it.find("link") else ""
@@ -87,39 +90,50 @@ class KariyerKapisiScraper(BaseScraper):
                 app_end_dt = None
                 dates_verified = False
 
-                # Kariyer Kapısı önizleme API'sinden gerçek başvuru tarihlerini dene
-                try:
-                    import re as _re
-                    m_guid = _re.search(r"[?&]i=([0-9a-fA-F-]+)", link)
-                    if m_guid:
-                        ar = self.session.post(
-                            "https://api.kariyerkapisi.gov.tr/api/ilan/GetIlanPreviewPublic",
-                            json={"ilanGuid": m_guid.group(1)},
-                            headers={
-                                "Accept": "application/json, text/plain, */*",
-                                "Origin": "https://kariyerkapisi.gov.tr",
-                                "Referer": "https://kariyerkapisi.gov.tr/",
-                            },
-                            verify=False,
-                            timeout=6,
+                # Kariyer Kapısı önizleme API'sinden gerçek başvuru tarihlerini dene (circuit breaker korumalı)
+                if not api_circuit_open:
+                    try:
+                        import re as _re
+                        m_guid = _re.search(r"[?&]i=([0-9a-fA-F-]+)", link)
+                        if m_guid:
+                            ar = requests.post(
+                                "https://api.kariyerkapisi.gov.tr/api/ilan/GetIlanPreviewPublic",
+                                json={"ilanGuid": m_guid.group(1)},
+                                headers={
+                                    "Accept": "application/json, text/plain, */*",
+                                    "Origin": "https://kariyerkapisi.gov.tr",
+                                    "Referer": "https://kariyerkapisi.gov.tr/",
+                                    "User-Agent": self.session.headers.get("User-Agent", "Mozilla/5.0"),
+                                },
+                                verify=False,
+                                timeout=(3, 5),
+                            )
+                            if ar.status_code == 200 and ar.text.strip():
+                                api_consecutive_failures = 0
+                                d_api = ar.json()
+                                if isinstance(d_api, dict):
+                                    for sk in ("basvuruBaslangicTarihi", "ilanBaslangicTarihi"):
+                                        sv = d_api.get(sk)
+                                        if sv:
+                                            app_start_dt = datetime.fromisoformat(str(sv).replace("Z", "+00:00")).replace(tzinfo=None)
+                                            break
+                                    for ek in ("basvuruBitisTarihi", "ilanBitisTarihi"):
+                                        ev = d_api.get(ek)
+                                        if ev:
+                                            app_end_dt = datetime.fromisoformat(str(ev).replace("Z", "+00:00")).replace(tzinfo=None)
+                                            break
+                                    if app_end_dt and (not app_start_dt or app_end_dt >= app_start_dt):
+                                        dates_verified = True
+                            else:
+                                api_consecutive_failures += 1
+                    except Exception:
+                        api_consecutive_failures += 1
+
+                    if api_consecutive_failures >= 3 and not api_circuit_open:
+                        api_circuit_open = True
+                        logger.warning(
+                            "Kariyer Kapısı önizleme API'si erişilemez (3 ardışık hata); kalan ilanlarda hızlı moda geçildi."
                         )
-                        if ar.status_code == 200 and ar.text.strip():
-                            d_api = ar.json()
-                            if isinstance(d_api, dict):
-                                for sk in ("basvuruBaslangicTarihi", "ilanBaslangicTarihi"):
-                                    sv = d_api.get(sk)
-                                    if sv:
-                                        app_start_dt = datetime.fromisoformat(str(sv).replace("Z", "+00:00")).replace(tzinfo=None)
-                                        break
-                                for ek in ("basvuruBitisTarihi", "ilanBitisTarihi"):
-                                    ev = d_api.get(ek)
-                                    if ev:
-                                        app_end_dt = datetime.fromisoformat(str(ev).replace("Z", "+00:00")).replace(tzinfo=None)
-                                        break
-                                if app_end_dt and (not app_start_dt or app_end_dt >= app_start_dt):
-                                    dates_verified = True
-                except Exception:
-                    pass
 
                 job = ScrapedJob(
                     title=raw_title[:340],

@@ -9,8 +9,10 @@ Kaynaklar:
 """
 import json
 import re
+import threading
 import unicodedata
 import xml.etree.ElementTree as ET
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
@@ -114,10 +116,77 @@ def decode_response_text(resp: requests.Response) -> str:
 
 
 _TR_MONTHS = {
-    "ocak": 1, "şubat": 2, "subat": 2, "mart": 3, "nisan": 4, "mayıs": 5, "mayis": 5,
-    "haziran": 6, "temmuz": 7, "ağustos": 8, "agustos": 8, "eylül": 9, "eylul": 9,
-    "ekim": 10, "kasım": 11, "kasim": 11, "aralık": 12, "aralik": 12,
+    "ocak": 1, "oca": 1,
+    "şubat": 2, "subat": 2, "şub": 2, "sub": 2,
+    "mart": 3, "mar": 3,
+    "nisan": 4, "nis": 4,
+    "mayıs": 5, "mayis": 5, "may": 5,
+    "haziran": 6, "haz": 6,
+    "temmuz": 7, "tem": 7,
+    "ağustos": 8, "agustos": 8, "ağu": 8, "agu": 8,
+    "eylül": 9, "eylul": 9, "eyl": 9,
+    "ekim": 10, "eki": 10,
+    "kasım": 11, "kasim": 11, "kas": 11,
+    "aralık": 12, "aralik": 12, "ara": 12,
 }
+
+_TR_KEEP_ACRONYMS = {
+    "KPSS", "EKPSS", "ÖSYM", "MEB", "SGK", "TOKİ", "İŞKUR", "AFAD", "YÖK",
+    "TUS", "DUS", "EUS", "DHBT", "HMGS", "ALES", "YDS", "YDTS", "DMK", "KHK",
+    "4/B", "4/D", "45/A", "T.C.", "AŞ", "AİS", "PAEM", "POMEM", "PMYO",
+    "DHY", "YHGM", "SBB", "ÇSGB", "MSB", "TSK", "GİB", "TÜİK", "TCDD",
+    "OGM", "DSİ", "DHMİ", "EGM", "PTT", "TYP", "İUP", "VHKİ", "DMM", "AYM",
+    "TBMM", "CTE", "HSK", "HMB", "KYK", "EYT", "AB", "ABD", "TL",
+}
+_TR_LOWER_CONJ = {"ve", "ile", "veya", "için", "de", "da", "mi", "mı", "mu", "mü"}
+
+
+def _tr_capitalize(word: str) -> str:
+    if not word:
+        return ""
+    first = word[0]
+    first_up = "İ" if first == "i" else ("I" if first == "ı" else first.upper())
+    rest = tr_lower(word[1:])
+    return first_up + rest
+
+
+def _smart_tr_title_case(title: str) -> str:
+    """Tamamı büyük harf olan resmî duyuru başlıklarını kısaltmaları koruyarak Türkçe başlık biçimine çevirir."""
+    raw = re.sub(r"\s+", " ", (title or "").strip())
+    if not raw:
+        return ""
+    letters = [ch for ch in raw if ch.isalpha()]
+    if not letters:
+        return raw
+    upper_ratio = sum(1 for ch in letters if ch.isupper()) / len(letters)
+    if upper_ratio < 0.72:
+        return raw
+
+    out_words: List[str] = []
+    tokens = raw.split(" ")
+    for idx, tok in enumerate(tokens):
+        m = re.match(r"^([^A-Za-zÇĞİÖŞÜçğıöşü0-9./]*)(.+?)([^A-Za-zÇĞİÖŞÜçğıöşü0-9./]*)$", tok)
+        if not m:
+            out_words.append(tok)
+            continue
+        lead, core, trail = m.group(1), m.group(2), m.group(3)
+        core_up = core.replace("i", "İ").replace("ı", "I").upper()
+        if core_up in _TR_KEEP_ACRONYMS:
+            out_words.append(f"{lead}{core_up}{trail}")
+        elif core_up.startswith("KPSS-") or re.match(r"^\d+[./]\d+$", core):
+            out_words.append(f"{lead}{core_up}{trail}")
+        elif "/" in core and all(p.replace("i", "İ").replace("ı", "I").upper() in _TR_KEEP_ACRONYMS or p.isdigit() for p in core.split("/")):
+            out_words.append(f"{lead}{core_up}{trail}")
+        elif idx > 0 and tr_lower(core) in _TR_LOWER_CONJ:
+            out_words.append(f"{lead}{tr_lower(core)}{trail}")
+        else:
+            # Tire veya eğik çizgiyle ayrılmış kelimeleri ayrı ayrı düzelt
+            if "-" in core:
+                parts = [_tr_capitalize(p) if p.replace("i", "İ").replace("ı", "I").upper() not in _TR_KEEP_ACRONYMS else p.replace("i", "İ").replace("ı", "I").upper() for p in core.split("-")]
+                out_words.append(f"{lead}{'-'.join(parts)}{trail}")
+            else:
+                out_words.append(f"{lead}{_tr_capitalize(core)}{trail}")
+    return " ".join(out_words)
 
 
 def _extract_date_from_text(text: Optional[str], allow_month_without_year: bool = False) -> Optional[datetime]:
@@ -239,19 +308,31 @@ class OfficialNewsScraper:
     """
 
     def __init__(self):
-        self.session = requests.Session()
+        self._thread_local = threading.local()
+        self._last_source_stats: List[Dict[str, Any]] = []
+
+    def _build_session(self) -> requests.Session:
+        sess = requests.Session()
         adapter = HTTPAdapter(
             max_retries=Retry(
                 total=1,
-                connect=1,
-                backoff_factor=0.3,
+                connect=0,
+                backoff_factor=0.2,
                 status_forcelist=[429, 500, 502, 503, 504],
             )
         )
-        self.session.mount("http://", adapter)
-        self.session.mount("https://", adapter)
-        self.session.headers.update(HEADERS)
-        self._last_source_stats: List[Dict[str, Any]] = []
+        sess.mount("http://", adapter)
+        sess.mount("https://", adapter)
+        sess.headers.update(HEADERS)
+        return sess
+
+    @property
+    def session(self) -> requests.Session:
+        sess = getattr(self._thread_local, "session", None)
+        if sess is None:
+            sess = self._build_session()
+            self._thread_local.session = sess
+        return sess
 
     def _write_health_report(self) -> None:
         payload = {
@@ -269,12 +350,15 @@ class OfficialNewsScraper:
                 logger.warning(f"Haber sağlık raporu yazılamadı ({rel}): {ex}")
 
     def fetch_all(self) -> List[Dict[str, Any]]:
-        """Tüm resmi kaynakları sırayla tarar, sağlık raporu üretir ve haber listesi döner."""
-        news_items: List[Dict[str, Any]] = []
-        source_stats: List[Dict[str, Any]] = []
-
+        """Tüm resmi kaynakları paralel (6 iş parçacığı) tarar, sırayı koruyarak sağlık raporu ve haber listesi döner."""
         sources = [
             ("ÖSYM Duyuruları", self.fetch_osym_duyurular),
+            ("MEB Personel RSS", self.fetch_meb_personel_rss),
+            ("Sağlık Bakanlığı YHGM", self.fetch_yhgm_saglik_duyurular),
+            ("İŞKUR Duyuruları", self.fetch_iskur_duyurular),
+            ("YÖK Duyuruları", self.fetch_yok_duyurular),
+            ("AFAD Duyuruları", self.fetch_afad_duyurular),
+            ("Resmî Gazete Fihrist", self.fetch_mevzuat_updates),
             ("TOKİ Haber Portalı", self.fetch_toki_haberler),
             ("MEB Haber Portalı", self.fetch_meb_duyurular),
             ("İletişim Başkanlığı", self.fetch_iletisim_baskanligi),
@@ -282,17 +366,17 @@ class OfficialNewsScraper:
             ("ÇSGB Duyuruları", self.fetch_csgb_duyurular),
             ("Hazine ve Maliye Bakanlığı", self.fetch_hmb_duyurular),
             ("Aile ve Sosyal Hizmetler Bakanlığı", self.fetch_aile_duyurular),
-            ("Mevzuat Bilgi Sistemi", self.fetch_mevzuat_updates),
-            ("Kamu Gündem Akışı", self.fetch_memurlernet_rss),
             ("Anadolu Ajansı", self.fetch_aa_egitim_kariyer),
             ("TRT Haber Türkiye", self.fetch_trt_turkiye),
             ("TRT Haber Ekonomi", self.fetch_trt_ekonomi),
             ("TRT Haber Eğitim", self.fetch_trt_egitim),
             ("TRT Haber Gündem", self.fetch_trt_gundem),
+            ("TRT Haber Sağlık", self.fetch_trt_saglik),
+            ("TRT Haber Son Dakika", self.fetch_trt_sondakika),
             ("SGK Duyuruları", self.fetch_sgk_duyurular),
         ]
 
-        for src_label, fetcher in sources:
+        def _run_one(src_label: str, fetcher) -> Tuple[List[Dict[str, Any]], Dict[str, Any]]:
             stat = {
                 "source_name": src_label,
                 "status": "empty",
@@ -300,11 +384,12 @@ class OfficialNewsScraper:
                 "saved": 0,
                 "error": "",
             }
+            fetched_items: List[Dict[str, Any]] = []
             try:
                 items = fetcher()
                 for it in items:
                     it.setdefault("_health_source", src_label)
-                news_items.extend(items)
+                fetched_items.extend(items)
                 stat["found"] = len(items)
                 stat["status"] = "ok" if items else "empty"
                 logger.info(f"{src_label}: {len(items)} haber/duyuru çekildi.")
@@ -320,46 +405,311 @@ class OfficialNewsScraper:
                     stat["status"] = "error"
                 stat["error"] = str(e)[:200]
                 logger.warning(f"{src_label} tarama hatası: {e}")
+            return fetched_items, stat
 
-            source_stats.append(stat)
+        ordered_results: List[Optional[Tuple[List[Dict[str, Any]], Dict[str, Any]]]] = [None] * len(sources)
+        with ThreadPoolExecutor(max_workers=6) as pool:
+            future_to_idx = {
+                pool.submit(_run_one, src_label, fetcher): idx
+                for idx, (src_label, fetcher) in enumerate(sources)
+            }
+            for fut in as_completed(future_to_idx):
+                idx = future_to_idx[fut]
+                ordered_results[idx] = fut.result()
+
+        news_items: List[Dict[str, Any]] = []
+        source_stats: List[Dict[str, Any]] = []
+        for entry in ordered_results:
+            if entry is None:
+                continue
+            items_part, stat_part = entry
+            news_items.extend(items_part)
+            source_stats.append(stat_part)
 
         self._last_source_stats = source_stats
         self._write_health_report()
         return news_items
 
     def fetch_osym_duyurular(self) -> List[Dict[str, Any]]:
-        """ÖSYM Başkanlığı güncel sınav, kılavuz ve yerleştirme duyurularını çeker."""
-        results = []
-        url = "https://www.osym.gov.tr/"
-        generic_labels = {"başvuru kılavuzu", "sınav takvimi", "sonuçları", "duyurular", "devamı", "kılavuz"}
-        resp = self.session.get(url, timeout=12)
-        if resp.status_code == 200:
-            page_text = decode_response_text(resp)
-            soup = BeautifulSoup(page_text, "html.parser")
-            seen_titles = set()
-            for a in soup.find_all("a", href=True):
-                title = clean_text(a.get_text())
-                href = a.get("href", "").strip()
-                lower_t = tr_lower(title)
-                if len(title) < 24 or lower_t in generic_labels or title in seen_titles:
+        """ÖSYM Başkanlığı karşılama ekranı ve KarsilamaSonrasiIndex güncel duyurularını gerçek tarihleriyle çeker."""
+        results: List[Dict[str, Any]] = []
+        seen_titles = set()
+        seen_urls = set()
+
+        # 1. Karşılama ekranı (varsa güncel flaş tercih/kılavuz duyurusu)
+        try:
+            resp_splash = self.session.get("https://www.osym.gov.tr/", timeout=12, verify=False)
+            if resp_splash.status_code == 200:
+                soup_s = BeautifulSoup(decode_response_text(resp_splash), "html.parser")
+                title_el = soup_s.select_one("div.wpage-title")
+                if title_el:
+                    splash_title = clean_text(title_el.get_text(" "))
+                    if len(splash_title) >= 20:
+                        first_pdf = soup_s.select_one("a.wpage-sonuc-link[href$='.pdf']")
+                        splash_url = (first_pdf.get("href") or "").strip() if first_pdf else "https://www.osym.gov.tr/"
+                        if not splash_url.startswith("http"):
+                            splash_url = f"https://www.osym.gov.tr/{splash_url.lstrip('/')}"
+                        seen_titles.add(tr_lower(splash_title))
+                        seen_urls.add(splash_url)
+                        results.append({
+                            "title": _smart_tr_title_case(splash_title),
+                            "institution": "T.C. Ölçme, Seçme ve Yerleştirme Merkezi (ÖSYM)",
+                            "category": "ATAMA_KADRO",
+                            "summary": f"ÖSYM Başkanlığı resmi duyurusu yayımlandı: {splash_title}. Tercih/kılavuz tabloları ve aday işlemleri erişime açılmıştır.",
+                            "content": f"Ölçme, Seçme ve Yerleştirme Merkezi (ÖSYM) tarafından yayımlanan güncel duyuru: {splash_title}. Adaylar kılavuz, tablo ve başvuru işlemlerini ais.osym.gov.tr ve osym.gov.tr adreslerinden takip edebilirler.",
+                            "source_name": "ÖSYM Resmi Duyurular",
+                            "source_url": splash_url,
+                            "publish_date": datetime.utcnow(),
+                        })
+        except Exception as ex:
+            logger.debug(f"ÖSYM karşılama ekranı atlandı: {ex}")
+
+        # 2. Ana duyuru listesi (KarsilamaSonrasiIndex)
+        resp_main = self.session.get("https://www.osym.gov.tr/Home/KarsilamaSonrasiIndex", timeout=15, verify=False)
+        if resp_main.status_code == 200:
+            soup_m = BeautifulSoup(decode_response_text(resp_main), "html.parser")
+            for a in soup_m.find_all("a", href=True):
+                href = (a.get("href") or "").strip()
+                raw_t = clean_text(a.get_text(" "))
+                par_txt = clean_text(a.parent.get_text(" ")) if a.parent else ""
+                if len(raw_t) < 20 or not re.search(r"\b\d{2}\.\d{2}\.20\d{2}\b", par_txt):
                     continue
-                if any(k in lower_t for k in ["kpss", "başvuru kılavuzu", "kılavuz", "yerleştirme", "atama", "sınav takvimi", "sonuçları"]):
-                    seen_titles.add(title)
-                    full_url = href if href.startswith("http") else f"https://www.osym.gov.tr/{href.lstrip('/')}"
-                    parent_txt = clean_text(a.parent.get_text(" ")) if a.parent else ""
-                    pub_date = _parse_news_date(parent_txt, title, allow_fallback_today=True)
-                    results.append({
-                        "title": f"🎯 {title}",
-                        "institution": "T.C. Ölçme, Seçme ve Yerleştirme Merkezi (ÖSYM)",
-                        "category": "ATAMA_KADRO",
-                        "summary": f"ÖSYM Başkanlığı resmi duyurusu yayımlandı: {title}. Kılavuz ve başvuru ekranı erişime açılmıştır.",
-                        "content": f"Ölçme, Seçme ve Yerleştirme Merkezi (ÖSYM) tarafından yayımlanan resmi duyuru metni: {title}. Adaylar AİS (ais.osym.gov.tr) üzerinden işlemlerini gerçekleştirebilirler.",
-                        "source_name": "ÖSYM Resmi Duyurular",
-                        "source_url": full_url,
-                        "publish_date": pub_date
-                    })
-                    if len(results) >= 8:
-                        break
+                low_t = tr_lower(raw_t)
+                if "bakım çalışması" in low_t or "maintenance" in low_t:
+                    continue
+                clean_title = re.sub(r"^\d{2}\.\d{2}\.20\d{2}\s*", "", raw_t).strip()
+                clean_title = _smart_tr_title_case(clean_title)
+                if len(clean_title) < 20 or tr_lower(clean_title) in seen_titles:
+                    continue
+                full_url = href if href.startswith("http") else f"https://www.osym.gov.tr/{href.lstrip('/')}"
+                if full_url in seen_urls:
+                    continue
+                pub_date = _parse_news_date(par_txt, clean_title, allow_fallback_today=False)
+                if pub_date is None:
+                    continue
+                seen_titles.add(tr_lower(clean_title))
+                seen_urls.add(full_url)
+                results.append({
+                    "title": clean_title,
+                    "institution": "T.C. Ölçme, Seçme ve Yerleştirme Merkezi (ÖSYM)",
+                    "category": "ATAMA_KADRO",
+                    "summary": f"ÖSYM Başkanlığı resmi duyurusu: {clean_title}. Adaylar ayrıntılara ÖSYM resmi portalı ve AİS üzerinden ulaşabilir.",
+                    "content": f"T.C. Ölçme, Seçme ve Yerleştirme Merkezi (ÖSYM) tarafından {pub_date.strftime('%d.%m.%Y')} tarihinde yayımlanan resmi duyuru: {clean_title}. Başvuru, sınav, tercih ve sonuç sorgulama işlemleri ais.osym.gov.tr üzerinden yürütülmektedir.",
+                    "source_name": "ÖSYM Resmi Duyurular",
+                    "source_url": full_url,
+                    "publish_date": pub_date,
+                })
+                if len(results) >= 15:
+                    break
+        return results
+
+    def fetch_meb_personel_rss(self) -> List[Dict[str, Any]]:
+        """MEB Personel Genel Müdürlüğü resmi duyuru RSS akışını çeker."""
+        results: List[Dict[str, Any]] = []
+        rss_url = "https://personel.meb.gov.tr/meb_iys_dosyalar/xml/rss_duyurular.xml"
+        resp = self.session.get(rss_url, timeout=12, verify=False)
+        if resp.status_code != 200 or b"<item" not in resp.content[:12000]:
+            return results
+        xml_bytes = resp.content.lstrip(b"\xef\xbb\xbf")
+        root = ET.fromstring(xml_bytes)
+        seen_urls = set()
+        for item in root.findall(".//item")[:20]:
+            raw_title = clean_text(item.findtext("title"))
+            title = _smart_tr_title_case(raw_title)
+            link = clean_text(item.findtext("link"))
+            desc = clean_text(item.findtext("description"))
+            pub_date = _parse_news_date(item.findtext("pubDate"), title, allow_fallback_today=False)
+            if not title or len(title) < 18 or not link or pub_date is None or link in seen_urls:
+                continue
+            seen_urls.add(link)
+            results.append({
+                "title": title,
+                "institution": "T.C. Millî Eğitim Bakanlığı — Personel Genel Müdürlüğü",
+                "category": "ATAMA_KADRO",
+                "summary": (desc[:420] if desc and len(desc) > 25 else f"MEB Personel Genel Müdürlüğü duyurusu: {title}. Başvuru takvimi ve kılavuz bilgileri yayımlandı."),
+                "content": (desc[:1200] if desc and len(desc) > 25 else f"T.C. Millî Eğitim Bakanlığı Personel Genel Müdürlüğü tarafından {pub_date.strftime('%d.%m.%Y')} tarihinde yayımlanan resmi duyuru: {title}."),
+                "source_name": "MEB Personel Genel Müdürlüğü",
+                "source_url": link,
+                "publish_date": pub_date,
+            })
+            if len(results) >= 15:
+                break
+        return results
+
+    def fetch_yhgm_saglik_duyurular(self) -> List[Dict[str, Any]]:
+        """Sağlık Bakanlığı Yönetim Hizmetleri Genel Müdürlüğü (YHGM) atama, kura ve personel alımı duyurularını çeker."""
+        results: List[Dict[str, Any]] = []
+        resp = self.session.get("https://yhgm.saglik.gov.tr/", timeout=14, verify=False)
+        if resp.status_code != 200:
+            return results
+        soup = BeautifulSoup(decode_response_text(resp), "html.parser")
+        seen_urls = set()
+        for div in soup.select("div.col-xl-10"):
+            a = div.find("a", href=True)
+            if not a:
+                continue
+            href = (a.get("href") or "").strip()
+            if not href or "/TR-" not in href:
+                continue
+            raw_title = clean_text(a.get("title") or a.get_text(" "))
+            title = _smart_tr_title_case(raw_title)
+            if len(title) < 20:
+                continue
+            full_url = href if href.startswith("http") else f"https://yhgm.saglik.gov.tr/{href.lstrip('/')}"
+            if full_url in seen_urls:
+                continue
+            row_txt = clean_text(div.parent.get_text(" ")) if div.parent else ""
+            pub_date = _parse_news_date(row_txt, title, allow_fallback_today=False)
+            if pub_date is None:
+                continue
+            seen_urls.add(full_url)
+            low_t = tr_lower(title)
+            cat = "ISCI_SOZLESMELI" if any(k in low_t for k in ("işçi", "isci", "sözleşmeli")) else "ATAMA_KADRO"
+            results.append({
+                "title": title,
+                "institution": "T.C. Sağlık Bakanlığı (YHGM)",
+                "category": cat,
+                "summary": f"Sağlık Bakanlığı Yönetim Hizmetleri Genel Müdürlüğü resmi duyurusu: {title}.",
+                "content": f"T.C. Sağlık Bakanlığı Yönetim Hizmetleri Genel Müdürlüğü (YHGM) tarafından {pub_date.strftime('%d.%m.%Y')} tarihinde yayımlanan resmi duyuru: {title}. Başvuru ve kura ayrıntıları yhgm.saglik.gov.tr portalında yer almaktadır.",
+                "source_name": "Sağlık Bakanlığı YHGM",
+                "source_url": full_url,
+                "publish_date": pub_date,
+            })
+            if len(results) >= 12:
+                break
+        return results
+
+    def fetch_iskur_duyurular(self) -> List[Dict[str, Any]]:
+        """Türkiye İş Kurumu (İŞKUR) resmi duyurularını çeker."""
+        results: List[Dict[str, Any]] = []
+        resp = self.session.get("https://www.iskur.gov.tr/duyurular/", timeout=14, verify=False)
+        if resp.status_code != 200:
+            return results
+        soup = BeautifulSoup(decode_response_text(resp), "html.parser")
+        seen_urls = set()
+        for a in soup.select("a[href*='/duyurular/']"):
+            href = (a.get("href") or "").strip()
+            if href.rstrip("/") in ("/duyurular", "/en/duyurular") or "/en/" in href:
+                continue
+            raw_title = clean_text(a.get_text(" "))
+            if len(raw_title) < 20:
+                continue
+            par_txt = clean_text(a.parent.get_text(" ")) if a.parent else ""
+            pub_date = _parse_news_date(par_txt, raw_title, allow_fallback_today=False)
+            if pub_date is None:
+                continue
+            full_url = href if href.startswith("http") else f"https://www.iskur.gov.tr/{href.lstrip('/')}"
+            if full_url in seen_urls:
+                continue
+            seen_urls.add(full_url)
+            title = _smart_tr_title_case(raw_title)
+            results.append({
+                "title": title,
+                "institution": "Türkiye İş Kurumu (İŞKUR)",
+                "category": "ISCI_SOZLESMELI",
+                "summary": f"İŞKUR resmi duyurusu: {title}. İş arayanlar, kamu işçisi adayları ve istihdam programları kapsamındaki güncel bilgiler.",
+                "content": f"Türkiye İş Kurumu (İŞKUR) tarafından {pub_date.strftime('%d.%m.%Y')} tarihinde yayımlanan resmi duyuru: {title}. Ayrıntılar esube.iskur.gov.tr ve iskur.gov.tr üzerinden takip edilebilir.",
+                "source_name": "İŞKUR Resmi Duyurular",
+                "source_url": full_url,
+                "publish_date": pub_date,
+            })
+            if len(results) >= 10:
+                break
+        return results
+
+    def fetch_yok_duyurular(self) -> List[Dict[str, Any]]:
+        """Yükseköğretim Kurulu (YÖK) resmi duyurularını gerçek yayın tarihleriyle çeker."""
+        results: List[Dict[str, Any]] = []
+        resp = self.session.get("https://www.yok.gov.tr/tr/announcements", timeout=14, verify=False)
+        if resp.status_code != 200:
+            return results
+        soup = BeautifulSoup(decode_response_text(resp), "html.parser")
+        seen_urls = set()
+        detail_checks = 0
+        for item in soup.select(".item-content")[:12]:
+            a = item.select_one("h3.title a[href]") or item.select_one("a[href*='/tr/announcements/']")
+            if not a:
+                continue
+            href = (a.get("href") or "").strip()
+            raw_title = clean_text(a.get_text(" "))
+            if len(raw_title) < 20 or not href:
+                continue
+            full_url = href if href.startswith("http") else f"https://www.yok.gov.tr/{href.lstrip('/')}"
+            if full_url in seen_urls:
+                continue
+            card_txt = clean_text(item.get_text(" "))
+            pub_date = _parse_news_date(card_txt, raw_title, allow_fallback_today=False)
+            if pub_date is None and detail_checks < 4:
+                detail_checks += 1
+                try:
+                    dr = self.session.get(full_url, timeout=6, verify=False)
+                    if dr.status_code == 200:
+                        dsoup = BeautifulSoup(decode_response_text(dr), "html.parser")
+                        date_el = dsoup.select_one("time, .date, .entry-date, .post-date, .meta-date")
+                        d_txt = clean_text(date_el.get_text(" ")) if date_el else clean_text(dsoup.get_text(" ")[:800])
+                        pub_date = _parse_news_date(d_txt, raw_title, allow_fallback_today=False)
+                except Exception:
+                    pub_date = None
+            if pub_date is None:
+                continue
+            seen_urls.add(full_url)
+            title = _smart_tr_title_case(raw_title)
+            summary = card_txt.replace(raw_title, "", 1).strip() if raw_title in card_txt else card_txt
+            results.append({
+                "title": title,
+                "institution": "Yükseköğretim Kurulu (YÖK)",
+                "category": "ATAMA_KADRO",
+                "summary": (summary[:420] if len(summary) > 30 else f"YÖK resmi duyurusu: {title}"),
+                "content": (summary[:1000] if len(summary) > 30 else f"Yükseköğretim Kurulu (YÖK) tarafından {pub_date.strftime('%d.%m.%Y')} tarihinde yayımlanan resmi duyuru: {title}."),
+                "source_name": "YÖK Resmi Duyurular",
+                "source_url": full_url,
+                "publish_date": pub_date,
+            })
+            if len(results) >= 8:
+                break
+        return results
+
+    def fetch_afad_duyurular(self) -> List[Dict[str, Any]]:
+        """AFAD personel alımı, uzman/denetçi yardımcısı ve sınav duyurularını çeker."""
+        results: List[Dict[str, Any]] = []
+        resp = self.session.get("https://www.afad.gov.tr/duyurular", timeout=14, verify=False)
+        if resp.status_code != 200:
+            return results
+        soup = BeautifulSoup(decode_response_text(resp), "html.parser")
+        seen_urls = set()
+        for a in soup.find_all("a", href=True):
+            href = (a.get("href") or "").strip()
+            if not href or href.startswith("#") or href.startswith("javascript"):
+                continue
+            raw_title = clean_text(a.get_text(" "))
+            if len(raw_title) < 22:
+                continue
+            par_txt = clean_text(a.parent.get_text(" ")) if a.parent else ""
+            pub_date = _parse_news_date(par_txt, raw_title, allow_fallback_today=False)
+            if pub_date is None:
+                continue
+            if href.startswith("//"):
+                full_url = "https:" + href
+            elif href.startswith("http"):
+                full_url = href
+            else:
+                full_url = f"https://www.afad.gov.tr/{href.lstrip('/')}"
+            if full_url in seen_urls:
+                continue
+            seen_urls.add(full_url)
+            title = _smart_tr_title_case(raw_title)
+            results.append({
+                "title": title,
+                "institution": "Afet ve Acil Durum Yönetimi Başkanlığı (AFAD)",
+                "category": "ATAMA_KADRO",
+                "summary": f"AFAD resmi duyurusu: {title}. Giriş sınavı, kadro ve takvim ayrıntıları afad.gov.tr üzerinden paylaşıldı.",
+                "content": f"İçişleri Bakanlığı Afet ve Acil Durum Yönetimi Başkanlığı (AFAD) tarafından {pub_date.strftime('%d.%m.%Y')} tarihinde yayımlanan resmi duyuru: {title}.",
+                "source_name": "AFAD Resmi Duyurular",
+                "source_url": full_url,
+                "publish_date": pub_date,
+            })
+            if len(results) >= 8:
+                break
         return results
 
     def fetch_toki_haberler(self) -> List[Dict[str, Any]]:
@@ -642,8 +992,46 @@ class OfficialNewsScraper:
         return results
 
     def fetch_mevzuat_updates(self) -> List[Dict[str, Any]]:
-        """Sentetik/örnek mevzuat haberleri devre dışı bırakıldı (yalnızca gerçek resmi duyurular alınır)."""
-        return []
+        """T.C. Resmî Gazete günlük fihristinden mevzuat, yönetmelik ve ücret tarifesi duyurularını çeker."""
+        results: List[Dict[str, Any]] = []
+        resp = self.session.get("https://www.resmigazete.gov.tr/", timeout=14, verify=False)
+        if resp.status_code != 200:
+            return results
+        soup = BeautifulSoup(decode_response_text(resp), "html.parser")
+
+        page_head_txt = clean_text(soup.get_text(" ")[:1200])
+        rg_date = _parse_news_date(page_head_txt, "", allow_fallback_today=False)
+        if rg_date is None:
+            rg_date = datetime.utcnow()
+
+        seen_urls = set()
+        links = soup.select("div.fihrist-item a[href], #html-content a[href]")
+        for a in links:
+            href = (a.get("href") or "").strip()
+            if not href or "ilanlar/eskiilanlar" in href.lower():
+                continue
+            raw_title = clean_text(a.get_text(" "))
+            raw_title = re.sub(r"^[–—\-•·\s]+", "", raw_title).strip()
+            if len(raw_title) < 20:
+                continue
+            full_url = href if href.startswith("http") else f"https://www.resmigazete.gov.tr/{href.lstrip('/')}"
+            if full_url in seen_urls:
+                continue
+            seen_urls.add(full_url)
+            title = _smart_tr_title_case(raw_title)
+            results.append({
+                "title": f"{title} Resmî Gazete'de yayımlandı",
+                "institution": "T.C. Resmî Gazete",
+                "category": "MEVZUAT",
+                "summary": f"T.C. Resmî Gazete {rg_date.strftime('%d.%m.%Y')} tarihli sayısında yayımlanan mevzuat metni: {title}.",
+                "content": f"T.C. Resmî Gazete'nin {rg_date.strftime('%d.%m.%Y')} tarihli sayısında yer alan {title} başlıklı düzenleme resmigazete.gov.tr adresinde yayımlandı.",
+                "source_name": "T.C. Resmî Gazete",
+                "source_url": full_url,
+                "publish_date": rg_date,
+            })
+            if len(results) >= 20:
+                break
+        return results
 
     def generate_social_post_text(self, item: Dict[str, Any]) -> str:
         """
@@ -694,33 +1082,33 @@ class OfficialNewsScraper:
         return "\n".join(lines)
 
     def purge_expired_news(self) -> int:
-        """14 günden eski haberleri veritabanından ve havuzdan kalıcı olarak temizler."""
+        """21 günden eski haberleri veritabanından ve havuzdan kalıcı olarak temizler."""
         purged = 0
-        cutoff_date = datetime.utcnow() - timedelta(days=14)
+        cutoff_date = datetime.utcnow() - timedelta(days=21)
         try:
             with get_db() as db:
                 deleted_rows = db.query(OfficialNews).filter(OfficialNews.publish_date < cutoff_date).delete(synchronize_session=False)
                 db.commit()
                 purged = deleted_rows or 0
                 if purged > 0:
-                    logger.info(f"🧹 [OTOMATİK TEMİZLİK] 14 günden eski {purged} adet haber sistem havuzundan silindi.")
+                    logger.info(f"🧹 [OTOMATİK TEMİZLİK] 21 günden eski {purged} adet haber sistem havuzundan silindi.")
         except Exception as e:
             logger.warning(f"Eski haber temizleme hatası: {e}")
         return purged
 
     def save_to_db(self, items: List[Dict[str, Any]]) -> int:
         """Akıllı filtre kalkanından geçen ve mükerrer olmayan haberleri veritabanına kaydeder."""
-        # Öncelikle 14 günden eski haberleri temizle (content_hygiene 21 gün ve AdSense >=6 haber kapısıyla uyumlu)
+        # Öncelikle 21 günden eski haberleri temizle (content_hygiene 21 gün ve AdSense kapısıyla tam uyumlu)
         self.purge_expired_news()
 
-        cutoff_date = datetime.utcnow() - timedelta(days=14)
+        cutoff_date = datetime.utcnow() - timedelta(days=21)
         saved_count = 0
         filtered_out_count = 0
         saved_by_source: Dict[str, int] = {}
 
         with get_db() as db:
             for item in items:
-                # 0. Tarih doğrulaması: tarihi olmayan veya 14 günden eski haberleri kabul etme
+                # 0. Tarih doğrulaması: tarihi olmayan veya 21 günden eski haberleri kabul etme
                 pub_date = item.get("publish_date")
                 if pub_date is None:
                     pub_date = _parse_news_date(None, item.get("title", ""), allow_fallback_today=False)
@@ -730,7 +1118,7 @@ class OfficialNewsScraper:
                 if getattr(pub_date, "tzinfo", None) is not None:
                     pub_date = pub_date.astimezone(timezone.utc).replace(tzinfo=None)
                 if pub_date < cutoff_date:
-                    logger.debug(f"⏳ [ZAMAN AŞIMI ELENDİ] 14 günden eski haber atlandı: {item.get('title', '')[:40]}")
+                    logger.debug(f"⏳ [ZAMAN AŞIMI ELENDİ] 21 günden eski haber atlandı: {item.get('title', '')[:40]}")
                     continue
 
                 # 1. Merkezi Hijyen, Tarih Çelişkisi ve Kitle Filtre Kalkanı
@@ -962,7 +1350,7 @@ class OfficialNewsScraper:
 
     def fetch_aa_egitim_kariyer(self) -> List[Dict[str, Any]]:
         """
-        Anadolu Ajansı — Eğitim, Ekonomi ve Güncel resmi haber RSS akışları.
+        Anadolu Ajansı — Eğitim, Ekonomi, Güncel, Sağlık ve Politika resmi haber RSS akışları.
         KPSS, öğretmen ataması, maaş/ekonomi ve kamu yönetimi haberlerini toplar.
         """
         from modules.content_hygiene import infer_public_institution_from_title
@@ -970,9 +1358,11 @@ class OfficialNewsScraper:
         results = []
         seen_urls = set()
         feeds = [
-            ("https://www.aa.com.tr/tr/rss/default?cat=egitim", "RESMI_HABER", "Anadolu Ajansı — Eğitim & Kariyer"),
+            ("https://www.aa.com.tr/tr/rss/default?cat=egitim", "ATAMA_KADRO", "Anadolu Ajansı — Eğitim & Kariyer"),
             ("https://www.aa.com.tr/tr/rss/default?cat=ekonomi", "OZLUK_MAAS", "Anadolu Ajansı — Ekonomi & Maliye"),
             ("https://www.aa.com.tr/tr/rss/default?cat=guncel", "RESMI_HABER", "Anadolu Ajansı — Güncel"),
+            ("https://www.aa.com.tr/tr/rss/default?cat=saglik", "ATAMA_KADRO", "Anadolu Ajansı — Sağlık"),
+            ("https://www.aa.com.tr/tr/rss/default?cat=politika", "MEVZUAT", "Anadolu Ajansı — Kamu & Politika"),
         ]
         for rss_url, default_cat, src_label in feeds:
             try:
@@ -981,7 +1371,7 @@ class OfficialNewsScraper:
                     continue
                 xml_bytes = resp.content.lstrip(b"\xef\xbb\xbf")
                 root = ET.fromstring(xml_bytes)
-                for item in root.findall(".//item")[:20]:
+                for item in root.findall(".//item")[:45]:
                     title = clean_text(item.findtext("title"))
                     link = clean_text(item.findtext("link"))
                     desc = clean_text(item.findtext("description"))
@@ -1007,7 +1397,7 @@ class OfficialNewsScraper:
                 logger.debug(f"AA RSS ({rss_url}) atlandı: {ex}")
         return results
 
-    def _fetch_trt_rss(self, rss_url: str, default_cat: str, src_label: str, limit: int = 30) -> List[Dict[str, Any]]:
+    def _fetch_trt_rss(self, rss_url: str, default_cat: str, src_label: str, limit: int = 60) -> List[Dict[str, Any]]:
         """TRT Haber resmi RSS akışlarını okuyup temiz yapılandırılmış bülten listesi döndürür."""
         from modules.content_hygiene import infer_public_institution_from_title
 
@@ -1043,16 +1433,22 @@ class OfficialNewsScraper:
         return results
 
     def fetch_trt_turkiye(self) -> List[Dict[str, Any]]:
-        return self._fetch_trt_rss("https://www.trthaber.com/turkiye_articles.rss", "RESMI_HABER", "TRT Haber — Türkiye", limit=35)
+        return self._fetch_trt_rss("https://www.trthaber.com/turkiye_articles.rss", "RESMI_HABER", "TRT Haber — Türkiye", limit=60)
 
     def fetch_trt_ekonomi(self) -> List[Dict[str, Any]]:
-        return self._fetch_trt_rss("https://www.trthaber.com/ekonomi_articles.rss", "OZLUK_MAAS", "TRT Haber — Ekonomi & Maliye", limit=35)
+        return self._fetch_trt_rss("https://www.trthaber.com/ekonomi_articles.rss", "OZLUK_MAAS", "TRT Haber — Ekonomi & Maliye", limit=60)
 
     def fetch_trt_egitim(self) -> List[Dict[str, Any]]:
-        return self._fetch_trt_rss("https://www.trthaber.com/egitim_articles.rss", "ATAMA_KADRO", "TRT Haber — Eğitim", limit=35)
+        return self._fetch_trt_rss("https://www.trthaber.com/egitim_articles.rss", "ATAMA_KADRO", "TRT Haber — Eğitim", limit=60)
 
     def fetch_trt_gundem(self) -> List[Dict[str, Any]]:
-        return self._fetch_trt_rss("https://www.trthaber.com/gundem_articles.rss", "RESMI_HABER", "TRT Haber — Gündem", limit=35)
+        return self._fetch_trt_rss("https://www.trthaber.com/gundem_articles.rss", "RESMI_HABER", "TRT Haber — Gündem", limit=60)
+
+    def fetch_trt_saglik(self) -> List[Dict[str, Any]]:
+        return self._fetch_trt_rss("https://www.trthaber.com/saglik_articles.rss", "ATAMA_KADRO", "TRT Haber — Sağlık", limit=60)
+
+    def fetch_trt_sondakika(self) -> List[Dict[str, Any]]:
+        return self._fetch_trt_rss("https://www.trthaber.com/sondakika_articles.rss", "RESMI_HABER", "TRT Haber — Son Dakika", limit=60)
 
     def fetch_sgk_duyurular(self) -> List[Dict[str, Any]]:
         """
@@ -1094,6 +1490,196 @@ class OfficialNewsScraper:
                     break
         return results
 
+    def sync_to_local_json(self, max_age_days: int = 21) -> int:
+        """
+        Veritabanı olmadan (DATABASE_URL yokken) resmî haber kaynaklarını tarar,
+        v3.0 Kamu Alaka Filtresi + hijyen + mükerrerlik kontrolünden geçirir,
+        mevcut website/data/news.json içindeki geçerli güncel kayıtlarla birleştirerek
+        website/data/news.json ve docs/data/news.json dosyalarını günceller.
+        """
+        from modules.content_hygiene import (
+            make_source_hash,
+            sanitize_public_source,
+            scrub_competitor_mentions,
+            validate_news_record,
+        )
+
+        root = Path(project_root)
+        news_paths = [
+            root / "website" / "data" / "news.json",
+            root / "docs" / "data" / "news.json",
+        ]
+        tr_month_names = {
+            1: "Ocak", 2: "Şubat", 3: "Mart", 4: "Nisan", 5: "Mayıs", 6: "Haziran",
+            7: "Temmuz", 8: "Ağustos", 9: "Eylül", 10: "Ekim", 11: "Kasım", 12: "Aralık",
+        }
+        category_labels = {
+            "ATAMA_KADRO": "🎯 Atama & Kadro",
+            "ISCI_SOZLESMELI": "👷 İşçi & Sözleşmeli",
+            "OZLUK_MAAS": "📊 Özlük & Mali Haklar",
+            "SOSYAL_HAK_TOKI": "🏠 TOKİ & Sosyal Konut",
+            "DEZENFORMASYON": "🛡️ DMM Doğrulama Bülteni",
+            "MEVZUAT": "📜 Mevzuat Değişikliği",
+            "RESMI_HABER": "🏛️ T.C. Resmi Duyurusu",
+        }
+
+        def _fmt_tr(dt: datetime) -> str:
+            return f"{dt.day:02d} {tr_month_names.get(dt.month, '')} {dt.year}".strip()
+
+        def _norm_fp(t: str) -> str:
+            return re.sub(r"[^a-z0-9çğıöşü]", "", tr_lower(t or ""))[:80]
+
+        cutoff_dt = datetime.utcnow() - timedelta(days=max_age_days)
+        fetched = self.fetch_all()
+        existing_rows: List[Dict[str, Any]] = []
+        max_id = 1000
+        if news_paths[0].exists():
+            try:
+                old_payload = json.loads(news_paths[0].read_text(encoding="utf-8"))
+                for row in old_payload.get("news", []):
+                    existing_rows.append(row)
+                    try:
+                        max_id = max(max_id, int(row.get("id") or 0))
+                    except (TypeError, ValueError):
+                        pass
+            except Exception as ex:
+                logger.warning(f"Mevcut news.json okunamadı: {ex}")
+
+        merged: List[Dict[str, Any]] = []
+        seen_urls = set()
+        seen_hashes = set()
+        seen_fps = set()
+        next_id = max_id + 1
+        saved_by_source: Dict[str, int] = {}
+
+        def _accept_and_add(raw: Dict[str, Any], is_new: bool) -> bool:
+            nonlocal next_id
+            raw_title = clean_text(raw.get("title") or "")
+            raw_title = re.sub(r"^[\U00010000-\U0010ffff\u2600-\u27bf\ufe0f]+\s*", "", raw_title).strip()
+            raw_inst = clean_text(raw.get("institution") or "")
+            raw_sum = clean_text(raw.get("summary") or raw_title)
+            raw_cnt = clean_text(raw.get("content") or raw_sum)
+            raw_src = clean_text(raw.get("source_name") or "")
+            raw_url = str(raw.get("source_url") or "").strip()
+
+            pd = raw.get("publish_date")
+            if isinstance(pd, str):
+                pd = _parse_news_date(pd, raw_title, allow_fallback_today=False)
+            if pd is None:
+                pd = _parse_news_date(None, raw_title, allow_fallback_today=False)
+            if pd is None:
+                return False
+            if getattr(pd, "tzinfo", None) is not None:
+                pd = pd.astimezone(timezone.utc).replace(tzinfo=None)
+            if pd < cutoff_dt:
+                return False
+
+            ok_h, _ = validate_news_record(
+                title=raw_title,
+                summary=raw_sum,
+                content=raw_cnt,
+                institution=raw_inst,
+                source_url=raw_url,
+                publish_date=pd,
+                max_age_days=max_age_days,
+            )
+            if not ok_h:
+                return False
+
+            fres = ContentFilterEngine.filter_item(
+                title=raw_title,
+                content=raw_cnt,
+                summary=raw_sum,
+                institution=raw_inst,
+                strict_mode=True,
+            )
+            if not fres.is_allowed:
+                return False
+
+            pub_sn, pub_inst, pub_url = sanitize_public_source(
+                source_name=raw_src,
+                institution=raw_inst,
+                source_url=raw_url,
+                title=raw_title,
+            )
+            src_hash = str(raw.get("source_hash") or make_source_hash(raw_url)).strip()
+            fp = _norm_fp(raw_title)
+            if not fp or fp in seen_fps:
+                return False
+            if pub_url and pub_url in seen_urls:
+                return False
+            if src_hash and src_hash in seen_hashes:
+                return False
+
+            clean_title_pub = scrub_competitor_mentions(raw_title)
+            clean_sum_pub = scrub_competitor_mentions(raw_sum) or clean_title_pub
+            clean_cnt_pub = scrub_competitor_mentions(raw_cnt) or clean_sum_pub
+            cat = fres.category if fres.category and fres.category != "RESMI_HABER" else (raw.get("category") or "RESMI_HABER")
+
+            rec_id = raw.get("id")
+            if rec_id is None:
+                rec_id = next_id
+                next_id += 1
+
+            merged.append({
+                "id": rec_id,
+                "title": clean_title_pub,
+                "institution": pub_inst,
+                "category": cat,
+                "category_label": category_labels.get(cat, "🏛️ T.C. Resmi Duyurusu"),
+                "summary": clean_sum_pub[:900],
+                "content": clean_cnt_pub[:2000],
+                "source_name": pub_sn,
+                "source_url": pub_url,
+                "source_hash": src_hash,
+                "publish_date": pd.isoformat(),
+                "publish_date_formatted": _fmt_tr(pd),
+                "created_at": raw.get("created_at") or datetime.now(timezone.utc).isoformat(),
+                "is_verified": True,
+            })
+            seen_fps.add(fp)
+            if pub_url:
+                seen_urls.add(pub_url)
+            if src_hash:
+                seen_hashes.add(src_hash)
+            if is_new:
+                src_key = raw.get("_health_source") or pub_sn
+                saved_by_source[src_key] = saved_by_source.get(src_key, 0) + 1
+            return True
+
+        # Önce taze çekilen resmî kaynaklar, sonra mevcut geçerli arşiv kayıtları
+        new_added = 0
+        for item in fetched:
+            if _accept_and_add(item, is_new=True):
+                new_added += 1
+        kept_existing = 0
+        for old_item in existing_rows:
+            if _accept_and_add(old_item, is_new=False):
+                kept_existing += 1
+
+        merged.sort(key=lambda x: (x.get("publish_date") or "", str(x.get("id") or "")), reverse=True)
+        payload = {
+            "meta": {
+                "generated_at": datetime.now(timezone.utc).isoformat(),
+                "total_news": len(merged),
+            },
+            "news": merged,
+        }
+        raw_json = json.dumps(payload, ensure_ascii=False, indent=2)
+        for p in news_paths:
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_text(raw_json, encoding="utf-8")
+
+        if self._last_source_stats:
+            for st in self._last_source_stats:
+                st["saved"] = saved_by_source.get(st["source_name"], 0)
+            self._write_health_report()
+
+        logger.info(
+            f"📰 Yerel haber senkronizasyonu tamamlandı: {new_added} yeni + {kept_existing} mevcut = {len(merged)} onaylı kamu haberi."
+        )
+        return len(merged)
+
 
 def run_news_scraper() -> int:
     """Tek fonksiyonla taramayı çalıştırıp yeni haber sayısını döner."""
@@ -1106,5 +1692,18 @@ def run_news_scraper() -> int:
 
 
 if __name__ == "__main__":
-    count = run_news_scraper()
-    print(f"Toplam {count} yeni resmi haber kaydedildi.")
+    import argparse
+
+    parser = argparse.ArgumentParser(description="Kamu Personel Rehberi Resmi Haber Tarayıcısı")
+    parser.add_argument(
+        "--local-sync",
+        action="store_true",
+        help="Veritabanı olmadan doğrudan website/data/news.json ve docs/data/news.json dosyalarını güncelle",
+    )
+    args = parser.parse_args()
+    if args.local_sync:
+        total = OfficialNewsScraper().sync_to_local_json(max_age_days=21)
+        print(f"Toplam {total} onaylı kamu haberi yerel JSON dosyalarına yazıldı.")
+    else:
+        count = run_news_scraper()
+        print(f"Toplam {count} yeni resmi haber kaydedildi.")
