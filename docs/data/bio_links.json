@@ -1,13 +1,13 @@
 {
   "version": "1.0",
-  "updated_at": "2026-12-29T02:45:00Z",
+  "updated_at": "2026-12-29T03:20:56.724Z",
   "profile": {
     "name": "Kamu Personel Rehberi",
     "handle": "",
     "bio": "Günlük güncel kamu haberleri ve ilanları sizlerle paylaşıyoruz, takipte kalın.",
     "avatar_url": "/assets/img/kpr_avatar_192.webp",
     "verified": false,
-    "theme": "indigo",
+    "theme": "ocean",
     "button_style": "rounded",
     "show_live_stats": false,
     "show_quick_tools": false,
