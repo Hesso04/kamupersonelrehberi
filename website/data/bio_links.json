@@ -1,13 +1,13 @@
 {
   "version": "1.0",
-  "updated_at": "2026-12-29T00:00:00Z",
+  "updated_at": "2026-12-29T02:38:28.601Z",
   "profile": {
     "name": "Kamu Personel Rehberi",
     "handle": "@kamupersonelrehberi",
     "bio": "Günlük güncel kamu haberleri ve ilanları sizlerle paylaşıyoruz, takipte kalın.",
     "avatar_url": "/assets/img/kpr_brand_logo.png",
     "verified": true,
-    "theme": "midnight",
+    "theme": "emerald",
     "show_live_stats": true,
     "show_quick_tools": true,
     "show_featured_jobs": true,
@@ -38,11 +38,11 @@
       "id": "whatsapp-kanal",
       "title": "WhatsApp Kanalımız",
       "subtitle": "Bağlantıyı Patron Paneli → Bio Linklerim ekranından ekleyebilirsiniz",
-      "url": "",
+      "url": "https://whatsapp.com/channel/0029Vb8mg1DFsn0nmDsQxF1K",
       "icon": "whatsapp",
       "badge": "",
       "featured": false,
-      "enabled": false
+      "enabled": true
     },
     {
       "id": "araclar-merkezi",
