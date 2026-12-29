@@ -56,6 +56,7 @@ from modules.career_knowledge_base import (
     EMPLOYMENT_REGIME_MATRIX,
     OSYM_CODES,
 )
+from modules.bio_hub_builder import build_bio_hub_page
 from modules.public_tools_pages import build_public_tools_pages
 from modules.seo_growth_pages import (
     CATEGORY_HUB_SPECS,
@@ -3140,6 +3141,7 @@ def build_all(sync_docs: bool = True, rebuild_covers: bool = False) -> None:
     write_rss_feed(website_dir, jobs_for_rss, job_slug_map, articles_for_feeds)
     write_news_sitemap(website_dir, articles_for_feeds)
     write_llms_txt(website_dir, open_jobs_for_hubs, hub_meta)
+    build_bio_hub_page(website_dir, jobs_for_rss, job_slug_map, articles_for_feeds)
 
     if sync_docs:
         sync_website_to_docs(website_dir, docs_dir)

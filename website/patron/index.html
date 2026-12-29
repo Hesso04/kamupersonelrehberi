@@ -2841,22 +2841,34 @@
               <label for="bio-prof-bio">Biyografi Metni</label>
               <textarea id="bio-prof-bio" class="textarea" oninput="onBioProfileChange()" placeholder="Günlük güncel kamu haberleri ve ilanları sizlerle paylaşıyoruz..."></textarea>
             </div>
-            <div class="bio-form-3">
+            <div class="bio-form-2">
               <div class="field">
                 <label for="bio-prof-avatar">Logo / Avatar URL</label>
-                <input type="text" id="bio-prof-avatar" class="input" oninput="onBioProfileChange()" placeholder="/assets/img/kpr_brand_logo.png">
-              </div>
-              <div class="field">
-                <label for="bio-prof-theme">Tema</label>
-                <select id="bio-prof-theme" class="select" onchange="onBioProfileChange()">
-                  <option value="midnight">Gece Lacivert</option>
-                  <option value="glass">Açık Cam</option>
-                  <option value="emerald">Koyu Zümrüt</option>
-                </select>
+                <input type="text" id="bio-prof-avatar" class="input" oninput="onBioProfileChange()" placeholder="/assets/img/kpr_avatar_192.webp">
               </div>
               <div class="field">
                 <label for="bio-prof-jobs-cnt">Öne Çıkan İlan Sayısı</label>
                 <input type="number" id="bio-prof-jobs-cnt" class="input" min="1" max="6" value="3" oninput="onBioProfileChange()">
+              </div>
+            </div>
+            <div class="bio-form-2">
+              <div class="field">
+                <label for="bio-prof-theme">Tema</label>
+                <select id="bio-prof-theme" class="select" onchange="onBioProfileChange()">
+                  <option value="indigo">Linktree Mor</option>
+                  <option value="obsidian">Sade Koyu</option>
+                  <option value="snow">Minimal Beyaz</option>
+                  <option value="forest">Mat Orman</option>
+                  <option value="ocean">Kurumsal Lacivert</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="bio-prof-btn-style">Buton Stili</label>
+                <select id="bio-prof-btn-style" class="select" onchange="onBioProfileChange()">
+                  <option value="rounded">Yumuşak Köşe</option>
+                  <option value="pill">Tam Oval</option>
+                  <option value="outline">İnce Çerçeve</option>
+                </select>
               </div>
             </div>
             <div class="bio-check-row">
@@ -3122,9 +3134,9 @@
         } else {
           const evR = await fetch(`${SUPABASE_URL}/rest/v1/site_analytics_events?select=id,event_type,job_id,job_title,category,referrer,user_agent,created_at&order=created_at.desc&limit=1000`, {
             headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` }
-          });
+          }).catch(() => null);
           STATE.analyticsRpc = null;
-          STATE.events = evR.ok ? await evR.json() : [];
+          STATE.events = (evR && evR.ok) ? await evR.json() : [];
         }
         STATE.jobsData = jR.ok ? await jR.json() : { jobs: [], meta: {} };
         STATE.newsData = nR.ok ? await nR.json() : { articles: [], meta: {} };
@@ -5176,28 +5188,31 @@
     // =========================================================================
     const DEFAULT_BIO_CONFIG = {
       version: '1.0',
-      updated_at: '2026-12-29T00:00:00Z',
+      updated_at: '2026-12-29T02:45:00Z',
       profile: {
         name: 'Kamu Personel Rehberi',
-        handle: '@kamupersonelrehberi',
+        handle: '',
         bio: 'Günlük güncel kamu haberleri ve ilanları sizlerle paylaşıyoruz, takipte kalın.',
-        avatar_url: '/assets/img/kpr_brand_logo.png',
-        verified: true,
-        theme: 'midnight',
-        show_live_stats: true,
-        show_quick_tools: true,
-        show_featured_jobs: true,
+        avatar_url: '/assets/img/kpr_avatar_192.webp',
+        verified: false,
+        theme: 'indigo',
+        button_style: 'rounded',
+        show_live_stats: false,
+        show_quick_tools: false,
+        show_featured_jobs: false,
         featured_jobs_count: 3
       },
       links: [
-        { id: 'web-site', title: 'Web Sitemiz — Güncel Kamu İlanları', subtitle: 'Resmî Gazete, SBB, Kariyer Kapısı ve İŞKUR teyitli tüm açık kadrolar', url: 'https://kamupersonelrehberiniz.me/', icon: 'globe', badge: 'CANLI', featured: true, enabled: true },
-        { id: 'telegram-kanal', title: 'Telegram Kanalımız', subtitle: 'Yeni ilan ve duyurular yayımlandığı anda bildirim alın', url: 'https://t.me/kamupersonelrehberi', icon: 'telegram', badge: 'ANLIK', featured: false, enabled: true },
-        { id: 'whatsapp-kanal', title: 'WhatsApp Kanalımız', subtitle: 'Bağlantıyı Patron Paneli → Bio Linklerim ekranından ekleyebilirsiniz', url: '', icon: 'whatsapp', badge: '', featured: false, enabled: false }
+        { id: 'web-site', title: 'Web Sitemiz', subtitle: '', url: 'https://kamupersonelrehberiniz.me/', icon: 'globe', badge: '', featured: false, enabled: true },
+        { id: 'whatsapp-kanal', title: 'WhatsApp Kanalımız', subtitle: '', url: 'https://whatsapp.com/channel/0029Vb8mg1DFsn0nmDsQxF1K', icon: 'whatsapp', badge: '', featured: false, enabled: true },
+        { id: 'telegram-kanal', title: 'Telegram Kanalımız', subtitle: '', url: 'https://t.me/kamupersonelrehberi', icon: 'telegram', badge: '', featured: false, enabled: true },
+        { id: 'araclar-merkezi', title: 'KPSS & Maaş Hesaplama Araçları', subtitle: '', url: '/araclar/', icon: 'calculator', badge: '', featured: false, enabled: true },
+        { id: 'iskur-rehber', title: "İŞKUR KPSS'siz İşçi Alımı Rehberi", subtitle: '', url: '/rehber/iskur-kamu-isci-alimi-basvuru-rehberi/', icon: 'book', badge: '', featured: false, enabled: true }
       ],
       socials: [
         { platform: 'instagram', label: 'Instagram', url: 'https://instagram.com/kamupersonelrehberi', enabled: true },
+        { platform: 'whatsapp', label: 'WhatsApp', url: 'https://whatsapp.com/channel/0029Vb8mg1DFsn0nmDsQxF1K', enabled: true },
         { platform: 'telegram', label: 'Telegram', url: 'https://t.me/kamupersonelrehberi', enabled: true },
-        { platform: 'whatsapp', label: 'WhatsApp', url: '', enabled: false },
         { platform: 'youtube', label: 'YouTube', url: '', enabled: false }
       ]
     };
@@ -5353,16 +5368,21 @@
       const p = cfg.profile || {};
       const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
       const setChk = (id, v) => { const el = document.getElementById(id); if (el) el.checked = Boolean(v); };
+      const themeMap = { midnight: 'ocean', glass: 'snow', emerald: 'forest' };
+      const rawTheme = themeMap[p.theme] || p.theme;
+      const validThemes = ['indigo', 'obsidian', 'snow', 'forest', 'ocean'];
+      const validBtns = ['rounded', 'pill', 'outline'];
       setVal('bio-prof-name', p.name || '');
       setVal('bio-prof-handle', p.handle || '');
       setVal('bio-prof-bio', p.bio || '');
-      setVal('bio-prof-avatar', p.avatar_url || '/assets/img/kpr_brand_logo.png');
-      setVal('bio-prof-theme', ['midnight', 'glass', 'emerald'].includes(p.theme) ? p.theme : 'midnight');
+      setVal('bio-prof-avatar', p.avatar_url || '/assets/img/kpr_avatar_192.webp');
+      setVal('bio-prof-theme', validThemes.includes(rawTheme) ? rawTheme : 'indigo');
+      setVal('bio-prof-btn-style', validBtns.includes(p.button_style) ? p.button_style : 'rounded');
       setVal('bio-prof-jobs-cnt', p.featured_jobs_count || 3);
-      setChk('bio-prof-verified', p.verified !== false);
-      setChk('bio-prof-stats', p.show_live_stats !== false);
-      setChk('bio-prof-tools', p.show_quick_tools !== false);
-      setChk('bio-prof-jobs', p.show_featured_jobs !== false);
+      setChk('bio-prof-verified', Boolean(p.verified));
+      setChk('bio-prof-stats', Boolean(p.show_live_stats));
+      setChk('bio-prof-tools', Boolean(p.show_quick_tools));
+      setChk('bio-prof-jobs', Boolean(p.show_featured_jobs));
 
       renderBioLinksList();
       renderBioSocialsList();
@@ -5379,8 +5399,9 @@
       p.name = gVal('bio-prof-name');
       p.handle = gVal('bio-prof-handle');
       p.bio = document.getElementById('bio-prof-bio')?.value || '';
-      p.avatar_url = gVal('bio-prof-avatar') || '/assets/img/kpr_brand_logo.png';
-      p.theme = gVal('bio-prof-theme') || 'midnight';
+      p.avatar_url = gVal('bio-prof-avatar') || '/assets/img/kpr_avatar_192.webp';
+      p.theme = gVal('bio-prof-theme') || 'indigo';
+      p.button_style = gVal('bio-prof-btn-style') || 'rounded';
       p.featured_jobs_count = Math.max(1, Math.min(6, parseInt(gVal('bio-prof-jobs-cnt'), 10) || 3));
       p.verified = gChk('bio-prof-verified');
       p.show_live_stats = gChk('bio-prof-stats');

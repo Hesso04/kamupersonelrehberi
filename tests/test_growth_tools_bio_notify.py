@@ -222,24 +222,47 @@ def test_bio_and_adsense_hygiene() -> None:
     assert w_bio.exists() and d_bio.exists(), "bio_links.json eksik."
     assert w_bio.read_bytes() == d_bio.read_bytes(), "website/ <-> docs/ bio_links.json eşitsiz."
 
+    w_sum = WEBSITE_DIR / "data/bio_summary.json"
+    d_sum = DOCS_DIR / "data/bio_summary.json"
+    assert w_sum.exists() and d_sum.exists(), "bio_summary.json eksik."
+    assert w_sum.read_bytes() == d_sum.read_bytes(), "website/ <-> docs/ bio_summary.json eşitsiz."
+    assert w_sum.stat().st_size < 10_240, f"bio_summary.json çok büyük: {w_sum.stat().st_size}B"
+
+    w_av = WEBSITE_DIR / "assets/img/kpr_avatar_192.webp"
+    d_av = DOCS_DIR / "assets/img/kpr_avatar_192.webp"
+    assert w_av.exists() and d_av.exists(), "kpr_avatar_192.webp eksik."
+    assert w_av.read_bytes() == d_av.read_bytes(), "website/ <-> docs/ kpr_avatar_192.webp eşitsiz."
+    assert w_av.stat().st_size < 25_600, f"kpr_avatar_192.webp çok büyük: {w_av.stat().st_size}B"
+
     data = json.loads(w_bio.read_text(encoding="utf-8"))
     assert "profile" in data and "links" in data and "socials" in data
     assert isinstance(data["links"], list) and len(data["links"]) >= 3
 
     for l in data["links"]:
         if l.get("enabled"):
-            assert str(l.get("url") or "").strip(), f"Aktif bio linkinde boş URL var: {l}"
+            u = str(l.get("url") or "").strip()
+            assert u and (u.startswith("/") or u.startswith("https://") or u.startswith("http://")), f"Aktif bio linkinde geçersiz/boş URL var: {l}"
 
     wa_slots = [l for l in data["links"] if l.get("icon") == "whatsapp"]
     assert wa_slots, "WhatsApp kanal slotu bulunamadı."
-    assert wa_slots[0]["enabled"] is False and wa_slots[0]["url"] == "", "WhatsApp slotu başlangıçta boş ve pasif olmalı."
+    assert wa_slots[0]["url"].startswith("https://whatsapp.com/channel/"), f"WhatsApp kanal URL hatalı: {wa_slots[0]}"
 
     bio_html = (DOCS_DIR / "bio/index.html").read_text(encoding="utf-8")
+    bio_js = (DOCS_DIR / "assets/js/bio_page.js").read_text(encoding="utf-8")
     link_html = (DOCS_DIR / "link/index.html").read_text(encoding="utf-8")
     assert "adsbygoogle.js" not in bio_html, "/bio/ sayfasında AdSense olmamalı."
     assert "adsbygoogle.js" not in link_html, "/link/ sayfasında AdSense olmamalı."
+    assert "fonts.googleapis.com" not in bio_html, "/bio/ sayfasında harici Google Fonts olmamalı."
+    bio_js_code = re.sub(r"/\*.*?\*/", "", bio_js, flags=re.S)
+    bio_js_code = re.sub(r"//.*", "", bio_js_code)
+    assert "jobs.json" not in bio_html and "jobs.json" not in bio_js_code, "/bio/ sayfası 1.3MB jobs.json indirmemeli."
+    assert "<style>" in bio_html and "bio-link-btn" in bio_html, "/bio/ inline CSS ile tam ön-derlenmiş olmalı."
+    import html as _html
+    for l in data["links"]:
+        if l.get("enabled"):
+            assert _html.escape(l["title"], quote=True) in bio_html or l["title"] in bio_html, f"Ön-derlenmiş /bio/ içinde link eksik: {l['title']}"
     assert "noindex" in link_html.lower(), "/link/ sayfasında noindex olmalı."
-    print("[PASS] Bio Hub şema, boş URL koruması, WhatsApp pasif slot ve sıfır AdSense")
+    print("[PASS] Bio Hub hız, ön-derleme, şema, WhatsApp URL ve sıfır AdSense/font/jobs.json")
 
 
 def test_guides_and_homepage_wiring() -> None:

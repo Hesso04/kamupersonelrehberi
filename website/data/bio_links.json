@@ -1,43 +1,34 @@
 {
   "version": "1.0",
-  "updated_at": "2026-12-29T02:38:28.601Z",
+  "updated_at": "2026-12-29T02:45:00Z",
   "profile": {
     "name": "Kamu Personel Rehberi",
-    "handle": "@kamupersonelrehberi",
+    "handle": "",
     "bio": "Günlük güncel kamu haberleri ve ilanları sizlerle paylaşıyoruz, takipte kalın.",
-    "avatar_url": "/assets/img/kpr_brand_logo.png",
-    "verified": true,
-    "theme": "emerald",
-    "show_live_stats": true,
-    "show_quick_tools": true,
-    "show_featured_jobs": true,
+    "avatar_url": "/assets/img/kpr_avatar_192.webp",
+    "verified": false,
+    "theme": "indigo",
+    "button_style": "rounded",
+    "show_live_stats": false,
+    "show_quick_tools": false,
+    "show_featured_jobs": false,
     "featured_jobs_count": 3
   },
   "links": [
     {
       "id": "web-site",
-      "title": "Web Sitemiz — Güncel Kamu İlanları",
-      "subtitle": "Resmî Gazete, SBB, Kariyer Kapısı ve İŞKUR teyitli tüm açık kadrolar",
+      "title": "Web Sitemiz",
+      "subtitle": "",
       "url": "https://kamupersonelrehberiniz.me/",
       "icon": "globe",
-      "badge": "CANLI",
-      "featured": true,
-      "enabled": true
-    },
-    {
-      "id": "telegram-kanal",
-      "title": "Telegram Kanalımız",
-      "subtitle": "Yeni ilan ve duyurular yayımlandığı anda bildirim alın",
-      "url": "https://t.me/kamupersonelrehberi",
-      "icon": "telegram",
-      "badge": "ANLIK",
+      "badge": "",
       "featured": false,
       "enabled": true
     },
     {
       "id": "whatsapp-kanal",
       "title": "WhatsApp Kanalımız",
-      "subtitle": "Bağlantıyı Patron Paneli → Bio Linklerim ekranından ekleyebilirsiniz",
+      "subtitle": "",
       "url": "https://whatsapp.com/channel/0029Vb8mg1DFsn0nmDsQxF1K",
       "icon": "whatsapp",
       "badge": "",
@@ -45,21 +36,21 @@
       "enabled": true
     },
     {
-      "id": "araclar-merkezi",
-      "title": "Ücretsiz Hesaplama Araçları",
-      "subtitle": "KPSS puan, 2027 maaş, emekli ikramiyesi, 4/B kadro ve derece–kademe",
-      "url": "/araclar/",
-      "icon": "calculator",
-      "badge": "YENİ",
+      "id": "telegram-kanal",
+      "title": "Telegram Kanalımız",
+      "subtitle": "",
+      "url": "https://t.me/kamupersonelrehberi",
+      "icon": "telegram",
+      "badge": "",
       "featured": false,
       "enabled": true
     },
     {
-      "id": "maas-hesaplama",
-      "title": "2027 Memur Maaş Hesaplama Robotu",
-      "subtitle": "Temmuz 2026 HMB katsayıları ve Ocak 2027 zam senaryoları",
-      "url": "/araclar/memur-maas-hesaplama/",
-      "icon": "wallet",
+      "id": "araclar-merkezi",
+      "title": "KPSS & Maaş Hesaplama Araçları",
+      "subtitle": "",
+      "url": "/araclar/",
+      "icon": "calculator",
       "badge": "",
       "featured": false,
       "enabled": true
@@ -67,7 +58,7 @@
     {
       "id": "iskur-rehber",
       "title": "İŞKUR KPSS'siz İşçi Alımı Rehberi",
-      "subtitle": "4/D kura, mülakat, başvuru adımları ve belge kontrol listesi",
+      "subtitle": "",
       "url": "/rehber/iskur-kamu-isci-alimi-basvuru-rehberi/",
       "icon": "book",
       "badge": "",
@@ -83,16 +74,16 @@
       "enabled": true
     },
     {
+      "platform": "whatsapp",
+      "label": "WhatsApp",
+      "url": "https://whatsapp.com/channel/0029Vb8mg1DFsn0nmDsQxF1K",
+      "enabled": true
+    },
+    {
       "platform": "telegram",
       "label": "Telegram",
       "url": "https://t.me/kamupersonelrehberi",
       "enabled": true
-    },
-    {
-      "platform": "whatsapp",
-      "label": "WhatsApp",
-      "url": "",
-      "enabled": false
     },
     {
       "platform": "youtube",
