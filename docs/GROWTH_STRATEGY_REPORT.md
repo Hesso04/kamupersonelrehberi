@@ -1,36 +1,36 @@
 # Büyüme & Rekabet Stratejisti Raporu
-> Üretim Zamanı: **28.12.2026 20:20 TSİ** | Motor: `local_data_engine` | Kaynak: `postgres`
+> Üretim Zamanı: **29.12.2026 20:04 TSİ** | Motor: `local_data_engine` | Kaynak: `postgres`
 
 ## 1. Yönetici Özeti
-Son 30 günde 33,717 etkileşim (17,199 görüntüleme, 5,166 başvuru tıklaması, %51.9 dönüşüm) kaydedildi. Instagram (%28.5) ve doğrudan trafik (%50.8) güçlü; ancak Google Arama payı %17.8 seviyesinde ve %87.2 mobil kitlede yalnızca 266 site içi arama gerçekleşmiş. Rakiplerimiz (memurlar.net, isinolsa) büyümenin büyük kısmını programmatik SEO hub sayfaları, Google Discover haber hızı, maaş/KPSS hesaplama araçları ve push/WhatsApp kanallarından alıyor. En yüksek getirili 3 hamle: (1) max-image-preview:large + il/kurum hub sayfaları, (2) 2027 Memur Maaş Hesaplama aracı + Atama Robotu beta açılışı, (3) mobil arama/hızlı filtre çipleri ve WhatsApp Kanalı. Mevcut 121 temiz sayfa ve 28 özgün haber bu sıçrama için sağlam bir temel oluşturuyor.
+Son 30 günde 35,467 etkileşim (18,396 görüntüleme, 5,229 başvuru tıklaması, %51.5 dönüşüm) kaydedildi. Instagram (%29.5) ve doğrudan trafik (%49.5) güçlü; ancak Google Arama payı %18.1 seviyesinde ve %87.5 mobil kitlede yalnızca 383 site içi arama gerçekleşmiş. Rakiplerimiz (memurlar.net, isinolsa) büyümenin büyük kısmını programmatik SEO hub sayfaları, Google Discover haber hızı, maaş/KPSS hesaplama araçları ve push/WhatsApp kanallarından alıyor. En yüksek getirili 3 hamle: (1) max-image-preview:large + il/kurum hub sayfaları, (2) 2027 Memur Maaş Hesaplama aracı + Atama Robotu beta açılışı, (3) mobil arama/hızlı filtre çipleri ve WhatsApp Kanalı. Mevcut 139 temiz sayfa ve 35 özgün haber bu sıçrama için sağlam bir temel oluşturuyor.
 
 ## 2. Canlı Performans Göstergeleri (Son 30 Gün)
 | Metrik | Değer |
 |---|---:|
-| Tüm Zamanlar Olay | 58,570 |
-| 30 Günlük Toplam Olay | 33,717 |
-| Sayfa Görüntüleme (PAGEVIEW) | 17,199 |
-| İlan İnceleme (JOB_VIEW) | 9,953 |
-| Başvuru Tıklaması (APPLY_CLICK) | 5,166 (**%51.9**) |
-| Site İçi Arama (SEARCH) | 266 (%1.5) |
-| Google / Instagram / Doğrudan | %17.8 / %28.5 / %50.8 |
-| Mobil / In-App Oranı | %87.2 |
-| Açık İlan / Haber / Statik Sayfa | 194 / 28 / 121 |
+| Tüm Zamanlar Olay | 60,658 |
+| 30 Günlük Toplam Olay | 35,467 |
+| Sayfa Görüntüleme (PAGEVIEW) | 18,396 |
+| İlan İnceleme (JOB_VIEW) | 10,145 |
+| Başvuru Tıklaması (APPLY_CLICK) | 5,229 (**%51.5**) |
+| Site İçi Arama (SEARCH) | 383 (%2.1) |
+| Google / Instagram / Doğrudan | %18.1 / %29.5 / %49.5 |
+| Mobil / In-App Oranı | %87.5 |
+| Açık İlan / Haber / Statik Sayfa | 203 / 35 / 139 |
 
 ## 3. Rakip Kıyaslama Matrisi (memurlar.net, isinolsa.com, kamupersoneli.net)
 | Alan | Bizim Durumumuz | Rakipler | Öncelikli Hamle |
 |---|---|---|---|
-| **Organik Google Arama & Programmatik SEO** | Google payı %17.8 • 121 statik sayfa • İl/kurum/kadro hub sayfaları eksik | memurlar.net & isinolsa.com trafiğinin ~%65–75'ini Google'dan alır (binlerce il, kurum, unvan ve KPSS puanı hub sayfası). | 81 il, en çok aranan 30 kurum ve unvan bazlı statik SSG hub sayfaları (/ilanlar/ankara/, /kurum/saglik-bakanligi/ vb.) üret. |
-| **Google Discover & Haber Hızı** | 28 özgün haber (ort. 395 kelime) • max-image-preview:large ve Discover başlık testi optimize edilebilir | Rakipler günde 15–30 son dakika maaş, atama ve yönetmelik haberiyle Google Discover'dan ani trafik sıçramaları yakalar. | Tüm haber/ilan sayfalarına robots max-image-preview:large ekle, TRT/AA hızını günde 5–6 taze haberle besle ve 1200x675 yüksek kontrast kapak kullan. |
+| **Organik Google Arama & Programmatik SEO** | Google payı %18.1 • 139 statik sayfa • İl/kurum/kadro hub sayfaları eksik | memurlar.net & isinolsa.com trafiğinin ~%65–75'ini Google'dan alır (binlerce il, kurum, unvan ve KPSS puanı hub sayfası). | 81 il, en çok aranan 30 kurum ve unvan bazlı statik SSG hub sayfaları (/ilanlar/ankara/, /kurum/saglik-bakanligi/ vb.) üret. |
+| **Google Discover & Haber Hızı** | 35 özgün haber (ort. 388 kelime) • max-image-preview:large ve Discover başlık testi optimize edilebilir | Rakipler günde 15–30 son dakika maaş, atama ve yönetmelik haberiyle Google Discover'dan ani trafik sıçramaları yakalar. | Tüm haber/ilan sayfalarına robots max-image-preview:large ekle, TRT/AA hızını günde 5–6 taze haberle besle ve 1200x675 yüksek kontrast kapak kullan. |
 | **Etkileşimli Araçlar & Sitede Kalış Süresi** | 1 aktif araç (KPSS Hesaplama) • Atama Robotu: Pasif / Geliştirmede | Rakiplerde Memur Maaş Hesaplama, Emekli İkramiyesi, 4/B→Kadro Süre, KPSS Tercih ve Taban Puan Robotu gibi 5+ araç bulunur. | 2027 Memur Maaş Hesaplama ve Emekli İkramiyesi araçlarını yayına al; Atama Robotunu kademeli beta olarak aç. |
-| **Mobil UX & Arama / Dönüşüm Hunisi** | Mobil/In-App oranı %87.2 • Başvuru dönüşümü %51.9 • Arama kullanımı yalnızca 266 olay (%1.5) | Rakiplerde ilk ekranda hızlı il/KPSS/mezuniyet filtreleri, sabit mobil alt menü ve anında arama önerileri yer alır. | Mobilde üstten görünür hızlı arama + 'Lise/Ön Lisans/Lisans' tek tık çipleri ve yapışkan Telegram CTA çubuğu ekle. |
+| **Mobil UX & Arama / Dönüşüm Hunisi** | Mobil/In-App oranı %87.5 • Başvuru dönüşümü %51.5 • Arama kullanımı yalnızca 383 olay (%2.1) | Rakiplerde ilk ekranda hızlı il/KPSS/mezuniyet filtreleri, sabit mobil alt menü ve anında arama önerileri yer alır. | Mobilde üstten görünür hızlı arama + 'Lise/Ön Lisans/Lisans' tek tık çipleri ve yapışkan Telegram CTA çubuğu ekle. |
 | **Çok Kanallı Dağıtım & Geri Dönüş (Retention)** | IG/Reels/FB/Threads/TG aktif (54 yayın) • Telegram payı %0.0 • WhatsApp Kanalı & Web Push yok | Rakipler Telegram + WhatsApp Kanalı + Mobil/Web Push bildirimleriyle aynı kullanıcıyı haftada 3–5 kez geri getirir. | WhatsApp Kanalı aç, her IG/TG paylaşımına UTM parametresi ekle ve ücretsiz Web Push (OneSignal/FCM) başlat. |
-| **AdSense Onayı, E-E-A-T & Operasyon Sürekliliği** | 121 temiz sayfa • 4/8 ilan kaynağı CI'da OK • 2 TG bağlı üye | Kurumsal yayın kurulu/editör biyografileri, yazar sayfaları ve yüksek RPM araç sayfalarıyla güçlü E-E-A-T ve yüksek gelir elde ederler. | Editör/Yayın Kurulu kutusu + yazar şeması ekle, Supabase Edge Functions webhook'unu 7/24 buluta taşı. |
+| **AdSense Onayı, E-E-A-T & Operasyon Sürekliliği** | 139 temiz sayfa • 5/8 ilan kaynağı CI'da OK • 2 TG bağlı üye | Kurumsal yayın kurulu/editör biyografileri, yazar sayfaları ve yüksek RPM araç sayfalarıyla güçlü E-E-A-T ve yüksek gelir elde ederler. | Editör/Yayın Kurulu kutusu + yazar şeması ekle, Supabase Edge Functions webhook'unu 7/24 buluta taşı. |
 
 ## 4. Önceliklendirilmiş Büyüme Önerileri (P0 / P1 / P2)
 ### REC-01 [P0 — Bu Hafta] — Google Discover için `max-image-preview:large` + Haber Hızı
 - **Kategori:** SEO & Discover
-- **Kanıt:** Son 30 günde Google Arama payı yalnızca %17.8 (Instagram %28.5).
+- **Kanıt:** Son 30 günde Google Arama payı yalnızca %18.1 (Instagram %29.5).
 - **Rakip Kıyaslaması:** memurlar.net ve isinolsa.com yüksek hacmini Google Discover + News üzerinden toplar.
 - **Uygulama Adımları:**
   - ssg_builder.py şablonuna `<meta name="robots" content="index, follow, max-image-preview:large">` ekle.
@@ -41,7 +41,7 @@ Son 30 günde 33,717 etkileşim (17,199 görüntüleme, 5,166 başvuru tıklamas
 
 ### REC-02 [P0 — Bu Hafta] — Arama Çubuğu & Mobil Tek-Tık Filtre Çiplerini Öne Çıkar
 - **Kategori:** Mobil UX & Dönüşüm
-- **Kanıt:** Ziyaretçilerin %87.2'i mobilden geliyor; 17,199 sayfa görüntülemeye karşı sadece 266 arama yapılmış.
+- **Kanıt:** Ziyaretçilerin %87.5'i mobilden geliyor; 18,396 sayfa görüntülemeye karşı sadece 383 arama yapılmış.
 - **Rakip Kıyaslaması:** Rakipler ilk ekranda 'KPSS Şartsız', 'Lise', 'Belediye', 'Sağlık' hızlı filtreleriyle hemen etkileşim alır.
 - **Uygulama Adımları:**
   - Ana sayfada fold üstüne (ekranın ilk 500px'ine) belirgin arama + mezuniyet/KPSS çipleri yerleştir.
@@ -52,7 +52,7 @@ Son 30 günde 33,717 etkileşim (17,199 görüntüleme, 5,166 başvuru tıklamas
 
 ### REC-03 [P0 — Bu Hafta] — Engelli Kaynakları ve 7/24 Bot Webhook'unu Kalıcılaştır
 - **Kategori:** Güvenilirlik & Veri
-- **Kanıt:** CI'da boş/engelli ilan kaynakları: SBB Kamu İlan, Resmi Gazete, Yerel Yönetimler & ÇSB, ÖSYM Merkezi Atama. Supabase Edge Functions (telegram-career-webhook vb.) HTTP 404.
+- **Kanıt:** CI'da boş/engelli ilan kaynakları: SBB Kamu İlan, Yerel Yönetimler & ÇSB, ÖSYM Merkezi Atama. Supabase Edge Functions (telegram-career-webhook vb.) HTTP 404.
 - **Rakip Kıyaslaması:** Büyük rakiplerin tüm ilan kaynakları ve bildirim botları 7/24 bulutta kesintisiz çalışır.
 - **Uygulama Adımları:**
   - SBB Kamu İlan ve ÇSB için Türkiye IP'li hafif bir cron/relay (veya haftalık otomatik senkronizasyon) kur.
@@ -62,7 +62,7 @@ Son 30 günde 33,717 etkileşim (17,199 görüntüleme, 5,166 başvuru tıklamas
 
 ### REC-04 [P1 — 15-30 Gün] — İl, Kurum ve Kadro Bazlı Statik SSG Hub Sayfaları
 - **Kategori:** Programmatik SEO
-- **Kanıt:** Mevcut sitemap 121 sayfa ile sınırlı; 'Ankara memur alımı', 'zabıta alımı' gibi yüksek hacimli aramalar için özel iniş sayfası yok.
+- **Kanıt:** Mevcut sitemap 139 sayfa ile sınırlı; 'Ankara memur alımı', 'zabıta alımı' gibi yüksek hacimli aramalar için özel iniş sayfası yok.
 - **Rakip Kıyaslaması:** isinolsa.com ve kamupersoneli.net her il/kurum/kadro için indekslenebilir SEO sayfası barındırır.
 - **Uygulama Adımları:**
   - SSG build sırasında en az 3 aktif ilanı olan iller için `/ilanlar/<sehir>/` sayfaları üret (thin content önleme kuralı).
@@ -84,7 +84,7 @@ Son 30 günde 33,717 etkileşim (17,199 görüntüleme, 5,166 başvuru tıklamas
 
 ### REC-06 [P1 — 15-30 Gün] — WhatsApp Kanalı + Ücretsiz Web Push Bildirimleri
 - **Kategori:** Büyüme & Retention
-- **Kanıt:** Instagram'dan 28.5% trafik akıyor ama Telegram/direct dışı kalıcı bildirim kanalı zayıf (Telegram payı %0.0).
+- **Kanıt:** Instagram'dan 29.5% trafik akıyor ama Telegram/direct dışı kalıcı bildirim kanalı zayıf (Telegram payı %0.0).
 - **Rakip Kıyaslaması:** Rakipler WhatsApp Kanalı ve anlık tarayıcı push bildirimleriyle her kritik ilanda 10 binlerce kişiye saniyede ulaşır.
 - **Uygulama Adımları:**
   - Resmi WhatsApp Kanalı oluştur, site header'ına ve Telegram/IG biyografisine ekle.
@@ -106,7 +106,7 @@ Son 30 günde 33,717 etkileşim (17,199 görüntüleme, 5,166 başvuru tıklamas
 
 ### REC-08 [P2 — 30-90 Gün] — Yayın Kurulu Biyografileri, Kurumsal Güven & Reklam Yerleşim Testi
 - **Kategori:** AdSense & E-E-A-T
-- **Kanıt:** AdSense teknik kapıları %100 geçildi (121 sayfa, ort. 395 kelime haber); onay sonrası RPM artışı için kullanıcı güven sinyali kritik.
+- **Kanıt:** AdSense teknik kapıları %100 geçildi (139 sayfa, ort. 388 kelime haber); onay sonrası RPM artışı için kullanıcı güven sinyali kritik.
 - **Rakip Kıyaslaması:** Oturmuş haber portalları yazar künyesi, editoryal politika, düzeltme kaydı ve mobil-dostu reklam yerleşimi kullanır.
 - **Uygulama Adımları:**
   - Hakkımızda ve haber altlarına şeffaf Editoryal İlkeler + Kaynak Doğrulama Süreci kutusu ve yazar şeması ekle.
@@ -121,7 +121,7 @@ Son 30 günde 33,717 etkileşim (17,199 görüntüleme, 5,166 başvuru tıklamas
 
 **Bizim en büyük büyüme fırsatımız şu an nerede? (Canlı Veri)**
 
-Canlı verilerde Instagram %28.5 ile harika çalışıyor ancak Google Arama payımız %17.8 seviyesinde ve %87.2 mobil trafiğe rağmen son 30 günde yalnızca 266 site içi arama yapılmış. Google Discover optimizasyonu, şehir/kurum hub sayfaları ve 2027 Memur Maaş Hesaplama aracı ile trafiği 2–4x büyütmek en hızlı yoldur.
+Canlı verilerde Instagram %29.5 ile harika çalışıyor ancak Google Arama payımız %18.1 seviyesinde ve %87.5 mobil trafiğe rağmen son 30 günde yalnızca 383 site içi arama yapılmış. Google Discover optimizasyonu, şehir/kurum hub sayfaları ve 2027 Memur Maaş Hesaplama aracı ile trafiği 2–4x büyütmek en hızlı yoldur.
 
 **Adaylara rakiplerden daha iyi nasıl hizmet verebiliriz?**
 
@@ -129,4 +129,4 @@ Reklamsız, sade ve hızlı deneyim zaten en büyük avantajımız. Bunun üzeri
 
 **AdSense onayı ve reklam geliri için mevcut durumumuz yeterli mi?**
 
-Teknik altyapı ve içerik hijyeni hazır: 121 temiz statik sayfa, 28 özgün haber (ort. 395 ham kelime, HTML'de 550+ kelime) ve sıfır kırık link var. Onaydan sonra en yüksek reklam geliri getirecek sayfalar KPSS/Maaş/İkramiye araç sayfaları ve rehber içerikler olacaktır.
+Teknik altyapı ve içerik hijyeni hazır: 139 temiz statik sayfa, 35 özgün haber (ort. 388 ham kelime, HTML'de 550+ kelime) ve sıfır kırık link var. Onaydan sonra en yüksek reklam geliri getirecek sayfalar KPSS/Maaş/İkramiye araç sayfaları ve rehber içerikler olacaktır.

@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-28T17:20:17.522731+00:00",
-  "generated_at_tr": "28.12.2026 20:20 TSİ",
+  "generated_at": "2026-12-29T17:04:02.611519+00:00",
+  "generated_at_tr": "29.12.2026 20:04 TSİ",
   "model": "local_analytics",
   "briefing": {
     "model": "local_analytics",
@@ -15,162 +15,172 @@
   "snapshot": {
     "total_events_analyzed": 1000,
     "event_counts": {
-      "PAGEVIEW": 600,
-      "APPLY_CLICK": 88,
-      "JOB_VIEW": 246,
-      "PDF_DOWNLOAD": 35,
-      "SEARCH": 31
+      "PAGEVIEW": 717,
+      "APPLY_CLICK": 28,
+      "JOB_VIEW": 78,
+      "BIO_CLICK": 45,
+      "NOTIFY_DISMISS": 61,
+      "SEARCH": 56,
+      "NOTIFY_OPEN": 1,
+      "PDF_DOWNLOAD": 14
     },
     "last_24h_counts": {
-      "PAGEVIEW": 600,
-      "APPLY_CLICK": 88,
-      "JOB_VIEW": 246,
-      "PDF_DOWNLOAD": 35,
-      "SEARCH": 31
+      "PAGEVIEW": 717,
+      "APPLY_CLICK": 28,
+      "JOB_VIEW": 78,
+      "BIO_CLICK": 45,
+      "NOTIFY_DISMISS": 61,
+      "SEARCH": 56,
+      "NOTIFY_OPEN": 1,
+      "PDF_DOWNLOAD": 14
     },
     "top_referrers": [
       [
+        "Instagram",
+        676
+      ],
+      [
         "Doğrudan (Direct)",
-        586
+        132
       ],
       [
         "Google Arama",
-        286
+        124
       ],
       [
-        "Instagram",
-        121
+        "Site İçi",
+        62
       ],
       [
-        "Facebook",
-        7
+        "Instagram Bio / Doğrudan",
+        6
       ]
     ],
     "device_breakdown": [
       [
+        "Instagram Uygulama İçi",
+        727
+      ],
+      [
         "Mobil (Android)",
-        378
+        127
       ],
       [
         "Mobil (iOS)",
-        291
+        75
       ],
       [
         "Masaüstü",
-        174
-      ],
-      [
-        "Instagram Uygulama İçi",
-        147
+        68
       ],
       [
         "Diğer",
-        10
+        3
       ]
     ],
     "top_jobs": [
       [
         "2026–2027 Memur Alımları ve Kamu İlanları — Kamu Personel Rehberi",
-        343
+        532
       ],
       [
-        "Bilecik İl Özel İdaresinden",
-        116
+        "Kamu Personel Rehberi — Bio Link Hub",
+        83
       ],
       [
-        "TEKİRDAĞ BÜYÜKŞEHİR BELEDİYE BAŞKANLIĞI - İLK DEFA ATANMAK ÜZERE MEMUR ALIM İLANI",
-        62
+        "Kompakt Bildirim Kapatıldı",
+        61
       ],
       [
         "2027 Memur Maaş ve Zam Hesaplama Robotu | Kamu Personel Rehberi",
-        57
+        38
       ],
       [
-        "Bilecik İl Özel İdaresinden — Kamu Personel Rehberi",
-        56
+        "Web Sitemiz",
+        33
       ],
       [
-        "BALIKESİR ÜNİVERSİTESİ REKTÖRLÜĞÜ - SÖZLEŞMELİ PERSONEL ALIM İLANI",
-        30
+        "Sağlık Bakanlığı Halk Sağlığı Genel Müdürlüğünden",
+        26
       ],
       [
-        "Tekirdağ Namık Kemal Üniversitesi Rektörlüğünden",
-        24
+        "SAMSUN ÜNİVERSİTESİ REKTÖRLÜĞÜ - SÖZLEŞMELİ PERSONEL ALIM İLANI (2026-2) / Sözleşmeli Personel İlanlar",
+        13
       ],
       [
-        "İllere ve Kategorilere Göre Kamu İlanları — Kamu Personel Rehberi",
-        16
+        "SAĞLIK BAKANLIĞI - SAĞLIK BAKANLIĞI - TÜRKİYE HUDUT VE SAHİLLER SAĞLIK GENEL MÜDÜRLÜĞÜ 2026/2 ÖSYM MERKEZİ YERLEŞTİRME DUYURUSU",
+        7
       ]
     ],
     "top_categories": [
       [
         "Ana Sayfa",
-        344
+        532
       ],
       [
-        "Sözleşmeli Personel",
-        188
+        "Bio Link Hub",
+        83
       ],
       [
-        "İlan Detay",
-        98
+        "Bildirim Merkezi",
+        62
       ],
       [
-        "Belediye Başkanlıkları",
-        82
+        "Site İçi Arama",
+        55
+      ],
+      [
+        "Bio Link",
+        45
       ],
       [
         "Maaş Hesaplama Aracı",
-        57
-      ],
-      [
-        "İl & Kategori Dizini",
-        51
+        38
       ]
     ],
     "top_searches": [
       [
-        "Bilecik",
-        6
+        "Sağlık",
+        7
+      ],
+      [
+        "Sağlık bakanlığı",
+        5
       ],
       [
         "Tekirdağ",
-        3
+        5
       ],
       [
-        "teki",
+        "Ebe",
+        4
+      ],
+      [
+        "Samsun",
         2
       ],
       [
-        "Bil",
-        1
+        "Sağlık bakan",
+        2
       ],
       [
-        "tekirsğa",
-        1
+        "Kılavuz",
+        2
       ],
       [
-        "Teki",
-        1
-      ],
-      [
-        "İnşaat mühendisi",
-        1
-      ],
-      [
-        "İnşaat",
+        "Hacı Bayram veli Üniversitesi Ankara",
         1
       ]
     ],
     "jobs_meta": {
-      "total_jobs": 194,
-      "total_archive_jobs": 239,
-      "total_quota": 10395,
-      "generated_at": "2026-12-28T17:19:31.164279+00:00"
+      "total_jobs": 203,
+      "total_archive_jobs": 250,
+      "total_quota": 1479,
+      "generated_at": "2026-12-29T17:02:04.256083+00:00"
     },
     "news_meta": {
-      "total_approved_news": 28,
-      "generated_at": "2026-12-28T17:20:12.311577+00:00"
+      "total_approved_news": 35,
+      "generated_at": "2026-12-29T17:03:57.184445+00:00"
     }
   }
 }
