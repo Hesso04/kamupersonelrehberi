@@ -3,12 +3,12 @@
     "portal_name": "Kamu Personel Rehberi",
     "tagline": "Türkiye Cumhuriyeti Resmi Kamu Personel Alım İlanları Portalı",
     "domain": "kamupersonelrehberiniz.me",
-    "generated_at": "2026-12-29T17:02:04.256083+00:00",
-    "total_active_jobs": 203,
+    "generated_at": "2026-12-29T22:18:36.342089+00:00",
+    "total_active_jobs": 191,
     "total_listed_jobs": 250,
-    "total_quotas": 1479,
+    "total_quotas": 1402,
     "total_listed_quotas": 11106,
-    "active_visitors": 8216,
+    "active_visitors": 7646,
     "telegram_channel": "https://t.me/kamupersonelrehberi",
     "instagram_account": "https://instagram.com/kamupersonelrehberi",
     "categories": [
@@ -102,6 +102,11 @@
         "sort_key": 20270118
       },
       {
+        "name": "14 Ocak",
+        "count": 2,
+        "sort_key": 20270114
+      },
+      {
         "name": "13 Ocak",
         "count": 1,
         "sort_key": 20270113
@@ -168,7 +173,7 @@
       },
       {
         "name": "30 Aralık",
-        "count": 4,
+        "count": 2,
         "sort_key": 20261230
       },
       {
@@ -6862,8 +6867,8 @@
       "category_slug": "sozlesmeli",
       "category_icon": "📑",
       "date_interval": "Resmi Kılavuzda",
-      "pub_date_group": "30 Aralık",
-      "sort_key": 20261230,
+      "pub_date_group": "14 Ocak",
+      "sort_key": 20270114,
       "created_at": "2026-12-25T13:50:07.754226",
       "created_date_str": "25 Aralık 2026",
       "application_start_date": "",
@@ -6973,8 +6978,8 @@
       "category_slug": "memur",
       "category_icon": "👔",
       "date_interval": "Resmi Kılavuzda",
-      "pub_date_group": "30 Aralık",
-      "sort_key": 20261230,
+      "pub_date_group": "14 Ocak",
+      "sort_key": 20270114,
       "created_at": "2026-12-25T13:50:07.548413",
       "created_date_str": "25 Aralık 2026",
       "application_start_date": "",
@@ -14082,7 +14087,8 @@
       "inferred_cert_codes": [],
       "inferred_max_age": 28,
       "inferred_is_kpss_free": false,
-      "inferred_is_4b": false
+      "inferred_is_4b": false,
+      "detail_url": "/ilan/emniyet-genel-mudurlugu-ankara-emniyet-genel-mudurlugu-polis-akademisi/"
     },
     {
       "id": 2233,
@@ -20520,7 +20526,7 @@
       "sort_timestamp": "2026-12-19T19:49:36.369551",
       "end_date_str": "29 Aralık 2026",
       "is_cancellation": false,
-      "status": "BAŞVURUYA AÇIK",
+      "status": "SÜRESİ DOLDU",
       "date_verified": true,
       "date_source": "pdf_explicit_deadline",
       "date_confidence": "medium",
@@ -20627,7 +20633,7 @@
       "sort_timestamp": "2026-12-19T19:49:35.407333",
       "end_date_str": "29 Aralık 2026",
       "is_cancellation": false,
-      "status": "BAŞVURUYA AÇIK",
+      "status": "SÜRESİ DOLDU",
       "date_verified": true,
       "date_source": "sbb_portal_listing",
       "date_confidence": "low",
@@ -20726,7 +20732,7 @@
       "sort_timestamp": "2026-12-19T19:49:35.130609",
       "end_date_str": "29 Aralık 2026",
       "is_cancellation": false,
-      "status": "BAŞVURUYA AÇIK",
+      "status": "SÜRESİ DOLDU",
       "date_verified": true,
       "date_source": "sbb_portal_listing",
       "date_confidence": "low",
@@ -26952,7 +26958,7 @@
       "sort_timestamp": "2026-12-19T19:49:03.320648",
       "end_date_str": "29 Aralık 2026",
       "is_cancellation": false,
-      "status": "BAŞVURUYA AÇIK",
+      "status": "SÜRESİ DOLDU",
       "date_verified": true,
       "date_source": "pdf_explicit_range",
       "date_confidence": "high",
@@ -27386,8 +27392,7 @@
       "inferred_cert_codes": [],
       "inferred_max_age": null,
       "inferred_is_kpss_free": false,
-      "inferred_is_4b": true,
-      "detail_url": "/ilan/gazi-universitesi-sozlesmeli-personel-2148/"
+      "inferred_is_4b": true
     },
     {
       "id": 2147,
@@ -27829,7 +27834,7 @@
       "sort_timestamp": "2026-12-19T19:49:01.365985",
       "end_date_str": "29 Aralık 2026",
       "is_cancellation": false,
-      "status": "BAŞVURUYA AÇIK",
+      "status": "SÜRESİ DOLDU",
       "date_verified": true,
       "date_source": "pdf_explicit_range",
       "date_confidence": "high",
@@ -28008,8 +28013,7 @@
       "inferred_cert_codes": [],
       "inferred_max_age": null,
       "inferred_is_kpss_free": false,
-      "inferred_is_4b": true,
-      "detail_url": "/ilan/mardin-artuklu-universitesi-sozlesmeli-personel-2145/"
+      "inferred_is_4b": true
     },
     {
       "id": 2144,
@@ -33318,7 +33322,7 @@
       "sort_timestamp": "2026-12-16T02:21:22.775397",
       "end_date_str": "29 Aralık 2026",
       "is_cancellation": false,
-      "status": "BAŞVURUYA AÇIK",
+      "status": "SÜRESİ DOLDU",
       "date_verified": true,
       "date_source": "llm_grounded",
       "date_confidence": "medium",
@@ -33476,7 +33480,7 @@
       "sort_timestamp": "2026-12-16T02:21:22.562034",
       "end_date_str": "29 Aralık 2026",
       "is_cancellation": false,
-      "status": "BAŞVURUYA AÇIK",
+      "status": "SÜRESİ DOLDU",
       "date_verified": true,
       "date_source": "pdf_explicit_range",
       "date_confidence": "high",
@@ -33575,7 +33579,7 @@
       "sort_timestamp": "2026-12-16T02:21:22.348966",
       "end_date_str": "29 Aralık 2026",
       "is_cancellation": false,
-      "status": "BAŞVURUYA AÇIK",
+      "status": "SÜRESİ DOLDU",
       "date_verified": true,
       "date_source": "llm_grounded",
       "date_confidence": "medium",
@@ -33774,7 +33778,7 @@
       "sort_timestamp": "2026-12-16T02:21:21.497726",
       "end_date_str": "29 Aralık 2026",
       "is_cancellation": false,
-      "status": "BAŞVURUYA AÇIK",
+      "status": "SÜRESİ DOLDU",
       "date_verified": true,
       "date_source": "verified_api_summary",
       "date_confidence": "high",
@@ -33958,7 +33962,7 @@
       "sort_timestamp": "2026-12-16T02:21:21.284795",
       "end_date_str": "29 Aralık 2026",
       "is_cancellation": false,
-      "status": "BAŞVURUYA AÇIK",
+      "status": "SÜRESİ DOLDU",
       "date_verified": true,
       "date_source": "pdf_explicit_range",
       "date_confidence": "high",
@@ -35115,7 +35119,7 @@
       "sort_timestamp": "2026-12-15T01:45:36.106028",
       "end_date_str": "29 Aralık 2026",
       "is_cancellation": false,
-      "status": "BAŞVURUYA AÇIK",
+      "status": "SÜRESİ DOLDU",
       "date_verified": true,
       "date_source": "pdf_explicit_deadline",
       "date_confidence": "medium",
@@ -35349,7 +35353,7 @@
       "sort_timestamp": "2026-12-15T01:45:35.817870",
       "end_date_str": "29 Aralık 2026",
       "is_cancellation": false,
-      "status": "BAŞVURUYA AÇIK",
+      "status": "SÜRESİ DOLDU",
       "date_verified": true,
       "date_source": "pdf_explicit_range",
       "date_confidence": "high",
@@ -37318,7 +37322,8 @@
       "inferred_cert_codes": [],
       "inferred_max_age": 35,
       "inferred_is_kpss_free": false,
-      "inferred_is_4b": false
+      "inferred_is_4b": false,
+      "detail_url": "/ilan/t-c-devlet-demiryollari-isletmesi-genel-mudurlugu-mufettis-yardimciligi-giris/"
     },
     {
       "id": 1923,

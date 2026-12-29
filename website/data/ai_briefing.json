@@ -1,147 +1,152 @@
 {
-  "generated_at": "2026-12-29T17:04:02.611519+00:00",
-  "generated_at_tr": "29.12.2026 20:04 TSİ",
-  "model": "local_analytics",
+  "generated_at": "2026-12-29T22:21:06.510450+00:00",
+  "generated_at_tr": "30.12.2026 01:21 TSİ",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b",
   "briefing": {
-    "model": "local_analytics",
-    "executive_summary": "Toplam 1000 canlı ziyaretçi hareketi analiz edildi.",
-    "traffic_insight": "Trafik kaynakları ve cihaz kırılımı panel grafiklerinde canlı olarak görüntülenmektedir.",
-    "content_insight": "En çok incelenen ilanlar ve arama trendleri anlık güncellenmektedir.",
+    "executive_summary": "Son 24 saatte 725 sayfa görüntülemesi ve 80 ilan detay görüntülemesi ile trafik yoğun, ancak 26 başvuru tıklaması (JOB_VIEW'den APPLY_CLICK'e %32.5 dönüşüm) ve 58 arama ile niyet odaklı etkileşimler nispeten düşük. Instagram kaynaklı trafiğin %66'sını (478/725) oluşturması, marka güvenilirliğinin sosyal medyaya bağımlı olduğunu gösteriyor. Bildirim kapatma oranının (64) yüksekliği, push stratejisinin hedefleme veya zamanlama sorunu yaşadığının işaretidir.",
+    "traffic_insight": "Trafiğin %66'sı Instagram (Uygulama içi 529 + Bio 4), %34'te Google Arama (201) ve Doğrudan (246) geliyor; organik arama payı sadece %28. Cihaz dağılımında Instagram Uygulama İçi (%73) ve Mobil Android (%37) baskın; masaüstü payı sadece %13. Bu da içeriğin ve CTA'ların mobil-first ve Instagram uyumlu olmasını zorunlu kılıyor.",
+    "content_insight": "En çok görüntülenen sayfa '2026–2027 Memur Alımları' ana sayfası (418 PV) ve Maaş Hesaplama Aracı (57 PV + 57 arama) yüksek ilgi çekiyor. Aramalarda 'Sağlık', 'Sağlık Bakanlığı', 'Tekirdağ', 'Ebe' terimleri öne çıkıyor; bu kategori/il bazlı sayfaların SEO ve iç bağlantı yapısının güçlendirilmesi gerekiyor. 191 aktif ilan ve 1402 kontenjan varken JOB_VIEW 80'de kalıyor; ilan keşfinde daralma var.",
     "action_items": [
-      "Telegram ve Instagram kanallarından en çok tıklanan ilan kategorilerine yönlendirme artırılabilir.",
-      "Google Search Console'da indekslenen sayfa sayısını haftalık takip edin."
-    ]
+      "Instagram bio/link sayfasından 'Maaş Hesaplayıcı' ve 'Sağlık/İl bazlı ilanlar' sayfalarına doğrudan CTA butonu ekleyerek mobil dönüşümü artır.",
+      "Bildirim stratejisini revize et: segmentasyon (il/kategori tercihi) ve optimal saat (09:00-11:00 / 19:00-21:00) ile KAPATMA/ACMA oranını tersine çevir.",
+      "Arama trendlerine (Sağlık, Tekirdağ, Ebe) göre 'Kategori/İl Landing Page'leri oluşturup Google Search Console'da indeksleme isteği at; organik trafik payını %40'ın üzerine çıkarmayı hedefle."
+    ],
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
   },
   "snapshot": {
     "total_events_analyzed": 1000,
     "event_counts": {
-      "PAGEVIEW": 717,
-      "APPLY_CLICK": 28,
-      "JOB_VIEW": 78,
-      "BIO_CLICK": 45,
-      "NOTIFY_DISMISS": 61,
-      "SEARCH": 56,
-      "NOTIFY_OPEN": 1,
-      "PDF_DOWNLOAD": 14
+      "PAGEVIEW": 725,
+      "NOTIFY_DISMISS": 64,
+      "JOB_VIEW": 80,
+      "APPLY_CLICK": 26,
+      "SEARCH": 58,
+      "NOTIFY_OPEN": 5,
+      "PDF_DOWNLOAD": 10,
+      "BIO_CLICK": 32
     },
     "last_24h_counts": {
-      "PAGEVIEW": 717,
-      "APPLY_CLICK": 28,
-      "JOB_VIEW": 78,
-      "BIO_CLICK": 45,
-      "NOTIFY_DISMISS": 61,
-      "SEARCH": 56,
-      "NOTIFY_OPEN": 1,
-      "PDF_DOWNLOAD": 14
+      "PAGEVIEW": 725,
+      "NOTIFY_DISMISS": 64,
+      "JOB_VIEW": 80,
+      "APPLY_CLICK": 26,
+      "SEARCH": 58,
+      "NOTIFY_OPEN": 5,
+      "PDF_DOWNLOAD": 10,
+      "BIO_CLICK": 32
     },
     "top_referrers": [
       [
         "Instagram",
-        676
+        478
       ],
       [
         "Doğrudan (Direct)",
-        132
+        246
       ],
       [
         "Google Arama",
-        124
+        201
       ],
       [
         "Site İçi",
-        62
+        69
       ],
       [
         "Instagram Bio / Doğrudan",
-        6
+        4
+      ],
+      [
+        "Diğer Arama Motoru",
+        1
       ]
     ],
     "device_breakdown": [
       [
         "Instagram Uygulama İçi",
-        727
+        529
       ],
       [
         "Mobil (Android)",
-        127
+        271
       ],
       [
         "Mobil (iOS)",
-        75
+        99
       ],
       [
         "Masaüstü",
-        68
+        94
       ],
       [
         "Diğer",
-        3
+        7
       ]
     ],
     "top_jobs": [
       [
         "2026–2027 Memur Alımları ve Kamu İlanları — Kamu Personel Rehberi",
-        532
-      ],
-      [
-        "Kamu Personel Rehberi — Bio Link Hub",
-        83
+        418
       ],
       [
         "Kompakt Bildirim Kapatıldı",
-        61
+        64
       ],
       [
         "2027 Memur Maaş ve Zam Hesaplama Robotu | Kamu Personel Rehberi",
-        38
+        57
+      ],
+      [
+        "Kamu Personel Rehberi — Bio Link Hub",
+        55
       ],
       [
         "Web Sitemiz",
-        33
+        24
       ],
       [
         "Sağlık Bakanlığı Halk Sağlığı Genel Müdürlüğünden",
-        26
+        14
       ],
       [
         "SAMSUN ÜNİVERSİTESİ REKTÖRLÜĞÜ - SÖZLEŞMELİ PERSONEL ALIM İLANI (2026-2) / Sözleşmeli Personel İlanlar",
         13
       ],
       [
-        "SAĞLIK BAKANLIĞI - SAĞLIK BAKANLIĞI - TÜRKİYE HUDUT VE SAHİLLER SAĞLIK GENEL MÜDÜRLÜĞÜ 2026/2 ÖSYM MERKEZİ YERLEŞTİRME DUYURUSU",
-        7
+        "İllere ve Kategorilere Göre Kamu İlanları — Kamu Personel Rehberi",
+        11
       ]
     ],
     "top_categories": [
       [
         "Ana Sayfa",
-        532
-      ],
-      [
-        "Bio Link Hub",
-        83
+        418
       ],
       [
         "Bildirim Merkezi",
+        69
+      ],
+      [
+        "Kamu Haberleri",
+        63
+      ],
+      [
+        "İl & Kategori Dizini",
         62
       ],
       [
-        "Site İçi Arama",
-        55
-      ],
-      [
-        "Bio Link",
-        45
-      ],
-      [
         "Maaş Hesaplama Aracı",
-        38
+        57
+      ],
+      [
+        "Site İçi Arama",
+        57
       ]
     ],
     "top_searches": [
       [
         "Sağlık",
-        7
+        6
       ],
       [
         "Sağlık bakanlığı",
@@ -156,7 +161,7 @@
         4
       ],
       [
-        "Samsun",
+        "Bilecil il",
         2
       ],
       [
@@ -164,23 +169,23 @@
         2
       ],
       [
-        "Kılavuz",
-        2
+        "Bilecil il özel idaresi",
+        1
       ],
       [
-        "Hacı Bayram veli Üniversitesi Ankara",
+        "Bilecil ilözel idaresi",
         1
       ]
     ],
     "jobs_meta": {
-      "total_jobs": 203,
+      "total_jobs": 191,
       "total_archive_jobs": 250,
-      "total_quota": 1479,
-      "generated_at": "2026-12-29T17:02:04.256083+00:00"
+      "total_quota": 1402,
+      "generated_at": "2026-12-29T22:18:36.342089+00:00"
     },
     "news_meta": {
-      "total_approved_news": 35,
-      "generated_at": "2026-12-29T17:03:57.184445+00:00"
+      "total_approved_news": 40,
+      "generated_at": "2026-12-29T22:20:56.333379+00:00"
     }
   }
 }

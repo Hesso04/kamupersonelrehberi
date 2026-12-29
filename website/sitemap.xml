@@ -265,12 +265,6 @@
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://kamupersonelrehberiniz.me/ilan/gazi-universitesi-sozlesmeli-personel-2148/</loc>
-    <lastmod>2026-12-14</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
     <loc>https://kamupersonelrehberiniz.me/ilan/t-c-icisleri-bakanligi-icisleri-bakanligindan-dernekler-denetci-yardimcisi/</loc>
     <lastmod>2027-03-29</lastmod>
     <changefreq>daily</changefreq>
@@ -379,12 +373,6 @@
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://kamupersonelrehberiniz.me/ilan/mardin-artuklu-universitesi-sozlesmeli-personel-2145/</loc>
-    <lastmod>2026-12-15</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
     <loc>https://kamupersonelrehberiniz.me/ilan/pazar-belediye-baskanligi-pazar-belediye-baskanligi-memur-alim-ilani-2360/</loc>
     <lastmod>2027-02-15</lastmod>
     <changefreq>daily</changefreq>
@@ -445,7 +433,49 @@
     <priority>0.75</priority>
   </url>
   <url>
+    <loc>https://kamupersonelrehberiniz.me/ilan/emniyet-genel-mudurlugu-ankara-emniyet-genel-mudurlugu-polis-akademisi/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://kamupersonelrehberiniz.me/ilan/t-c-devlet-demiryollari-isletmesi-genel-mudurlugu-mufettis-yardimciligi-giris/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
     <loc>https://kamupersonelrehberiniz.me/haber/kpss-2026-3-saglik-bakanliginin-sozlesmeli-pozisyonlarina-yerlestirme/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kamupersonelrehberiniz.me/haber/hasta-haklari-yonetmeligi-nde-yapilan-degisiklik-resmi-gazete-de/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kamupersonelrehberiniz.me/haber/saglik-bakanligi-29-bin-61-sozlesmeli-personel-alim-ilani-resmi-gazete/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kamupersonelrehberiniz.me/haber/saglik-bakanligi-29-bin-51-sozlesmeli-personel-aliminda-tercih-sureci/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kamupersonelrehberiniz.me/haber/kultur-ve-turizm-bakanligi-20-uzman-yardimcisi-alacak/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kamupersonelrehberiniz.me/haber/dhmi-ve-icisleri-bakanligi-150-personel-alim-ilani-acti/</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -457,7 +487,61 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://kamupersonelrehberiniz.me/haber/saglik-bakanligi-9-582-on-lisans-personel-aliminda-brans-dagilimi-belli/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kamupersonelrehberiniz.me/haber/hazine-ve-milli-saraylar-84-uzman-yardimcisi-alacak/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kamupersonelrehberiniz.me/haber/danistay-emekli-ogretim-uyesi-sozlesme-uzatma-takdir-yetkisi-verdi/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kamupersonelrehberiniz.me/haber/9-kurum-441-kadro-icin-personel-alim-ilani-acti/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kamupersonelrehberiniz.me/haber/sayistay-kasko-degerinin-yuzde-ikisini-asan-kiralamada-kamu-zararini/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kamupersonelrehberiniz.me/haber/osym-kpss-2026-3-tercih-robotu-yayinda-29-bin-kadro-tek-ekranda/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kamupersonelrehberiniz.me/haber/sayistay-ihale-ihlallerinde-tazminat-karari-verdi/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kamupersonelrehberiniz.me/haber/egm-pilot-ve-16-surekli-isci-mulakat-yer-ve-tarihleri-belli-oldu/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://kamupersonelrehberiniz.me/haber/saglik-bakanligi-lisans-aliminda-16-bin-857-pozisyon-iste-kadrolar/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kamupersonelrehberiniz.me/haber/saglik-bakanligi-kpss-2026-3-yerlestirmesinde-tercih-ucreti-ve/</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -493,24 +577,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://kamupersonelrehberiniz.me/haber/milli-emlak-genel-tebligi-sira-no-429-resmi-gazete-de-yayimlandi/</loc>
-    <lastmod>2026-12-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://kamupersonelrehberiniz.me/haber/2027-yili-arabuluculuk-asgari-ucret-tarifesi-resmi-gazete-de-yayimlandi/</loc>
-    <lastmod>2026-12-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://kamupersonelrehberiniz.me/haber/saglik-hizmetlerinin-denetimine-iliskin-usul-ve-esaslar-hakkinda/</loc>
-    <lastmod>2026-12-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://kamupersonelrehberiniz.me/haber/merkez-ve-tasra-teskilati-hizmet-birimlerinde-istihdam-edilmek-uzere-29/</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
@@ -524,6 +590,12 @@
   </url>
   <url>
     <loc>https://kamupersonelrehberiniz.me/haber/kahramanmaras-ta-7-bin-655-konutun-kurasi-cekildi/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kamupersonelrehberiniz.me/haber/kpss-2026-2-ile-kamu-kurumlarina-yerlestirme-sonuclari-aciklandi/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -577,6 +649,18 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://kamupersonelrehberiniz.me/haber/toki-bu-yil-199-bin-623-konutu-teslim-etti/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kamupersonelrehberiniz.me/haber/hukuk-muhakemelerinde-gider-avansi-ve-tanik-ucretleri-resmi-gazete-de/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://kamupersonelrehberiniz.me/haber/icme-suyu-aritma-tesislerini-isletecek-personele-sertifika-verilecek/</loc>
     <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
@@ -597,90 +681,6 @@
   <url>
     <loc>https://kamupersonelrehberiniz.me/haber/toki-bu-yil-200-bine-yakin-konutu-sahiplerine-teslim-etti/</loc>
     <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://kamupersonelrehberiniz.me/haber/asgari-ucret-tespit-komisyonu-karari-resmi-gazete-de/</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://kamupersonelrehberiniz.me/haber/2026-icra-sinavi-sinav-sonuclari-aciklandi/</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://kamupersonelrehberiniz.me/haber/2026-icra-sinavi-cevap-kagitlari-ve-aday-cevaplari-erisime-acildi/</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://kamupersonelrehberiniz.me/haber/milli-egitim-akademisi-egitim-personeli-sozlu-sinavi-na-katilacak/</loc>
-    <lastmod>2026-12-24</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://kamupersonelrehberiniz.me/haber/2026-sayistay-yazili-icin-sinav-gunu-acik-tutulacak-il-ilce-nufus/</loc>
-    <lastmod>2026-12-24</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://kamupersonelrehberiniz.me/haber/2026-dus-2-donem-yerlestirme-sonuclari-aciklandi/</loc>
-    <lastmod>2026-12-24</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://kamupersonelrehberiniz.me/haber/2026-eus-yerlestirme-sonuclari-aciklandi/</loc>
-    <lastmod>2026-12-24</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://kamupersonelrehberiniz.me/haber/saglik-bakanligi-na-38-bin-personel-alinacak/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://kamupersonelrehberiniz.me/haber/3-kurum-44-personel-alacak-kpss-ile-buro-destek-ve-uzman-alimi/</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://kamupersonelrehberiniz.me/haber/din-isleri-yuksek-kuruluna-7-uzman-yardimcisi-alinacak/</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://kamupersonelrehberiniz.me/haber/ogretmenlik-meslegi-kariyer-basamaklari-kilavuzu-yayimlandi/</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://kamupersonelrehberiniz.me/haber/2027-yili-ogretmenlik-meslegi-kariyer-basamaklarinda-ilerlemeye-iliskin/</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://kamupersonelrehberiniz.me/haber/mufettis-yardimciligi-giris-sinavina-katilmaya-hak-kazanan-adaylara/</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://kamupersonelrehberiniz.me/haber/young-up-projesi-sozlesmeli-personel-secme-sinavi-ilani-sigorta/</loc>
-    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -812,12 +812,6 @@
   </url>
   <url>
     <loc>https://kamupersonelrehberiniz.me/ilanlar/konya/</loc>
-    <lastmod>2026-12-29</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://kamupersonelrehberiniz.me/ilanlar/nevsehir/</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T16:36:29.049056Z",
+  "generated_at": "2026-12-29T22:15:46.772326Z",
   "total_sources": 8,
   "sources": [
     {
@@ -29,17 +29,17 @@
     {
       "source_name": "Kariyer Kapısı (CBİKO)",
       "status": "ok",
-      "found": 38,
+      "found": 34,
       "added": 0,
-      "duplicates": 37,
+      "duplicates": 33,
       "error": ""
     },
     {
       "source_name": "İŞKUR Kamu",
       "status": "ok",
-      "found": 15,
+      "found": 14,
       "added": 0,
-      "duplicates": 15,
+      "duplicates": 14,
       "error": ""
     },
     {
@@ -53,18 +53,18 @@
     {
       "source_name": "Bakanlık Personel Portalları",
       "status": "ok",
-      "found": 5,
+      "found": 7,
       "added": 0,
-      "duplicates": 5,
+      "duplicates": 7,
       "error": ""
     },
     {
       "source_name": "ÖSYM Merkezi Atama",
-      "status": "empty",
-      "found": 0,
+      "status": "ok",
+      "found": 3,
       "added": 0,
-      "duplicates": 0,
-      "error": "Kaynak 0 ilan döndürdü (IP kısıtı veya boş liste)"
+      "duplicates": 3,
+      "error": ""
     }
   ]
 }

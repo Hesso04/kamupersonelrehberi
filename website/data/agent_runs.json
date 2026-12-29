@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-29T17:04:06.604851+00:00",
-  "generated_at_tr": "29.12.2026 20:04 TSİ",
+  "generated_at": "2026-12-29T22:21:13.527388+00:00",
+  "generated_at_tr": "30.12.2026 01:21 TSİ",
   "schedule": "Günde 3 kez otomatik (09:17 / 14:17 / 19:17 TSİ — GitHub Actions)",
   "agents": [
     {
@@ -9,10 +9,10 @@
       "module": "ArticleFetcherAgent",
       "role": "Resmi kurumlardan tam metin çekimi ve mükerrer kayıt eleme",
       "status": "active",
-      "last_run": "2026-12-29T17:02:39.208908+00:00",
+      "last_run": "2026-12-29T22:18:37.623702+00:00",
       "metrics": {
-        "Taranan Ham Bülten": 159,
-        "Benzersiz Kaynak": 159,
+        "Taranan Ham Bülten": 106,
+        "Benzersiz Kaynak": 106,
         "Elenen Mükerrer": 0
       }
     },
@@ -23,11 +23,11 @@
       "role": "NVIDIA Nemotron-3-Ultra-550B ile özgün Türkçe haber üretimi",
       "status": "active",
       "model": "nvidia/nemotron-3-ultra-550b-a55b",
-      "last_run": "2026-12-29T17:03:57.184445+00:00",
+      "last_run": "2026-12-29T22:20:56.333379+00:00",
       "metrics": {
-        "Üretilen Makale": 35,
-        "Ort. Kelime": 388,
-        "Min / Max Kelime": "281 / 640"
+        "Üretilen Makale": 40,
+        "Ort. Kelime": 406,
+        "Min / Max Kelime": "281 / 652"
       }
     },
     {
@@ -36,11 +36,11 @@
       "module": "VisualCuratorAgent",
       "role": "Stok kütüphanesi + blur/karartma ile 1200x675 WebP dergi kapağı üretimi",
       "status": "active",
-      "last_run": "2026-12-29T17:03:57.184445+00:00",
+      "last_run": "2026-12-29T22:20:56.333379+00:00",
       "metrics": {
-        "WebP Kapak": 288,
+        "WebP Kapak": 328,
         "Stok Havuzu": 16,
-        "Ort. Boyut": "50.0 KB"
+        "Ort. Boyut": "50.3 KB"
       }
     },
     {
@@ -49,11 +49,11 @@
       "module": "QualityGateAgent",
       "role": "Kelime, kesik metin ([...]), encoding ve görsel yayın denetimi",
       "status": "active",
-      "last_run": "2026-12-29T17:03:57.184445+00:00",
+      "last_run": "2026-12-29T22:20:56.333379+00:00",
       "metrics": {
-        "Onaylanan": 35,
-        "Reddedilen": 5,
-        "Onay Oranı": "%87.5"
+        "Onaylanan": 40,
+        "Reddedilen": 3,
+        "Onay Oranı": "%93.0"
       }
     },
     {
@@ -62,11 +62,11 @@
       "module": "SSGBuilder + PatronAIBriefing",
       "role": "Statik HTML derleme, temiz sitemap ve NVIDIA yönetici brifingi",
       "status": "active",
-      "last_run": "2026-12-29T17:04:02.611519+00:00",
+      "last_run": "2026-12-29T22:21:06.510450+00:00",
       "metrics": {
-        "Statik Sayfa": 139,
-        "Aktif İlan": 203,
-        "Brifing": "Yerel Analitik"
+        "Statik Sayfa": 143,
+        "Aktif İlan": 191,
+        "Brifing": "Nemotron-550B"
       }
     },
     {
@@ -75,173 +75,173 @@
       "module": "GrowthStrategistAgent",
       "role": "Canlı analitik + rakip analizi (memurlar.net, isinolsa) ile SEO, Discover ve ürün büyüme önerileri üretir",
       "status": "active",
-      "last_run": "2026-12-29T17:04:06.483889+00:00",
+      "last_run": "2026-12-29T22:21:13.364232+00:00",
       "metrics": {
-        "Google Payı": "%18.1",
-        "Mobil Oranı": "%87.5",
+        "Google Payı": "%18.3",
+        "Mobil Oranı": "%87.4",
         "Öneri / Fırsat": 8,
-        "Motor": "Yerel Analitik"
+        "Motor": "Nemotron-550B"
       }
     }
   ],
   "recent_outputs": [
     {
-      "headline": "İstanbul 2 No'lu Barosu 5 bin üyeye ulaştı",
-      "institution": "TRT Haber",
-      "slug": "istanbul-2-no-lu-barosu-5-bin-uyeye-ulasti",
-      "word_count": 331,
+      "headline": "KPSS-2026/3: Sağlık Bakanlığının Sözleşmeli Pozisyonlarına Yerleştirme Yapmak İçin Tercih Kılavuzu ve",
+      "institution": "T.C. Ölçme, Seçme ve Yerleştirme Merkezi (ÖSYM)",
+      "slug": "kpss-2026-3-saglik-bakanliginin-sozlesmeli-pozisyonlarina-yerlestirme",
+      "word_count": 316,
       "generated_by": "structured_source_agent",
       "publish_date": "29 Aralık 2026"
     },
     {
-      "headline": "Kültür ve Turizm Bakanlığı 20 personel alacak",
+      "headline": "Hasta Hakları Yönetmeliği'nde yapılan değişiklik Resmi Gazete'de yayımlanarak yürürlüğe girdi",
+      "institution": "Resmi Gazete",
+      "slug": "hasta-haklari-yonetmeligi-nde-yapilan-degisiklik-resmi-gazete-de",
+      "word_count": 397,
+      "generated_by": "nvidia_nemotron_550b_agent",
+      "publish_date": "29 Aralık 2026"
+    },
+    {
+      "headline": "Sağlık Bakanlığı 29 bin 61 sözleşmeli personel alım ilanı Resmi Gazete'de yayımlandı",
+      "institution": "Sağlık Bakanlığı",
+      "slug": "saglik-bakanligi-29-bin-61-sozlesmeli-personel-alim-ilani-resmi-gazete",
+      "word_count": 387,
+      "generated_by": "nvidia_nemotron_550b_agent",
+      "publish_date": "29 Aralık 2026"
+    },
+    {
+      "headline": "Sağlık Bakanlığı 29 bin 51 sözleşmeli personel alımında tercih süreci başladı",
+      "institution": "Sağlık Bakanlığı",
+      "slug": "saglik-bakanligi-29-bin-51-sozlesmeli-personel-aliminda-tercih-sureci",
+      "word_count": 374,
+      "generated_by": "nvidia_nemotron_550b_agent",
+      "publish_date": "29 Aralık 2026"
+    },
+    {
+      "headline": "Kültür ve Turizm Bakanlığı 20 Uzman Yardımcısı Alacak",
       "institution": "Kamu Gündemi",
-      "slug": "kultur-ve-turizm-bakanligi-20-personel-alacak",
-      "word_count": 499,
-      "generated_by": "structured_source_agent",
+      "slug": "kultur-ve-turizm-bakanligi-20-uzman-yardimcisi-alacak",
+      "word_count": 366,
+      "generated_by": "nvidia_nemotron_550b_agent",
       "publish_date": "29 Aralık 2026"
     },
     {
-      "headline": "DHMİ, İçişleri ve Kültür Bakanlığı 150 personel alacak",
+      "headline": "DHMİ ve İçişleri Bakanlığı 150 Personel Alım İlanı Açtı",
       "institution": "Ulaştırma ve Altyapı Bakanlığı",
-      "slug": "dhmi-icisleri-ve-kultur-bakanligi-150-personel-alacak",
-      "word_count": 498,
-      "generated_by": "structured_source_agent",
+      "slug": "dhmi-ve-icisleri-bakanligi-150-personel-alim-ilani-acti",
+      "word_count": 507,
+      "generated_by": "nvidia_nemotron_550b_agent",
       "publish_date": "29 Aralık 2026"
     },
     {
       "headline": "Sağlık Bakanlığı lise mezunu 2.622 personel alacak: İşte kadro dağılımı",
       "institution": "Sağlık Bakanlığı",
       "slug": "saglik-bakanligi-lise-mezunu-2-622-personel-alacak-iste-kadro-dagilimi",
-      "word_count": 314,
+      "word_count": 283,
       "generated_by": "structured_source_agent",
       "publish_date": "29 Aralık 2026"
     },
     {
-      "headline": "Sağlık Bakanlığı 9.582 ön lisans personel alacak: Branş dağılımı",
+      "headline": "Sağlık Bakanlığı 9.582 ön lisans personel alımında branş dağılımı belli oldu",
       "institution": "Sağlık Bakanlığı",
-      "slug": "saglik-bakanligi-9-582-on-lisans-personel-alacak-brans-dagilimi",
-      "word_count": 314,
-      "generated_by": "structured_source_agent",
+      "slug": "saglik-bakanligi-9-582-on-lisans-personel-aliminda-brans-dagilimi-belli",
+      "word_count": 388,
+      "generated_by": "nvidia_nemotron_550b_agent",
       "publish_date": "29 Aralık 2026"
     },
     {
-      "headline": "İki kuruma 84 uzman yardımcısı alınacak: İşte başvuru şartları",
+      "headline": "Hazine ve Milli Saraylar 84 Uzman Yardımcısı Alacak",
       "institution": "Kamu Gündemi",
-      "slug": "iki-kuruma-84-uzman-yardimcisi-alinacak-iste-basvuru-sartlari",
-      "word_count": 475,
-      "generated_by": "structured_source_agent",
+      "slug": "hazine-ve-milli-saraylar-84-uzman-yardimcisi-alacak",
+      "word_count": 570,
+      "generated_by": "nvidia_nemotron_550b_agent",
       "publish_date": "29 Aralık 2026"
     },
     {
-      "headline": "Emekli öğretim üyesinin sözleşmesi uzatılmak zorunda mı?",
+      "headline": "Danıştay emekli öğretim üyesi sözleşme uzatma takdir yetkisi verdi",
       "institution": "Sosyal Güvenlik Kurumu",
-      "slug": "emekli-ogretim-uyesinin-sozlesmesi-uzatilmak-zorunda-mi",
-      "word_count": 437,
-      "generated_by": "structured_source_agent",
+      "slug": "danistay-emekli-ogretim-uyesi-sozlesme-uzatma-takdir-yetkisi-verdi",
+      "word_count": 453,
+      "generated_by": "nvidia_nemotron_550b_agent",
       "publish_date": "29 Aralık 2026"
     },
     {
-      "headline": "Kamu personel alımı: 9 kurum 441 kadro için ilana çıktı",
+      "headline": "9 Kurum 441 Kadro İçin Personel Alım İlanı Açtı",
       "institution": "Kamu Gündemi",
-      "slug": "kamu-personel-alimi-9-kurum-441-kadro-icin-ilana-cikti",
-      "word_count": 640,
-      "generated_by": "structured_source_agent",
+      "slug": "9-kurum-441-kadro-icin-personel-alim-ilani-acti",
+      "word_count": 551,
+      "generated_by": "nvidia_nemotron_550b_agent",
       "publish_date": "29 Aralık 2026"
     },
     {
-      "headline": "KPSS 2026/2 yerleştirme sonuçları açıklandı",
+      "headline": "Sayıştay kasko değerinin yüzde ikisini aşan kiralamada kamu zararını onayladı",
+      "institution": "Kamu Gündemi",
+      "slug": "sayistay-kasko-degerinin-yuzde-ikisini-asan-kiralamada-kamu-zararini",
+      "word_count": 543,
+      "generated_by": "nvidia_nemotron_550b_agent",
+      "publish_date": "29 Aralık 2026"
+    },
+    {
+      "headline": "ÖSYM KPSS-2026/3 Tercih Robotu Yayında 29 Bin Kadro Tek Ekranda",
       "institution": "ÖSYM",
-      "slug": "kpss-2026-2-yerlestirme-sonuclari-aciklandi",
-      "word_count": 305,
-      "generated_by": "structured_source_agent",
+      "slug": "osym-kpss-2026-3-tercih-robotu-yayinda-29-bin-kadro-tek-ekranda",
+      "word_count": 454,
+      "generated_by": "nvidia_nemotron_550b_agent",
       "publish_date": "29 Aralık 2026"
     },
     {
-      "headline": "Sayıştay: Kasko değerinin yüzde 2'sini aşan kira kamu zararı",
+      "headline": "Sayıştay ihale ihlallerinde tazminat kararı verdi",
       "institution": "Kamu Gündemi",
-      "slug": "sayistay-kasko-degerinin-yuzde-2-sini-asan-kira-kamu-zarari",
-      "word_count": 531,
-      "generated_by": "structured_source_agent",
+      "slug": "sayistay-ihale-ihlallerinde-tazminat-karari-verdi",
+      "word_count": 450,
+      "generated_by": "nvidia_nemotron_550b_agent",
       "publish_date": "29 Aralık 2026"
     },
     {
-      "headline": "Sağlık Bakanlığı sözleşmeli personel tercih kılavuzu yayımlandı",
-      "institution": "Sağlık Bakanlığı",
-      "slug": "saglik-bakanligi-sozlesmeli-personel-tercih-kilavuzu-yayimlandi",
-      "word_count": 376,
-      "generated_by": "structured_source_agent",
-      "publish_date": "29 Aralık 2026"
-    },
-    {
-      "headline": "KPSS-2026/3 tercih robotu yayında: 29 bin kadro tek ekranda",
-      "institution": "ÖSYM",
-      "slug": "kpss-2026-3-tercih-robotu-yayinda-29-bin-kadro-tek-ekranda",
-      "word_count": 356,
-      "generated_by": "structured_source_agent",
-      "publish_date": "29 Aralık 2026"
-    },
-    {
-      "headline": "Sayıştay'dan, sözleşmeli mühendis ve VHKİ için tazmin kararı",
+      "headline": "EGM pilot ve 16 sürekli işçi mülakat yer ve tarihleri belli oldu",
       "institution": "Kamu Gündemi",
-      "slug": "sayistay-dan-sozlesmeli-muhendis-ve-vhki-icin-tazmin-karari",
-      "word_count": 462,
-      "generated_by": "structured_source_agent",
-      "publish_date": "29 Aralık 2026"
-    },
-    {
-      "headline": "EGM pilot ve işçi alımı mülakat yeri ve tarihi açıklandı",
-      "institution": "Kamu Gündemi",
-      "slug": "egm-pilot-ve-isci-alimi-mulakat-yeri-ve-tarihi-aciklandi",
-      "word_count": 334,
-      "generated_by": "structured_source_agent",
+      "slug": "egm-pilot-ve-16-surekli-isci-mulakat-yer-ve-tarihleri-belli-oldu",
+      "word_count": 380,
+      "generated_by": "nvidia_nemotron_550b_agent",
       "publish_date": "29 Aralık 2026"
     },
     {
       "headline": "Sağlık Bakanlığı lisans alımında 16 bin 857 pozisyon: İşte kadrolar",
       "institution": "Sağlık Bakanlığı",
       "slug": "saglik-bakanligi-lisans-aliminda-16-bin-857-pozisyon-iste-kadrolar",
-      "word_count": 311,
+      "word_count": 283,
       "generated_by": "structured_source_agent",
       "publish_date": "29 Aralık 2026"
     },
     {
-      "headline": "Sağlık Bakanlığı personel alımında tercih ücreti",
+      "headline": "Sağlık Bakanlığı KPSS-2026/3 Yerleştirmesinde Tercih Ücreti ve Tarihleri Açıklandı",
       "institution": "Sağlık Bakanlığı",
-      "slug": "saglik-bakanligi-personel-aliminda-tercih-ucreti",
-      "word_count": 336,
-      "generated_by": "structured_source_agent",
-      "publish_date": "29 Aralık 2026"
-    },
-    {
-      "headline": "TABLO-3. 657 SAYILI DMK'NIN 4/B MADDESİ VE 663 SAYILI KHK'NIN 45/A MADDESİ UYARINCA ATAMA YAPILACAK",
-      "institution": "T.C. Ölçme, Seçme ve Yerleştirme Merkezi (ÖSYM)",
-      "slug": "tablo-3-657-sayili-dmk-nin-4-b-maddesi-ve-663-sayili-khk-nin-45-a",
-      "word_count": 300,
-      "generated_by": "structured_source_agent",
-      "publish_date": "29 Aralık 2026"
-    },
-    {
-      "headline": "TABLO-2. 657 SAYILI DMK'NIN 4/B MADDESİ VE 663 SAYILI KHK'NIN 45/A MADDESİ UYARINCA ATAMA YAPILACAK",
-      "institution": "T.C. Ölçme, Seçme ve Yerleştirme Merkezi (ÖSYM)",
-      "slug": "tablo-2-657-sayili-dmk-nin-4-b-maddesi-ve-663-sayili-khk-nin-45-a",
-      "word_count": 302,
-      "generated_by": "structured_source_agent",
-      "publish_date": "29 Aralık 2026"
-    },
-    {
-      "headline": "TABLO-1. 657 SAYILI DMK'NIN 4/B MADDESİ VE 663 SAYILI KHK'NIN 45/A MADDESİ UYARINCA ATAMA YAPILACAK",
-      "institution": "T.C. Ölçme, Seçme ve Yerleştirme Merkezi (ÖSYM)",
-      "slug": "tablo-1-657-sayili-dmk-nin-4-b-maddesi-ve-663-sayili-khk-nin-45-a",
-      "word_count": 300,
-      "generated_by": "structured_source_agent",
+      "slug": "saglik-bakanligi-kpss-2026-3-yerlestirmesinde-tercih-ucreti-ve",
+      "word_count": 509,
+      "generated_by": "nvidia_nemotron_550b_agent",
       "publish_date": "29 Aralık 2026"
     },
     {
       "headline": "Sağlık Bakanlığı sözleşmeli personel alımı için tercihler yarın başlıyor",
       "institution": "Sağlık Bakanlığı",
       "slug": "saglik-bakanligi-sozlesmeli-personel-alimi-icin-tercihler-yarin-basliyor",
-      "word_count": 304,
+      "word_count": 330,
+      "generated_by": "structured_source_agent",
+      "publish_date": "29 Aralık 2026"
+    },
+    {
+      "headline": "Arabuluculuğun yeni ücret tarifesi belli oldu",
+      "institution": "TRT Haber",
+      "slug": "arabuluculugun-yeni-ucret-tarifesi-belli-oldu",
+      "word_count": 423,
+      "generated_by": "structured_source_agent",
+      "publish_date": "29 Aralık 2026"
+    },
+    {
+      "headline": "Memur ve emeklinin gözü 4 Ocak'ta açıklanacak enflasyon rakamlarında",
+      "institution": "TRT Haber",
+      "slug": "memur-ve-emeklinin-gozu-4-ocak-ta-aciklanacak-enflasyon-rakamlarinda",
+      "word_count": 394,
       "generated_by": "structured_source_agent",
       "publish_date": "29 Aralık 2026"
     }
