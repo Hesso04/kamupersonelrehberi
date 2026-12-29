@@ -2071,6 +2071,11 @@ def build_top_job_pages(
             bc_mid_name = "İl & Kategori İlanları"
             bc_mid_url = "/ilanlar/"
 
+        pos_suffix = (
+            "kapsamındaki"
+            if re.search(r"(duyurusu|ilan[ıi]|al[ıi]m[ıi]|s[ıi]nav[ıi])\.?$", pos.strip(), re.I)
+            else "alımına ilişkin"
+        )
         job_body = f"""
         <nav class="breadcrumb-nav" aria-label="Konum">
           <a href="/">Ana Sayfa</a><span class="breadcrumb-sep">/</span>
@@ -2083,7 +2088,7 @@ def build_top_job_pages(
             <section class="page-hero-card apple-glass">
               <span class="page-kicker">{esc(cat)} • TEYİTLİ RESMİ İLAN</span>
               <h1 class="page-h1">{esc(title)}</h1>
-              <p class="page-lead"><strong>{esc(inst)}</strong> bünyesinde istihdam edilmek üzere yayımlanan <strong>{esc(pos)}</strong> {"kapsamındaki" if re.search(r"(duyurusu|ilan[ıi]|al[ıi]m[ıi]|s[ıi]nav[ıi])\.?$", pos.strip(), re.I) else "alımına ilişkin"} kadro dağılımı, öğrenim ve KPSS şartları ile adım adım başvuru rehberi.</p>
+              <p class="page-lead"><strong>{esc(inst)}</strong> bünyesinde istihdam edilmek üzere yayımlanan <strong>{esc(pos)}</strong> {pos_suffix} kadro dağılımı, öğrenim ve KPSS şartları ile adım adım başvuru rehberi.</p>
             </section>
 
             <section class="article-body-card apple-glass prose">
