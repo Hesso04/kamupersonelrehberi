@@ -165,11 +165,14 @@ def run_checks() -> int:
     print(f"[2] İlan detay ({len(ilan_files)} sayfa): ort {avg_ilan_words:.0f}w, medyan Jaccard {median_jaccard:.3f}, tablo/özet %{table_ratio*100:.0f}, belirsiz H1={len(vague_h1s)}, süresi dolan={len(expired_pages)}")
 
     # 3. Rehber Makaleleri (/rehber/*/index.html)
+    if str(ROOT_DIR) not in sys.path:
+        sys.path.insert(0, str(ROOT_DIR))
+    from modules.guides_data import GUIDES as _EXPECTED_GUIDES
     guide_files = sorted(
         p for p in (DOCS_DIR / "rehber").glob("*/index.html")
     ) if (DOCS_DIR / "rehber").exists() else []
-    if len(guide_files) != 16:
-        errors.append(f"/rehber/ makale sayısı 16 değil: {len(guide_files)}")
+    if len(guide_files) != len(_EXPECTED_GUIDES) or len(guide_files) < 20:
+        errors.append(f"/rehber/ makale sayısı beklenen {len(_EXPECTED_GUIDES)} (>=20) değil: {len(guide_files)}")
     short_guides: List[str] = []
     missing_faq_ld: List[str] = []
     guide_wcs: List[int] = []
@@ -212,6 +215,28 @@ def run_checks() -> int:
         if '"FAQPage"' not in sraw or '"WebApplication"' not in sraw:
             errors.append("2027 Memur Maaş Hesaplama sayfasında FAQPage veya WebApplication JSON-LD eksik.")
         print(f"[4b] 2027 Maaş Hesaplama Robotu: {swc}w, WebApp={'WebApplication' in sraw}, FAQPage={'FAQPage' in sraw}")
+
+    # 4d. Araçlar Merkezi (/araclar/) & 3 Yeni Mevzuat Hesaplayıcısı
+    tools_specs = [
+        ("araclar/index.html", 450, "CollectionPage"),
+        ("araclar/emekli-ikramiyesi-ve-kidem-tazminati/index.html", 850, "WebApplication"),
+        ("araclar/4b-kadro-ve-bekleme-suresi/index.html", 850, "WebApplication"),
+        ("araclar/derece-kademe-hesaplama/index.html", 850, "WebApplication"),
+    ]
+    tools_summary: List[str] = []
+    for t_rel, t_min, t_schema in tools_specs:
+        tp = DOCS_DIR / t_rel
+        if not tp.exists():
+            errors.append(f"docs/{t_rel} bulunamadı.")
+            continue
+        traw = tp.read_text(encoding="utf-8")
+        twc = word_count_main(traw)
+        if twc < t_min:
+            errors.append(f"{t_rel} kelime sayısı yetersiz: {twc}w (beklenen >= {t_min})")
+        if f'"{t_schema}"' not in traw or '"FAQPage"' not in traw:
+            errors.append(f"{t_rel} sayfasında {t_schema} veya FAQPage JSON-LD eksik.")
+        tools_summary.append(f"{t_rel.split('/')[1] or 'hub'}={twc}w")
+    print(f"[4d] Araçlar Merkezi & 3 Yeni Hesaplayıcı: {', '.join(tools_summary)}")
 
     # 4c. İl, Kategori & Mezuniyet SEO Hub Sayfaları (/ilanlar/, /ilanlar/<il>/, /kategori/<slug>/, /mezuniyet/<slug>/)
     hub_dir_path = DOCS_DIR / "ilanlar" / "index.html"
@@ -292,6 +317,8 @@ def run_checks() -> int:
         "iletisim/index.html",
         "kariyer-robotu/index.html",
         "patron/index.html",
+        "bio/index.html",
+        "link/index.html",
     ]
     for rel in no_adsense_paths:
         p = DOCS_DIR / rel
@@ -405,12 +432,19 @@ def run_checks() -> int:
     for check_rel in [
         "index.html", "robots.txt", "ads.txt", "sitemap.xml", "news-sitemap.xml",
         "rss.xml", "llms.txt", "sw.js", "site.webmanifest",
-        "assets/js/portal.js", "assets/css/portal.css", "assets/css/editorial.css",
+        "assets/js/portal.js", "assets/js/notify_center.js", "assets/js/bio_page.js",
+        "assets/css/portal.css", "assets/css/editorial.css", "assets/css/bio.css",
         "assets/js/vendor/mp4-muxer.min.js", "assets/js/mp4_webcodecs_exporter.js",
         "assets/js/reels_motion_canvas.js", "assets/js/yt_shorts_motion_canvas.js",
         "assets/js/social_studio_ui.js", "patron/index.html",
+        "bio/index.html", "link/index.html", "data/bio_links.json",
         "cerez-politikasi/index.html", "gizlilik-politikasi/index.html",
-        "kariyer-robotu/index.html", "araclar/memur-maas-hesaplama/index.html",
+        "kariyer-robotu/index.html",
+        "araclar/index.html",
+        "araclar/memur-maas-hesaplama/index.html",
+        "araclar/emekli-ikramiyesi-ve-kidem-tazminati/index.html",
+        "araclar/4b-kadro-ve-bekleme-suresi/index.html",
+        "araclar/derece-kademe-hesaplama/index.html",
         "ilanlar/index.html", "data/jobs.json", "data/editorial_news.json",
     ]:
         w_f = WEBSITE_DIR / check_rel

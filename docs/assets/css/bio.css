@@ -1,0 +1,533 @@
+/* ==========================================================================
+   KAMU PERSONEL REHBERİ — MARKALI LINK-IN-BIO SAYFASI (/bio/)
+   3 Tema: midnight (varsayılan), glass (açık cam), emerald (koyu zümrüt)
+   Sıfır reklam, mobil-öncelikli, hızlı ve erişilebilir tasarım.
+   ========================================================================== */
+:root {
+  --bio-bg: #08121E;
+  --bio-bg-glow-1: rgba(37, 99, 235, 0.24);
+  --bio-bg-glow-2: rgba(14, 165, 233, 0.16);
+  --bio-surface: rgba(15, 28, 46, 0.82);
+  --bio-surface-hover: rgba(23, 42, 69, 0.94);
+  --bio-border: rgba(148, 163, 184, 0.2);
+  --bio-border-strong: rgba(96, 165, 250, 0.45);
+  --bio-text: #F8FAFC;
+  --bio-text-2: #CBD5E1;
+  --bio-text-muted: #94A3B8;
+  --bio-accent: #3B82F6;
+  --bio-accent-soft: rgba(59, 130, 246, 0.18);
+  --bio-featured-bg: linear-gradient(135deg, #133B5C 0%, #1E4E8C 55%, #2563EB 100%);
+  --bio-featured-text: #FFFFFF;
+  --bio-badge-bg: #F59E0B;
+  --bio-badge-text: #0F172A;
+  --bio-shadow: 0 14px 36px rgba(0, 0, 0, 0.34);
+  --bio-pill-bg: rgba(255, 255, 255, 0.06);
+}
+
+html[data-bio-theme="glass"] {
+  --bio-bg: #F1F5F9;
+  --bio-bg-glow-1: rgba(19, 59, 92, 0.12);
+  --bio-bg-glow-2: rgba(37, 99, 235, 0.12);
+  --bio-surface: rgba(255, 255, 255, 0.84);
+  --bio-surface-hover: #FFFFFF;
+  --bio-border: rgba(15, 23, 42, 0.1);
+  --bio-border-strong: rgba(19, 59, 92, 0.35);
+  --bio-text: #0F172A;
+  --bio-text-2: #334155;
+  --bio-text-muted: #64748B;
+  --bio-accent: #133B5C;
+  --bio-accent-soft: rgba(19, 59, 92, 0.1);
+  --bio-featured-bg: linear-gradient(135deg, #0F2D46 0%, #133B5C 52%, #1D4ED8 100%);
+  --bio-featured-text: #FFFFFF;
+  --bio-badge-bg: #DBEAFE;
+  --bio-badge-text: #1E3A8A;
+  --bio-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+  --bio-pill-bg: rgba(15, 23, 42, 0.04);
+}
+
+html[data-bio-theme="emerald"] {
+  --bio-bg: #051612;
+  --bio-bg-glow-1: rgba(16, 185, 129, 0.22);
+  --bio-bg-glow-2: rgba(5, 150, 105, 0.16);
+  --bio-surface: rgba(10, 36, 29, 0.84);
+  --bio-surface-hover: rgba(16, 52, 42, 0.94);
+  --bio-border: rgba(110, 231, 183, 0.2);
+  --bio-border-strong: rgba(52, 211, 153, 0.5);
+  --bio-text: #ECFDF5;
+  --bio-text-2: #A7F3D0;
+  --bio-text-muted: #6EE7B7;
+  --bio-accent: #10B981;
+  --bio-accent-soft: rgba(16, 185, 129, 0.18);
+  --bio-featured-bg: linear-gradient(135deg, #065F46 0%, #059669 60%, #10B981 100%);
+  --bio-featured-text: #FFFFFF;
+  --bio-badge-bg: #FEF08A;
+  --bio-badge-text: #064E3B;
+  --bio-shadow: 0 16px 38px rgba(0, 0, 0, 0.38);
+  --bio-pill-bg: rgba(255, 255, 255, 0.06);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background-color: var(--bio-bg);
+  background-image:
+    radial-gradient(620px 420px at 15% 0%, var(--bio-bg-glow-1), transparent 70%),
+    radial-gradient(560px 380px at 90% 18%, var(--bio-bg-glow-2), transparent 68%);
+  background-attachment: fixed;
+  color: var(--bio-text);
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  padding: 20px 16px 40px;
+}
+
+.bio-shell {
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.bio-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.bio-top-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  background: var(--bio-surface);
+  border: 1px solid var(--bio-border);
+  color: var(--bio-text-2);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-decoration: none;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.bio-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #22C55E;
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.22);
+}
+
+.bio-share-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--bio-surface);
+  border: 1px solid var(--bio-border);
+  color: var(--bio-text);
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: border-color 140ms ease, background 140ms ease;
+}
+
+.bio-share-btn:hover { border-color: var(--bio-border-strong); background: var(--bio-surface-hover); }
+
+.bio-profile-card {
+  text-align: center;
+  padding: 20px 18px 18px;
+  border-radius: 22px;
+  background: var(--bio-surface);
+  border: 1px solid var(--bio-border);
+  box-shadow: var(--bio-shadow);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.bio-avatar-wrap {
+  position: relative;
+  width: 92px;
+  height: 92px;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  padding: 3px;
+  background: linear-gradient(135deg, #38BDF8, var(--bio-accent), #22C55E);
+}
+
+.bio-avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  background: #0F172A;
+  border: 3px solid var(--bio-bg);
+}
+
+.bio-name-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.bio-name {
+  margin: 0;
+  font-size: 1.28rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--bio-text);
+}
+
+.bio-verified {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: #2563EB;
+  color: #FFFFFF;
+  flex-shrink: 0;
+}
+
+.bio-handle {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--bio-text-muted);
+  margin-top: 2px;
+}
+
+.bio-desc {
+  margin: 10px auto 0;
+  max-width: 380px;
+  font-size: 0.88rem;
+  color: var(--bio-text-2);
+  line-height: 1.5;
+}
+
+.bio-stats-row {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.bio-stat-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--bio-pill-bg);
+  border: 1px solid var(--bio-border);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--bio-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.bio-stat-chip span {
+  color: var(--bio-text-muted);
+  font-weight: 600;
+}
+
+.bio-links-list {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.bio-link-card {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 14px 15px;
+  border-radius: 16px;
+  background: var(--bio-surface);
+  border: 1px solid var(--bio-border);
+  color: var(--bio-text);
+  text-decoration: none;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.14);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: transform 150ms ease, border-color 150ms ease, background 150ms ease;
+}
+
+.bio-link-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--bio-border-strong);
+  background: var(--bio-surface-hover);
+}
+
+.bio-link-card.featured {
+  background: var(--bio-featured-bg);
+  border-color: rgba(255, 255, 255, 0.24);
+  color: var(--bio-featured-text);
+  box-shadow: 0 14px 32px rgba(37, 99, 235, 0.28);
+}
+
+.bio-link-card.featured .bio-link-sub { color: rgba(255, 255, 255, 0.84); }
+.bio-link-card.featured .bio-link-icon {
+  background: rgba(255, 255, 255, 0.18);
+  color: #FFFFFF;
+}
+.bio-link-card.featured .bio-link-arrow { color: rgba(255, 255, 255, 0.9); }
+
+.bio-link-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--bio-accent-soft);
+  color: var(--bio-accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.bio-link-body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.bio-link-title-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.bio-link-title {
+  font-size: 0.93rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.bio-link-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--bio-badge-bg);
+  color: var(--bio-badge-text);
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.bio-link-sub {
+  font-size: 0.76rem;
+  color: var(--bio-text-muted);
+  margin-top: 2px;
+  line-height: 1.35;
+}
+
+.bio-link-arrow {
+  color: var(--bio-text-muted);
+  font-size: 1rem;
+  flex-shrink: 0;
+  font-weight: 700;
+}
+
+.bio-section-card {
+  padding: 15px 15px 14px;
+  border-radius: 18px;
+  background: var(--bio-surface);
+  border: 1px solid var(--bio-border);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.bio-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.bio-section-title {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--bio-text-2);
+}
+
+.bio-section-more {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--bio-accent);
+  text-decoration: none;
+}
+
+.bio-tools-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.bio-tool-pill {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 40px;
+  padding: 8px 10px;
+  border-radius: 11px;
+  background: var(--bio-pill-bg);
+  border: 1px solid var(--bio-border);
+  color: var(--bio-text);
+  font-size: 0.77rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: border-color 140ms ease, background 140ms ease;
+}
+
+.bio-tool-pill:hover {
+  border-color: var(--bio-border-strong);
+  background: var(--bio-surface-hover);
+}
+
+.bio-jobs-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bio-job-row {
+  display: block;
+  padding: 10px 11px;
+  border-radius: 12px;
+  background: var(--bio-pill-bg);
+  border: 1px solid var(--bio-border);
+  text-decoration: none;
+  color: var(--bio-text);
+  transition: border-color 140ms ease, background 140ms ease;
+}
+
+.bio-job-row:hover {
+  border-color: var(--bio-border-strong);
+  background: var(--bio-surface-hover);
+}
+
+.bio-job-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--bio-accent);
+  margin-bottom: 3px;
+}
+
+.bio-job-meta span:last-child {
+  color: var(--bio-text-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.bio-job-title {
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.32;
+  color: var(--bio-text);
+}
+
+.bio-socials-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 2px;
+}
+
+.bio-social-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bio-surface);
+  border: 1px solid var(--bio-border);
+  color: var(--bio-text);
+  text-decoration: none;
+  transition: transform 140ms ease, border-color 140ms ease, background 140ms ease;
+}
+
+.bio-social-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--bio-border-strong);
+  background: var(--bio-surface-hover);
+}
+
+.bio-footer {
+  text-align: center;
+  font-size: 0.72rem;
+  color: var(--bio-text-muted);
+  padding-top: 6px;
+}
+
+.bio-footer a {
+  color: var(--bio-text-2);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.bio-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 20px;
+  transform: translateX(-50%);
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: #0F172A;
+  color: #FFFFFF;
+  font-size: 0.78rem;
+  font-weight: 700;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+  z-index: 999;
+}
+
+.bio-preview-banner {
+  text-align: center;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(245, 158, 11, 0.18);
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  color: #FCD34D;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+html[data-bio-theme="glass"] .bio-preview-banner { color: #92400E; }
+
+@media (max-width: 380px) {
+  body { padding: 14px 12px 32px; }
+  .bio-tools-grid { grid-template-columns: 1fr; }
+  .bio-link-card { padding: 12px 13px; }
+}

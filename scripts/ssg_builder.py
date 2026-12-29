@@ -12,10 +12,14 @@ ve temiz sitemap.xml üretir.
   - /cerez-politikasi/index.html
   - /kullanim-kosullari/index.html
   - /sss/index.html                  (FAQPage JSON-LD)
+  - /araclar/                        (CollectionPage + FAQPage JSON-LD)
   - /araclar/kpss-puan-hesaplama/index.html
   - /araclar/memur-maas-hesaplama/index.html (WebApplication + FAQPage JSON-LD)
+  - /araclar/emekli-ikramiyesi-ve-kidem-tazminati/index.html
+  - /araclar/4b-kadro-ve-bekleme-suresi/index.html
+  - /araclar/derece-kademe-hesaplama/index.html
   - /ilanlar/index.html              + /ilanlar/<il>/ + /kategori/<slug>/ (CollectionPage + FAQPage JSON-LD)
-  - /rehber/index.html               + 16 bağımsız /rehber/<slug>/index.html (Article + FAQPage JSON-LD)
+  - /rehber/index.html               + 20 bağımsız /rehber/<slug>/index.html (Article + FAQPage JSON-LD)
   - /haberler/index.html             + tüm onaylı /haber/<slug>/index.html  (NewsArticle JSON-LD)
   - /ilan/<slug>/index.html          + en güncel 40 açık & doğrulanmış ilan sayfası (JobPosting JSON-LD)
   - /index.html                      (Ana sayfa SSG ön-derleme blokları)
@@ -52,6 +56,7 @@ from modules.career_knowledge_base import (
     EMPLOYMENT_REGIME_MATRIX,
     OSYM_CODES,
 )
+from modules.public_tools_pages import build_public_tools_pages
 from modules.seo_growth_pages import (
     CATEGORY_HUB_SPECS,
     TURKEY_PROVINCES,
@@ -213,8 +218,8 @@ def render_page_shell(
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/portal.css?v=9.1.0">
-  <link rel="stylesheet" href="/assets/css/editorial.css?v=9.1.0">
+  <link rel="stylesheet" href="/assets/css/portal.css?v=9.2.0">
+  <link rel="stylesheet" href="/assets/css/editorial.css?v=9.2.0">
   {ld_script}
   <script>
     (function(){{
@@ -250,6 +255,12 @@ def render_page_shell(
           </div>
         </a>
         <div class="header-right-tools">
+          <div class="notify-btn-wrap">
+            <button type="button" class="icon-tool-btn" id="kpr-notify-btn" aria-label="Bildirimler" aria-expanded="false" aria-controls="kpr-notify-drawer" title="Yeni İlan Bildirimleri">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            </button>
+            <span class="notify-dot-badge" id="kpr-notify-badge" hidden></span>
+          </div>
           <a href="https://t.me/kamupersonelrehberi" target="_blank" rel="noopener noreferrer" class="header-tg-btn" aria-label="Telegram İlan Kanalı" title="Telegram İlan Kanalı">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .37z"/></svg>
             <span>Telegram</span>
@@ -268,6 +279,7 @@ def render_page_shell(
           <a href="/kariyer-robotu/"{nav_cls("robot")} data-career-robot-entry="1" style="display:none;">Atama Robotu</a>
           <a href="/haberler/"{nav_cls("haberler")}>Kamu Haberleri</a>
           <a href="/rehber/"{nav_cls("rehber")}>İstihdam Rehberi</a>
+          <a href="/araclar/"{nav_cls("araclar")}>Araçlar</a>
           <a href="/araclar/kpss-puan-hesaplama/"{nav_cls("kpss")}>KPSS Hesapla</a>
           <a href="/araclar/memur-maas-hesaplama/"{nav_cls("maas")}>Maaş Hesapla</a>
           <a href="/sss/"{nav_cls("sss")}>S.S.S.</a>
@@ -303,6 +315,7 @@ def render_page_shell(
             <li><a href="/ilanlar/">İl &amp; Kategori İlanları</a></li>
             <li><a href="/haberler/">Resmi Kamu Haberleri</a></li>
             <li><a href="/rehber/">KPSS &amp; İstihdam Rehberi</a></li>
+            <li><a href="/araclar/">Tüm Hesaplama Araçları</a></li>
             <li><a href="/araclar/kpss-puan-hesaplama/">KPSS Puan Hesaplama</a></li>
             <li><a href="/araclar/memur-maas-hesaplama/">2027 Memur Maaş Hesaplama</a></li>
             <li><a href="/sss/">Sıkça Sorulan Sorular</a></li>
@@ -396,7 +409,7 @@ def render_page_shell(
           }}
         }} catch(_e){{}}
         var p = location.pathname || '/';
-        var cat = p.indexOf('/haber') === 0 ? 'Kamu Haberleri' : (p.indexOf('/rehber') === 0 ? 'İstihdam Rehberi' : ((p.indexOf('/ilanlar') === 0 || p.indexOf('/kategori') === 0 || p.indexOf('/mezuniyet') === 0) ? 'İl & Kategori Dizini' : (p.indexOf('/ilan') === 0 ? 'İlan Detay' : (p.indexOf('/araclar/memur-maas') === 0 ? 'Maaş Hesaplama Aracı' : (p.indexOf('/araclar') === 0 ? 'KPSS Aracı' : 'Kurumsal')))));
+        var cat = p.indexOf('/haber') === 0 ? 'Kamu Haberleri' : (p.indexOf('/rehber') === 0 ? 'İstihdam Rehberi' : ((p.indexOf('/ilanlar') === 0 || p.indexOf('/kategori') === 0 || p.indexOf('/mezuniyet') === 0) ? 'İl & Kategori Dizini' : (p.indexOf('/ilan') === 0 ? 'İlan Detay' : (p.indexOf('/araclar/memur-maas') === 0 ? 'Maaş Hesaplama Aracı' : (p.indexOf('/araclar/kpss') === 0 ? 'KPSS Aracı' : (p.indexOf('/araclar') === 0 ? 'Hesaplama Araçları' : 'Kurumsal'))))));
         var ref = (document.referrer || '').toLowerCase();
         var refLbl = ref.indexOf('t.me') !== -1 ? 'Telegram Kanalı' : (ref.indexOf('instagram') !== -1 ? 'Instagram' : (ref.indexOf('google.') !== -1 ? 'Google Arama' : (ref && ref.indexOf('kamupersonelrehberiniz.me') === -1 ? ref.replace(/^https?:\\/\\//,'').split('/')[0] : 'Doğrudan (Direct)')));
         fetch('https://lxffirosgbrfptnbjvdg.supabase.co/rest/v1/site_analytics_events', {{
@@ -447,6 +460,7 @@ def render_page_shell(
     }})();
   </script>
   {extra_script}
+  <script defer src="/assets/js/notify_center.js?v=1.0.0"></script>
 </body>
 </html>
 """
@@ -800,6 +814,9 @@ def build_static_core_pages(website_dir: Path) -> List[Tuple[str, str, str]]:
 
     # 7. İNTERAKTİF ARAÇ: 2027 MEMUR MAAŞ & ZAM HESAPLAMA ROBOTU
     urls.append(build_salary_calculator_page(website_dir, render_page_shell, write_html, today))
+
+    # 8. ARAÇLAR MERKEZİ (/araclar/) & 3 YENİ MEVZUAT HESAPLAYICISI
+    urls.extend(build_public_tools_pages(website_dir, render_page_shell, write_html, today))
 
     return urls
 
@@ -1174,8 +1191,12 @@ def build_guides_pages(website_dir: Path, curator: VisualCuratorAgent, rebuild_c
             <div class="sidebar-card apple-glass">
               <h3 class="sidebar-card-title">Hızlı Araçlar &amp; İlanlar</h3>
               <ul class="sidebar-list">
+                <li><a href="/araclar/">Tüm Hesaplama Araçları<small>5 ücretsiz kamu mevzuatı aracı</small></a></li>
                 <li><a href="/araclar/memur-maas-hesaplama/">2027 Memur Maaş Hesaplama<small>HMB katsayıları &amp; zam senaryoları</small></a></li>
                 <li><a href="/araclar/kpss-puan-hesaplama/">2026 KPSS Puan &amp; Net Hesaplama<small>P3, P93, P94 canlı hesaplayıcı</small></a></li>
+                <li><a href="/araclar/emekli-ikramiyesi-ve-kidem-tazminati/">Emekli İkramiyesi &amp; Kıdem–İhbar<small>5434/5510 ve 1475/4857 hesabı</small></a></li>
+                <li><a href="/araclar/4b-kadro-ve-bekleme-suresi/">4/B 3+1 Kadro &amp; 1 Yıl Bekleme<small>7433 ve Ek m.1 kontrol aracı</small></a></li>
+                <li><a href="/araclar/derece-kademe-hesaplama/">Derece–Kademe &amp; Gösterge<small>657 DMK m.36/43/64 simülatörü</small></a></li>
                 <li><a href="/ilanlar/">İl &amp; Kategori İlan Dizini<small>Şehre ve mezuniyete göre açık ilanlar</small></a></li>
                 <li><a href="/haberler/">Son Resmi Kamu Haberleri<small>Teyitli bakanlık &amp; ÖSYM duyuruları</small></a></li>
                 <li><a href="/sss/">Sıkça Sorulan Sorular<small>Mevzuat ve başvuru yanıtları</small></a></li>
@@ -1434,6 +1455,7 @@ def build_news_pages(website_dir: Path, cfg: Optional[Dict[str, Any]] = None) ->
             <div class="sidebar-card apple-glass">
               <h3 class="sidebar-card-title">Öne Çıkan Rehber &amp; Araçlar</h3>
               <ul class="sidebar-list">
+                <li><a href="/araclar/">Tüm Hesaplama Araçları<small>KPSS, Maaş, İkramiye, 4/B, Derece</small></a></li>
                 <li><a href="/araclar/memur-maas-hesaplama/">2027 Memur Maaş Hesaplama<small>HMB katsayıları &amp; zam oranı</small></a></li>
                 <li><a href="/araclar/kpss-puan-hesaplama/">KPSS Puan Hesaplama<small>Ücretsiz Robot</small></a></li>
                 <li><a href="/ilanlar/">İl &amp; Kategori İlan Dizini<small>Güncel açık kadrolar</small></a></li>
@@ -2026,6 +2048,7 @@ def build_top_job_pages(
                     break
 
         hub_sidebar_li: List[str] = [
+            '<li><a href="/araclar/">Tüm Hesaplama Araçları<small>5 ücretsiz kamu mevzuatı aracı</small></a></li>',
             '<li><a href="/araclar/memur-maas-hesaplama/">2027 Memur Maaş Hesaplama<small>HMB katsayıları &amp; net maaş</small></a></li>',
             '<li><a href="/araclar/kpss-puan-hesaplama/">KPSS Puan Hesaplama Robotu<small>P3, P93, P94</small></a></li>',
         ]
@@ -2875,8 +2898,12 @@ def write_llms_txt(
         f"- Ana Sayfa: {BASE_URL}/",
         "",
         "## İnteraktif Araçlar",
+        f"- [Tüm Kamu Hesaplama Araçları Merkezi]({BASE_URL}/araclar/): Ücretsiz 5 kamu mevzuatı ve sınav hesaplayıcısı.",
         f"- [2027 Memur Maaş ve Zam Hesaplama Robotu]({BASE_URL}/araclar/memur-maas-hesaplama/): Güncel HMB katsayıları ve enflasyon senaryolarına göre unvan bazlı net maaş tahmini.",
         f"- [2026 KPSS Puan Hesaplama Robotu]({BASE_URL}/araclar/kpss-puan-hesaplama/): GY/GK netlerinden KPSS P3, P93 ve P94 puan hesaplama.",
+        f"- [Memur Emekli İkramiyesi ve 4/D Kıdem–İhbar Hesaplama]({BASE_URL}/araclar/emekli-ikramiyesi-ve-kidem-tazminati/): 5434/5510 ve 1475/4857 mevzuatına göre ikramiye, kıdem ve ihbar tazminatı.",
+        f"- [4/B 3+1 Kadroya Geçiş ve 1 Yıl Bekleme Süresi Aracı]({BASE_URL}/araclar/4b-kadro-ve-bekleme-suresi/): 7433 sayılı Kanun kadro/tayin takvimi ve Ek m.1 bekleme süresi denetimi.",
+        f"- [657 DMK Derece–Kademe ve Gösterge Hesaplama]({BASE_URL}/araclar/derece-kademe-hesaplama/): Giriş/tavan derece, 8 yıl bonusu ve aylık gösterge hesaplayıcı.",
         "",
         "## İlan Dizinleri ve Hub Sayfaları",
         f"- [Tüm İl, Kategori ve Mezuniyet İlan Dizini]({BASE_URL}/ilanlar/)",
@@ -2906,6 +2933,7 @@ def write_llms_txt(
         "## İçerik ve Beslemeler",
         f"- [Kamu Başvuru ve Mevzuat Rehberleri]({BASE_URL}/rehber/): {len(GUIDES)} detaylı rehber makale.",
         f"- [Kamu Haberleri]({BASE_URL}/haberler/): Onaylı resmi duyuru ve mevzuat haberleri.",
+        f"- [Resmî Bağlantı Merkezi (Bio)]({BASE_URL}/bio/): Güncel duyuru kanalları ve hızlı araç bağlantıları.",
         f"- [RSS 2.0 Beslemesi]({BASE_URL}/rss.xml)",
         f"- [Ana Site Haritası]({BASE_URL}/sitemap.xml)",
         f"- [Google News Site Haritası (Son 48 Saat)]({BASE_URL}/news-sitemap.xml)",
@@ -2922,7 +2950,8 @@ def sync_website_to_docs(website_dir: Path, docs_dir: Path) -> None:
     """Yeni üretilen tüm SSG klasörlerini ve dosyalarını docs/ içine senkronize eder."""
     dirs_to_sync = [
         "hakkimizda", "iletisim", "gizlilik-politikasi", "cerez-politikasi", "kullanim-kosullari",
-        "sss", "araclar", "rehber", "haberler", "haber", "ilan", "ilanlar", "kategori", "mezuniyet", "patron", "kariyer-robotu",
+        "sss", "araclar", "rehber", "haberler", "haber", "ilan", "ilanlar", "kategori", "mezuniyet",
+        "patron", "kariyer-robotu", "bio", "link",
         "assets/css", "assets/js", "assets/img", "assets/audio", "data",
     ]
     # docs/admin mevcutsa temizle

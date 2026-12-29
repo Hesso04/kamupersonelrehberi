@@ -952,6 +952,123 @@
       .msg { max-width: 94%; }
       #toast { left: 12px; right: 12px; bottom: 14px; text-align: center; }
     }
+
+    /* Bio Linklerim Stüdyosu */
+    .bio-editor-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+    @media (min-width: 1120px) {
+      .bio-editor-grid {
+        grid-template-columns: minmax(0, 1fr) 390px;
+      }
+    }
+    .bio-phone-sticky {
+      position: sticky;
+      top: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .bio-phone-frame {
+      width: 360px;
+      max-width: 100%;
+      height: 680px;
+      border-radius: 34px;
+      border: 8px solid #27272A;
+      background: #08121E;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      overflow: hidden;
+      position: relative;
+    }
+    .bio-phone-frame iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+      background: #08121E;
+    }
+    .bio-link-editor-item {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .bio-link-editor-item.disabled-item { opacity: 0.68; }
+    .bio-item-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .bio-item-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .bio-form-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 640px) {
+      .bio-form-2 { grid-template-columns: 1fr 1fr; }
+    }
+    .bio-form-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 640px) {
+      .bio-form-3 { grid-template-columns: 1.2fr 0.9fr 0.9fr; }
+    }
+    .bio-check-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 6px;
+    }
+    .bio-check-lbl {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      color: var(--text-2);
+      cursor: pointer;
+    }
+    .bio-url-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      border-radius: 8px;
+      margin-bottom: 14px;
+    }
+    .bio-url-code {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--text);
+      flex: 1 1 220px;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    .bio-preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .bio-warn-inline {
+      font-size: 11.5px;
+      color: #FDE047;
+    }
   </style>
 </head>
 <body>
@@ -998,6 +1115,7 @@
       <div class="sb-group">Operasyon &amp; İçerik</div>
       <button class="nav-item" onclick="switchTab('tab-agents', this)"><span>Ajan Takibi &amp; Komuta</span><span class="nav-count" id="sb-agent-cnt">6</span></button>
       <button class="nav-item" onclick="switchTab('tab-social', this)"><span>Sosyal Medya Stüdyosu</span><span class="nav-count" id="sb-social-badge">3 PİK</span></button>
+      <button class="nav-item" onclick="switchTab('tab-bio', this)"><span>Bio Linklerim</span><span class="nav-count" id="sb-bio-cnt">-</span></button>
       <button class="nav-item" onclick="switchTab('tab-robot', this)"><span>Atama Robotu &amp; Üyeler</span><span class="nav-count" id="sb-robot-badge">PASİF</span></button>
       <button class="nav-item" onclick="switchTab('tab-content', this)"><span>İçerik &amp; Stok Görsel</span><span class="nav-count" id="sb-stock-cnt">-</span></button>
       <button class="nav-item" onclick="switchTab('tab-system', this)"><span>Sistem &amp; Ayarlar</span></button>
@@ -2685,6 +2803,123 @@
         </div>
       </div>
     </section>
+
+    <!-- BIO LINKLERİM STÜDYOSU (Linktree Alternatifi) -->
+    <section class="tab-pane" id="tab-bio">
+      <div class="bio-url-bar">
+        <span class="badge badge-ok">CANLI</span>
+        <span class="bio-url-code" id="bio-public-url">https://kamupersonelrehberiniz.me/bio/</span>
+        <button type="button" class="btn-outline btn-sm" onclick="copyBioUrl('https://kamupersonelrehberiniz.me/bio/')">Bio Linkini Kopyala</button>
+        <button type="button" class="btn-outline btn-sm" onclick="copyBioUrl('https://kamupersonelrehberiniz.me/link/')">Kısa Link (/link/)</button>
+        <a href="/bio/" target="_blank" rel="noopener noreferrer" class="btn-outline btn-sm">Yeni Sekmede Aç</a>
+        <button type="button" class="btn-outline btn-sm" onclick="downloadBioJson()">JSON İndir</button>
+        <button type="button" class="btn-white btn-sm" id="bio-save-btn" onclick="saveBioLinksToGitHub()">Kaydet &amp; Yayınla</button>
+      </div>
+      <div id="bio-status-note" style="font-size:12px;color:var(--text-2);margin-bottom:14px;">Veriler yükleniyor…</div>
+
+      <div class="bio-editor-grid">
+        <div>
+          <!-- Profil & Tema -->
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <div class="card-title">Profil, Tema &amp; Görünürlük</div>
+                <div class="card-sub">Değişiklikler sağdaki telefon önizlemesine anında yansır.</div>
+              </div>
+            </div>
+            <div class="bio-form-2">
+              <div class="field">
+                <label for="bio-prof-name">Görünen Ad</label>
+                <input type="text" id="bio-prof-name" class="input" oninput="onBioProfileChange()" placeholder="Kamu Personel Rehberi">
+              </div>
+              <div class="field">
+                <label for="bio-prof-handle">Kullanıcı Adı</label>
+                <input type="text" id="bio-prof-handle" class="input" oninput="onBioProfileChange()" placeholder="@kamupersonelrehberi">
+              </div>
+            </div>
+            <div class="field">
+              <label for="bio-prof-bio">Biyografi Metni</label>
+              <textarea id="bio-prof-bio" class="textarea" oninput="onBioProfileChange()" placeholder="Günlük güncel kamu haberleri ve ilanları sizlerle paylaşıyoruz..."></textarea>
+            </div>
+            <div class="bio-form-3">
+              <div class="field">
+                <label for="bio-prof-avatar">Logo / Avatar URL</label>
+                <input type="text" id="bio-prof-avatar" class="input" oninput="onBioProfileChange()" placeholder="/assets/img/kpr_brand_logo.png">
+              </div>
+              <div class="field">
+                <label for="bio-prof-theme">Tema</label>
+                <select id="bio-prof-theme" class="select" onchange="onBioProfileChange()">
+                  <option value="midnight">Gece Lacivert</option>
+                  <option value="glass">Açık Cam</option>
+                  <option value="emerald">Koyu Zümrüt</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="bio-prof-jobs-cnt">Öne Çıkan İlan Sayısı</label>
+                <input type="number" id="bio-prof-jobs-cnt" class="input" min="1" max="6" value="3" oninput="onBioProfileChange()">
+              </div>
+            </div>
+            <div class="bio-check-row">
+              <label class="bio-check-lbl"><input type="checkbox" id="bio-prof-verified" onchange="onBioProfileChange()"> Doğrulanmış Rozeti</label>
+              <label class="bio-check-lbl"><input type="checkbox" id="bio-prof-stats" onchange="onBioProfileChange()"> Canlı İlan/Haber Sayısı</label>
+              <label class="bio-check-lbl"><input type="checkbox" id="bio-prof-tools" onchange="onBioProfileChange()"> Hızlı Araçlar Kutusu</label>
+              <label class="bio-check-lbl"><input type="checkbox" id="bio-prof-jobs" onchange="onBioProfileChange()"> Son Açık İlanlar Listesi</label>
+            </div>
+          </div>
+
+          <!-- Bağlantılar -->
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <div class="card-title">Bio Bağlantıları</div>
+                <div class="card-sub">Boş URL'li veya pasif linkler ziyaretçilere gösterilmez. Sıralama ok tuşlarıyla değişir.</div>
+              </div>
+              <button type="button" class="btn-white btn-sm" onclick="addBioLink()">+ Yeni Link Ekle</button>
+            </div>
+            <div class="bio-preset-row">
+              <span style="font-size:11.5px;color:var(--text-3);align-self:center;">Hızlı ekle:</span>
+              <button type="button" class="btn-outline btn-sm" onclick="addBioPreset('whatsapp')">WhatsApp Kanalı</button>
+              <button type="button" class="btn-outline btn-sm" onclick="addBioPreset('youtube')">YouTube</button>
+              <button type="button" class="btn-outline btn-sm" onclick="addBioPreset('kpss')">KPSS Hesapla</button>
+              <button type="button" class="btn-outline btn-sm" onclick="addBioPreset('4b')">4/B 3+1 Aracı</button>
+              <button type="button" class="btn-outline btn-sm" onclick="addBioPreset('ikramiye')">İkramiye &amp; Kıdem</button>
+            </div>
+            <div id="bio-links-editor-list"></div>
+          </div>
+
+          <!-- Sosyal İkonlar -->
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <div class="card-title">Alt Sosyal Medya İkonları</div>
+                <div class="card-sub">Sayfanın en altında yuvarlak ikon olarak görünür.</div>
+              </div>
+            </div>
+            <div id="bio-socials-editor-list"></div>
+          </div>
+
+          <!-- Gerçek BIO_CLICK Analitiği -->
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <div class="card-title">Gerçek Bio Tıklama İstatistikleri</div>
+                <div class="card-sub">Supabase üzerindeki gerçek BIO_CLICK olayları (sahte veri yok).</div>
+              </div>
+            </div>
+            <div id="bio-click-stats-box" style="font-size:12.5px;color:var(--text-2);">Veri bekleniyor…</div>
+          </div>
+        </div>
+
+        <!-- Sağ Sabit Telefon Önizleme -->
+        <aside class="bio-phone-sticky" aria-label="Bio Canlı Önizleme">
+          <div style="font-size:12px;color:var(--text-2);font-weight:600;">Canlı Mobil Önizleme (360px)</div>
+          <div class="bio-phone-frame">
+            <iframe id="bio-live-preview-frame" src="/bio/?preview=1" title="Bio Linklerim Canlı Önizleme" onload="postBioPreview()"></iframe>
+          </div>
+          <button type="button" class="btn-outline btn-sm" onclick="refreshBioPreviewFrame()">Önizlemeyi Yenile</button>
+        </aside>
+      </div>
+    </section>
   </main>
 
   <div id="toast"></div>
@@ -2701,7 +2936,7 @@
 
     let STATE = {
       events: [], jobsData: null, newsData: null, aiBriefing: null,
-      agentRuns: null, stockManifest: null, config: null, computed: null,
+      agentRuns: null, stockManifest: null, config: null, bioConfig: null, computed: null,
       analyticsRpc: null, analyticsRange: 30, trendGranularity: 'daily', periodCompareMode: 'monthly'
     };
     let CHAT_HISTORY = [];
@@ -2756,6 +2991,7 @@
       'tab-traffic': ['Trafik & Aramalar', 'Referrer kanalları, site içi aramalar ve son 25 canlı hareket'],
       'tab-agents': ['Ajan Takibi & Komuta Merkezi', '6 otonom ajanın canlı durumu, büyüme/rakip araştırması ve GitHub Actions'],
       'tab-social': ['Sosyal Medya Stüdyosu', 'V1 Master kapak, 16 tema stok kütüphanesi, sesli 9:16 Reels stüdyosu ve çok kanallı hibrit kuyruk'],
+      'tab-bio': ['Bio Linklerim', 'Instagram biyografisi için markalı Linktree alternatifi (/bio/) düzenleyici ve canlı önizleme'],
       'tab-robot': ['Atama Robotu & Üye Yönetimi', 'Yayın aç/kapa kontrolü, Firebase üyeleri ve kötüye kullanım moderasyonu'],
       'tab-content': ['İçerik & Stok Görsel Yönetimi', 'Yayındaki AI haberler, kapak blur/karartma ayarları ve stok kütüphanesi'],
       'tab-system': ['Sistem & Ayarlar', 'Ajan anahtarları, GitHub token kasası ve resmi kaynak sağlığı']
@@ -2827,6 +3063,7 @@
       }
       if (id === 'tab-agents') fetchGitHubRuns();
       if (id === 'tab-social') window.KPRSocialStudio?.init();
+      if (id === 'tab-bio') { renderBioTab(); setTimeout(postBioPreview, 120); }
       if (id === 'tab-robot') fetchRobotAdminData();
     }
 
@@ -2864,7 +3101,7 @@
     async function refreshAllData() {
       try {
         const ts = Date.now();
-        const [rpcData, jR, nR, aiR, agR, grR, stR, cfR, shR] = await Promise.all([
+        const [rpcData, jR, nR, aiR, agR, grR, stR, cfR, shR, bioR] = await Promise.all([
           fetchAnalyticsDashboard(STATE.analyticsRange).catch(err => {
             console.warn('RPC fallback:', err);
             return null;
@@ -2876,7 +3113,8 @@
           fetch('/data/growth_strategy_report.json?t=' + ts).catch(() => null),
           fetch('/data/stock_library_manifest.json?t=' + ts).catch(() => null),
           fetch('/data/patron_config.json?t=' + ts).catch(() => null),
-          fetch('/data/scraper_health.json?t=' + ts).catch(() => null)
+          fetch('/data/scraper_health.json?t=' + ts).catch(() => null),
+          fetch('/data/bio_links.json?t=' + ts).catch(() => null)
         ]);
         if (rpcData) {
           STATE.analyticsRpc = rpcData;
@@ -2896,6 +3134,7 @@
         STATE.stockManifest = (stR && stR.ok) ? await stR.json() : null;
         STATE.config = (cfR && cfR.ok) ? await cfR.json() : null;
         STATE.scraperHealth = (shR && shR.ok) ? await shR.json() : null;
+        STATE.bioConfig = (bioR && bioR.ok) ? await bioR.json() : (STATE.bioConfig || JSON.parse(JSON.stringify(DEFAULT_BIO_CONFIG)));
 
         computeAnalytics();
         renderOverview();
@@ -2904,6 +3143,7 @@
         renderTrafficTab();
         renderSystemTab();
         renderBriefing();
+        renderBioTab();
       } catch (e) {
         console.error(e);
         toast('Veri yenileme sırasında hata oluştu.');
@@ -4931,6 +5171,380 @@
       }
     }
 
+    // =========================================================================
+    // BIO LINKLERİM STÜDYOSU (Markalı Linktree Alternatifi — /bio/)
+    // =========================================================================
+    const DEFAULT_BIO_CONFIG = {
+      version: '1.0',
+      updated_at: '2026-12-29T00:00:00Z',
+      profile: {
+        name: 'Kamu Personel Rehberi',
+        handle: '@kamupersonelrehberi',
+        bio: 'Günlük güncel kamu haberleri ve ilanları sizlerle paylaşıyoruz, takipte kalın.',
+        avatar_url: '/assets/img/kpr_brand_logo.png',
+        verified: true,
+        theme: 'midnight',
+        show_live_stats: true,
+        show_quick_tools: true,
+        show_featured_jobs: true,
+        featured_jobs_count: 3
+      },
+      links: [
+        { id: 'web-site', title: 'Web Sitemiz — Güncel Kamu İlanları', subtitle: 'Resmî Gazete, SBB, Kariyer Kapısı ve İŞKUR teyitli tüm açık kadrolar', url: 'https://kamupersonelrehberiniz.me/', icon: 'globe', badge: 'CANLI', featured: true, enabled: true },
+        { id: 'telegram-kanal', title: 'Telegram Kanalımız', subtitle: 'Yeni ilan ve duyurular yayımlandığı anda bildirim alın', url: 'https://t.me/kamupersonelrehberi', icon: 'telegram', badge: 'ANLIK', featured: false, enabled: true },
+        { id: 'whatsapp-kanal', title: 'WhatsApp Kanalımız', subtitle: 'Bağlantıyı Patron Paneli → Bio Linklerim ekranından ekleyebilirsiniz', url: '', icon: 'whatsapp', badge: '', featured: false, enabled: false }
+      ],
+      socials: [
+        { platform: 'instagram', label: 'Instagram', url: 'https://instagram.com/kamupersonelrehberi', enabled: true },
+        { platform: 'telegram', label: 'Telegram', url: 'https://t.me/kamupersonelrehberi', enabled: true },
+        { platform: 'whatsapp', label: 'WhatsApp', url: '', enabled: false },
+        { platform: 'youtube', label: 'YouTube', url: '', enabled: false }
+      ]
+    };
+
+    const BIO_ICON_OPTIONS = [
+      ['globe', 'Web / Dünya'],
+      ['telegram', 'Telegram'],
+      ['whatsapp', 'WhatsApp'],
+      ['instagram', 'Instagram'],
+      ['youtube', 'YouTube'],
+      ['calculator', 'Hesap Makinesi'],
+      ['wallet', 'Maaş / Cüzdan'],
+      ['book', 'Rehber / Kitap'],
+      ['bell', 'Bildirim Çanı'],
+      ['briefcase', 'İlan / İş'],
+      ['link', 'Genel Bağlantı']
+    ];
+
+    const BIO_PRESETS = {
+      whatsapp: { title: 'WhatsApp Kanalımız', subtitle: 'Yeni ilan duyuruları doğrudan telefonunuza gelsin', url: '', icon: 'whatsapp', badge: 'YENİ', featured: false, enabled: false },
+      youtube: { title: 'YouTube Kanalımız', subtitle: 'Kısa ilan özetleri ve başvuru rehberi videoları', url: '', icon: 'youtube', badge: '', featured: false, enabled: false },
+      kpss: { title: '2026 KPSS Puan Hesaplama', subtitle: 'P3, P93 ve P94 puanınızı netlerden anında hesaplayın', url: '/araclar/kpss-puan-hesaplama/', icon: 'calculator', badge: '', featured: false, enabled: true },
+      '4b': { title: '4/B 3+1 Kadro & 1 Yıl Bekleme', subtitle: '7433 sayılı Kanun kadro ve tayin tarihinizi görün', url: '/araclar/4b-kadro-ve-bekleme-suresi/', icon: 'briefcase', badge: 'YENİ', featured: false, enabled: true },
+      ikramiye: { title: 'Emekli İkramiyesi & Kıdem–İhbar', subtitle: '5434/5510 memur ve 1475/4857 işçi hesabı', url: '/araclar/emekli-ikramiyesi-ve-kidem-tazminati/', icon: 'wallet', badge: '', featured: false, enabled: true }
+    };
+
+    function isSafeBioUrl(raw) {
+      const s = String(raw || '').trim();
+      if (!s) return true;
+      if (s.startsWith('/') && !s.startsWith('//')) return true;
+      try {
+        const u = new URL(s);
+        return u.protocol === 'https:' || u.protocol === 'http:' || u.protocol === 'mailto:';
+      } catch (_) {
+        return false;
+      }
+    }
+
+    function ensureBioConfig() {
+      if (!STATE.bioConfig || typeof STATE.bioConfig !== 'object') {
+        STATE.bioConfig = JSON.parse(JSON.stringify(DEFAULT_BIO_CONFIG));
+      }
+      if (!STATE.bioConfig.profile) STATE.bioConfig.profile = JSON.parse(JSON.stringify(DEFAULT_BIO_CONFIG.profile));
+      if (!Array.isArray(STATE.bioConfig.links)) STATE.bioConfig.links = [];
+      if (!Array.isArray(STATE.bioConfig.socials)) STATE.bioConfig.socials = JSON.parse(JSON.stringify(DEFAULT_BIO_CONFIG.socials));
+      return STATE.bioConfig;
+    }
+
+    function postBioPreview() {
+      const frame = document.getElementById('bio-live-preview-frame');
+      if (!frame || !frame.contentWindow) return;
+      try {
+        frame.contentWindow.postMessage({ type: 'kpr-bio-preview', payload: ensureBioConfig() }, location.origin);
+      } catch (_) {}
+    }
+
+    function refreshBioPreviewFrame() {
+      const frame = document.getElementById('bio-live-preview-frame');
+      if (!frame) return;
+      frame.src = '/bio/?preview=1&t=' + Date.now();
+    }
+
+    function updateBioBadgeAndStatus() {
+      const cfg = ensureBioConfig();
+      const activeCnt = cfg.links.filter(l => l && l.enabled !== false && String(l.url || '').trim()).length;
+      const sb = document.getElementById('sb-bio-cnt');
+      if (sb) sb.textContent = activeCnt + ' LİNK';
+      const note = document.getElementById('bio-status-note');
+      if (note) {
+        const hasTok = Boolean((localStorage.getItem('kpr_gh_token') || '').trim());
+        const dt = cfg.updated_at ? new Date(cfg.updated_at).toLocaleString('tr-TR') : '-';
+        note.innerHTML = hasTok
+          ? `<span style="color:var(--ok);">● GitHub Token bağlı</span> — "Kaydet &amp; Yayınla" tuşu <code>website/data/bio_links.json</code> ve <code>docs/data/bio_links.json</code> dosyalarını birlikte günceller. Son kayıt: ${esc(dt)}`
+          : `<span style="color:var(--warn);">● GitHub Token bağlı değil</span> — Değişiklikleri canlı yayınlamak için Sistem &amp; Ayarlar sekmesinden token ekleyin veya <strong>JSON İndir</strong> ile yedek alın.`;
+      }
+    }
+
+    function renderBioLinksList() {
+      const box = document.getElementById('bio-links-editor-list');
+      if (!box) return;
+      const cfg = ensureBioConfig();
+      if (!cfg.links.length) {
+        box.innerHTML = '<div style="font-size:12.5px;color:var(--text-3);padding:12px 0;">Henüz bağlantı eklenmedi. Yukarıdan yeni link ekleyebilirsiniz.</div>';
+        return;
+      }
+      box.innerHTML = cfg.links.map((l, idx) => {
+        const enabled = l.enabled !== false;
+        const urlTrim = String(l.url || '').trim();
+        const emptyWarn = enabled && !urlTrim ? '<span class="bio-warn-inline">⚠ Boş URL — ziyaretçiye gösterilmez</span>' : '';
+        const badWarn = urlTrim && !isSafeBioUrl(urlTrim) ? '<span class="bio-warn-inline">⚠ Geçersiz protokol (yalnızca https://, http:// veya / yol)</span>' : '';
+        const iconOpts = BIO_ICON_OPTIONS.map(([val, lbl]) => `<option value="${val}"${l.icon === val ? ' selected' : ''}>${esc(lbl)}</option>`).join('');
+        return `<div class="bio-link-editor-item${enabled ? '' : ' disabled-item'}">
+          <div class="bio-item-head">
+            <strong style="font-size:12.5px;">#${idx + 1} ${esc(l.title || 'Yeni Bağlantı')}</strong>
+            <div class="bio-item-actions">
+              ${emptyWarn}${badWarn}
+              <label class="bio-check-lbl" style="font-size:11.5px;"><input type="checkbox"${enabled ? ' checked' : ''} onchange="onBioLinkField(${idx}, 'enabled', this.checked)"> Aktif</label>
+              <label class="bio-check-lbl" style="font-size:11.5px;"><input type="checkbox"${l.featured ? ' checked' : ''} onchange="onBioLinkField(${idx}, 'featured', this.checked)"> Öne Çıkar</label>
+              <button type="button" class="btn-outline btn-sm" onclick="moveBioLink(${idx}, -1)"${idx === 0 ? ' disabled' : ''} title="Yukarı">↑</button>
+              <button type="button" class="btn-outline btn-sm" onclick="moveBioLink(${idx}, 1)"${idx === cfg.links.length - 1 ? ' disabled' : ''} title="Aşağı">↓</button>
+              <button type="button" class="btn-outline btn-sm" style="color:var(--err);" onclick="removeBioLink(${idx})">Sil</button>
+            </div>
+          </div>
+          <div class="bio-form-2">
+            <div class="field" style="margin-bottom:0;">
+              <label>Başlık</label>
+              <input type="text" class="input" value="${esc(l.title || '')}" oninput="onBioLinkField(${idx}, 'title', this.value)" placeholder="Örn: Telegram Kanalımız">
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label>URL (https://... veya /yol/)</label>
+              <input type="text" class="input" value="${esc(l.url || '')}" oninput="onBioLinkField(${idx}, 'url', this.value)" placeholder="https://whatsapp.com/channel/...">
+            </div>
+          </div>
+          <div class="bio-form-3">
+            <div class="field" style="margin-bottom:0;">
+              <label>Alt Açıklama (isteğe bağlı)</label>
+              <input type="text" class="input" value="${esc(l.subtitle || '')}" oninput="onBioLinkField(${idx}, 'subtitle', this.value)" placeholder="Kısa açıklama">
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label>İkon</label>
+              <select class="select" onchange="onBioLinkField(${idx}, 'icon', this.value)">${iconOpts}</select>
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label>Rozet (isteğe bağlı)</label>
+              <input type="text" class="input" value="${esc(l.badge || '')}" oninput="onBioLinkField(${idx}, 'badge', this.value)" placeholder="YENİ / CANLI">
+            </div>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    function renderBioSocialsList() {
+      const box = document.getElementById('bio-socials-editor-list');
+      if (!box) return;
+      const cfg = ensureBioConfig();
+      box.innerHTML = cfg.socials.map((s, idx) => `
+        <div class="bio-form-3" style="align-items:end;margin-bottom:8px;">
+          <div class="field" style="margin-bottom:0;">
+            <label>${esc(s.label || s.platform)}</label>
+            <input type="text" class="input" value="${esc(s.url || '')}" oninput="onBioSocialField(${idx}, 'url', this.value)" placeholder="https://...">
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label>Etiket</label>
+            <input type="text" class="input" value="${esc(s.label || '')}" oninput="onBioSocialField(${idx}, 'label', this.value)">
+          </div>
+          <label class="bio-check-lbl" style="height:36px;"><input type="checkbox"${s.enabled !== false ? ' checked' : ''} onchange="onBioSocialField(${idx}, 'enabled', this.checked)"> Aktif Göster</label>
+        </div>
+      `).join('');
+    }
+
+    function renderBioTab() {
+      const cfg = ensureBioConfig();
+      const p = cfg.profile || {};
+      const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+      const setChk = (id, v) => { const el = document.getElementById(id); if (el) el.checked = Boolean(v); };
+      setVal('bio-prof-name', p.name || '');
+      setVal('bio-prof-handle', p.handle || '');
+      setVal('bio-prof-bio', p.bio || '');
+      setVal('bio-prof-avatar', p.avatar_url || '/assets/img/kpr_brand_logo.png');
+      setVal('bio-prof-theme', ['midnight', 'glass', 'emerald'].includes(p.theme) ? p.theme : 'midnight');
+      setVal('bio-prof-jobs-cnt', p.featured_jobs_count || 3);
+      setChk('bio-prof-verified', p.verified !== false);
+      setChk('bio-prof-stats', p.show_live_stats !== false);
+      setChk('bio-prof-tools', p.show_quick_tools !== false);
+      setChk('bio-prof-jobs', p.show_featured_jobs !== false);
+
+      renderBioLinksList();
+      renderBioSocialsList();
+      updateBioBadgeAndStatus();
+      renderBioClickStats();
+      postBioPreview();
+    }
+
+    function onBioProfileChange() {
+      const cfg = ensureBioConfig();
+      const p = cfg.profile;
+      const gVal = id => (document.getElementById(id)?.value || '').trim();
+      const gChk = id => Boolean(document.getElementById(id)?.checked);
+      p.name = gVal('bio-prof-name');
+      p.handle = gVal('bio-prof-handle');
+      p.bio = document.getElementById('bio-prof-bio')?.value || '';
+      p.avatar_url = gVal('bio-prof-avatar') || '/assets/img/kpr_brand_logo.png';
+      p.theme = gVal('bio-prof-theme') || 'midnight';
+      p.featured_jobs_count = Math.max(1, Math.min(6, parseInt(gVal('bio-prof-jobs-cnt'), 10) || 3));
+      p.verified = gChk('bio-prof-verified');
+      p.show_live_stats = gChk('bio-prof-stats');
+      p.show_quick_tools = gChk('bio-prof-tools');
+      p.show_featured_jobs = gChk('bio-prof-jobs');
+      postBioPreview();
+    }
+
+    function onBioLinkField(idx, field, val) {
+      const cfg = ensureBioConfig();
+      if (!cfg.links[idx]) return;
+      cfg.links[idx][field] = val;
+      if (field === 'enabled' || field === 'featured') {
+        renderBioLinksList();
+      }
+      updateBioBadgeAndStatus();
+      postBioPreview();
+    }
+
+    function moveBioLink(idx, dir) {
+      const cfg = ensureBioConfig();
+      const target = idx + dir;
+      if (target < 0 || target >= cfg.links.length) return;
+      const tmp = cfg.links[idx];
+      cfg.links[idx] = cfg.links[target];
+      cfg.links[target] = tmp;
+      renderBioLinksList();
+      postBioPreview();
+    }
+
+    function removeBioLink(idx) {
+      const cfg = ensureBioConfig();
+      cfg.links.splice(idx, 1);
+      renderBioLinksList();
+      updateBioBadgeAndStatus();
+      postBioPreview();
+    }
+
+    function addBioLink() {
+      const cfg = ensureBioConfig();
+      cfg.links.push({
+        id: 'link-' + Date.now(),
+        title: 'Yeni Bağlantı',
+        subtitle: '',
+        url: '',
+        icon: 'link',
+        badge: '',
+        featured: false,
+        enabled: false
+      });
+      renderBioLinksList();
+      updateBioBadgeAndStatus();
+      postBioPreview();
+    }
+
+    function addBioPreset(key) {
+      const preset = BIO_PRESETS[key];
+      if (!preset) return;
+      const cfg = ensureBioConfig();
+      cfg.links.push(Object.assign({ id: key + '-' + Date.now() }, preset));
+      renderBioLinksList();
+      updateBioBadgeAndStatus();
+      postBioPreview();
+      toast(`"${preset.title}" eklendi. URL alanını kontrol edip kaydedin.`);
+    }
+
+    function onBioSocialField(idx, field, val) {
+      const cfg = ensureBioConfig();
+      if (!cfg.socials[idx]) return;
+      cfg.socials[idx][field] = val;
+      postBioPreview();
+    }
+
+    function copyBioUrl(url) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(() => toast('Bağlantı kopyalandı: ' + url)).catch(() => toast(url));
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = url;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); toast('Bağlantı kopyalandı!'); } catch (_) { toast(url); }
+        document.body.removeChild(ta);
+      }
+    }
+
+    function downloadBioJson() {
+      const cfg = ensureBioConfig();
+      cfg.updated_at = new Date().toISOString();
+      const blob = new Blob([JSON.stringify(cfg, null, 2) + '\n'], { type: 'application/json;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'bio_links.json';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      toast('bio_links.json indirildi ✓');
+    }
+
+    async function renderBioClickStats() {
+      const box = document.getElementById('bio-click-stats-box');
+      if (!box) return;
+      let rows = [];
+      try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/site_analytics_events?event_type=eq.BIO_CLICK&select=job_title,referrer,created_at&order=created_at.desc&limit=500`, {
+          headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` }
+        });
+        if (res.ok) rows = await res.json();
+      } catch (_) {
+        rows = (STATE.events || []).filter(e => e && e.event_type === 'BIO_CLICK');
+      }
+      if (!Array.isArray(rows) || !rows.length) {
+        box.innerHTML = 'Henüz bio tıklama kaydı oluşmadı. Instagram biyografinize <code>https://kamupersonelrehberiniz.me/bio/</code> adresini eklediğinizde gerçek tıklamalar burada listelenir.';
+        return;
+      }
+      const counts = {};
+      rows.forEach(r => {
+        const k = r.job_title || 'Bağlantı';
+        counts[k] = (counts[k] || 0) + 1;
+      });
+      const sorted = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+      const maxVal = sorted[0][1] || 1;
+      box.innerHTML = `<div style="margin-bottom:10px;">Toplam gerçek tıklama (son 500 kayıt içinde): <strong>${rows.length}</strong></div>` +
+        sorted.slice(0, 12).map(([lbl, cnt]) => `
+          <div class="bar-row">
+            <div class="bar-top"><span>${esc(lbl)}</span><strong class="mono">${cnt}</strong></div>
+            <div class="bar-track"><div class="bar-fill" style="width:${Math.round((cnt / maxVal) * 100)}%;"></div></div>
+          </div>
+        `).join('');
+    }
+
+    async function saveBioLinksToGitHub() {
+      const cfg = ensureBioConfig();
+      const badLink = cfg.links.find(l => l && String(l.url || '').trim() && !isSafeBioUrl(l.url));
+      const badSocial = cfg.socials.find(s => s && String(s.url || '').trim() && !isSafeBioUrl(s.url));
+      if (badLink || badSocial) {
+        toast('Geçersiz URL protokolü var. Yalnızca https://, http:// veya / ile başlayan yollar kullanın.');
+        return;
+      }
+      const tok = (localStorage.getItem('kpr_gh_token') || '').trim();
+      if (!tok) {
+        toast('Önce Sistem & Ayarlar sekmesinden GitHub Token bağlayın veya JSON İndir kullanın.');
+        updateBioBadgeAndStatus();
+        return;
+      }
+      cfg.updated_at = new Date().toISOString();
+      const jsonStr = JSON.stringify(cfg, null, 2) + '\n';
+      const btn = document.getElementById('bio-save-btn');
+      if (btn) { btn.disabled = true; btn.textContent = 'Kaydediliyor…'; }
+      try {
+        await commitFileToGitHub('website/data/bio_links.json', jsonStr, 'chore(bio): link-in-bio yapilandirmasi guncellendi');
+        await commitFileToGitHub('docs/data/bio_links.json', jsonStr, 'chore(bio): docs bio_links senkronize edildi');
+        updateBioBadgeAndStatus();
+        toast('Bio Linklerim kaydedildi ve GitHub Pages yayına alındı ✓');
+      } catch (e) {
+        console.error(e);
+        toast('GitHub kayıt hatası: ' + e.message);
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = 'Kaydet & Yayınla'; }
+      }
+    }
+
     if (window.KPRFirebase) {
       window.KPRFirebase.consumeRedirectResult().catch(() => {});
       window.KPRFirebase.onAuthStateChanged(u => {
@@ -4952,6 +5566,8 @@
         const sp = new URLSearchParams(window.location.search);
         if (sp.get('tab') === 'social' || sp.get('pick')) {
           setTimeout(() => switchTabById('tab-social'), 120);
+        } else if (sp.get('tab') === 'bio') {
+          setTimeout(() => switchTabById('tab-bio'), 120);
         }
       } catch (_) {}
     }

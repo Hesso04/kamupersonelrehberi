@@ -35,8 +35,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/portal.css?v=9.1.0">
-  <link rel="stylesheet" href="/assets/css/editorial.css?v=9.1.0">
+  <link rel="stylesheet" href="/assets/css/portal.css?v=9.2.0">
+  <link rel="stylesheet" href="/assets/css/editorial.css?v=9.2.0">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -45,7 +45,7 @@
   "description": "Kocaeli’de başvuruya açık 6 güncel memur, sözleşmeli personel, belediye ve işçi alım ilanı.",
   "url": "https://kamupersonelrehberiniz.me/ilanlar/kocaeli/",
   "inLanguage": "tr-TR",
-  "dateModified": "2026-12-28",
+  "dateModified": "2026-12-29",
   "numberOfItems": 6
 }
 </script>
@@ -132,7 +132,7 @@
       <div class="ticker-viewport">
         <span class="ticker-item ticker-static-item">T.C. Resmî Gazete, SBB Kamu İlan Portalı ve Kariyer Kapısı teyitli güncel alım duyuruları</span>
       </div>
-      <span class="ticker-date">28.12.2026</span>
+      <span class="ticker-date">29.12.2026</span>
     </div>
   </div>
 
@@ -149,6 +149,12 @@
           </div>
         </a>
         <div class="header-right-tools">
+          <div class="notify-btn-wrap">
+            <button type="button" class="icon-tool-btn" id="kpr-notify-btn" aria-label="Bildirimler" aria-expanded="false" aria-controls="kpr-notify-drawer" title="Yeni İlan Bildirimleri">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            </button>
+            <span class="notify-dot-badge" id="kpr-notify-badge" hidden></span>
+          </div>
           <a href="https://t.me/kamupersonelrehberi" target="_blank" rel="noopener noreferrer" class="header-tg-btn" aria-label="Telegram İlan Kanalı" title="Telegram İlan Kanalı">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .37z"/></svg>
             <span>Telegram</span>
@@ -167,6 +173,7 @@
           <a href="/kariyer-robotu/" class="header-nav-link" data-career-robot-entry="1" style="display:none;">Atama Robotu</a>
           <a href="/haberler/" class="header-nav-link">Kamu Haberleri</a>
           <a href="/rehber/" class="header-nav-link">İstihdam Rehberi</a>
+          <a href="/araclar/" class="header-nav-link">Araçlar</a>
           <a href="/araclar/kpss-puan-hesaplama/" class="header-nav-link">KPSS Hesapla</a>
           <a href="/araclar/memur-maas-hesaplama/" class="header-nav-link">Maaş Hesapla</a>
           <a href="/sss/" class="header-nav-link">S.S.S.</a>
@@ -194,7 +201,7 @@
             <span class="article-meta-pill">Açık İlan: <strong>6 Duyuru</strong></span>
             <span class="article-meta-pill">Toplam Kontenjan: <strong>24+ Kadro</strong></span>
             <span class="article-meta-pill">KPSS Şartsız: <strong>5 İlan</strong></span>
-            <span class="article-meta-pill">Güncelleme: <strong>2026-12-28</strong></span>
+            <span class="article-meta-pill">Güncelleme: <strong>2026-12-29</strong></span>
           </div>
         </section>
 
@@ -245,6 +252,7 @@
             <li><a href="/ilanlar/">İl &amp; Kategori İlanları</a></li>
             <li><a href="/haberler/">Resmi Kamu Haberleri</a></li>
             <li><a href="/rehber/">KPSS &amp; İstihdam Rehberi</a></li>
+            <li><a href="/araclar/">Tüm Hesaplama Araçları</a></li>
             <li><a href="/araclar/kpss-puan-hesaplama/">KPSS Puan Hesaplama</a></li>
             <li><a href="/araclar/memur-maas-hesaplama/">2027 Memur Maaş Hesaplama</a></li>
             <li><a href="/sss/">Sıkça Sorulan Sorular</a></li>
@@ -338,7 +346,7 @@
           }
         } catch(_e){}
         var p = location.pathname || '/';
-        var cat = p.indexOf('/haber') === 0 ? 'Kamu Haberleri' : (p.indexOf('/rehber') === 0 ? 'İstihdam Rehberi' : ((p.indexOf('/ilanlar') === 0 || p.indexOf('/kategori') === 0 || p.indexOf('/mezuniyet') === 0) ? 'İl & Kategori Dizini' : (p.indexOf('/ilan') === 0 ? 'İlan Detay' : (p.indexOf('/araclar/memur-maas') === 0 ? 'Maaş Hesaplama Aracı' : (p.indexOf('/araclar') === 0 ? 'KPSS Aracı' : 'Kurumsal')))));
+        var cat = p.indexOf('/haber') === 0 ? 'Kamu Haberleri' : (p.indexOf('/rehber') === 0 ? 'İstihdam Rehberi' : ((p.indexOf('/ilanlar') === 0 || p.indexOf('/kategori') === 0 || p.indexOf('/mezuniyet') === 0) ? 'İl & Kategori Dizini' : (p.indexOf('/ilan') === 0 ? 'İlan Detay' : (p.indexOf('/araclar/memur-maas') === 0 ? 'Maaş Hesaplama Aracı' : (p.indexOf('/araclar/kpss') === 0 ? 'KPSS Aracı' : (p.indexOf('/araclar') === 0 ? 'Hesaplama Araçları' : 'Kurumsal'))))));
         var ref = (document.referrer || '').toLowerCase();
         var refLbl = ref.indexOf('t.me') !== -1 ? 'Telegram Kanalı' : (ref.indexOf('instagram') !== -1 ? 'Instagram' : (ref.indexOf('google.') !== -1 ? 'Google Arama' : (ref && ref.indexOf('kamupersonelrehberiniz.me') === -1 ? ref.replace(/^https?:\/\//,'').split('/')[0] : 'Doğrudan (Direct)')));
         fetch('https://lxffirosgbrfptnbjvdg.supabase.co/rest/v1/site_analytics_events', {
@@ -389,5 +397,6 @@
     })();
   </script>
   
+  <script defer src="/assets/js/notify_center.js?v=1.0.0"></script>
 </body>
 </html>

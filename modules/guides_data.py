@@ -1333,4 +1333,423 @@ GUIDES: List[Dict[str, Any]] = [
             ("EKPSS ile atanan memurun tayin hakkı farklı mıdır?", "Evet, engelli memurlar 657 DMK m.72 ve ilgili yönetmelik uyarınca engel durumuna bağlı yer değişikliği (tayin) hakkından aday memurluk kısıtlarına takılmadan bir defaya mahsus öncelikli yararlanabilir."),
         ],
     },
+    {
+        "slug": "iskur-kamu-isci-alimi-basvuru-rehberi",
+        "title": "İŞKUR Kamu İşçi Alımı (4/D) Adım Adım Başvuru ve Noter Kura Rehberi",
+        "category": "REHBER",
+        "category_label": "İŞKUR & 4/D İşçi",
+        "date": "2026-12-29",
+        "date_formatted": "29 Aralık 2026",
+        "meta_description": "İŞKUR e-Şube üzerinden 4/D sürekli işçi alımı başvuru adımları, aktif iş arama statüsü, ikamet kuralı, öncelikli aday belgeleri, noter kurası ve evrak teslim süreci.",
+        "excerpt": "esube.iskur.gov.tr ve e-Devlet üzerinden kamu kurumlarına sürekli işçi (4/D) başvurusu nasıl yapılır? İkamet şartı, 4 katı noter kurası, yedek liste ve kıdem tazminatı hakları.",
+        "body_html": """
+<p>Türkiye’de bakanlıklar, devlet hastaneleri, üniversiteler, belediyeler ve kamu iktisadi teşebbüsleri tarafından yürütülen <strong>4/D sürekli ve geçici kamu işçisi alımlarının</strong> neredeyse tamamı Türkiye İş Kurumu (<strong>İŞKUR</strong>) aracılığıyla gerçekleştirilir. 4857 sayılı İş Kanunu ve <em>Kamu Kurum ve Kuruluşlarına İşçi Alınmasında Uygulanacak Usul ve Esaslar Hakkında Yönetmelik</em> kapsamında yapılan bu alımlar, çoğu zaman KPSS puanı aranmaksızın noter kurası ile sonuçlandığı için yoğun ilgi görmektedir.</p>
+
+<div class="callout-box">
+  <div class="callout-box-title">Başvuru Öncesi 5 Kritik Kural (İŞKUR 4/D)</div>
+  <ul>
+    <li>Başvurular yalnızca <strong>esube.iskur.gov.tr</strong>, e-Devlet kapısı, ALO 170 hattı veya İŞKUR İl Müdürlükleri üzerinden yapılır; posta ya da kurum maili ile başvuru kabul edilmez.</li>
+    <li>Sistemde <strong>“İş Arama Statüsü: Aktif”</strong> olmayan adayların başvurusu tamamlanamaz; profil güncelleme ekranından bu alan mutlaka kontrol edilmelidir.</li>
+    <li>İl veya ilçe düzeyinde yayımlanan sürekli işçi ilanlarında, ilan tarihindeki <strong>Adrese Dayalı Nüfus Kayıt Sistemi (ADNKS)</strong> ikametgahı esas alınır.</li>
+    <li>İlan metninde aksi yazmadıkça her aday aynı kurumun ilanında <strong>yalnızca tek bir meslek koluna ve tek bir işyerine</strong> başvurabilir.</li>
+    <li>Noter kurasında kontenjanın <strong>4 katı kadar asıl ve 4 katı kadar yedek aday</strong> belirlenir; kurada çıkmak doğrudan işe başlamak anlamına gelmez, evrak ve şart incelemesi esastır.</li>
+  </ul>
+</div>
+
+<h2>1. İŞKUR e-Şube Adım Adım Başvuru Ekranı Nasıl Kullanılır?</h2>
+<p>Başvuru süresi çoğunlukla ilan yayım tarihinden itibaren <strong>5 iş günü</strong> (bazı bakanlık duyurularında 5–7 gün) ile sınırlıdır. Son gün yaşanan sistem yoğunluklarından etkilenmemek için aşağıdaki adımları başvuru penceresinin ilk iki gününde tamamlamanız önerilir:</p>
+<ol>
+  <li><strong>e-Devlet veya İŞKUR Girişi:</strong> <em>esube.iskur.gov.tr</em> adresine girin ve “İş Arayan” bölümünden e-Devlet şifrenizle oturum açın.</li>
+  <li><strong>Özgeçmiş ve İletişim Kontrolü:</strong> “Özgeçmiş” menüsünden cep telefonu numaranızın güncel olduğunu, mezuniyet bilgilerinizin YÖKSİS/MEB ile senkronize edildiğini ve öğrenim düzeyinizin doğru göründüğünü kontrol edin.</li>
+  <li><strong>İş Arama Statüsünü Aktife Alma:</strong> “Kişisel Bilgiler → İş Arama Statüsü” alanının <strong>Aktif</strong> olarak işaretli olduğundan emin olun. Pasif kalan hesaplar ilanlara tıkladığında uyarı verir ve başvuru kaydetmez.</li>
+  <li><strong>Kamu İlanlarını Filtreleme:</strong> “İş İlanları” ekranında <strong>“İşyeri Türü: Kamu”</strong> seçeneğini işaretleyin, ardından çalışmak istediğiniz ili, meslek adını veya ilan numarasını yazıp “Ara” butonuna basın.</li>
+  <li><strong>Özel Şartları Okuma ve Onaylama:</strong> İlan detayındaki yaş aralığı, eğitim seviyesi, sertifika, ehliyet, vardiyalı çalışmaya uygunluk ve deneyim maddelerini dikkatle okuyun. Uygunluk kutucuğunu onaylayarak başvurunuzu tamamlayın ve <strong>başvuru numarası / ekran çıktısını</strong> saklayın.</li>
+</ol>
+
+<h2>2. İkametgah (ADNKS) Kuralı ve Başvuru Engelleri</h2>
+<p>Kamu işçisi alımlarında en sık elenme sebeplerinin başında ikametgah uyumsuzluğu gelir. İŞKUR sistemi, başvuruda adayın <strong>ilanın yayımlandığı gün</strong> geçerli olan resmi adresini dikkate alır. İlan yayımlandıktan sonra e-Devlet’ten adres değişikliği yapmak ilgili ilana başvuru hakkı kazandırmaz. Aynı kural, ulusal düzeyde yayımlanan (Türkiye geneli) işçi ilanlarında ise aranmaz.</p>
+<div class="table-scroll-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>İlan Düzeyi</th>
+        <th>İkamet Şartı</th>
+        <th>Kimler Başvurabilir?</th>
+        <th>Tipik Örnek Kadrolar</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>İlçe / İl Düzeyi</strong></td>
+        <td>Zorunlu (ADNKS)</td>
+        <td>İlan tarihinde ilgili il veya ilçe sınırlarında ikamet edenler</td>
+        <td>Temizlik görevlisi, hastane klinik destek, bakım-onarım işçisi</td>
+      </tr>
+      <tr>
+        <td><strong>Ulusal (Türkiye Geneli)</strong></td>
+        <td>Aranmaz</td>
+        <td>81 ilden şartları sağlayan tüm T.C. vatandaşı adaylar</td>
+        <td>Bakanlık merkez/teknik kadrolar, uzmanlaşmış KİT işçilikleri</td>
+      </tr>
+      <tr>
+        <td><strong>KPSS Şartlı İşçi (399 dışı)</strong></td>
+        <td>İl veya Ulusal</td>
+        <td>İlgili KPSS puan türünden barajı geçen ve şartları taşıyanlar</td>
+        <td>Mühendis/tekniker işçi, KİT saha ve operasyon personeli</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>3. Öncelik Hakkı Sahipleri Kimlerdir?</h2>
+<p>Kamu Kurum ve Kuruluşlarına İşçi Alınmasında Uygulanacak Usul ve Esaslar Hakkında Yönetmeliğin 5. maddesi uyarınca bazı aday gruplarına <strong>öncelikli başvuru hakkı</strong> tanınır. Öncelik hakkı sahibi olmak doğrudan sınavsız veya kurasız atanmak anlamına gelmez; ancak adayların ayrı öncelikli listede değerlendirilmesini sağlar:</p>
+<ul>
+  <li>Terörle mücadelede malul sayılmayacak şekilde yaralananlar ve üstün başarı gösterenler (resmi sağlık kurulu ve komutanlık belgesi ile),</li>
+  <li>Tabii afetlerden zarar görenler veya kamulaştırma nedeniyle arazisi kamulaştırılanlar (ilgili resmi yazı ile),</li>
+  <li>Eski hükümlü, TMY (terör mağduru) veya %40 ve üzeri engelli statüsünde açılan özel kontenjanlara başvuranlar (durum belgesi ile),</li>
+  <li>İşe gönderilmede öncelik tanınan kamu görevlileri ve maden/tehlikeli iş kollarında yasal öncelik belgesine sahip olanlar.</li>
+</ul>
+<p>Öncelik hakkı işaretleyen adaylar, noter kurasına veya sözlü sınava çağrıldıklarında bu durumu ispatlayan resmi evrakı kurum komisyonuna teslim etmek zorundadır. Belge sunamayan adayların başvuruları iptal edilir.</p>
+
+<h2>4. Noter Kurası, 4 Katı Liste ve Evrak Teslim Süreci</h2>
+<p>KPSS puanı aranmayan sürekli işçi alımlarında başvurular kapandıktan sonra İŞKUR nihai aday listelerini ilgili kamu kurumuna iletir. Kurum, ilanında duyurduğu tarih ve yerde <strong>noter huzurunda canlı yayınlanan kura çekimini</strong> gerçekleştirir. Açık iş sayısının 4 katı kadar asıl ve 4 katı kadar yedek aday belirlenir. Kura sonucunda asıl listede yer alan adaylardan belirlenen tarihler arasında şu belgeler istenir:</p>
+<ul>
+  <li>Nüfus cüzdanı / T.C. kimlik kartı fotokopisi ve e-Devlet barkodlu yerleşim yeri (ikametgah) belgesi,</li>
+  <li>Mezuniyet belgesi / diploma (ilanda istenen öğrenim düzeyinin <em>ne altı ne de üstü</em> olmasına dikkat edilmelidir; bazı ilanlar üst öğrenim kısıtı getirir),</li>
+  <li>e-Devlet üzerinden alınan adli sicil kaydı ve erkek adaylar için askerlik durum belgesi,</li>
+  <li>İlanda belirtilmişse 5188 sayılı Kanun kapsamındaki özel güvenlik kimlik kartı, sürücü belgesi (ehliyet), hijyen/aşçılık/ustalık sertifikası veya SGK hizmet dökümü,</li>
+  <li>Güvenlik görevlisi, şoför veya ağır bakım-onarım kadroları için tam teşekküllü devlet hastanesinden alınacak sağlık kurulu raporu.</li>
+</ul>
+<p>Tüm belgelerin eksiksiz kontrol edilmesi için <a href="/rehber/e-devlet-kamu-ilan-basvuru-belgeleri-kontrol-listesi/">e-Devlet Başvuru Belgeleri Kontrol Listesi</a> sayfamızdan yararlanabilirsiniz. Asıl listede olup evrak teslim etmeyen veya şartları sağlamadığı anlaşılan adayların yerine noter kurasındaki sıraya göre yedek adaylar davet edilir.</p>
+
+<h2>5. 4/D Sürekli İşçi Hakları, Ücret ve Kıdem Tazminatı</h2>
+<p>Kura ve <a href="/rehber/guvenlik-sorusturmasi-ve-arsiv-arastirmasi-rehberi/">7315 sayılı Kanun kapsamındaki arşiv araştırmasını</a> geçerek işe başlayan sürekli işçiler 4857 sayılı İş Kanunu ve kurumun taraf olduğu <strong>Toplu İş Sözleşmesi (TİS)</strong> hükümlerine tabidir. Memurlardan (4/A ve 4/B) farklı olarak sürekli işçilere yılda 52 günlük <strong>ilave tediye (ikramiye)</strong>, TİS kapsamında yemek, yol, giyim ve yakacak yardımı, gece zammı ve fazla mesai ücretleri ödenir. Emeklilik veya haklı fesih durumunda bir tam yılı dolduran işçiler için kıdem tazminatı hesabı 1475 sayılı Kanun madde 14 uyarınca yıllık tavanı aşmamak üzere giydirilmiş brüt ücret üzerinden yapılır.</p>
+<p>Güncel kıdem tazminatı tavanını ve ihbar sürenizi hesaplamak için <a href="/araclar/emekli-ikramiyesi-ve-kidem-tazminati/">Memur Emekli İkramiyesi ve 4/D Kıdem–İhbar Hesaplama Aracı</a>’nı kullanabilir, KPSS şartı aramayan güncel duyuruları <a href="/kategori/kpss-sartsiz-ilanlar/">KPSS Şartsız Kamu İlanları</a> ile <a href="/kategori/surekli-isci-alimlari/">Sürekli İşçi Alımları</a> sayfalarımızdan takip edebilirsiniz.</p>
+""",
+        "faqs": [
+            ("İŞKUR kamu işçi alımında KPSS puanı gerekir mi?", "Çoğu 4/D sürekli işçi alımında (temizlik, güvenlik, klinik destek, bakım-onarım vb.) KPSS puanı aranmaz ve yerleştirme noter kurası ile yapılır. Ancak bazı teknik kadrolarda veya KİT ilanlarında KPSS puan şartı konulabilir."),
+            ("İŞKUR iş arama statüsü pasifken başvuru yapılabilir mi?", "Hayır. İŞKUR e-Şube üzerinde iş arama statünüz aktif değilse sistem başvurunuzu onaylamaz. Özgeçmiş/Kişisel Bilgiler menüsünden statünüzü aktife aldıktan sonra başvuru yapabilirsiniz."),
+            ("İlan yayımlandıktan sonra ikametgahımı değiştirsem başvurabilir miyim?", "Hayır. İl veya ilçe düzeyindeki sürekli işçi alımlarında ilanın yayımlandığı tarihte ADNKS’de kayıtlı olan resmi ikametgah esas alınır."),
+            ("Aynı kurumun birden fazla işçi kadrosuna başvurulabilir mi?", "Kılavuzda aksi belirtilmediği sürece adaylar aynı kurumun ilanında yalnızca bir meslek kolu ve bir görev yeri tercih edebilir; birden fazla başvuru yapılması halinde tüm başvurular geçersiz sayılabilir."),
+            ("Kura sonucu asıl listede çıktım, kesin işe alındım mı?", "Hayır. Noter kurası yalnızca evrak teslimine ve mülakat/uygulama aşamasına hak kazanmayı sağlar. İlanın yaş, öğrenim, sertifika ve güvenlik/arşiv araştırması şartlarını taşıdığınız doğrulandıktan sonra atamanız yapılır."),
+        ],
+    },
+    {
+        "slug": "saglik-bakanligi-personel-ve-isci-alimi-rehberi",
+        "title": "Sağlık Bakanlığı Personel (4/B) ve Sürekli İşçi (4/D) Alımı Başvuru Rehberi",
+        "category": "ATAMA_KADRO",
+        "category_label": "Sağlık İstihdamı",
+        "date": "2026-12-29",
+        "date_formatted": "29 Aralık 2026",
+        "meta_description": "Sağlık Bakanlığı 4/B sözleşmeli personel (ÖSYM KPSS) ve 4/D sürekli işçi (İŞKUR noter kurası) alım şartları, branşlar, 3+1 kadro hakkı ve ÇKYS/zimmet süreci.",
+        "excerpt": "Hemşire, ebe, sağlık teknikeri, büro personeli (4/B) ile temizlik, güvenlik ve klinik destek işçisi (4/D) alımlarında başvuru kanalları, puan türleri ve atama süreci.",
+        "body_html": """
+<p>Türkiye’de yıllık toplam kontenjan açısından en geniş kamu istihdam kapısı <strong>T.C. Sağlık Bakanlığı (YHGM)</strong> tarafından yürütülen alımlardır. Sağlık Bakanlığı alımları tek bir yöntemle değil, iki ayrı yasal statü ve iki farklı başvuru kanalı üzerinden yapılır: <strong>657 sayılı Kanun 4/B sözleşmeli personel alımları</strong> ve <strong>4857 sayılı İş Kanunu 4/D sürekli işçi alımları</strong>. Her alımın takvimi ve kontenjanı yalnızca Resmî Gazete, ÖSYM veya İŞKUR’da yayımlanan resmi kılavuzlarla kesinleşir; bu rehberde resmi mevzuata dayalı başvuru işleyişini ve adayların dikkat etmesi gereken kritik noktaları özetliyoruz.</p>
+
+<div class="callout-box">
+  <div class="callout-box-title">Resmi Doğruluk Notu</div>
+  <p>Henüz Resmî Gazete, ÖSYM veya İŞKUR üzerinden yayımlanmamış alımlara ilişkin sosyal medyada dolaşan tahmini tarih ve kontenjan söylentilerine itibar edilmemelidir. Şu an başvuruya açık doğrulanmış ilanları <a href="/">ana sayfamızdan</a> ve <a href="/kategori/surekli-isci-alimlari/">Sürekli İşçi Alımları</a> sayfasından canlı takip edebilirsiniz.</p>
+</div>
+
+<h2>1. Sağlık Bakanlığı 4/B Sözleşmeli ve 4/D Sürekli İşçi Karşılaştırması</h2>
+<p>Adayların ilk karar vermesi gereken nokta, hedefledikleri unvanın ÖSYM tercihine mi yoksa İŞKUR kurasına mı tabi olduğudur. Aşağıdaki tablo iki kanal arasındaki temel farkları net biçimde göstermektedir:</p>
+<div class="table-scroll-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Kriter</th>
+        <th>4/B Sözleşmeli Personel</th>
+        <th>4/D Sürekli İşçi</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Yasal Dayanak</strong></td>
+        <td>657 DMK Madde 4/B &amp; 7433 sayılı Kanun</td>
+        <td>4857 sayılı İş Kanunu &amp; TİS</td>
+      </tr>
+      <tr>
+        <td><strong>Başvuru Kanalı</strong></td>
+        <td>ÖSYM AİS (KPSS Tercih Kılavuzu)</td>
+        <td>İŞKUR e-Şube (<em>esube.iskur.gov.tr</em>)</td>
+      </tr>
+      <tr>
+        <td><strong>Yerleştirme Yöntemi</strong></td>
+        <td>KPSS P3 / P93 / P94 puan üstünlüğü (Mülakatsız)</td>
+        <td>Noter huzurunda kura çekimi (KPSS’siz)</td>
+      </tr>
+      <tr>
+        <td><strong>İkamet Şartı</strong></td>
+        <td>Aranmaz (81 ilden tüm iller tercih edilebilir)</td>
+        <td>Zorunlu (il bazlı ADNKS adresi esas alınır)</td>
+      </tr>
+      <tr>
+        <td><strong>Başlıca Unvanlar</strong></td>
+        <td>Hemşire, ebe, paramedik, sağlık teknikeri, psikolog, büro, destek</td>
+        <td>Temizlik görevlisi, güvenlik görevlisi (silahsız), klinik destek, bakım-onarım</td>
+      </tr>
+      <tr>
+        <td><strong>Kadroya Geçiş / Tayin</strong></td>
+        <td>3+1 modeli (3 yıl sonra 4/A kadro + 1 yıl sonra nakil)</td>
+        <td>Belirsiz süreli sürekli işçi kadrosu; kurum içi yer değişikliği yönetmeliğine tabi</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>2. 4/B Sözleşmeli Sağlık Personeli Alımında Kritik Kurallar</h2>
+<p>ÖSYM aracılığıyla yayımlanan Sağlık Bakanlığı tercih kılavuzlarında lisans mezunları <strong>KPSS P3</strong>, ön lisans mezunları <strong>KPSS P93</strong> ve ortaöğretim (sağlık meslek lisesi / düz lise) mezunları <strong>KPSS P94</strong> puan türüyle tercih yapar. Tercih döneminde adayların en çok gözden kaçırdığı dört kural şunlardır:</p>
+<ol>
+  <li><strong>ÖSYM Mezuniyet ve Nitelik Kodu Uyumu:</strong> Her kadro için 4 haneli ÖSYM nitelik kodu aranır. Örneğin lisans hemşirelik ile ön lisans paramedik veya tıbbi sekreterlik kodları birbiri yerine kullanılamaz. Tercih öncesinde <a href="/rehber/osym-merkezi-atama-tercih-stratejisi-ve-nitelik-kodlari/">ÖSYM Nitelik Kodları Rehberi</a>’ni incelemeniz hak kaybını önler.</li>
+  <li><strong>1 Yıl Bekleme (Fesih) Kısıtı:</strong> Hâlihazırda 4/B sözleşmeli olarak görev yapıp sözleşmesini kendi isteğiyle fesheden personel, istisnalar (üst/farklı mesleki unvana geçiş vb.) dışında 1 yıl geçmeden yeniden 4/B pozisyonlarına yerleşemez. Kendi durumunuzu <a href="/araclar/4b-kadro-ve-bekleme-suresi/">4/B 3+1 ve 1 Yıl Bekleme Süresi Hesaplayıcı</a> ile hemen kontrol edebilirsiniz.</li>
+  <li><strong>Sertifika ve Özel Koşullar:</strong> Koruma ve güvenlik görevlisi kadrolarında geçerlilik süresi dolmamış özel güvenlik kimlik kartı ve boy-kilo şartı; şoför kadrolarında ilgili sınıf ehliyet ve SRC belgesi; teknik kadrolarda ilgili bölüm mezuniyeti aranır.</li>
+  <li><strong>Üst Öğrenim Çatışması:</strong> KPSS’ye girdiği tarihten sonra bir üst öğrenimden mezun olan adayların tercih kılavuzundaki özel açıklamaları ve ÖSYM’nin üst öğrenim duyurularını dikkatle okumaları gerekir.</li>
+</ol>
+
+<h2>3. 4/D Sürekli İşçi Alımlarında Başvuru ve Kura Ayrıntıları</h2>
+<p>Sağlık Bakanlığı’nın şehir hastaneleri, devlet hastaneleri ve il sağlık müdürlükleri için açtığı 4/D sürekli işçi alımlarında başvurular İŞKUR üzerinden alınır. Başvuru sürecinin tüm ekran adımları için <a href="/rehber/iskur-kamu-isci-alimi-basvuru-rehberi/">İŞKUR Kamu İşçi Alımı Adım Adım Başvuru Rehberi</a>’ne göz atabilirsiniz.</p>
+<ul>
+  <li><strong>Tek İl ve Tek Meslek Kısıtı:</strong> İŞKUR ekranında sadece ilan tarihinde ikamet ettiğiniz ildeki açık işyerlerinden <em>tek bir meslek kolu</em> seçebilirsiniz.</li>
+  <li><strong>Güvenlik Görevlisi Şartı:</strong> Hastane özel güvenlik kadrolarında çoğunlukla 5188 sayılı Kanun kapsamında geçerli özel güvenlik kimlik kartı, belirli yaş sınırı (ilan metnine göre genellikle 40 yaşını doldurmamış olma) ve gece/vardiyalı çalışmaya engel sağlık sorunu bulunmaması şartı aranır.</li>
+  <li><strong>Klinik Destek ve Temizlik Görevlisi:</strong> Bu kadrolarda öğrenim düzeyi şartı (genellikle en az ilköğretim veya en az ortaöğretim — ilan metninde belirtilir) kesin olarak kontrol edilir. Kılavuzda belirtilen üst öğrenim sınırı varsa ona da dikkat edilmelidir.</li>
+</ul>
+
+<h2>4. Yerleşme Sonrası: ÇKYS, Zimmet ve Göreve Başlama</h2>
+<p>ÖSYM veya noter kurası sonuçlarının açıklanmasının ardından adaylar için <strong>atamaya esas belge teslim süreci</strong> başlar. Belgeler ilgili İl Sağlık Müdürlüğü veya Bakanlık Yönetim Hizmetleri Genel Müdürlüğü (YHGM) komisyonunca incelenir; ardından <a href="/rehber/guvenlik-sorusturmasi-ve-arsiv-arastirmasi-rehberi/">arşiv araştırması / güvenlik soruşturması</a> yürütülür. İncelemesi tamamlanan adayların isimleri <strong>Çekirdek Kaynak Yönetim Sistemi (ÇKYS)</strong> üzerine düşürülür ve <em>“zimmete düşme”</em> aşamasıyla birlikte tebligat süresi başlar.</p>
+<ul>
+  <li>Aynı ilde ikamet eden adaylar tebligatı izleyen iş günü, farklı ildeki adaylar ise kural olarak <strong>15 gün</strong> içinde görev yerlerine başvurarak sözleşme/iş başı işlemlerini tamamlar.</li>
+  <li>Göreve başlayan 4/B sağlık personeli, <strong>3 yıllık fiili hizmetin ardından</strong> 4/A memur kadrosuna geçiş hakkı kazanır ve 1 yıl daha aynı yerde çalıştıktan sonra mazeret/kurum içi tayin hakkından tam yararlanır.</li>
+  <li>Sağlık çalışanlarının net maaş ve Ocak 2027 zam senaryolarını görmek için <a href="/araclar/memur-maas-hesaplama/">2027 Memur Maaş Hesaplama Robotu</a>’nu, KPSS net tahmini için <a href="/araclar/kpss-puan-hesaplama/">KPSS Puan Hesaplama Aracı</a>’nı kullanabilirsiniz.</li>
+</ul>
+
+<h2>5. Sık Yapılan Hatalar ve Başvuru Güvenlik Kontrolü</h2>
+<p>Sağlık Bakanlığı personel ve işçi alımlarında her dönem yüzlerce aday, küçük teknik hatalar yüzünden yerleştirme hakkını kaybetmektedir. Özellikle yüksek kontenjanlı alımlarda başvuru ekranını kapatmadan önce aşağıdaki dört kontrolün yapılması hayati önem taşır:</p>
+<ul>
+  <li><strong>Yanlış İl veya Unvan Kodu Seçimi:</strong> ÖSYM tercihlerinde hastanelerin il merkezinde mi yoksa uzak ilçelerde mi olduğunu kontrol edin. 4/B sözleşmeli personel atandığı yerde 3+1 yılı tamamlamadan (sağlık/eş mazereti istisnaları hariç) yer değişikliği yapamadığı için rastgele tercih yapmak 1 yıllık yeniden başvuru yasağı riski doğurur.</li>
+  <li><strong>Nöbet ve Gece Vardiyası Planlaması:</strong> Şehir hastaneleri ve acil servislerde görev alacak hemşire, ebe, paramedik, güvenlik görevlisi ve klinik destek işçilerinin önemli bir bölümü 24/7 vardiyalı sistemde çalışır. Tercih öncesi ailevi ve ulaşım koşullarınızı gerçekçi değerlendirin.</li>
+  <li><strong>Sertifika Tarih Şartı:</strong> Güvenlik kimlik kartı, sürücü belgesi, SRC veya mesleki sertifika istenen kadrolarda ilgili belgenin <em>son başvuru tarihinden önce</em> alınmış ve geçerlilik süresinin dolmamış olması gerekir. Sonuç belgesi veya başvuru dekontu geçerli kabul edilmez.</li>
+  <li><strong>Eğitim Düzeyi Uyumsuzluğu:</strong> KPSS B grubunda lisans mezunu olan bir aday ön lisans veya lise kadrosunu tercih edemez. İŞKUR işçi alımlarında ise kılavuzda “en az ilköğretim” yazıyorsa lisans mezunları başvurabilse de, bazı ilanlarda açıkça “en fazla ortaöğretim” üst sınırı getirilebilmektedir; her ilan metni tek tek okunmalıdır.</li>
+</ul>
+
+<h2>6. Döner Sermaye, Taban Ödeme ve Nöbet Ücretleri Hakkında Temel Bilgi</h2>
+<p>Sağlık Bakanlığı kadrolarında görev yapan 4/B sözleşmeli sağlık personelinin aylık geliri yalnızca temel sözleşme ücretinden ibaret değildir. Kurumun performans mevzuatı kapsamında <strong>taban ödeme</strong> ve hastanenin gelir/puan durumuna göre değişen <strong>teşvik ek ödemesi</strong> ile gece/hafta sonu çalışılan fazla mesailer için <strong>nöbet ücreti</strong> ayrıca hesaplanır. Sürekli işçi (4/D) kadrolarında ise Toplu İş Sözleşmesi uyarınca aylık temel yevmiyenin yanında gece zammı, yemek-yol yardımı, resmi tatil mesaisi ve yılda dört taksit hâlinde ödenen 52 günlük ilave tediye hakkı bulunur. Bu kalemler görev yapılan hastanenin basamağına (devlet hastanesi, eğitim ve araştırma hastanesi, şehir hastanesi) göre farklılık gösterir; kesin tutarlar yürürlükteki mali genelgeler ve toplu iş sözleşmesi çerçevesinde bordroyla belirlenir.</p>
+""",
+        "faqs": [
+            ("Sağlık Bakanlığı 4/B alımlarında mülakat yapılıyor mu?", "Hayır. Sağlık Bakanlığı’nın ÖSYM KPSS tercih kılavuzuyla gerçekleştirdiği 4/B sözleşmeli sağlık ve destek personeli alımlarında sözlü sınav/mülakat uygulanmaz; yerleştirme doğrudan puan üstünlüğüne göre yapılır."),
+            ("Sağlık Bakanlığı işçi alımlarına başka ilden başvurulabilir mi?", "Hayır. İŞKUR üzerinden açılan 4/D sürekli işçi alımlarında ilanın yayımlandığı tarihte ADNKS’de kayıtlı bulunduğunuz ildeki pozisyonlara başvurabilirsiniz."),
+            ("4/B sağlık personeli kaç yıl sonra kadroya geçer?", "7433 sayılı Kanun’daki 3+1 kuralına göre 3 yıl fiili çalışma sonunda talebi halinde 4/A memur kadrosuna atanır; ardından 1 yıl daha aynı görev yerinde görev yaptıktan sonra nakil/tayin hakları açılır."),
+            ("ÇKYS’de zimmete düşme ne anlama gelir?", "Çekirdek Kaynak Yönetim Sistemi’nde (ÇKYS) adınızın görünmesi, evrak ve güvenlik/arşiv araştırması onayınızın tamamlanıp atama kararınızın onaylandığı ve göreve başlama süresinin başladığı anlamına gelir."),
+            ("Yeni alım duyurularını en hızlı nereden teyit edebilirim?", "Sağlık Bakanlığı’nın resmi YHGM duyuru sayfası, Resmî Gazete, ÖSYM ve İŞKUR portallarıyla eşzamanlı güncellenen Kamu Personel Rehberi ana sayfasını ve Telegram kanalımızı takip edebilirsiniz."),
+        ],
+    },
+    {
+        "slug": "cocuk-gelisimi-ve-sosyal-hizmetler-kamu-alimi-rehberi",
+        "title": "Çocuk Gelişimi, Sosyal Hizmet ve Eğitim Destek Kadroları Kamu Alım Rehberi",
+        "category": "ATAMA_KADRO",
+        "category_label": "Meslek & Atama",
+        "date": "2026-12-29",
+        "date_formatted": "29 Aralık 2026",
+        "meta_description": "Lisans ve ön lisans Çocuk Gelişimi, Sosyal Hizmet, Psikoloji ve eğitim destek mezunları için kamu alım kanalları, KPSS puan türleri, 4/B kadroları ve nitelik kodları.",
+        "excerpt": "ASHB, Sağlık Bakanlığı, MEB, Adalet Bakanlığı, üniversiteler ve belediyelerde Çocuk Gelişimi ve Sosyal Hizmet mezunlarının başvurabileceği güncel kamu kadroları ve şartlar.",
+        "body_html": """
+<p>Türkiye’de <strong>Çocuk Gelişimi, Sosyal Hizmet, Okul Öncesi Eğitimi, Psikoloji ve PDR</strong> bölümlerinden mezun olan adaylar, hem merkezi bakanlıkların 4/B sözleşmeli alımlarında hem de üniversite, belediye ve özel bütçeli kuruluşların ilanlarında çok çeşitli istihdam kanallarına sahiptir. Ancak lisans (4 yıllık) ve ön lisans (2 yıllık) mezunlarının KPSS puan türleri, ÖSYM nitelik kodları ve başvurabildikleri kurumlar birbirinden belirgin biçimde ayrılır.</p>
+
+<div class="callout-box">
+  <div class="callout-box-title">Özet Eşleşme Tablosu (Lisans vs. Ön Lisans)</div>
+  <ul>
+    <li><strong>Lisans Çocuk Gelişimi / Sosyal Hizmet / Psikoloji:</strong> <strong>KPSS P3</strong> puanıyla Çocuk Gelişimcisi, Sosyal Çalışmacı, Psikolog, Aile Sosyal Destek Personeli ve 4001 düz memurluk/büro kadrolarına başvurabilir.</li>
+    <li><strong>Ön Lisans Çocuk Gelişimi (2 Yıllık):</strong> <strong>KPSS P93</strong> puanıyla üniversite kreş/anaokulları, belediye çocuk etkinlik merkezleri, ASHB bakım personeli, büro/destek personeli ve 3001 genel ön lisans kadrolarına başvurabilir.</li>
+    <li>Açık ilanları mezuniyet düzeyinize göre tek tıkla görmek için <a href="/mezuniyet/lisans-memur-alimlari/">Lisans İlanları</a> ve <a href="/mezuniyet/onlisans-memur-alimlari/">Ön Lisans İlanları</a> hub sayfalarımızı ziyaret edebilirsiniz.</li>
+  </ul>
+</div>
+
+<h2>1. Hangi Kamu Kurumları Bu Alanlardan Personel Alımı Yapar?</h2>
+<p>Adayların yalnızca tek bir bakanlığı beklemesi fırsatların önemli bölümünü kaçırmalarına yol açar. Aşağıdaki tabloda ilgili mezunların düzenli olarak alım gördüğü başlıca kamu kurumları ve kadro unvanları özetlenmiştir:</p>
+<div class="table-scroll-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Kamu Kurumu</th>
+        <th>Başlıca Kadro / Unvanlar</th>
+        <th>Alım Kanalı &amp; Statü</th>
+        <th>Puan Türü</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Aile ve Sosyal Hizmetler Bakanlığı (ASHB)</strong></td>
+        <td>Çocuk Gelişimcisi, Sosyal Çalışmacı, Psikolog, ASDEP, Çocuk Bakıcısı/Destek</td>
+        <td>Kariyer Kapısı / ÖSYM (4/B Sözleşmeli)</td>
+        <td>KPSS P3 / P93 / P94</td>
+      </tr>
+      <tr>
+        <td><strong>Sağlık Bakanlığı (YHGM)</strong></td>
+        <td>Çocuk Gelişimcisi, Sosyal Çalışmacı, Psikolog, Sağlık Teknikeri</td>
+        <td>ÖSYM Merkezi Tercih (4/B Sözleşmeli)</td>
+        <td>KPSS P3</td>
+      </tr>
+      <tr>
+        <td><strong>Adalet Bakanlığı</strong></td>
+        <td>Pedagog, Psikolog, Sosyal Çalışmacı (Adli Destek / İKM dışı uzman)</td>
+        <td>Kariyer Kapısı + Sözlü Sınav (4/A &amp; 4/B)</td>
+        <td>KPSS P3</td>
+      </tr>
+      <tr>
+        <td><strong>Üniversiteler (Uygulama &amp; Hastane)</strong></td>
+        <td>Çocuk Gelişimcisi, Büro Personeli, Çocuk Bakım Destek Elemanı</td>
+        <td>Üniversite Portalı / Kariyer Kapısı (4/B)</td>
+        <td>KPSS P3 / P93</td>
+      </tr>
+      <tr>
+        <td><strong>Belediyeler &amp; İştirak Şirketleri</strong></td>
+        <td>Okul Öncesi Eğitmeni, Kreş Öğretmeni, Sosyal Hizmet Uzmanı, Büro</td>
+        <td>İlan.gov.tr (4/A Memur) veya Belediye Şirketi</td>
+        <td>KPSS P3 / P93 veya KPSS’siz</td>
+      </tr>
+      <tr>
+        <td><strong>Millî Eğitim Bakanlığı (MEB)</strong></td>
+        <td>Okul Öncesi Öğretmenliği (formasyon/lisans şartı ile)</td>
+        <td>ÖSYM + MEB Akademi / Atama Süreci</td>
+        <td>İlgili Öğretmenlik Sınavı</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>2. Çocuk Gelişimi Lisans ve Ön Lisans Arasındaki Kritik Fark</h2>
+<p>En sık karıştırılan konulardan biri, 2 yıllık ön lisans Çocuk Gelişimi mezunlarının “Çocuk Gelişimcisi” unvanlı kadrolara başvurup başvuramayacağıdır. Sağlık Bakanlığı ve ASHB’de <strong>“Çocuk Gelişimcisi” (Sağlık Hizmetleri / Mesleki Teknik kadro)</strong> unvanı kural olarak yalnızca 4 yıllık lisans Çocuk Gelişimi veya Çocuk Gelişimi ve Eğitimi mezunlarına verilir. Ön lisans mezunları ise ilan metninde açıkça <em>“Çocuk Gelişimi ön lisans programından mezun olmak”</em> şartı yazan destek, bakım, kreş yardımcısı, yurt/gündüz bakım evi ve <strong>3001</strong> (herhangi bir ön lisans) kadrolarına başvurmalıdır.</p>
+<p>Açıköğretim Fakültesi (AÖF) ve uzaktan eğitim üzerinden alınan Çocuk Gelişimi diplomaları, YÖK tarafından denk ve örgün programla eşdeğer kabul edildiği sürece kamu personel alımlarında geçerlidir; ancak bazı özel hastane veya kreş ilanları staj/uygulama belgesi ya da belirli bir süre SGK hizmet dökümü talep edebilir.</p>
+
+<h2>3. KPSS’siz veya Belediye/Üniversite Alternatif Başvuru Kanalları</h2>
+<p>KPSS puanı beklenen bandın altında kalan adaylar için üç alternatif kanal öne çıkar:</p>
+<ul>
+  <li><strong>Belediye İştirak Şirketleri (Gündüz Bakımevleri / Kreşler):</strong> Büyükşehir ve ilçe belediyelerinin açtığı kreşlerde çalıştırılacak eğitmen ve yardımcı personel alımları İŞKUR Kurumdışı Kamu İşçi ilanları üzerinden KPSS şartı aranmaksızın yayımlanır.</li>
+  <li><strong>Sertifika Destekli 4/B Büro Kadroları:</strong> 6225 kodlu Bilgisayar İşletmenliği sertifikasına veya üniversite transkriptinde bilgisayar dersi muafiyetine sahip olan adaylar, alan dışı 4001/3001 büro personeli kadrolarında şansını artırabilir.</li>
+  <li><strong>İŞKUR ve Geçici/Sürekli İşçi İlanları:</strong> Kamu kurumlarının çocuk bakımı, aile destek ve engelli/yaşlı bakım projelerinde zaman zaman İŞKUR üzerinden alım açılır; süreç detayları için <a href="/rehber/iskur-kamu-isci-alimi-basvuru-rehberi/">İŞKUR Kamu İşçi Alımı Rehberi</a>’ni okuyabilirsiniz.</li>
+</ul>
+
+<h2>4. Başvuru Öncesi Evrak ve Puan Kontrol Listesi</h2>
+<ol>
+  <li><strong>YÖKSİS Mezuniyet Kodu:</strong> e-Devlet’teki mezuniyet belgenizde yazan program adını ve ilandaki 4 haneli ÖSYM nitelik kodunu birebir karşılaştırın.</li>
+  <li><strong>Deneyim ve SGK Hizmet Dökümü:</strong> Bazı üniversite ve belediye ilanları <em>“en az 1 veya 2 yıl alanında çalışmış olmak”</em> şartı koyar; yalnızca barkodlu SGK hizmet dökümü ve meslek kodu uyumu kabul edilir.</li>
+  <li><strong>Sınav Sonuç Geçerliliği:</strong> Lisans P3 ve ön lisans P93 puanları 2 yıl geçerlidir; güncel netlerinizden puan tahmini için <a href="/araclar/kpss-puan-hesaplama/">KPSS Puan Hesaplama Robotu</a>’nu kullanabilirsiniz.</li>
+  <li><strong>Başvuru Kanalı Teyidi:</strong> Merkezi bakanlık ilanlarında <a href="/rehber/kariyer-kapisi-basvuru-rehberi-adim-adim/">Kariyer Kapısı Başvuru Rehberi</a> adımlarını izleyip “Başvuru Alındı” barkodlu belgesini mutlaka indirin.</li>
+</ol>
+
+<h2>5. Sözlü Sınav, Uygulama Değerlendirmesi ve Yerleşme Sonrası Süreç</h2>
+<p>Adalet Bakanlığı bünyesindeki pedagog, psikolog ve sosyal çalışmacı alımları ile bazı yerel yönetim ve üniversite ilanlarında yazılı veya sözlü değerlendirme uygulanır. Bu sınavlarda adaylara temel mesleki mevzuat (5395 sayılı Çocuk Koruma Kanunu, 6284 sayılı Kanun, 2828 sayılı SHÇEK Kanunu), vaka yaklaşımı, çocuk gelişim dönemleri ve kamu etik ilkeleri sorulur. Hazırlık sürecinde <a href="/rehber/kamu-mulakat-sinavi-hazirlik-ve-degerlendirme-kriterleri/">Kamu Mülakat Sınavı Hazırlık Rehberi</a>’nden yararlanabilirsiniz.</p>
+<p>Ayrıca Aile ve Sosyal Hizmetler Bakanlığı’nın yatılı çocuk evleri, bakım ve rehabilitasyon merkezleri ile gündüzlü sosyal hizmet merkezlerinde vardiyalı çalışma düzeni uygulanabilir. Görev yerinin niteliğini ve atandıktan sonraki 3+1 kadroya geçiş takvimini <a href="/araclar/4b-kadro-ve-bekleme-suresi/">4/B 3+1 Kadro ve Bekleme Süresi Hesaplayıcı</a> ile incelemeniz, uzun vadeli kariyer planlamanızda netlik sağlar.</p>
+
+<h2>6. Sık Yapılan Bölüm ve Belge Hataları</h2>
+<p>Çocuk Gelişimi ve Sosyal Hizmet adaylarının başvurularda en sık yaşadığı reddedilme gerekçeleri arasında şunlar yer alır: pedagojik formasyon veya özel eğitim sertifikasını yanlış yüklemek, barkodsuz SGK dökümü eklemek, lisans mezunu olduğu hâlde ön lisans (P93) ilanına başvurmak ve deneyim şartında staj süresini fiili çalışma gibi hesaplamak. Staj süreleri, kılavuzda aksi belirtilmedikçe SGK hizmet dökümünde uzun vadeli sigorta kolu olarak görünmediği için deneyim yılı hesabına dâhil edilmez.</p>
+<p>Adayların mezuniyet belgelerini YÖKSİS üzerinden kontrol etmesi, varsa sertifikalarını e-Devlet barkodlu biçimde PDF formatında hazır tutması ve yalnızca resmi başvuru ekranından işlem yapması süreç risklerini ortadan kaldırır. Güncel tüm bakanlık, üniversite ve belediye duyurularını <a href="/kategori/sozlesmeli-personel/">4/B Sözleşmeli Personel</a> ve <a href="/kategori/universite-personeli/">Üniversite Personeli</a> sayfalarımızdan anlık takip edebilir, net maaş karşılaştırmalarını <a href="/araclar/memur-maas-hesaplama/">2027 Memur Maaş Hesaplama Robotu</a> ile yapabilirsiniz.</p>
+""",
+        "faqs": [
+            ("Ön lisans Çocuk Gelişimi mezunu hastanede Çocuk Gelişimcisi olabilir mi?", "Hayır. Kamu hastanelerindeki ve bakanlıklardaki Çocuk Gelişimcisi kadroları lisans düzeyinde (KPSS P3) açılır. Ön lisans mezunları (KPSS P93) kendi öğrenim düzeyine ayrılan bakım, destek, kreş veya 3001 kadrolarına başvurabilir."),
+            ("AÖF Çocuk Gelişimi diploması kamu atamalarında geçerli mi?", "Evet. YÖK onaylı Açıköğretim veya uzaktan eğitim Çocuk Gelişimi diplomaları KPSS ve 4/B kamu alımlarında örgün diplomalarla aynı yasal geçerliliğe sahiptir."),
+            ("Sosyal Hizmet ve Çocuk Gelişimi alımlarında mülakat var mı?", "ASHB ve Sağlık Bakanlığı’nın merkezi 4/B alımlarının büyük çoğunluğunda mülakat yapılmaz ve puan üstünlüğü esastır. Adalet Bakanlığı pedagog/sosyal çalışmacı alımlarında ise yazılı veya sözlü sınav uygulanır."),
+            ("Bu bölüm mezunları belediye kreşlerine KPSS’siz başvurabilir mi?", "Evet. Belediyelerin doğrudan kadrolu memur (4/A) ilanları KPSS ister; ancak belediye iştirak şirketlerinin İŞKUR Kurumdışı üzerinden açtığı kreş ve gündüz bakımevi personel alımlarında çoğu zaman KPSS şartı aranmaz."),
+            ("Hangi KPSS puan türü ile tercih yapmalıyım?", "4 yıllık lisans mezunları KPSS P3, 2 yıllık ön lisans mezunları KPSS P93 puan türünü kullanır; lise Çocuk Gelişimi ve Eğitimi mezunları KPSS P94 veya KPSS’siz İŞKUR ilanlarına başvurabilir."),
+        ],
+    },
+    {
+        "slug": "enerji-ve-kit-kurumlari-personel-alimi-rehberi",
+        "title": "EÜAŞ, TEİAŞ, TPAO, TCDD ve KİT Kurumları Personel & İşçi Alım Rehberi",
+        "category": "ATAMA_KADRO",
+        "category_label": "KİT & Enerji",
+        "date": "2026-12-29",
+        "date_formatted": "29 Aralık 2026",
+        "meta_description": "EÜAŞ, TEİAŞ, TPAO, BOTAŞ, TCDD, DHMİ ve TMO gibi KİT kurumlarında 399 sayılı KHK sözleşmeli ve 4857 daimi işçi alım şartları, KPSS/İŞKUR kanalları ve özlük hakları.",
+        "excerpt": "Enerji ve ulaştırma KİT’lerinde 399 KHK sözleşmeli pozisyonlarla İŞKUR sürekli işçi kadroları arasındaki farklar, vardiya/saha sağlık şartları ve 7433 kadro uyarısı.",
+        "body_html": """
+<p><strong>Elektrik Üretim A.Ş. (EÜAŞ), TEİAŞ, TPAO, BOTAŞ, TCDD Taşımacılık, DHMİ, TMO ve Türkşeker</strong> gibi Kamu İktisadi Teşebbüsleri (KİT), sundukları yüksek başlangıç ücretleri, ikramiye ve sosyal haklar nedeniyle memur ve işçi adaylarının en çok araştırdığı kurumlar arasında yer alır. KİT kurumlarında personel istihdamı tek tip değildir; adayların <strong>399 sayılı KHK eki (II) sayılı cetvel kapsamındaki sözleşmeli pozisyonlar</strong> ile <strong>4857 sayılı İş Kanunu kapsamındaki daimi işçi kadrolarını</strong> birbirinden doğru ayırması gerekir.</p>
+
+<div class="callout-box">
+  <div class="callout-box-title">Önemli Mevzuat Uyarısı (7433 Sayılı Kanun &amp; 399 KİT)</div>
+  <p>657 sayılı Kanun 4/B sözleşmeli personeline tanınan <strong>“3+1 yıl sonra otomatik kadroya geçiş”</strong> hakkı, <strong>399 sayılı KHK’ye tabi KİT sözleşmeli personeline kendiliğinden uygulanmaz</strong>. İki statü farklı mevzuata tabidir; 399 KİT personeli zaten yüksek iş güvencesine sahiptir ancak tayin, görevde yükselme ve 657 4/A’ya geçiş kuralları kendi mevzuatına göre yürütülür.</p>
+</div>
+
+<h2>1. KİT Kurumlarında İki Ana İstihdam Kanalı</h2>
+<p>Enerji ve ulaştırma KİT’leri hem masa başı/mühendislik hem de santral, rafineri, demiryolu ve saha operasyonları için iki farklı kanal üzerinden personel alır:</p>
+<div class="table-scroll-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Kriter</th>
+        <th>399 KHK Sözleşmeli (II sayılı cetvel)</th>
+        <th>Daimi İşçi (4857 İş Kanunu)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Başvuru Kanalı</strong></td>
+        <td>ÖSYM KPSS Merkezi Yerleştirme (KPSS-2026/1, 2026/2 vb.)</td>
+        <td>İŞKUR e-Şube (<em>esube.iskur.gov.tr</em>)</td>
+      </tr>
+      <tr>
+        <td><strong>Sınav &amp; Seçim</strong></td>
+        <td>Mülakatsız, doğrudan KPSS P3 / P93 puan sıralaması</td>
+        <td>İlana göre KPSS’li sözlü/uygulama veya noter kurası</td>
+      </tr>
+      <tr>
+        <td><strong>Başlıca Unvanlar</strong></td>
+        <td>Mühendis, mimar, tekniker, memur, ambar memuru, ARFF, hareket memuru</td>
+        <td>Makine/elektrik bakım, kaynakçı, sondaj, tren teşkil, kimya laboratuvarı, şoför</td>
+      </tr>
+      <tr>
+        <td><strong>Ücret &amp; Ek Ödeme</strong></td>
+        <td>Temel ücret + başarı/kıdem ücreti + yabancı dil (YDS) ödemesi</td>
+        <td>TİS günlük yevmiyesi + ilave tediye (52 gün) + vardiya/saha primi</td>
+      </tr>
+      <tr>
+        <td><strong>Tayin / Becayiş</strong></td>
+        <td>Kurum içi eş/sağlık mazereti ve becayiş ağırlıklı</td>
+        <td>TİS hükümleri ve işletme/bölge müdürlüğü kadro ihtiyacına bağlı</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>2. Enerji ve Ulaştırma KİT’lerinde Aranan Özel Sağlık ve Saha Şartları</h2>
+<p>KİT ilanlarının önemli bir bölümü termik/hidroelektrik santraller, yüksek gerilim trafoları, petrol-doğalgaz sahaları veya demiryolu hatları gibi <strong>tehlikeli ve çok tehlikeli iş sınıflarındadır</strong>. Bu nedenle başvuru öncesinde şu dört özel koşulu kontrol etmek büyük önem taşır:</p>
+<ul>
+  <li><strong>Sağlık Kurulu Raporu:</strong> “Çok tehlikeli işlerde çalışabilir”, “vardiyalı/gece çalışmaya elverişlidir”, “yüksekte çalışabilir” ve renk körlüğü/işitme/görme standartlarını belirten tam teşekküllü hastane raporu istenir.</li>
+  <li><strong>Psikoteknik ve Renk Ayrımı Testi:</strong> TCDD (tren teşkil/makinist), TEİAŞ (yüksek gerilim/ekat) ve DHMİ (ARFF/hava trafik) kadrolarında özel mevzuata göre renk körlüğü testi veya psikoteknik yeterlilik aranır.</li>
+  <li><strong>Mesleki Yeterlilik ve Bölüm Uyumu:</strong> Elektrik-elektronik, makine, kimya, jeoloji, petrol-doğalgaz, mekatronik, raylı sistemler ve ilgili meslek lisesi/ön lisans bölümleri için birebir mezuniyet ve çoğu zaman EKAT veya MYK belgesi talep edilir.</li>
+  <li><strong>İkamet ve Seyahat Engeli:</strong> İŞKUR üzerinden açılan daimi işçi alımlarında genellikle santralin veya işletme müdürlüğünün bulunduğu il/ilçede ikamet şartı varken; ÖSYM merkezi 399 KHK yerleştirmelerinde ikamet şartı aranmaz.</li>
+</ul>
+
+<h2>3. 399 KHK Sözleşmeli ile 657 4/A Memuriyet Arasındaki Temel Farklar</h2>
+<p>KİT’lerin 399 sayılı KHK pozisyonları, aynı mezuniyetteki düz 4/A memurluk kadrolarına kıyasla özellikle mühendis, tekniker ve belirli işletme unvanlarında daha yüksek başlangıç net geliri ve ek ödeme avantajı sunar. Detaylı gelir kalemlerini ve kesintileri <a href="/rehber/kit-399-khk-sozlesmeli-personel-maas-ve-atama-rehberi/">KİT 399 KHK Maaş ve Atama Rehberi</a>’nde, 2026–2027 genel memur maaş projeksiyonlarını ise <a href="/araclar/memur-maas-hesaplama/">2027 Memur Maaş Hesaplama Robotu</a>’nda inceleyebilirsiniz.</p>
+<p>Öte yandan 399 KHK kapsamındaki bir çalışan, KPSS puanıyla başka bir kurumun 4/A memur kadrosuna veya akademik kadroya geçmek istediğinde 657 4/B’deki <strong>1 yıl bekleme cezasına tabi değildir</strong>. Ayrıca KİT ilanları arasında çok sayıda <a href="/rehber/iskur-kamu-isci-alimi-basvuru-rehberi/">İŞKUR daimi işçi</a> pozisyonu bulunduğundan hem ÖSYM tercih dönemlerini hem de İŞKUR kamu ilanları sekmesini eşzamanlı takip etmek başarı şansını yükseltir.</p>
+
+<h2>4. Başvuru Öncesi Stratejik Kontrol Listesi</h2>
+<ol>
+  <li><strong>Doğru Puan Türünü Hedefleyin:</strong> Lisans mühendis/uzman için P3, ön lisans tekniker/büro için P93, meslek lisesi teknik işçi için P94 veya noter kurası gerekir. Netlerinizi <a href="/araclar/kpss-puan-hesaplama/">KPSS Puan Hesaplama Aracı</a>’nda test edin.</li>
+  <li><strong>Sertifika ve YDS Avantajını Değerlendirin:</strong> BOTAŞ, TPAO, DHMİ ve TEİAŞ gibi kurumlarda bazı 399 KHK pozisyonları için YDS D/C/B seviye puanı şartı aranır; 7106/7109 gibi ÖSYM özel koşul kodlarını kontrol edin.</li>
+  <li><strong>Vardiya ve Taşra Gerçekliğini Değerlendirin:</strong> Santral, rafineri ve maden sahaları çoğu zaman ilçe merkezlerinde ve 3 vardiyalı sistemdedir. Tercih öncesi görev yerini haritadan incelemek göreve başladıktan sonra istifa/hak kaybı yaşamanızı önler.</li>
+  <li><strong>Resmi Kılavuz Teyidi:</strong> Tüm güncel KİT, enerji ve sürekli işçi ilanlarını <a href="/kategori/surekli-isci-alimlari/">Sürekli İşçi Alımları</a> ve <a href="/ilanlar/">İl &amp; Kategori İlan Dizini</a> üzerinden doğrudan resmi PDF bağlantılarıyla kontrol edin.</li>
+</ol>
+
+<h2>5. Kurum Bazlı Öne Çıkan Alım Kalıpları (EÜAŞ, TPAO, TEİAŞ, TCDD, DHMİ)</h2>
+<p>Her KİT kuruluşunun kendine özgü işletme yapısı ve kadro profili bulunur. Adayların başvuru öncesi kurumların hangi pozisyonlara yoğunlaştığını bilmesi hazırlık sürecini kısaltır:</p>
+<ul>
+  <li><strong>EÜAŞ &amp; TEİAŞ (Elektrik Üretim ve İletim):</strong> Elektrik, elektronik, makine, enerji sistemleri ve kontrol-otomasyon mezunlarına yönelik yüksek kontenjanlı tekniker, mühendis ve santral/trafo bakım işçisi alımları yapar. Yüksek gerilim hatlarında çalışacak personel için EKAT belgesi ve sahaya elverişli sağlık kurulu raporu öne çıkar.</li>
+  <li><strong>TPAO &amp; BOTAŞ (Petrol ve Doğal Gaz):</strong> Sondaj, üretim, jeoloji, jeofizik, petrol-doğalgaz mühendisliği ve boru hattı işletme alanlarında dönemsel uzman/mühendis ile İŞKUR üzerinden saha teknik işçisi istihdam eder; bazı mühendislik kadrolarında yabancı dil belgesi belirleyicidir.</li>
+  <li><strong>TCDD &amp; TCDD Taşımacılık:</strong> Demiryolu hat bakım onarım, tren teşkil işçisi, mekaniker, makinist ve hareket memuru pozisyonları için raylı sistemler ve makine/elektrik bölümü mezunlarını tercih eder; psikoteknik değerlendirme ve görme/işitme keskinliği şartları titizlikle incelenir.</li>
+  <li><strong>DHMİ &amp; Türkşeker / TMO:</strong> DHMİ’de ARFF (kurtarma ve yangınla mücadele) ve hava trafik kontrolörü kadroları için özel boy-kilo, sağlık ve yabancı dil koşulları uygulanır. Türkşeker ve TMO ise mevsimlik/kampanya ve sürekli işçi kadrolarıyla birlikte gıda, ziraat, makine ve idari uzman alımları gerçekleştirir.</li>
+</ul>
+
+<h2>6. KİT Emeklilik, İkramiye ve Kıdem Tazminatı Hesabı</h2>
+<p>399 sayılı KHK kapsamındaki sözleşmeli personel 5510 sayılı Kanun kapsamında sosyal güvenliğe tabidir; 4857 sayılı İş Kanunu kapsamındaki daimi işçiler ise emeklilik veya haklı fesih hâlinde kıdem tazminatını yıllık tavan sınırı içinde giydirilmiş brüt ücret üzerinden alır. Hem memur emekli ikramiyesi hem de işçi kıdem/ihbar tazminatı hesaplarını güncel Temmuz–Aralık 2026 HMB katsayıları ve Ocak 2027 senaryolarıyla karşılaştırmak için <a href="/araclar/emekli-ikramiyesi-ve-kidem-tazminati/">Emekli İkramiyesi ve Kıdem–İhbar Tazminatı Hesaplama Aracı</a>’nı kullanabilirsiniz.</p>
+""",
+        "faqs": [
+            ("KİT 399 KHK personeli 3+1 ile kadroya geçer mi?", "Hayır. 7433 sayılı Kanun ile getirilen 3+1 kadroya geçiş hakkı 657 DMK 4/B sözleşmeli personelini kapsar; 399 sayılı KHK’ye tabi KİT sözleşmeli personeli bu düzenlemeye otomatik dahil değildir."),
+            ("EÜAŞ, TEİAŞ ve TPAO işçi alımları KPSS’li mi yoksa kurayla mı yapılır?", "Kurumdan kuruma ve ilan dönemine göre değişir. Bazı KİT’ler İŞKUR üzerinden KPSS puanıyla sözlü/uygulama sınavına çağırırken, bazı beden/bakım-onarım kadrolarında doğrudan noter kurası uygulanır."),
+            ("KİT’lerde çalışmak için YDS puanı zorunlu mu?", "Tüm kadrolarda zorunlu değildir; ancak özellikle enerji, petrol-doğalgaz ve havacılık KİT’lerindeki bazı mühendislik ve uzmanlık kodlarında YDS (ör. D veya C düzeyi) şartı veya yabancı dil ek tazminatı avantajı bulunur."),
+            ("Renk körlüğü olan adaylar TEİAŞ veya TCDD teknik kadrolarına girebilir mi?", "Çok tehlikeli elektrik, sinyalizasyon ve demiryolu emniyet kadrolarında tam teşekküllü sağlık kurulu raporu ve renk ayrımı yeterliliği arandığından ilan kılavuzundaki sağlık şartları mutlaka kontrol edilmelidir."),
+            ("399 KHK sözleşmelisi istifa ederse 1 yıl bekleme cezası alır mı?", "Hayır. 1 yıl yeniden istihdam kısıtı 657 DMK 4/B sözleşmeli personeli içindir; 399 KHK’den istifa eden bir personel başka kurumların 4/A, 4/B veya 399 ilanlarına beklemeden başvurabilir."),
+        ],
+    },
 ]
+

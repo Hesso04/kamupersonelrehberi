@@ -7,8 +7,12 @@
 - Ana Sayfa: https://kamupersonelrehberiniz.me/
 
 ## İnteraktif Araçlar
+- [Tüm Kamu Hesaplama Araçları Merkezi](https://kamupersonelrehberiniz.me/araclar/): Ücretsiz 5 kamu mevzuatı ve sınav hesaplayıcısı.
 - [2027 Memur Maaş ve Zam Hesaplama Robotu](https://kamupersonelrehberiniz.me/araclar/memur-maas-hesaplama/): Güncel HMB katsayıları ve enflasyon senaryolarına göre unvan bazlı net maaş tahmini.
 - [2026 KPSS Puan Hesaplama Robotu](https://kamupersonelrehberiniz.me/araclar/kpss-puan-hesaplama/): GY/GK netlerinden KPSS P3, P93 ve P94 puan hesaplama.
+- [Memur Emekli İkramiyesi ve 4/D Kıdem–İhbar Hesaplama](https://kamupersonelrehberiniz.me/araclar/emekli-ikramiyesi-ve-kidem-tazminati/): 5434/5510 ve 1475/4857 mevzuatına göre ikramiye, kıdem ve ihbar tazminatı.
+- [4/B 3+1 Kadroya Geçiş ve 1 Yıl Bekleme Süresi Aracı](https://kamupersonelrehberiniz.me/araclar/4b-kadro-ve-bekleme-suresi/): 7433 sayılı Kanun kadro/tayin takvimi ve Ek m.1 bekleme süresi denetimi.
+- [657 DMK Derece–Kademe ve Gösterge Hesaplama](https://kamupersonelrehberiniz.me/araclar/derece-kademe-hesaplama/): Giriş/tavan derece, 8 yıl bonusu ve aylık gösterge hesaplayıcı.
 
 ## İlan Dizinleri ve Hub Sayfaları
 - [Tüm İl, Kategori ve Mezuniyet İlan Dizini](https://kamupersonelrehberiniz.me/ilanlar/)
@@ -43,8 +47,9 @@
 - [Tekirdağ](https://kamupersonelrehberiniz.me/ilanlar/tekirdag/): 3 açık ilan
 
 ## İçerik ve Beslemeler
-- [Kamu Başvuru ve Mevzuat Rehberleri](https://kamupersonelrehberiniz.me/rehber/): 16 detaylı rehber makale.
+- [Kamu Başvuru ve Mevzuat Rehberleri](https://kamupersonelrehberiniz.me/rehber/): 20 detaylı rehber makale.
 - [Kamu Haberleri](https://kamupersonelrehberiniz.me/haberler/): Onaylı resmi duyuru ve mevzuat haberleri.
+- [Resmî Bağlantı Merkezi (Bio)](https://kamupersonelrehberiniz.me/bio/): Güncel duyuru kanalları ve hızlı araç bağlantıları.
 - [RSS 2.0 Beslemesi](https://kamupersonelrehberiniz.me/rss.xml)
 - [Ana Site Haritası](https://kamupersonelrehberiniz.me/sitemap.xml)
 - [Google News Site Haritası (Son 48 Saat)](https://kamupersonelrehberiniz.me/news-sitemap.xml)
