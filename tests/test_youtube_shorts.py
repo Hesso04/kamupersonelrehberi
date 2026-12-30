@@ -196,13 +196,22 @@ class TestPatronUiAndWorkflowParity(unittest.TestCase):
             'id="ss-export-ready-box"',
             'id="ss-shorts-sfx-sel"',
             'id="ss-shorts-theme-sel"',
+            'id="ss-shorts-cam-sel"',
+            'id="ss-reels-cam-sel"',
+            'id="ss-bg-video-file"',
+            'value="gold_prestige"',
+            'value="breaking_crimson"',
+            'value="midnight_navy"',
+            'value="gimbal_orbit"',
             "/assets/js/vendor/mp4-muxer.min.js?v=5.2.2",
-            "/assets/js/mp4_webcodecs_exporter.js?v=1.0.0",
-            "/assets/js/reels_motion_canvas.js?v=2.2.1",
-            "/assets/js/yt_shorts_motion_canvas.js?v=1.1.0",
-            "/assets/js/social_studio_ui.js?v=5.2.1",
+            "/assets/js/mp4_webcodecs_exporter.js?v=1.1.0",
+            "/assets/js/reels_motion_canvas.js?v=3.0.0",
+            "/assets/js/yt_shorts_motion_canvas.js?v=2.0.0",
+            "/assets/js/social_studio_ui.js?v=5.3.0",
         ):
             self.assertIn(token, html_txt, f"Missing {token} in patron/index.html")
+        for removed in ('value="soft_pearl"', 'value="aurora_mist"', 'value="emerald_civic"', 'value="warm_sand"'):
+            self.assertNotIn(removed, html_txt, f"Legacy theme {removed} should be removed from patron/index.html")
 
     def test_workflow_contains_youtube_secrets_and_action(self) -> None:
         wf_txt = (ROOT_DIR / ".github" / "workflows" / "social_studio_autopilot.yml").read_text(encoding="utf-8")

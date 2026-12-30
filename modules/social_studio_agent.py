@@ -985,6 +985,7 @@ def publish_due_posts(queue_id: Optional[int] = None, force: bool = False) -> bo
                     eff_voice_id = str(rp.get("reels_voice_id") or cfg.get("reels_voice_id") or "tr-TR-EmelNeural").strip()
                     eff_voice_custom = str(rp.get("reels_voice_text") or "").strip()
                     eff_reels_style = str(rp.get("reels_style") or cfg.get("reels_style") or "auto").strip()
+                    eff_cam = str(rp.get("reels_camera_mode") or cfg.get("reels_camera_mode") or "gimbal_orbit").strip()
                     eff_subtitles = (
                         bool(rp.get("reels_subtitles"))
                         if rp.get("reels_subtitles") is not None
@@ -1033,6 +1034,7 @@ def publish_due_posts(queue_id: Optional[int] = None, force: bool = False) -> bo
                         voiceover_voice=eff_voice_id,
                         payload=rp,
                         reels_style=eff_reels_style,
+                        camera_mode=eff_cam,
                         show_subtitles=eff_subtitles,
                     )
                     actual_dur = int(render_info.get("duration_sec") or eff_dur)

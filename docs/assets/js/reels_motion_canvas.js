@@ -1,7 +1,7 @@
 /* ==========================================================================
-   KAMU PERSONEL REHBERİ — PRO MOTION-GRAPHICS REELS CANVAS MOTORU (v2.2)
-   1080×1920 (9:16) 3 Sahneli Kod-Çizimli Animasyon Motoru + Karaoke Alt Yazı
-   + IG Güvenli Alan Kılavuzu + Standart FastStart H.264/AAC MP4 Export
+   KAMU PERSONEL REHBERİ — PRO MOTION-GRAPHICS REELS CANVAS MOTORU (v3.0)
+   1080×1920 (9:16) Sinematik Feed Motion (Varsayılan) + 4 Yedek Şablon
+   + Hibrit Video Klip / 2.5D Kamera + Karaoke Alt Yazı + FastStart MP4
    ========================================================================== */
 (function (root) {
   "use strict";
@@ -10,6 +10,7 @@
   const H = 1920;
 
   const STYLES = {
+    cinematic_feed: { label: "🎥 Sinematik Feed Motion (Önerilen)", accent: "#F5B82E", gold: "#F5B82E", tint: "rgba(6, 8, 12, 0.72)" },
     kinetic_showcase: { label: "⚡ Kinetik İlan Vitrini", accent: "#F5B82E", gold: "#F5B82E", tint: "rgba(6, 9, 16, 0.74)" },
     breaking_news: { label: "🚨 Son Dakika Haber", accent: "#EF4444", gold: "#F5B82E", tint: "rgba(20, 7, 10, 0.74)" },
     minimal_editorial: { label: "🏛️ Minimalist Editoryal", accent: "#EAB308", gold: "#F5B82E", tint: "rgba(8, 10, 14, 0.78)" },
@@ -19,9 +20,9 @@
   function resolveStyle(style, isNews, templateType) {
     const s = String(style || "auto").trim().toLowerCase();
     if (STYLES[s]) return s;
-    if (isNews || templateType === "son_dakika_bulten") return "breaking_news";
-    if (templateType === "coklu_kadro") return "data_spotlight";
-    return "kinetic_showcase";
+    void isNews;
+    void templateType;
+    return "cinematic_feed";
   }
 
   const clamp01 = (v) => Math.max(0, Math.min(1, v));
@@ -162,6 +163,52 @@
     ctx.restore();
   }
 
+  function drawCinematicFeedFallback(ctx, state, tSec) {
+    const dur = Math.max(4, Number(state.durationSec) || 12);
+    const t = Math.max(0, Math.min(dur, Number(tSec) || 0));
+    const pAll = clamp01(t / dur);
+    const isCover = t <= 0.16;
+    const form = state.form || {};
+    const isNews = (form.template_type || "") === "son_dakika_bulten";
+    const accent = isNews ? "#EF4444" : "#F5B82E";
+    const gold = "#F5B82E";
+    drawCoverImage(ctx, state.bgImg, isCover ? 1.03 : 1.03 + 0.11 * pAll, Math.sin(t * 0.5) * 18, 0, 1);
+    const sc = ctx.createLinearGradient(0, 0, 0, H);
+    sc.addColorStop(0, "rgba(6,8,12,0.86)");
+    sc.addColorStop(0.28, "rgba(6,8,12,0.06)");
+    sc.addColorStop(0.55, "rgba(6,8,12,0.82)");
+    sc.addColorStop(1, "#06080C");
+    ctx.fillStyle = sc;
+    ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = "rgba(255,255,255,0.18)";
+    ctx.lineWidth = 2;
+    ctx.strokeRect(36, 138, W - 72, H - 500);
+    ctx.fillStyle = gold;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.font = "800 22px 'Montserrat',sans-serif";
+    ctx.fillText(String(form.top_badge || (isNews ? "SON DAKİKA" : "YENİ İLAN")).toUpperCase(), W / 2, 196);
+    const l1 = String(form.line1 || form.headline || form.kurum_adi || "KAMU PERSONEL REHBERİ").toUpperCase().slice(0, 32);
+    const l2 = String(form.line2 || form.subheadline || form.alt_baslik || "RESMİ PERSONEL ALIMI").toUpperCase().slice(0, 30);
+    const l3 = String(form.line3 || "DETAYLAR AÇIKLAMADA").toUpperCase().slice(0, 30);
+    ctx.font = "800 68px 'Barlow Condensed','Montserrat',sans-serif";
+    ctx.fillStyle = "#FFFFFF";
+    ctx.globalAlpha = isCover ? 1 : easeOutCubic(prog(t, 0.45, 0.95));
+    ctx.fillText(l1, W / 2, 920);
+    ctx.fillStyle = accent;
+    ctx.globalAlpha = isCover ? 1 : easeOutCubic(prog(t, 1.05, 1.55));
+    ctx.fillText(l2, W / 2, 1002);
+    ctx.fillStyle = "#FFFFFF";
+    ctx.globalAlpha = isCover ? 1 : easeOutCubic(prog(t, 1.65, 2.15));
+    ctx.fillText(l3, W / 2, 1084);
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = "rgba(255,255,255,0.88)";
+    ctx.font = "700 18px 'Montserrat',sans-serif";
+    ctx.fillText("KAMUPERSONELREHBERINIZ.ME", W / 2, 1465);
+    ctx.fillStyle = gold;
+    ctx.fillRect(48, 1546, (W - 96) * pAll, 5);
+  }
+
   function drawFrame(ctx, state, tSec) {
     const dur = Math.max(4, Number(state.durationSec) || 12);
     const t = Math.max(0, Math.min(dur, Number(tSec) || 0));
@@ -169,6 +216,18 @@
     const form = state.form || {};
     const isNews = (form.template_type || "") === "son_dakika_bulten";
     const styleKey = resolveStyle(state.style, isNews, form.template_type || "");
+    if (styleKey === "cinematic_feed") {
+      if (root.KPRShortsCanvas && typeof root.KPRShortsCanvas.drawFrame === "function") {
+        root.KPRShortsCanvas.drawFrame(ctx, Object.assign({}, state, {
+          safeProfile: state.safeProfile || "reels",
+          theme: state.theme || (isNews ? "breaking_crimson" : "gold_prestige"),
+          cameraMode: state.cameraMode || "gimbal_orbit"
+        }), t);
+        return;
+      }
+      drawCinematicFeedFallback(ctx, state, t);
+      return;
+    }
     const theme = STYLES[styleKey] || STYLES.kinetic_showcase;
     const accent = theme.accent;
     const gold = theme.gold;
@@ -947,6 +1006,17 @@
   }
 
   async function exportVideo(opts) {
+    const formObj = opts.form || {};
+    const isNewsItem = (formObj.template_type || "") === "son_dakika_bulten";
+    const resolvedStyle = resolveStyle(opts.style, isNewsItem, formObj.template_type || "");
+    if (resolvedStyle === "cinematic_feed" && root.KPRShortsCanvas && typeof root.KPRShortsCanvas.exportVideo === "function") {
+      return root.KPRShortsCanvas.exportVideo(Object.assign({}, opts, {
+        safeProfile: "reels",
+        theme: opts.theme || (isNewsItem ? "breaking_crimson" : "gold_prestige"),
+        cameraMode: opts.cameraMode || "gimbal_orbit",
+        sfxPreset: opts.sfxPreset || "off"
+      }));
+    }
     const wcAvailable = Boolean(!opts.forceMediaRecorder && root.KPRMp4Exporter && root.KPRMp4Exporter.isSupported());
     if (typeof MediaRecorder === "undefined" && !wcAvailable) {
       throw new Error("Tarayıcınız video kaydını (MediaRecorder/WebCodecs) desteklemiyor. Chrome veya Edge ile deneyin.");

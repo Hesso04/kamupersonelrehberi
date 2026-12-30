@@ -1,13 +1,14 @@
 /* ==========================================================================
-   KAMU PERSONEL REHBERİ — WEBCODECS FASTSTART ISO-BMFF MP4 EXPORTER (v1.0.0)
+   KAMU PERSONEL REHBERİ — WEBCODECS FASTSTART ISO-BMFF MP4 EXPORTER (v1.1.0)
    Standart, parçalanmamış (non-fragmented, ZERO moof) FastStart MP4 üretici:
    ftyp -> moov -> mdat • H.264 (AVC) + AAC-LC (mp4a.40.2) / Opus fallback
    OfflineAudioContext ile deterministik ses + müzik (auto-duck) + SFX miksi
+   Asenkron drawFrame (video klip seek) desteği dahil
    ========================================================================== */
 (function (root) {
   "use strict";
 
-  const VERSION = "1.0.0";
+  const VERSION = "1.1.0";
   const VIDEO_CODECS = [
     "avc1.4d002a", // Main Profile Level 4.2 (Android/iOS/YouTube en geniş destek)
     "avc1.64002a", // High Profile Level 4.2
@@ -387,7 +388,7 @@
           if (encoderErr) throw encoderErr;
 
           const tSec = i / fps;
-          opts.drawFrame(ctx, tSec);
+          await opts.drawFrame(ctx, tSec);
 
           const ts = Math.round((i * 1000000) / fps);
           const nextTs = Math.round(((i + 1) * 1000000) / fps);

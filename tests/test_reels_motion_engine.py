@@ -96,10 +96,37 @@ def test_turkish_tts_normalization_and_truncation_guard() -> None:
 
 
 def test_style_resolution_and_word_timings() -> None:
-    assert resolve_reels_style("auto", is_news=False) == "kinetic_showcase"
-    assert resolve_reels_style("auto", is_news=True) == "breaking_news"
-    assert resolve_reels_style("auto", is_news=False, template_type="coklu_kadro") == "data_spotlight"
+    assert "cinematic_feed" in REELS_STYLES and len(REELS_STYLES) >= 5
+    assert resolve_reels_style("auto", is_news=False) == "cinematic_feed"
+    assert resolve_reels_style("auto", is_news=True) == "cinematic_feed"
+    assert resolve_reels_style("", is_news=False, template_type="coklu_kadro") == "cinematic_feed"
+    assert resolve_reels_style("kinetic_showcase", is_news=False) == "kinetic_showcase"
+    assert resolve_reels_style("breaking_news", is_news=True) == "breaking_news"
+    assert resolve_reels_style("data_spotlight", is_news=False) == "data_spotlight"
     assert resolve_reels_style("minimal_editorial", is_news=True) == "minimal_editorial"
+
+    from graphics.html_studio import renderer as v1_renderer
+
+    deduped = v1_renderer._extract_meta_items(
+        "kurumsal_ilan",
+        {"meta_items": ["RESMÎ KILAVUZDA", "RESMİ KILAVUZDA", "MALATYA"]},
+    )
+    assert len(deduped) == 3
+    assert len({x.replace("Î", "İ").lower() for x in deduped}) == 3, f"Tekrarlı meta kaldı: {deduped}"
+
+    deduped_rows = v1_renderer._extract_meta_items(
+        "kurumsal_ilan",
+        {
+            "rows": [
+                {"label": "KPSS Şartı", "value": "Resmi Kılavuzda"},
+                {"label": "Son Başvuru", "value": "Resmî Kılavuzda"},
+                {"label": "Görev Yeri", "value": "Malatya"},
+            ]
+        },
+    )
+    assert len(deduped_rows) == 3
+    assert len({x.replace("Î", "İ").lower() for x in deduped_rows}) == 3, f"Satır meta tekrarı kaldı: {deduped_rows}"
+    assert "MALATYA" in deduped_rows
 
     timings = build_proportional_word_timings(
         "Dikkat! Sağlık Bakanlığı sözleşmeli personel alımı başvuruları başladı.",
@@ -111,7 +138,7 @@ def test_style_resolution_and_word_timings() -> None:
     assert timings[-1]["end"] > 5.3
     for i in range(1, len(timings)):
         assert timings[i]["start"] >= timings[i - 1]["start"]
-    print("[PASS] resolve_reels_style + build_proportional_word_timings")
+    print("[PASS] resolve_reels_style + meta dedupe + build_proportional_word_timings")
 
 
 def test_html_generation_all_four_styles() -> None:
@@ -328,11 +355,67 @@ def test_frontend_reels_canvas_renderer() -> None:
             list(REELS_STYLES.keys()),
         )
         assert not page_errors, f"Frontend KPRReelsCanvas pageerror: {page_errors}"
-        assert result["stylesCount"] == 4, f"4 stil bekleniyor: {result}"
+        assert result["stylesCount"] == 5, f"5 stil bekleniyor: {result}"
         for chk in result["checks"]:
             assert chk["alpha"] == 255 and chk["energy"] > 10, f"Boş/şeffaf canvas karesi: {chk}"
+
+        shorts_js = (ROOT_DIR / "website" / "assets" / "js" / "yt_shorts_motion_canvas.js").read_text(encoding="utf-8")
+        page.add_script_tag(content=shorts_js)
+        shorts_res = page.evaluate(
+            """() => {
+                const api = window.KPRShortsCanvas;
+                if (!api || typeof api.drawFrame !== 'function' || typeof api.exportVideo !== 'function') {
+                    throw new Error('KPRShortsCanvas API eksik!');
+                }
+                const themes = Object.keys(api.THEMES || {});
+                const legacy = ['soft_pearl', 'aurora_mist', 'emerald_civic', 'warm_sand'];
+                for (const l of legacy) {
+                    if (themes.includes(l)) throw new Error('Eski tema kaldırılmamış: ' + l);
+                }
+                if (api.resolveTheme('soft_pearl', false) !== 'gold_prestige') {
+                    throw new Error('Eski tema fallback hatalı!');
+                }
+                if (api.resolveTheme('warm_sand', true) !== 'breaking_crimson') {
+                    throw new Error('Eski haber tema fallback hatalı!');
+                }
+                const canvas = document.getElementById('c');
+                const ctx = canvas.getContext('2d');
+                const phrases = api.buildWordPhrases('Dikkat! Malatya Turgut Özal Üniversitesi sözleşmeli personel alımı başladı.', 12.0);
+                const checks = [];
+                for (const th of themes) {
+                    const state = {
+                        form: {
+                            template_type: th === 'breaking_crimson' ? 'son_dakika_bulten' : 'kurumsal_ilan',
+                            headline: 'MALATYA TURGUT ÖZAL ÜNİVERSİTESİ',
+                            subheadline: 'SÖZLEŞMELİ PERSONEL',
+                            line3: 'RESMİ DUYURU YAYIMLANDI',
+                            meta_items: ['RESMÎ KILAVUZDA', 'RESMİ KILAVUZDA', 'MALATYA'],
+                            top_badge: th === 'breaking_crimson' ? 'SON DAKİKA' : 'YENİ İLAN'
+                        },
+                        theme: th,
+                        cameraMode: 'gimbal_orbit',
+                        durationSec: 12,
+                        showSubtitles: true,
+                        showSafeZone: false,
+                        phrases
+                    };
+                    for (const t of [0.05, 2.0, 5.4, 10.8]) {
+                        api.drawFrame(ctx, state, t);
+                        const px = ctx.getImageData(480, 960, 1, 1).data;
+                        const corner = ctx.getImageData(120, 190, 1, 1).data;
+                        const energy = px[0] + px[1] + px[2] + corner[0] + corner[1] + corner[2];
+                        checks.push({ theme: th, t, alpha: px[3], energy });
+                    }
+                }
+                return { themes, checksCount: checks.length, checks };
+            }"""
+        )
+        assert not page_errors, f"Frontend KPRShortsCanvas pageerror: {page_errors}"
+        assert len(shorts_res["themes"]) == 3, shorts_res["themes"]
+        for chk in shorts_res["checks"]:
+            assert chk["alpha"] == 255 and chk["energy"] > 10, f"Boş/şeffaf Shorts karesi: {chk}"
         browser.close()
-    print(f"[PASS] Frontend KPRReelsCanvas (4 stil x 3 sahne = {len(result['checks'])} kare doğrulandı, 0 JS hatası)")
+    print(f"[PASS] Frontend KPRReelsCanvas (5 stil) + KPRShortsCanvas (3 tema x 4 zaman = {shorts_res['checksCount']} kare) doğrulandı")
 
 
 def test_meta_reels_resumable_and_supabase_storage() -> None:

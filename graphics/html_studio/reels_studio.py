@@ -721,11 +721,14 @@ def render_reels_video(
     reels_style: str = "auto",
     show_subtitles: bool = True,
     engine_mode: str = "motion",
+    camera_mode: str = "gimbal_orbit",
+    bg_video_path: Optional[Path] = None,
 ) -> Dict[str, Any]:
     """
-    1080×1920 Instagram Reels MP4 üretir.
+    1080×1920 Instagram Reels / YouTube Shorts MP4 üretir.
     - engine_mode="motion" (varsayılan, payload verildiğinde): Playwright + HTML/CSS/SVG
-      3 sahneli kod-çizimli motion-graphics + WordBoundary karaoke alt yazı + FFmpeg pipe.
+      Sinematik Feed Motion (V1 Master 9:16 + 2.5D kamera veya hibrit video klip) +
+      WordBoundary karaoke alt yazı + FFmpeg pipe.
     - Playwright kullanılamazsa veya engine_mode="classic" ise güvenli biçimde Pillow + FFmpeg
       Ken Burns motoruna geri düşer.
     """
@@ -733,7 +736,7 @@ def render_reels_video(
     if not ffmpeg_bin:
         raise RuntimeError("ffmpeg bulunamadı! Reels üretimi için ffmpeg kurulu olmalıdır.")
 
-    dur = max(10, min(15, int(duration_sec or 12)))
+    dur = max(10, min(18, int(duration_sec or 12)))
     vol = max(0.04, min(0.55, float(music_volume if music_volume is not None else 0.16)))
     output_mp4_path.parent.mkdir(parents=True, exist_ok=True)
 
@@ -763,7 +766,7 @@ def render_reels_video(
                 voice_dur = _probe_audio_duration(voice_mp3)
                 needed = int(math.ceil(voice_dur + 2.0))
                 if needed > dur:
-                    dur = min(15, needed)
+                    dur = min(18, needed)
 
         if engine_mode != "classic" and isinstance(payload, dict) and payload:
             try:
@@ -783,6 +786,8 @@ def render_reels_video(
                     duration_sec=dur,
                     is_news=is_news,
                     reels_style=reels_style,
+                    camera_mode=camera_mode,
+                    bg_video_path=bg_video_path,
                     show_subtitles=show_subtitles,
                     music_volume=vol,
                     cover_image_path=cover_image_path,
@@ -794,6 +799,8 @@ def render_reels_video(
                     "duration_sec": motion_meta["duration_sec"],
                     "engine_mode": motion_meta["engine_mode"],
                     "reels_style": motion_meta["reels_style"],
+                    "camera_mode": motion_meta.get("camera_mode", camera_mode),
+                    "bg_video_used": bool(motion_meta.get("bg_video_used")),
                     "music_track": audio_path.name,
                     "music_volume": vol,
                     "voiceover_used": voice_used,
@@ -801,7 +808,7 @@ def render_reels_video(
                     "voiceover_duration_sec": round(voice_dur, 2),
                 }
             except Exception as motion_err:
-                print(f"⚠️ Motion Reels v2 geri düşüşü (classic Ken Burns kullanılıyor): {str(motion_err)[:220]}")
+                print(f"⚠️ Motion Reels geri düşüşü (classic Ken Burns kullanılıyor): {str(motion_err)[:220]}")
 
         base_frame = _prepare_reels_9x16_canvas(cover_image_path, td / "reels_frame.jpg")
         fps = 30

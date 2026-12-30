@@ -1,14 +1,15 @@
 """
-Kamu Personel Rehberi — Kod Çizimli Broadcast Motion-Graphics Reels Motoru (v2.0)
-=================================================================================
-Playwright Headless Chromium + HTML5/CSS/SVG + Deterministik Spring Timeline +
-Edge-TTS WordBoundary Karaoke Alt Yazı + Doğrudan FFmpeg Pipe (sıfır geçici kare diski).
+Kamu Personel Rehberi — Kod Çizimli Broadcast Motion-Graphics Reels/Shorts Motoru (v3.0)
+========================================================================================
+Playwright Headless Chromium + HTML5/CSS/SVG + Deterministik Timeline +
+Edge-TTS WordBoundary Karaoke Alt Yazı + Hibrit Video Klip Overlay + Doğrudan FFmpeg Pipe.
 
-4 Profesyonel Motion-Design Şablonu (1080×1920 @ 30fps):
-  1. kinetic_showcase  — Kinetik İlan Vitrini (3 Sahne: Kanca → Cam Kartlar → Mobil Site CTA)
-  2. breaking_news     — Son Dakika Haber Bülteni (Kırmızı/Altın canlı ticker + editöryal kartlar)
-  3. minimal_editorial — İsviçre Minimalist Dergi (SVG altın çerçeve çizimi + saf tipografi)
-  4. data_spotlight    — Çoklu Kadro & Fırsat Akışı (3 segmentli şerit + dönüşümlü kadro kartları)
+5 Motion-Design Şablonu (1080×1920 @ 30fps):
+  0. cinematic_feed    — Sinematik Feed Motion (Varsayılan: V1 Master 9:16 + 2.5D Kamera / Video Klip)
+  1. kinetic_showcase  — Kinetik İlan Vitrini (Yedek 3 Sahne)
+  2. breaking_news     — Son Dakika Haber Bülteni (Yedek)
+  3. minimal_editorial — İsviçre Minimalist Dergi (Yedek)
+  4. data_spotlight    — Çoklu Kadro & Fırsat Akışı (Yedek)
 """
 
 from __future__ import annotations
@@ -27,8 +28,13 @@ from typing import Any, Dict, List, Optional
 ROOT_DIR = Path(__file__).resolve().parent.parent.parent
 FONT_REGULAR = ROOT_DIR / "graphics" / "assets" / "fonts" / "font.ttf"
 FONT_BOLD = ROOT_DIR / "graphics" / "assets" / "fonts" / "font_bold.ttf"
+LOGO_PATH = ROOT_DIR / "graphics" / "assets" / "logo.png"
+VIDEO_CLIPS_DIR = ROOT_DIR / "graphics" / "assets" / "video_clips"
+
+CAMERA_MODES = ("gimbal_orbit", "drone_push", "editorial_pan", "subtle_breathe")
 
 REELS_STYLES: Dict[str, str] = {
+    "cinematic_feed": "Sinematik Feed Motion (V1 Master 9:16)",
     "kinetic_showcase": "Kinetik İlan Vitrini",
     "breaking_news": "Son Dakika Haber Bülteni",
     "minimal_editorial": "İsviçre Minimalist Editoryal",
@@ -36,15 +42,17 @@ REELS_STYLES: Dict[str, str] = {
 }
 
 
+def resolve_camera_mode(camera_mode: str = "gimbal_orbit") -> str:
+    m = str(camera_mode or "gimbal_orbit").strip().lower()
+    return m if m in CAMERA_MODES else "gimbal_orbit"
+
+
 def resolve_reels_style(style: str = "auto", is_news: bool = False, template_type: str = "") -> str:
     s = str(style or "auto").strip().lower()
     if s in REELS_STYLES:
         return s
-    if is_news or template_type == "son_dakika_bulten":
-        return "breaking_news"
-    if template_type == "coklu_kadro":
-        return "data_spotlight"
-    return "kinetic_showcase"
+    _ = (is_news, template_type)
+    return "cinematic_feed"
 
 
 @lru_cache(maxsize=2)
@@ -168,22 +176,853 @@ def _normalize_cards(payload: Dict[str, Any], is_news: bool) -> List[Dict[str, s
     return cards[:5]
 
 
+def _build_cinematic_feed_html(
+    payload: Dict[str, Any],
+    *,
+    duration_sec: float = 12.0,
+    is_news: bool = False,
+    camera_mode: str = "gimbal_orbit",
+    word_timings: Optional[List[Dict[str, Any]]] = None,
+    show_subtitles: bool = True,
+    bg_data_uri: str = "",
+    logo_data_uri: str = "",
+    transparent_bg: bool = False,
+) -> str:
+    """
+    V1 Master 9:16 Sinematik Feed Motion HTML sahnesi (YouTube Shorts & IG Reels varsayılan).
+    - Sıfır harici CDN; yerel TTF fontlar gömülüdür.
+    - t <= 0.16s: %100 okunaklı Frame-0 Kapak Karesi (otomatik kapak asla boş kalmaz).
+    - transparent_bg=True: Hibrit MP4/WebM video klibi üzerine şeffaf scrim+çerçeve+tipografi bindirir.
+    """
+    from graphics.html_studio import renderer as v1_renderer
+
+    dur = max(3.0, min(20.0, float(duration_sec or 12.0)))
+    cam_mode = resolve_camera_mode(camera_mode)
+    tpl = "son_dakika_bulten" if is_news else str(payload.get("template_type") or "kurumsal_ilan")
+
+    # Payload alanlarını V1 renderer beklentisine normalize et (test payload'larıyla tam uyum)
+    norm_p = dict(payload or {})
+    if not norm_p.get("headline"):
+        norm_p["headline"] = norm_p.get("institution_title") or norm_p.get("institution_chip") or "KAMU PERSONEL REHBERİ"
+    if not norm_p.get("subheadline"):
+        norm_p["subheadline"] = norm_p.get("subtitle") or "RESMİ PERSONEL ALIMI"
+    if not norm_p.get("rows") and isinstance(norm_p.get("cards"), list):
+        norm_p["rows"] = norm_p["cards"]
+    if not norm_p.get("meta_items") and not norm_p.get("rows"):
+        cands = []
+        if norm_p.get("kpss_text"):
+            cands.append(str(norm_p["kpss_text"]))
+        if norm_p.get("deadline_text"):
+            cands.append(str(norm_p["deadline_text"]))
+        if norm_p.get("city_text"):
+            cands.append(str(norm_p["city_text"]))
+        if cands:
+            norm_p["meta_items"] = cands
+
+    line1_raw, line2_raw, line3_raw = v1_renderer._build_headline_lines_from_payload(tpl, norm_p)
+    meta_items_raw = v1_renderer._extract_meta_items(tpl, norm_p)
+
+    # Uzunluk güvenli satır kırpma
+    line1_txt = line1_raw[:34]
+    line2_txt = line2_raw[:32]
+    line3_txt = line3_raw[:32]
+
+    max_len = max(len(line1_txt), len(line2_txt), len(line3_txt), 1)
+    if max_len <= 18:
+        h_px = 76
+    elif max_len <= 22:
+        h_px = 68
+    elif max_len <= 26:
+        h_px = 60
+    else:
+        h_px = 52
+    try:
+        hs = max(0.84, min(1.14, float(norm_p.get("headline_scale") or 1.0)))
+    except Exception:
+        hs = 1.0
+    h_px = int(min(78, max(48, round(h_px * hs))))
+
+    accent = "#EF4444" if is_news else "#F5B82E"
+    gold = "#F5B82E"
+    badge_red = "#B91C1C" if is_news else "#C81E1E"
+    tint_rgb = "12, 6, 8" if is_news else "6, 8, 12"
+    bg_base = "#0C0608" if is_news else "#06080C"
+
+    status_raw = str(norm_p.get("top_badge") or ("SON DAKİKA" if is_news else "YENİ İLAN")).strip()
+    if status_raw.upper() == "YENİ İLAN GELDİ":
+        status_raw = "YENİ İLAN"
+    status_esc = html.escape(status_raw[:20].upper())
+    eyebrow_esc = html.escape(str(norm_p.get("eyebrow_text") or norm_p.get("eyebrow") or ("RESMİ BÜLTEN" if is_news else "RESMİ PERSONEL ALIMI"))[:32].upper())
+    date_esc = html.escape(str(norm_p.get("date_text") or "GÜNCEL DUYURU")[:32].upper())
+    cue_prefix_esc = html.escape(str(norm_p.get("cue_prefix") or ("Resmî duyuru metni ve tüm detaylar" if is_news else "Tüm başvuru şartları ve resmî kılavuz"))[:56])
+    cue_hi_raw = str(norm_p.get("cue_highlight") or "açıklamada ↓")[:22]
+    has_arrow = "↓" in cue_hi_raw
+    cue_hi_word_esc = html.escape(cue_hi_raw.replace("↓", "").strip() or "açıklamada")
+    cue_arrow_html = ' <span id="cta-arrow" class="cta-arrow">↓</span>' if has_arrow else ""
+
+    src_raw = str(norm_p.get("source_text") or norm_p.get("institution_chip") or "T.C. Resmî Kaynak").strip()
+    if not src_raw.lower().startswith("kaynak:"):
+        src_raw = "Kaynak: " + src_raw[:24]
+    src_esc = html.escape(src_raw[:32])
+
+    font_reg_uri = _font_data_uri(str(FONT_REGULAR))
+    font_bold_uri = _font_data_uri(str(FONT_BOLD))
+    font_faces = ""
+    if font_reg_uri:
+        font_faces += "@font-face { font-family: 'KPRBody'; src: url('" + font_reg_uri + "') format('truetype'); font-weight: 400 600; }\n"
+    if font_bold_uri:
+        font_faces += "@font-face { font-family: 'KPRDisplay'; src: url('" + font_bold_uri + "') format('truetype'); font-weight: 700 900; }\n"
+
+    def _build_word_spans(text_val: str, line_idx: int, start_t: float, step_t: float) -> str:
+        words = [w for w in text_val.split() if w]
+        spans = []
+        for wi, w in enumerate(words):
+            wt = start_t + wi * step_t
+            spans.append(
+                '<span class="hw" data-line="' + str(line_idx) + '" data-t="' + f"{wt:.3f}" + '">'
+                + html.escape(w)
+                + "</span>"
+            )
+        return " ".join(spans)
+
+    w1_count = max(1, len(line1_txt.split()))
+    w2_count = max(1, len(line2_txt.split()))
+    step_t = 0.22
+    l1_start = 0.56
+    l2_start = max(1.30, l1_start + w1_count * step_t + 0.14)
+    l3_start = max(2.25, l2_start + w2_count * step_t + 0.16)
+    l2_end = l2_start + w2_count * step_t
+
+    l1_html = _build_word_spans(line1_txt, 1, l1_start, step_t)
+    l2_html = _build_word_spans(line2_txt, 2, l2_start, step_t)
+    l3_html = ('<div class="hl-line hl-l3">' + _build_word_spans(line3_txt, 3, l3_start, step_t) + "</div>") if line3_txt else ""
+
+    meta_parts: List[str] = []
+    for idx, m_txt in enumerate(meta_items_raw[:3]):
+        if idx > 0:
+            meta_parts.append('<span class="meta-sep" data-mi="' + str(idx) + '"></span>')
+        meta_parts.append('<span class="meta-item" data-mi="' + str(idx) + '">' + html.escape(m_txt[:24]) + "</span>")
+    meta_html = "".join(meta_parts)
+
+    if logo_data_uri:
+        logo_html = '<img class="brand-logo" src="' + logo_data_uri + '" alt="KPR" />'
+    else:
+        logo_html = '<div class="brand-logo brand-mono">K</div>'
+
+    if transparent_bg:
+        html_bg_css = "transparent"
+        bg_layer_html = '<div id="bg-photo" style="display:none;"></div>'
+    elif bg_data_uri:
+        html_bg_css = bg_base
+        bg_layer_html = '<img id="bg-photo" class="bg-photo" src="' + bg_data_uri + '" alt="" />'
+    else:
+        html_bg_css = bg_base
+        bg_layer_html = '<div id="bg-photo" class="bg-photo bg-grad-fallback"></div>'
+
+    bokeh_html = "".join(
+        '<div class="bkh" data-bi="' + str(i) + '"></div>' for i in range(10)
+    )
+    phrases = _group_subtitle_phrases(word_timings or [], max_words=4) if show_subtitles else []
+    phrases_json = json.dumps(phrases, ensure_ascii=False)
+    watermark_display = "block" if norm_p.get("show_watermark", True) is not False else "none"
+    watermark_svg = v1_renderer.WATERMARK_SVG
+
+    tpl_doc = """<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<style>
+__FONT_FACES__
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  width: 1080px;
+  height: 1920px;
+  overflow: hidden;
+  background: __HTML_BG__;
+  font-family: 'KPRBody', 'DejaVu Sans', Arial, sans-serif;
+  color: #FFFFFF;
+}
+.stage {
+  position: relative;
+  width: 1080px;
+  height: 1920px;
+  overflow: hidden;
+  background: __HTML_BG__;
+}
+.bg-wrap {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 0;
+}
+.bg-photo {
+  position: absolute;
+  inset: -4%;
+  width: 108%;
+  height: 108%;
+  object-fit: cover;
+  object-position: center 20%;
+  transform-origin: 50% 34%;
+  will-change: transform;
+}
+.bg-grad-fallback {
+  background: radial-gradient(ellipse at 45% 28%, #1B2845 0%, __BG_BASE__ 68%);
+}
+.scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg,
+    rgba(__TINT_RGB__, 0.90) 0%,
+    rgba(__TINT_RGB__, 0.78) 11%,
+    rgba(__TINT_RGB__, 0.24) 20%,
+    rgba(__TINT_RGB__, 0.04) 32%,
+    rgba(__TINT_RGB__, 0.56) 44%,
+    rgba(__TINT_RGB__, 0.87) 56%,
+    rgba(__TINT_RGB__, 0.95) 72%,
+    __BG_BASE__ 100%);
+}
+.vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: radial-gradient(ellipse at 46% 31%, transparent 46%, rgba(0,0,0,0.48) 100%);
+}
+#sweep {
+  position: absolute;
+  top: -120px;
+  left: -340px;
+  width: 340px;
+  height: 1120px;
+  z-index: 3;
+  transform: rotate(22deg);
+  background: linear-gradient(90deg, transparent, rgba(245,184,46,0.08), transparent);
+  pointer-events: none;
+}
+#flash {
+  position: absolute;
+  inset: 0;
+  z-index: 15;
+  background: rgba(255, 248, 220, 1);
+  opacity: 0;
+  pointer-events: none;
+}
+.bokeh-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+.bkh {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(245, 184, 46, 0.24);
+  filter: blur(1px);
+}
+.frame-svg {
+  position: absolute;
+  inset: 0;
+  width: 1080px;
+  height: 1920px;
+  z-index: 5;
+  pointer-events: none;
+}
+.corner { position: absolute; width: 28px; height: 28px; z-index: 6; pointer-events: none; }
+.c-tl { top: 137px; left: 35px; border-top: 3px solid __GOLD__; border-left: 3px solid __GOLD__; }
+.c-tr { top: 137px; right: 155px; border-top: 3px solid __GOLD__; border-right: 3px solid __GOLD__; }
+.c-bl { bottom: 421px; left: 35px; border-bottom: 3px solid __GOLD__; border-left: 3px solid __GOLD__; }
+.c-br { bottom: 421px; right: 155px; border-bottom: 3px solid __GOLD__; border-right: 3px solid __GOLD__; }
+.watermark {
+  position: absolute;
+  top: 256px;
+  left: 814px;
+  width: 90px;
+  height: 90px;
+  opacity: 0.12;
+  z-index: 4;
+  display: __WM_DISPLAY__;
+  pointer-events: none;
+}
+.masthead {
+  position: absolute;
+  top: 162px;
+  left: 52px;
+  width: 858px;
+  height: 76px;
+  z-index: 7;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1.5px solid rgba(255,255,255,0.16);
+  padding-bottom: 12px;
+}
+.masthead::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 68px;
+  height: 2.5px;
+  background: __ACCENT__;
+}
+.masthead::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  width: 68px;
+  height: 2.5px;
+  background: __ACCENT__;
+}
+.brand { display: flex; align-items: center; gap: 13px; }
+.brand-logo {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(255,255,255,0.34);
+  background: #0F172A;
+}
+.brand-mono {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'KPRDisplay', sans-serif;
+  font-weight: 900;
+  font-size: 24px;
+  color: __GOLD__;
+}
+.brand-row { display: flex; align-items: center; gap: 8px; }
+.brand-kpr {
+  font-family: 'KPRDisplay', sans-serif;
+  font-weight: 900;
+  font-size: 22px;
+  letter-spacing: 0.04em;
+  color: #FFFFFF;
+}
+.brand-tag {
+  background: __BADGE_RED__;
+  color: #FFFFFF;
+  font-family: 'KPRDisplay', sans-serif;
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  padding: 4px 9px;
+  border-radius: 3px;
+}
+.brand-sub {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: rgba(255,255,255,0.74);
+  margin-top: 4px;
+}
+.status-wrap { text-align: right; }
+.status-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'KPRDisplay', sans-serif;
+  font-weight: 800;
+  font-size: 19px;
+  letter-spacing: 0.12em;
+  color: __ACCENT__;
+}
+.status-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #EF4444;
+  box-shadow: 0 0 0 5px rgba(239,68,68,0.28);
+}
+.status-date {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: rgba(255,255,255,0.68);
+  margin-top: 4px;
+}
+.content-zone {
+  position: absolute;
+  top: 805px;
+  left: 52px;
+  width: 858px;
+  z-index: 8;
+  text-align: center;
+}
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-family: 'KPRDisplay', sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.24em;
+  color: rgba(255,255,255,0.92);
+  margin-bottom: 22px;
+}
+.eye-line {
+  width: 44px;
+  height: 1.8px;
+  background: __ACCENT__;
+}
+.eye-sq {
+  width: 6px;
+  height: 6px;
+  background: __ACCENT__;
+  transform: rotate(45deg);
+}
+.headline-box {
+  position: relative;
+  font-family: 'KPRDisplay', 'DejaVu Sans', Arial, sans-serif;
+  font-weight: 900;
+  font-size: __HEADLINE_PX__px;
+  line-height: 1.09;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  text-shadow: 0 8px 28px rgba(0,0,0,0.82);
+}
+.hl-line { margin-bottom: 4px; }
+.hl-l1, .hl-l3 { color: #FFFFFF; }
+.hl-l2 { color: __GOLD__; position: relative; }
+.hw {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+#divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 460px;
+  margin: 28px auto 22px;
+}
+.div-line {
+  flex: 1;
+  height: 1.8px;
+  background: linear-gradient(90deg, transparent, __GOLD__);
+}
+.div-line.r {
+  background: linear-gradient(90deg, __GOLD__, transparent);
+}
+.div-tick { width: 1.5px; height: 10px; background: rgba(255,255,255,0.42); }
+.div-diamond {
+  width: 10px;
+  height: 10px;
+  border: 2px solid __GOLD__;
+  transform: rotate(45deg);
+}
+.meta-strip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: nowrap;
+  gap: 16px;
+  font-family: 'KPRDisplay', sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: 0.09em;
+  color: rgba(255,255,255,0.95);
+  margin-bottom: 22px;
+}
+.meta-sep {
+  width: 1.6px;
+  height: 16px;
+  background: rgba(245,184,46,0.78);
+}
+.meta-item { white-space: nowrap; }
+#cta-line {
+  font-size: 18.5px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.74);
+  letter-spacing: 0.02em;
+}
+#cta-hi {
+  color: __GOLD__;
+  font-weight: 800;
+}
+.cta-arrow { display: inline-block; }
+#subtitle-pill {
+  position: absolute;
+  top: 1320px;
+  left: 52px;
+  width: 858px;
+  min-height: 52px;
+  z-index: 9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+}
+.sub-inner {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 22px;
+  border-radius: 999px;
+  background: rgba(6,8,12,0.76);
+  border: 1.4px solid rgba(255,255,255,0.20);
+  font-size: 25px;
+  font-weight: 700;
+  color: rgba(255,255,255,0.92);
+}
+.sub-word.active { color: __GOLD__; }
+.footer {
+  position: absolute;
+  top: 1418px;
+  left: 52px;
+  width: 858px;
+  height: 48px;
+  z-index: 8;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  border-top: 1.4px solid rgba(255,255,255,0.16);
+  padding-top: 8px;
+}
+.footer::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 116px;
+  height: 2.5px;
+  background: __ACCENT__;
+}
+.foot-l { font-size: 13.5px; font-weight: 600; color: rgba(255,255,255,0.68); text-align: left; }
+.foot-c {
+  font-family: 'KPRDisplay', sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: #FFFFFF;
+  padding: 0 18px;
+}
+.foot-r { font-size: 12.5px; font-weight: 600; color: rgba(255,255,255,0.58); text-align: right; }
+.progress-track {
+  position: absolute;
+  top: 1488px;
+  left: 52px;
+  width: 858px;
+  height: 5px;
+  background: rgba(255,255,255,0.14);
+  z-index: 9;
+}
+#progress-fill {
+  height: 100%;
+  width: 8%;
+  background: linear-gradient(90deg, __ACCENT__, __GOLD__);
+}
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="bg-wrap">__BG_LAYER__</div>
+  <div class="scrim"></div>
+  <div class="vignette"></div>
+  <div id="sweep"></div>
+  <div class="bokeh-layer">__BOKEH_HTML__</div>
+  <div class="watermark">__WATERMARK_SVG__</div>
+
+  <svg class="frame-svg" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+    <rect id="svg-frame-rect" x="36" y="138" width="888" height="1360" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="1.5" />
+    <line x1="480" y1="138" x2="480" y2="152" stroke="__GOLD__" stroke-width="2" />
+  </svg>
+  <div class="corner c-tl"></div>
+  <div class="corner c-tr"></div>
+  <div class="corner c-bl"></div>
+  <div class="corner c-br"></div>
+
+  <div class="masthead" id="masthead">
+    <div class="brand">
+      __LOGO_HTML__
+      <div>
+        <div class="brand-row">
+          <span class="brand-kpr">KAMU PERSONEL</span>
+          <span class="brand-tag">REHBERİ</span>
+        </div>
+        <div class="brand-sub">GÜNCEL • DOĞRU • HIZLI</div>
+      </div>
+    </div>
+    <div class="status-wrap">
+      <div class="status-row"><span class="status-dot" id="status-dot"></span><span>__STATUS_ESC__</span></div>
+      <div class="status-date">__DATE_ESC__</div>
+    </div>
+  </div>
+
+  <div class="content-zone">
+    <div class="eyebrow" id="eyebrow">
+      <span class="eye-line"></span><span class="eye-sq"></span>
+      <span>__EYEBROW_ESC__</span>
+      <span class="eye-sq"></span><span class="eye-line"></span>
+    </div>
+    <div class="headline-box">
+      <div class="hl-line hl-l1">__L1_HTML__</div>
+      <div class="hl-line hl-l2">__L2_HTML__</div>
+      __L3_HTML__
+    </div>
+    <div id="divider">
+      <div class="div-line"></div>
+      <div class="div-tick"></div>
+      <div class="div-diamond"></div>
+      <div class="div-tick"></div>
+      <div class="div-line r"></div>
+    </div>
+    <div class="meta-strip">__META_HTML__</div>
+    <div id="cta-line">__CTA_PREFIX__ <span id="cta-hi">__CTA_WORD__</span>__CTA_ARROW__</div>
+  </div>
+
+  <div id="subtitle-pill"></div>
+
+  <div class="footer">
+    <div class="foot-l">@kamupersonelrehberi</div>
+    <div class="foot-c" id="foot-domain">KAMUPERSONELREHBERINIZ.ME</div>
+    <div class="foot-r">__SRC_ESC__</div>
+  </div>
+  <div class="progress-track"><div id="progress-fill"></div></div>
+  <div id="flash"></div>
+</div>
+<script>
+(function () {
+  const DUR = __DUR__;
+  const CAM_MODE = "__CAM_MODE__";
+  const L2_END = __L2_END__;
+  const GOLD = "__GOLD__";
+  const PHRASES = __PHRASES_JSON__;
+  const BOKEH = [
+    [0.14, 0.28, 9, 0.28, 0.3], [0.78, 0.22, 12, 0.22, 1.4], [0.31, 0.42, 8, 0.34, 2.1],
+    [0.63, 0.35, 10, 0.26, 3.2], [0.22, 0.56, 8, 0.31, 4.0], [0.84, 0.49, 11, 0.20, 0.9],
+    [0.48, 0.26, 7, 0.37, 2.8], [0.55, 0.58, 9, 0.25, 5.1], [0.11, 0.45, 7, 0.29, 1.7],
+    [0.71, 0.61, 8, 0.23, 3.9]
+  ];
+
+  const bgPhoto = document.getElementById("bg-photo");
+  const sweep = document.getElementById("sweep");
+  const flash = document.getElementById("flash");
+  const mast = document.getElementById("masthead");
+  const dot = document.getElementById("status-dot");
+  const eyebrow = document.getElementById("eyebrow");
+  const divider = document.getElementById("divider");
+  const ctaLine = document.getElementById("cta-line");
+  const ctaHi = document.getElementById("cta-hi");
+  const ctaArrow = document.getElementById("cta-arrow");
+  const footDom = document.getElementById("foot-domain");
+  const progFill = document.getElementById("progress-fill");
+  const subPill = document.getElementById("subtitle-pill");
+  const words = Array.prototype.slice.call(document.querySelectorAll(".hw"));
+  const metaItems = Array.prototype.slice.call(document.querySelectorAll(".meta-item"));
+  const metaSeps = Array.prototype.slice.call(document.querySelectorAll(".meta-sep"));
+  const bokehEls = Array.prototype.slice.call(document.querySelectorAll(".bkh"));
+
+  const clamp01 = (v) => Math.max(0, Math.min(1, v));
+  const prog = (t, a, b) => clamp01((t - a) / Math.max(0.001, b - a));
+  const easeOutCubic = (x) => 1 - Math.pow(1 - clamp01(x), 3);
+  const easeInOutSine = (x) => -(Math.cos(Math.PI * clamp01(x)) - 1) / 2;
+
+  function esc(s) {
+    return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
+  window.__setReelsTime = function (tRaw) {
+    const t = Math.max(0, Math.min(DUR, Number(tRaw) || 0));
+    const pAll = clamp01(t / Math.max(0.1, DUR));
+    const isCover = t <= 0.16;
+
+    // 1. 2.5D Sinematik Kamera Hareketi
+    if (bgPhoto && bgPhoto.style.display !== "none") {
+      let sc = 1.03, tx = 0, ty = -10;
+      if (!isCover) {
+        const e = easeInOutSine(pAll);
+        if (CAM_MODE === "drone_push") {
+          sc = 1.01 + 0.17 * e; tx = Math.sin(t * 0.42) * 10; ty = 14 - 38 * e;
+        } else if (CAM_MODE === "editorial_pan") {
+          sc = 1.14 + 0.02 * Math.sin(t * 0.55); tx = (e - 0.5) * -68; ty = Math.sin(t * 0.48) * 9 - 10;
+        } else if (CAM_MODE === "subtle_breathe") {
+          sc = 1.02 + 0.05 * e + 0.008 * Math.sin(t * 0.9); tx = Math.sin(t * 0.35) * 7; ty = Math.cos(t * 0.28) * 7 - 8;
+        } else {
+          sc = 1.03 + 0.12 * e + 0.008 * Math.sin(t * 0.85);
+          tx = Math.sin(t * 0.52) * 20 + (e - 0.5) * -14;
+          ty = Math.sin(t * 0.36) * 12 + (0.5 - e) * 18 - 10;
+        }
+      }
+      bgPhoto.style.transform = "translate3d(" + tx.toFixed(1) + "px," + ty.toFixed(1) + "px,0) scale(" + sc.toFixed(4) + ")";
+    }
+
+    // 2. Işık Süpürmesi & Açılış Flaş Geçişi
+    sweep.style.left = isCover ? "-480px" : (-380 + ((t * 150) % 1680)).toFixed(1) + "px";
+    flash.style.opacity = (t > 0.16 && t < 0.28) ? (Math.sin(prog(t, 0.16, 0.28) * Math.PI) * 0.18).toFixed(3) : "0";
+
+    // 3. Bokeh
+    bokehEls.forEach((el, idx) => {
+      const b = BOKEH[idx % BOKEH.length];
+      const bx = (b[0] + Math.sin(t * b[3] + b[4]) * 0.025) * 1080;
+      const by = (b[1] + Math.cos(t * b[3] * 0.8 + b[4]) * 0.020) * 1920;
+      el.style.left = bx.toFixed(1) + "px";
+      el.style.top = by.toFixed(1) + "px";
+      el.style.width = b[2] + "px";
+      el.style.height = b[2] + "px";
+      el.style.opacity = (isCover ? 0.5 : 0.45 + 0.45 * Math.sin(t * 1.4 + b[4])).toFixed(2);
+    });
+
+    // 4. Masthead & Eyebrow
+    const pMast = isCover ? 1 : easeOutCubic(prog(t, 0.20, 0.60));
+    mast.style.opacity = pMast.toFixed(3);
+    mast.style.transform = "translateY(" + (isCover ? 0 : (1 - pMast) * -16).toFixed(1) + "px)";
+    dot.style.opacity = isCover ? "1" : (0.65 + 0.35 * Math.sin(t * 6.0)).toFixed(2);
+
+    const pEye = isCover ? 1 : easeOutCubic(prog(t, 0.30, 0.72));
+    eyebrow.style.opacity = pEye.toFixed(3);
+
+    // 5. Kelime Kelime Haber Jeneriği Manşet
+    const shimP = prog(t, L2_END + 0.10, L2_END + 0.90);
+    words.forEach((wEl) => {
+      const wt = Number(wEl.getAttribute("data-t")) || 0.5;
+      const lineId = wEl.getAttribute("data-line");
+      const p = isCover ? 1 : easeOutCubic(prog(t, wt, wt + 0.30));
+      const sy = isCover ? 0 : (1 - p) * 28;
+      const sc = isCover ? 1 : 1.10 - 0.10 * p;
+      wEl.style.opacity = clamp01(p * 1.4).toFixed(3);
+      wEl.style.transform = "translateY(" + sy.toFixed(1) + "px) scale(" + sc.toFixed(3) + ")";
+      if (!isCover && lineId === "2" && shimP > 0 && shimP < 1) {
+        wEl.style.color = (shimP > 0.35 && shimP < 0.65) ? "#FFF7D6" : GOLD;
+      } else if (lineId === "2") {
+        wEl.style.color = GOLD;
+      }
+    });
+
+    // 6. Altın Elmas Ayırıcı
+    const pDiv = isCover ? 1 : easeOutCubic(prog(t, 3.85, 4.45));
+    divider.style.opacity = pDiv.toFixed(3);
+    divider.style.transform = "scaleX(" + (isCover ? 1 : 0.25 + 0.75 * pDiv).toFixed(3) + ")";
+
+    // 7. Tekrarsız 3'lü Meta Şeridi
+    metaItems.forEach((el, idx) => {
+      const mStart = 4.25 + idx * 0.58;
+      const pm = isCover ? 1 : easeOutCubic(prog(t, mStart, mStart + 0.45));
+      const glow = (!isCover && t >= mStart && t <= mStart + 0.75) ? Math.sin(prog(t, mStart, mStart + 0.75) * Math.PI) : 0;
+      el.style.opacity = pm.toFixed(3);
+      el.style.transform = "translateY(" + (isCover ? 0 : (1 - pm) * 14).toFixed(1) + "px)";
+      el.style.color = glow > 0.35 ? GOLD : "rgba(255,255,255,0.95)";
+      el.style.textShadow = glow > 0.05 ? "0 0 14px rgba(245,184,46," + (glow * 0.85).toFixed(2) + ")" : "none";
+    });
+    metaSeps.forEach((el, idx) => {
+      const pm = isCover ? 1 : easeOutCubic(prog(t, 4.25 + (idx + 1) * 0.58, 4.70 + (idx + 1) * 0.58));
+      el.style.opacity = pm.toFixed(3);
+    });
+
+    // 8. CTA Satırı + Son 2.2s vurgu
+    const pCta = isCover ? 1 : easeOutCubic(prog(t, 6.05, 6.65));
+    const endStart = Math.max(6.8, DUR - 2.2);
+    const pulse = (!isCover && t >= endStart) ? (0.5 + 0.5 * Math.sin((t - endStart) * 6.5)) : 0;
+    ctaLine.style.opacity = pCta.toFixed(3);
+    ctaLine.style.transform = "translateY(" + (isCover ? 0 : (1 - pCta) * 16).toFixed(1) + "px)";
+    ctaHi.style.color = pulse > 0.35 ? "#FFF3B0" : GOLD;
+    ctaHi.style.textShadow = pulse > 0.1 ? "0 0 16px rgba(245,184,46," + (pulse * 0.9).toFixed(2) + ")" : "none";
+    if (ctaArrow) {
+      ctaArrow.style.transform = "translateY(" + ((!isCover && t >= endStart) ? (Math.sin((t - endStart) * 7.5) * 4).toFixed(1) : "0") + "px)";
+    }
+    footDom.style.color = pulse > 0.4 ? GOLD : "#FFFFFF";
+
+    // 9. Karaoke Alt Yazı
+    let active = null;
+    if (!isCover) {
+      for (let i = 0; i < PHRASES.length; i++) {
+        const ph = PHRASES[i];
+        if (t >= ph.start - 0.06 && t <= ph.end + 0.22) {
+          active = ph;
+          break;
+        }
+      }
+    }
+    if (active && active.words && active.words.length) {
+      subPill.style.opacity = "1";
+      subPill.innerHTML = '<div class="sub-inner">' + active.words.map((w) => {
+        const isOn = t >= w.start - 0.04 && t <= w.end + 0.10;
+        return '<span class="sub-word' + (isOn ? " active" : "") + '">' + esc(w.text) + "</span>";
+      }).join(" ") + "</div>";
+    } else {
+      subPill.style.opacity = "0";
+    }
+
+    // 10. İlerleme Çubuğu
+    progFill.style.width = ((isCover ? 0.08 : pAll) * 100).toFixed(2) + "%";
+  };
+
+  window.__setReelsTime(0);
+})();
+</script>
+</body>
+</html>"""
+
+    replacements = {
+        "__FONT_FACES__": font_faces,
+        "__HTML_BG__": html_bg_css,
+        "__BG_BASE__": bg_base,
+        "__TINT_RGB__": tint_rgb,
+        "__ACCENT__": accent,
+        "__GOLD__": gold,
+        "__BADGE_RED__": badge_red,
+        "__HEADLINE_PX__": str(h_px),
+        "__WM_DISPLAY__": watermark_display,
+        "__BG_LAYER__": bg_layer_html,
+        "__BOKEH_HTML__": bokeh_html,
+        "__WATERMARK_SVG__": watermark_svg,
+        "__LOGO_HTML__": logo_html,
+        "__STATUS_ESC__": status_esc,
+        "__DATE_ESC__": date_esc,
+        "__EYEBROW_ESC__": eyebrow_esc,
+        "__L1_HTML__": l1_html,
+        "__L2_HTML__": l2_html,
+        "__L3_HTML__": l3_html,
+        "__META_HTML__": meta_html,
+        "__CTA_PREFIX__": cue_prefix_esc,
+        "__CTA_WORD__": cue_hi_word_esc,
+        "__CTA_ARROW__": cue_arrow_html,
+        "__SRC_ESC__": src_esc,
+        "__DUR__": f"{dur:.3f}",
+        "__CAM_MODE__": cam_mode,
+        "__L2_END__": f"{l2_end:.3f}",
+        "__PHRASES_JSON__": phrases_json,
+    }
+    doc = tpl_doc
+    for k, v in replacements.items():
+        doc = doc.replace(k, v)
+    return doc
+
+
 def build_reels_motion_html(
     payload: Dict[str, Any],
     *,
     duration_sec: float = 12.0,
     is_news: bool = False,
     reels_style: str = "auto",
+    camera_mode: str = "gimbal_orbit",
     word_timings: Optional[List[Dict[str, Any]]] = None,
     show_subtitles: bool = True,
     bg_data_uri: str = "",
     logo_data_uri: str = "",
+    transparent_bg: bool = False,
 ) -> str:
     """
     Playwright Chromium için %100 bağımsız (CDN'siz), 1080×1920 deterministik
     motion-graphics HTML sahnesi üretir. window.__setReelsTime(tSec) ile her kare sürülür.
     """
     style = resolve_reels_style(reels_style, is_news=is_news, template_type=str(payload.get("template_type") or ""))
+    if style == "cinematic_feed":
+        return _build_cinematic_feed_html(
+            payload,
+            duration_sec=duration_sec,
+            is_news=is_news,
+            camera_mode=camera_mode,
+            word_timings=word_timings,
+            show_subtitles=show_subtitles,
+            bg_data_uri=bg_data_uri,
+            logo_data_uri=logo_data_uri,
+            transparent_bg=transparent_bg,
+        )
     dur = max(3.0, min(20.0, float(duration_sec or 12.0)))
 
     accent = "#EF4444" if style == "breaking_news" else ("#06B6D4" if style == "data_spotlight" else "#F5B82E")
@@ -912,6 +1751,72 @@ html, body {{
 </html>"""
 
 
+def _resolve_clean_bg_and_theme(
+    payload: Dict[str, Any],
+    is_news: bool,
+    cover_image_path: Optional[Path],
+) -> tuple[str, str]:
+    """
+    Çift-yazı önleme: Önce temiz ham stok fotoğrafını (photo_data_uri -> photo_url/photo_theme -> match_stock_theme)
+    çözümler; ancak hiçbiri bulunamazsa cover_image_path yedeğine düşer.
+    Dönüş: (bg_data_uri, theme_key)
+    """
+    theme_key = str(payload.get("photo_theme") or "").strip()
+    bg_uri = str(payload.get("photo_data_uri") or "").strip()
+    if bg_uri:
+        return bg_uri, theme_key or ("sinav_kpss" if is_news else "kamu_resmi")
+
+    try:
+        from graphics.html_studio import renderer as v1_renderer
+
+        explicit_url = str(payload.get("photo_url") or "").strip()
+        if not explicit_url and not theme_key:
+            matched_theme, matched_url, _ = v1_renderer.match_stock_theme(
+                institution=str(payload.get("institution_chip") or payload.get("headline") or payload.get("institution_title") or ""),
+                title=str(payload.get("headline") or payload.get("institution_title") or ""),
+                position=str(payload.get("subheadline") or payload.get("subtitle") or ""),
+                item_type="news" if is_news else "job",
+            )
+            theme_key = matched_theme
+            explicit_url = matched_url
+        resolved = v1_renderer.resolve_stock_photo_data_uri(
+            photo_theme=theme_key,
+            seed=int(payload.get("seed") or 1),
+            explicit_rel_url=explicit_url,
+        )
+        if resolved:
+            return resolved, theme_key or ("sinav_kpss" if is_news else "kamu_resmi")
+    except Exception:
+        pass
+
+    if cover_image_path and cover_image_path.is_file():
+        return _file_to_data_uri(cover_image_path), theme_key or ("sinav_kpss" if is_news else "kamu_resmi")
+    return "", theme_key or ("sinav_kpss" if is_news else "kamu_resmi")
+
+
+def _resolve_bg_video_clip(
+    bg_video_path: Optional[Path],
+    payload: Dict[str, Any],
+    theme_key: str,
+) -> Optional[Path]:
+    candidates: List[Path] = []
+    if bg_video_path:
+        candidates.append(Path(bg_video_path))
+    p_clip = str(payload.get("bg_video_path") or "").strip()
+    if p_clip:
+        candidates.append(Path(p_clip))
+    if theme_key:
+        for ext in (".mp4", ".webm"):
+            candidates.append(VIDEO_CLIPS_DIR / f"{theme_key}{ext}")
+    for c in candidates:
+        try:
+            if c.is_file() and c.stat().st_size > 10_000:
+                return c
+        except Exception:
+            continue
+    return None
+
+
 def render_motion_reels_mp4(
     *,
     payload: Dict[str, Any],
@@ -922,6 +1827,8 @@ def render_motion_reels_mp4(
     duration_sec: int = 12,
     is_news: bool = False,
     reels_style: str = "auto",
+    camera_mode: str = "gimbal_orbit",
+    bg_video_path: Optional[Path] = None,
     show_subtitles: bool = True,
     music_volume: float = 0.16,
     cover_image_path: Optional[Path] = None,
@@ -930,29 +1837,37 @@ def render_motion_reels_mp4(
 ) -> Dict[str, Any]:
     """
     Playwright headless Chromium ile 1080×1920 deterministik motion-graphics karelerini
-    doğrudan FFmpeg stdin borusuna aktararak H.264 + AAC 128k Meta Reels MP4 üretir.
+    doğrudan FFmpeg stdin borusuna aktararak H.264 + AAC 128k FastStart MP4 üretir.
+    Hibrit mod: tema/gönderi video klibi varsa PNG alpha overlay ile birleştirir,
+    yoksa temiz ham stok fotoğraf üzerinde 2.5D sinematik kamera hareketi uygular.
     """
     from playwright.sync_api import sync_playwright
 
     dur = max(3, min(18, int(duration_sec or 12)))
     vol = max(0.04, min(0.55, float(music_volume if music_volume is not None else 0.16)))
     eff_style = resolve_reels_style(reels_style, is_news=is_news, template_type=str(payload.get("template_type") or ""))
+    eff_cam = resolve_camera_mode(camera_mode)
     output_mp4_path.parent.mkdir(parents=True, exist_ok=True)
 
-    bg_uri = str(payload.get("photo_data_uri") or "").strip()
-    if not bg_uri and cover_image_path and cover_image_path.is_file():
-        bg_uri = _file_to_data_uri(cover_image_path)
+    bg_uri, theme_key = _resolve_clean_bg_and_theme(payload, is_news=is_news, cover_image_path=cover_image_path)
     logo_uri = str(payload.get("logo_data_uri") or "").strip()
+    if not logo_uri and LOGO_PATH.is_file():
+        logo_uri = _file_to_data_uri(LOGO_PATH)
+
+    eff_bg_video = _resolve_bg_video_clip(bg_video_path, payload, theme_key) if eff_style == "cinematic_feed" else None
+    use_video_overlay = eff_bg_video is not None
 
     html_doc = build_reels_motion_html(
         payload,
         duration_sec=float(dur),
         is_news=is_news,
         reels_style=eff_style,
+        camera_mode=eff_cam,
         word_timings=word_timings or [],
         show_subtitles=show_subtitles,
-        bg_data_uri=bg_uri,
+        bg_data_uri="" if use_video_overlay else bg_uri,
         logo_data_uri=logo_uri,
+        transparent_bg=use_video_overlay,
     )
 
     total_frames = dur * fps
@@ -961,7 +1876,69 @@ def render_motion_reels_mp4(
 
     vf_broadcast = "scale=1080:1920:in_range=full:out_range=tv,format=yuv420p"
 
-    if has_voice:
+    if use_video_overlay:
+        # Input 0: şeffaf PNG overlay pipe, Input 1: looping arka plan klibi, Input 2: müzik, (Input 3: spiker)
+        v_chain = (
+            "[1:v]scale=1080:1920:force_original_aspect_ratio=increase,"
+            "crop=1080:1920,setsar=1,fps=" + str(fps) + "[bgv];"
+            "[bgv][0:v]overlay=shortest=1:format=auto," + vf_broadcast + "[vout]"
+        )
+        if has_voice:
+            filter_complex = (
+                v_chain + ";"
+                + f"[3:a]aformat=sample_rates=44100:channel_layouts=stereo,"
+                + f"highpass=f=80,"
+                + f"equalizer=f=185:width_type=o:width=1.2:g=2.4,"
+                + f"equalizer=f=3200:width_type=o:width=1.1:g=1.6,"
+                + f"acompressor=threshold=-18dB:ratio=2.8:attack=12:release=140:makeup=2,"
+                + f"adelay=450|450,alimiter=limit=0.92,asplit=2[vo_mix][vo_sc];"
+                + f"[2:a]aformat=sample_rates=44100:channel_layouts=stereo,"
+                + f"volume={vol:.3f},afade=t=in:st=0:d=0.6,afade=t=out:st={fade_out_start:.2f}:d=1.3[bg_base];"
+                + f"[bg_base][vo_sc]sidechaincompress=threshold=0.022:ratio=5.5:attack=35:release=420:makeup=1[bg_ducked];"
+                + f"[bg_ducked][vo_mix]amix=inputs=2:duration=first:dropout_transition=0:normalize=0,"
+                + f"alimiter=limit=0.95[aout]"
+            )
+            cmd = [
+                ffmpeg_bin, "-y", "-nostats", "-loglevel", "error",
+                "-f", "image2pipe", "-vcodec", "png", "-framerate", str(fps), "-i", "pipe:0",
+                "-stream_loop", "-1", "-i", str(eff_bg_video),
+                "-stream_loop", "-1", "-i", str(audio_path),
+                "-i", str(voice_mp3_path),
+                "-t", str(dur),
+                "-filter_complex", filter_complex,
+                "-map", "[vout]", "-map", "[aout]",
+                "-c:v", "libx264", "-preset", "veryfast", "-crf", "21",
+                "-profile:v", "main", "-level", "4.0", "-pix_fmt", "yuv420p",
+                "-color_range", "tv", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
+                "-r", str(fps),
+                "-c:a", "aac", "-b:a", "128k", "-ar", "44100", "-ac", "2",
+                "-movflags", "+faststart",
+                str(output_mp4_path),
+            ]
+        else:
+            filter_complex = (
+                v_chain + ";"
+                + f"[2:a]aformat=sample_rates=44100:channel_layouts=stereo,"
+                + f"volume={max(vol, 0.32):.3f},"
+                + f"afade=t=in:st=0:d=0.7,afade=t=out:st={fade_out_start:.2f}:d=1.3[aout]"
+            )
+            cmd = [
+                ffmpeg_bin, "-y", "-nostats", "-loglevel", "error",
+                "-f", "image2pipe", "-vcodec", "png", "-framerate", str(fps), "-i", "pipe:0",
+                "-stream_loop", "-1", "-i", str(eff_bg_video),
+                "-stream_loop", "-1", "-i", str(audio_path),
+                "-t", str(dur),
+                "-filter_complex", filter_complex,
+                "-map", "[vout]", "-map", "[aout]",
+                "-c:v", "libx264", "-preset", "veryfast", "-crf", "21",
+                "-profile:v", "main", "-level", "4.0", "-pix_fmt", "yuv420p",
+                "-color_range", "tv", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
+                "-r", str(fps),
+                "-c:a", "aac", "-b:a", "128k", "-ar", "44100", "-ac", "2",
+                "-movflags", "+faststart",
+                str(output_mp4_path),
+            ]
+    elif has_voice:
         filter_complex = (
             f"[0:v]{vf_broadcast}[vout];"
             f"[2:a]aformat=sample_rates=44100:channel_layouts=stereo,"
@@ -1041,8 +2018,11 @@ def render_motion_reels_mp4(
             for frame_idx in range(total_frames):
                 t_sec = frame_idx / float(fps)
                 page.evaluate("window.__setReelsTime", t_sec)
-                jpg_bytes = page.screenshot(type="jpeg", quality=90)
-                proc.stdin.write(jpg_bytes)
+                if use_video_overlay:
+                    frame_bytes = page.screenshot(type="png", omit_background=True)
+                else:
+                    frame_bytes = page.screenshot(type="jpeg", quality=90)
+                proc.stdin.write(frame_bytes)
             browser.close()
         proc.stdin.close()
         proc.wait(timeout=180)
@@ -1068,8 +2048,10 @@ def render_motion_reels_mp4(
         "duration_sec": dur,
         "fps": fps,
         "total_frames": total_frames,
-        "engine_mode": "motion_v2",
+        "engine_mode": "motion_v3" if eff_style == "cinematic_feed" else "motion_v2",
         "reels_style": eff_style,
+        "camera_mode": eff_cam,
+        "bg_video_used": use_video_overlay,
         "show_subtitles": bool(show_subtitles),
         "music_track": audio_path.name,
         "voiceover_used": has_voice,

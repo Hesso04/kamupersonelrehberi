@@ -117,13 +117,23 @@
     reelsDuration: 12,
     reelsElapsed: 0,
     reelsStyle: "auto",
+    reelsCameraMode: "gimbal_orbit",
     reelsSubtitles: true,
     reelsSafeZone: false,
-    shortsDuration: 20,
+    shortsDuration: 12,
     shortsTheme: "auto",
+    shortsCameraMode: "gimbal_orbit",
     shortsSfxPreset: "soft",
     shortsSubtitles: true,
     shortsSafeZone: true,
+    activeBgVideoUrl: "",
+    activeBgVideoEl: null,
+    activeBgVideoLabel: "",
+    activeBgVideoBlob: null,
+    _savedVideoClips: [],
+    _videoClipsLoaded: false,
+    _bgVideoManual: false,
+    _autoClipTheme: "",
     _shortsSfxStop: null,
     _lastExport: null,
     ytKit: {
@@ -750,32 +760,44 @@
     }
     const stSel = document.getElementById("ss-reels-style-sel");
     if (stSel) stSel.value = SS.reelsStyle || "auto";
+    const rCamSel = document.getElementById("ss-reels-cam-sel");
+    if (rCamSel) rCamSel.value = SS.reelsCameraMode || "gimbal_orbit";
     const subChk = document.getElementById("ss-reels-subtitles-chk");
     if (subChk) subChk.checked = Boolean(SS.reelsSubtitles !== false);
     const szChk = document.getElementById("ss-reels-safezone-chk");
     if (szChk) szChk.checked = Boolean(SS.reelsSafeZone);
 
+    const legacyShortsThemes = ["soft_pearl", "aurora_mist", "emerald_civic", "warm_sand"];
+    if (legacyShortsThemes.includes(String(SS.shortsTheme || ""))) SS.shortsTheme = "auto";
     const shThSel = document.getElementById("ss-shorts-theme-sel");
     if (shThSel) shThSel.value = SS.shortsTheme || "auto";
+    const shCamSel = document.getElementById("ss-shorts-cam-sel");
+    if (shCamSel) shCamSel.value = SS.shortsCameraMode || "gimbal_orbit";
     const shSfxSel = document.getElementById("ss-shorts-sfx-sel");
     if (shSfxSel) shSfxSel.value = SS.shortsSfxPreset || "soft";
     const shSubChk = document.getElementById("ss-shorts-subtitles-chk");
     if (shSubChk) shSubChk.checked = Boolean(SS.shortsSubtitles !== false);
     const shSzChk = document.getElementById("ss-shorts-safezone-chk");
     if (shSzChk) shSzChk.checked = Boolean(SS.shortsSafeZone !== false);
+    _updateBgVideoBadgeAndList();
   }
 
   function onReelsStyleChange() {
     const stSel = document.getElementById("ss-reels-style-sel");
     if (stSel) SS.reelsStyle = stSel.value || "auto";
+    const rCamSel = document.getElementById("ss-reels-cam-sel");
+    if (rCamSel) SS.reelsCameraMode = rCamSel.value || "gimbal_orbit";
     const subChk = document.getElementById("ss-reels-subtitles-chk");
     if (subChk) SS.reelsSubtitles = Boolean(subChk.checked);
     const szChk = document.getElementById("ss-reels-safezone-chk");
     if (szChk) SS.reelsSafeZone = Boolean(szChk.checked);
     SS.config.reels_style = SS.reelsStyle;
+    SS.config.reels_camera_mode = SS.reelsCameraMode;
     SS.config.reels_subtitles = SS.reelsSubtitles;
+    _saveReelsPrefsToLocal();
     if (SS.previewMode === "reels" && SS._reelsRenderState) {
       SS._reelsRenderState.style = SS.reelsStyle;
+      SS._reelsRenderState.cameraMode = SS.reelsCameraMode;
       SS._reelsRenderState.showSubtitles = SS.reelsSubtitles;
       SS._reelsRenderState.showSafeZone = SS.reelsSafeZone;
       _paintReelsCanvasAt(SS.reelsElapsed);
@@ -787,6 +809,8 @@
   function onShortsStyleChange() {
     const thSel = document.getElementById("ss-shorts-theme-sel");
     if (thSel) SS.shortsTheme = thSel.value || "auto";
+    const camSel = document.getElementById("ss-shorts-cam-sel");
+    if (camSel) SS.shortsCameraMode = camSel.value || "gimbal_orbit";
     const sfxSel = document.getElementById("ss-shorts-sfx-sel");
     if (sfxSel) SS.shortsSfxPreset = sfxSel.value || "soft";
     const subChk = document.getElementById("ss-shorts-subtitles-chk");
@@ -796,11 +820,223 @@
     _saveShortsPrefsToLocal();
     if (SS.previewMode === "shorts" && SS._reelsRenderState) {
       SS._reelsRenderState.theme = SS.shortsTheme;
+      SS._reelsRenderState.cameraMode = SS.shortsCameraMode;
       SS._reelsRenderState.showSubtitles = SS.shortsSubtitles;
       SS._reelsRenderState.showSafeZone = SS.shortsSafeZone;
       _paintReelsCanvasAt(SS.reelsElapsed);
     } else if (SS.previewMode === "shorts") {
       renderLivePreview();
+    }
+  }
+
+  /* ---- Hibrit Arka Plan Video Klibi (IndexedDB: kpr_video_clips_v1) ---- */
+  function _openVideoClipDb() {
+    return new Promise((resolve, reject) => {
+      if (typeof indexedDB === "undefined") { reject(new Error("IndexedDB desteklenmiyor")); return; }
+      const req = indexedDB.open("kpr_video_clips_v1", 1);
+      req.onupgradeneeded = (ev) => {
+        const db = ev.target.result;
+        if (!db.objectStoreNames.contains("clips")) {
+          db.createObjectStore("clips", { keyPath: "themeKey" });
+        }
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error || new Error("IndexedDB açılamadı"));
+    });
+  }
+
+  async function _idbSaveVideoClip(themeKey, label, blob) {
+    const db = await _openVideoClipDb();
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction("clips", "readwrite");
+      tx.objectStore("clips").put({ themeKey, label, blob, savedAt: Date.now(), sizeKb: Math.round((blob.size || 0) / 102.4) / 10 });
+      tx.oncomplete = () => { db.close(); resolve(true); };
+      tx.onerror = () => { db.close(); reject(tx.error || new Error("Klip kaydedilemedi")); };
+    });
+  }
+
+  async function _idbListVideoClips() {
+    const db = await _openVideoClipDb();
+    return new Promise((resolve) => {
+      const tx = db.transaction("clips", "readonly");
+      const req = tx.objectStore("clips").getAll();
+      req.onsuccess = () => { db.close(); resolve(Array.isArray(req.result) ? req.result : []); };
+      req.onerror = () => { db.close(); resolve([]); };
+    });
+  }
+
+  async function _idbDeleteVideoClip(themeKey) {
+    const db = await _openVideoClipDb();
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction("clips", "readwrite");
+      tx.objectStore("clips").delete(themeKey);
+      tx.oncomplete = () => { db.close(); resolve(true); };
+      tx.onerror = () => { db.close(); reject(tx.error || new Error("Klip silinemedi")); };
+    });
+  }
+
+  function _attachActiveVideoBlob(blob, label) {
+    if (SS.activeBgVideoUrl) {
+      try { URL.revokeObjectURL(SS.activeBgVideoUrl); } catch (_) {}
+    }
+    if (SS.activeBgVideoEl) {
+      try { SS.activeBgVideoEl.pause(); SS.activeBgVideoEl.removeAttribute("src"); SS.activeBgVideoEl.load(); } catch (_) {}
+      SS.activeBgVideoEl = null;
+    }
+    if (!blob) {
+      SS.activeBgVideoUrl = "";
+      SS.activeBgVideoLabel = "";
+      SS.activeBgVideoBlob = null;
+      if (SS._reelsRenderState) SS._reelsRenderState.bgVideoEl = null;
+      _updateBgVideoBadgeAndList();
+      _paintReelsCanvasAt(SS.reelsElapsed);
+      return;
+    }
+    const url = URL.createObjectURL(blob);
+    const v = document.createElement("video");
+    v.muted = true;
+    v.loop = true;
+    v.playsInline = true;
+    v.preload = "auto";
+    v.onloadeddata = () => {
+      if (SS.activeBgVideoUrl !== url) return;
+      SS.activeBgVideoEl = v;
+      if (SS._reelsRenderState) SS._reelsRenderState.bgVideoEl = v;
+      _paintReelsCanvasAt(SS.reelsElapsed);
+    };
+    v.src = url;
+    SS.activeBgVideoUrl = url;
+    SS.activeBgVideoLabel = label || "video_clip.mp4";
+    SS.activeBgVideoBlob = blob;
+    _updateBgVideoBadgeAndList();
+  }
+
+  function _updateBgVideoBadgeAndList() {
+    const badge = document.getElementById("ss-bg-video-badge");
+    if (badge) {
+      if (SS.activeBgVideoUrl && SS.activeBgVideoLabel) {
+        badge.textContent = `🎞️ Video Klip Aktif: ${SS.activeBgVideoLabel}`;
+        badge.style.color = "#34D399";
+      } else {
+        badge.textContent = "📷 Fotoğraf 2.5D Kamera Modu";
+        badge.style.color = "#F5B82E";
+      }
+    }
+    const listEl = document.getElementById("ss-bg-video-list");
+    if (!listEl) return;
+    if (!SS._videoClipsLoaded) {
+      SS._videoClipsLoaded = true;
+      _idbListVideoClips().then((rows) => {
+        SS._savedVideoClips = rows;
+        _updateBgVideoBadgeAndList();
+      }).catch(() => {});
+      return;
+    }
+    const rows = SS._savedVideoClips || [];
+    if (!rows.length) {
+      listEl.innerHTML = '<span>Henüz temaya kayıtlı video klibi yok.</span>';
+      return;
+    }
+    listEl.innerHTML = rows.map((r) => {
+      const tk = escHtml(r.themeKey || "genel");
+      const lbl = escHtml((r.label || tk).slice(0, 22));
+      return (
+        `<span style="display:inline-flex;align-items:center;gap:4px;padding:2px 7px;border-radius:99px;background:rgba(255,255,255,0.08);border:1px solid var(--border);">` +
+          `<button type="button" style="background:none;border:none;color:var(--text);font-size:10.5px;cursor:pointer;padding:0;" onclick="window.KPRSocialStudio?.selectSavedVideoClip('${tk}')">🎞️ ${tk} (${lbl})</button>` +
+          `<button type="button" title="Sil" style="background:none;border:none;color:#FCA5A5;font-size:10.5px;cursor:pointer;padding:0 2px;" onclick="window.KPRSocialStudio?.deleteSavedVideoClip('${tk}')">✕</button>` +
+        `</span>`
+      );
+    }).join("");
+  }
+
+  function onBgVideoFileSelected(inputEl) {
+    const file = inputEl && inputEl.files && inputEl.files[0];
+    if (!file) return;
+    if (!/^video\/(mp4|webm)/i.test(file.type || "") && !/\.(mp4|webm)$/i.test(file.name || "")) {
+      toast("Lütfen MP4 veya WebM formatında kısa dikey video seçin.");
+      return;
+    }
+    if (file.size > 25 * 1024 * 1024) {
+      toast("Video klibi 25 MB'dan küçük olmalıdır (4–15 sn önerilir).");
+      return;
+    }
+    SS._bgVideoManual = true;
+    SS._autoClipTheme = "";
+    _attachActiveVideoBlob(file, file.name);
+    toast(`🎞️ "${file.name}" bu gönderi için bağlandı. İsterseniz "Temaya Kaydet"e basın.`);
+  }
+
+  async function saveBgVideoToTheme() {
+    if (!SS.activeBgVideoBlob) {
+      toast("Önce bir MP4/WebM video klibi seçin.");
+      return;
+    }
+    const themeKey = String(SS.form.photo_theme || (SS.form.template_type === "son_dakika_bulten" ? "sinav_kpss" : "kamu_resmi")).trim() || "kamu_resmi";
+    try {
+      await _idbSaveVideoClip(themeKey, SS.activeBgVideoLabel || `${themeKey}.mp4`, SS.activeBgVideoBlob);
+      SS._savedVideoClips = await _idbListVideoClips();
+      SS._bgVideoManual = false;
+      SS._autoClipTheme = themeKey;
+      _updateBgVideoBadgeAndList();
+      toast(`💾 Klip "${themeKey}" temasına kaydedildi ✓`);
+    } catch (err) {
+      toast("Klip kaydedilemedi: " + (err && err.message ? err.message : String(err)));
+    }
+  }
+
+  function clearBgVideoClip() {
+    const inp = document.getElementById("ss-bg-video-file");
+    if (inp) inp.value = "";
+    SS._bgVideoManual = true;
+    SS._autoClipTheme = "";
+    _attachActiveVideoBlob(null, "");
+    toast("📷 Fotoğraf 2.5D sinematik kamera moduna dönüldü.");
+  }
+
+  function selectSavedVideoClip(themeKey) {
+    const hit = (SS._savedVideoClips || []).find((r) => r.themeKey === themeKey);
+    if (!hit || !hit.blob) return;
+    SS._bgVideoManual = true;
+    SS._autoClipTheme = themeKey;
+    _attachActiveVideoBlob(hit.blob, hit.label || `${themeKey}.mp4`);
+    toast(`🎞️ "${themeKey}" tema klibi aktif edildi.`);
+  }
+
+  async function deleteSavedVideoClip(themeKey) {
+    try {
+      await _idbDeleteVideoClip(themeKey);
+      SS._savedVideoClips = await _idbListVideoClips();
+      if (SS._autoClipTheme === themeKey) {
+        SS._autoClipTheme = "";
+        SS._bgVideoManual = false;
+        _attachActiveVideoBlob(null, "");
+      }
+      _updateBgVideoBadgeAndList();
+      toast(`"${themeKey}" tema klibi silindi.`);
+    } catch (_) {}
+  }
+
+  function _syncAutoThemeVideoClip(themeKey) {
+    if (SS._bgVideoManual) return;
+    const key = String(themeKey || (SS.form.template_type === "son_dakika_bulten" ? "sinav_kpss" : "kamu_resmi")).trim() || "kamu_resmi";
+    if (!SS._videoClipsLoaded) {
+      SS._videoClipsLoaded = true;
+      _idbListVideoClips().then((rows) => {
+        SS._savedVideoClips = rows;
+        _updateBgVideoBadgeAndList();
+        if (!SS._bgVideoManual) _syncAutoThemeVideoClip(key);
+      }).catch(() => {});
+      return;
+    }
+    const hit = (SS._savedVideoClips || []).find((r) => r.themeKey === key && r.blob);
+    if (hit) {
+      if (SS._autoClipTheme !== key || !SS.activeBgVideoUrl) {
+        SS._autoClipTheme = key;
+        _attachActiveVideoBlob(hit.blob, hit.label || `${key}.mp4`);
+      }
+    } else if (SS._autoClipTheme) {
+      SS._autoClipTheme = "";
+      _attachActiveVideoBlob(null, "");
     }
   }
 
@@ -2185,34 +2421,68 @@
     return [l1, l2, l3];
   }
 
+  function _dedupeV1MetaItems(items, fallbacks) {
+    const norm = (v) => trLower(String(v || "")).replace(/î/g, "i").replace(/â/g, "a").replace(/û/g, "u").replace(/[^a-z0-9çğışöü]/g, "");
+    const pool = ["KPSS / KILAVUZ", "GÜNCEL DUYURU", "DETAYLAR AÇIKLAMADA", "TÜRKİYE GENELİ"];
+    const out = [];
+    const seen = new Set();
+    for (let i = 0; i < Math.min(3, items.length); i++) {
+      let cand = trUpper(String(items[i] || "").trim()).slice(0, 24);
+      let key = norm(cand);
+      if (!key || seen.has(key)) {
+        const alt = trUpper(String((fallbacks && fallbacks[i]) || "GÜNCEL DUYURU")).slice(0, 24);
+        const altKey = norm(alt);
+        if (altKey && !seen.has(altKey)) {
+          cand = alt;
+          key = altKey;
+        } else {
+          cand = "";
+          for (const fb of pool) {
+            const fk = norm(fb);
+            if (!seen.has(fk)) { cand = fb; key = fk; break; }
+          }
+        }
+      }
+      if (cand && !seen.has(key)) {
+        seen.add(key);
+        out.push(cand);
+      }
+    }
+    return out;
+  }
+
   function _extractV1MetaItems(formObj) {
     const tpl = formObj.template_type || "kurumsal_ilan";
     const rows = formObj.rows || [];
     const map = {};
     rows.forEach((r) => { map[trLower(r.label || "")] = String(r.value || "").trim(); });
     let base;
+    let fallbacks;
     if (tpl === "son_dakika_bulten") {
       const cat = map["kategori"] || "RESMİ BÜLTEN";
       const dt = map["yayın tarihi"] || _todayTrStamp();
-      base = [trUpper(cat).slice(0, 22), trUpper(dt).slice(0, 22), "KILAVUZ YAYINDA"];
+      fallbacks = ["RESMİ BÜLTEN", _todayTrStamp(), "KILAVUZ YAYINDA"];
+      base = _dedupeV1MetaItems([trUpper(cat).slice(0, 22), trUpper(dt).slice(0, 22), "KILAVUZ YAYINDA"], fallbacks);
     } else {
-      let kpss = map["kpss şartı"] || "RESMİ KILAVUZ";
+      fallbacks = ["KPSS / KILAVUZ", "GÜNCEL DUYURU", "TÜRKİYE GENELİ"];
+      let kpss = map["kpss şartı"] || "KPSS / KILAVUZ";
       if (/aranmıyor|şartsız/i.test(kpss)) kpss = "KPSS ŞARTSIZ";
       else {
         const kpssClean = kpss.replace(/\bP\d{1,3}\b/gi, "").replace(/\b20\d{2}\b/g, "");
         const mp = kpssClean.match(/\b([5-9]\d)\b/);
-        kpss = mp ? `KPSS ${mp[1]}+` : (kpss.length > 18 ? "KPSS / KILAVUZ" : kpss);
+        kpss = mp ? `KPSS ${mp[1]}+` : ((kpss.length > 18 || /k[ıiî]lavuz/i.test(kpss)) ? "KPSS / KILAVUZ" : kpss);
       }
       let dl = "";
       if (formObj.is_upcoming) {
         dl = formObj.meta_upcoming || (formObj.start_short_tr ? `BAŞL: ${trUpper(formObj.start_short_tr)}` : "BAŞVURU YAKINDA");
       } else {
-        dl = map["son başvuru"] || "GÜNCEL İLAN";
-        if (!/kılavuz|güncel/i.test(dl)) dl = `SON: ${dl}`;
+        dl = map["son başvuru"] || "GÜNCEL DUYURU";
+        if (/k[ıiî]lavuz/i.test(dl)) dl = "GÜNCEL DUYURU";
+        else if (!/güncel/i.test(dl)) dl = `SON: ${dl}`;
       }
       let city = map["görev yeri"] || "TÜRKİYE GENELİ";
-      if (/81 il|belirtil/i.test(city)) city = "TÜRKİYE GENELİ";
-      base = [trUpper(kpss).slice(0, 20), trUpper(dl).slice(0, 24), trUpper(city).slice(0, 20)];
+      if (/81 il|belirtil|k[ıiî]lavuz/i.test(city)) city = "TÜRKİYE GENELİ";
+      base = _dedupeV1MetaItems([trUpper(kpss).slice(0, 20), trUpper(dl).slice(0, 24), trUpper(city).slice(0, 20)], fallbacks);
     }
     if (Array.isArray(formObj.meta_manual)) {
       for (let i = 0; i < 3; i++) {
@@ -2533,7 +2803,7 @@
 
   function _activeVideoDuration(mode = SS.previewMode) {
     if (mode === "shorts") {
-      return Math.max(15, Math.min(30, Number(SS.shortsDuration) || 20));
+      return Math.max(10, Math.min(18, Number(SS.shortsDuration) || 12));
     }
     return Math.max(10, Math.min(15, Number(SS.reelsDuration) || 12));
   }
@@ -2646,6 +2916,7 @@
     try {
       localStorage.setItem("kpr_reels_studio_prefs", JSON.stringify({
         reelsStyle: SS.reelsStyle || "auto",
+        reelsCameraMode: SS.reelsCameraMode || "gimbal_orbit",
         reelsSubtitles: Boolean(SS.reelsSubtitles !== false),
         reelsSafeZone: Boolean(SS.reelsSafeZone),
         reelsDuration: Math.max(10, Math.min(15, Number(SS.reelsDuration) || 12)),
@@ -2660,8 +2931,9 @@
   function _saveShortsPrefsToLocal() {
     try {
       localStorage.setItem("kpr_shorts_studio_prefs", JSON.stringify({
-        shortsDuration: Math.max(15, Math.min(30, Number(SS.shortsDuration) || 20)),
+        shortsDuration: Math.max(10, Math.min(18, Number(SS.shortsDuration) || 12)),
         shortsTheme: SS.shortsTheme || "auto",
+        shortsCameraMode: SS.shortsCameraMode || "gimbal_orbit",
         shortsSfxPreset: SS.shortsSfxPreset || "soft",
         shortsSubtitles: Boolean(SS.shortsSubtitles !== false),
         shortsSafeZone: Boolean(SS.shortsSafeZone !== false)
@@ -2675,8 +2947,12 @@
       if (!raw) return;
       const p = JSON.parse(raw);
       if (p && typeof p === "object") {
-        if (p.shortsDuration) SS.shortsDuration = Math.max(15, Math.min(30, Number(p.shortsDuration) || 20));
-        if (p.shortsTheme) SS.shortsTheme = p.shortsTheme;
+        if (p.shortsDuration) SS.shortsDuration = Math.max(10, Math.min(18, Number(p.shortsDuration) || 12));
+        if (p.shortsTheme) {
+          const legacy = ["soft_pearl", "aurora_mist", "emerald_civic", "warm_sand"];
+          SS.shortsTheme = legacy.includes(String(p.shortsTheme)) ? "auto" : p.shortsTheme;
+        }
+        if (p.shortsCameraMode) SS.shortsCameraMode = p.shortsCameraMode;
         if (p.shortsSfxPreset) SS.shortsSfxPreset = p.shortsSfxPreset;
         if (p.shortsSubtitles !== undefined) SS.shortsSubtitles = Boolean(p.shortsSubtitles);
         if (p.shortsSafeZone !== undefined) SS.shortsSafeZone = Boolean(p.shortsSafeZone);
@@ -2691,6 +2967,7 @@
       const p = JSON.parse(raw);
       if (p && typeof p === "object") {
         if (p.reelsStyle) SS.reelsStyle = p.reelsStyle;
+        if (p.reelsCameraMode) SS.reelsCameraMode = p.reelsCameraMode;
         if (p.reelsSubtitles !== undefined) SS.reelsSubtitles = Boolean(p.reelsSubtitles);
         if (p.reelsSafeZone !== undefined) SS.reelsSafeZone = Boolean(p.reelsSafeZone);
         if (p.reelsDuration) SS.reelsDuration = Math.max(10, Math.min(15, Number(p.reelsDuration) || 12));
@@ -3019,13 +3296,18 @@
     const isShorts = SS.previewMode === "shorts";
     const dur = _activeVideoDuration();
     SS._reelsRenderState.durationSec = dur;
+    SS._reelsRenderState.bgVideoEl = SS.activeBgVideoEl || null;
     if (isShorts && root.KPRShortsCanvas) {
       SS._reelsRenderState.theme = SS.shortsTheme || "auto";
+      SS._reelsRenderState.cameraMode = SS.shortsCameraMode || "gimbal_orbit";
+      SS._reelsRenderState.safeProfile = "shorts";
       SS._reelsRenderState.showSubtitles = Boolean(SS.shortsSubtitles !== false);
       SS._reelsRenderState.showSafeZone = Boolean(SS.shortsSafeZone !== false);
       root.KPRShortsCanvas.drawFrame(ctx, SS._reelsRenderState, elapsedSec);
     } else if (root.KPRReelsCanvas) {
       SS._reelsRenderState.style = SS.reelsStyle || "auto";
+      SS._reelsRenderState.cameraMode = SS.reelsCameraMode || "gimbal_orbit";
+      SS._reelsRenderState.safeProfile = "reels";
       SS._reelsRenderState.showSubtitles = Boolean(SS.reelsSubtitles !== false);
       SS._reelsRenderState.showSafeZone = Boolean(SS.reelsSafeZone);
       root.KPRReelsCanvas.drawFrame(ctx, SS._reelsRenderState, elapsedSec);
@@ -3040,6 +3322,9 @@
     const dur = _activeVideoDuration();
     const ratio = Math.max(0, Math.min(1, (parseFloat(sliderVal) || 0) / 1000));
     SS.reelsElapsed = ratio * dur;
+    if (SS.activeBgVideoEl && Number.isFinite(SS.activeBgVideoEl.duration) && SS.activeBgVideoEl.duration > 0) {
+      try { SS.activeBgVideoEl.currentTime = SS.reelsElapsed % SS.activeBgVideoEl.duration; } catch (_) {}
+    }
     const overlay = document.getElementById("ss-reels-play-overlay");
     if (overlay) overlay.style.opacity = SS.reelsElapsed > 0.05 ? "0" : "1";
     _paintReelsCanvasAt(SS.reelsElapsed);
@@ -3048,13 +3333,13 @@
   function jumpReelsScene(sceneIdx) {
     if (!_isVideoMode()) setPreviewMode("reels");
     if (SS.reelsPlaying) stopReelsPreview();
-    const isShorts = SS.previewMode === "shorts";
     const dur = _activeVideoDuration();
-    const targets = isShorts
-      ? [dur * 0.06, dur * 0.36, dur * 0.72, dur * 0.90]
-      : [dur * 0.14, dur * 0.52, dur * 0.88];
+    const targets = [0.05, Math.min(2.2, dur * 0.25), Math.min(5.2, dur * 0.52), Math.max(dur * 0.72, dur - 1.5)];
     const t = targets[Math.max(0, Math.min(targets.length - 1, Number(sceneIdx) || 0))];
     SS.reelsElapsed = t;
+    if (SS.activeBgVideoEl && Number.isFinite(SS.activeBgVideoEl.duration) && SS.activeBgVideoEl.duration > 0) {
+      try { SS.activeBgVideoEl.currentTime = t % SS.activeBgVideoEl.duration; } catch (_) {}
+    }
     const overlay = document.getElementById("ss-reels-play-overlay");
     if (overlay) overlay.style.opacity = "0";
     _paintReelsCanvasAt(t);
@@ -3272,6 +3557,9 @@
           }
         }
       };
+      commonOpts.cameraMode = isShorts ? (SS.shortsCameraMode || "gimbal_orbit") : (SS.reelsCameraMode || "gimbal_orbit");
+      commonOpts.bgVideoUrl = SS.activeBgVideoUrl || "";
+      commonOpts.safeProfile = isShorts ? "shorts" : "reels";
       if (isShorts) {
         commonOpts.theme = SS.shortsTheme || "auto";
         commonOpts.sfxPreset = SS.reelsMuted ? "off" : (SS.shortsSfxPreset || "soft");
@@ -3313,6 +3601,9 @@
       cancelAnimationFrame(SS.reelsRafId);
       SS.reelsRafId = null;
     }
+    if (SS.activeBgVideoEl) {
+      try { SS.activeBgVideoEl.pause(); SS.activeBgVideoEl.currentTime = 0; } catch (_) {}
+    }
     _stopReelsAudio();
     SS.reelsPlaying = false;
     SS.reelsElapsed = 0;
@@ -3344,6 +3635,13 @@
 
     const overlay = document.getElementById("ss-reels-play-overlay");
     if (overlay) overlay.style.opacity = "0";
+
+    if (SS.activeBgVideoEl) {
+      try {
+        SS.activeBgVideoEl.currentTime = 0;
+        SS.activeBgVideoEl.play().catch(() => {});
+      } catch (_) {}
+    }
 
     _startReelsAudio(isNews, dur, bridgeData);
 
@@ -3385,12 +3683,16 @@
 
     const stSel = document.getElementById("ss-reels-style-sel");
     if (stSel) SS.reelsStyle = stSel.value || "auto";
+    const rCamSel = document.getElementById("ss-reels-cam-sel");
+    if (rCamSel) SS.reelsCameraMode = rCamSel.value || "gimbal_orbit";
     const subChk = document.getElementById("ss-reels-subtitles-chk");
     if (subChk) SS.reelsSubtitles = Boolean(subChk.checked);
     const szChk = document.getElementById("ss-reels-safezone-chk");
     if (szChk) SS.reelsSafeZone = Boolean(szChk.checked);
     const shThSel = document.getElementById("ss-shorts-theme-sel");
     if (shThSel) SS.shortsTheme = shThSel.value || "auto";
+    const shCamSel = document.getElementById("ss-shorts-cam-sel");
+    if (shCamSel) SS.shortsCameraMode = shCamSel.value || "gimbal_orbit";
     const shSfxSel = document.getElementById("ss-shorts-sfx-sel");
     if (shSfxSel) SS.shortsSfxPreset = shSfxSel.value || "soft";
     const shSubChk = document.getElementById("ss-shorts-subtitles-chk");
@@ -3415,6 +3717,7 @@
     }
 
     SS.config.reels_style = SS.reelsStyle;
+    SS.config.reels_camera_mode = SS.reelsCameraMode;
     SS.config.reels_subtitles = SS.reelsSubtitles;
     SS.config.reels_duration_seconds = SS.reelsDuration;
     SS.config.reels_music_id = SS.reelsMusicId;
@@ -3476,7 +3779,7 @@
     const wasPlaying = SS.reelsPlaying;
     if (wasPlaying) stopReelsPreview();
     if (isShorts) {
-      const val = Math.max(15, Math.min(30, parseInt(sec, 10) || 20));
+      const val = Math.max(10, Math.min(18, parseInt(sec, 10) || 12));
       SS.shortsDuration = val;
       _saveShortsPrefsToLocal();
       _syncReelsTransportUI();
@@ -3801,17 +4104,21 @@
       SS._reelsRenderToken = renderToken;
 
       const engine = isShorts ? root.KPRShortsCanvas : root.KPRReelsCanvas;
-      const defaultT = isShorts ? 0.6 : 1.2;
+      const defaultT = 0.05;
+      _syncAutoThemeVideoClip(SS.form.photo_theme);
       SS._reelsRenderState = {
         form: previewForm,
         durationSec: dur,
         style: SS.reelsStyle || "auto",
         theme: SS.shortsTheme || "auto",
+        cameraMode: isShorts ? (SS.shortsCameraMode || "gimbal_orbit") : (SS.reelsCameraMode || "gimbal_orbit"),
+        safeProfile: isShorts ? "shorts" : "reels",
         showSubtitles: isShorts ? Boolean(SS.shortsSubtitles !== false) : Boolean(SS.reelsSubtitles !== false),
         showSafeZone: isShorts ? Boolean(SS.shortsSafeZone !== false) : Boolean(SS.reelsSafeZone),
         phrases: engine ? engine.buildWordPhrases(voText, dur) : [],
         bgImg: null,
-        logoImg: null
+        logoImg: null,
+        bgVideoEl: SS.activeBgVideoEl || null
       };
       _paintReelsCanvasAt(SS.reelsElapsed || defaultT);
 
@@ -4457,6 +4764,7 @@
       photo_theme: formObj.photo_theme || "",
       reels_duration_seconds: Math.max(10, Math.min(15, Number(SS.reelsDuration) || 12)),
       reels_style: SS.reelsStyle || "auto",
+      reels_camera_mode: SS.reelsCameraMode || SS.shortsCameraMode || "gimbal_orbit",
       reels_subtitles: Boolean(SS.reelsSubtitles !== false),
       reels_music_id: SS.reelsMusicId || "auto",
       reels_music_volume: Math.max(0.04, Math.min(0.45, Number(SS.reelsMusicVolume) || 0.16)),
@@ -5022,6 +5330,7 @@
       youtube_shorts_publish: Boolean(document.getElementById("ss-cfg-yt-shorts")?.checked),
       reels_duration_seconds: Math.max(10, Math.min(15, parseInt(document.getElementById("ss-cfg-reels-dur")?.value || "12", 10) || 12)),
       reels_style: SS.reelsStyle || "auto",
+      reels_camera_mode: SS.reelsCameraMode || SS.shortsCameraMode || "gimbal_orbit",
       reels_subtitles: Boolean(SS.reelsSubtitles !== false),
       reels_music_id: SS.reelsMusicId || "auto",
       reels_music_volume: Math.max(0.04, Math.min(0.45, Number(SS.reelsMusicVolume) || 0.16)),
@@ -5265,6 +5574,11 @@
 
     if (p.reels_music_id) SS.reelsMusicId = p.reels_music_id;
     if (p.reels_style) SS.reelsStyle = p.reels_style;
+    if (p.reels_camera_mode) {
+      SS.reelsCameraMode = p.reels_camera_mode;
+      SS.shortsCameraMode = p.reels_camera_mode;
+    }
+    SS._bgVideoManual = false;
     if (p.reels_subtitles !== undefined) SS.reelsSubtitles = Boolean(p.reels_subtitles);
     if (p.reels_music_volume !== undefined) SS.reelsMusicVolume = Number(p.reels_music_volume) || 0.16;
     if (p.reels_voice_enabled !== undefined) SS.reelsVoiceEnabled = Boolean(p.reels_voice_enabled);
@@ -5814,6 +6128,11 @@
     jumpReelsScene,
     onReelsStyleChange,
     onShortsStyleChange,
+    onBgVideoFileSelected,
+    saveBgVideoToTheme,
+    clearBgVideoClip,
+    selectSavedVideoClip,
+    deleteSavedVideoClip,
     testShortsSfx,
     downloadReelsVideo,
     cancelReelsExport,

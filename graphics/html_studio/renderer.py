@@ -516,42 +516,81 @@ def _build_headline_lines_from_payload(tpl: str, payload: Dict[str, Any]) -> Tup
     return (inst_u, "PERSONEL ALIMI", default_tail)
 
 
+def _dedupe_meta_items(items: List[str], fallbacks: List[str]) -> List[str]:
+    """Meta şeridindeki tekrarlı etiketleri (ör. RESMÎ KILAVUZDA | RESMÎ KILAVUZDA) ayrıştırır."""
+    def _norm(val: str) -> str:
+        s = tr_lower(val).replace("î", "i").replace("â", "a").replace("û", "u")
+        s = re.sub(r"[^a-z0-9çğışöü]", "", s)
+        return s
+
+    out: List[str] = []
+    seen = set()
+    for idx, raw in enumerate(items[:3]):
+        cand = tr_upper(_trunc(str(raw or "").strip(), 24))
+        key = _norm(cand)
+        if not key or key in seen:
+            alt = tr_upper(_trunc(fallbacks[idx] if idx < len(fallbacks) else "GÜNCEL DUYURU", 24))
+            alt_key = _norm(alt)
+            if alt_key and alt_key not in seen:
+                cand, key = alt, alt_key
+            else:
+                # Yedek havuzdan kullanılmamış ilk etiketi al
+                picked = ""
+                for fb in ("KPSS / KILAVUZ", "GÜNCEL DUYURU", "DETAYLAR AÇIKLAMADA", "TÜRKİYE GENELİ"):
+                    fk = _norm(fb)
+                    if fk not in seen:
+                        picked, key = fb, fk
+                        break
+                cand = picked
+        if cand and key not in seen:
+            seen.add(key)
+            out.append(cand)
+    return out
+
+
 def _extract_meta_items(tpl: str, payload: Dict[str, Any]) -> List[str]:
-    """V1 Master'ın alttaki tek satır ince dikey çizgili 3'lü bilgi şeridini oluşturur."""
+    """V1 Master'ın alttaki tek satır ince dikey çizgili tekrarsız 3'lü bilgi şeridini oluşturur."""
+    fallbacks = (
+        ["RESMİ BÜLTEN", _today_tr_label(), "KILAVUZ YAYINDA"]
+        if tpl == "son_dakika_bulten"
+        else ["KPSS / KILAVUZ", "GÜNCEL DUYURU", "TÜRKİYE GENELİ"]
+    )
     explicit = payload.get("meta_items")
     if isinstance(explicit, list) and explicit:
         cleaned = [tr_upper(_trunc(str(x), 24)) for x in explicit if str(x).strip()]
         if cleaned:
-            return cleaned[:3]
+            return _dedupe_meta_items(cleaned[:3], fallbacks)
 
     if tpl == "son_dakika_bulten":
         trows = payload.get("table_rows") or []
         vals = {tr_lower(r.get("label")): str(r.get("value") or "").strip() for r in trows if isinstance(r, dict)}
         cat = vals.get("kategori") or "RESMİ BÜLTEN"
         dt = vals.get("yayın tarihi") or _today_tr_label()
-        return [tr_upper(_trunc(cat, 22)), tr_upper(_trunc(dt, 22)), "KILAVUZ YAYINDA"]
+        return _dedupe_meta_items([cat, dt, "KILAVUZ YAYINDA"], fallbacks)
 
     rows = payload.get("rows") or []
     vals = {tr_lower(r.get("label")): str(r.get("value") or "").strip() for r in rows if isinstance(r, dict)}
-    kpss = vals.get("kpss şartı") or "RESMİ KILAVUZ"
+    kpss = vals.get("kpss şartı") or "KPSS / KILAVUZ"
     if "aranmıyor" in tr_lower(kpss) or "şartsız" in tr_lower(kpss):
         kpss = "KPSS ŞARTSIZ"
     else:
         m_p = re.search(r"(\d{2})", kpss)
         if m_p:
             kpss = f"KPSS {m_p.group(1)}+"
-        elif len(kpss) > 18:
+        elif len(kpss) > 18 or "kılavuz" in tr_lower(kpss):
             kpss = "KPSS / KILAVUZ"
 
-    dl = vals.get("son başvuru") or "GÜNCEL İLAN"
-    if "kılavuz" not in tr_lower(dl) and "güncel" not in tr_lower(dl):
+    dl = vals.get("son başvuru") or "GÜNCEL DUYURU"
+    if "kılavuz" in tr_lower(dl):
+        dl = "GÜNCEL DUYURU"
+    elif "güncel" not in tr_lower(dl):
         dl = f"SON: {dl}"
 
     city = vals.get("görev yeri") or "TÜRKİYE GENELİ"
-    if "81 il" in tr_lower(city) or "belirtil" in tr_lower(city):
+    if "81 il" in tr_lower(city) or "belirtil" in tr_lower(city) or "kılavuz" in tr_lower(city):
         city = "TÜRKİYE GENELİ"
 
-    return [tr_upper(_trunc(kpss, 20)), tr_upper(_trunc(dl, 24)), tr_upper(_trunc(city, 20))]
+    return _dedupe_meta_items([kpss, dl, city], fallbacks)
 
 
 def build_template_html(template_type: str, payload: Dict[str, Any]) -> str:

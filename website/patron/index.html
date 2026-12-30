@@ -2108,10 +2108,10 @@
                     <button type="button" class="ss-dur-pill" data-ss-rdur="15" onclick="window.KPRSocialStudio?.setReelsPreviewDuration(15)">15 sn</button>
                   </div>
                   <div class="ss-dur-group" id="ss-shorts-dur-group" role="group" aria-label="YouTube Shorts Süresi" style="display:none;">
-                    <button type="button" class="ss-dur-pill" data-ss-sdur="15" onclick="window.KPRSocialStudio?.setReelsPreviewDuration(15)">15 sn</button>
-                    <button type="button" class="ss-dur-pill active" data-ss-sdur="20" onclick="window.KPRSocialStudio?.setReelsPreviewDuration(20)">20 sn</button>
-                    <button type="button" class="ss-dur-pill" data-ss-sdur="25" onclick="window.KPRSocialStudio?.setReelsPreviewDuration(25)">25 sn</button>
-                    <button type="button" class="ss-dur-pill" data-ss-sdur="30" onclick="window.KPRSocialStudio?.setReelsPreviewDuration(30)">30 sn</button>
+                    <button type="button" class="ss-dur-pill" data-ss-sdur="10" onclick="window.KPRSocialStudio?.setReelsPreviewDuration(10)">10 sn</button>
+                    <button type="button" class="ss-dur-pill active" data-ss-sdur="12" onclick="window.KPRSocialStudio?.setReelsPreviewDuration(12)">12 sn</button>
+                    <button type="button" class="ss-dur-pill" data-ss-sdur="14" onclick="window.KPRSocialStudio?.setReelsPreviewDuration(14)">14 sn</button>
+                    <button type="button" class="ss-dur-pill" data-ss-sdur="18" onclick="window.KPRSocialStudio?.setReelsPreviewDuration(18)">18 sn</button>
                   </div>
                   <span class="mono" id="ss-reels-timer" style="font-size:11.5px;color:#F5B82E;font-weight:600;">00:00 / 00:12</span>
                 </div>
@@ -2119,15 +2119,16 @@
               <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
                 <input type="range" id="ss-reels-scrubber" min="0" max="1000" step="1" value="0" aria-label="Video Zaman Çizelgesi" style="flex:1;min-width:140px;accent-color:#F5B82E;cursor:pointer;" oninput="window.KPRSocialStudio?.scrubReelsPreview(this.value)">
                 <div id="ss-reels-scene-btns" style="display:flex;align-items:center;gap:4px;flex-wrap:wrap;">
-                  <button type="button" class="btn-outline btn-sm" style="font-size:10.5px;padding:2px 7px;" onclick="window.KPRSocialStudio?.jumpReelsScene(0)">S1 Kanca</button>
-                  <button type="button" class="btn-outline btn-sm" style="font-size:10.5px;padding:2px 7px;" onclick="window.KPRSocialStudio?.jumpReelsScene(1)">S2 Kartlar</button>
-                  <button type="button" class="btn-outline btn-sm" style="font-size:10.5px;padding:2px 7px;" onclick="window.KPRSocialStudio?.jumpReelsScene(2)">S3 Kapanış</button>
+                  <button type="button" class="btn-outline btn-sm" style="font-size:10.5px;padding:2px 7px;" onclick="window.KPRSocialStudio?.jumpReelsScene(0)">Kapak</button>
+                  <button type="button" class="btn-outline btn-sm" style="font-size:10.5px;padding:2px 7px;" onclick="window.KPRSocialStudio?.jumpReelsScene(1)">Manşet</button>
+                  <button type="button" class="btn-outline btn-sm" style="font-size:10.5px;padding:2px 7px;" onclick="window.KPRSocialStudio?.jumpReelsScene(2)">Detay</button>
+                  <button type="button" class="btn-outline btn-sm" style="font-size:10.5px;padding:2px 7px;" onclick="window.KPRSocialStudio?.jumpReelsScene(3)">Kapanış</button>
                 </div>
                 <div id="ss-shorts-scene-btns" style="display:none;align-items:center;gap:4px;flex-wrap:wrap;">
-                  <button type="button" class="btn-outline btn-sm" style="font-size:10.5px;padding:2px 7px;" onclick="window.KPRSocialStudio?.jumpReelsScene(0)">S1 Kanca</button>
-                  <button type="button" class="btn-outline btn-sm" style="font-size:10.5px;padding:2px 7px;" onclick="window.KPRSocialStudio?.jumpReelsScene(1)">S2 Şartlar</button>
-                  <button type="button" class="btn-outline btn-sm" style="font-size:10.5px;padding:2px 7px;" onclick="window.KPRSocialStudio?.jumpReelsScene(2)">S3 Rehber</button>
-                  <button type="button" class="btn-outline btn-sm" style="font-size:10.5px;padding:2px 7px;" onclick="window.KPRSocialStudio?.jumpReelsScene(3)">S4 Kapanış</button>
+                  <button type="button" class="btn-outline btn-sm" style="font-size:10.5px;padding:2px 7px;" onclick="window.KPRSocialStudio?.jumpReelsScene(0)">Kapak</button>
+                  <button type="button" class="btn-outline btn-sm" style="font-size:10.5px;padding:2px 7px;" onclick="window.KPRSocialStudio?.jumpReelsScene(1)">Manşet</button>
+                  <button type="button" class="btn-outline btn-sm" style="font-size:10.5px;padding:2px 7px;" onclick="window.KPRSocialStudio?.jumpReelsScene(2)">Detay</button>
+                  <button type="button" class="btn-outline btn-sm" style="font-size:10.5px;padding:2px 7px;" onclick="window.KPRSocialStudio?.jumpReelsScene(3)">Kapanış</button>
                 </div>
               </div>
               <div id="ss-reels-export-bar" style="display:none;align-items:center;gap:8px;padding:7px 10px;border-radius:8px;background:rgba(245,184,46,0.12);border:1px solid rgba(245,184,46,0.4);">
@@ -2213,52 +2214,72 @@
               <!-- IG Reels Tema Seçimi -->
               <div id="ss-ig-reels-style-section" style="padding-bottom:10px;margin-bottom:10px;border-bottom:1px solid var(--border);">
                 <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
-                  <span style="font-size:12px;font-weight:700;color:var(--text);">🎬 Kod Çizimli Reels Motion Editörü (v2.1)</span>
-                  <span style="font-size:10.5px;color:#F5B82E;font-weight:600;">3 Sahne • 1080×1920 @ 30fps</span>
-                </div>
-                <div class="ss-grid-2" style="align-items:center;">
-                  <div>
-                    <label for="ss-reels-style-sel" style="font-size:11px;display:block;margin-bottom:4px;color:var(--text-2);">Animasyon Teması</label>
-                    <select id="ss-reels-style-sel" class="select" style="padding:6px 8px;font-size:12px;" onchange="window.KPRSocialStudio?.onReelsStyleChange()">
-                      <option value="auto">✨ Otomatik (İçeriğe Göre)</option>
-                      <option value="kinetic_showcase">⚡ Kinetik İlan Vitrini</option>
-                      <option value="breaking_news">🚨 Son Dakika Haber Bülteni</option>
-                      <option value="minimal_editorial">🏛️ İsviçre Minimalist Editoryal</option>
-                      <option value="data_spotlight">📊 Çoklu Kadro &amp; Fırsat Akışı</option>
-                    </select>
-                  </div>
-                  <div style="display:flex;flex-direction:column;gap:6px;padding-top:14px;">
-                    <label style="display:inline-flex;align-items:center;gap:7px;font-size:11.5px;color:var(--text);cursor:pointer;margin:0;">
-                      <input type="checkbox" id="ss-reels-subtitles-chk" checked onchange="window.KPRSocialStudio?.onReelsStyleChange()">
-                      <span>💬 Kelime-Vurgulu Alt Yazı</span>
-                    </label>
-                    <label style="display:inline-flex;align-items:center;gap:7px;font-size:11.5px;color:var(--text-2);cursor:pointer;margin:0;">
-                      <input type="checkbox" id="ss-reels-safezone-chk" onchange="window.KPRSocialStudio?.onReelsStyleChange()">
-                      <span>📐 IG Güvenli Alan Kılavuzu</span>
-                    </label>
-                  </div>
-                </div>
-              </div>
-
-              <!-- YouTube Shorts Soft-Premium Tema & Prosedürel SFX Seçimi -->
-              <div id="ss-shorts-style-section" style="display:none;padding-bottom:10px;margin-bottom:10px;border-bottom:1px solid var(--border);">
-                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
-                  <span style="font-size:12px;font-weight:700;color:var(--text);">▶️ YouTube Shorts Soft-Premium Stüdyo (v1.0)</span>
-                  <span style="font-size:10.5px;color:#FCA5A5;font-weight:600;">4 Sahne • SFX • 1080×1920 @ 30fps</span>
+                  <span style="font-size:12px;font-weight:700;color:var(--text);">🎬 Sinematik Reels Motion Stüdyosu (v3.0)</span>
+                  <span style="font-size:10.5px;color:#F5B82E;font-weight:600;">V1 Feed 9:16 • 1080×1920 @ 30fps</span>
                 </div>
                 <div class="ss-grid-2" style="align-items:start;margin-bottom:8px;">
                   <div>
-                    <label for="ss-shorts-theme-sel" style="font-size:11px;display:block;margin-bottom:4px;color:var(--text-2);">Soft-Premium Tema</label>
-                    <select id="ss-shorts-theme-sel" class="select" style="padding:6px 8px;font-size:12px;" onchange="window.KPRSocialStudio?.onShortsStyleChange()">
-                      <option value="auto">✨ Otomatik (Haber: Kum, İlan: İnci)</option>
-                      <option value="soft_pearl">🤍 İnci Beyazı &amp; Safir (Soft Light)</option>
-                      <option value="aurora_mist">🌌 Kuzey Işıkları Soft Cam</option>
-                      <option value="emerald_civic">🌿 Zümrüt &amp; Şampanya (Kurumsal)</option>
-                      <option value="warm_sand">🌅 Sıcak Kum &amp; Bordo (Haber Bülteni)</option>
+                    <label for="ss-reels-style-sel" style="font-size:11px;display:block;margin-bottom:4px;color:var(--text-2);">Animasyon Teması</label>
+                    <select id="ss-reels-style-sel" class="select" style="padding:6px 8px;font-size:12px;" onchange="window.KPRSocialStudio?.onReelsStyleChange()">
+                      <option value="auto">✨ Otomatik (Sinematik Feed)</option>
+                      <option value="cinematic_feed">🎥 Sinematik Feed Motion (Önerilen)</option>
+                      <option value="kinetic_showcase">⚡ Kinetik İlan Vitrini (Yedek)</option>
+                      <option value="breaking_news">🚨 Son Dakika Haber Bülteni (Yedek)</option>
+                      <option value="minimal_editorial">🏛️ İsviçre Minimalist Editoryal (Yedek)</option>
+                      <option value="data_spotlight">📊 Çoklu Kadro &amp; Fırsat Akışı (Yedek)</option>
                     </select>
                   </div>
                   <div>
-                    <label for="ss-shorts-sfx-sel" style="font-size:11px;display:block;margin-bottom:4px;color:var(--text-2);">Animasyon Ses Efektleri (Telifsiz SFX)</label>
+                    <label for="ss-reels-cam-sel" style="font-size:11px;display:block;margin-bottom:4px;color:var(--text-2);">Kamera Hareketi (Fotoğraf Modu)</label>
+                    <select id="ss-reels-cam-sel" class="select" style="padding:6px 8px;font-size:12px;" onchange="window.KPRSocialStudio?.onReelsStyleChange()">
+                      <option value="gimbal_orbit">🎥 Sinematik Gimbal (Önerilen)</option>
+                      <option value="drone_push">🚁 Drone Yaklaşma</option>
+                      <option value="editorial_pan">🎞️ Yatay Sinema Panı</option>
+                      <option value="subtle_breathe">✨ Hafif Canlı Nefes</option>
+                    </select>
+                  </div>
+                </div>
+                <div style="display:flex;gap:14px;flex-wrap:wrap;">
+                  <label style="display:inline-flex;align-items:center;gap:7px;font-size:11.5px;color:var(--text);cursor:pointer;margin:0;">
+                    <input type="checkbox" id="ss-reels-subtitles-chk" checked onchange="window.KPRSocialStudio?.onReelsStyleChange()">
+                    <span>💬 Kelime-Vurgulu Alt Yazı</span>
+                  </label>
+                  <label style="display:inline-flex;align-items:center;gap:7px;font-size:11.5px;color:var(--text-2);cursor:pointer;margin:0;">
+                    <input type="checkbox" id="ss-reels-safezone-chk" onchange="window.KPRSocialStudio?.onReelsStyleChange()">
+                    <span>📐 IG Güvenli Alan Kılavuzu</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- YouTube Shorts Sinematik Feed Motion (v2.0) -->
+              <div id="ss-shorts-style-section" style="display:none;padding-bottom:10px;margin-bottom:10px;border-bottom:1px solid var(--border);">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+                  <span style="font-size:12px;font-weight:700;color:var(--text);">▶️ YouTube Shorts Sinematik Feed Stüdyosu (v2.0)</span>
+                  <span style="font-size:10.5px;color:#FCA5A5;font-weight:600;">Tek Sahne • Frame-0 Kapak • 1080×1920</span>
+                </div>
+                <div class="ss-grid-2" style="align-items:start;margin-bottom:8px;">
+                  <div>
+                    <label for="ss-shorts-theme-sel" style="font-size:11px;display:block;margin-bottom:4px;color:var(--text-2);">Sinematik Tema (V1 Kimlik)</label>
+                    <select id="ss-shorts-theme-sel" class="select" style="padding:6px 8px;font-size:12px;" onchange="window.KPRSocialStudio?.onShortsStyleChange()">
+                      <option value="auto">✨ Otomatik (İlan: Altın, Haber: Kırmızı)</option>
+                      <option value="gold_prestige">🏛️ V1 Altın Prestij (Feed Kimliği)</option>
+                      <option value="breaking_crimson">🚨 Son Dakika Kırmızı Bülten</option>
+                      <option value="midnight_navy">🌌 Gece Devlet Laciverti</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="ss-shorts-cam-sel" style="font-size:11px;display:block;margin-bottom:4px;color:var(--text-2);">Kamera Hareketi (2.5D)</label>
+                    <select id="ss-shorts-cam-sel" class="select" style="padding:6px 8px;font-size:12px;" onchange="window.KPRSocialStudio?.onShortsStyleChange()">
+                      <option value="gimbal_orbit">🎥 Sinematik Gimbal (Önerilen)</option>
+                      <option value="drone_push">🚁 Drone Yaklaşma</option>
+                      <option value="editorial_pan">🎞️ Yatay Sinema Panı</option>
+                      <option value="subtle_breathe">✨ Hafif Canlı Nefes</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="ss-grid-2" style="align-items:end;margin-bottom:8px;">
+                  <div>
+                    <label for="ss-shorts-sfx-sel" style="font-size:11px;display:block;margin-bottom:4px;color:var(--text-2);">Haber Jeneriği Efektleri (Telifsiz SFX)</label>
                     <div style="display:flex;gap:6px;align-items:center;">
                       <select id="ss-shorts-sfx-sel" class="select" style="padding:6px 8px;font-size:12px;flex:1;" onchange="window.KPRSocialStudio?.onShortsStyleChange()">
                         <option value="soft">🎧 Yumuşak Stüdyo (Önerilen)</option>
@@ -2268,17 +2289,34 @@
                       <button type="button" class="btn-outline btn-sm" style="white-space:nowrap;" onclick="window.KPRSocialStudio?.testShortsSfx()">🔔 Efekt Test</button>
                     </div>
                   </div>
+                  <div style="display:flex;flex-direction:column;gap:5px;padding-bottom:2px;">
+                    <label style="display:inline-flex;align-items:center;gap:7px;font-size:11.5px;color:var(--text);cursor:pointer;margin:0;">
+                      <input type="checkbox" id="ss-shorts-subtitles-chk" checked onchange="window.KPRSocialStudio?.onShortsStyleChange()">
+                      <span>💬 İnce Şeffaf Karaoke Alt Yazı</span>
+                    </label>
+                    <label style="display:inline-flex;align-items:center;gap:7px;font-size:11.5px;color:var(--text-2);cursor:pointer;margin:0;">
+                      <input type="checkbox" id="ss-shorts-safezone-chk" checked onchange="window.KPRSocialStudio?.onShortsStyleChange()">
+                      <span>📐 YT Shorts Güvenli Alan Kılavuzu</span>
+                    </label>
+                  </div>
                 </div>
-                <div style="display:flex;gap:14px;flex-wrap:wrap;">
-                  <label style="display:inline-flex;align-items:center;gap:7px;font-size:11.5px;color:var(--text);cursor:pointer;margin:0;">
-                    <input type="checkbox" id="ss-shorts-subtitles-chk" checked onchange="window.KPRSocialStudio?.onShortsStyleChange()">
-                    <span>💬 Soft Frosted Karaoke Alt Yazı</span>
-                  </label>
-                  <label style="display:inline-flex;align-items:center;gap:7px;font-size:11.5px;color:var(--text-2);cursor:pointer;margin:0;">
-                    <input type="checkbox" id="ss-shorts-safezone-chk" checked onchange="window.KPRSocialStudio?.onShortsStyleChange()">
-                    <span>📐 YT Shorts Çerçeve &amp; UI Önizlemesi</span>
-                  </label>
+              </div>
+
+              <!-- Hibrit Arka Plan Video Klibi Yükleme Yuvası (Shorts + Reels) -->
+              <div id="ss-bg-video-clip-panel" style="padding:9px 10px;border-radius:8px;background:var(--bg);border:1px solid var(--border);margin-bottom:10px;">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+                  <span style="font-size:11.5px;font-weight:700;color:var(--text);">🎞️ Hibrit Arka Plan Video Klibi (Opsiyonel)</span>
+                  <span id="ss-bg-video-badge" style="font-size:10.5px;color:#F5B82E;font-weight:600;">📷 Fotoğraf 2.5D Kamera Modu</span>
                 </div>
+                <div style="font-size:10.5px;color:var(--text-2);margin-bottom:7px;line-height:1.35;">
+                  Kısa dikey MP4/WebM (9:16, 4–15 sn) yüklerseniz arka planda video klibi oynar; yoksa Feed fotoğrafı seçili kamera hareketiyle canlı akar. Klipler tarayıcınızda temaya göre saklanır.
+                </div>
+                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px;">
+                  <input type="file" id="ss-bg-video-file" accept="video/mp4,video/webm" style="font-size:11px;max-width:210px;color:var(--text-2);" onchange="window.KPRSocialStudio?.onBgVideoFileSelected(this)">
+                  <button type="button" class="btn-outline btn-sm" style="font-size:10.5px;padding:3px 8px;" onclick="window.KPRSocialStudio?.saveBgVideoToTheme()">💾 Temaya Kaydet</button>
+                  <button type="button" class="btn-outline btn-sm" style="font-size:10.5px;padding:3px 8px;" onclick="window.KPRSocialStudio?.clearBgVideoClip()">✕ Klibi Kaldır</button>
+                </div>
+                <div id="ss-bg-video-list" style="display:flex;gap:5px;flex-wrap:wrap;font-size:10.5px;color:var(--text-3);"></div>
               </div>
               <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
                 <span style="font-size:12px;font-weight:700;color:var(--text);">🎵 Video Müzik &amp; Doğal Türkçe Seslendirme</span>
@@ -5623,9 +5661,9 @@
     }
   </script>
   <script src="/assets/js/vendor/mp4-muxer.min.js?v=5.2.2"></script>
-  <script src="/assets/js/mp4_webcodecs_exporter.js?v=1.0.0"></script>
-  <script src="/assets/js/reels_motion_canvas.js?v=2.2.1"></script>
-  <script src="/assets/js/yt_shorts_motion_canvas.js?v=1.1.0"></script>
-  <script src="/assets/js/social_studio_ui.js?v=5.2.1"></script>
+  <script src="/assets/js/mp4_webcodecs_exporter.js?v=1.1.0"></script>
+  <script src="/assets/js/reels_motion_canvas.js?v=3.0.0"></script>
+  <script src="/assets/js/yt_shorts_motion_canvas.js?v=2.0.0"></script>
+  <script src="/assets/js/social_studio_ui.js?v=5.3.0"></script>
 </body>
 </html>
