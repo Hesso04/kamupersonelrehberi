@@ -1,191 +1,191 @@
 {
-  "generated_at": "2026-12-29T22:21:06.510450+00:00",
-  "generated_at_tr": "30.12.2026 01:21 TSİ",
+  "generated_at": "2026-12-30T14:27:23.570802+00:00",
+  "generated_at_tr": "30.12.2026 17:27 TSİ",
   "model": "nvidia/nemotron-3-ultra-550b-a55b",
   "briefing": {
-    "executive_summary": "Son 24 saatte 725 sayfa görüntülemesi ve 80 ilan detay görüntülemesi ile trafik yoğun, ancak 26 başvuru tıklaması (JOB_VIEW'den APPLY_CLICK'e %32.5 dönüşüm) ve 58 arama ile niyet odaklı etkileşimler nispeten düşük. Instagram kaynaklı trafiğin %66'sını (478/725) oluşturması, marka güvenilirliğinin sosyal medyaya bağımlı olduğunu gösteriyor. Bildirim kapatma oranının (64) yüksekliği, push stratejisinin hedefleme veya zamanlama sorunu yaşadığının işaretidir.",
-    "traffic_insight": "Trafiğin %66'sı Instagram (Uygulama içi 529 + Bio 4), %34'te Google Arama (201) ve Doğrudan (246) geliyor; organik arama payı sadece %28. Cihaz dağılımında Instagram Uygulama İçi (%73) ve Mobil Android (%37) baskın; masaüstü payı sadece %13. Bu da içeriğin ve CTA'ların mobil-first ve Instagram uyumlu olmasını zorunlu kılıyor.",
-    "content_insight": "En çok görüntülenen sayfa '2026–2027 Memur Alımları' ana sayfası (418 PV) ve Maaş Hesaplama Aracı (57 PV + 57 arama) yüksek ilgi çekiyor. Aramalarda 'Sağlık', 'Sağlık Bakanlığı', 'Tekirdağ', 'Ebe' terimleri öne çıkıyor; bu kategori/il bazlı sayfaların SEO ve iç bağlantı yapısının güçlendirilmesi gerekiyor. 191 aktif ilan ve 1402 kontenjan varken JOB_VIEW 80'de kalıyor; ilan keşfinde daralma var.",
+    "executive_summary": "Son 24 saatte 713 sayfa görüntülemesi ve 37 başvuru tıklaması ile site yüksek trafik ve güçlü dönüşüm gösteriyor. Başvuru tıklama oranı (APPLY_CLICK/JOB_VIEW) %47.4 seviyesinde olup, ilan detay sayfalarının ziyaretçiyi eyleme geçirmesinde çok etkili olduğunu kanıtlıyor. Toplam 225 aktif ilan ve 30.494 kontenjan verisi, içeriğinizin genişliğini ve otoritesini destekliyor.",
+    "traffic_insight": "Trafiğin %57'si (412 Doğrudan + 194 Instagram + 5 Bio) marka sadakati ve sosyal medya kanallarından geliyor; Google organik arama ise %43'lük (306) payla ikinci büyük kaynak. Cihaz dağılımında Mobil/Android (%39.5) ve Instagram Uygulama İçi (%24) birleşimi trafiğin %63.5'ini oluşturuyor; masaüstü kullanımı ise %20.9 ile sınırlı.",
+    "content_insight": "En çok görüntülenen 3 içerik (2026-2027 Alımlar: 197, Maaş Robotu: 118, Sağlık Bakanlığı İlanı: 26) trafiğin %46'sını tek başına çekiyor; kullanıcı ilgi odağı net olarak 'gelecek yıl planlaması' ve 'maaş hesaplama' araçlarında. Arama sorgularında 'Samsun', 'Sinop', 'Sağlık' gibi coğrafi ve sektörel terimler öne çıkarken, arama hacmi (toplam 13 sorgu) içerik keşfi için navigasyonun aramadan ziyade menü/link tabanlı olduğunu gösteriyor.",
     "action_items": [
-      "Instagram bio/link sayfasından 'Maaş Hesaplayıcı' ve 'Sağlık/İl bazlı ilanlar' sayfalarına doğrudan CTA butonu ekleyerek mobil dönüşümü artır.",
-      "Bildirim stratejisini revize et: segmentasyon (il/kategori tercihi) ve optimal saat (09:00-11:00 / 19:00-21:00) ile KAPATMA/ACMA oranını tersine çevir.",
-      "Arama trendlerine (Sağlık, Tekirdağ, Ebe) göre 'Kategori/İl Landing Page'leri oluşturup Google Search Console'da indeksleme isteği at; organik trafik payını %40'ın üzerine çıkarmayı hedefle."
+      "Masaüstü deneyimini (sadece %21 trafik ama potansiyel yüksek değerli kullanıcı) mobil kadar hızlı ve net hale getir; özellikle 'Maaş Hesaplama Robotu' sayfasının masaüstü CLS/INP skorlarını kontrol et.",
+      "İlan detay sayfalarındaki yüksek dönüşümü (%47.4) koruyarak, 'Kompakt Bildirim' ve 'Bio Link' sayfalarına da net 'Başvur' veya 'Detay' CTA'ları ekleyerek bu trafiği ilan sayfalarına yönlendir.",
+      "Arama hacmi düşük; 'İl & Kategori Dizini' (90 görüntüleme) sayfasını daha görünür yap ve popüler iller (Samsun, Sinop, Balıkesir) için özel landing page/etiket sayfaları oluşturup SEO trafiğini artır."
     ],
     "model": "nvidia/nemotron-3-ultra-550b-a55b"
   },
   "snapshot": {
     "total_events_analyzed": 1000,
     "event_counts": {
-      "PAGEVIEW": 725,
-      "NOTIFY_DISMISS": 64,
+      "PAGEVIEW": 738,
+      "NOTIFY_DISMISS": 65,
+      "APPLY_CLICK": 38,
       "JOB_VIEW": 80,
-      "APPLY_CLICK": 26,
-      "SEARCH": 58,
-      "NOTIFY_OPEN": 5,
-      "PDF_DOWNLOAD": 10,
-      "BIO_CLICK": 32
+      "BIO_CLICK": 28,
+      "SEARCH": 42,
+      "NOTIFY_OPEN": 7,
+      "PDF_DOWNLOAD": 2
     },
     "last_24h_counts": {
-      "PAGEVIEW": 725,
-      "NOTIFY_DISMISS": 64,
-      "JOB_VIEW": 80,
-      "APPLY_CLICK": 26,
-      "SEARCH": 58,
-      "NOTIFY_OPEN": 5,
-      "PDF_DOWNLOAD": 10,
-      "BIO_CLICK": 32
+      "PAGEVIEW": 713,
+      "NOTIFY_DISMISS": 63,
+      "APPLY_CLICK": 37,
+      "JOB_VIEW": 78,
+      "BIO_CLICK": 26,
+      "SEARCH": 42,
+      "NOTIFY_OPEN": 6,
+      "PDF_DOWNLOAD": 2
     },
     "top_referrers": [
       [
-        "Instagram",
-        478
-      ],
-      [
         "Doğrudan (Direct)",
-        246
+        412
       ],
       [
         "Google Arama",
-        201
+        306
+      ],
+      [
+        "Instagram",
+        194
       ],
       [
         "Site İçi",
-        69
+        72
+      ],
+      [
+        "Facebook",
+        6
       ],
       [
         "Instagram Bio / Doğrudan",
-        4
-      ],
-      [
-        "Diğer Arama Motoru",
-        1
+        5
       ]
     ],
     "device_breakdown": [
       [
-        "Instagram Uygulama İçi",
-        529
-      ],
-      [
         "Mobil (Android)",
-        271
+        395
       ],
       [
-        "Mobil (iOS)",
-        99
+        "Instagram Uygulama İçi",
+        240
       ],
       [
         "Masaüstü",
-        94
+        209
+      ],
+      [
+        "Mobil (iOS)",
+        143
       ],
       [
         "Diğer",
-        7
+        13
       ]
     ],
     "top_jobs": [
       [
         "2026–2027 Memur Alımları ve Kamu İlanları — Kamu Personel Rehberi",
-        418
-      ],
-      [
-        "Kompakt Bildirim Kapatıldı",
-        64
+        197
       ],
       [
         "2027 Memur Maaş ve Zam Hesaplama Robotu | Kamu Personel Rehberi",
-        57
+        118
+      ],
+      [
+        "Kompakt Bildirim Kapatıldı",
+        65
       ],
       [
         "Kamu Personel Rehberi — Bio Link Hub",
-        55
+        38
+      ],
+      [
+        "KPSS-2026/3: Sağlık Bakanlığının Sözleşmeli Pozisyonlarına… | KPR",
+        26
       ],
       [
         "Web Sitemiz",
-        24
+        22
       ],
       [
-        "Sağlık Bakanlığı Halk Sağlığı Genel Müdürlüğünden",
+        "4/B 3+1 Kadroya Geçiş ve 1 Yıl Bekleme Süresi Hesaplama | KPR",
+        20
+      ],
+      [
+        "Sağlık Bakanlığı lisans alımında 16 bin 857 pozisyon: İşte… | KPR",
         14
-      ],
-      [
-        "SAMSUN ÜNİVERSİTESİ REKTÖRLÜĞÜ - SÖZLEŞMELİ PERSONEL ALIM İLANI (2026-2) / Sözleşmeli Personel İlanlar",
-        13
-      ],
-      [
-        "İllere ve Kategorilere Göre Kamu İlanları — Kamu Personel Rehberi",
-        11
       ]
     ],
     "top_categories": [
       [
         "Ana Sayfa",
-        418
-      ],
-      [
-        "Bildirim Merkezi",
-        69
+        198
       ],
       [
         "Kamu Haberleri",
-        63
-      ],
-      [
-        "İl & Kategori Dizini",
-        62
+        124
       ],
       [
         "Maaş Hesaplama Aracı",
-        57
+        118
       ],
       [
-        "Site İçi Arama",
-        57
+        "İl & Kategori Dizini",
+        90
+      ],
+      [
+        "Bildirim Merkezi",
+        72
+      ],
+      [
+        "İstihdam Rehberi",
+        64
       ]
     ],
     "top_searches": [
       [
+        "Samsun",
+        2
+      ],
+      [
+        "Sinop",
+        2
+      ],
+      [
         "Sağlık",
-        6
-      ],
-      [
-        "Sağlık bakanlığı",
-        5
-      ],
-      [
-        "Tekirdağ",
-        5
-      ],
-      [
-        "Ebe",
-        4
+        2
       ],
       [
         "Bilecil il",
         2
       ],
       [
-        "Sağlık bakan",
-        2
-      ],
-      [
-        "Bilecil il özel idaresi",
+        "Balıkesir",
         1
       ],
       [
-        "Bilecil ilözel idaresi",
+        "Harita mühendisi",
+        1
+      ],
+      [
+        "Hari",
+        1
+      ],
+      [
+        "Harita",
         1
       ]
     ],
     "jobs_meta": {
-      "total_jobs": 191,
-      "total_archive_jobs": 250,
-      "total_quota": 1402,
-      "generated_at": "2026-12-29T22:18:36.342089+00:00"
+      "total_jobs": 225,
+      "total_archive_jobs": 279,
+      "total_quota": 30494,
+      "generated_at": "2026-12-30T14:25:50.345481+00:00"
     },
     "news_meta": {
       "total_approved_news": 40,
-      "generated_at": "2026-12-29T22:20:56.333379+00:00"
+      "generated_at": "2026-12-30T14:27:11.726982+00:00"
     }
   }
 }

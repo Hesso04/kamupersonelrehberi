@@ -1,47 +1,47 @@
 {
-  "generated_at": "2026-12-29T22:14:23.834869Z",
+  "generated_at": "2026-12-30T14:20:44.947645Z",
   "total_sources": 22,
   "sources": [
     {
       "source_name": "ÖSYM Duyuruları",
       "status": "ok",
-      "found": 10,
-      "saved": 7,
+      "found": 9,
+      "saved": 0,
       "error": ""
     },
     {
       "source_name": "MEB Personel RSS",
       "status": "ok",
       "found": 15,
-      "saved": 9,
+      "saved": 0,
       "error": ""
     },
     {
       "source_name": "Sağlık Bakanlığı YHGM",
       "status": "ok",
       "found": 12,
-      "saved": 4,
+      "saved": 0,
       "error": ""
     },
     {
       "source_name": "İŞKUR Duyuruları",
       "status": "ok",
       "found": 10,
-      "saved": 2,
+      "saved": 0,
       "error": ""
     },
     {
       "source_name": "YÖK Duyuruları",
       "status": "ok",
       "found": 6,
-      "saved": 3,
+      "saved": 0,
       "error": ""
     },
     {
       "source_name": "AFAD Duyuruları",
       "status": "ok",
       "found": 8,
-      "saved": 2,
+      "saved": 1,
       "error": ""
     },
     {
@@ -76,14 +76,14 @@
       "source_name": "Dezenformasyonla Mücadele Merkezi",
       "status": "ok",
       "found": 6,
-      "saved": 1,
+      "saved": 0,
       "error": ""
     },
     {
       "source_name": "ÇSGB Duyuruları",
       "status": "ok",
       "found": 8,
-      "saved": 1,
+      "saved": 0,
       "error": ""
     },
     {
@@ -104,28 +104,28 @@
       "source_name": "Anadolu Ajansı",
       "status": "ok",
       "found": 148,
-      "saved": 2,
+      "saved": 1,
       "error": ""
     },
     {
       "source_name": "TRT Haber Türkiye",
       "status": "ok",
       "found": 60,
-      "saved": 1,
+      "saved": 0,
       "error": ""
     },
     {
       "source_name": "TRT Haber Ekonomi",
       "status": "ok",
       "found": 60,
-      "saved": 4,
+      "saved": 2,
       "error": ""
     },
     {
       "source_name": "TRT Haber Eğitim",
       "status": "ok",
       "found": 60,
-      "saved": 2,
+      "saved": 0,
       "error": ""
     },
     {
@@ -139,7 +139,7 @@
       "source_name": "TRT Haber Sağlık",
       "status": "ok",
       "found": 60,
-      "saved": 1,
+      "saved": 0,
       "error": ""
     },
     {
@@ -153,7 +153,7 @@
       "source_name": "SGK Duyuruları",
       "status": "ok",
       "found": 8,
-      "saved": 0,
+      "saved": 2,
       "error": ""
     }
   ]

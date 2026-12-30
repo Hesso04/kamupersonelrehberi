@@ -1,62 +1,62 @@
 {
-  "generated_at": "2026-12-29T22:18:36.677449+00:00",
-  "total_open_jobs": 191,
-  "non_academic_open_jobs": 105,
-  "pdf_verified_open_jobs": 43,
-  "pdf_verified_coverage_pct": 41.0,
-  "total_open_quotas": 1402,
+  "generated_at": "2026-12-30T14:25:50.797617+00:00",
+  "total_open_jobs": 225,
+  "non_academic_open_jobs": 122,
+  "pdf_verified_open_jobs": 42,
+  "pdf_verified_coverage_pct": 34.4,
+  "total_open_quotas": 30494,
   "education_distribution": {
-    "ortaogretim": 42,
-    "lisans": 183,
-    "onlisans": 55,
+    "lisans": 216,
+    "onlisans": 72,
+    "ortaogretim": 60,
     "ilkogretim": 3
   },
   "score_band_distribution": {
-    "KPSS_SIZ": 92,
-    "60_69": 14,
+    "KPSS_SIZ": 109,
+    "60_69": 15,
     "70_79": 32,
-    "80_PLUS": 6,
-    "BELIRTILMEMIS": 47
+    "80_PLUS": 5,
+    "BELIRTILMEMIS": 64
   },
   "top_dept_codes": [
     [
-      "4421",
+      "4531",
       26
+    ],
+    [
+      "4421",
+      25
     ],
     [
       "4431",
-      26
+      25
     ],
     [
-      "4531",
-      22
+      "4611",
+      17
     ],
     [
       "4419",
       15
     ],
     [
-      "4611",
-      15
+      "4409",
+      14
+    ],
+    [
+      "4689",
+      14
     ],
     [
       "4453",
       14
     ],
     [
-      "4459",
-      13
-    ],
-    [
       "4661",
       13
     ],
     [
-      "4689",
-      13
-    ],
-    [
-      "4409",
+      "4459",
       13
     ]
   ],
@@ -75,6 +75,13 @@
     ]
   ],
   "top_quota_open_jobs": [
+    {
+      "id": 2454,
+      "institution": "SAĞLIK BAKANLIĞI",
+      "title": "SAĞLIK BAKANLIĞI - MERKEZ VE TAŞRA TEŞKİLATI HİZMET BİRİMLERİNDE İSTİHDAM EDİLMEK ÜZERE 29.061 SÖZLEŞMELİ PERSONEL ALIM İLANI",
+      "quota_display": "29.061 Kişi",
+      "end_date_str": "Resmi Kılavuzda"
+    },
     {
       "id": 2180,
       "institution": "KONYA BÜYÜKŞEHİR BELEDİYE BAŞKANLIĞI",
@@ -101,13 +108,6 @@
       "institution": "ORMAN GENEL MÜDÜRLÜĞÜ",
       "title": "ORMAN GENEL MÜDÜRLÜĞÜ - 2026 YILI 76 ADET SÖZLEŞMELİ KORUMA VE GÜVENLİK GÖREVLİSİ (SİLAHLI) ALIM İLANI",
       "quota_display": "76 Kişi",
-      "end_date_str": "Resmi Kılavuzda"
-    },
-    {
-      "id": 2234,
-      "institution": "EMNİYET GENEL MÜDÜRLÜĞÜ",
-      "title": "Ankara Emniyet Genel Müdürlüğü Polis Akademisi Başkanlığı 8.Dönem PAEM Sivil Kaynaklı Adayların Giriş Sınav İlanı",
-      "quota_display": "75 Kişi",
       "end_date_str": "Resmi Kılavuzda"
     }
   ],

@@ -1,7 +1,7 @@
 {
   "meta": {
-    "generated_at": "2026-12-29T22:18:37.623702+00:00",
-    "total_news": 106
+    "generated_at": "2026-12-30T14:25:51.858554+00:00",
+    "total_news": 111
   },
   "news": [
     {
@@ -18,6 +18,102 @@
       "publish_date": "2026-12-31T00:00:00",
       "publish_date_formatted": "31 Aralık 2026",
       "created_at": "2026-12-29T22:14:15.161208",
+      "is_verified": true
+    },
+    {
+      "id": 885,
+      "title": "Taşınmaz değerleme raporu verilerinin tapuya aktarılmasına ilişkin yönetmelik Resmi Gazete'de",
+      "institution": "Resmi Gazete",
+      "category": "MEVZUAT",
+      "category_label": "📜 Mevzuat Değişikliği",
+      "summary": "\"Taşınmaz Değerleme Raporu Verilerinin Tapu ve Kadastro Genel Müdürlüğüne Elektronik Ortamda Gönderilmesine İlişkin Yönetmelik\", Resmi Gazete'de yayımlandı.",
+      "content": "\"Taşınmaz Değerleme Raporu Verilerinin Tapu ve Kadastro Genel Müdürlüğüne Elektronik Ortamda Gönderilmesine İlişkin Yönetmelik\", Resmi Gazete'de yayımlandı.",
+      "source_name": "Anadolu Ajansı — Güncel",
+      "source_url": "https://www.aa.com.tr/tr/gundem/tasinmaz-degerleme-raporu-verilerinin-tapuya-aktarilmasina-iliskin-yonetmelik-resmi-gazetede/4175801",
+      "source_hash": "ce56194e9e4b29ad",
+      "publish_date": "2026-12-30T12:14:46",
+      "publish_date_formatted": "30 Aralık 2026",
+      "created_at": "2026-12-30T14:20:38.832895",
+      "is_verified": true
+    },
+    {
+      "id": 886,
+      "title": "TÜRKPATENT uzman yardımcısı alacak",
+      "institution": "TRT Haber",
+      "category": "ATAMA_KADRO",
+      "category_label": "📢 Resmi Açıklama",
+      "summary": "Türk Patent ve Marka Kurumu (TÜRKPATENT), 18 sınai mülkiyet uzman yardımcısı istihdam edecek.",
+      "content": "Türk Patent ve Marka Kurumu (TÜRKPATENT), 18 sınai mülkiyet uzman yardımcısı istihdam edecek.",
+      "source_name": "TRT Haber — Ekonomi & Maliye",
+      "source_url": "https://www.trthaber.com/haber/ekonomi/turkpatent-uzman-yardimcisi-alacak-968404.html",
+      "source_hash": "9e057907f633e955",
+      "publish_date": "2026-12-30T07:06:00",
+      "publish_date_formatted": "30 Aralık 2026",
+      "created_at": "2026-12-30T14:20:39.773770",
+      "is_verified": true
+    },
+    {
+      "id": 887,
+      "title": "Ticaret Bakanlığı'na 245 personel alınacak",
+      "institution": "TRT Haber",
+      "category": "ATAMA_KADRO",
+      "category_label": "📢 Resmi Açıklama",
+      "summary": "Ticaret Bakanlığı merkez ve taşra teşkilatlarında istihdam edilmek üzere 225 sözleşmeli ve 20 kadrolu personel alımı yapacak. Bakanlığın işe alım ilanı Resmi Gazete'de yayımlandı.",
+      "content": "Ticaret Bakanlığı merkez ve taşra teşkilatlarında istihdam edilmek üzere 225 sözleşmeli ve 20 kadrolu personel alımı yapacak. Bakanlığın işe alım ilanı Resmi Gazete'de yayımlandı.",
+      "source_name": "TRT Haber — Ekonomi & Maliye",
+      "source_url": "https://www.trthaber.com/haber/ekonomi/ticaret-bakanligina-245-personel-alinacak-968391.html",
+      "source_hash": "3ad151b8939e3794",
+      "publish_date": "2026-12-30T06:35:00",
+      "publish_date_formatted": "30 Aralık 2026",
+      "created_at": "2026-12-30T14:20:40.278706",
+      "is_verified": true
+    },
+    {
+      "id": 889,
+      "title": "🏦 KPSS 2026/2 Yerleştirme Sonuçlarına Göre Kurumumuz Kadrolarına Yerleşen Adaylardan İstenen Belgelere İlişkin Duyuru PERSONEL DAİRE BAŞKANLIĞI",
+      "institution": "T.C. Sosyal Güvenlik Kurumu Başkanlığı (SGK)",
+      "category": "ATAMA_KADRO",
+      "category_label": "📢 Resmi Açıklama",
+      "summary": "SGK resmi duyurusu: KPSS 2026/2 Yerleştirme Sonuçlarına Göre Kurumumuz Kadrolarına Yerleşen Adaylardan İstenen Belgelere İlişkin Duyuru PERSONEL DAİRE BAŞKANLIĞI. Emeklilik, sigortalılık ve sosyal güvence hakları hakkında.",
+      "content": "KPSS 2026/2 Yerleştirme Sonuçlarına Göre Kurumumuz Kadrolarına Yerleşen Adaylardan İstenen Belgelere İlişkin Duyuru PERSONEL DAİRE BAŞKANLIĞI",
+      "source_name": "SGK Resmi Duyurular",
+      "source_url": "https://www.sgk.gov.tr/duyuru/detay/KPSS-20262-Yerlestirme-Sonuclarina-Gore-Kurumumuz-Kadrolarina-Yerlesen-Adaylardan-Istenen-Belgelere-Iliskin-Duyuru-2026-12-30-09-59-10",
+      "source_hash": "eb2115f69961da6d",
+      "publish_date": "2026-12-30T00:00:00",
+      "publish_date_formatted": "30 Aralık 2026",
+      "created_at": "2026-12-30T14:20:44.062392",
+      "is_verified": true
+    },
+    {
+      "id": 888,
+      "title": "🏦 Kpss-2026/2 Yerleştirme Sonuçlarına Göre Kurumumuza 657 Sayılı Kanun’un 4/B Maddesine Göre Sözleşmeli Olarak Yerleşen Adaylardan İstenen Belgelere İlişkin Duyuru PERSONEL DAİRE BAŞKANLIĞI",
+      "institution": "T.C. Sosyal Güvenlik Kurumu Başkanlığı (SGK)",
+      "category": "ATAMA_KADRO",
+      "category_label": "📢 Resmi Açıklama",
+      "summary": "SGK resmi duyurusu: Kpss-2026/2 Yerleştirme Sonuçlarına Göre Kurumumuza 657 Sayılı Kanun’un 4/B Maddesine Göre Sözleşmeli Olarak Yerleşen Adaylardan İstenen Belgelere İlişkin Duyuru PERSONEL DAİRE BAŞKANLIĞI. Emeklilik, sigortalılık ve sosyal güvence hakları hakkında.",
+      "content": "Kpss-2026/2 Yerleştirme Sonuçlarına Göre Kurumumuza 657 Sayılı Kanun’un 4/B Maddesine Göre Sözleşmeli Olarak Yerleşen Adaylardan İstenen Belgelere İlişkin Duyuru PERSONEL DAİRE BAŞKANLIĞI",
+      "source_name": "SGK Resmi Duyurular",
+      "source_url": "https://www.sgk.gov.tr/duyuru/detay/Kpss-20262-Yerlestirme-Sonuclarina-Gore-Kurumumuza-657-Sayili-Kanunun-4B-Maddesine-Gore-Sozlesmeli-Olarak-Yerlesen-Adaylardan-Istenen-Belgelere-2026-12-30-02-42-28",
+      "source_hash": "9475fd125f3f6c9c",
+      "publish_date": "2026-12-30T00:00:00",
+      "publish_date_formatted": "30 Aralık 2026",
+      "created_at": "2026-12-30T14:20:43.569467",
+      "is_verified": true
+    },
+    {
+      "id": 884,
+      "title": "KPSS 2026/2 Yerleştirme İşlemi Sonuçlarına Göre Taşra Teşkilatı Kadrolarına Yerleştirilenlere İlişkin Duyuru",
+      "institution": "Afet ve Acil Durum Yönetimi Başkanlığı (AFAD)",
+      "category": "ATAMA_KADRO",
+      "category_label": "📢 Resmi Açıklama",
+      "summary": "AFAD resmi duyurusu: KPSS 2026/2 Yerleştirme İşlemi Sonuçlarına Göre Taşra Teşkilatı Kadrolarına Yerleştirilenlere İlişkin Duyuru. Giriş sınavı, kadro ve takvim ayrıntıları afad.gov.tr üzerinden paylaşıldı.",
+      "content": "İçişleri Bakanlığı Afet ve Acil Durum Yönetimi Başkanlığı (AFAD) tarafından 30.12.2026 tarihinde yayımlanan resmi duyuru: KPSS 2026/2 Yerleştirme İşlemi Sonuçlarına Göre Taşra Teşkilatı Kadrolarına Yerleştirilenlere İlişkin Duyuru.",
+      "source_name": "AFAD Resmi Duyurular",
+      "source_url": "https://www.afad.gov.tr/kpss-20262-yerlestirme-islemi-sonuclarina-gore-tasra-teskilati-kadrolarina-yerlestirilenlere-iliskin-duyuru",
+      "source_hash": "eb5f05264b45dbdb",
+      "publish_date": "2026-12-30T00:00:00",
+      "publish_date_formatted": "30 Aralık 2026",
+      "created_at": "2026-12-30T14:20:37.599713",
       "is_verified": true
     },
     {
@@ -1682,22 +1778,6 @@
       "publish_date": "2026-12-10T00:00:00",
       "publish_date_formatted": "10 Aralık 2026",
       "created_at": "2026-12-29T22:14:15.479866",
-      "is_verified": true
-    },
-    {
-      "id": 859,
-      "title": "Millî Eğitim Akademisi Başkanlığı Eğitim ve Uygulama Merkezlerine Sözleşmeli Personel Yedek Yerleştirme Sonuçları",
-      "institution": "T.C. Millî Eğitim Bakanlığı — Personel Genel Müdürlüğü",
-      "category": "ATAMA_KADRO",
-      "category_label": "📢 Resmi Açıklama",
-      "summary": "MEB Personel Genel Müdürlüğü duyurusu: Millî Eğitim Akademisi Başkanlığı Eğitim ve Uygulama Merkezlerine Sözleşmeli Personel Yedek Yerleştirme Sonuçları. Başvuru takvimi ve kılavuz bilgileri yayımlandı.",
-      "content": "T.C. Millî Eğitim Bakanlığı Personel Genel Müdürlüğü tarafından 09.12.2026 tarihinde yayımlanan resmi duyuru: Millî Eğitim Akademisi Başkanlığı Eğitim ve Uygulama Merkezlerine Sözleşmeli Personel Yedek Yerleştirme Sonuçları.",
-      "source_name": "MEB Personel Genel Müdürlüğü",
-      "source_url": "https://personel.meb.gov.tr/www/milli-egitim-akademisi-baskanligi-egitim-ve-uygulama-merkezlerine-sozlesmeli-personel-yedek-yerlestirme-sonuclari/icerik/1793",
-      "source_hash": "e5806bfcafba8a32",
-      "publish_date": "2026-12-09T13:21:17",
-      "publish_date_formatted": "09 Aralık 2026",
-      "created_at": "2026-12-29T22:14:12.293430",
       "is_verified": true
     }
   ]
