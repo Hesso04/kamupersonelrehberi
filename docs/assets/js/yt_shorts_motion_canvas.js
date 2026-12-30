@@ -1,9 +1,9 @@
 /* ==========================================================================
-   KAMU PERSONEL REHBERİ — SİNEMATİK FEED MOTION STUDIO (v2.0.0)
+   KAMU PERSONEL REHBERİ — SİNEMATİK FEED MOTION STUDIO (v2.1.0)
    1080×1920 (9:16) V1 Master Feed Kimliği + 2.5D Sinematik Kamera Hareketi
    + Hibrit Video Klibi Desteği + Kelime Kelime Haber Jeneriği Yazı Akışı
-   + Frame-0 Kapak Karesi + Gerçek YouTube Shorts Güvenli Alan [52..910, 145..1495]
-   + Standart FastStart H.264/AAC MP4 Export (WebCodecs + MediaRecorder yedek)
+   + Frame-0 Kapak Karesi + IG Reels Tam Ekran (4:5 Grid) & YT Shorts Güvenli Alan
+   + Kapanış Takip/Kaydet & Abone Etkileşim Barı + FastStart H.264/AAC MP4 Export
    ========================================================================== */
 (function (root) {
   "use strict";
@@ -112,38 +112,63 @@
     if (String(safeProfile || "shorts").toLowerCase() === "reels") {
       return {
         profile: "reels",
-        left: 48,
-        right: 1032,
-        w: 984,
-        cx: 540,
-        top: 152,
-        bottom: 1560,
-        frameLeft: 32,
-        frameRight: 1048,
-        frameTop: 136,
-        frameBottom: 1564,
-        footerY: 1492,
-        subY: 1412,
-        progressY: 1554,
-        watermarkX: 982,
-        watermarkY: 288
+        // Tam ekran mimari çerçeve & simetrik üst Masthead
+        frameLeft: 28,
+        frameRight: 1052,
+        frameTop: 58,
+        frameBottom: 1862,
+        mastLeft: 56,
+        mastRight: 1024,
+        mastW: 968,
+        top: 132,
+        // İçerik alanı (IG sağ ikon rayı x>945'i temizler, 4:5 profil gridde optik merkezli)
+        left: 68,
+        right: 936,
+        w: 868,
+        cx: 502,
+        // Dikey ritim (4:5 profil grid y=285..1635 ve IG alt UI y>1645 üstünde)
+        eyeY: 836,
+        headStartY3: 920,
+        headStartY2: 956,
+        subY: 1350,
+        followPillY: 1446,
+        footerLeft: 56,
+        footerRight: 936,
+        footerY: 1554,
+        progressLeft: 56,
+        progressRight: 1024,
+        progressY: 1606,
+        bottom: 1635,
+        watermarkX: 966,
+        watermarkY: 292
       };
     }
     return {
       profile: "shorts",
-      left: 52,
-      right: 910,
-      w: 858,
-      cx: 481,
-      top: 145,
-      bottom: 1495,
       frameLeft: 36,
       frameRight: 924,
       frameTop: 138,
       frameBottom: 1498,
-      footerY: 1446,
-      subY: 1346,
+      mastLeft: 52,
+      mastRight: 910,
+      mastW: 858,
+      top: 145,
+      left: 52,
+      right: 910,
+      w: 858,
+      cx: 481,
+      eyeY: 824,
+      headStartY3: 910,
+      headStartY2: 948,
+      subY: 1330,
+      followPillY: 1390,
+      footerLeft: 52,
+      footerRight: 910,
+      footerY: 1450,
+      progressLeft: 52,
+      progressRight: 910,
       progressY: 1490,
+      bottom: 1495,
       watermarkX: 866,
       watermarkY: 290
     };
@@ -582,13 +607,13 @@
     ctx.strokeRect(fl, ft, fw, fh);
 
     // Üst iç ince altın çizgi
-    const topLine = ctx.createLinearGradient(sb.left, 0, sb.right, 0);
+    const topLine = ctx.createLinearGradient(sb.mastLeft, 0, sb.mastRight, 0);
     topLine.addColorStop(0, "rgba(245,184,46,0)");
     topLine.addColorStop(0.22, th.gold + "55");
     topLine.addColorStop(0.78, th.gold + "55");
     topLine.addColorStop(1, "rgba(245,184,46,0)");
     ctx.fillStyle = topLine;
-    ctx.fillRect(sb.left, ft + 6, sb.w, 1.5);
+    ctx.fillRect(sb.mastLeft, ft + 6, sb.mastW, 1.5);
 
     // 4 köşe altın L köşebent
     const len = 26 * easeOutCubic(pFrame);
@@ -605,9 +630,12 @@
     ctx.moveTo(fr - len, fb + 1); ctx.lineTo(fr + 1, fb + 1); ctx.lineTo(fr + 1, fb - len);
     ctx.stroke();
 
-    // Üst orta küçük altın çentik
+    // Üst (ve Reels'te alt) orta küçük altın çentik
     ctx.fillStyle = th.gold;
     ctx.fillRect((fl + fr) / 2 - 1, ft, 2, 12);
+    if (sb.profile === "reels") {
+      ctx.fillRect((fl + fr) / 2 - 1, fb - 12, 2, 12);
+    }
     ctx.restore();
   }
 
@@ -622,14 +650,14 @@
     // Alt ince çizgi + uç altın şeritler
     const lineY = yTop + 74;
     ctx.fillStyle = "rgba(255,255,255,0.16)";
-    ctx.fillRect(sb.left, lineY, sb.w, 1.5);
+    ctx.fillRect(sb.mastLeft, lineY, sb.mastW, 1.5);
     ctx.fillStyle = th.accent;
-    ctx.fillRect(sb.left, lineY - 0.5, 68, 2.5);
-    ctx.fillRect(sb.right - 68, lineY - 0.5, 68, 2.5);
+    ctx.fillRect(sb.mastLeft, lineY - 0.5, 68, 2.5);
+    ctx.fillRect(sb.mastRight - 68, lineY - 0.5, 68, 2.5);
 
     // Sol: Dairesel Logo + KAMU PERSONEL [REHBERİ]
     const logoR = 27;
-    const lx = sb.left + logoR + 2;
+    const lx = sb.mastLeft + logoR + 2;
     const ly = yTop + 31;
     ctx.save();
     ctx.beginPath();
@@ -689,7 +717,7 @@
     ctx.textBaseline = "middle";
     ctx.font = "800 19px 'Montserrat','Plus Jakarta Sans',sans-serif";
     const statusW = ctx.measureText(model.statusTxt).width;
-    const dotX = sb.right - statusW - 18;
+    const dotX = sb.mastRight - statusW - 18;
     const dotY = yTop + 21;
 
     ctx.save();
@@ -706,11 +734,11 @@
     ctx.fill();
 
     ctx.fillStyle = th.accent;
-    ctx.fillText(model.statusTxt, sb.right, dotY + 1);
+    ctx.fillText(model.statusTxt, sb.mastRight, dotY + 1);
 
     ctx.fillStyle = "rgba(255,255,255,0.68)";
     ctx.font = "600 11.5px 'Montserrat','Plus Jakarta Sans',sans-serif";
-    ctx.fillText(model.dateTxt, sb.right, yTop + 47);
+    ctx.fillText(model.dateTxt, sb.mastRight, yTop + 47);
 
     ctx.restore();
   }
@@ -799,7 +827,7 @@
     const hasL3 = Boolean(model.l3);
 
     // 1. Eyebrow
-    const eyeY = 824;
+    const eyeY = sb.eyeY || 824;
     const pEye = isCoverFrame ? 1 : easeOutCubic(prog(t, 0.30, 0.72));
     if (pEye > 0.01) {
       ctx.save();
@@ -841,7 +869,7 @@
       ? (sb.left - 80 + shimmerP * (sb.w + 160))
       : null;
 
-    const headStartY = hasL3 ? 912 : 950;
+    const headStartY = hasL3 ? (sb.headStartY3 || 912) : (sb.headStartY2 || 950);
     _drawWordLine(ctx, model.l1, headStartY, fontSize, "#FFFFFF", sb, t, l1Start, wordStep, isCoverFrame, null, false);
     _drawWordLine(ctx, model.l2, headStartY + lineH, fontSize, th.gold, sb, t, l2Start, wordStep, isCoverFrame, shimmerX, true);
     if (hasL3) {
@@ -849,8 +877,8 @@
     }
 
     // 3. Altın Elmas Ayırıcı (— | ◇ | —)
-    const divY = hasL3 ? (headStartY + lineH * 2 + Math.round(fontSize * 0.92)) : (headStartY + lineH + Math.round(fontSize * 0.98));
-    const pDiv = isCoverFrame ? 1 : easeOutCubic(prog(t, 3.85, 4.45));
+    const divY = hasL3 ? (headStartY + lineH * 2 + Math.round(fontSize * 0.88)) : (headStartY + lineH + Math.round(fontSize * 0.94));
+    const pDiv = isCoverFrame ? 1 : easeOutCubic(prog(t, 3.65, 4.20));
     if (pDiv > 0.01) {
       const halfSpan = 225 * pDiv;
       ctx.save();
@@ -879,7 +907,7 @@
       ctx.restore();
     }
 
-    // 4. Tekrarsız 3'lü Meta Şeridi (sırayla parlayarak açılır)
+    // 4. Tekrarsız 3'lü Meta Şeridi (sırayla parlayarak açılır, 5.45s'de tamamı oturur)
     const metaY = divY + 46;
     const metas = model.metaItems.slice(0, 3);
     if (metas.length) {
@@ -897,10 +925,10 @@
       ctx.textBaseline = "middle";
       metas.forEach((txt, idx) => {
         const mw = ctx.measureText(txt).width;
-        const mStart = 4.25 + idx * 0.58;
-        const pm = isCoverFrame ? 1 : easeOutCubic(prog(t, mStart, mStart + 0.45));
-        const focusGlow = (!isCoverFrame && t >= mStart && t <= mStart + 0.75)
-          ? Math.sin(prog(t, mStart, mStart + 0.75) * Math.PI)
+        const mStart = 4.05 + idx * 0.48;
+        const pm = isCoverFrame ? 1 : easeOutCubic(prog(t, mStart, mStart + 0.42));
+        const focusGlow = (!isCoverFrame && t >= mStart && t <= mStart + 0.72)
+          ? Math.sin(prog(t, mStart, mStart + 0.72) * Math.PI)
           : 0;
         if (pm > 0.01) {
           ctx.save();
@@ -922,10 +950,10 @@
       });
     }
 
-    // 5. CTA Satırı + Son 2.2 sn vurgu
-    const ctaY = metaY + 54;
-    const pCta = isCoverFrame ? 1 : easeOutCubic(prog(t, 6.05, 6.65));
-    const endStart = Math.max(6.8, dur - 2.2);
+    // 5. CTA Satırı + Son 2.8 sn vurgu
+    const ctaY = metaY + 50;
+    const pCta = isCoverFrame ? 1 : easeOutCubic(prog(t, 5.65, 6.20));
+    const endStart = Math.max(6.8, dur - 2.8);
     const ctaPulse = (!isCoverFrame && t >= endStart) ? (0.5 + 0.5 * Math.sin((t - endStart) * 6.5)) : 0;
     const arrowBob = (!isCoverFrame && t >= endStart) ? Math.sin((t - endStart) * 7.5) * 4 : 0;
 
@@ -1021,23 +1049,137 @@
     ctx.restore();
   }
 
+  function _drawFollowPill(ctx, sb, th, isNews, t, dur, isCoverFrame) {
+    if (isCoverFrame) return;
+    const isReels = sb.profile === "reels";
+    const showStart = isReels ? Math.max(6.8, dur - 3.0) : Math.max(7.2, dur - 2.6);
+    if (t < showStart) return;
+
+    const pIn = prog(t, showStart, showStart + 0.48);
+    const ep = easeOutBack(pIn);
+    const sc = 0.88 + 0.12 * ep;
+    const shiftY = (1 - easeOutCubic(pIn)) * 18;
+    const pulse = 0.5 + 0.5 * Math.sin((t - showStart) * 5.2);
+
+    ctx.save();
+    ctx.translate(sb.cx, sb.followPillY + shiftY);
+    ctx.scale(sc, sc);
+    ctx.globalAlpha = clamp01(pIn * 1.6);
+
+    if (isReels) {
+      const pillW = Math.min(sb.w - 24, 796);
+      const pillH = 64;
+      const x0 = -pillW / 2;
+      const y0 = -pillH / 2;
+
+      ctx.shadowColor = "rgba(245,184,46," + (0.28 + 0.24 * pulse).toFixed(2) + ")";
+      ctx.shadowBlur = 22;
+      roundRectPath(ctx, x0, y0, pillW, pillH, 999);
+      ctx.fillStyle = "rgba(10, 14, 22, 0.92)";
+      ctx.fill();
+      ctx.shadowBlur = 0;
+
+      // Hafif altın ışıltı süpürmesi
+      ctx.save();
+      roundRectPath(ctx, x0, y0, pillW, pillH, 999);
+      ctx.clip();
+      const swX = x0 - 120 + (((t - showStart) * 260) % (pillW + 240));
+      const sg = ctx.createLinearGradient(swX - 90, 0, swX + 90, 0);
+      sg.addColorStop(0, "rgba(245,184,46,0)");
+      sg.addColorStop(0.5, "rgba(245,184,46,0.18)");
+      sg.addColorStop(1, "rgba(245,184,46,0)");
+      ctx.fillStyle = sg;
+      ctx.fillRect(x0, y0, pillW, pillH);
+      ctx.restore();
+
+      roundRectPath(ctx, x0, y0, pillW, pillH, 999);
+      ctx.strokeStyle = pulse > 0.45 ? "#FDE68A" : th.gold;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      const leadTxt = isNews ? "🔔 KAMU GÜNDEMİ İÇİN TAKİP ET" : "🔔 YENİ ALIMLAR İÇİN TAKİP ET";
+      const sepTxt = "  •  ";
+      const handleTxt = "@kamupersonelrehberi";
+      const badgeTxt = "KAYDET";
+
+      ctx.textBaseline = "middle";
+      ctx.textAlign = "left";
+      ctx.font = "800 17px 'Montserrat','Plus Jakarta Sans',sans-serif";
+      const wLead = ctx.measureText(leadTxt).width;
+      const wSep = ctx.measureText(sepTxt).width;
+      ctx.font = "700 16px 'Plus Jakarta Sans','Montserrat',sans-serif";
+      const wHandle = ctx.measureText(handleTxt).width;
+      ctx.font = "800 12.5px 'Montserrat','Plus Jakarta Sans',sans-serif";
+      const wBadgeTxt = ctx.measureText(badgeTxt).width;
+      const bW = wBadgeTxt + 20;
+      const bH = 28;
+      const totalInnerW = wLead + wSep + wHandle + 16 + bW;
+
+      let cx = -totalInnerW / 2;
+      ctx.font = "800 17px 'Montserrat','Plus Jakarta Sans',sans-serif";
+      ctx.fillStyle = th.gold;
+      ctx.fillText(leadTxt, cx, 1);
+      cx += wLead;
+
+      ctx.fillStyle = "rgba(255,255,255,0.45)";
+      ctx.fillText(sepTxt, cx, 1);
+      cx += wSep;
+
+      ctx.font = "700 16px 'Plus Jakarta Sans','Montserrat',sans-serif";
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fillText(handleTxt, cx, 1);
+      cx += wHandle + 16;
+
+      roundRectPath(ctx, cx, -bH / 2, bW, bH, 999);
+      ctx.fillStyle = th.gold;
+      ctx.fill();
+      ctx.font = "800 12.5px 'Montserrat','Plus Jakarta Sans',sans-serif";
+      ctx.fillStyle = "#090D16";
+      ctx.textAlign = "center";
+      ctx.fillText(badgeTxt, cx + bW / 2, 1);
+    } else {
+      const pillW = Math.min(sb.w - 36, 620);
+      const pillH = 44;
+      const x0 = -pillW / 2;
+      const y0 = -pillH / 2;
+      roundRectPath(ctx, x0, y0, pillW, pillH, 999);
+      ctx.fillStyle = "rgba(18, 8, 12, 0.90)";
+      ctx.fill();
+      ctx.strokeStyle = pulse > 0.45 ? "#FCA5A5" : "#EF4444";
+      ctx.lineWidth = 1.6;
+      ctx.stroke();
+
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.font = "800 15.5px 'Montserrat','Plus Jakarta Sans',sans-serif";
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fillText("🔔 YENİ ALIMLAR İÇİN ABONE OL • BİLDİRİMLERİ AÇ", 0, 1);
+    }
+    ctx.restore();
+  }
+
   function _drawFooter(ctx, sb, th, model, t, dur, isCoverFrame) {
     const fy = sb.footerY;
     const lineY = fy - 24;
-    const endStart = Math.max(6.8, dur - 2.2);
+    const endStart = Math.max(6.8, dur - 2.8);
     const domPulse = (!isCoverFrame && t >= endStart) ? (0.5 + 0.5 * Math.sin((t - endStart) * 5.0)) : 0;
+    const pLeft = sb.progressLeft !== undefined ? sb.progressLeft : sb.left;
+    const pRight = sb.progressRight !== undefined ? sb.progressRight : sb.right;
+    const pW = pRight - pLeft;
+    const fLeft = sb.footerLeft !== undefined ? sb.footerLeft : sb.left;
+    const fRight = sb.footerRight !== undefined ? sb.footerRight : sb.right;
 
     ctx.save();
     ctx.fillStyle = "rgba(255,255,255,0.16)";
-    ctx.fillRect(sb.left, lineY, sb.w, 1.4);
+    ctx.fillRect(pLeft, lineY, pW, 1.4);
     ctx.fillStyle = th.accent;
-    ctx.fillRect(sb.cx - 58, lineY - 0.5, 116, 2.5);
+    ctx.fillRect((pLeft + pRight) / 2 - 58, lineY - 0.5, 116, 2.5);
 
     ctx.textBaseline = "middle";
     ctx.font = "600 13.5px 'Plus Jakarta Sans',sans-serif";
     ctx.fillStyle = "rgba(255,255,255,0.68)";
     ctx.textAlign = "left";
-    ctx.fillText("@kamupersonelrehberi", sb.left, fy);
+    ctx.fillText("@kamupersonelrehberi", fLeft, fy);
 
     ctx.textAlign = "center";
     ctx.font = "800 15px 'Montserrat','Plus Jakarta Sans',sans-serif";
@@ -1052,35 +1194,50 @@
     ctx.textAlign = "right";
     ctx.font = "600 12.5px 'Plus Jakarta Sans',sans-serif";
     ctx.fillStyle = "rgba(255,255,255,0.58)";
-    ctx.fillText(model.sourceTxt, sb.right, fy);
+    ctx.fillText(model.sourceTxt, fRight, fy);
     ctx.restore();
 
     // Alt ince altın ilerleme çubuğu
     const pAll = clamp01(t / Math.max(0.1, dur));
     ctx.fillStyle = "rgba(255,255,255,0.14)";
-    ctx.fillRect(sb.left, sb.progressY, sb.w, 5);
-    const pg = ctx.createLinearGradient(sb.left, sb.progressY, sb.right, sb.progressY);
+    ctx.fillRect(pLeft, sb.progressY, pW, 5);
+    const pg = ctx.createLinearGradient(pLeft, sb.progressY, pRight, sb.progressY);
     pg.addColorStop(0, th.accent);
     pg.addColorStop(1, th.gold);
     ctx.fillStyle = pg;
-    ctx.fillRect(sb.left, sb.progressY, sb.w * (isCoverFrame ? 0.08 : pAll), 5);
+    ctx.fillRect(pLeft, sb.progressY, pW * (isCoverFrame ? 0.08 : pAll), 5);
   }
 
   function _drawSafeZoneGuide(ctx, sb) {
     ctx.save();
     if (sb.profile === "reels") {
-      ctx.strokeStyle = "rgba(56, 189, 248, 0.72)";
-      ctx.lineWidth = 2.5;
-      ctx.setLineDash([12, 10]);
-      ctx.strokeRect(sb.left, sb.top, sb.w, sb.bottom - sb.top);
-      ctx.fillStyle = "rgba(56, 189, 248, 0.12)";
-      ctx.fillRect(W - 130, 960, 130, 620);
-      ctx.fillRect(0, 1568, W, H - 1568);
+      // Mavi: Instagram Reels üst bar, sağ aksiyon rayı, alt açıklama/ses barı
+      ctx.fillStyle = "rgba(56, 189, 248, 0.13)";
+      ctx.fillRect(0, 0, W, 145);
+      ctx.fillRect(942, 940, W - 942, 700);
+      ctx.fillRect(0, 1640, W, H - 1640);
+
+      // İçerik güvenli alanı çizgisi (mavi)
+      ctx.strokeStyle = "rgba(56, 189, 248, 0.65)";
+      ctx.lineWidth = 2;
+      ctx.setLineDash([8, 8]);
+      ctx.strokeRect(sb.left, 145, sb.right - sb.left, 1495);
+
+      // Altın kesikli: 4:5 Profil Izgarası Kırpma Çerçevesi (y=285..1635)
+      ctx.strokeStyle = "rgba(245, 184, 46, 0.90)";
+      ctx.lineWidth = 3;
+      ctx.setLineDash([14, 10]);
+      ctx.strokeRect(14, 285, W - 28, 1350);
       ctx.setLineDash([]);
-      ctx.fillStyle = "#38BDF8";
-      ctx.font = "700 19px 'Plus Jakarta Sans',sans-serif";
+
+      roundRectPath(ctx, 28, 298, 636, 36, 8);
+      ctx.fillStyle = "rgba(6, 8, 12, 0.84)";
+      ctx.fill();
+      ctx.fillStyle = "#F5B82E";
+      ctx.font = "800 17px 'Plus Jakarta Sans',sans-serif";
       ctx.textAlign = "left";
-      ctx.fillText("IG REELS GÜVENLİ ALAN KILAVUZU", sb.left + 12, sb.top + 114);
+      ctx.textBaseline = "middle";
+      ctx.fillText("📐 IG REELS GÜVENLİ ALAN + 4:5 PROFİL GRID (y:285–1635)", 44, 316);
     } else {
       ctx.strokeStyle = "rgba(239, 68, 68, 0.72)";
       ctx.lineWidth = 2.5;
@@ -1106,9 +1263,9 @@
     const themeKey = resolveTheme(st.theme || st.style, isNews);
     const th = THEMES[themeKey] || THEMES.gold_prestige;
     const sb = getSafeBox(st.safeProfile || "shorts");
-    const dur = Math.max(8, Math.min(20, Number(st.durationSec) || 12));
+    const dur = Math.max(8, Math.min(20, Number(st.durationSec) || 14));
     const t = Math.max(0, Math.min(dur, Number(elapsedSec) || 0));
-    const isCoverFrame = t <= 0.16;
+    const isCoverFrame = t <= 0.18;
     state_hScale_placeholder = Number(form.headline_scale) || 1.0;
 
     const model = extractFeedModel(form, isNews);
@@ -1116,9 +1273,9 @@
     // 1. Hibrit Arka Plan + 2.5D Kamera + Bokeh + Scrim
     drawBackgroundLayer(ctx, st, th, t, dur, isCoverFrame);
 
-    // 2. 0.16s–0.24s ince sinematik ışık flaşı
-    if (t > 0.16 && t < 0.28) {
-      const flash = Math.sin(prog(t, 0.16, 0.28) * Math.PI) * 0.18;
+    // 2. 0.18s–0.30s ince sinematik ışık flaşı
+    if (t > 0.18 && t < 0.30) {
+      const flash = Math.sin(prog(t, 0.18, 0.30) * Math.PI) * 0.18;
       ctx.fillStyle = `rgba(255, 248, 220, ${flash.toFixed(3)})`;
       ctx.fillRect(0, 0, W, H);
     }
@@ -1141,6 +1298,9 @@
     if (st.showSubtitles !== false) {
       _drawSubtitles(ctx, sb, th, st.phrases || [], t, isCoverFrame);
     }
+
+    // 6b. Kapanış Takip/Kaydet (Reels) veya Abone (Shorts) Etkileşim Barı
+    _drawFollowPill(ctx, sb, th, isNews, t, dur, isCoverFrame);
 
     // 7. Footer & İlerleme Çubuğu
     _drawFooter(ctx, sb, th, model, t, dur, isCoverFrame);
@@ -1195,17 +1355,17 @@
   }
 
   function buildSfxCues(durationSec) {
-    const dur = Math.max(8, Math.min(20, Number(durationSec) || 12));
+    const dur = Math.max(8, Math.min(20, Number(durationSec) || 14));
     return [
-      { type: "boom", time: 0.18, idx: 0 },
+      { type: "boom", time: 0.20, idx: 0 },
       { type: "tick", time: 0.62, idx: 0 },
       { type: "tick", time: 1.38, idx: 1 },
       { type: "tick", time: 2.30, idx: 2 },
-      { type: "whoosh", time: 3.86, idx: 0 },
-      { type: "pop", time: 4.30, idx: 0 },
-      { type: "pop", time: 4.88, idx: 1 },
-      { type: "pop", time: 5.46, idx: 2 },
-      { type: "bell", time: Math.max(6.4, dur - 2.1), idx: 0 }
+      { type: "whoosh", time: 3.66, idx: 0 },
+      { type: "pop", time: 4.10, idx: 0 },
+      { type: "pop", time: 4.58, idx: 1 },
+      { type: "pop", time: 5.06, idx: 2 },
+      { type: "bell", time: Math.max(6.8, dur - 2.95), idx: 0 }
     ];
   }
 

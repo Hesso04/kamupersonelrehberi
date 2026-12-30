@@ -1,6 +1,6 @@
 /* ==========================================================================
-   KAMU PERSONEL REHBERİ — PRO MOTION-GRAPHICS REELS CANVAS MOTORU (v3.0)
-   1080×1920 (9:16) Sinematik Feed Motion (Varsayılan) + 4 Yedek Şablon
+   KAMU PERSONEL REHBERİ — PRO MOTION-GRAPHICS REELS CANVAS MOTORU (v3.1)
+   1080×1920 (9:16) Tam Ekran Sinematik Feed Motion (Varsayılan) + 4 Yedek Şablon
    + Hibrit Video Klip / 2.5D Kamera + Karaoke Alt Yazı + FastStart MP4
    ========================================================================== */
 (function (root) {
@@ -164,10 +164,10 @@
   }
 
   function drawCinematicFeedFallback(ctx, state, tSec) {
-    const dur = Math.max(4, Number(state.durationSec) || 12);
+    const dur = Math.max(4, Number(state.durationSec) || 14);
     const t = Math.max(0, Math.min(dur, Number(tSec) || 0));
     const pAll = clamp01(t / dur);
-    const isCover = t <= 0.16;
+    const isCover = t <= 0.18;
     const form = state.form || {};
     const isNews = (form.template_type || "") === "son_dakika_bulten";
     const accent = isNews ? "#EF4444" : "#F5B82E";
@@ -182,31 +182,31 @@
     ctx.fillRect(0, 0, W, H);
     ctx.strokeStyle = "rgba(255,255,255,0.18)";
     ctx.lineWidth = 2;
-    ctx.strokeRect(36, 138, W - 72, H - 500);
+    ctx.strokeRect(28, 58, W - 56, H - 116);
     ctx.fillStyle = gold;
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
     ctx.font = "800 22px 'Montserrat',sans-serif";
-    ctx.fillText(String(form.top_badge || (isNews ? "SON DAKİKA" : "YENİ İLAN")).toUpperCase(), W / 2, 196);
+    ctx.fillText(String(form.top_badge || (isNews ? "SON DAKİKA" : "YENİ İLAN")).toUpperCase(), W / 2, 186);
     const l1 = String(form.line1 || form.headline || form.kurum_adi || "KAMU PERSONEL REHBERİ").toUpperCase().slice(0, 32);
     const l2 = String(form.line2 || form.subheadline || form.alt_baslik || "RESMİ PERSONEL ALIMI").toUpperCase().slice(0, 30);
     const l3 = String(form.line3 || "DETAYLAR AÇIKLAMADA").toUpperCase().slice(0, 30);
     ctx.font = "800 68px 'Barlow Condensed','Montserrat',sans-serif";
     ctx.fillStyle = "#FFFFFF";
     ctx.globalAlpha = isCover ? 1 : easeOutCubic(prog(t, 0.45, 0.95));
-    ctx.fillText(l1, W / 2, 920);
+    ctx.fillText(l1, 502, 920);
     ctx.fillStyle = accent;
     ctx.globalAlpha = isCover ? 1 : easeOutCubic(prog(t, 1.05, 1.55));
-    ctx.fillText(l2, W / 2, 1002);
+    ctx.fillText(l2, 502, 1002);
     ctx.fillStyle = "#FFFFFF";
     ctx.globalAlpha = isCover ? 1 : easeOutCubic(prog(t, 1.65, 2.15));
-    ctx.fillText(l3, W / 2, 1084);
+    ctx.fillText(l3, 502, 1084);
     ctx.globalAlpha = 1;
     ctx.fillStyle = "rgba(255,255,255,0.88)";
     ctx.font = "700 18px 'Montserrat',sans-serif";
-    ctx.fillText("KAMUPERSONELREHBERINIZ.ME", W / 2, 1465);
+    ctx.fillText("KAMUPERSONELREHBERINIZ.ME", 502, 1554);
     ctx.fillStyle = gold;
-    ctx.fillRect(48, 1546, (W - 96) * pAll, 5);
+    ctx.fillRect(56, 1606, 968 * (isCover ? 0.08 : pAll), 5);
   }
 
   function drawFrame(ctx, state, tSec) {
@@ -1014,7 +1014,7 @@
         safeProfile: "reels",
         theme: opts.theme || (isNewsItem ? "breaking_crimson" : "gold_prestige"),
         cameraMode: opts.cameraMode || "gimbal_orbit",
-        sfxPreset: opts.sfxPreset || "off"
+        sfxPreset: opts.sfxPreset !== undefined ? opts.sfxPreset : "soft"
       }));
     }
     const wcAvailable = Boolean(!opts.forceMediaRecorder && root.KPRMp4Exporter && root.KPRMp4Exporter.isSupported());

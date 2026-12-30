@@ -316,11 +316,13 @@ class MetaHelper:
         video_path: Path,
         caption: str,
         share_to_feed: bool = True,
+        thumb_offset: int = 0,
     ) -> Tuple[Optional[str], str]:
         """
         Instagram Graph API Native Resumable Upload (rupload.facebook.com):
         3. parti dosya hostlarına (Catbox/Uguu/tmpfiles) hiç ihtiyaç duymadan
         yerel MP4 baytlarını doğrudan Meta'nın kendi sunucusuna yükler ve container ID döndürür.
+        thumb_offset=0 ile Frame-0 kapak görseli Reels & profil ızgarası kapağı olarak kilitlenir.
         """
         if not ig_account_id or not ig_token:
             return None, "Instagram token veya hesap ID eksik"
@@ -340,6 +342,7 @@ class MetaHelper:
                     "upload_type": "resumable",
                     "caption": caption,
                     "share_to_feed": "true" if share_to_feed else "false",
+                    "thumb_offset": str(max(0, int(thumb_offset))),
                     "access_token": ig_token,
                 },
                 timeout=30,

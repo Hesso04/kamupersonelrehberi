@@ -73,26 +73,55 @@ def test_turkish_tts_normalization_and_truncation_guard() -> None:
     assert "İkinci Dönem" in norm, norm
     assert "https://" not in norm and "#KPSS" not in norm and "..." not in norm, norm
 
-    # 2) Kesilmiş kart başlıkları yerine raw_title/raw_subtitle kullanımı (kelime ortası kesme sıfır)
+    # 2) Kesilmiş kart başlıkları yerine raw_title/raw_subtitle kullanımı + viral kanca & takip kapanışı
     script = build_reels_voiceover_script(
         title="İSTANBUL MEDENİYET ÜNİVERSİTESİ REKTÖRLÜĞÜ S...",
         subtitle="1 KİŞİLİK SÖZLEŞMELİ BÜRO PERS...",
         raw_title="İSTANBUL MEDENİYET ÜNİVERSİTESİ REKTÖRLÜĞÜ",
         raw_subtitle="Sözleşmeli Büro Personeli ve Destek Personeli",
         is_upcoming=False,
+        platform="reels",
     )
     assert "..." not in script
     assert "Üniversitesi" in script
     assert "pers..." not in script.lower()
-    assert script.startswith("Dikkat.") and script.endswith("açıklamada.")
+    assert not script.startswith("Dikkat."), f"Eski robotik açılış kalmamalı: {script}"
+    assert "takip etmeyi unutma" in script.lower(), f"Reels takip kapanışı eksik: {script}"
+    assert "açıklamada" in script.lower(), script
 
-    # 3) Uzun haber başlığında kelime/bağlaç ortasından kesilmemeli
+    # 2b) YouTube Shorts kapanışında abone olma çağrısı + hook_variant farklılaşması
+    shorts_script = build_reels_voiceover_script(
+        raw_title="SAĞLIK BAKANLIĞI",
+        raw_subtitle="Sözleşmeli Hemşire Alımı",
+        platform="shorts",
+    )
+    assert "abone olmayı unutma" in shorts_script.lower(), f"Shorts abone kapanışı eksik: {shorts_script}"
+    kpss_free_v0 = build_reels_voiceover_script(
+        raw_title="ANKARA BÜYÜKŞEHİR BELEDİYESİ",
+        raw_subtitle="İşçi Alımı",
+        kpss_free=True,
+        platform="reels",
+        hook_variant=0,
+    )
+    kpss_free_v1 = build_reels_voiceover_script(
+        raw_title="ANKARA BÜYÜKŞEHİR BELEDİYESİ",
+        raw_subtitle="İşçi Alımı",
+        kpss_free=True,
+        platform="reels",
+        hook_variant=1,
+    )
+    assert "kpss" in kpss_free_v0.lower(), kpss_free_v0
+    assert kpss_free_v0 != kpss_free_v1, "hook_variant farklı kanca/kapanış üretmeli"
+
+    # 3) Uzun haber başlığında kelime/bağlaç ortasından kesilmemeli + takip kapanışı
     news_script = build_reels_voiceover_script(
         title="SAĞLIK BAKANLIĞI TARAFINDAN 2026 YILI SÖZLEŞMELİ PERSONEL ATAMALARINA İLİŞKİN YENİ KILAVUZ VE",
         is_news=True,
+        platform="reels",
     )
-    assert not news_script.endswith("ve. Tüm detaylar açıklamada.")
-    print("[PASS] 8 adımlı Türkçe TTS normalizasyonu + kesilme önleme koruması doğrulandı")
+    assert "ve. Tüm detaylar" not in news_script and "ve. Gelişmenin" not in news_script, news_script
+    assert "takip etmeyi unutma" in news_script.lower(), news_script
+    print("[PASS] 8 adımlı Türkçe TTS normalizasyonu + viral kanca/takip kapanışı + kesilme önleme doğrulandı")
 
 
 def test_style_resolution_and_word_timings() -> None:
@@ -166,7 +195,29 @@ def test_html_generation_all_four_styles() -> None:
         assert not re.search(r'<link[^>]+href=["\']https?://', html_doc, flags=re.IGNORECASE), (
             f"{style_key}: unexpected external CDN stylesheet!"
         )
-    print(f"[PASS] build_reels_motion_html ({len(REELS_STYLES)} stil doğrulandı, harici CDN sıfır)")
+
+    reels_html = build_reels_motion_html(
+        SAMPLE_PAYLOAD,
+        duration_sec=14.0,
+        is_news=False,
+        reels_style="cinematic_feed",
+        word_timings=timings,
+        show_subtitles=True,
+        platform_profile="reels",
+    )
+    assert 'height="1804"' in reels_html and 'id="follow-pill"' in reels_html
+    assert "YENİ ALIMLAR İÇİN TAKİP ET" in reels_html
+    shorts_html = build_reels_motion_html(
+        SAMPLE_PAYLOAD,
+        duration_sec=12.0,
+        is_news=False,
+        reels_style="cinematic_feed",
+        word_timings=timings,
+        show_subtitles=True,
+        platform_profile="shorts",
+    )
+    assert 'height="1360"' in shorts_html and "ABONE OL" in shorts_html
+    print(f"[PASS] build_reels_motion_html ({len(REELS_STYLES)} stil + reels/shorts profilleri doğrulandı, harici CDN sıfır)")
 
 
 def test_playwright_no_js_errors_and_e2e_mp4_render() -> None:
@@ -407,15 +458,39 @@ def test_frontend_reels_canvas_renderer() -> None:
                         checks.push({ theme: th, t, alpha: px[3], energy });
                     }
                 }
+                // Tam ekran Instagram Reels profili + 4:5 grid kılavuzu + kapanış Follow Pill kontrolü
+                const reelsState = {
+                    form: {
+                        template_type: 'kurumsal_ilan',
+                        headline: 'SAĞLIK BAKANLIĞI',
+                        subheadline: 'SÖZLEŞMELİ PERSONEL',
+                        line3: 'BAŞVURULARI BAŞLADI',
+                        meta_items: ['KPSS / KILAVUZ', 'GÜNCEL DUYURU', '81 İL'],
+                        top_badge: 'YENİ İLAN'
+                    },
+                    safeProfile: 'reels',
+                    theme: 'gold_prestige',
+                    cameraMode: 'gimbal_orbit',
+                    durationSec: 14,
+                    showSubtitles: true,
+                    showSafeZone: true,
+                    phrases
+                };
+                for (const t of [0.05, 2.4, 5.5, 12.6]) {
+                    api.drawFrame(ctx, reelsState, t);
+                    const pMid = ctx.getImageData(502, 1446, 1, 1).data;
+                    const pBot = ctx.getImageData(540, 1800, 1, 1).data;
+                    checks.push({ theme: 'ig_reels_full', t, alpha: pMid[3], energy: pMid[0] + pMid[1] + pMid[2] + pBot[0] + pBot[1] + pBot[2] });
+                }
                 return { themes, checksCount: checks.length, checks };
             }"""
         )
         assert not page_errors, f"Frontend KPRShortsCanvas pageerror: {page_errors}"
         assert len(shorts_res["themes"]) == 3, shorts_res["themes"]
         for chk in shorts_res["checks"]:
-            assert chk["alpha"] == 255 and chk["energy"] > 10, f"Boş/şeffaf Shorts karesi: {chk}"
+            assert chk["alpha"] == 255 and chk["energy"] > 10, f"Boş/şeffaf Shorts/Reels karesi: {chk}"
         browser.close()
-    print(f"[PASS] Frontend KPRReelsCanvas (5 stil) + KPRShortsCanvas (3 tema x 4 zaman = {shorts_res['checksCount']} kare) doğrulandı")
+    print(f"[PASS] Frontend KPRReelsCanvas (5 stil) + KPRShortsCanvas (3 tema + IG Reels tam ekran = {shorts_res['checksCount']} kare) doğrulandı")
 
 
 def test_meta_reels_resumable_and_supabase_storage() -> None:
@@ -454,6 +529,7 @@ def test_meta_reels_resumable_and_supabase_storage() -> None:
                 video_path=fake_mp4,
                 caption="Test Reels Caption",
                 share_to_feed=True,
+                thumb_offset=0,
             )
 
         assert cid == "17900000000123" and "rupload" in host, (cid, host)
@@ -462,6 +538,7 @@ def test_meta_reels_resumable_and_supabase_storage() -> None:
         up_url, _, up_hdrs, up_len = calls[1]
         assert "/178414000000/media" in init_url
         assert init_data["media_type"] == "REELS" and init_data["upload_type"] == "resumable"
+        assert init_data["thumb_offset"] == "0", f"Frame-0 kapak offset eksik: {init_data}"
         assert "rupload.facebook.com/ig-api-upload/" in up_url
         assert up_hdrs.get("Authorization") == "OAuth EAAB_TEST_TOK"
         assert up_hdrs.get("offset") == "0"

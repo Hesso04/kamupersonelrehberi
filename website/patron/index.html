@@ -2103,9 +2103,10 @@
                 </div>
                 <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
                   <div class="ss-dur-group" id="ss-reels-dur-group" role="group" aria-label="Reels Süresi">
-                    <button type="button" class="ss-dur-pill" data-ss-rdur="10" onclick="window.KPRSocialStudio?.setReelsPreviewDuration(10)">10 sn</button>
-                    <button type="button" class="ss-dur-pill active" data-ss-rdur="12" onclick="window.KPRSocialStudio?.setReelsPreviewDuration(12)">12 sn</button>
+                    <button type="button" class="ss-dur-pill" data-ss-rdur="12" onclick="window.KPRSocialStudio?.setReelsPreviewDuration(12)">12 sn</button>
+                    <button type="button" class="ss-dur-pill active" data-ss-rdur="14" onclick="window.KPRSocialStudio?.setReelsPreviewDuration(14)">14 sn</button>
                     <button type="button" class="ss-dur-pill" data-ss-rdur="15" onclick="window.KPRSocialStudio?.setReelsPreviewDuration(15)">15 sn</button>
+                    <button type="button" class="ss-dur-pill" data-ss-rdur="18" onclick="window.KPRSocialStudio?.setReelsPreviewDuration(18)">18 sn</button>
                   </div>
                   <div class="ss-dur-group" id="ss-shorts-dur-group" role="group" aria-label="YouTube Shorts Süresi" style="display:none;">
                     <button type="button" class="ss-dur-pill" data-ss-sdur="10" onclick="window.KPRSocialStudio?.setReelsPreviewDuration(10)">10 sn</button>
@@ -2113,7 +2114,7 @@
                     <button type="button" class="ss-dur-pill" data-ss-sdur="14" onclick="window.KPRSocialStudio?.setReelsPreviewDuration(14)">14 sn</button>
                     <button type="button" class="ss-dur-pill" data-ss-sdur="18" onclick="window.KPRSocialStudio?.setReelsPreviewDuration(18)">18 sn</button>
                   </div>
-                  <span class="mono" id="ss-reels-timer" style="font-size:11.5px;color:#F5B82E;font-weight:600;">00:00 / 00:12</span>
+                  <span class="mono" id="ss-reels-timer" style="font-size:11.5px;color:#F5B82E;font-weight:600;">00:00 / 00:14</span>
                 </div>
               </div>
               <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
@@ -2214,8 +2215,8 @@
               <!-- IG Reels Tema Seçimi -->
               <div id="ss-ig-reels-style-section" style="padding-bottom:10px;margin-bottom:10px;border-bottom:1px solid var(--border);">
                 <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
-                  <span style="font-size:12px;font-weight:700;color:var(--text);">🎬 Sinematik Reels Motion Stüdyosu (v3.0)</span>
-                  <span style="font-size:10.5px;color:#F5B82E;font-weight:600;">V1 Feed 9:16 • 1080×1920 @ 30fps</span>
+                  <span style="font-size:12px;font-weight:700;color:var(--text);">🎬 Tam Ekran IG Reels Sinematik Stüdyo (v3.1)</span>
+                  <span style="font-size:10.5px;color:#F5B82E;font-weight:600;">Tam Ekran 9:16 • Frame-0 Kapak • 4:5 Grid</span>
                 </div>
                 <div class="ss-grid-2" style="align-items:start;margin-bottom:8px;">
                   <div>
@@ -2239,15 +2240,28 @@
                     </select>
                   </div>
                 </div>
-                <div style="display:flex;gap:14px;flex-wrap:wrap;">
-                  <label style="display:inline-flex;align-items:center;gap:7px;font-size:11.5px;color:var(--text);cursor:pointer;margin:0;">
-                    <input type="checkbox" id="ss-reels-subtitles-chk" checked onchange="window.KPRSocialStudio?.onReelsStyleChange()">
-                    <span>💬 Kelime-Vurgulu Alt Yazı</span>
-                  </label>
-                  <label style="display:inline-flex;align-items:center;gap:7px;font-size:11.5px;color:var(--text-2);cursor:pointer;margin:0;">
-                    <input type="checkbox" id="ss-reels-safezone-chk" onchange="window.KPRSocialStudio?.onReelsStyleChange()">
-                    <span>📐 IG Güvenli Alan Kılavuzu</span>
-                  </label>
+                <div class="ss-grid-2" style="align-items:end;margin-bottom:6px;">
+                  <div>
+                    <label for="ss-reels-sfx-sel" style="font-size:11px;display:block;margin-bottom:4px;color:var(--text-2);">Haber Jeneriği Efektleri (Telifsiz SFX)</label>
+                    <div style="display:flex;gap:6px;align-items:center;">
+                      <select id="ss-reels-sfx-sel" class="select" style="padding:6px 8px;font-size:12px;flex:1;" onchange="window.KPRSocialStudio?.onReelsStyleChange()">
+                        <option value="soft">🎧 Yumuşak Stüdyo (Önerilen)</option>
+                        <option value="vivid">✨ Canlı / Vurgulu Efektler</option>
+                        <option value="off">🔇 Kapalı</option>
+                      </select>
+                      <button type="button" class="btn-outline btn-sm" style="white-space:nowrap;" onclick="window.KPRSocialStudio?.testShortsSfx('reels')">🔔 Efekt Test</button>
+                    </div>
+                  </div>
+                  <div style="display:flex;flex-direction:column;gap:5px;padding-bottom:2px;">
+                    <label style="display:inline-flex;align-items:center;gap:7px;font-size:11.5px;color:var(--text);cursor:pointer;margin:0;">
+                      <input type="checkbox" id="ss-reels-subtitles-chk" checked onchange="window.KPRSocialStudio?.onReelsStyleChange()">
+                      <span>💬 Kelime-Vurgulu Alt Yazı</span>
+                    </label>
+                    <label style="display:inline-flex;align-items:center;gap:7px;font-size:11.5px;color:var(--text-2);cursor:pointer;margin:0;">
+                      <input type="checkbox" id="ss-reels-safezone-chk" onchange="window.KPRSocialStudio?.onReelsStyleChange()">
+                      <span>📐 IG Güvenli Alan + 4:5 Profil Grid Kılavuzu</span>
+                    </label>
+                  </div>
                 </div>
               </div>
 
@@ -2388,13 +2402,14 @@
                   </select>
                 </div>
                 <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:4px;">
-                  <label for="ss-reels-vo-text" style="font-size:11px;color:var(--text-3);">Spiker Okuma Metni (Kesilmez tam metin normalizasyonu)</label>
+                  <label for="ss-reels-vo-text" style="font-size:11px;color:var(--text-3);">Spiker Okuma Metni (Viral kanca + takip/abone kapanışı)</label>
                   <div style="display:flex;gap:5px;flex-wrap:wrap;">
+                    <button type="button" class="btn-outline btn-sm" style="font-size:10.5px;padding:2px 8px;border-color:rgba(245,184,46,0.5);color:#F5B82E;" onclick="window.KPRSocialStudio?.cycleReelsVoiceHook()">🎲 Yeni Kanca Üret</button>
                     <button type="button" class="btn-outline btn-sm" style="font-size:10.5px;padding:2px 8px;" onclick="window.KPRSocialStudio?.testReelsVoice()">🔊 Sesi Dinle</button>
                     <button type="button" class="btn-outline btn-sm" style="font-size:10.5px;padding:2px 8px;" onclick="window.KPRSocialStudio?.resetReelsVoiceScript()">↻ Otomatik Metin</button>
                   </div>
                 </div>
-                <textarea id="ss-reels-vo-text" class="textarea" rows="2" style="min-height:54px;font-size:12px;line-height:1.45;" oninput="window.KPRSocialStudio?.onReelsVoiceTextInput(this.value)" placeholder="Dikkat. Kurum personel alımı başvuruları başladı. Tüm detaylar açıklamada."></textarea>
+                <textarea id="ss-reels-vo-text" class="textarea" rows="2" style="min-height:54px;font-size:12px;line-height:1.45;" oninput="window.KPRSocialStudio?.onReelsVoiceTextInput(this.value)" placeholder="Yeni kamu alım duyurusunu duydun mu? ... Yeni alım haberleri için bizi takip etmeyi unutmayın!"></textarea>
                 <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:6px;">
                   <span class="badge" id="ss-tts-bridge-badge" style="font-size:10.5px;">🎙️ 7/24 Bulut Neural AI Spiker bağlanıyor...</span>
                   <input type="text" id="ss-tts-bridge-url" class="input" style="max-width:295px;padding:3px 8px;font-size:10.5px;" value="https://kamupersonelrehberi.vercel.app/api/tts" placeholder="7/24 Neural TTS API URL" oninput="window.KPRSocialStudio?.onTtsBridgeUrlChange(this.value)">
@@ -2709,8 +2724,10 @@
                   <span>Telifsiz müzikli</span>
                   <select id="ss-cfg-reels-dur" class="select" style="padding:1px 6px;font-size:11px;width:auto;height:22px;" onchange="window.KPRSocialStudio?.setReelsPreviewDuration(this.value)">
                     <option value="10">10 sn</option>
-                    <option value="12" selected>12 sn</option>
+                    <option value="12">12 sn</option>
+                    <option value="14" selected>14 sn</option>
                     <option value="15">15 sn</option>
+                    <option value="18">18 sn</option>
                   </select>
                 </div>
               </div>
@@ -5662,8 +5679,8 @@
   </script>
   <script src="/assets/js/vendor/mp4-muxer.min.js?v=5.2.2"></script>
   <script src="/assets/js/mp4_webcodecs_exporter.js?v=1.1.0"></script>
-  <script src="/assets/js/reels_motion_canvas.js?v=3.0.0"></script>
-  <script src="/assets/js/yt_shorts_motion_canvas.js?v=2.0.0"></script>
-  <script src="/assets/js/social_studio_ui.js?v=5.3.0"></script>
+  <script src="/assets/js/reels_motion_canvas.js?v=3.1.0"></script>
+  <script src="/assets/js/yt_shorts_motion_canvas.js?v=2.1.0"></script>
+  <script src="/assets/js/social_studio_ui.js?v=5.4.0"></script>
 </body>
 </html>

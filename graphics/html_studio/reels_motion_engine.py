@@ -179,7 +179,7 @@ def _normalize_cards(payload: Dict[str, Any], is_news: bool) -> List[Dict[str, s
 def _build_cinematic_feed_html(
     payload: Dict[str, Any],
     *,
-    duration_sec: float = 12.0,
+    duration_sec: float = 14.0,
     is_news: bool = False,
     camera_mode: str = "gimbal_orbit",
     word_timings: Optional[List[Dict[str, Any]]] = None,
@@ -187,17 +187,21 @@ def _build_cinematic_feed_html(
     bg_data_uri: str = "",
     logo_data_uri: str = "",
     transparent_bg: bool = False,
+    platform_profile: str = "reels",
 ) -> str:
     """
-    V1 Master 9:16 Sinematik Feed Motion HTML sahnesi (YouTube Shorts & IG Reels varsayılan).
-    - Sıfır harici CDN; yerel TTF fontlar gömülüdür.
-    - t <= 0.16s: %100 okunaklı Frame-0 Kapak Karesi (otomatik kapak asla boş kalmaz).
-    - transparent_bg=True: Hibrit MP4/WebM video klibi üzerine şeffaf scrim+çerçeve+tipografi bindirir.
+    V1 Master 9:16 Sinematik Feed Motion HTML sahnesi.
+    - platform_profile="reels": Tam ekran IG Reels (frame 28..1052 x 58..1862), simetrik masthead,
+      sağ ikon rayı korumalı (x<=936), 4:5 profil ızgarası uyumlu (y=285..1635), kapanış Takip/Kaydet hapı.
+    - platform_profile="shorts": YouTube Shorts güvenli alanı (52..910 x 138..1498), kapanış Abone hapı.
+    - t <= 0.18s: %100 okunaklı Frame-0 Kapak Karesi (Meta thumb_offset=0 ile kilitlenir).
     """
     from graphics.html_studio import renderer as v1_renderer
 
-    dur = max(3.0, min(20.0, float(duration_sec or 12.0)))
+    dur = max(3.0, min(20.0, float(duration_sec or 14.0)))
     cam_mode = resolve_camera_mode(camera_mode)
+    prof = "shorts" if str(platform_profile or "reels").strip().lower() == "shorts" else "reels"
+    is_reels = prof == "reels"
     tpl = "son_dakika_bulten" if is_news else str(payload.get("template_type") or "kurumsal_ilan")
 
     # Payload alanlarını V1 renderer beklentisine normalize et (test payload'larıyla tam uyum)
@@ -327,6 +331,103 @@ def _build_cinematic_feed_html(
     watermark_display = "block" if norm_p.get("show_watermark", True) is not False else "none"
     watermark_svg = v1_renderer.WATERMARK_SVG
 
+    if is_reels:
+        geo = {
+            "__SVG_X__": "28",
+            "__SVG_Y__": "58",
+            "__SVG_W__": "1024",
+            "__SVG_H__": "1804",
+            "__SVG_NOTCH_X__": "540",
+            "__SVG_NOTCH_TOP_Y1__": "58",
+            "__SVG_NOTCH_TOP_Y2__": "72",
+            "__SVG_BOTTOM_NOTCH__": f'<line x1="540" y1="1848" x2="540" y2="1862" stroke="{gold}" stroke-width="2" />',
+            "__C_TL_TOP__": "57px",
+            "__C_TL_LEFT__": "27px",
+            "__C_TR_TOP__": "57px",
+            "__C_TR_RIGHT__": "27px",
+            "__C_BL_BOT__": "57px",
+            "__C_BL_LEFT__": "27px",
+            "__C_BR_BOT__": "57px",
+            "__C_BR_RIGHT__": "27px",
+            "__WM_TOP__": "248px",
+            "__WM_LEFT__": "922px",
+            "__MAST_TOP__": "152px",
+            "__MAST_LEFT__": "56px",
+            "__MAST_W__": "968px",
+            "__CZ_TOP__": "822px",
+            "__CZ_LEFT__": "68px",
+            "__CZ_W__": "868px",
+            "__SUB_TOP__": "1324px",
+            "__SUB_LEFT__": "68px",
+            "__SUB_W__": "868px",
+            "__FP_TOP__": "1414px",
+            "__FP_LEFT__": "68px",
+            "__FP_W__": "868px",
+            "__FP_H__": "64px",
+            "__FOOT_TOP__": "1528px",
+            "__FOOT_LEFT__": "56px",
+            "__FOOT_W__": "880px",
+            "__PROG_TOP__": "1606px",
+            "__PROG_LEFT__": "56px",
+            "__PROG_W__": "968px",
+            "__FP_INNER_CLASS__": "follow-inner reels",
+        }
+        follow_lead = "🔔 KAMU GÜNDEMİ İÇİN TAKİP ET" if is_news else "🔔 YENİ ALIMLAR İÇİN TAKİP ET"
+        follow_pill_inner = (
+            '<div class="follow-inner reels">'
+            '<span class="fp-lead">' + follow_lead + '</span>'
+            '<span class="fp-sep">•</span>'
+            '<span class="fp-handle">@kamupersonelrehberi</span>'
+            '<span class="fp-save">KAYDET</span>'
+            '</div>'
+        )
+    else:
+        geo = {
+            "__SVG_X__": "36",
+            "__SVG_Y__": "138",
+            "__SVG_W__": "888",
+            "__SVG_H__": "1360",
+            "__SVG_NOTCH_X__": "480",
+            "__SVG_NOTCH_TOP_Y1__": "138",
+            "__SVG_NOTCH_TOP_Y2__": "152",
+            "__SVG_BOTTOM_NOTCH__": "",
+            "__C_TL_TOP__": "137px",
+            "__C_TL_LEFT__": "35px",
+            "__C_TR_TOP__": "137px",
+            "__C_TR_RIGHT__": "155px",
+            "__C_BL_BOT__": "421px",
+            "__C_BL_LEFT__": "35px",
+            "__C_BR_BOT__": "421px",
+            "__C_BR_RIGHT__": "155px",
+            "__WM_TOP__": "256px",
+            "__WM_LEFT__": "814px",
+            "__MAST_TOP__": "162px",
+            "__MAST_LEFT__": "52px",
+            "__MAST_W__": "858px",
+            "__CZ_TOP__": "805px",
+            "__CZ_LEFT__": "52px",
+            "__CZ_W__": "858px",
+            "__SUB_TOP__": "1304px",
+            "__SUB_LEFT__": "52px",
+            "__SUB_W__": "858px",
+            "__FP_TOP__": "1368px",
+            "__FP_LEFT__": "52px",
+            "__FP_W__": "858px",
+            "__FP_H__": "44px",
+            "__FOOT_TOP__": "1426px",
+            "__FOOT_LEFT__": "52px",
+            "__FOOT_W__": "858px",
+            "__PROG_TOP__": "1490px",
+            "__PROG_LEFT__": "52px",
+            "__PROG_W__": "858px",
+            "__FP_INNER_CLASS__": "follow-inner shorts",
+        }
+        follow_pill_inner = (
+            '<div class="follow-inner shorts">'
+            '<span>🔔 YENİ ALIMLAR İÇİN ABONE OL • BİLDİRİMLERİ AÇ</span>'
+            '</div>'
+        )
+
     tpl_doc = """<!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -428,14 +529,14 @@ html, body {
   pointer-events: none;
 }
 .corner { position: absolute; width: 28px; height: 28px; z-index: 6; pointer-events: none; }
-.c-tl { top: 137px; left: 35px; border-top: 3px solid __GOLD__; border-left: 3px solid __GOLD__; }
-.c-tr { top: 137px; right: 155px; border-top: 3px solid __GOLD__; border-right: 3px solid __GOLD__; }
-.c-bl { bottom: 421px; left: 35px; border-bottom: 3px solid __GOLD__; border-left: 3px solid __GOLD__; }
-.c-br { bottom: 421px; right: 155px; border-bottom: 3px solid __GOLD__; border-right: 3px solid __GOLD__; }
+.c-tl { top: __C_TL_TOP__; left: __C_TL_LEFT__; border-top: 3px solid __GOLD__; border-left: 3px solid __GOLD__; }
+.c-tr { top: __C_TR_TOP__; right: __C_TR_RIGHT__; border-top: 3px solid __GOLD__; border-right: 3px solid __GOLD__; }
+.c-bl { bottom: __C_BL_BOT__; left: __C_BL_LEFT__; border-bottom: 3px solid __GOLD__; border-left: 3px solid __GOLD__; }
+.c-br { bottom: __C_BR_BOT__; right: __C_BR_RIGHT__; border-bottom: 3px solid __GOLD__; border-right: 3px solid __GOLD__; }
 .watermark {
   position: absolute;
-  top: 256px;
-  left: 814px;
+  top: __WM_TOP__;
+  left: __WM_LEFT__;
   width: 90px;
   height: 90px;
   opacity: 0.12;
@@ -445,9 +546,9 @@ html, body {
 }
 .masthead {
   position: absolute;
-  top: 162px;
-  left: 52px;
-  width: 858px;
+  top: __MAST_TOP__;
+  left: __MAST_LEFT__;
+  width: __MAST_W__;
   height: 76px;
   z-index: 7;
   display: flex;
@@ -544,9 +645,9 @@ html, body {
 }
 .content-zone {
   position: absolute;
-  top: 805px;
-  left: 52px;
-  width: 858px;
+  top: __CZ_TOP__;
+  left: __CZ_LEFT__;
+  width: __CZ_W__;
   z-index: 8;
   text-align: center;
 }
@@ -560,7 +661,7 @@ html, body {
   font-size: 15px;
   letter-spacing: 0.24em;
   color: rgba(255,255,255,0.92);
-  margin-bottom: 22px;
+  margin-bottom: 20px;
 }
 .eye-line {
   width: 44px;
@@ -596,7 +697,7 @@ html, body {
   justify-content: center;
   gap: 12px;
   width: 460px;
-  margin: 28px auto 22px;
+  margin: 26px auto 20px;
 }
 .div-line {
   flex: 1;
@@ -624,7 +725,7 @@ html, body {
   font-size: 18px;
   letter-spacing: 0.09em;
   color: rgba(255,255,255,0.95);
-  margin-bottom: 22px;
+  margin-bottom: 18px;
 }
 .meta-sep {
   width: 1.6px;
@@ -645,9 +746,9 @@ html, body {
 .cta-arrow { display: inline-block; }
 #subtitle-pill {
   position: absolute;
-  top: 1320px;
-  left: 52px;
-  width: 858px;
+  top: __SUB_TOP__;
+  left: __SUB_LEFT__;
+  width: __SUB_W__;
   min-height: 52px;
   z-index: 9;
   display: flex;
@@ -669,11 +770,74 @@ html, body {
   color: rgba(255,255,255,0.92);
 }
 .sub-word.active { color: __GOLD__; }
+#follow-pill {
+  position: absolute;
+  top: __FP_TOP__;
+  left: __FP_LEFT__;
+  width: __FP_W__;
+  height: __FP_H__;
+  z-index: 9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+.follow-inner.reels {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  height: 64px;
+  padding: 0 26px;
+  border-radius: 999px;
+  background: rgba(10, 14, 22, 0.92);
+  border: 2px solid __GOLD__;
+  box-shadow: 0 0 24px rgba(245,184,46,0.34);
+  white-space: nowrap;
+}
+.fp-lead {
+  font-family: 'KPRDisplay', sans-serif;
+  font-weight: 800;
+  font-size: 17px;
+  letter-spacing: 0.04em;
+  color: __GOLD__;
+}
+.fp-sep { color: rgba(255,255,255,0.45); font-weight: 700; }
+.fp-handle { font-size: 16px; font-weight: 700; color: #FFFFFF; }
+.fp-save {
+  background: __GOLD__;
+  color: #090D16;
+  font-family: 'KPRDisplay', sans-serif;
+  font-weight: 800;
+  font-size: 12.5px;
+  letter-spacing: 0.08em;
+  padding: 6px 12px;
+  border-radius: 999px;
+  margin-left: 4px;
+}
+.follow-inner.shorts {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  padding: 0 24px;
+  border-radius: 999px;
+  background: rgba(18, 8, 12, 0.90);
+  border: 1.6px solid #EF4444;
+  font-family: 'KPRDisplay', sans-serif;
+  font-weight: 800;
+  font-size: 15.5px;
+  letter-spacing: 0.05em;
+  color: #FFFFFF;
+  white-space: nowrap;
+}
 .footer {
   position: absolute;
-  top: 1418px;
-  left: 52px;
-  width: 858px;
+  top: __FOOT_TOP__;
+  left: __FOOT_LEFT__;
+  width: __FOOT_W__;
   height: 48px;
   z-index: 8;
   display: grid;
@@ -704,9 +868,9 @@ html, body {
 .foot-r { font-size: 12.5px; font-weight: 600; color: rgba(255,255,255,0.58); text-align: right; }
 .progress-track {
   position: absolute;
-  top: 1488px;
-  left: 52px;
-  width: 858px;
+  top: __PROG_TOP__;
+  left: __PROG_LEFT__;
+  width: __PROG_W__;
   height: 5px;
   background: rgba(255,255,255,0.14);
   z-index: 9;
@@ -728,8 +892,9 @@ html, body {
   <div class="watermark">__WATERMARK_SVG__</div>
 
   <svg class="frame-svg" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
-    <rect id="svg-frame-rect" x="36" y="138" width="888" height="1360" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="1.5" />
-    <line x1="480" y1="138" x2="480" y2="152" stroke="__GOLD__" stroke-width="2" />
+    <rect id="svg-frame-rect" x="__SVG_X__" y="__SVG_Y__" width="__SVG_W__" height="__SVG_H__" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="1.5" />
+    <line x1="__SVG_NOTCH_X__" y1="__SVG_NOTCH_TOP_Y1__" x2="__SVG_NOTCH_X__" y2="__SVG_NOTCH_TOP_Y2__" stroke="__GOLD__" stroke-width="2" />
+    __SVG_BOTTOM_NOTCH__
   </svg>
   <div class="corner c-tl"></div>
   <div class="corner c-tr"></div>
@@ -776,6 +941,7 @@ html, body {
   </div>
 
   <div id="subtitle-pill"></div>
+  <div id="follow-pill">__FOLLOW_PILL_INNER__</div>
 
   <div class="footer">
     <div class="foot-l">@kamupersonelrehberi</div>
@@ -789,6 +955,7 @@ html, body {
 (function () {
   const DUR = __DUR__;
   const CAM_MODE = "__CAM_MODE__";
+  const PROF = "__PROF__";
   const L2_END = __L2_END__;
   const GOLD = "__GOLD__";
   const PHRASES = __PHRASES_JSON__;
@@ -809,6 +976,8 @@ html, body {
   const ctaLine = document.getElementById("cta-line");
   const ctaHi = document.getElementById("cta-hi");
   const ctaArrow = document.getElementById("cta-arrow");
+  const followPill = document.getElementById("follow-pill");
+  const followInner = followPill ? followPill.querySelector(".follow-inner") : null;
   const footDom = document.getElementById("foot-domain");
   const progFill = document.getElementById("progress-fill");
   const subPill = document.getElementById("subtitle-pill");
@@ -829,7 +998,7 @@ html, body {
   window.__setReelsTime = function (tRaw) {
     const t = Math.max(0, Math.min(DUR, Number(tRaw) || 0));
     const pAll = clamp01(t / Math.max(0.1, DUR));
-    const isCover = t <= 0.16;
+    const isCover = t <= 0.18;
 
     // 1. 2.5D Sinematik Kamera Hareketi
     if (bgPhoto && bgPhoto.style.display !== "none") {
@@ -853,7 +1022,7 @@ html, body {
 
     // 2. Işık Süpürmesi & Açılış Flaş Geçişi
     sweep.style.left = isCover ? "-480px" : (-380 + ((t * 150) % 1680)).toFixed(1) + "px";
-    flash.style.opacity = (t > 0.16 && t < 0.28) ? (Math.sin(prog(t, 0.16, 0.28) * Math.PI) * 0.18).toFixed(3) : "0";
+    flash.style.opacity = (t > 0.18 && t < 0.30) ? (Math.sin(prog(t, 0.18, 0.30) * Math.PI) * 0.18).toFixed(3) : "0";
 
     // 3. Bokeh
     bokehEls.forEach((el, idx) => {
@@ -894,28 +1063,28 @@ html, body {
     });
 
     // 6. Altın Elmas Ayırıcı
-    const pDiv = isCover ? 1 : easeOutCubic(prog(t, 3.85, 4.45));
+    const pDiv = isCover ? 1 : easeOutCubic(prog(t, 3.65, 4.20));
     divider.style.opacity = pDiv.toFixed(3);
     divider.style.transform = "scaleX(" + (isCover ? 1 : 0.25 + 0.75 * pDiv).toFixed(3) + ")";
 
-    // 7. Tekrarsız 3'lü Meta Şeridi
+    // 7. Tekrarsız 3'lü Meta Şeridi (5.45s'de tamamı oturur)
     metaItems.forEach((el, idx) => {
-      const mStart = 4.25 + idx * 0.58;
-      const pm = isCover ? 1 : easeOutCubic(prog(t, mStart, mStart + 0.45));
-      const glow = (!isCover && t >= mStart && t <= mStart + 0.75) ? Math.sin(prog(t, mStart, mStart + 0.75) * Math.PI) : 0;
+      const mStart = 4.05 + idx * 0.48;
+      const pm = isCover ? 1 : easeOutCubic(prog(t, mStart, mStart + 0.42));
+      const glow = (!isCover && t >= mStart && t <= mStart + 0.72) ? Math.sin(prog(t, mStart, mStart + 0.72) * Math.PI) : 0;
       el.style.opacity = pm.toFixed(3);
       el.style.transform = "translateY(" + (isCover ? 0 : (1 - pm) * 14).toFixed(1) + "px)";
       el.style.color = glow > 0.35 ? GOLD : "rgba(255,255,255,0.95)";
       el.style.textShadow = glow > 0.05 ? "0 0 14px rgba(245,184,46," + (glow * 0.85).toFixed(2) + ")" : "none";
     });
     metaSeps.forEach((el, idx) => {
-      const pm = isCover ? 1 : easeOutCubic(prog(t, 4.25 + (idx + 1) * 0.58, 4.70 + (idx + 1) * 0.58));
+      const pm = isCover ? 1 : easeOutCubic(prog(t, 4.05 + (idx + 1) * 0.48, 4.47 + (idx + 1) * 0.48));
       el.style.opacity = pm.toFixed(3);
     });
 
-    // 8. CTA Satırı + Son 2.2s vurgu
-    const pCta = isCover ? 1 : easeOutCubic(prog(t, 6.05, 6.65));
-    const endStart = Math.max(6.8, DUR - 2.2);
+    // 8. CTA Satırı + Son 2.8s vurgu
+    const pCta = isCover ? 1 : easeOutCubic(prog(t, 5.65, 6.20));
+    const endStart = Math.max(6.8, DUR - 2.8);
     const pulse = (!isCover && t >= endStart) ? (0.5 + 0.5 * Math.sin((t - endStart) * 6.5)) : 0;
     ctaLine.style.opacity = pCta.toFixed(3);
     ctaLine.style.transform = "translateY(" + (isCover ? 0 : (1 - pCta) * 16).toFixed(1) + "px)";
@@ -925,6 +1094,23 @@ html, body {
       ctaArrow.style.transform = "translateY(" + ((!isCover && t >= endStart) ? (Math.sin((t - endStart) * 7.5) * 4).toFixed(1) : "0") + "px)";
     }
     footDom.style.color = pulse > 0.4 ? GOLD : "#FFFFFF";
+
+    // 8b. Kapanış Takip & Kaydet (Reels) / Abone (Shorts) Etkileşim Barı
+    if (followPill) {
+      const followStart = PROF === "reels" ? Math.max(6.8, DUR - 3.0) : Math.max(7.2, DUR - 2.6);
+      if (isCover || t < followStart) {
+        followPill.style.opacity = "0";
+      } else {
+        const pf = easeOutCubic(prog(t, followStart, followStart + 0.46));
+        const fp = 0.5 + 0.5 * Math.sin((t - followStart) * 5.2);
+        followPill.style.opacity = clamp01(pf * 1.4).toFixed(3);
+        followPill.style.transform = "translateY(" + ((1 - pf) * 18).toFixed(1) + "px) scale(" + (0.90 + 0.10 * pf).toFixed(3) + ")";
+        if (followInner && PROF === "reels") {
+          followInner.style.borderColor = fp > 0.45 ? "#FDE68A" : GOLD;
+          followInner.style.boxShadow = "0 0 " + (18 + fp * 14).toFixed(0) + "px rgba(245,184,46," + (0.28 + fp * 0.24).toFixed(2) + ")";
+        }
+      }
+    }
 
     // 9. Karaoke Alt Yazı
     let active = null;
@@ -981,12 +1167,15 @@ html, body {
         "__CTA_PREFIX__": cue_prefix_esc,
         "__CTA_WORD__": cue_hi_word_esc,
         "__CTA_ARROW__": cue_arrow_html,
+        "__FOLLOW_PILL_INNER__": follow_pill_inner,
         "__SRC_ESC__": src_esc,
         "__DUR__": f"{dur:.3f}",
         "__CAM_MODE__": cam_mode,
+        "__PROF__": prof,
         "__L2_END__": f"{l2_end:.3f}",
         "__PHRASES_JSON__": phrases_json,
     }
+    replacements.update(geo)
     doc = tpl_doc
     for k, v in replacements.items():
         doc = doc.replace(k, v)
@@ -996,7 +1185,7 @@ html, body {
 def build_reels_motion_html(
     payload: Dict[str, Any],
     *,
-    duration_sec: float = 12.0,
+    duration_sec: float = 14.0,
     is_news: bool = False,
     reels_style: str = "auto",
     camera_mode: str = "gimbal_orbit",
@@ -1005,6 +1194,7 @@ def build_reels_motion_html(
     bg_data_uri: str = "",
     logo_data_uri: str = "",
     transparent_bg: bool = False,
+    platform_profile: str = "reels",
 ) -> str:
     """
     Playwright Chromium için %100 bağımsız (CDN'siz), 1080×1920 deterministik
@@ -1022,6 +1212,7 @@ def build_reels_motion_html(
             bg_data_uri=bg_data_uri,
             logo_data_uri=logo_data_uri,
             transparent_bg=transparent_bg,
+            platform_profile=platform_profile,
         )
     dur = max(3.0, min(20.0, float(duration_sec or 12.0)))
 
@@ -1824,7 +2015,7 @@ def render_motion_reels_mp4(
     audio_path: Path,
     voice_mp3_path: Optional[Path] = None,
     word_timings: Optional[List[Dict[str, Any]]] = None,
-    duration_sec: int = 12,
+    duration_sec: int = 14,
     is_news: bool = False,
     reels_style: str = "auto",
     camera_mode: str = "gimbal_orbit",
@@ -1834,6 +2025,7 @@ def render_motion_reels_mp4(
     cover_image_path: Optional[Path] = None,
     ffmpeg_bin: str = "ffmpeg",
     fps: int = 30,
+    platform_profile: str = "reels",
 ) -> Dict[str, Any]:
     """
     Playwright headless Chromium ile 1080×1920 deterministik motion-graphics karelerini
@@ -1843,7 +2035,8 @@ def render_motion_reels_mp4(
     """
     from playwright.sync_api import sync_playwright
 
-    dur = max(3, min(18, int(duration_sec or 12)))
+    dur = max(3, min(18, int(duration_sec or 14)))
+    eff_profile = "shorts" if str(platform_profile or "reels").strip().lower() == "shorts" else "reels"
     vol = max(0.04, min(0.55, float(music_volume if music_volume is not None else 0.16)))
     eff_style = resolve_reels_style(reels_style, is_news=is_news, template_type=str(payload.get("template_type") or ""))
     eff_cam = resolve_camera_mode(camera_mode)
@@ -1868,6 +2061,7 @@ def render_motion_reels_mp4(
         bg_data_uri="" if use_video_overlay else bg_uri,
         logo_data_uri=logo_uri,
         transparent_bg=use_video_overlay,
+        platform_profile=eff_profile,
     )
 
     total_frames = dur * fps
@@ -2050,6 +2244,7 @@ def render_motion_reels_mp4(
         "total_frames": total_frames,
         "engine_mode": "motion_v3" if eff_style == "cinematic_feed" else "motion_v2",
         "reels_style": eff_style,
+        "platform_profile": eff_profile,
         "camera_mode": eff_cam,
         "bg_video_used": use_video_overlay,
         "show_subtitles": bool(show_subtitles),

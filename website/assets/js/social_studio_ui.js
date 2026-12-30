@@ -114,10 +114,11 @@
     previewMode: "feed",
     reelsPlaying: false,
     reelsMuted: false,
-    reelsDuration: 12,
+    reelsDuration: 14,
     reelsElapsed: 0,
     reelsStyle: "auto",
     reelsCameraMode: "gimbal_orbit",
+    reelsSfxPreset: "soft",
     reelsSubtitles: true,
     reelsSafeZone: false,
     shortsDuration: 12,
@@ -159,6 +160,7 @@
     reelsVoiceId: "tr-TR-EmelNeural",
     reelsVoiceText: "",
     reelsVoiceManual: false,
+    voiceHookVariant: 0,
     baseMusicTracks: [],
     customMusicTracks: [],
     musicCatalog: [],
@@ -204,7 +206,7 @@
       instagram_dm_cta: false,
       instagram_reels_publish: false,
       youtube_shorts_publish: false,
-      reels_duration_seconds: 12,
+      reels_duration_seconds: 14,
       reels_style: "auto",
       reels_subtitles: true,
       reels_music_id: "auto",
@@ -469,16 +471,139 @@
     return s.replace(/\s+/g, " ").replace(/^[\s\-–—:,;/]+|[\s\-–—:,;/]+$/g, "");
   }
 
-  function _buildClientVoiceoverScript(formObj = SS.form) {
+  const _VOICEOVER_HOOKS = {
+    job_kpss_free: [
+      "KPSS puanı aranmayan yeni kamu alımını duydun mu?",
+      "KPSS şartı olmadan kamu fırsatı arıyorsan bu ilanı sakın kaçırma!",
+      "KPSS şartsız yeni kamu alımı yayımlandı, hemen dinle!"
+    ],
+    job_upcoming: [
+      "Başvurular başlamadan takvimine not al, yeni alım duyuruldu!",
+      "Yeni kamu alım takvimi az önce belli oldu, kaçırmadan kaydet!",
+      "Bu alım duyurusunu önceden bil, başvurular yakında açılıyor!"
+    ],
+    job_health: [
+      "Sağlıkçılar ekran başına, beklenen yeni alım duyurusu geldi!",
+      "Sağlık alanında yeni kamu alımını duydun mu?",
+      "Yeni sağlık personeli alımı açıklandı, ekranı kaydırmadan dinle!"
+    ],
+    job_university: [
+      "Devlet üniversitesinden yeni personel alımını duydun mu?",
+      "Yeni üniversite alım duyurusu yayımlandı, detayları kaçırma!",
+      "Üniversite kadroları için yeni alım açıldı, haberin var mı?"
+    ],
+    job_municipality: [
+      "Belediye kadroları için yeni alım duyurusunu duydun mu?",
+      "Yeni belediye personeli alımı açıklandı, bu fırsatı kaçırma!",
+      "Belediyeden yeni alım ilanı geldi, hemen dinle!"
+    ],
+    job_security_justice: [
+      "Beklenen resmî alım duyurusu geldi, haberin var mı?",
+      "Kamu kadroları için önemli yeni alım açıklandı, sakın kaçırma!",
+      "Bu resmî alım duyurusunu duydun mu? Detaylar netleşti!"
+    ],
+    job_ministry: [
+      "Bakanlıktan yeni kamu alım duyurusunu duydun mu?",
+      "Yeni devlet kadrosu duyurusu yayımlandı, haberin var mı?",
+      "Kurumdan yeni personel alımı geldi, ekranı kaydırmadan dinle!"
+    ],
+    job_general: [
+      "Yeni kamu alım duyurusunu duydun mu?",
+      "Kamu personeli olmak isteyenler, bu yeni ilanı sakın kaçırmayın!",
+      "Bugün yayımlanan bu resmî alım ilanından haberin var mı?",
+      "Yeni memur ve personel alımı açıklandı, hemen dinle!"
+    ],
+    news_salary: [
+      "Kamu çalışanlarını ilgilendiren bu son dakika gelişmesini duydun mu?",
+      "Memur ve kamu personelini yakından ilgilendiren yeni haber geldi!",
+      "Kamu gündemindeki bu önemli maaş ve özlük gelişmesini kaçırma!"
+    ],
+    news_kpss: [
+      "KPSS ve atama bekleyenler, bu son dakika duyurusunu duydun mu?",
+      "Atama gündeminde önemli gelişme var, ekranı kaydırmadan dinle!",
+      "KPSS adaylarının beklediği yeni duyuru geldi, haberin var mı?"
+    ],
+    news_general: [
+      "Kamu gündemindeki bu son dakika gelişmesini duydun mu?",
+      "Kamu çalışanlarını ilgilendiren önemli yeni duyuru geldi!",
+      "Son dakika kamu haberini duydun mu? Hemen dinle!"
+    ]
+  };
+
+  const _VOICEOVER_OUTROS = {
+    reels: {
+      job: [
+        "Tüm başvuru şartları açıklamada. Yeni alım haberleri için bizi takip etmeyi unutmayın!",
+        "Detaylar ve resmî kılavuz açıklamada. Güncel kamu alım haberleri için bizi takip etmeyi unutmayın!",
+        "Başvuru linki ve şartlar açıklamada. Videoyu kaydet ve yeni alım haberleri için bizi takip etmeyi unutma!"
+      ],
+      news: [
+        "Tüm detaylar açıklamada. Güncel kamu ve alım haberleri için bizi takip etmeyi unutmayın!",
+        "Gelişmenin ayrıntıları açıklamada. Son dakika kamu haberleri için bizi takip etmeyi unutmayın!"
+      ]
+    },
+    shorts: {
+      job: [
+        "Tüm başvuru şartları açıklamada. Yeni alım haberleri için kanalımıza abone olmayı unutmayın!",
+        "Detaylar ve resmî kılavuz açıklamada. Güncel kamu alımları için kanalımıza abone olmayı unutmayın!"
+      ],
+      news: [
+        "Tüm detaylar açıklamada. Güncel kamu ve alım haberleri için kanalımıza abone olmayı unutmayın!",
+        "Gelişmenin ayrıntıları açıklamada. Son dakika kamu haberleri için kanalımıza abone olmayı unutmayın!"
+      ]
+    }
+  };
+
+  function _stableHash32(text) {
+    let h = 2166136261;
+    const s = String(text || "");
+    for (let i = 0; i < s.length; i++) {
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 16777619) >>> 0;
+    }
+    return h >>> 0;
+  }
+
+  function _detectVoiceoverCategory(title, subtitle, isNews, isUpcoming, kpssFree) {
+    const hay = trLower(`${title || ""} ${subtitle || ""}`);
+    if (isNews) {
+      if (/maaş|zam|ikramiye|promosyon|enflasyon|taban aylık|emekli|özlük|ek ödeme|tediye/.test(hay)) return "news_salary";
+      if (/kpss|ösym|tercih|atama|yerleştirme|sınav|taban puan|kılavuz/.test(hay)) return "news_kpss";
+      return "news_general";
+    }
+    if (kpssFree || /kpss\s*(?:şartsız|aranmıyor)|sınavsız/.test(hay)) return "job_kpss_free";
+    if (isUpcoming) return "job_upcoming";
+    if (/sağlık|hastane|hemşire|ebe|doktor|tabip|tıbbi|eczacı|diş|paramedik/.test(hay)) return "job_health";
+    if (/üniversite|rektörlük|yök|akademik|öğretim/.test(hay)) return "job_university";
+    if (/belediye|zabıta|itfaiye|büyükşehir|iski|aski|iett|ego/.test(hay)) return "job_municipality";
+    if (/emniyet|polis|jandarma|sahil güvenlik|milli savunma|adalet|infaz|gardiyan|türk silahlı/.test(hay)) return "job_security_justice";
+    if (/bakanlı|genel müdürlü|başkanlı|kurumu|valili|kaymakamlı|sgk|işkur|tübitak|tarım|orman|milli eğitim/.test(hay)) return "job_ministry";
+    return "job_general";
+  }
+
+  function _buildClientVoiceoverScript(formObj = SS.form, platformOverride = null, variantOffset = null) {
     const isNews = (formObj?.template_type || "kurumsal_ilan") === "son_dakika_bulten";
     const effTitle = (isNews ? (formObj?.raw_headline || formObj?.headline) : (formObj?.raw_institution || formObj?.headline)) || "";
     const effSub = (isNews ? (formObj?.subheadline) : (formObj?.raw_position || formObj?.subheadline)) || "";
     const cleanTitle = _naturalizeTurkishForTtsClient(effTitle);
     const cleanSub = _naturalizeTurkishForTtsClient(effSub);
 
+    const plat = (platformOverride || (SS.previewMode === "shorts" ? "shorts" : "reels")) === "shorts" ? "shorts" : "reels";
+    const metaJoined = Array.isArray(formObj?.meta_items) ? formObj.meta_items.join(" ") : "";
+    const kpssFree = Boolean(formObj?.inferred_is_kpss_free) || /kpss\s*(?:şartsız|aranmıyor)/i.test(`${effSub} ${metaJoined} ${formObj?.kpss_text || ""}`);
+    const isUpcoming = Boolean(formObj?.is_upcoming);
+
+    const category = _detectVoiceoverCategory(cleanTitle, cleanSub, isNews, isUpcoming, kpssFree);
+    const hooks = _VOICEOVER_HOOKS[category] || _VOICEOVER_HOOKS.job_general;
+    const outros = _VOICEOVER_OUTROS[plat][isNews ? "news" : "job"];
+    const vOff = variantOffset !== null && variantOffset !== undefined ? Number(variantOffset) || 0 : (Number(SS.voiceHookVariant) || 0);
+    const seedVal = (_stableHash32(`${cleanTitle}|${cleanSub}`) + vOff) >>> 0;
+    const hook = hooks[seedVal % hooks.length];
+    const outro = outros[seedVal % outros.length];
+
     if (isNews) {
-      const head = _trimTurkishSentenceSafe((cleanTitle || cleanSub || "Önemli kamu gündemi gelişmesi").replace(/[.!?]+$/, ""), 125);
-      return `Son dakika. ${head}. Tüm detaylar açıklamada.`;
+      const head = _trimTurkishSentenceSafe((cleanTitle || cleanSub || "Önemli kamu gündemi gelişmesi").replace(/[.!?]+$/, ""), 110);
+      return `${hook} ${head}. ${outro}`;
     }
 
     let inst = cleanTitle.replace(/\b(Rektörlüğü|Rektörlüğünden|Başkanlığından|Bakanlığından|Müdürlüğünden)$/i, "").trim();
@@ -492,16 +617,17 @@
       const escInst = inst.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
       subCore = subCore.replace(new RegExp("^" + escInst + "[\\s\\-–—:,]*", "i"), "").trim() || "personel alımı";
     }
-    subCore = _trimTurkishSentenceSafe(subCore, 96) || "personel alımı";
+    subCore = _trimTurkishSentenceSafe(subCore, 88) || "personel alımı";
+    const kpssNote = (kpssFree && category !== "job_kpss_free") ? "KPSS şartı aranmıyor. " : "";
 
-    if (formObj?.is_upcoming) {
+    if (isUpcoming) {
       const st = _naturalizeTurkishForTtsClient(formObj?.start_short_tr || formObj?.start_date_str || "");
       if (st) {
-        return `Dikkat. ${inst}, ${subCore} başvuruları ${st} tarihinde başlıyor. Tüm başvuru şartları açıklamada.`;
+        return `${hook} ${inst}, ${subCore} başvuruları ${st} tarihinde başlıyor. ${kpssNote}${outro}`;
       }
-      return `Dikkat. ${inst}, ${subCore} başvuru takvimi açıklandı. Tüm detaylar açıklamada.`;
+      return `${hook} ${inst}, ${subCore} başvuru takvimi açıklandı. ${kpssNote}${outro}`;
     }
-    return `Dikkat. ${inst}, ${subCore} başvuruları başladı. Tüm detaylar açıklamada.`;
+    return `${hook} ${inst}, ${subCore} başvuruları başladı. ${kpssNote}${outro}`;
   }
 
   /* =====================================================================
@@ -762,6 +888,8 @@
     if (stSel) stSel.value = SS.reelsStyle || "auto";
     const rCamSel = document.getElementById("ss-reels-cam-sel");
     if (rCamSel) rCamSel.value = SS.reelsCameraMode || "gimbal_orbit";
+    const rSfxSel = document.getElementById("ss-reels-sfx-sel");
+    if (rSfxSel) rSfxSel.value = SS.reelsSfxPreset || "soft";
     const subChk = document.getElementById("ss-reels-subtitles-chk");
     if (subChk) subChk.checked = Boolean(SS.reelsSubtitles !== false);
     const szChk = document.getElementById("ss-reels-safezone-chk");
@@ -787,6 +915,8 @@
     if (stSel) SS.reelsStyle = stSel.value || "auto";
     const rCamSel = document.getElementById("ss-reels-cam-sel");
     if (rCamSel) SS.reelsCameraMode = rCamSel.value || "gimbal_orbit";
+    const rSfxSel = document.getElementById("ss-reels-sfx-sel");
+    if (rSfxSel) SS.reelsSfxPreset = rSfxSel.value || "soft";
     const subChk = document.getElementById("ss-reels-subtitles-chk");
     if (subChk) SS.reelsSubtitles = Boolean(subChk.checked);
     const szChk = document.getElementById("ss-reels-safezone-chk");
@@ -1040,18 +1170,20 @@
     }
   }
 
-  function testShortsSfx() {
+  function testShortsSfx(targetMode = null) {
     if (!root.KPRShortsCanvas || typeof root.KPRShortsCanvas.previewSfxSample !== "function") {
       toast("SFX motoru henüz yüklenmedi.");
       return;
     }
-    const preset = SS.shortsSfxPreset || "soft";
+    const isReels = targetMode === "reels" || (!targetMode && SS.previewMode === "reels");
+    const preset = isReels ? (SS.reelsSfxPreset || "soft") : (SS.shortsSfxPreset || "soft");
     if (preset === "off") {
       toast("Ses efektleri kapalı ('Kapalı'). Önce Yumuşak veya Canlı seçin.");
       return;
     }
     const ok = root.KPRShortsCanvas.previewSfxSample(preset);
-    toast(ok ? `🔔 YouTube Shorts efekt paketi (${preset === "vivid" ? "Canlı" : "Yumuşak"}) çalınıyor` : "Ses efekti çalınamadı.");
+    const label = isReels ? "Instagram Reels" : "YouTube Shorts";
+    toast(ok ? `🔔 ${label} efekt paketi (${preset === "vivid" ? "Canlı" : "Yumuşak"}) çalınıyor` : "Ses efekti çalınamadı.");
   }
 
   function onReelsAudioSettingChange() {
@@ -1079,17 +1211,37 @@
     SS.reelsVoiceManual = true;
     SS.reelsVoiceText = String(val || "");
     if (SS._reelsRenderState && root.KPRReelsCanvas && typeof root.KPRReelsCanvas.buildWordPhrases === "function") {
-      const dur = Math.max(10, Math.min(15, Number(SS.reelsDuration) || 12));
+      const dur = Math.max(10, Math.min(18, Number(SS.reelsDuration) || 14));
       SS._reelsRenderState.phrases = root.KPRReelsCanvas.buildWordPhrases(SS.reelsVoiceText, dur);
       _paintReelsCanvasAt(SS.reelsElapsed || 0);
     }
   }
 
-  function resetReelsVoiceScript() {
+  function cycleReelsVoiceHook() {
+    SS.voiceHookVariant = ((Number(SS.voiceHookVariant) || 0) + 1) % 12;
     SS.reelsVoiceManual = false;
     SS.reelsVoiceText = _buildClientVoiceoverScript(SS.form);
     const voTxt = document.getElementById("ss-reels-vo-text");
     if (voTxt) voTxt.value = SS.reelsVoiceText;
+    if (SS._reelsRenderState && root.KPRReelsCanvas && typeof root.KPRReelsCanvas.buildWordPhrases === "function") {
+      const dur = _activeVideoDuration();
+      SS._reelsRenderState.phrases = root.KPRReelsCanvas.buildWordPhrases(SS.reelsVoiceText, dur);
+      _paintReelsCanvasAt(SS.reelsElapsed || 0);
+    }
+    toast("🎲 Yeni viral kanca üretildi ✓");
+  }
+
+  function resetReelsVoiceScript() {
+    SS.voiceHookVariant = 0;
+    SS.reelsVoiceManual = false;
+    SS.reelsVoiceText = _buildClientVoiceoverScript(SS.form);
+    const voTxt = document.getElementById("ss-reels-vo-text");
+    if (voTxt) voTxt.value = SS.reelsVoiceText;
+    if (SS._reelsRenderState && root.KPRReelsCanvas && typeof root.KPRReelsCanvas.buildWordPhrases === "function") {
+      const dur = _activeVideoDuration();
+      SS._reelsRenderState.phrases = root.KPRReelsCanvas.buildWordPhrases(SS.reelsVoiceText, dur);
+      _paintReelsCanvasAt(SS.reelsElapsed || 0);
+    }
     toast("Doğal spiker metni güncel başlık ve tarihe göre yenilendi ✓");
   }
 
@@ -2805,7 +2957,7 @@
     if (mode === "shorts") {
       return Math.max(10, Math.min(18, Number(SS.shortsDuration) || 12));
     }
-    return Math.max(10, Math.min(15, Number(SS.reelsDuration) || 12));
+    return Math.max(10, Math.min(18, Number(SS.reelsDuration) || 14));
   }
 
   function _updateReelsTimerUI(elapsed) {
@@ -2917,9 +3069,10 @@
       localStorage.setItem("kpr_reels_studio_prefs", JSON.stringify({
         reelsStyle: SS.reelsStyle || "auto",
         reelsCameraMode: SS.reelsCameraMode || "gimbal_orbit",
+        reelsSfxPreset: SS.reelsSfxPreset || "soft",
         reelsSubtitles: Boolean(SS.reelsSubtitles !== false),
         reelsSafeZone: Boolean(SS.reelsSafeZone),
-        reelsDuration: Math.max(10, Math.min(15, Number(SS.reelsDuration) || 12)),
+        reelsDuration: Math.max(10, Math.min(18, Number(SS.reelsDuration) || 14)),
         reelsMusicId: SS.reelsMusicId || "auto",
         reelsMusicVolume: Math.max(0.04, Math.min(0.45, Number(SS.reelsMusicVolume) || 0.16)),
         reelsVoiceEnabled: Boolean(SS.reelsVoiceEnabled),
@@ -2968,9 +3121,10 @@
       if (p && typeof p === "object") {
         if (p.reelsStyle) SS.reelsStyle = p.reelsStyle;
         if (p.reelsCameraMode) SS.reelsCameraMode = p.reelsCameraMode;
+        if (p.reelsSfxPreset) SS.reelsSfxPreset = p.reelsSfxPreset;
         if (p.reelsSubtitles !== undefined) SS.reelsSubtitles = Boolean(p.reelsSubtitles);
         if (p.reelsSafeZone !== undefined) SS.reelsSafeZone = Boolean(p.reelsSafeZone);
-        if (p.reelsDuration) SS.reelsDuration = Math.max(10, Math.min(15, Number(p.reelsDuration) || 12));
+        if (p.reelsDuration) SS.reelsDuration = Math.max(10, Math.min(18, Number(p.reelsDuration) || 14));
         if (p.reelsMusicId) SS.reelsMusicId = p.reelsMusicId;
         if (p.reelsMusicVolume !== undefined) SS.reelsMusicVolume = Math.max(0.04, Math.min(0.45, Number(p.reelsMusicVolume) || 0.16));
         if (p.reelsVoiceEnabled !== undefined) SS.reelsVoiceEnabled = Boolean(p.reelsVoiceEnabled);
@@ -3209,8 +3363,9 @@
       console.debug("Audio init:", e);
     }
 
-    // 1b) YouTube Shorts modunda canlı prosedürel Web Audio SFX zaman çizelgesi
-    if (isShorts && !SS.reelsMuted && (SS.shortsSfxPreset || "soft") !== "off" && root.KPRShortsCanvas && typeof root.KPRShortsCanvas.scheduleSfxTimeline === "function") {
+    // 1b) YouTube Shorts ve Instagram Reels modunda canlı prosedürel Web Audio SFX zaman çizelgesi
+    const sfxPreset = isShorts ? (SS.shortsSfxPreset || "soft") : (SS.reelsSfxPreset || "soft");
+    if ((isShorts || SS.previewMode === "reels") && !SS.reelsMuted && sfxPreset !== "off" && root.KPRShortsCanvas && typeof root.KPRShortsCanvas.scheduleSfxTimeline === "function") {
       try {
         const AC = root.AudioContext || root.webkitAudioContext;
         if (AC) {
@@ -3222,7 +3377,7 @@
             sfxCtx.destination,
             sfxCtx.currentTime + 0.03,
             durationSec,
-            { preset: SS.shortsSfxPreset || "soft", cardCount, checkCount: 3 }
+            { preset: sfxPreset, cardCount, checkCount: 3 }
           );
           SS._shortsSfxStop = () => {
             try { handle.stop(); } catch (_) {}
@@ -3230,7 +3385,7 @@
           };
         }
       } catch (sfxErr) {
-        console.debug("Shorts canlı SFX başlatılamadı:", sfxErr);
+        console.debug("Video canlı SFX başlatılamadı:", sfxErr);
       }
     }
 
@@ -3565,6 +3720,7 @@
         commonOpts.sfxPreset = SS.reelsMuted ? "off" : (SS.shortsSfxPreset || "soft");
       } else {
         commonOpts.style = SS.reelsStyle || "auto";
+        commonOpts.sfxPreset = SS.reelsMuted ? "off" : (SS.reelsSfxPreset || "soft");
       }
 
       const result = await engine.exportVideo(commonOpts);
@@ -3685,6 +3841,8 @@
     if (stSel) SS.reelsStyle = stSel.value || "auto";
     const rCamSel = document.getElementById("ss-reels-cam-sel");
     if (rCamSel) SS.reelsCameraMode = rCamSel.value || "gimbal_orbit";
+    const rSfxSel = document.getElementById("ss-reels-sfx-sel");
+    if (rSfxSel) SS.reelsSfxPreset = rSfxSel.value || "soft";
     const subChk = document.getElementById("ss-reels-subtitles-chk");
     if (subChk) SS.reelsSubtitles = Boolean(subChk.checked);
     const szChk = document.getElementById("ss-reels-safezone-chk");
@@ -3787,7 +3945,7 @@
       if (wasPlaying) startReelsPreview();
       return;
     }
-    const val = Math.max(10, Math.min(15, parseInt(sec, 10) || 12));
+    const val = Math.max(10, Math.min(18, parseInt(sec, 10) || 14));
     SS.reelsDuration = val;
     SS.config.reels_duration_seconds = val;
     const cfgSel = document.getElementById("ss-cfg-reels-dur");
@@ -3828,14 +3986,19 @@
     const titleEl = document.getElementById("ss-preview-card-title");
     const subEl = document.getElementById("ss-preview-card-sub");
     if (next === "shorts") {
-      if (titleEl) titleEl.textContent = "YouTube Shorts Soft-Premium (1080×1920)";
-      if (subEl) subEl.textContent = "4 bilgilendirici sahne • YouTube güvenli alanı • Prosedürel SFX + müzik + sesli anlatım";
+      if (titleEl) titleEl.textContent = "YouTube Shorts Sinematik Feed (1080×1920)";
+      if (subEl) subEl.textContent = "V1 Master 9:16 • Frame-0 kapak • YT güvenli alan • Prosedürel SFX + AI spiker";
     } else if (next === "reels") {
-      if (titleEl) titleEl.textContent = "IG Reels 9:16 (1080×1920) Önizleme";
-      if (subEl) subEl.textContent = "3 sahneli dinamik çıktı • kısık fon müziği + doğal Türkçe sesli anlatım";
+      if (titleEl) titleEl.textContent = "Instagram Reels Tam Ekran Sinematik (1080×1920)";
+      if (subEl) subEl.textContent = "Tam ekran V1 Feed • Frame-0 kapak • 4:5 profil grid uyumlu • Viral kanca + takip kapanışı";
     } else {
       if (titleEl) titleEl.textContent = "Canlı 4:5 (1080×1350) Önizleme";
       if (subEl) subEl.textContent = "Birebir Instagram / Facebook / Telegram çıktısı";
+    }
+    if (!SS.reelsVoiceManual && (next === "reels" || next === "shorts")) {
+      SS.reelsVoiceText = _buildClientVoiceoverScript(SS.form, next);
+      const voTxt = document.getElementById("ss-reels-vo-text");
+      if (voTxt) voTxt.value = SS.reelsVoiceText;
     }
     _syncReelsTransportUI();
     renderLivePreview();
@@ -3847,7 +4010,7 @@
   function renderPublishReadiness() {
     const box = document.getElementById("ss-readiness-chips");
     if (!box) return;
-    const dur = Math.max(10, Math.min(15, Number(SS.config.reels_duration_seconds || SS.reelsDuration) || 12));
+    const dur = Math.max(10, Math.min(18, Number(SS.config.reels_duration_seconds || SS.reelsDuration) || 14));
     const igOn = SS.config.instagram_publish !== false;
     const reelsOn = Boolean(SS.config.instagram_reels_publish);
     const ytOn = Boolean(SS.config.youtube_shorts_publish);
@@ -3867,7 +4030,7 @@
   async function quickToggleReelsChannel() {
     const nextVal = !Boolean(SS.config.instagram_reels_publish);
     SS.config.instagram_reels_publish = nextVal;
-    SS.config.reels_duration_seconds = Math.max(10, Math.min(15, Number(SS.reelsDuration) || 12));
+    SS.config.reels_duration_seconds = Math.max(10, Math.min(18, Number(SS.reelsDuration) || 14));
     const chk = document.getElementById("ss-cfg-ig-reels");
     if (chk) chk.checked = nextVal;
     const sel = document.getElementById("ss-cfg-reels-dur");
@@ -3890,7 +4053,7 @@
   async function quickToggleYouTubeChannel() {
     const nextVal = !Boolean(SS.config.youtube_shorts_publish);
     SS.config.youtube_shorts_publish = nextVal;
-    SS.config.reels_duration_seconds = Math.max(10, Math.min(15, Number(SS.reelsDuration) || 12));
+    SS.config.reels_duration_seconds = Math.max(10, Math.min(18, Number(SS.reelsDuration) || 14));
     const chk = document.getElementById("ss-cfg-yt-shorts");
     if (chk) chk.checked = nextVal;
     renderPublishReadiness();
@@ -4762,7 +4925,7 @@
       cta_text: formObj.cta_text,
       photo_url: formObj.photo_url || "",
       photo_theme: formObj.photo_theme || "",
-      reels_duration_seconds: Math.max(10, Math.min(15, Number(SS.reelsDuration) || 12)),
+      reels_duration_seconds: Math.max(10, Math.min(18, Number(SS.reelsDuration) || 14)),
       reels_style: SS.reelsStyle || "auto",
       reels_camera_mode: SS.reelsCameraMode || SS.shortsCameraMode || "gimbal_orbit",
       reels_subtitles: Boolean(SS.reelsSubtitles !== false),
@@ -5264,8 +5427,8 @@
       if (opsBadge) opsBadge.textContent = "CANLI";
       const chList = [];
       if (SS.config.instagram_publish !== false) chList.push("Instagram");
-      if (SS.config.instagram_reels_publish) chList.push(`Reels (${SS.config.reels_duration_seconds || 12}s)`);
-      if (SS.config.youtube_shorts_publish) chList.push(`YouTube Shorts (${SS.config.reels_duration_seconds || 12}s)`);
+      if (SS.config.instagram_reels_publish) chList.push(`Reels (${SS.config.reels_duration_seconds || 14}s)`);
+      if (SS.config.youtube_shorts_publish) chList.push(`YouTube Shorts (${SS.config.reels_duration_seconds || 14}s)`);
       if (SS.config.facebook_publish) chList.push("Facebook");
       if (SS.config.threads_publish) chList.push("Threads");
       if (SS.config.telegram_channel_publish !== false) chList.push("Telegram");
@@ -5283,7 +5446,7 @@
   function renderConfigUI() {
     const setChk = (id, v) => { const el = document.getElementById(id); if (el) el.checked = Boolean(v); };
     const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = String(v); };
-    const durVal = Math.max(10, Math.min(15, Number(SS.config.reels_duration_seconds) || 12));
+    const durVal = Math.max(10, Math.min(18, Number(SS.config.reels_duration_seconds) || 14));
     SS.reelsDuration = durVal;
     if (SS.config.reels_music_id) SS.reelsMusicId = SS.config.reels_music_id;
     if (SS.config.reels_style) SS.reelsStyle = SS.config.reels_style;
@@ -5328,7 +5491,7 @@
       instagram_dm_cta: Boolean(document.getElementById("ss-cfg-ig-dm-cta")?.checked),
       instagram_reels_publish: Boolean(document.getElementById("ss-cfg-ig-reels")?.checked),
       youtube_shorts_publish: Boolean(document.getElementById("ss-cfg-yt-shorts")?.checked),
-      reels_duration_seconds: Math.max(10, Math.min(15, parseInt(document.getElementById("ss-cfg-reels-dur")?.value || "12", 10) || 12)),
+      reels_duration_seconds: Math.max(10, Math.min(18, parseInt(document.getElementById("ss-cfg-reels-dur")?.value || "14", 10) || 14)),
       reels_style: SS.reelsStyle || "auto",
       reels_camera_mode: SS.reelsCameraMode || SS.shortsCameraMode || "gimbal_orbit",
       reels_subtitles: Boolean(SS.reelsSubtitles !== false),
@@ -6146,6 +6309,7 @@
     quickToggleYouTubeChannel,
     onReelsAudioSettingChange,
     onReelsVoiceTextInput,
+    cycleReelsVoiceHook,
     resetReelsVoiceScript,
     testReelsVoice,
     onTtsBridgeUrlChange,

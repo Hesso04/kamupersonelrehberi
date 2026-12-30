@@ -826,7 +826,7 @@ def publish_due_posts(queue_id: Optional[int] = None, force: bool = False) -> bo
     want_ig_dm_cta = bool(cfg.get("instagram_dm_cta", False))
     want_reels = bool(cfg.get("instagram_reels_publish", False))
     want_yt_shorts = bool(cfg.get("youtube_shorts_publish", False))
-    reels_dur = max(10, min(15, int(cfg.get("reels_duration_seconds") or 12)))
+    reels_dur = max(10, min(18, int(cfg.get("reels_duration_seconds") or 14)))
     want_fb = bool(cfg.get("facebook_publish", False))
     want_threads = bool(cfg.get("threads_publish", False))
     want_tg = cfg.get("telegram_channel_publish", True) is not False
@@ -956,122 +956,110 @@ def publish_due_posts(queue_id: Optional[int] = None, force: bool = False) -> bo
                 yt_shorts_ready = True
 
         if ig_reels_ready or yt_shorts_ready:
-            tmp_mp4 = ROOT_DIR / "website" / "assets" / "img" / "social_queue" / f"_tmp_reels_q{qid}.mp4"
+            tmp_mp4_reels = ROOT_DIR / "website" / "assets" / "img" / "social_queue" / f"_tmp_reels_q{qid}.mp4"
+            tmp_mp4_shorts = ROOT_DIR / "website" / "assets" / "img" / "social_queue" / f"_tmp_shorts_q{qid}.mp4"
             rp = raw_payload if isinstance(raw_payload, dict) else {}
             is_news_item = stype in ("news", "raw_news")
-            render_info: Dict[str, Any] = {}
-            actual_dur = reels_dur
-            render_ok = False
             try:
-                try:
-                    from graphics.html_studio.reels_studio import (
-                        build_reels_voiceover_script,
-                        render_reels_video,
-                    )
-                    from graphics.html_studio.renderer import resolve_job_start_state
+                from graphics.html_studio.reels_studio import (
+                    build_reels_voiceover_script,
+                    render_reels_video,
+                )
+                from graphics.html_studio.renderer import resolve_job_start_state
 
-                    eff_dur = max(10, min(15, int(rp.get("reels_duration_seconds") or reels_dur or 12)))
-                    eff_music_id = str(rp.get("reels_music_id") or cfg.get("reels_music_id") or "auto").strip()
-                    eff_music_vol = float(
-                        rp.get("reels_music_volume")
-                        if rp.get("reels_music_volume") is not None
-                        else cfg.get("reels_music_volume", 0.16)
-                    )
-                    eff_voice_on = (
-                        bool(rp.get("reels_voice_enabled"))
-                        if rp.get("reels_voice_enabled") is not None
-                        else bool(cfg.get("reels_voice_enabled", True))
-                    )
-                    eff_voice_id = str(rp.get("reels_voice_id") or cfg.get("reels_voice_id") or "tr-TR-EmelNeural").strip()
-                    eff_voice_custom = str(rp.get("reels_voice_text") or "").strip()
-                    eff_reels_style = str(rp.get("reels_style") or cfg.get("reels_style") or "auto").strip()
-                    eff_cam = str(rp.get("reels_camera_mode") or cfg.get("reels_camera_mode") or "gimbal_orbit").strip()
-                    eff_subtitles = (
-                        bool(rp.get("reels_subtitles"))
-                        if rp.get("reels_subtitles") is not None
-                        else bool(cfg.get("reels_subtitles", True))
-                    )
+                eff_dur = max(10, min(18, int(rp.get("reels_duration_seconds") or reels_dur or 14)))
+                eff_music_id = str(rp.get("reels_music_id") or cfg.get("reels_music_id") or "auto").strip()
+                eff_music_vol = float(
+                    rp.get("reels_music_volume")
+                    if rp.get("reels_music_volume") is not None
+                    else cfg.get("reels_music_volume", 0.16)
+                )
+                eff_voice_on = (
+                    bool(rp.get("reels_voice_enabled"))
+                    if rp.get("reels_voice_enabled") is not None
+                    else bool(cfg.get("reels_voice_enabled", True))
+                )
+                eff_voice_id = str(rp.get("reels_voice_id") or cfg.get("reels_voice_id") or "tr-TR-EmelNeural").strip()
+                eff_voice_custom = str(rp.get("reels_voice_text") or "").strip()
+                eff_reels_style = str(rp.get("reels_style") or cfg.get("reels_style") or "auto").strip()
+                eff_cam = str(rp.get("reels_camera_mode") or cfg.get("reels_camera_mode") or "gimbal_orbit").strip()
+                eff_subtitles = (
+                    bool(rp.get("reels_subtitles"))
+                    if rp.get("reels_subtitles") is not None
+                    else bool(cfg.get("reels_subtitles", True))
+                )
 
-                    is_upcoming_item = bool(rp.get("is_upcoming"))
-                    start_short_tr = str(rp.get("start_date_str") or "").strip()
-                    kpss_free_item = False
+                is_upcoming_item = bool(rp.get("is_upcoming"))
+                start_short_tr = str(rp.get("start_date_str") or "").strip()
+                kpss_free_item = False
 
-                    if not is_news_item and stype == "job" and sid:
-                        try:
-                            jobs_all = json.loads((ROOT_DIR / "website" / "data" / "jobs.json").read_text(encoding="utf-8")).get("jobs", [])
-                            j_match = next((j for j in jobs_all if str(j.get("id")) == sid), None)
-                            if j_match:
-                                st_info = resolve_job_start_state(j_match)
-                                is_upcoming_item = st_info["is_upcoming"]
-                                start_short_tr = st_info["start_short_tr"] or start_short_tr
-                                kpss_free_item = bool(j_match.get("inferred_is_kpss_free"))
-                        except Exception:
-                            pass
+                if not is_news_item and stype == "job" and sid:
+                    try:
+                        jobs_all = json.loads((ROOT_DIR / "website" / "data" / "jobs.json").read_text(encoding="utf-8")).get("jobs", [])
+                        j_match = next((j for j in jobs_all if str(j.get("id")) == sid), None)
+                        if j_match:
+                            st_info = resolve_job_start_state(j_match)
+                            is_upcoming_item = st_info["is_upcoming"]
+                            start_short_tr = st_info["start_short_tr"] or start_short_tr
+                            kpss_free_item = bool(j_match.get("inferred_is_kpss_free"))
+                    except Exception:
+                        pass
 
-                    vo_script = build_reels_voiceover_script(
-                        title=str(rp.get("headline") or row_dict.get("title") or ""),
-                        subtitle=str(rp.get("line2") or rp.get("subheadline") or row_dict.get("subtitle") or ""),
-                        is_news=is_news_item,
-                        is_upcoming=is_upcoming_item,
-                        start_short_tr=start_short_tr,
-                        kpss_free=kpss_free_item,
-                        custom_text=eff_voice_custom,
-                        raw_title=str(rp.get("raw_institution") or rp.get("raw_headline") or rp.get("headline") or row_dict.get("title") or ""),
-                        raw_subtitle=str(rp.get("raw_position") or rp.get("line2") or rp.get("subheadline") or row_dict.get("subtitle") or ""),
-                    )
+                vo_kwargs = dict(
+                    title=str(rp.get("headline") or row_dict.get("title") or ""),
+                    subtitle=str(rp.get("line2") or rp.get("subheadline") or row_dict.get("subtitle") or ""),
+                    is_news=is_news_item,
+                    is_upcoming=is_upcoming_item,
+                    start_short_tr=start_short_tr,
+                    kpss_free=kpss_free_item,
+                    custom_text=eff_voice_custom,
+                    raw_title=str(rp.get("raw_institution") or rp.get("raw_headline") or rp.get("headline") or row_dict.get("title") or ""),
+                    raw_subtitle=str(rp.get("raw_position") or rp.get("line2") or rp.get("subheadline") or row_dict.get("subtitle") or ""),
+                )
 
-                    render_info = render_reels_video(
-                        cover_image_path=local_img,
-                        output_mp4_path=tmp_mp4,
-                        duration_sec=eff_dur,
-                        is_news=is_news_item,
-                        music_id=eff_music_id,
-                        music_volume=eff_music_vol,
-                        custom_music_url=str(rp.get("reels_music_url") or ""),
-                        custom_music_data_uri=str(rp.get("reels_music_data_uri") or ""),
-                        voiceover_enabled=eff_voice_on,
-                        voiceover_text=vo_script,
-                        voiceover_voice=eff_voice_id,
-                        payload=rp,
-                        reels_style=eff_reels_style,
-                        camera_mode=eff_cam,
-                        show_subtitles=eff_subtitles,
-                    )
-                    actual_dur = int(render_info.get("duration_sec") or eff_dur)
-                    render_ok = True
-                except Exception as render_err:
-                    err_txt = str(render_err)[:140]
-                    if ig_reels_ready:
-                        re_msg = f"REELS: {err_txt}"
-                        channel_results["instagram_reels"] = {"ok": False, "error": re_msg}
-                        errors.append(re_msg)
-                    if yt_shorts_ready:
-                        yt_msg = f"YT: {err_txt}"
-                        channel_results["youtube_shorts"] = {"ok": False, "error": yt_msg}
-                        errors.append(yt_msg)
-
-                # --- KANAL 1B: INSTAGRAM REELS ---
-                if render_ok and ig_reels_ready:
+                # --- KANAL 1B: INSTAGRAM REELS (Tam Ekran 9:16 + Frame-0 Kapak + Takip Kapanışı) ---
+                if ig_reels_ready:
                     from publishers.meta_helper import MetaHelper
                     supa_obj_name: Optional[str] = None
                     try:
+                        vo_script_reels = build_reels_voiceover_script(**vo_kwargs, platform="reels")
+                        render_info_reels = render_reels_video(
+                            cover_image_path=local_img,
+                            output_mp4_path=tmp_mp4_reels,
+                            duration_sec=eff_dur,
+                            is_news=is_news_item,
+                            music_id=eff_music_id,
+                            music_volume=eff_music_vol,
+                            custom_music_url=str(rp.get("reels_music_url") or ""),
+                            custom_music_data_uri=str(rp.get("reels_music_data_uri") or ""),
+                            voiceover_enabled=eff_voice_on,
+                            voiceover_text=vo_script_reels,
+                            voiceover_voice=eff_voice_id,
+                            payload=rp,
+                            reels_style=eff_reels_style,
+                            camera_mode=eff_cam,
+                            show_subtitles=eff_subtitles,
+                            platform_profile="reels",
+                        )
+                        actual_dur_reels = int(render_info_reels.get("duration_sec") or eff_dur)
                         reels_caption = caption_raw if want_ig_dm_cta else clean_caption
 
                         # Katman 1 (Birincil — 0 dış host): Meta Native Resumable Upload (rupload.facebook.com)
                         rcid, upload_host = MetaHelper.create_and_upload_ig_reels_resumable(
                             ig_account_id=ig_acc,
                             ig_token=ig_token,
-                            video_path=tmp_mp4,
+                            video_path=tmp_mp4_reels,
                             caption=reels_caption,
                             share_to_feed=True,
+                            thumb_offset=0,
                         )
 
                         # Katman 2 (Yedek): Kendi Supabase Storage -> Çoklu CDN üzerinden video_url
                         if not rcid:
                             print(f"ℹ️ #{qid} Meta Native Resumable yedeğe düşüyor ({upload_host})")
-                            reels_cdn_url, reels_host, supa_obj_name = MetaHelper.upload_via_supabase_storage(tmp_mp4)
+                            reels_cdn_url, reels_host, supa_obj_name = MetaHelper.upload_via_supabase_storage(tmp_mp4_reels)
                             if not reels_cdn_url:
-                                reels_cdn_url, reels_host = MetaHelper.upload_media_multi_host(tmp_mp4)
+                                reels_cdn_url, reels_host = MetaHelper.upload_media_multi_host(tmp_mp4_reels)
                             if not reels_cdn_url:
                                 raise RuntimeError(f"Reels video yüklenemedi (rupload: {upload_host} | cdn: {reels_host})")
                             upload_host = reels_host
@@ -1082,6 +1070,7 @@ def publish_due_posts(queue_id: Optional[int] = None, force: bool = False) -> bo
                                     "video_url": reels_cdn_url,
                                     "caption": reels_caption,
                                     "share_to_feed": "true",
+                                    "thumb_offset": "0",
                                     "access_token": ig_token,
                                 },
                                 timeout=45,
@@ -1093,8 +1082,8 @@ def publish_due_posts(queue_id: Optional[int] = None, force: bool = False) -> bo
                                 raise RuntimeError(f"Reels creation_id alınamadı: {r_rc.text[:120]}")
 
                         print(
-                            f"🎬 #{qid} Reels MP4 ({actual_dur}s, müzik={render_info.get('music_track')}, "
-                            f"spiker={'✓ ' + str(render_info.get('voiceover_voice')) if render_info.get('voiceover_used') else 'kapalı'}) "
+                            f"🎬 #{qid} Reels MP4 ({actual_dur_reels}s, müzik={render_info_reels.get('music_track')}, "
+                            f"spiker={'✓ ' + str(render_info_reels.get('voiceover_voice')) if render_info_reels.get('voiceover_used') else 'kapalı'}) "
                             f"yüklendi ({upload_host})"
                         )
 
@@ -1131,16 +1120,17 @@ def publish_due_posts(queue_id: Optional[int] = None, force: bool = False) -> bo
                         channel_results["instagram_reels"] = {
                             "ok": True,
                             "id": reels_post_id,
-                            "duration": actual_dur,
+                            "duration": actual_dur_reels,
+                            "platform_profile": "reels",
                             "upload_host": upload_host,
-                            "music_track": render_info.get("music_track"),
-                            "voiceover_used": bool(render_info.get("voiceover_used")),
-                            "voiceover_voice": render_info.get("voiceover_voice") or "",
+                            "music_track": render_info_reels.get("music_track"),
+                            "voiceover_used": bool(render_info_reels.get("voiceover_used")),
+                            "voiceover_voice": render_info_reels.get("voiceover_voice") or "",
                             "comment_ok": r_cmt_ok,
                         }
                         if not ig_post_id:
                             ig_post_id = reels_post_id
-                        print(f"🎬 #{qid} Instagram Reels ({actual_dur}s) yayınlandı (ID: {reels_post_id})")
+                        print(f"🎬 #{qid} Instagram Reels ({actual_dur_reels}s) yayınlandı (ID: {reels_post_id})")
                     except Exception as re_err:
                         err = f"REELS: {str(re_err)[:140]}"
                         channel_results["instagram_reels"] = {"ok": False, "error": err}
@@ -1152,9 +1142,29 @@ def publish_due_posts(queue_id: Optional[int] = None, force: bool = False) -> bo
                             except Exception:
                                 pass
 
-                # --- KANAL 5: YOUTUBE SHORTS ---
-                if render_ok and yt_shorts_ready and yt_pub is not None:
+                # --- KANAL 5: YOUTUBE SHORTS (YT Güvenli Alan + Abone Kapanışı) ---
+                if yt_shorts_ready and yt_pub is not None:
                     try:
+                        vo_script_shorts = build_reels_voiceover_script(**vo_kwargs, platform="shorts")
+                        render_info_shorts = render_reels_video(
+                            cover_image_path=local_img,
+                            output_mp4_path=tmp_mp4_shorts,
+                            duration_sec=eff_dur,
+                            is_news=is_news_item,
+                            music_id=eff_music_id,
+                            music_volume=eff_music_vol,
+                            custom_music_url=str(rp.get("reels_music_url") or ""),
+                            custom_music_data_uri=str(rp.get("reels_music_data_uri") or ""),
+                            voiceover_enabled=eff_voice_on,
+                            voiceover_text=vo_script_shorts,
+                            voiceover_voice=eff_voice_id,
+                            payload=rp,
+                            reels_style=eff_reels_style,
+                            camera_mode=eff_cam,
+                            show_subtitles=eff_subtitles,
+                            platform_profile="shorts",
+                        )
+                        actual_dur_shorts = int(render_info_shorts.get("duration_sec") or eff_dur)
                         yt_meta = yt_pub.build_shorts_metadata(
                             title=str(rp.get("headline") or row_dict.get("title") or "Kamu Personel Rehberi"),
                             caption=clean_caption,
@@ -1162,7 +1172,7 @@ def publish_due_posts(queue_id: Optional[int] = None, force: bool = False) -> bo
                             is_news=is_news_item,
                         )
                         yt_res = yt_pub.upload_short(
-                            video_path=tmp_mp4,
+                            video_path=tmp_mp4_shorts,
                             title=yt_meta["title"],
                             description=yt_meta["description"],
                             tags=yt_meta["tags"],
@@ -1172,13 +1182,14 @@ def publish_due_posts(queue_id: Optional[int] = None, force: bool = False) -> bo
                                 "ok": True,
                                 "id": yt_res.get("id"),
                                 "url": yt_res.get("url"),
-                                "duration": actual_dur,
+                                "duration": actual_dur_shorts,
+                                "platform_profile": "shorts",
                                 "privacy_status": yt_res.get("privacy_status"),
-                                "music_track": render_info.get("music_track"),
-                                "voiceover_used": bool(render_info.get("voiceover_used")),
-                                "voiceover_voice": render_info.get("voiceover_voice") or "",
+                                "music_track": render_info_shorts.get("music_track"),
+                                "voiceover_used": bool(render_info_shorts.get("voiceover_used")),
+                                "voiceover_voice": render_info_shorts.get("voiceover_voice") or "",
                             }
-                            print(f"▶️ #{qid} YouTube Shorts ({actual_dur}s) yayınlandı: {yt_res.get('url')}")
+                            print(f"▶️ #{qid} YouTube Shorts ({actual_dur_shorts}s) yayınlandı: {yt_res.get('url')}")
                         else:
                             err = f"YT: {str(yt_res.get('error') or 'Bilinmeyen hata')[:140]}"
                             channel_results["youtube_shorts"] = {"ok": False, "error": err}
@@ -1188,11 +1199,12 @@ def publish_due_posts(queue_id: Optional[int] = None, force: bool = False) -> bo
                         channel_results["youtube_shorts"] = {"ok": False, "error": err}
                         errors.append(err)
             finally:
-                try:
-                    if tmp_mp4.exists():
-                        tmp_mp4.unlink()
-                except Exception:
-                    pass
+                for p_tmp in (tmp_mp4_reels, tmp_mp4_shorts):
+                    try:
+                        if p_tmp.exists():
+                            p_tmp.unlink()
+                    except Exception:
+                        pass
 
     # --- KANAL 2: FACEBOOK SAYFASI (EŞ ZAMANLI, DM İBARESİ YOK) ---
     if want_fb:

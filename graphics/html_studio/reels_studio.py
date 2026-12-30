@@ -232,6 +232,131 @@ def naturalize_turkish_for_tts(text_in: str) -> str:
     return s
 
 
+VOICEOVER_HOOKS: Dict[str, tuple[str, ...]] = {
+    "job_kpss_free": (
+        "KPSS puanı aranmayan yeni kamu alımını duydun mu?",
+        "KPSS şartı olmadan kamu fırsatı arıyorsan bu ilanı sakın kaçırma!",
+        "KPSS şartsız yeni kamu alımı yayımlandı, hemen dinle!",
+    ),
+    "job_upcoming": (
+        "Başvurular başlamadan takvimine not al, yeni alım duyuruldu!",
+        "Yeni kamu alım takvimi az önce belli oldu, kaçırmadan kaydet!",
+        "Bu alım duyurusunu önceden bil, başvurular yakında açılıyor!",
+    ),
+    "job_health": (
+        "Sağlıkçılar ekran başına, beklenen yeni alım duyurusu geldi!",
+        "Sağlık alanında yeni kamu alımını duydun mu?",
+        "Yeni sağlık personeli alımı açıklandı, ekranı kaydırmadan dinle!",
+    ),
+    "job_university": (
+        "Devlet üniversitesinden yeni personel alımını duydun mu?",
+        "Yeni üniversite alım duyurusu yayımlandı, detayları kaçırma!",
+        "Üniversite kadroları için yeni alım açıldı, haberin var mı?",
+    ),
+    "job_municipality": (
+        "Belediye kadroları için yeni alım duyurusunu duydun mu?",
+        "Yeni belediye personeli alımı açıklandı, bu fırsatı kaçırma!",
+        "Belediyeden yeni alım ilanı geldi, hemen dinle!",
+    ),
+    "job_security_justice": (
+        "Beklenen resmî alım duyurusu geldi, haberin var mı?",
+        "Kamu kadroları için önemli yeni alım açıklandı, sakın kaçırma!",
+        "Bu resmî alım duyurusunu duydun mu? Detaylar netleşti!",
+    ),
+    "job_ministry": (
+        "Bakanlıktan yeni kamu alım duyurusunu duydun mu?",
+        "Yeni devlet kadrosu duyurusu yayımlandı, haberin var mı?",
+        "Kurumdan yeni personel alımı geldi, ekranı kaydırmadan dinle!",
+    ),
+    "job_general": (
+        "Yeni kamu alım duyurusunu duydun mu?",
+        "Kamu personeli olmak isteyenler, bu yeni ilanı sakın kaçırmayın!",
+        "Bugün yayımlanan bu resmî alım ilanından haberin var mı?",
+        "Yeni memur ve personel alımı açıklandı, hemen dinle!",
+    ),
+    "news_salary": (
+        "Kamu çalışanlarını ilgilendiren bu son dakika gelişmesini duydun mu?",
+        "Memur ve kamu personelini yakından ilgilendiren yeni haber geldi!",
+        "Kamu gündemindeki bu önemli maaş ve özlük gelişmesini kaçırma!",
+    ),
+    "news_kpss": (
+        "KPSS ve atama bekleyenler, bu son dakika duyurusunu duydun mu?",
+        "Atama gündeminde önemli gelişme var, ekranı kaydırmadan dinle!",
+        "KPSS adaylarının beklediği yeni duyuru geldi, haberin var mı?",
+    ),
+    "news_general": (
+        "Kamu gündemindeki bu son dakika gelişmesini duydun mu?",
+        "Kamu çalışanlarını ilgilendiren önemli yeni duyuru geldi!",
+        "Son dakika kamu haberini duydun mu? Hemen dinle!",
+    ),
+}
+
+VOICEOVER_OUTROS: Dict[str, Dict[str, tuple[str, ...]]] = {
+    "reels": {
+        "job": (
+            "Tüm başvuru şartları açıklamada. Yeni alım haberleri için bizi takip etmeyi unutmayın!",
+            "Detaylar ve resmî kılavuz açıklamada. Güncel kamu alım haberleri için bizi takip etmeyi unutmayın!",
+            "Başvuru linki ve şartlar açıklamada. Videoyu kaydet ve yeni alım haberleri için bizi takip etmeyi unutma!",
+        ),
+        "news": (
+            "Tüm detaylar açıklamada. Güncel kamu ve alım haberleri için bizi takip etmeyi unutmayın!",
+            "Gelişmenin ayrıntıları açıklamada. Son dakika kamu haberleri için bizi takip etmeyi unutmayın!",
+        ),
+    },
+    "shorts": {
+        "job": (
+            "Tüm başvuru şartları açıklamada. Yeni alım haberleri için kanalımıza abone olmayı unutmayın!",
+            "Detaylar ve resmî kılavuz açıklamada. Güncel kamu alımları için kanalımıza abone olmayı unutmayın!",
+        ),
+        "news": (
+            "Tüm detaylar açıklamada. Güncel kamu ve alım haberleri için kanalımıza abone olmayı unutmayın!",
+            "Gelişmenin ayrıntıları açıklamada. Son dakika kamu haberleri için kanalımıza abone olmayı unutmayın!",
+        ),
+    },
+}
+
+
+def _stable_hash32(text: str) -> int:
+    """JS ve Python arasında birebir aynı sonucu veren 32-bit FNV-1a karma."""
+    h = 2166136261
+    for ch in str(text or ""):
+        h ^= ord(ch)
+        h = (h * 16777619) & 0xFFFFFFFF
+    return h
+
+
+def _detect_voiceover_category(
+    title: str,
+    subtitle: str,
+    is_news: bool = False,
+    is_upcoming: bool = False,
+    kpss_free: bool = False,
+) -> str:
+    """İlan veya haber metnine göre sahte veri uydurmadan uygun viral kanca kategorisini seçer."""
+    hay = _tr_lower(f"{title} {subtitle}")
+    if is_news:
+        if re.search(r"maaş|zam|ikramiye|promosyon|enflasyon|taban aylık|emekli|özlük|ek ödeme|tediye", hay):
+            return "news_salary"
+        if re.search(r"kpss|ösym|tercih|atama|yerleştirme|sınav|taban puan|kılavuz", hay):
+            return "news_kpss"
+        return "news_general"
+    if kpss_free or re.search(r"kpss\s*(?:şartsız|aranmıyor)|sınavsız", hay):
+        return "job_kpss_free"
+    if is_upcoming:
+        return "job_upcoming"
+    if re.search(r"sağlık|hastane|hemşire|ebe|doktor|tabip|tıbbi|eczacı|diş|paramedik", hay):
+        return "job_health"
+    if re.search(r"üniversite|rektörlük|yök|akademik|öğretim", hay):
+        return "job_university"
+    if re.search(r"belediye|zabıta|itfaiye|büyükşehir|iski|aski|iett|ego", hay):
+        return "job_municipality"
+    if re.search(r"emniyet|polis|jandarma|sahil güvenlik|milli savunma|adalet|infaz|gardiyan|türk silahlı", hay):
+        return "job_security_justice"
+    if re.search(r"bakanlı|genel müdürlü|başkanlı|kurumu|valili|kaymakamlı|sgk|işkur|tübitak|tarım|orman|milli eğitim", hay):
+        return "job_ministry"
+    return "job_general"
+
+
 def build_reels_voiceover_script(
     title: str = "",
     subtitle: str = "",
@@ -242,13 +367,16 @@ def build_reels_voiceover_script(
     custom_text: str = "",
     raw_title: str = "",
     raw_subtitle: str = "",
+    platform: str = "reels",
+    hook_variant: Optional[int] = None,
 ) -> str:
     """
-    İlan veya haber için 6–9 saniyelik, doğal haber spikeri tonunda Türkçe seslendirme metni üretir.
+    İlan veya haber için dikkat çekici açılış kancası + doğal haber spikeri duyurusu +
+    platforma özel etkileşim kapanışı (IG Reels: takip / YT Shorts: abone) üretir.
     Varsa kesilmemiş `raw_title`/`raw_subtitle` alanlarını önceliklendirir; asla kelime ortasından kesmez.
     """
     if custom_text and custom_text.strip():
-        return _trim_turkish_sentence_safe(naturalize_turkish_for_tts(custom_text), max_chars=240)
+        return _trim_turkish_sentence_safe(naturalize_turkish_for_tts(custom_text), max_chars=280)
 
     eff_title = raw_title if (raw_title and raw_title.strip()) else title
     eff_sub = raw_subtitle if (raw_subtitle and raw_subtitle.strip()) else subtitle
@@ -256,10 +384,26 @@ def build_reels_voiceover_script(
     clean_title = naturalize_turkish_for_tts(eff_title)
     clean_sub = naturalize_turkish_for_tts(eff_sub)
 
+    plat = "shorts" if str(platform or "reels").strip().lower() == "shorts" else "reels"
+    category = _detect_voiceover_category(
+        clean_title,
+        clean_sub,
+        is_news=is_news,
+        is_upcoming=is_upcoming,
+        kpss_free=kpss_free,
+    )
+    hooks = VOICEOVER_HOOKS.get(category) or VOICEOVER_HOOKS["job_general"]
+    outro_kind = "news" if is_news else "job"
+    outros = VOICEOVER_OUTROS[plat][outro_kind]
+    variant_offset = int(hook_variant) if hook_variant is not None else 0
+    seed_val = _stable_hash32(f"{clean_title}|{clean_sub}") + variant_offset
+    hook = hooks[seed_val % len(hooks)]
+    outro = outros[seed_val % len(outros)]
+
     if is_news:
         headline_read = clean_title or clean_sub or "Önemli kamu gündemi gelişmesi"
-        headline_read = _trim_turkish_sentence_safe(headline_read.rstrip(".!?"), max_chars=125)
-        return f"Son dakika. {headline_read}. Tüm detaylar açıklamada."
+        headline_read = _trim_turkish_sentence_safe(headline_read.rstrip(".!?"), max_chars=110)
+        return f"{hook} {headline_read}. {outro}"
 
     # İlan modu: kurum + kadro (ekleri konuşma diline çek)
     inst = re.sub(r"\b(Rektörlüğü|Rektörlüğünden|Başkanlığından|Bakanlığından|Müdürlüğünden)$", "", clean_title, flags=re.IGNORECASE).strip()
@@ -296,16 +440,16 @@ def build_reels_voiceover_script(
         if not sub_core or _tr_lower(sub_core) in ("alım", "alımı"):
             sub_core = "personel alımı"
 
-    sub_core = _trim_turkish_sentence_safe(sub_core, max_chars=96) or "personel alımı"
-    kpss_note = "KPSS şartsız alım. " if kpss_free else ""
+    sub_core = _trim_turkish_sentence_safe(sub_core, max_chars=88) or "personel alımı"
+    kpss_note = "KPSS şartı aranmıyor. " if (kpss_free and category != "job_kpss_free") else ""
 
     if is_upcoming:
         st = naturalize_turkish_for_tts(start_short_tr)
         if st:
-            return f"Dikkat. {inst}, {sub_core} başvuruları {st} tarihinde başlıyor. {kpss_note}Tüm başvuru şartları açıklamada."
-        return f"Dikkat. {inst}, {sub_core} başvuru takvimi açıklandı. {kpss_note}Tüm detaylar açıklamada."
+            return f"{hook} {inst}, {sub_core} başvuruları {st} tarihinde başlıyor. {kpss_note}{outro}"
+        return f"{hook} {inst}, {sub_core} başvuru takvimi açıklandı. {kpss_note}{outro}"
 
-    return f"Dikkat. {inst}, {sub_core} başvuruları başladı. {kpss_note}Tüm detaylar açıklamada."
+    return f"{hook} {inst}, {sub_core} başvuruları başladı. {kpss_note}{outro}"
 
 
 def _find_ffmpeg() -> Optional[str]:
@@ -708,7 +852,7 @@ def _prepare_reels_9x16_canvas(cover_path: Path, out_jpg: Path) -> Path:
 def render_reels_video(
     cover_image_path: Path,
     output_mp4_path: Path,
-    duration_sec: int = 12,
+    duration_sec: int = 14,
     is_news: bool = False,
     music_id: str = "auto",
     music_volume: float = 0.16,
@@ -723,6 +867,7 @@ def render_reels_video(
     engine_mode: str = "motion",
     camera_mode: str = "gimbal_orbit",
     bg_video_path: Optional[Path] = None,
+    platform_profile: str = "reels",
 ) -> Dict[str, Any]:
     """
     1080×1920 Instagram Reels / YouTube Shorts MP4 üretir.
@@ -736,7 +881,8 @@ def render_reels_video(
     if not ffmpeg_bin:
         raise RuntimeError("ffmpeg bulunamadı! Reels üretimi için ffmpeg kurulu olmalıdır.")
 
-    dur = max(10, min(18, int(duration_sec or 12)))
+    dur = max(10, min(18, int(duration_sec or 14)))
+    eff_profile = "shorts" if str(platform_profile or "reels").strip().lower() == "shorts" else "reels"
     vol = max(0.04, min(0.55, float(music_volume if music_volume is not None else 0.16)))
     output_mp4_path.parent.mkdir(parents=True, exist_ok=True)
 
@@ -793,12 +939,14 @@ def render_reels_video(
                     cover_image_path=cover_image_path,
                     ffmpeg_bin=ffmpeg_bin,
                     fps=30,
+                    platform_profile=eff_profile,
                 )
                 return {
                     "path": output_mp4_path,
                     "duration_sec": motion_meta["duration_sec"],
                     "engine_mode": motion_meta["engine_mode"],
                     "reels_style": motion_meta["reels_style"],
+                    "platform_profile": motion_meta.get("platform_profile", eff_profile),
                     "camera_mode": motion_meta.get("camera_mode", camera_mode),
                     "bg_video_used": bool(motion_meta.get("bg_video_used")),
                     "music_track": audio_path.name,
