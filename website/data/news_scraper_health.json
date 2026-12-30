@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T14:20:44.947645Z",
+  "generated_at": "2026-12-30T22:06:27.944618Z",
   "total_sources": 22,
   "sources": [
     {
@@ -41,13 +41,13 @@
       "source_name": "AFAD Duyuruları",
       "status": "ok",
       "found": 8,
-      "saved": 1,
+      "saved": 0,
       "error": ""
     },
     {
       "source_name": "Resmî Gazete Fihrist",
-      "status": "ok",
-      "found": 18,
+      "status": "empty",
+      "found": 0,
       "saved": 0,
       "error": ""
     },
@@ -103,8 +103,8 @@
     {
       "source_name": "Anadolu Ajansı",
       "status": "ok",
-      "found": 148,
-      "saved": 1,
+      "found": 147,
+      "saved": 0,
       "error": ""
     },
     {
@@ -118,7 +118,7 @@
       "source_name": "TRT Haber Ekonomi",
       "status": "ok",
       "found": 60,
-      "saved": 2,
+      "saved": 0,
       "error": ""
     },
     {
@@ -153,7 +153,7 @@
       "source_name": "SGK Duyuruları",
       "status": "ok",
       "found": 8,
-      "saved": 2,
+      "saved": 1,
       "error": ""
     }
   ]

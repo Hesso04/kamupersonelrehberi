@@ -54427,5 +54427,15 @@
     "job_id": 2456,
     "sync_checked_at": "2026-12-30T14:23:17.350419+00:00",
     "sync_check_version": "4.2"
+  },
+  "2471": {
+    "job_id": 2471,
+    "sync_checked_at": "2026-12-30T22:08:29.527110+00:00",
+    "sync_check_version": "4.2"
+  },
+  "2470": {
+    "job_id": 2470,
+    "sync_checked_at": "2026-12-30T22:08:29.527110+00:00",
+    "sync_check_version": "4.2"
   }
 }

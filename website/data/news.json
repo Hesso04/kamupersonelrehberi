@@ -1,7 +1,7 @@
 {
   "meta": {
-    "generated_at": "2026-12-30T14:25:51.858554+00:00",
-    "total_news": 111
+    "generated_at": "2026-12-30T22:11:17.136382+00:00",
+    "total_news": 112
   },
   "news": [
     {
@@ -66,6 +66,22 @@
       "publish_date": "2026-12-30T06:35:00",
       "publish_date_formatted": "30 Aralık 2026",
       "created_at": "2026-12-30T14:20:40.278706",
+      "is_verified": true
+    },
+    {
+      "id": 890,
+      "title": "🏦 Bedeli Ödenecek İlaçlar Listesinde Yapılan Düzenlemeler Hakkında Duyuru 2027/01 GENEL SAĞLIK SİGORTASI GENEL MÜDÜRLÜĞÜ",
+      "institution": "T.C. Sosyal Güvenlik Kurumu Başkanlığı (SGK)",
+      "category": "OZLUK_MAAS",
+      "category_label": "📊 Özlük & Mali Haklar",
+      "summary": "SGK resmi duyurusu: Bedeli Ödenecek İlaçlar Listesinde Yapılan Düzenlemeler Hakkında Duyuru 2027/01 GENEL SAĞLIK SİGORTASI GENEL MÜDÜRLÜĞÜ. Emeklilik, sigortalılık ve sosyal güvence hakları hakkında.",
+      "content": "Bedeli Ödenecek İlaçlar Listesinde Yapılan Düzenlemeler Hakkında Duyuru 2027/01 GENEL SAĞLIK SİGORTASI GENEL MÜDÜRLÜĞÜ",
+      "source_name": "SGK Resmi Duyurular",
+      "source_url": "https://www.sgk.gov.tr/duyuru/detay/Bedeli-Odenecek-Ilaclar-Listesinde-Yapilan-Duzenlemeler-Hakkinda-Duyuru-202701-2026-12-30-08-53-36",
+      "source_hash": "06e88852c01c143d",
+      "publish_date": "2026-12-30T00:00:00",
+      "publish_date_formatted": "30 Aralık 2026",
+      "created_at": "2026-12-30T22:06:27.257047",
       "is_verified": true
     },
     {

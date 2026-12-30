@@ -1,6 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://kamupersonelrehberiniz.me/haber/turk-akademisi-munhal-kadro-duyurusu-yok-tarafindan-aciklandi/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Kamu Personel Rehberi</news:name>
+        <news:language>tr</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-31T00:00:00+03:00</news:publication_date>
+      <news:title>Türk Akademisi Münhal Kadro Duyurusu YÖK Tarafından Açıklandı</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://kamupersonelrehberiniz.me/haber/turk-patent-kurumu-18-uzman-yardimcisi-alacak/</loc>
     <news:news>
       <news:publication>
@@ -317,28 +328,6 @@
       </news:publication>
       <news:publication_date>2026-12-29T06:33:00+03:00</news:publication_date>
       <news:title>Kamu konutlarının 2027 aylık kira bedelleri belirlendi</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://kamupersonelrehberiniz.me/haber/merkez-ve-tasra-teskilati-hizmet-birimlerinde-istihdam-edilmek-uzere-29/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Kamu Personel Rehberi</news:name>
-        <news:language>tr</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-29T00:00:00+03:00</news:publication_date>
-      <news:title>Merkez ve Taşra Teşkilatı Hizmet Birimlerinde İstihdam Edilmek Üzere 29.061 Sözleşmeli Personel Alım</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://kamupersonelrehberiniz.me/haber/kpss-2026-3-saglik-bakanliginin-sozlesmeli-personel-pozisyonlarina/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Kamu Personel Rehberi</news:name>
-        <news:language>tr</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-29T00:00:00+03:00</news:publication_date>
-      <news:title>KPSS-2026/3: Sağlık Bakanlığının Sözleşmeli Personel Pozisyonlarına Yerleştirme Yapmak İçin Adaylardan</news:title>
     </news:news>
   </url>
 </urlset>

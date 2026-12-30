@@ -3,12 +3,12 @@
     "portal_name": "Kamu Personel Rehberi",
     "tagline": "Türkiye Cumhuriyeti Resmi Kamu Personel Alım İlanları Portalı",
     "domain": "kamupersonelrehberiniz.me",
-    "generated_at": "2026-12-30T14:25:50.345481+00:00",
-    "total_active_jobs": 225,
-    "total_listed_jobs": 279,
-    "total_quotas": 30494,
-    "total_listed_quotas": 40175,
-    "active_visitors": 4754,
+    "generated_at": "2026-12-30T22:11:15.885096+00:00",
+    "total_active_jobs": 222,
+    "total_listed_jobs": 282,
+    "total_quotas": 30425,
+    "total_listed_quotas": 40178,
+    "active_visitors": 6389,
     "telegram_channel": "https://t.me/kamupersonelrehberi",
     "instagram_account": "https://instagram.com/kamupersonelrehberi",
     "categories": [
@@ -22,7 +22,7 @@
       },
       {
         "name": "Kamu Personeli / Diğer",
-        "count": 39
+        "count": 41
       },
       {
         "name": "Belediye Başkanlıkları",
@@ -34,7 +34,7 @@
       },
       {
         "name": "Bilişim & Teknik Kadrolar",
-        "count": 6
+        "count": 7
       },
       {
         "name": "Sürekli İşçi Alımları",
@@ -288,7 +288,7 @@
       },
       {
         "name": "Süregelen İlanlar",
-        "count": 43,
+        "count": 46,
         "sort_key": 20260101
       }
     ],
@@ -1038,6 +1038,423 @@
     ]
   },
   "jobs": [
+    {
+      "id": 2469,
+      "institution": "TÜRK PATENT VE MARKA KURUMU",
+      "title": "TÜRK PATENT VE MARKA KURUMU - TÜRK PATENT VE MARKA KURUMU - SINAİ MÜLKİYET UZMAN YARDIMCISI KADROLARINA GİRİŞ SINAVI DUYURUSU-2026",
+      "position": "TÜRK PATENT VE MARKA KURUMU - SINAİ MÜLKİYET UZMAN YARDIMCISI KADROLARINA GİRİŞ SINAVI DUYURUSU-2026",
+      "total_positions": 1,
+      "is_exact_quota": false,
+      "quota_display": "Resmi Kılavuzda",
+      "category": "Memur & Genel İdari Kadrolar",
+      "category_slug": "memur",
+      "category_icon": "👔",
+      "date_interval": "Resmi Kılavuzda",
+      "pub_date_group": "Süregelen İlanlar",
+      "sort_key": 20260101,
+      "created_at": "2026-12-30T22:07:27.183229",
+      "created_date_str": "30 Aralık 2026",
+      "application_start_date": "",
+      "start_date_str": "",
+      "is_upcoming": false,
+      "application_end_date": "",
+      "sort_timestamp": "2026-12-30T22:07:27.183229",
+      "end_date_str": "Resmi Kılavuzda",
+      "is_cancellation": false,
+      "status": "BAŞVURUYA AÇIK",
+      "date_verified": false,
+      "date_source": "none",
+      "date_confidence": "low",
+      "application_date_quote": "",
+      "application_method": "Kariyer Kapısı (e-Devlet)",
+      "exam_date": "",
+      "exam_date_str": "",
+      "education_level": "Resmi Kılavuzda",
+      "kpss_requirement": "Resmi Kılavuzda",
+      "city": "Türkiye Geneli / İlanda Belirtilen İller",
+      "source_name": "Kariyer Kapısı (CBİKO)",
+      "has_pdf": false,
+      "pdf_url": null,
+      "pdf_verified": false,
+      "pdf_summary": "",
+      "positions_count": 0,
+      "source_url": "https://kariyerkapisi.gov.tr/IlanDetay?i=394f4df5-96f1-4f93-98af-b68fbeb1f0cd",
+      "is_featured": false,
+      "req_v2": {
+        "track": "KPSS_A_KARIYER",
+        "institution_sector": "devlet",
+        "confidence": "high",
+        "is_non_recruitment": false,
+        "is_tus_dus": false,
+        "is_pilot": false,
+        "requires_military_completed": false,
+        "employment_regime": "KPSS_A",
+        "application_channel": "kariyer_kapisi",
+        "special_conditions": [
+          "mulakat"
+        ],
+        "market_role_key": "KPSS_A_KARIYER",
+        "education_allowed": [
+          "lisans"
+        ],
+        "score_by_edu": {
+          "lisans": {
+            "score_type": "KPSS_A",
+            "min_baraj": 70.0
+          }
+        },
+        "dept_by_edu": {
+          "lisans": []
+        },
+        "certs_required": [],
+        "yds": {
+          "required": false,
+          "min_level": null,
+          "min_score": null
+        },
+        "age_rule": {
+          "max_age": 35,
+          "min_age": null,
+          "basis": "jan1"
+        },
+        "gender": null,
+        "is_4b": false,
+        "has_interview": true,
+        "cities": [],
+        "is_nationwide": true,
+        "pdf_verified": false,
+        "pdf_summary": "",
+        "positions": []
+      },
+      "inferred_education": [
+        "lisans"
+      ],
+      "inferred_score_type": "KPSS_A",
+      "inferred_min_kpss": 70.0,
+      "inferred_dept_codes": [],
+      "inferred_cert_codes": [],
+      "inferred_max_age": 35,
+      "inferred_is_kpss_free": false,
+      "inferred_is_4b": false
+    },
+    {
+      "id": 2468,
+      "institution": "EMNİYET GENEL MÜDÜRLÜĞÜ",
+      "title": "EMNİYET GENEL MÜDÜRLÜĞÜ - KADROLU ELEKTRONİK HABERLEŞME TEKNİKERİ ALIM İLANI",
+      "position": "KADROLU ELEKTRONİK HABERLEŞME TEKNİKERİ ALIM İLANI",
+      "total_positions": 1,
+      "is_exact_quota": false,
+      "quota_display": "Resmi Kılavuzda",
+      "category": "Bilişim & Teknik Kadrolar",
+      "category_slug": "bilisim",
+      "category_icon": "💻",
+      "date_interval": "Resmi Kılavuzda",
+      "pub_date_group": "Süregelen İlanlar",
+      "sort_key": 20260101,
+      "created_at": "2026-12-30T22:07:26.785765",
+      "created_date_str": "30 Aralık 2026",
+      "application_start_date": "",
+      "start_date_str": "",
+      "is_upcoming": false,
+      "application_end_date": "",
+      "sort_timestamp": "2026-12-30T22:07:26.785765",
+      "end_date_str": "Resmi Kılavuzda",
+      "is_cancellation": false,
+      "status": "BAŞVURUYA AÇIK",
+      "date_verified": false,
+      "date_source": "none",
+      "date_confidence": "low",
+      "application_date_quote": "",
+      "application_method": "Kariyer Kapısı (e-Devlet)",
+      "exam_date": "",
+      "exam_date_str": "",
+      "education_level": "Resmi Kılavuzda",
+      "kpss_requirement": "Resmi Kılavuzda",
+      "city": "Türkiye Geneli / İlanda Belirtilen İller",
+      "source_name": "Kariyer Kapısı (CBİKO)",
+      "has_pdf": false,
+      "pdf_url": null,
+      "pdf_verified": false,
+      "pdf_summary": "",
+      "positions_count": 0,
+      "source_url": "https://kariyerkapisi.gov.tr/IlanDetay?i=fee80219-ba9b-4468-ba37-61ef1efd3d44",
+      "is_featured": false,
+      "req_v2": {
+        "track": "KPSS_B_MERKEZI",
+        "institution_sector": "devlet",
+        "confidence": "high",
+        "is_non_recruitment": false,
+        "is_tus_dus": false,
+        "is_pilot": false,
+        "requires_military_completed": false,
+        "employment_regime": "4A_MEMUR",
+        "application_channel": "kariyer_kapisi",
+        "special_conditions": [],
+        "market_role_key": "KPSS_B_MERKEZI_BRANS",
+        "education_allowed": [
+          "onlisans"
+        ],
+        "score_by_edu": {
+          "onlisans": {
+            "score_type": "P93",
+            "min_baraj": null
+          }
+        },
+        "dept_by_edu": {
+          "onlisans": [
+            "3293"
+          ]
+        },
+        "certs_required": [],
+        "yds": {
+          "required": false,
+          "min_level": null,
+          "min_score": null
+        },
+        "age_rule": {
+          "max_age": null,
+          "min_age": null,
+          "basis": "jan1"
+        },
+        "gender": null,
+        "is_4b": false,
+        "has_interview": false,
+        "cities": [],
+        "is_nationwide": true,
+        "pdf_verified": false,
+        "pdf_summary": "",
+        "positions": []
+      },
+      "inferred_education": [
+        "onlisans"
+      ],
+      "inferred_score_type": "P93",
+      "inferred_min_kpss": null,
+      "inferred_dept_codes": [
+        "3293"
+      ],
+      "inferred_cert_codes": [],
+      "inferred_max_age": null,
+      "inferred_is_kpss_free": false,
+      "inferred_is_4b": false
+    },
+    {
+      "id": 2462,
+      "institution": "DANIŞTAY BAŞKANLIĞI",
+      "title": "DANIŞTAY BAŞKANLIĞI - 2027 YILI KADROLU PERSONEL ALIMI",
+      "position": "2027 YILI KADROLU PERSONEL ALIMI",
+      "total_positions": 1,
+      "is_exact_quota": false,
+      "quota_display": "Resmi Kılavuzda",
+      "category": "Kamu Personeli / Diğer",
+      "category_slug": "diger",
+      "category_icon": "📋",
+      "date_interval": "Resmi Kılavuzda",
+      "pub_date_group": "Süregelen İlanlar",
+      "sort_key": 20260101,
+      "created_at": "2026-12-30T22:07:25.719172",
+      "created_date_str": "30 Aralık 2026",
+      "application_start_date": "",
+      "start_date_str": "",
+      "is_upcoming": false,
+      "application_end_date": "",
+      "sort_timestamp": "2026-12-30T22:07:25.719172",
+      "end_date_str": "Resmi Kılavuzda",
+      "is_cancellation": false,
+      "status": "BAŞVURUYA AÇIK",
+      "date_verified": false,
+      "date_source": "none",
+      "date_confidence": "low",
+      "application_date_quote": "",
+      "application_method": "Kariyer Kapısı (e-Devlet)",
+      "exam_date": "",
+      "exam_date_str": "",
+      "education_level": "Resmi Kılavuzda",
+      "kpss_requirement": "Resmi Kılavuzda",
+      "city": "Türkiye Geneli / İlanda Belirtilen İller",
+      "source_name": "Kariyer Kapısı (CBİKO)",
+      "has_pdf": false,
+      "pdf_url": null,
+      "pdf_verified": false,
+      "pdf_summary": "",
+      "positions_count": 0,
+      "source_url": "https://kariyerkapisi.gov.tr/IlanDetay?i=6fd9b65f-871c-4520-98c5-ee0d4c6b515f",
+      "is_featured": false,
+      "req_v2": {
+        "track": "KPSS_B_MERKEZI",
+        "institution_sector": "devlet",
+        "confidence": "medium",
+        "is_non_recruitment": false,
+        "is_tus_dus": false,
+        "is_pilot": false,
+        "requires_military_completed": false,
+        "employment_regime": "4A_MEMUR",
+        "application_channel": "kariyer_kapisi",
+        "special_conditions": [],
+        "market_role_key": "KPSS_B_MERKEZI_GENEL",
+        "education_allowed": [
+          "lisans",
+          "onlisans"
+        ],
+        "score_by_edu": {
+          "lisans": {
+            "score_type": "P3",
+            "min_baraj": null
+          },
+          "onlisans": {
+            "score_type": "P93",
+            "min_baraj": null
+          }
+        },
+        "dept_by_edu": {
+          "lisans": [],
+          "onlisans": []
+        },
+        "certs_required": [],
+        "yds": {
+          "required": false,
+          "min_level": null,
+          "min_score": null
+        },
+        "age_rule": {
+          "max_age": null,
+          "min_age": null,
+          "basis": "jan1"
+        },
+        "gender": null,
+        "is_4b": false,
+        "has_interview": false,
+        "cities": [],
+        "is_nationwide": true,
+        "pdf_verified": false,
+        "pdf_summary": "",
+        "positions": []
+      },
+      "inferred_education": [
+        "lisans",
+        "onlisans"
+      ],
+      "inferred_score_type": "P3",
+      "inferred_min_kpss": null,
+      "inferred_dept_codes": [],
+      "inferred_cert_codes": [],
+      "inferred_max_age": null,
+      "inferred_is_kpss_free": false,
+      "inferred_is_4b": false
+    },
+    {
+      "id": 2459,
+      "institution": "Bandırma Onyedi Eylül Üniversitesi Rektörlüğü",
+      "title": "Bandırma Onyedi Eylül Üniversitesi Rektörlüğünden",
+      "position": "Resmi Personel Alımı",
+      "total_positions": 1,
+      "is_exact_quota": false,
+      "quota_display": "Resmi Kılavuzda",
+      "category": "Kamu Personeli / Diğer",
+      "category_slug": "diger",
+      "category_icon": "📋",
+      "date_interval": "Resmi Kılavuzda",
+      "pub_date_group": "Süregelen İlanlar",
+      "sort_key": 20260101,
+      "created_at": "2026-12-30T22:07:02.521729",
+      "created_date_str": "30 Aralık 2026",
+      "application_start_date": "",
+      "start_date_str": "",
+      "is_upcoming": false,
+      "application_end_date": "",
+      "sort_timestamp": "2026-12-30T22:07:02.521729",
+      "end_date_str": "Resmi Kılavuzda",
+      "is_cancellation": false,
+      "status": "BAŞVURUYA AÇIK",
+      "date_verified": false,
+      "date_source": "none",
+      "date_confidence": "low",
+      "application_date_quote": "",
+      "application_method": "",
+      "exam_date": "",
+      "exam_date_str": "",
+      "education_level": "Resmi Kılavuzda",
+      "kpss_requirement": "Resmi Kılavuzda",
+      "city": "Balıkesir",
+      "source_name": "Resmi Gazete",
+      "has_pdf": true,
+      "pdf_url": "documents/sbb_2459.pdf",
+      "pdf_verified": false,
+      "pdf_summary": "",
+      "positions_count": 0,
+      "source_url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261230-4-19.pdf",
+      "is_featured": false,
+      "req_v2": {
+        "track": "KPSS_B_MERKEZI",
+        "institution_sector": "devlet",
+        "confidence": "low",
+        "is_non_recruitment": false,
+        "is_tus_dus": false,
+        "is_pilot": false,
+        "requires_military_completed": false,
+        "employment_regime": "4A_MEMUR",
+        "application_channel": "kurum_web",
+        "special_conditions": [],
+        "market_role_key": "KPSS_B_MERKEZI_GENEL",
+        "education_allowed": [
+          "lisans",
+          "onlisans",
+          "ortaogretim"
+        ],
+        "score_by_edu": {
+          "lisans": {
+            "score_type": "P3",
+            "min_baraj": null
+          },
+          "onlisans": {
+            "score_type": "P93",
+            "min_baraj": null
+          },
+          "ortaogretim": {
+            "score_type": "P94",
+            "min_baraj": null
+          }
+        },
+        "dept_by_edu": {
+          "lisans": [],
+          "onlisans": [],
+          "ortaogretim": []
+        },
+        "certs_required": [],
+        "yds": {
+          "required": false,
+          "min_level": null,
+          "min_score": null
+        },
+        "age_rule": {
+          "max_age": null,
+          "min_age": null,
+          "basis": "jan1"
+        },
+        "gender": null,
+        "is_4b": false,
+        "has_interview": false,
+        "cities": [
+          "balikesir"
+        ],
+        "is_nationwide": false,
+        "pdf_verified": false,
+        "pdf_summary": "",
+        "positions": []
+      },
+      "inferred_education": [
+        "lisans",
+        "onlisans",
+        "ortaogretim"
+      ],
+      "inferred_score_type": "P3",
+      "inferred_min_kpss": null,
+      "inferred_dept_codes": [],
+      "inferred_cert_codes": [],
+      "inferred_max_age": null,
+      "inferred_is_kpss_free": false,
+      "inferred_is_4b": false
+    },
     {
       "id": 2456,
       "institution": "TİCARET BAKANLIĞI",
@@ -4897,105 +5314,6 @@
       "inferred_is_4b": false
     },
     {
-      "id": 2407,
-      "institution": "Türk Patent ve Marka Kurumu",
-      "title": "Türk Patent ve Marka Kurumundan",
-      "position": "Resmi Personel Alımı",
-      "total_positions": 1,
-      "is_exact_quota": false,
-      "quota_display": "Resmi Kılavuzda",
-      "category": "Memur & Genel İdari Kadrolar",
-      "category_slug": "memur",
-      "category_icon": "👔",
-      "date_interval": "Resmi Kılavuzda",
-      "pub_date_group": "Süregelen İlanlar",
-      "sort_key": 20260101,
-      "created_at": "2026-12-30T14:20:57.181941",
-      "created_date_str": "30 Aralık 2026",
-      "application_start_date": "",
-      "start_date_str": "",
-      "is_upcoming": false,
-      "application_end_date": "",
-      "sort_timestamp": "2026-12-30T14:20:57.181941",
-      "end_date_str": "Resmi Kılavuzda",
-      "is_cancellation": false,
-      "status": "BAŞVURUYA AÇIK",
-      "date_verified": false,
-      "date_source": "none",
-      "date_confidence": "low",
-      "application_date_quote": "",
-      "application_method": "",
-      "exam_date": "",
-      "exam_date_str": "",
-      "education_level": "Resmi Kılavuzda",
-      "kpss_requirement": "Resmi Kılavuzda",
-      "city": "Türkiye Geneli / İlanda Belirtilen İller",
-      "source_name": "Resmi Gazete",
-      "has_pdf": true,
-      "pdf_url": "documents/sbb_2407.pdf",
-      "pdf_verified": false,
-      "pdf_summary": "",
-      "positions_count": 0,
-      "source_url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261230-4-4.pdf",
-      "is_featured": false,
-      "req_v2": {
-        "track": "KPSS_A_KARIYER",
-        "institution_sector": "devlet",
-        "confidence": "high",
-        "is_non_recruitment": false,
-        "is_tus_dus": false,
-        "is_pilot": false,
-        "requires_military_completed": false,
-        "employment_regime": "KPSS_A",
-        "application_channel": "kurum_web",
-        "special_conditions": [
-          "mulakat"
-        ],
-        "market_role_key": "KPSS_A_KARIYER",
-        "education_allowed": [
-          "lisans"
-        ],
-        "score_by_edu": {
-          "lisans": {
-            "score_type": "KPSS_A",
-            "min_baraj": 70.0
-          }
-        },
-        "dept_by_edu": {
-          "lisans": []
-        },
-        "certs_required": [],
-        "yds": {
-          "required": false,
-          "min_level": null,
-          "min_score": null
-        },
-        "age_rule": {
-          "max_age": 35,
-          "min_age": null,
-          "basis": "jan1"
-        },
-        "gender": null,
-        "is_4b": false,
-        "has_interview": true,
-        "cities": [],
-        "is_nationwide": true,
-        "pdf_verified": false,
-        "pdf_summary": "",
-        "positions": []
-      },
-      "inferred_education": [
-        "lisans"
-      ],
-      "inferred_score_type": "KPSS_A",
-      "inferred_min_kpss": 70.0,
-      "inferred_dept_codes": [],
-      "inferred_cert_codes": [],
-      "inferred_max_age": 35,
-      "inferred_is_kpss_free": false,
-      "inferred_is_4b": false
-    },
-    {
       "id": 2404,
       "institution": "ÖSYM Başkanlığı",
       "title": "TABLO-1. 657 SAYILI DMK'NIN 4/B MADDESÄ° VE 663 SAYILI KHK'NIN 45/A MADDESÄ° UYARINCA ATAMA YAPILACAK SÃZLEÅMELÄ° PERSONEL POZÄ°SYONLARI (ORTAÃÄRETÄ°M MEZUNLARI Ä°ÃÄ°N)",
@@ -6057,12 +6375,12 @@
       "created_date_str": "29 Aralık 2026",
       "application_start_date": "2026-12-31",
       "start_date_str": "31 Aralık 2026",
-      "is_upcoming": true,
+      "is_upcoming": false,
       "application_end_date": "2027-01-31",
       "sort_timestamp": "2026-12-29T15:02:56.172031",
       "end_date_str": "31 Ocak 2027",
       "is_cancellation": false,
-      "status": "YAKINDA BAŞLIYOR",
+      "status": "BAŞVURUYA AÇIK",
       "date_verified": true,
       "date_source": "pdf_explicit_range",
       "date_confidence": "high",
@@ -24766,7 +25084,7 @@
       "sort_timestamp": "2026-12-19T19:49:31.697209",
       "end_date_str": "30 Aralık 2026",
       "is_cancellation": false,
-      "status": "BAŞVURUYA AÇIK",
+      "status": "SÜRESİ DOLDU",
       "date_verified": true,
       "date_source": "pdf_explicit_deadline",
       "date_confidence": "medium",
@@ -25376,7 +25694,7 @@
       "sort_timestamp": "2026-12-19T19:49:29.455586",
       "end_date_str": "30 Aralık 2026",
       "is_cancellation": false,
-      "status": "BAŞVURUYA AÇIK",
+      "status": "SÜRESİ DOLDU",
       "date_verified": true,
       "date_source": "pdf_explicit_range",
       "date_confidence": "high",
@@ -25550,7 +25868,7 @@
       "sort_timestamp": "2026-12-19T19:49:29.031671",
       "end_date_str": "30 Aralık 2026",
       "is_cancellation": false,
-      "status": "BAŞVURUYA AÇIK",
+      "status": "SÜRESİ DOLDU",
       "date_verified": true,
       "date_source": "pdf_explicit_range",
       "date_confidence": "high",
@@ -30820,7 +31138,7 @@
       "sort_timestamp": "2026-12-19T19:49:00.556687",
       "end_date_str": "30 Aralık 2026",
       "is_cancellation": false,
-      "status": "BAŞVURUYA AÇIK",
+      "status": "SÜRESİ DOLDU",
       "date_verified": true,
       "date_source": "pdf_explicit_range",
       "date_confidence": "high",
@@ -31072,8 +31390,7 @@
       "inferred_cert_codes": [],
       "inferred_max_age": null,
       "inferred_is_kpss_free": false,
-      "inferred_is_4b": false,
-      "detail_url": "/ilan/hacettepe-universitesi-sozlesmeli-bilisim-personeli-2144/"
+      "inferred_is_4b": false
     },
     {
       "id": 2137,
@@ -35701,7 +36018,7 @@
       "sort_timestamp": "2026-12-16T17:16:20.879190",
       "end_date_str": "30 Aralık 2026",
       "is_cancellation": false,
-      "status": "BAŞVURUYA AÇIK",
+      "status": "SÜRESİ DOLDU",
       "date_verified": true,
       "date_source": "pdf_explicit_deadline",
       "date_confidence": "medium",
@@ -35800,7 +36117,7 @@
       "sort_timestamp": "2026-12-16T17:16:20.633427",
       "end_date_str": "30 Aralık 2026",
       "is_cancellation": false,
-      "status": "BAŞVURUYA AÇIK",
+      "status": "SÜRESİ DOLDU",
       "date_verified": true,
       "date_source": "pdf_explicit_range",
       "date_confidence": "high",
@@ -39925,7 +40242,8 @@
       "inferred_cert_codes": [],
       "inferred_max_age": 35,
       "inferred_is_kpss_free": false,
-      "inferred_is_4b": true
+      "inferred_is_4b": true,
+      "detail_url": "/ilan/bursa-teknik-universitesi-rektorlugu-2-sozlesmeli-destek-personeli-alimi-1930/"
     },
     {
       "id": 1924,

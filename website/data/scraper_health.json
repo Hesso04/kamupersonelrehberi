@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T14:23:12.413375Z",
+  "generated_at": "2026-12-30T22:08:25.356082Z",
   "total_sources": 8,
   "sources": [
     {
@@ -14,32 +14,32 @@
       "source_name": "Resmi Gazete",
       "status": "ok",
       "found": 56,
-      "added": 31,
-      "duplicates": 25,
+      "added": 3,
+      "duplicates": 53,
       "error": ""
     },
     {
       "source_name": "ilan.gov.tr (BİK)",
       "status": "ok",
       "found": 20,
-      "added": 18,
-      "duplicates": 2,
+      "added": 0,
+      "duplicates": 20,
       "error": ""
     },
     {
       "source_name": "Kariyer Kapısı (CBİKO)",
       "status": "ok",
-      "found": 38,
-      "added": 4,
-      "duplicates": 33,
+      "found": 45,
+      "added": 10,
+      "duplicates": 34,
       "error": ""
     },
     {
       "source_name": "İŞKUR Kamu",
       "status": "ok",
-      "found": 14,
+      "found": 13,
       "added": 0,
-      "duplicates": 14,
+      "duplicates": 13,
       "error": ""
     },
     {
@@ -54,8 +54,8 @@
       "source_name": "Bakanlık Personel Portalları",
       "status": "ok",
       "found": 7,
-      "added": 1,
-      "duplicates": 6,
+      "added": 0,
+      "duplicates": 7,
       "error": ""
     },
     {

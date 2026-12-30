@@ -1,191 +1,186 @@
 {
-  "generated_at": "2026-12-30T14:27:23.570802+00:00",
-  "generated_at_tr": "30.12.2026 17:27 TSİ",
-  "model": "nvidia/nemotron-3-ultra-550b-a55b",
+  "generated_at": "2026-12-30T22:11:49.113807+00:00",
+  "generated_at_tr": "31.12.2026 01:11 TSİ",
+  "model": "local_analytics",
   "briefing": {
-    "executive_summary": "Son 24 saatte 713 sayfa görüntülemesi ve 37 başvuru tıklaması ile site yüksek trafik ve güçlü dönüşüm gösteriyor. Başvuru tıklama oranı (APPLY_CLICK/JOB_VIEW) %47.4 seviyesinde olup, ilan detay sayfalarının ziyaretçiyi eyleme geçirmesinde çok etkili olduğunu kanıtlıyor. Toplam 225 aktif ilan ve 30.494 kontenjan verisi, içeriğinizin genişliğini ve otoritesini destekliyor.",
-    "traffic_insight": "Trafiğin %57'si (412 Doğrudan + 194 Instagram + 5 Bio) marka sadakati ve sosyal medya kanallarından geliyor; Google organik arama ise %43'lük (306) payla ikinci büyük kaynak. Cihaz dağılımında Mobil/Android (%39.5) ve Instagram Uygulama İçi (%24) birleşimi trafiğin %63.5'ini oluşturuyor; masaüstü kullanımı ise %20.9 ile sınırlı.",
-    "content_insight": "En çok görüntülenen 3 içerik (2026-2027 Alımlar: 197, Maaş Robotu: 118, Sağlık Bakanlığı İlanı: 26) trafiğin %46'sını tek başına çekiyor; kullanıcı ilgi odağı net olarak 'gelecek yıl planlaması' ve 'maaş hesaplama' araçlarında. Arama sorgularında 'Samsun', 'Sinop', 'Sağlık' gibi coğrafi ve sektörel terimler öne çıkarken, arama hacmi (toplam 13 sorgu) içerik keşfi için navigasyonun aramadan ziyade menü/link tabanlı olduğunu gösteriyor.",
+    "model": "local_analytics",
+    "executive_summary": "Toplam 1000 canlı ziyaretçi hareketi analiz edildi.",
+    "traffic_insight": "Trafik kaynakları ve cihaz kırılımı panel grafiklerinde canlı olarak görüntülenmektedir.",
+    "content_insight": "En çok incelenen ilanlar ve arama trendleri anlık güncellenmektedir.",
     "action_items": [
-      "Masaüstü deneyimini (sadece %21 trafik ama potansiyel yüksek değerli kullanıcı) mobil kadar hızlı ve net hale getir; özellikle 'Maaş Hesaplama Robotu' sayfasının masaüstü CLS/INP skorlarını kontrol et.",
-      "İlan detay sayfalarındaki yüksek dönüşümü (%47.4) koruyarak, 'Kompakt Bildirim' ve 'Bio Link' sayfalarına da net 'Başvur' veya 'Detay' CTA'ları ekleyerek bu trafiği ilan sayfalarına yönlendir.",
-      "Arama hacmi düşük; 'İl & Kategori Dizini' (90 görüntüleme) sayfasını daha görünür yap ve popüler iller (Samsun, Sinop, Balıkesir) için özel landing page/etiket sayfaları oluşturup SEO trafiğini artır."
-    ],
-    "model": "nvidia/nemotron-3-ultra-550b-a55b"
+      "Telegram ve Instagram kanallarından en çok tıklanan ilan kategorilerine yönlendirme artırılabilir.",
+      "Google Search Console'da indekslenen sayfa sayısını haftalık takip edin."
+    ]
   },
   "snapshot": {
     "total_events_analyzed": 1000,
     "event_counts": {
-      "PAGEVIEW": 738,
-      "NOTIFY_DISMISS": 65,
-      "APPLY_CLICK": 38,
-      "JOB_VIEW": 80,
-      "BIO_CLICK": 28,
-      "SEARCH": 42,
-      "NOTIFY_OPEN": 7,
-      "PDF_DOWNLOAD": 2
+      "PAGEVIEW": 587,
+      "NOTIFY_DISMISS": 39,
+      "JOB_VIEW": 229,
+      "BIO_CLICK": 23,
+      "APPLY_CLICK": 106,
+      "PDF_DOWNLOAD": 8,
+      "SEARCH": 7,
+      "NOTIFY_OPEN": 1
     },
     "last_24h_counts": {
-      "PAGEVIEW": 713,
-      "NOTIFY_DISMISS": 63,
-      "APPLY_CLICK": 37,
-      "JOB_VIEW": 78,
-      "BIO_CLICK": 26,
-      "SEARCH": 42,
-      "NOTIFY_OPEN": 6,
-      "PDF_DOWNLOAD": 2
+      "PAGEVIEW": 587,
+      "NOTIFY_DISMISS": 39,
+      "JOB_VIEW": 229,
+      "BIO_CLICK": 23,
+      "APPLY_CLICK": 106,
+      "PDF_DOWNLOAD": 8,
+      "SEARCH": 7,
+      "NOTIFY_OPEN": 1
     },
     "top_referrers": [
       [
         "Doğrudan (Direct)",
-        412
+        468
       ],
       [
         "Google Arama",
-        306
+        239
       ],
       [
         "Instagram",
-        194
+        205
       ],
       [
         "Site İçi",
-        72
+        40
       ],
       [
         "Facebook",
-        6
+        34
       ],
       [
-        "Instagram Bio / Doğrudan",
-        5
+        "l.threads.com",
+        10
       ]
     ],
     "device_breakdown": [
       [
         "Mobil (Android)",
-        395
+        410
       ],
       [
         "Instagram Uygulama İçi",
-        240
-      ],
-      [
-        "Masaüstü",
-        209
+        219
       ],
       [
         "Mobil (iOS)",
-        143
+        196
+      ],
+      [
+        "Masaüstü",
+        132
       ],
       [
         "Diğer",
-        13
+        43
       ]
     ],
     "top_jobs": [
       [
         "2026–2027 Memur Alımları ve Kamu İlanları — Kamu Personel Rehberi",
-        197
+        276
       ],
       [
         "2027 Memur Maaş ve Zam Hesaplama Robotu | Kamu Personel Rehberi",
-        118
+        107
+      ],
+      [
+        "MALATYA TURGUT ÖZAL ÜNİVERSİTESİ REKTÖRLÜĞÜ - 2026/2 Sözleşmeli Personel Alım İlanı",
+        103
+      ],
+      [
+        "TİCARET BAKANLIĞI - PERSONEL ALIM İLANI",
+        56
+      ],
+      [
+        "Türk Patent ve Marka Kurumundan",
+        51
+      ],
+      [
+        "SAĞLIK BAKANLIĞI - MERKEZ VE TAŞRA TEŞKİLATI HİZMET BİRİMLERİNDE İSTİHDAM EDİLMEK ÜZERE 29.061 SÖZLEŞMELİ PERSONEL ALIM İLANI",
+        46
       ],
       [
         "Kompakt Bildirim Kapatıldı",
-        65
+        39
       ],
       [
         "Kamu Personel Rehberi — Bio Link Hub",
-        38
-      ],
-      [
-        "KPSS-2026/3: Sağlık Bakanlığının Sözleşmeli Pozisyonlarına… | KPR",
-        26
-      ],
-      [
-        "Web Sitemiz",
-        22
-      ],
-      [
-        "4/B 3+1 Kadroya Geçiş ve 1 Yıl Bekleme Süresi Hesaplama | KPR",
-        20
-      ],
-      [
-        "Sağlık Bakanlığı lisans alımında 16 bin 857 pozisyon: İşte… | KPR",
-        14
+        30
       ]
     ],
     "top_categories": [
       [
         "Ana Sayfa",
-        198
+        277
       ],
       [
-        "Kamu Haberleri",
-        124
+        "Sözleşmeli Personel",
+        227
       ],
       [
         "Maaş Hesaplama Aracı",
-        118
+        107
       ],
       [
         "İl & Kategori Dizini",
-        90
+        57
       ],
       [
-        "Bildirim Merkezi",
-        72
+        "Memur & Genel İdari Kadrolar",
+        55
       ],
       [
         "İstihdam Rehberi",
-        64
+        49
       ]
     ],
     "top_searches": [
       [
+        "Kurum",
+        1
+      ],
+      [
+        "Malatya",
+        1
+      ],
+      [
+        "Malaty",
+        1
+      ],
+      [
         "Samsun",
-        2
-      ],
-      [
-        "Sinop",
-        2
-      ],
-      [
-        "Sağlık",
-        2
-      ],
-      [
-        "Bilecil il",
-        2
-      ],
-      [
-        "Balıkesir",
         1
       ],
       [
-        "Harita mühendisi",
+        "Tekirdağ",
         1
       ],
       [
-        "Hari",
+        "Tekirda",
         1
       ],
       [
-        "Harita",
+        "Teki",
         1
       ]
     ],
     "jobs_meta": {
-      "total_jobs": 225,
-      "total_archive_jobs": 279,
-      "total_quota": 30494,
-      "generated_at": "2026-12-30T14:25:50.345481+00:00"
+      "total_jobs": 222,
+      "total_archive_jobs": 282,
+      "total_quota": 30425,
+      "generated_at": "2026-12-30T22:11:15.885096+00:00"
     },
     "news_meta": {
       "total_approved_news": 40,
-      "generated_at": "2026-12-30T14:27:11.726982+00:00"
+      "generated_at": "2026-12-30T22:11:41.832816+00:00"
     }
   }
 }
