@@ -1,186 +1,189 @@
 {
-  "generated_at": "2026-12-30T22:11:49.113807+00:00",
-  "generated_at_tr": "31.12.2026 01:11 TSİ",
-  "model": "local_analytics",
+  "generated_at": "2026-12-31T14:46:36.530422+00:00",
+  "generated_at_tr": "31.12.2026 17:46 TSİ",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b",
   "briefing": {
-    "model": "local_analytics",
-    "executive_summary": "Toplam 1000 canlı ziyaretçi hareketi analiz edildi.",
-    "traffic_insight": "Trafik kaynakları ve cihaz kırılımı panel grafiklerinde canlı olarak görüntülenmektedir.",
-    "content_insight": "En çok incelenen ilanlar ve arama trendleri anlık güncellenmektedir.",
+    "executive_summary": "Son 24 saatte 622 sayfa görüntülemesi ve 183 ilan detay görüntülemesi ile trafik sağlıklı seviyede; 74 başvuru tıklaması (APPLY_CLICK) ve 29 arama sorgusu, ziyaretçilerin yüksek niyetli (high-intent) olduğunu kanıtlıyor. Başvuru/İlan Görüntüleme oranı %40.4 ile sektör ortalamasının çok üzerinde, içerik-ilan uyumu mükemmel. Doğrudan ve organik trafik payı %64 (%100 = 622) olarak marka sadakati ve SEO gücünü gösteriyor.",
+    "traffic_insight": "Trafiğin %57'si (354 Doğrudan + 287 Google) marka sadakati ve organik aramadan gelirken, Instagram uygulama içi trafiği (%50, 309 oturum) mobil Android ile neredeyse eşit paydaş. Masaüstü payı sadece %31 (195) — mobil-first optimizasyon zorunlu. Telegram kanalı (6) ve Site İçi (58) referanslar cross-promotion potansiyeli taşıyor.",
+    "content_insight": "\"2026–2027 Memur Alımları\" ana sayfası (220 görüntüleme) ve \"Maaş Hesaplama Robotu\" (163) trafiğin %61'ini tek başına çekiyor; Sözleşmeli Personel kategorisi (173) ikinci büyük ilgi alanı. Aramalarda \"Çocuk gelişimi/Çocuk\" varyantları (toplam 7 arama) ve \"Malatya/Turgut Özal Üniversitesi\" (3) net bir coğrafi-mesleki talep gösteriyor — bu alanlarda ilan stoğu ve sayfa optimizasyonu artırılmalı.",
     "action_items": [
-      "Telegram ve Instagram kanallarından en çok tıklanan ilan kategorilerine yönlendirme artırılabilir.",
-      "Google Search Console'da indekslenen sayfa sayısını haftalık takip edin."
-    ]
+      "Maaş Hesaplama Robotu sayfasına '2027 Zam Oranı Simülatörü' modülü ekleyip APPLY_CLICK'e yönlendiren CTA butonu yerleştir (mevcut %40.4 dönüşümü %50+ hedefle).",
+      "\"Çocuk Gelişimi\" ve \"Malatya\" anahtar kelimeleri için özel kategori sayfaları/ilan filtreleri oluştur; arama hacmi düşük ama niyet çok yüksek — long-tail SEO kazancı hızlı.",
+      "Instagram uygulama içi trafiği (309) yakalamak için 'Story'de Swipe-Up → Maaş Hesapla' ve 'Biyodaki Link → 2027 İlanları' kampanyası başlat; UTM parametreleri ile ayrı takip et."
+    ],
+    "model": "nvidia/nemotron-3-ultra-550b-a55b"
   },
   "snapshot": {
     "total_events_analyzed": 1000,
     "event_counts": {
-      "PAGEVIEW": 587,
-      "NOTIFY_DISMISS": 39,
-      "JOB_VIEW": 229,
-      "BIO_CLICK": 23,
-      "APPLY_CLICK": 106,
-      "PDF_DOWNLOAD": 8,
-      "SEARCH": 7,
-      "NOTIFY_OPEN": 1
+      "PAGEVIEW": 622,
+      "NOTIFY_DISMISS": 58,
+      "APPLY_CLICK": 74,
+      "JOB_VIEW": 183,
+      "PDF_DOWNLOAD": 7,
+      "SEARCH": 29,
+      "BIO_CLICK": 27
     },
     "last_24h_counts": {
-      "PAGEVIEW": 587,
-      "NOTIFY_DISMISS": 39,
-      "JOB_VIEW": 229,
-      "BIO_CLICK": 23,
-      "APPLY_CLICK": 106,
-      "PDF_DOWNLOAD": 8,
-      "SEARCH": 7,
-      "NOTIFY_OPEN": 1
+      "PAGEVIEW": 622,
+      "NOTIFY_DISMISS": 58,
+      "APPLY_CLICK": 74,
+      "JOB_VIEW": 183,
+      "PDF_DOWNLOAD": 7,
+      "SEARCH": 29,
+      "BIO_CLICK": 27
     },
     "top_referrers": [
       [
         "Doğrudan (Direct)",
-        468
+        354
       ],
       [
         "Google Arama",
-        239
+        287
       ],
       [
         "Instagram",
-        205
+        281
       ],
       [
         "Site İçi",
-        40
+        58
       ],
       [
-        "Facebook",
-        34
-      ],
-      [
-        "l.threads.com",
+        "Instagram Bio / Doğrudan",
         10
+      ],
+      [
+        "Telegram Kanalı",
+        6
       ]
     ],
     "device_breakdown": [
       [
-        "Mobil (Android)",
-        410
-      ],
-      [
         "Instagram Uygulama İçi",
-        219
+        309
       ],
       [
-        "Mobil (iOS)",
-        196
+        "Mobil (Android)",
+        308
       ],
       [
         "Masaüstü",
-        132
+        195
+      ],
+      [
+        "Mobil (iOS)",
+        150
       ],
       [
         "Diğer",
-        43
+        38
       ]
     ],
     "top_jobs": [
       [
         "2026–2027 Memur Alımları ve Kamu İlanları — Kamu Personel Rehberi",
-        276
+        220
       ],
       [
         "2027 Memur Maaş ve Zam Hesaplama Robotu | Kamu Personel Rehberi",
-        107
+        163
       ],
       [
         "MALATYA TURGUT ÖZAL ÜNİVERSİTESİ REKTÖRLÜĞÜ - 2026/2 Sözleşmeli Personel Alım İlanı",
-        103
-      ],
-      [
-        "TİCARET BAKANLIĞI - PERSONEL ALIM İLANI",
-        56
-      ],
-      [
-        "Türk Patent ve Marka Kurumundan",
-        51
-      ],
-      [
-        "SAĞLIK BAKANLIĞI - MERKEZ VE TAŞRA TEŞKİLATI HİZMET BİRİMLERİNDE İSTİHDAM EDİLMEK ÜZERE 29.061 SÖZLEŞMELİ PERSONEL ALIM İLANI",
-        46
+        88
       ],
       [
         "Kompakt Bildirim Kapatıldı",
-        39
+        58
       ],
       [
         "Kamu Personel Rehberi — Bio Link Hub",
-        30
+        32
+      ],
+      [
+        "Türk Patent ve Marka Kurumundan",
+        27
+      ],
+      [
+        "TİCARET BAKANLIĞI - PERSONEL ALIM İLANI",
+        26
+      ],
+      [
+        "SAĞLIK BAKANLIĞI - MERKEZ VE TAŞRA TEŞKİLATI HİZMET BİRİMLERİNDE İSTİHDAM EDİLMEK ÜZERE 29.061 SÖZLEŞMELİ PERSONEL ALIM İLANI",
+        20
       ]
     ],
     "top_categories": [
       [
         "Ana Sayfa",
-        277
+        221
       ],
       [
         "Sözleşmeli Personel",
-        227
+        173
       ],
       [
         "Maaş Hesaplama Aracı",
-        107
+        163
       ],
       [
         "İl & Kategori Dizini",
-        57
+        70
       ],
       [
-        "Memur & Genel İdari Kadrolar",
-        55
+        "Bildirim Merkezi",
+        58
       ],
       [
-        "İstihdam Rehberi",
-        49
+        "İlan Detay",
+        56
       ]
     ],
     "top_searches": [
       [
-        "Kurum",
-        1
+        "Çocuk gelişimi",
+        2
+      ],
+      [
+        "Çocuk",
+        2
       ],
       [
         "Malatya",
+        2
+      ],
+      [
+        "Çocuk gelişimci",
         1
       ],
       [
-        "Malaty",
+        "Çocuk gelişi",
         1
       ],
       [
-        "Samsun",
+        "Çocuk gelilimi",
         1
       ],
       [
-        "Tekirdağ",
+        "Çocuk geliş",
         1
       ],
       [
-        "Tekirda",
-        1
-      ],
-      [
-        "Teki",
+        "Turgut Özal Üniversitesi",
         1
       ]
     ],
     "jobs_meta": {
-      "total_jobs": 222,
-      "total_archive_jobs": 282,
-      "total_quota": 30425,
-      "generated_at": "2026-12-30T22:11:15.885096+00:00"
+      "total_jobs": 274,
+      "total_archive_jobs": 326,
+      "total_quota": 30680,
+      "generated_at": "2026-12-31T14:39:40.284547+00:00"
     },
     "news_meta": {
       "total_approved_news": 40,
-      "generated_at": "2026-12-30T22:11:41.832816+00:00"
+      "generated_at": "2026-12-31T14:46:21.166481+00:00"
     }
   }
 }

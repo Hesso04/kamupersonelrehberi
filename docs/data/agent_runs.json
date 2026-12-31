@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-30T22:11:58.027150+00:00",
-  "generated_at_tr": "31.12.2026 01:11 TSİ",
+  "generated_at": "2026-12-31T14:46:46.212363+00:00",
+  "generated_at_tr": "31.12.2026 17:46 TSİ",
   "schedule": "Günde 3 kez otomatik (09:17 / 14:17 / 19:17 TSİ — GitHub Actions)",
   "agents": [
     {
@@ -9,10 +9,10 @@
       "module": "ArticleFetcherAgent",
       "role": "Resmi kurumlardan tam metin çekimi ve mükerrer kayıt eleme",
       "status": "active",
-      "last_run": "2026-12-30T22:11:17.136382+00:00",
+      "last_run": "2026-12-31T14:39:41.960725+00:00",
       "metrics": {
-        "Taranan Ham Bülten": 112,
-        "Benzersiz Kaynak": 112,
+        "Taranan Ham Bülten": 137,
+        "Benzersiz Kaynak": 137,
         "Elenen Mükerrer": 0
       }
     },
@@ -23,11 +23,11 @@
       "role": "NVIDIA Nemotron-3-Ultra-550B ile özgün Türkçe haber üretimi",
       "status": "active",
       "model": "nvidia/nemotron-3-ultra-550b-a55b",
-      "last_run": "2026-12-30T22:11:41.832816+00:00",
+      "last_run": "2026-12-31T14:46:21.166481+00:00",
       "metrics": {
         "Üretilen Makale": 40,
-        "Ort. Kelime": 412,
-        "Min / Max Kelime": "281 / 652"
+        "Ort. Kelime": 409,
+        "Min / Max Kelime": "283 / 570"
       }
     },
     {
@@ -36,11 +36,11 @@
       "module": "VisualCuratorAgent",
       "role": "Stok kütüphanesi + blur/karartma ile 1200x675 WebP dergi kapağı üretimi",
       "status": "active",
-      "last_run": "2026-12-30T22:11:41.832816+00:00",
+      "last_run": "2026-12-31T14:46:21.166481+00:00",
       "metrics": {
-        "WebP Kapak": 339,
+        "WebP Kapak": 365,
         "Stok Havuzu": 16,
-        "Ort. Boyut": "50.6 KB"
+        "Ort. Boyut": "51.0 KB"
       }
     },
     {
@@ -49,11 +49,11 @@
       "module": "QualityGateAgent",
       "role": "Kelime, kesik metin ([...]), encoding ve görsel yayın denetimi",
       "status": "active",
-      "last_run": "2026-12-30T22:11:41.832816+00:00",
+      "last_run": "2026-12-31T14:46:21.166481+00:00",
       "metrics": {
         "Onaylanan": 40,
-        "Reddedilen": 2,
-        "Onay Oranı": "%95.2"
+        "Reddedilen": 10,
+        "Onay Oranı": "%80.0"
       }
     },
     {
@@ -62,11 +62,11 @@
       "module": "SSGBuilder + PatronAIBriefing",
       "role": "Statik HTML derleme, temiz sitemap ve NVIDIA yönetici brifingi",
       "status": "active",
-      "last_run": "2026-12-30T22:11:49.113807+00:00",
+      "last_run": "2026-12-31T14:46:36.530422+00:00",
       "metrics": {
-        "Statik Sayfa": 146,
-        "Aktif İlan": 222,
-        "Brifing": "Yerel Analitik"
+        "Statik Sayfa": 154,
+        "Aktif İlan": 274,
+        "Brifing": "Nemotron-550B"
       }
     },
     {
@@ -75,10 +75,10 @@
       "module": "GrowthStrategistAgent",
       "role": "Canlı analitik + rakip analizi (memurlar.net, isinolsa) ile SEO, Discover ve ürün büyüme önerileri üretir",
       "status": "active",
-      "last_run": "2026-12-30T22:11:57.878161+00:00",
+      "last_run": "2026-12-31T14:46:46.040689+00:00",
       "metrics": {
         "Google Payı": "%19.3",
-        "Mobil Oranı": "%86.2",
+        "Mobil Oranı": "%85.9",
         "Öneri / Fırsat": 8,
         "Motor": "Nemotron-550B"
       }
@@ -86,12 +86,148 @@
   ],
   "recent_outputs": [
     {
+      "headline": "ÖSYM 2026 yılında 14 milyon adaya sınav hizmeti verdi",
+      "institution": "ÖSYM",
+      "slug": "osym-2026-yilinda-14-milyon-adaya-sinav-hizmeti-verdi",
+      "word_count": 449,
+      "generated_by": "nvidia_nemotron_550b_agent",
+      "publish_date": "31 Aralık 2026"
+    },
+    {
+      "headline": "2027 Yılı Merkezi Yönetim Bütçe Kanunu Resmi Gazete'de Yayımlandı",
+      "institution": "Resmi Gazete",
+      "slug": "2027-yili-merkezi-yonetim-butce-kanunu-resmi-gazete-de-yayimlandi",
+      "word_count": 352,
+      "generated_by": "nvidia_nemotron_550b_agent",
+      "publish_date": "31 Aralık 2026"
+    },
+    {
+      "headline": "Hukuk Muhakemeleri Kanunu Hakem Ücretleri Resmi Gazete'de Yayımlandı",
+      "institution": "Resmi Gazete",
+      "slug": "hukuk-muhakemeleri-kanunu-hakem-ucretleri-resmi-gazete-de-yayimlandi",
+      "word_count": 422,
+      "generated_by": "nvidia_nemotron_550b_agent",
+      "publish_date": "31 Aralık 2026"
+    },
+    {
+      "headline": "Resmî Gazete'de Hukuk Muhakemeleri Kanunu Hakem Ücret Tarifesi yayımlandı",
+      "institution": "T.C. Resmî Gazete",
+      "slug": "resmi-gazete-de-hukuk-muhakemeleri-kanunu-hakem-ucret-tarifesi",
+      "word_count": 292,
+      "generated_by": "nvidia_nemotron_550b_agent",
+      "publish_date": "31 Aralık 2026"
+    },
+    {
+      "headline": "Resmi Gazete'de IPA III finansman anlaşması onaylandı",
+      "institution": "Resmi Gazete",
+      "slug": "resmi-gazete-de-ipa-iii-finansman-anlasmasi-onaylandi",
+      "word_count": 393,
+      "generated_by": "nvidia_nemotron_550b_agent",
+      "publish_date": "31 Aralık 2026"
+    },
+    {
+      "headline": "2828 Sayılı Kanun Kapsamında Kurayla Yerleştirme Sonuçları Açıklandı",
+      "institution": "T.C. Aile ve Sosyal Hizmetler Bakanlığı",
+      "slug": "2828-sayili-kanun-kapsaminda-kurayla-yerlestirme-sonuclari-aciklandi",
+      "word_count": 321,
+      "generated_by": "nvidia_nemotron_550b_agent",
+      "publish_date": "31 Aralık 2026"
+    },
+    {
+      "headline": "Elektrik Dağıtım Şirketleri Satın Alma Yönetmeliğinde Değişiklik Resmi Gazete'de Yayımlandı",
+      "institution": "T.C. Resmî Gazete",
+      "slug": "elektrik-dagitim-sirketleri-satin-alma-yonetmeliginde-degisiklik-resmi",
+      "word_count": 496,
+      "generated_by": "nvidia_nemotron_550b_agent",
+      "publish_date": "31 Aralık 2026"
+    },
+    {
+      "headline": "Resmî Gazete'de İşyeri Acil Durum Yönetmeliğinde OED ve Toplanma Yeri Değişiklikleri Yayımlandı",
+      "institution": "T.C. Resmî Gazete",
+      "slug": "resmi-gazete-de-isyeri-acil-durum-yonetmeliginde-oed-ve-toplanma-yeri",
+      "word_count": 449,
+      "generated_by": "nvidia_nemotron_550b_agent",
+      "publish_date": "31 Aralık 2026"
+    },
+    {
+      "headline": "Kırsal Kalkınma Destekleri Kararı Resmî Gazete'de Yayımlandı",
+      "institution": "T.C. Resmî Gazete",
+      "slug": "kirsal-kalkinma-destekleri-karari-resmi-gazete-de-yayimlandi",
+      "word_count": 385,
+      "generated_by": "nvidia_nemotron_550b_agent",
+      "publish_date": "31 Aralık 2026"
+    },
+    {
+      "headline": "Resmî Gazete'de Gümrük Kanunu Uygulama Kararı Değişikliği Yayımlandı",
+      "institution": "T.C. Resmî Gazete",
+      "slug": "resmi-gazete-de-gumruk-kanunu-uygulama-karari-degisikligi-yayimlandi",
+      "word_count": 372,
+      "generated_by": "nvidia_nemotron_550b_agent",
+      "publish_date": "31 Aralık 2026"
+    },
+    {
+      "headline": "Halkbank Esnaf Kredilerinde Yeni Düzenleme Resmi Gazete'de Yayımlandı",
+      "institution": "T.C. Resmî Gazete",
+      "slug": "halkbank-esnaf-kredilerinde-yeni-duzenleme-resmi-gazete-de-yayimlandi",
+      "word_count": 325,
+      "generated_by": "nvidia_nemotron_550b_agent",
+      "publish_date": "31 Aralık 2026"
+    },
+    {
+      "headline": "Tarım Kredilerinde Hazine Faiz Desteği Kararı Resmi Gazete'de Yayımlandı",
+      "institution": "T.C. Resmî Gazete",
+      "slug": "tarim-kredilerinde-hazine-faiz-destegi-karari-resmi-gazete-de-yayimlandi",
+      "word_count": 442,
+      "generated_by": "nvidia_nemotron_550b_agent",
+      "publish_date": "31 Aralık 2026"
+    },
+    {
+      "headline": "Resmî Gazete'de tevkifat oranları kararı yayımlandı",
+      "institution": "T.C. Resmî Gazete",
+      "slug": "resmi-gazete-de-tevkifat-oranlari-karari-yayimlandi",
+      "word_count": 384,
+      "generated_by": "nvidia_nemotron_550b_agent",
+      "publish_date": "31 Aralık 2026"
+    },
+    {
+      "headline": "Resmi Gazete'de ÖTV Maktu Vergilerde Geçici Uygulama Durdurma Kararı Yayımlandı",
+      "institution": "T.C. Resmî Gazete",
+      "slug": "resmi-gazete-de-otv-maktu-vergilerde-gecici-uygulama-durdurma-karari",
+      "word_count": 372,
+      "generated_by": "nvidia_nemotron_550b_agent",
+      "publish_date": "31 Aralık 2026"
+    },
+    {
+      "headline": "Resmi Gazete'de Özel Tüketim Vergisi Kararı Yayımlandı",
+      "institution": "T.C. Resmî Gazete",
+      "slug": "resmi-gazete-de-ozel-tuketim-vergisi-karari-yayimlandi",
+      "word_count": 302,
+      "generated_by": "nvidia_nemotron_550b_agent",
+      "publish_date": "31 Aralık 2026"
+    },
+    {
+      "headline": "IPA III Finansman Anlaşması Resmî Gazete'de Yayımlandı",
+      "institution": "T.C. Resmî Gazete",
+      "slug": "ipa-iii-finansman-anlasmasi-resmi-gazete-de-yayimlandi",
+      "word_count": 455,
+      "generated_by": "nvidia_nemotron_550b_agent",
+      "publish_date": "31 Aralık 2026"
+    },
+    {
       "headline": "Türk Akademisi Münhal Kadro Duyurusu YÖK Tarafından Açıklandı",
       "institution": "Yükseköğretim Kurulu (YÖK)",
       "slug": "turk-akademisi-munhal-kadro-duyurusu-yok-tarafindan-aciklandi",
       "word_count": 356,
       "generated_by": "nvidia_nemotron_550b_agent",
       "publish_date": "31 Aralık 2026"
+    },
+    {
+      "headline": "Adalet Bakanı Gürlek 1000 hakim ve savcı yardımcısı alımını açıkladı",
+      "institution": "TRT Haber",
+      "slug": "adalet-bakani-gurlek-1000-hakim-ve-savci-yardimcisi-alimini-acikladi",
+      "word_count": 364,
+      "generated_by": "nvidia_nemotron_550b_agent",
+      "publish_date": "30 Aralık 2026"
     },
     {
       "headline": "Türk Patent Kurumu 18 Uzman Yardımcısı Alacak",
@@ -108,142 +244,6 @@
       "word_count": 354,
       "generated_by": "nvidia_nemotron_550b_agent",
       "publish_date": "30 Aralık 2026"
-    },
-    {
-      "headline": "SGK KPSS 2026/2 Yerleşen Adaylardan İstenen Belgeleri Açıkladı",
-      "institution": "T.C. Sosyal Güvenlik Kurumu Başkanlığı (SGK)",
-      "slug": "sgk-kpss-2026-2-yerlesen-adaylardan-istenen-belgeleri-acikladi",
-      "word_count": 492,
-      "generated_by": "nvidia_nemotron_550b_agent",
-      "publish_date": "30 Aralık 2026"
-    },
-    {
-      "headline": "SGK 657 Sayılı Kanun 4/B Maddesi Sözleşmeli Personel Belge Duyurusu Yayınladı",
-      "institution": "T.C. Sosyal Güvenlik Kurumu Başkanlığı (SGK)",
-      "slug": "sgk-657-sayili-kanun-4-b-maddesi-sozlesmeli-personel-belge-duyurusu",
-      "word_count": 384,
-      "generated_by": "nvidia_nemotron_550b_agent",
-      "publish_date": "30 Aralık 2026"
-    },
-    {
-      "headline": "AFAD KPSS 2026/2 Taşra Kadroları Yerleştirme Sonuçlarını Açıkladı",
-      "institution": "Afet ve Acil Durum Yönetimi Başkanlığı (AFAD)",
-      "slug": "afad-kpss-2026-2-tasra-kadrolari-yerlestirme-sonuclarini-acikladi",
-      "word_count": 452,
-      "generated_by": "nvidia_nemotron_550b_agent",
-      "publish_date": "30 Aralık 2026"
-    },
-    {
-      "headline": "KPSS-2026/3: Sağlık Bakanlığının Sözleşmeli Pozisyonlarına Yerleştirme Yapmak İçin Tercih Kılavuzu ve",
-      "institution": "T.C. Ölçme, Seçme ve Yerleştirme Merkezi (ÖSYM)",
-      "slug": "kpss-2026-3-saglik-bakanliginin-sozlesmeli-pozisyonlarina-yerlestirme",
-      "word_count": 316,
-      "generated_by": "structured_source_agent",
-      "publish_date": "29 Aralık 2026"
-    },
-    {
-      "headline": "Hasta Hakları Yönetmeliği'nde yapılan değişiklik Resmi Gazete'de yayımlanarak yürürlüğe girdi",
-      "institution": "Resmi Gazete",
-      "slug": "hasta-haklari-yonetmeligi-nde-yapilan-degisiklik-resmi-gazete-de",
-      "word_count": 397,
-      "generated_by": "nvidia_nemotron_550b_agent",
-      "publish_date": "29 Aralık 2026"
-    },
-    {
-      "headline": "Sağlık Bakanlığı 29 bin 61 sözleşmeli personel alım ilanı Resmi Gazete'de yayımlandı",
-      "institution": "Sağlık Bakanlığı",
-      "slug": "saglik-bakanligi-29-bin-61-sozlesmeli-personel-alim-ilani-resmi-gazete",
-      "word_count": 387,
-      "generated_by": "nvidia_nemotron_550b_agent",
-      "publish_date": "29 Aralık 2026"
-    },
-    {
-      "headline": "Sağlık Bakanlığı 29 bin 51 sözleşmeli personel alımında tercih süreci başladı",
-      "institution": "Sağlık Bakanlığı",
-      "slug": "saglik-bakanligi-29-bin-51-sozlesmeli-personel-aliminda-tercih-sureci",
-      "word_count": 374,
-      "generated_by": "nvidia_nemotron_550b_agent",
-      "publish_date": "29 Aralık 2026"
-    },
-    {
-      "headline": "Kültür ve Turizm Bakanlığı 20 Uzman Yardımcısı Alacak",
-      "institution": "Kamu Gündemi",
-      "slug": "kultur-ve-turizm-bakanligi-20-uzman-yardimcisi-alacak",
-      "word_count": 366,
-      "generated_by": "nvidia_nemotron_550b_agent",
-      "publish_date": "29 Aralık 2026"
-    },
-    {
-      "headline": "DHMİ ve İçişleri Bakanlığı 150 Personel Alım İlanı Açtı",
-      "institution": "Ulaştırma ve Altyapı Bakanlığı",
-      "slug": "dhmi-ve-icisleri-bakanligi-150-personel-alim-ilani-acti",
-      "word_count": 507,
-      "generated_by": "nvidia_nemotron_550b_agent",
-      "publish_date": "29 Aralık 2026"
-    },
-    {
-      "headline": "Sağlık Bakanlığı lise mezunu 2.622 personel alacak: İşte kadro dağılımı",
-      "institution": "Sağlık Bakanlığı",
-      "slug": "saglik-bakanligi-lise-mezunu-2-622-personel-alacak-iste-kadro-dagilimi",
-      "word_count": 283,
-      "generated_by": "structured_source_agent",
-      "publish_date": "29 Aralık 2026"
-    },
-    {
-      "headline": "Sağlık Bakanlığı 9.582 ön lisans personel alımında branş dağılımı belli oldu",
-      "institution": "Sağlık Bakanlığı",
-      "slug": "saglik-bakanligi-9-582-on-lisans-personel-aliminda-brans-dagilimi-belli",
-      "word_count": 388,
-      "generated_by": "nvidia_nemotron_550b_agent",
-      "publish_date": "29 Aralık 2026"
-    },
-    {
-      "headline": "Hazine ve Milli Saraylar 84 Uzman Yardımcısı Alacak",
-      "institution": "Kamu Gündemi",
-      "slug": "hazine-ve-milli-saraylar-84-uzman-yardimcisi-alacak",
-      "word_count": 570,
-      "generated_by": "nvidia_nemotron_550b_agent",
-      "publish_date": "29 Aralık 2026"
-    },
-    {
-      "headline": "Danıştay emekli öğretim üyesi sözleşme uzatma takdir yetkisi verdi",
-      "institution": "Sosyal Güvenlik Kurumu",
-      "slug": "danistay-emekli-ogretim-uyesi-sozlesme-uzatma-takdir-yetkisi-verdi",
-      "word_count": 453,
-      "generated_by": "nvidia_nemotron_550b_agent",
-      "publish_date": "29 Aralık 2026"
-    },
-    {
-      "headline": "9 Kurum 441 Kadro İçin Personel Alım İlanı Açtı",
-      "institution": "Kamu Gündemi",
-      "slug": "9-kurum-441-kadro-icin-personel-alim-ilani-acti",
-      "word_count": 551,
-      "generated_by": "nvidia_nemotron_550b_agent",
-      "publish_date": "29 Aralık 2026"
-    },
-    {
-      "headline": "ÖSYM KPSS 2026/2 yerleştirme sonuçlarını açıkladı",
-      "institution": "ÖSYM",
-      "slug": "osym-kpss-2026-2-yerlestirme-sonuclarini-acikladi",
-      "word_count": 464,
-      "generated_by": "nvidia_nemotron_550b_agent",
-      "publish_date": "29 Aralık 2026"
-    },
-    {
-      "headline": "Sayıştay kasko değerinin yüzde ikisini aşan kiralamada kamu zararını onayladı",
-      "institution": "Kamu Gündemi",
-      "slug": "sayistay-kasko-degerinin-yuzde-ikisini-asan-kiralamada-kamu-zararini",
-      "word_count": 543,
-      "generated_by": "nvidia_nemotron_550b_agent",
-      "publish_date": "29 Aralık 2026"
-    },
-    {
-      "headline": "Sağlık Bakanlığı 29 bin sözleşmeli personel için tercih kılavuzunu açıkladı",
-      "institution": "Sağlık Bakanlığı",
-      "slug": "saglik-bakanligi-29-bin-sozlesmeli-personel-icin-tercih-kilavuzunu",
-      "word_count": 390,
-      "generated_by": "nvidia_nemotron_550b_agent",
-      "publish_date": "29 Aralık 2026"
     }
   ]
 }
