@@ -54447,5 +54447,49 @@
     "job_id": 2538,
     "sync_checked_at": "2026-12-31T14:36:52.396866+00:00",
     "sync_check_version": "4.2"
+  },
+  "2541": {
+    "version": "4.2",
+    "job_id": 2541,
+    "source_type": "local_pdf",
+    "pdf_local_path": "data/documents/sbb_2541.pdf",
+    "date_verified": false,
+    "application_start_date": "",
+    "application_end_date": "",
+    "exam_date": null,
+    "application_date_quote": "",
+    "date_source": "none",
+    "date_confidence": "low",
+    "application_method": "",
+    "is_cancellation_or_correction": false,
+    "sync_checked_at": "2026-12-31T21:57:58.937735+00:00",
+    "sync_check_version": "4.2"
+  },
+  "2540": {
+    "version": "4.2",
+    "job_id": 2540,
+    "source_type": "local_pdf",
+    "pdf_local_path": "data/documents/sbb_2540.pdf",
+    "date_verified": false,
+    "application_start_date": "",
+    "application_end_date": "",
+    "exam_date": null,
+    "application_date_quote": "",
+    "date_source": "none",
+    "date_confidence": "low",
+    "application_method": "",
+    "is_cancellation_or_correction": false,
+    "sync_checked_at": "2026-12-31T21:57:58.937735+00:00",
+    "sync_check_version": "4.2"
+  },
+  "2537": {
+    "job_id": 2537,
+    "sync_checked_at": "2026-12-31T21:57:58.937735+00:00",
+    "sync_check_version": "4.2"
+  },
+  "2536": {
+    "job_id": 2536,
+    "sync_checked_at": "2026-12-31T21:57:58.937735+00:00",
+    "sync_check_version": "4.2"
   }
 }

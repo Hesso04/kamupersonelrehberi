@@ -89,6 +89,17 @@
     </news:news>
   </url>
   <url>
+    <loc>https://kamupersonelrehberiniz.me/haber/kktc-yolculuklarinda-gundelik-artisi-resmi-gazete-de-yayimlandi/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Kamu Personel Rehberi</news:name>
+        <news:language>tr</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-31T00:00:00+03:00</news:publication_date>
+      <news:title>KKTC Yolculuklarında Gündelik Artışı Resmi Gazete&#x27;de Yayımlandı</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://kamupersonelrehberiniz.me/haber/kirsal-kalkinma-destekleri-karari-resmi-gazete-de-yayimlandi/</loc>
     <news:news>
       <news:publication>
@@ -130,6 +141,17 @@
       </news:publication>
       <news:publication_date>2026-12-31T00:00:00+03:00</news:publication_date>
       <news:title>Tarım Kredilerinde Hazine Faiz Desteği Kararı Resmi Gazete&#x27;de Yayımlandı</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://kamupersonelrehberiniz.me/haber/kurumlar-vergisi-kanunu-istisna-orani-resmi-gazete-de-degistirildi/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Kamu Personel Rehberi</news:name>
+        <news:language>tr</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-31T00:00:00+03:00</news:publication_date>
+      <news:title>Kurumlar Vergisi Kanunu İstisna Oranı Resmi Gazete&#x27;de Değiştirildi</news:title>
     </news:news>
   </url>
   <url>
@@ -218,72 +240,6 @@
       </news:publication>
       <news:publication_date>2026-12-30T06:35:00+03:00</news:publication_date>
       <news:title>Ticaret Bakanlığı 245 personel alımı için başvurular 11 Ocak&#x27;ta başlıyor</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://kamupersonelrehberiniz.me/haber/sgk-kpss-2026-2-yerlesen-adaylardan-istenen-belgeleri-acikladi/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Kamu Personel Rehberi</news:name>
-        <news:language>tr</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-30T00:00:00+03:00</news:publication_date>
-      <news:title>SGK KPSS 2026/2 Yerleşen Adaylardan İstenen Belgeleri Açıkladı</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://kamupersonelrehberiniz.me/haber/sgk-657-sayili-kanun-4-b-maddesi-sozlesmeli-personel-belge-duyurusu/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Kamu Personel Rehberi</news:name>
-        <news:language>tr</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-30T00:00:00+03:00</news:publication_date>
-      <news:title>SGK 657 Sayılı Kanun 4/B Maddesi Sözleşmeli Personel Belge Duyurusu Yayınladı</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://kamupersonelrehberiniz.me/haber/afad-kpss-2026-2-tasra-kadrolari-yerlestirme-sonuclarini-acikladi/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Kamu Personel Rehberi</news:name>
-        <news:language>tr</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-30T00:00:00+03:00</news:publication_date>
-      <news:title>AFAD KPSS 2026/2 Taşra Kadroları Yerleştirme Sonuçlarını Açıkladı</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://kamupersonelrehberiniz.me/haber/hasta-haklari-yonetmeligi-nde-yapilan-degisiklik-resmi-gazete-de/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Kamu Personel Rehberi</news:name>
-        <news:language>tr</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-29T22:01:31+03:00</news:publication_date>
-      <news:title>Hasta Hakları Yönetmeliği&#x27;nde yapılan değişiklik Resmi Gazete&#x27;de yayımlanarak yürürlüğe girdi</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://kamupersonelrehberiniz.me/haber/saglik-bakanligi-29-bin-61-sozlesmeli-personel-alim-ilani-resmi-gazete/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Kamu Personel Rehberi</news:name>
-        <news:language>tr</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-29T21:13:27+03:00</news:publication_date>
-      <news:title>Sağlık Bakanlığı 29 bin 61 sözleşmeli personel alım ilanı Resmi Gazete&#x27;de yayımlandı</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://kamupersonelrehberiniz.me/haber/saglik-bakanligi-29-bin-51-sozlesmeli-personel-aliminda-tercih-sureci/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Kamu Personel Rehberi</news:name>
-        <news:language>tr</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-29T21:13:00+03:00</news:publication_date>
-      <news:title>Sağlık Bakanlığı 29 bin 51 sözleşmeli personel alımında tercih süreci başladı</news:title>
     </news:news>
   </url>
 </urlset>

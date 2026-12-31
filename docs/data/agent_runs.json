@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-31T14:46:46.212363+00:00",
-  "generated_at_tr": "31.12.2026 17:46 TSİ",
+  "generated_at": "2026-12-31T22:04:09.068098+00:00",
+  "generated_at_tr": "01.01.2027 01:04 TSİ",
   "schedule": "Günde 3 kez otomatik (09:17 / 14:17 / 19:17 TSİ — GitHub Actions)",
   "agents": [
     {
@@ -9,7 +9,7 @@
       "module": "ArticleFetcherAgent",
       "role": "Resmi kurumlardan tam metin çekimi ve mükerrer kayıt eleme",
       "status": "active",
-      "last_run": "2026-12-31T14:39:41.960725+00:00",
+      "last_run": "2026-12-31T22:00:45.888554+00:00",
       "metrics": {
         "Taranan Ham Bülten": 137,
         "Benzersiz Kaynak": 137,
@@ -23,10 +23,10 @@
       "role": "NVIDIA Nemotron-3-Ultra-550B ile özgün Türkçe haber üretimi",
       "status": "active",
       "model": "nvidia/nemotron-3-ultra-550b-a55b",
-      "last_run": "2026-12-31T14:46:21.166481+00:00",
+      "last_run": "2026-12-31T22:03:22.006260+00:00",
       "metrics": {
         "Üretilen Makale": 40,
-        "Ort. Kelime": 409,
+        "Ort. Kelime": 404,
         "Min / Max Kelime": "283 / 570"
       }
     },
@@ -36,9 +36,9 @@
       "module": "VisualCuratorAgent",
       "role": "Stok kütüphanesi + blur/karartma ile 1200x675 WebP dergi kapağı üretimi",
       "status": "active",
-      "last_run": "2026-12-31T14:46:21.166481+00:00",
+      "last_run": "2026-12-31T22:03:22.006260+00:00",
       "metrics": {
-        "WebP Kapak": 365,
+        "WebP Kapak": 372,
         "Stok Havuzu": 16,
         "Ort. Boyut": "51.0 KB"
       }
@@ -49,11 +49,11 @@
       "module": "QualityGateAgent",
       "role": "Kelime, kesik metin ([...]), encoding ve görsel yayın denetimi",
       "status": "active",
-      "last_run": "2026-12-31T14:46:21.166481+00:00",
+      "last_run": "2026-12-31T22:03:22.006260+00:00",
       "metrics": {
         "Onaylanan": 40,
-        "Reddedilen": 10,
-        "Onay Oranı": "%80.0"
+        "Reddedilen": 8,
+        "Onay Oranı": "%83.3"
       }
     },
     {
@@ -62,10 +62,10 @@
       "module": "SSGBuilder + PatronAIBriefing",
       "role": "Statik HTML derleme, temiz sitemap ve NVIDIA yönetici brifingi",
       "status": "active",
-      "last_run": "2026-12-31T14:46:36.530422+00:00",
+      "last_run": "2026-12-31T22:03:36.620281+00:00",
       "metrics": {
-        "Statik Sayfa": 154,
-        "Aktif İlan": 274,
+        "Statik Sayfa": 153,
+        "Aktif İlan": 267,
         "Brifing": "Nemotron-550B"
       }
     },
@@ -75,10 +75,10 @@
       "module": "GrowthStrategistAgent",
       "role": "Canlı analitik + rakip analizi (memurlar.net, isinolsa) ile SEO, Discover ve ürün büyüme önerileri üretir",
       "status": "active",
-      "last_run": "2026-12-31T14:46:46.040689+00:00",
+      "last_run": "2026-12-31T22:04:08.930112+00:00",
       "metrics": {
-        "Google Payı": "%19.3",
-        "Mobil Oranı": "%85.9",
+        "Google Payı": "%19.2",
+        "Mobil Oranı": "%85.6",
         "Öneri / Fırsat": 8,
         "Motor": "Nemotron-550B"
       }
@@ -150,6 +150,14 @@
       "publish_date": "31 Aralık 2026"
     },
     {
+      "headline": "KKTC Yolculuklarında Gündelik Artışı Resmi Gazete'de Yayımlandı",
+      "institution": "T.C. Resmî Gazete",
+      "slug": "kktc-yolculuklarinda-gundelik-artisi-resmi-gazete-de-yayimlandi",
+      "word_count": 350,
+      "generated_by": "nvidia_nemotron_550b_agent",
+      "publish_date": "31 Aralık 2026"
+    },
+    {
       "headline": "Kırsal Kalkınma Destekleri Kararı Resmî Gazete'de Yayımlandı",
       "institution": "T.C. Resmî Gazete",
       "slug": "kirsal-kalkinma-destekleri-karari-resmi-gazete-de-yayimlandi",
@@ -178,6 +186,14 @@
       "institution": "T.C. Resmî Gazete",
       "slug": "tarim-kredilerinde-hazine-faiz-destegi-karari-resmi-gazete-de-yayimlandi",
       "word_count": 442,
+      "generated_by": "nvidia_nemotron_550b_agent",
+      "publish_date": "31 Aralık 2026"
+    },
+    {
+      "headline": "Kurumlar Vergisi Kanunu İstisna Oranı Resmi Gazete'de Değiştirildi",
+      "institution": "T.C. Resmî Gazete",
+      "slug": "kurumlar-vergisi-kanunu-istisna-orani-resmi-gazete-de-degistirildi",
+      "word_count": 286,
       "generated_by": "nvidia_nemotron_550b_agent",
       "publish_date": "31 Aralık 2026"
     },
@@ -226,22 +242,6 @@
       "institution": "TRT Haber",
       "slug": "adalet-bakani-gurlek-1000-hakim-ve-savci-yardimcisi-alimini-acikladi",
       "word_count": 364,
-      "generated_by": "nvidia_nemotron_550b_agent",
-      "publish_date": "30 Aralık 2026"
-    },
-    {
-      "headline": "Türk Patent Kurumu 18 Uzman Yardımcısı Alacak",
-      "institution": "TRT Haber",
-      "slug": "turk-patent-kurumu-18-uzman-yardimcisi-alacak",
-      "word_count": 466,
-      "generated_by": "nvidia_nemotron_550b_agent",
-      "publish_date": "30 Aralık 2026"
-    },
-    {
-      "headline": "Ticaret Bakanlığı 245 personel alımı için başvurular 11 Ocak'ta başlıyor",
-      "institution": "TRT Haber",
-      "slug": "ticaret-bakanligi-245-personel-alimi-icin-basvurular-11-ocak-ta-basliyor",
-      "word_count": 354,
       "generated_by": "nvidia_nemotron_550b_agent",
       "publish_date": "30 Aralık 2026"
     }

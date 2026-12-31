@@ -235,12 +235,6 @@
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://kamupersonelrehberiniz.me/ilan/saglik-bakanligi-mufettis-yardimcisi-2167/</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
     <loc>https://kamupersonelrehberiniz.me/ilan/kadikoy-belediyesi-kadikoy-belediye-baskanligi-zabita-memur-alim-ilani-2233/</loc>
     <lastmod>2027-03-15</lastmod>
     <changefreq>daily</changefreq>
@@ -249,12 +243,6 @@
   <url>
     <loc>https://kamupersonelrehberiniz.me/ilan/zeytinburnu-belediye-baskanligi-zabita-memuru-2209/</loc>
     <lastmod>2027-01-11</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://kamupersonelrehberiniz.me/ilan/tarim-ve-orman-bakanligi-tarim-ve-orman-uzman-yardimcisi-2160/</loc>
-    <lastmod>2026-12-14</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.75</priority>
   </url>
@@ -279,12 +267,6 @@
   <url>
     <loc>https://kamupersonelrehberiniz.me/ilan/saglik-bakanligi-sozlesmeli-bilisim-personeli-2132/</loc>
     <lastmod>2026-12-17</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://kamupersonelrehberiniz.me/ilan/nukleer-duzenleme-kurumu-veri-hazirlama-ve-kontrol-isletmeni-2155/</loc>
-    <lastmod>2026-12-21</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.75</priority>
   </url>
@@ -409,12 +391,6 @@
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://kamupersonelrehberiniz.me/ilan/salihli-ticaret-ve-sanayi-odasi-salihli-ticaret-ve-sanayi-odasindan-personel/</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
     <loc>https://kamupersonelrehberiniz.me/ilan/hakkari-universitesi-rektorlugu-hakkari-universitesi-rektorlugunden/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>daily</changefreq>
@@ -441,6 +417,30 @@
   <url>
     <loc>https://kamupersonelrehberiniz.me/ilan/agri-ibrahim-cecen-universitesi-rektorlugu-profesor-docent-doktor-ogretim/</loc>
     <lastmod>2026-12-22</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://kamupersonelrehberiniz.me/ilan/siirt-universitesi-rektorlugu-siirt-universitesi-rektorlugu-ogretim-elemani/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://kamupersonelrehberiniz.me/ilan/trakya-universitesi-rektorlugu-trakya-universitesi-rektorlugunden-ogretim/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://kamupersonelrehberiniz.me/ilan/duzce-universitesi-rektorlugu-duzce-universitesi-ogretim-elemani-alim-ilani/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://kamupersonelrehberiniz.me/ilan/izmir-demokrasi-universitesi-rektorlugu-izmir-demokrasi-universitesi/</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.75</priority>
   </url>
@@ -493,6 +493,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://kamupersonelrehberiniz.me/haber/kktc-yolculuklarinda-gundelik-artisi-resmi-gazete-de-yayimlandi/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://kamupersonelrehberiniz.me/haber/kirsal-kalkinma-destekleri-karari-resmi-gazete-de-yayimlandi/</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
@@ -512,6 +518,12 @@
   </url>
   <url>
     <loc>https://kamupersonelrehberiniz.me/haber/tarim-kredilerinde-hazine-faiz-destegi-karari-resmi-gazete-de-yayimlandi/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kamupersonelrehberiniz.me/haber/kurumlar-vergisi-kanunu-istisna-orani-resmi-gazete-de-degistirildi/</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -673,18 +685,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://kamupersonelrehberiniz.me/haber/sayistay-ihale-ihlallerinde-tazminat-karari-verdi/</loc>
-    <lastmod>2026-12-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://kamupersonelrehberiniz.me/haber/egm-pilot-ve-16-surekli-isci-mulakat-yer-ve-tarihleri-belli-oldu/</loc>
-    <lastmod>2026-12-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://kamupersonelrehberiniz.me/haberler/</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>daily</changefreq>
@@ -799,12 +799,6 @@
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://kamupersonelrehberiniz.me/ilanlar/samsun/</loc>
-    <lastmod>2026-12-31</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
     <loc>https://kamupersonelrehberiniz.me/ilanlar/bursa/</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>daily</changefreq>
@@ -836,6 +830,12 @@
   </url>
   <url>
     <loc>https://kamupersonelrehberiniz.me/ilanlar/kayseri/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://kamupersonelrehberiniz.me/ilanlar/samsun/</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
@@ -884,12 +884,6 @@
   </url>
   <url>
     <loc>https://kamupersonelrehberiniz.me/ilanlar/malatya/</loc>
-    <lastmod>2026-12-31</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://kamupersonelrehberiniz.me/ilanlar/manisa/</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>

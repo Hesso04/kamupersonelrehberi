@@ -1,76 +1,80 @@
 {
-  "generated_at": "2026-12-31T14:46:36.530422+00:00",
-  "generated_at_tr": "31.12.2026 17:46 TSİ",
+  "generated_at": "2026-12-31T22:03:36.620281+00:00",
+  "generated_at_tr": "01.01.2027 01:03 TSİ",
   "model": "nvidia/nemotron-3-ultra-550b-a55b",
   "briefing": {
-    "executive_summary": "Son 24 saatte 622 sayfa görüntülemesi ve 183 ilan detay görüntülemesi ile trafik sağlıklı seviyede; 74 başvuru tıklaması (APPLY_CLICK) ve 29 arama sorgusu, ziyaretçilerin yüksek niyetli (high-intent) olduğunu kanıtlıyor. Başvuru/İlan Görüntüleme oranı %40.4 ile sektör ortalamasının çok üzerinde, içerik-ilan uyumu mükemmel. Doğrudan ve organik trafik payı %64 (%100 = 622) olarak marka sadakati ve SEO gücünü gösteriyor.",
-    "traffic_insight": "Trafiğin %57'si (354 Doğrudan + 287 Google) marka sadakati ve organik aramadan gelirken, Instagram uygulama içi trafiği (%50, 309 oturum) mobil Android ile neredeyse eşit paydaş. Masaüstü payı sadece %31 (195) — mobil-first optimizasyon zorunlu. Telegram kanalı (6) ve Site İçi (58) referanslar cross-promotion potansiyeli taşıyor.",
-    "content_insight": "\"2026–2027 Memur Alımları\" ana sayfası (220 görüntüleme) ve \"Maaş Hesaplama Robotu\" (163) trafiğin %61'ini tek başına çekiyor; Sözleşmeli Personel kategorisi (173) ikinci büyük ilgi alanı. Aramalarda \"Çocuk gelişimi/Çocuk\" varyantları (toplam 7 arama) ve \"Malatya/Turgut Özal Üniversitesi\" (3) net bir coğrafi-mesleki talep gösteriyor — bu alanlarda ilan stoğu ve sayfa optimizasyonu artırılmalı.",
+    "executive_summary": "Son 24 saatte 648 sayfa görüntülemesi ve 172 ilan detay görüntülemesi ile trafik sağlıklı seyrediyor. 73 başvuru tıklaması (APPLY_CLICK) ve 22 BIO tıklaması, JOB_VIEW'den APPLY_CLICK'e %42.4 oranında güçlü bir dönüşüm olduğunu gösteriyor. Toplam 267 aktif ilan ve 30.600 kontenjan havuzu, sitenin güncel ve zengin içeriğe sahip olduğunu kanıtlıyor.",
+    "traffic_insight": "Trafiğin %62'si (406 Doğrudan + 10 Instagram Bio) marka sadakati ve Instagram kanallarından geliyor; Google Arama (%261) organik görünürlüğün ikinci büyük kaynağı. Ziyaretçilerin %75'i (332 Android + 268 Instagram Uygulama İçi + 150 iOS) mobil kaynaklı geliyor; masaüstü payı sadece %24 (240).",
+    "content_insight": "En popüler içerikler '2026-2027 Memur Alımları' ana sayfası (204 görüntüleme) ve '2027 Maaş Hesaplama Robotu' (182 görüntüleme); kullanıcı niyeti net olarak 'ilan listesi' ve 'maaş hesaplama' odaklı. Aramalarda 'Çocuk gelişimi/çocuk' varyasyonları (toplam 8 arama) ve 'Turgut Özal Üniversitesi' (1) öne çıkıyor; yazım hataları (gelilimi, geliş) içeren sorgular arama motoru optimizasyonu gerektiriyor.",
     "action_items": [
-      "Maaş Hesaplama Robotu sayfasına '2027 Zam Oranı Simülatörü' modülü ekleyip APPLY_CLICK'e yönlendiren CTA butonu yerleştir (mevcut %40.4 dönüşümü %50+ hedefle).",
-      "\"Çocuk Gelişimi\" ve \"Malatya\" anahtar kelimeleri için özel kategori sayfaları/ilan filtreleri oluştur; arama hacmi düşük ama niyet çok yüksek — long-tail SEO kazancı hızlı.",
-      "Instagram uygulama içi trafiği (309) yakalamak için 'Story'de Swipe-Up → Maaş Hesapla' ve 'Biyodaki Link → 2027 İlanları' kampanyası başlat; UTM parametreleri ile ayrı takip et."
+      "Maaş Hesaplama Robotu sayfasına 'Başvuru Yap' ve 'İlgili İlanlar' CTA butonları ekleyerek %42'lik dönüşümü artırın.",
+      "Arama motoruna 'çocuk gelişimi', 'çocuk gelişimci' ve yaygın yazım hataları (gelilimi, gelişi) için sinonim/otomatik düzeltme ekleyin; 'Çocuk Gelişimi Uzmanı' kategori/etiket sayfası oluşturun.",
+      "İçerik takvimesine '2027 Yılına Yönelik Memur Alım Takvimi' ve 'Üniversite Sözleşmeli Kadroları' özel sayfalarını ekleyin; Instagram Story'lerde 'Swipe Up' linkleriyle bu sayfalara trafik yönlendirin."
     ],
     "model": "nvidia/nemotron-3-ultra-550b-a55b"
   },
   "snapshot": {
     "total_events_analyzed": 1000,
     "event_counts": {
-      "PAGEVIEW": 622,
-      "NOTIFY_DISMISS": 58,
-      "APPLY_CLICK": 74,
-      "JOB_VIEW": 183,
-      "PDF_DOWNLOAD": 7,
-      "SEARCH": 29,
-      "BIO_CLICK": 27
+      "PAGEVIEW": 648,
+      "NOTIFY_DISMISS": 57,
+      "JOB_VIEW": 172,
+      "APPLY_CLICK": 73,
+      "BIO_CLICK": 22,
+      "SEARCH": 23,
+      "NOTIFY_OPEN": 1,
+      "NOTIFY_ALLOW": 1,
+      "PDF_DOWNLOAD": 3
     },
     "last_24h_counts": {
-      "PAGEVIEW": 622,
-      "NOTIFY_DISMISS": 58,
-      "APPLY_CLICK": 74,
-      "JOB_VIEW": 183,
-      "PDF_DOWNLOAD": 7,
-      "SEARCH": 29,
-      "BIO_CLICK": 27
+      "PAGEVIEW": 648,
+      "NOTIFY_DISMISS": 57,
+      "JOB_VIEW": 172,
+      "APPLY_CLICK": 73,
+      "BIO_CLICK": 22,
+      "SEARCH": 23,
+      "NOTIFY_OPEN": 1,
+      "NOTIFY_ALLOW": 1,
+      "PDF_DOWNLOAD": 3
     },
     "top_referrers": [
       [
         "Doğrudan (Direct)",
-        354
+        406
       ],
       [
         "Google Arama",
-        287
+        261
       ],
       [
         "Instagram",
-        281
+        242
       ],
       [
         "Site İçi",
-        58
+        59
+      ],
+      [
+        "Facebook",
+        12
       ],
       [
         "Instagram Bio / Doğrudan",
         10
-      ],
-      [
-        "Telegram Kanalı",
-        6
       ]
     ],
     "device_breakdown": [
       [
-        "Instagram Uygulama İçi",
-        309
+        "Mobil (Android)",
+        332
       ],
       [
-        "Mobil (Android)",
-        308
+        "Instagram Uygulama İçi",
+        268
       ],
       [
         "Masaüstü",
-        195
+        240
       ],
       [
         "Mobil (iOS)",
@@ -78,67 +82,67 @@
       ],
       [
         "Diğer",
-        38
+        10
       ]
     ],
     "top_jobs": [
       [
         "2026–2027 Memur Alımları ve Kamu İlanları — Kamu Personel Rehberi",
-        220
+        204
       ],
       [
         "2027 Memur Maaş ve Zam Hesaplama Robotu | Kamu Personel Rehberi",
-        163
+        182
       ],
       [
         "MALATYA TURGUT ÖZAL ÜNİVERSİTESİ REKTÖRLÜĞÜ - 2026/2 Sözleşmeli Personel Alım İlanı",
-        88
+        67
       ],
       [
         "Kompakt Bildirim Kapatıldı",
-        58
-      ],
-      [
-        "Kamu Personel Rehberi — Bio Link Hub",
-        32
+        57
       ],
       [
         "Türk Patent ve Marka Kurumundan",
-        27
-      ],
-      [
-        "TİCARET BAKANLIĞI - PERSONEL ALIM İLANI",
         26
       ],
       [
-        "SAĞLIK BAKANLIĞI - MERKEZ VE TAŞRA TEŞKİLATI HİZMET BİRİMLERİNDE İSTİHDAM EDİLMEK ÜZERE 29.061 SÖZLEŞMELİ PERSONEL ALIM İLANI",
-        20
+        "Kamu Personel Rehberi — Bio Link Hub",
+        26
+      ],
+      [
+        "GÜNEY EGE KALKINMA AJANSI (GEKA) - GÜNEY EGE KALKINMA AJANSI (GEKA) - PERSONEL ALIM İLANI (3 UZMAN PERSONEL)",
+        19
+      ],
+      [
+        "TÜRKİYE CUMHURİYETİ DEVLET DEMİRYOLLARI TAŞIMACILIK ANONİM ŞİRKETİ GENEL MÜDÜRLÜĞÜ - 171 TREN MAKİNİST İŞÇİSİ ALIMI",
+        18
       ]
     ],
     "top_categories": [
       [
         "Ana Sayfa",
-        221
-      ],
-      [
-        "Sözleşmeli Personel",
-        173
+        205
       ],
       [
         "Maaş Hesaplama Aracı",
-        163
+        182
+      ],
+      [
+        "Sözleşmeli Personel",
+        152
       ],
       [
         "İl & Kategori Dizini",
-        70
+        75
       ],
       [
         "Bildirim Merkezi",
-        58
+        59
       ],
       [
-        "İlan Detay",
-        56
+        "Kamu Haberleri",
+        57
       ]
     ],
     "top_searches": [
@@ -151,8 +155,8 @@
         2
       ],
       [
-        "Malatya",
-        2
+        "balıkesir",
+        1
       ],
       [
         "Çocuk gelişimci",
@@ -176,14 +180,14 @@
       ]
     ],
     "jobs_meta": {
-      "total_jobs": 274,
-      "total_archive_jobs": 326,
-      "total_quota": 30680,
-      "generated_at": "2026-12-31T14:39:40.284547+00:00"
+      "total_jobs": 267,
+      "total_archive_jobs": 327,
+      "total_quota": 30600,
+      "generated_at": "2026-12-31T22:00:44.228133+00:00"
     },
     "news_meta": {
       "total_approved_news": 40,
-      "generated_at": "2026-12-31T14:46:21.166481+00:00"
+      "generated_at": "2026-12-31T22:03:22.006260+00:00"
     }
   }
 }

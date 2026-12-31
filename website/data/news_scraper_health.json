@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T14:33:03.207691Z",
+  "generated_at": "2026-12-31T21:52:50.355333Z",
   "total_sources": 22,
   "sources": [
     {
@@ -34,7 +34,7 @@
       "source_name": "YÖK Duyuruları",
       "status": "ok",
       "found": 7,
-      "saved": 1,
+      "saved": 0,
       "error": ""
     },
     {
@@ -46,9 +46,9 @@
     },
     {
       "source_name": "Resmî Gazete Fihrist",
-      "status": "ok",
-      "found": 20,
-      "saved": 17,
+      "status": "empty",
+      "found": 0,
+      "saved": 0,
       "error": ""
     },
     {
@@ -97,14 +97,14 @@
       "source_name": "Aile ve Sosyal Hizmetler Bakanlığı",
       "status": "ok",
       "found": 6,
-      "saved": 1,
+      "saved": 0,
       "error": ""
     },
     {
       "source_name": "Anadolu Ajansı",
       "status": "ok",
       "found": 145,
-      "saved": 2,
+      "saved": 0,
       "error": ""
     },
     {
@@ -125,14 +125,14 @@
       "source_name": "TRT Haber Eğitim",
       "status": "ok",
       "found": 60,
-      "saved": 1,
+      "saved": 0,
       "error": ""
     },
     {
       "source_name": "TRT Haber Gündem",
       "status": "ok",
       "found": 60,
-      "saved": 3,
+      "saved": 0,
       "error": ""
     },
     {
@@ -153,7 +153,7 @@
       "source_name": "SGK Duyuruları",
       "status": "ok",
       "found": 8,
-      "saved": 2,
+      "saved": 0,
       "error": ""
     }
   ]

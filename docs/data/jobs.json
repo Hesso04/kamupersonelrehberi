@@ -3,12 +3,12 @@
     "portal_name": "Kamu Personel Rehberi",
     "tagline": "Türkiye Cumhuriyeti Resmi Kamu Personel Alım İlanları Portalı",
     "domain": "kamupersonelrehberiniz.me",
-    "generated_at": "2026-12-31T14:39:40.284547+00:00",
-    "total_active_jobs": 274,
-    "total_listed_jobs": 326,
-    "total_quotas": 30680,
-    "total_listed_quotas": 40343,
-    "active_visitors": 6581,
+    "generated_at": "2026-12-31T22:00:44.228133+00:00",
+    "total_active_jobs": 267,
+    "total_listed_jobs": 327,
+    "total_quotas": 30600,
+    "total_listed_quotas": 40344,
+    "active_visitors": 5018,
     "telegram_channel": "https://t.me/kamupersonelrehberi",
     "instagram_account": "https://instagram.com/kamupersonelrehberi",
     "categories": [
@@ -18,7 +18,7 @@
       },
       {
         "name": "Kamu Personeli / Diğer",
-        "count": 62
+        "count": 63
       },
       {
         "name": "Sözleşmeli Personel",
@@ -283,11 +283,114 @@
       },
       {
         "name": "Süregelen İlanlar",
-        "count": 88,
+        "count": 89,
         "sort_key": 20260101
       }
     ],
     "featured_jobs": [
+      {
+        "id": 2540,
+        "institution": "Çevre, Şehircilik ve İklim Değişikliği Bakanlığı Yapı İşleri Genel Müdürlüğü",
+        "title": "Çevre, Şehircilik ve İklim Değişikliği Bakanlığı Yapı İşleri Genel Müdürlüğünden",
+        "position": "Resmi Personel Alımı",
+        "total_positions": 1,
+        "is_exact_quota": false,
+        "quota_display": "Resmi Kılavuzda",
+        "category": "Kamu Personeli / Diğer",
+        "category_slug": "diger",
+        "category_icon": "📋",
+        "date_interval": "Resmi Kılavuzda",
+        "pub_date_group": "Süregelen İlanlar",
+        "sort_key": 20260101,
+        "created_at": "2026-12-31T21:56:22.321165",
+        "created_date_str": "31 Aralık 2026",
+        "application_start_date": "",
+        "start_date_str": "",
+        "is_upcoming": false,
+        "application_end_date": "",
+        "sort_timestamp": "2026-12-31T21:56:22.321165",
+        "end_date_str": "Resmi Kılavuzda",
+        "is_cancellation": false,
+        "status": "BAŞVURUYA AÇIK",
+        "date_verified": false,
+        "date_source": "none",
+        "date_confidence": "low",
+        "application_date_quote": "",
+        "application_method": "",
+        "exam_date": "",
+        "exam_date_str": "",
+        "education_level": "Resmi Kılavuzda",
+        "kpss_requirement": "Resmi Kılavuzda",
+        "city": "Türkiye Geneli / İlanda Belirtilen İller",
+        "source_name": "Resmi Gazete",
+        "has_pdf": true,
+        "pdf_url": "documents/sbb_2540.pdf",
+        "pdf_verified": false,
+        "pdf_summary": "",
+        "positions_count": 0,
+        "source_url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261227-4-2.pdf",
+        "is_featured": true,
+        "req_v2": {
+          "track": "KPSS_B_MERKEZI",
+          "institution_sector": "devlet",
+          "confidence": "high",
+          "is_non_recruitment": false,
+          "is_tus_dus": false,
+          "is_pilot": false,
+          "requires_military_completed": false,
+          "employment_regime": "4A_MEMUR",
+          "application_channel": "kurum_web",
+          "special_conditions": [],
+          "market_role_key": "KPSS_B_MERKEZI_BRANS",
+          "education_allowed": [
+            "lisans"
+          ],
+          "score_by_edu": {
+            "lisans": {
+              "score_type": "P3",
+              "min_baraj": null
+            }
+          },
+          "dept_by_edu": {
+            "lisans": [
+              "4639",
+              "4661"
+            ]
+          },
+          "certs_required": [],
+          "yds": {
+            "required": false,
+            "min_level": null,
+            "min_score": null
+          },
+          "age_rule": {
+            "max_age": null,
+            "min_age": null,
+            "basis": "jan1"
+          },
+          "gender": null,
+          "is_4b": false,
+          "has_interview": false,
+          "cities": [],
+          "is_nationwide": true,
+          "pdf_verified": false,
+          "pdf_summary": "",
+          "positions": []
+        },
+        "inferred_education": [
+          "lisans"
+        ],
+        "inferred_score_type": "P3",
+        "inferred_min_kpss": null,
+        "inferred_dept_codes": [
+          "4639",
+          "4661"
+        ],
+        "inferred_cert_codes": [],
+        "inferred_max_age": null,
+        "inferred_is_kpss_free": false,
+        "inferred_is_4b": false
+      },
       {
         "id": 2533,
         "institution": "TÜRKİYE CUMHURİYETİ DEVLET DEMİRYOLLARI TAŞIMACILIK ANONİM ŞİRKETİ GENEL MÜDÜRLÜĞÜ",
@@ -832,113 +935,113 @@
         "inferred_max_age": null,
         "inferred_is_kpss_free": false,
         "inferred_is_4b": true
-      },
-      {
-        "id": 2402,
-        "institution": "HAZİNE VE MALİYE BAKANLIĞI",
-        "title": "HAZİNE VE MALİYE BAKANLIĞI - HAZİNE VE MALİYE BAKANLIĞI-HAZİNE VE MALİYE UZMAN YARDIMCILIĞI GİRİŞ SINAVI DUYURUSU",
-        "position": "HAZİNE VE MALİYE BAKANLIĞI-HAZİNE VE MALİYE UZMAN YARDIMCILIĞI GİRİŞ SINAVI DUYURUSU",
-        "total_positions": 1,
-        "is_exact_quota": false,
-        "quota_display": "Resmi Kılavuzda",
-        "category": "Memur & Genel İdari Kadrolar",
-        "category_slug": "memur",
-        "category_icon": "👔",
-        "date_interval": "Resmi Kılavuzda",
-        "pub_date_group": "Süregelen İlanlar",
-        "sort_key": 20260101,
-        "created_at": "2026-12-29T15:11:06.244492",
-        "created_date_str": "29 Aralık 2026",
-        "application_start_date": "",
-        "start_date_str": "",
-        "is_upcoming": false,
-        "application_end_date": "",
-        "sort_timestamp": "2026-12-29T15:11:06.244492",
-        "end_date_str": "Resmi Kılavuzda",
-        "is_cancellation": false,
-        "status": "BAŞVURUYA AÇIK",
-        "date_verified": false,
-        "date_source": "none",
-        "date_confidence": "low",
-        "application_date_quote": "",
-        "application_method": "Kariyer Kapısı (e-Devlet)",
-        "exam_date": "",
-        "exam_date_str": "",
-        "education_level": "Resmi Kılavuzda",
-        "kpss_requirement": "Resmi Kılavuzda",
-        "city": "Türkiye Geneli / İlanda Belirtilen İller",
-        "source_name": "Kariyer Kapısı (CBİKO)",
-        "has_pdf": false,
-        "pdf_url": null,
-        "pdf_verified": false,
-        "pdf_summary": "",
-        "positions_count": 0,
-        "source_url": "https://kariyerkapisi.gov.tr/IlanDetay?i=bb42eb01-c598-4aa6-97dc-8bcf885b65eb",
-        "is_featured": true,
-        "req_v2": {
-          "track": "KPSS_A_KARIYER",
-          "institution_sector": "devlet",
-          "confidence": "high",
-          "is_non_recruitment": false,
-          "is_tus_dus": false,
-          "is_pilot": false,
-          "requires_military_completed": false,
-          "employment_regime": "KPSS_A",
-          "application_channel": "kariyer_kapisi",
-          "special_conditions": [
-            "mulakat"
-          ],
-          "market_role_key": "KPSS_A_KARIYER",
-          "education_allowed": [
-            "lisans"
-          ],
-          "score_by_edu": {
-            "lisans": {
-              "score_type": "KPSS_A",
-              "min_baraj": 70.0
-            }
-          },
-          "dept_by_edu": {
-            "lisans": [
-              "4453"
-            ]
-          },
-          "certs_required": [],
-          "yds": {
-            "required": false,
-            "min_level": null,
-            "min_score": null
-          },
-          "age_rule": {
-            "max_age": 35,
-            "min_age": null,
-            "basis": "jan1"
-          },
-          "gender": null,
-          "is_4b": false,
-          "has_interview": true,
-          "cities": [],
-          "is_nationwide": true,
-          "pdf_verified": false,
-          "pdf_summary": "",
-          "positions": []
-        },
-        "inferred_education": [
-          "lisans"
-        ],
-        "inferred_score_type": "KPSS_A",
-        "inferred_min_kpss": 70.0,
-        "inferred_dept_codes": [
-          "4453"
-        ],
-        "inferred_cert_codes": [],
-        "inferred_max_age": 35,
-        "inferred_is_kpss_free": false,
-        "inferred_is_4b": false
       }
     ]
   },
   "jobs": [
+    {
+      "id": 2540,
+      "institution": "Çevre, Şehircilik ve İklim Değişikliği Bakanlığı Yapı İşleri Genel Müdürlüğü",
+      "title": "Çevre, Şehircilik ve İklim Değişikliği Bakanlığı Yapı İşleri Genel Müdürlüğünden",
+      "position": "Resmi Personel Alımı",
+      "total_positions": 1,
+      "is_exact_quota": false,
+      "quota_display": "Resmi Kılavuzda",
+      "category": "Kamu Personeli / Diğer",
+      "category_slug": "diger",
+      "category_icon": "📋",
+      "date_interval": "Resmi Kılavuzda",
+      "pub_date_group": "Süregelen İlanlar",
+      "sort_key": 20260101,
+      "created_at": "2026-12-31T21:56:22.321165",
+      "created_date_str": "31 Aralık 2026",
+      "application_start_date": "",
+      "start_date_str": "",
+      "is_upcoming": false,
+      "application_end_date": "",
+      "sort_timestamp": "2026-12-31T21:56:22.321165",
+      "end_date_str": "Resmi Kılavuzda",
+      "is_cancellation": false,
+      "status": "BAŞVURUYA AÇIK",
+      "date_verified": false,
+      "date_source": "none",
+      "date_confidence": "low",
+      "application_date_quote": "",
+      "application_method": "",
+      "exam_date": "",
+      "exam_date_str": "",
+      "education_level": "Resmi Kılavuzda",
+      "kpss_requirement": "Resmi Kılavuzda",
+      "city": "Türkiye Geneli / İlanda Belirtilen İller",
+      "source_name": "Resmi Gazete",
+      "has_pdf": true,
+      "pdf_url": "documents/sbb_2540.pdf",
+      "pdf_verified": false,
+      "pdf_summary": "",
+      "positions_count": 0,
+      "source_url": "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/12/20261227-4-2.pdf",
+      "is_featured": true,
+      "req_v2": {
+        "track": "KPSS_B_MERKEZI",
+        "institution_sector": "devlet",
+        "confidence": "high",
+        "is_non_recruitment": false,
+        "is_tus_dus": false,
+        "is_pilot": false,
+        "requires_military_completed": false,
+        "employment_regime": "4A_MEMUR",
+        "application_channel": "kurum_web",
+        "special_conditions": [],
+        "market_role_key": "KPSS_B_MERKEZI_BRANS",
+        "education_allowed": [
+          "lisans"
+        ],
+        "score_by_edu": {
+          "lisans": {
+            "score_type": "P3",
+            "min_baraj": null
+          }
+        },
+        "dept_by_edu": {
+          "lisans": [
+            "4639",
+            "4661"
+          ]
+        },
+        "certs_required": [],
+        "yds": {
+          "required": false,
+          "min_level": null,
+          "min_score": null
+        },
+        "age_rule": {
+          "max_age": null,
+          "min_age": null,
+          "basis": "jan1"
+        },
+        "gender": null,
+        "is_4b": false,
+        "has_interview": false,
+        "cities": [],
+        "is_nationwide": true,
+        "pdf_verified": false,
+        "pdf_summary": "",
+        "positions": []
+      },
+      "inferred_education": [
+        "lisans"
+      ],
+      "inferred_score_type": "P3",
+      "inferred_min_kpss": null,
+      "inferred_dept_codes": [
+        "4639",
+        "4661"
+      ],
+      "inferred_cert_codes": [],
+      "inferred_max_age": null,
+      "inferred_is_kpss_free": false,
+      "inferred_is_4b": false
+    },
     {
       "id": 2539,
       "institution": "GÜNEY EGE KALKINMA AJANSI",
@@ -12208,7 +12311,8 @@
       "inferred_cert_codes": [],
       "inferred_max_age": null,
       "inferred_is_kpss_free": true,
-      "inferred_is_4b": false
+      "inferred_is_4b": false,
+      "detail_url": "/ilan/trakya-universitesi-rektorlugu-trakya-universitesi-rektorlugunden-ogretim/"
     },
     {
       "id": 2393,
@@ -17526,7 +17630,8 @@
       "inferred_cert_codes": [],
       "inferred_max_age": null,
       "inferred_is_kpss_free": true,
-      "inferred_is_4b": false
+      "inferred_is_4b": false,
+      "detail_url": "/ilan/duzce-universitesi-rektorlugu-duzce-universitesi-ogretim-elemani-alim-ilani/"
     },
     {
       "id": 2317,
@@ -21019,7 +21124,8 @@
       "inferred_cert_codes": [],
       "inferred_max_age": null,
       "inferred_is_kpss_free": true,
-      "inferred_is_4b": false
+      "inferred_is_4b": false,
+      "detail_url": "/ilan/siirt-universitesi-rektorlugu-siirt-universitesi-rektorlugu-ogretim-elemani/"
     },
     {
       "id": 2267,
@@ -22465,7 +22571,7 @@
       "sort_timestamp": "2026-12-21T10:54:25.060923",
       "end_date_str": "31 Aralık 2026",
       "is_cancellation": false,
-      "status": "BAŞVURUYA AÇIK",
+      "status": "SÜRESİ DOLDU",
       "date_verified": true,
       "date_source": "llm_grounded",
       "date_confidence": "medium",
@@ -22630,8 +22736,7 @@
       ],
       "inferred_max_age": 30,
       "inferred_is_kpss_free": false,
-      "inferred_is_4b": false,
-      "detail_url": "/ilan/salihli-ticaret-ve-sanayi-odasi-salihli-ticaret-ve-sanayi-odasindan-personel/"
+      "inferred_is_4b": false
     },
     {
       "id": 2249,
@@ -23242,7 +23347,8 @@
       "inferred_cert_codes": [],
       "inferred_max_age": 35,
       "inferred_is_kpss_free": true,
-      "inferred_is_4b": false
+      "inferred_is_4b": false,
+      "detail_url": "/ilan/izmir-demokrasi-universitesi-rektorlugu-izmir-demokrasi-universitesi/"
     },
     {
       "id": 2242,
@@ -31157,7 +31263,7 @@
       "sort_timestamp": "2026-12-19T19:49:26.121624",
       "end_date_str": "31 Aralık 2026",
       "is_cancellation": false,
-      "status": "BAŞVURUYA AÇIK",
+      "status": "SÜRESİ DOLDU",
       "date_verified": true,
       "date_source": "sbb_portal_listing",
       "date_confidence": "low",
@@ -31781,7 +31887,7 @@
       "sort_timestamp": "2026-12-19T19:49:19.469382",
       "end_date_str": "31 Aralık 2026",
       "is_cancellation": false,
-      "status": "BAŞVURUYA AÇIK",
+      "status": "SÜRESİ DOLDU",
       "date_verified": true,
       "date_source": "pdf_explicit_range",
       "date_confidence": "high",
@@ -31973,8 +32079,7 @@
       "inferred_cert_codes": [],
       "inferred_max_age": 35,
       "inferred_is_kpss_free": false,
-      "inferred_is_4b": false,
-      "detail_url": "/ilan/saglik-bakanligi-mufettis-yardimcisi-2167/"
+      "inferred_is_4b": false
     },
     {
       "id": 2166,
@@ -33210,7 +33315,7 @@
       "sort_timestamp": "2026-12-19T19:49:14.490770",
       "end_date_str": "31 Aralık 2026",
       "is_cancellation": false,
-      "status": "BAŞVURUYA AÇIK",
+      "status": "SÜRESİ DOLDU",
       "date_verified": true,
       "date_source": "sbb_portal_listing",
       "date_confidence": "low",
@@ -33616,8 +33721,7 @@
       "inferred_cert_codes": [],
       "inferred_max_age": 35,
       "inferred_is_kpss_free": false,
-      "inferred_is_4b": false,
-      "detail_url": "/ilan/tarim-ve-orman-bakanligi-tarim-ve-orman-uzman-yardimcisi-2160/"
+      "inferred_is_4b": false
     },
     {
       "id": 2157,
@@ -33823,7 +33927,7 @@
       "sort_timestamp": "2026-12-19T19:49:09.171533",
       "end_date_str": "31 Aralık 2026",
       "is_cancellation": false,
-      "status": "BAŞVURUYA AÇIK",
+      "status": "SÜRESİ DOLDU",
       "date_verified": true,
       "date_source": "sbb_portal_listing",
       "date_confidence": "low",
@@ -33988,8 +34092,7 @@
       "inferred_cert_codes": [],
       "inferred_max_age": null,
       "inferred_is_kpss_free": false,
-      "inferred_is_4b": false,
-      "detail_url": "/ilan/nukleer-duzenleme-kurumu-veri-hazirlama-ve-kontrol-isletmeni-2155/"
+      "inferred_is_4b": false
     },
     {
       "id": 2154,
@@ -40303,7 +40406,7 @@
       "sort_timestamp": "2026-12-17T13:06:09.454075",
       "end_date_str": "31 Aralık 2026",
       "is_cancellation": false,
-      "status": "BAŞVURUYA AÇIK",
+      "status": "SÜRESİ DOLDU",
       "date_verified": true,
       "date_source": "pdf_explicit_range",
       "date_confidence": "high",
@@ -40402,7 +40505,7 @@
       "sort_timestamp": "2026-12-17T13:06:08.288317",
       "end_date_str": "31 Aralık 2026",
       "is_cancellation": false,
-      "status": "BAŞVURUYA AÇIK",
+      "status": "SÜRESİ DOLDU",
       "date_verified": true,
       "date_source": "pdf_explicit_range",
       "date_confidence": "high",
@@ -40501,7 +40604,7 @@
       "sort_timestamp": "2026-12-17T13:06:05.369560",
       "end_date_str": "31 Aralık 2026",
       "is_cancellation": false,
-      "status": "BAŞVURUYA AÇIK",
+      "status": "SÜRESİ DOLDU",
       "date_verified": true,
       "date_source": "pdf_explicit_range",
       "date_confidence": "high",
