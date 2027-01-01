@@ -221,7 +221,7 @@ MIGRATION_STATEMENTS: List[str] = [
         ] LOOP
             v_seq := pg_get_serial_sequence(v_tbl, 'id');
             IF v_seq IS NOT NULL THEN
-                EXECUTE format('REVOKE ALL ON SEQUENCE %s FROM anon, authenticated, PUBLIC;', v_seq);
+                EXECUTE 'REVOKE ALL ON SEQUENCE ' || v_seq || ' FROM anon, authenticated, PUBLIC;';
             END IF;
         END LOOP;
     END $$;
@@ -611,11 +611,11 @@ MIGRATION_STATEMENTS: List[str] = [
         END IF;
 
         IF COALESCE(v_blocked, false) THEN
-            RAISE EXCEPTION 'ACCOUNT_BLOCKED: %', COALESCE(NULLIF(v_block_reason, ''), 'Hesabınız askıya alınmıştır.');
+            RAISE EXCEPTION USING MESSAGE = 'ACCOUNT_BLOCKED: ' || COALESCE(NULLIF(v_block_reason, ''), 'Hesabınız askıya alınmıştır.');
         END IF;
 
         IF COALESCE(v_muted, false) AND (v_muted_until IS NULL OR v_muted_until > v_now) THEN
-            RAISE EXCEPTION 'MESSAGING_MUTED: %', COALESCE(NULLIF(v_mute_reason, ''), 'Mesajlaşma geçici olarak kısıtlandı.');
+            RAISE EXCEPTION USING MESSAGE = 'MESSAGING_MUTED: ' || COALESCE(NULLIF(v_mute_reason, ''), 'Mesajlaşma geçici olarak kısıtlandı.');
         END IF;
 
         IF v_cat NOT IN ('destek', 'istek', 'sikayet', 'ilan_hatasi', 'kvkk') THEN
@@ -762,11 +762,11 @@ MIGRATION_STATEMENTS: List[str] = [
         END IF;
 
         IF COALESCE(v_blocked, false) THEN
-            RAISE EXCEPTION 'ACCOUNT_BLOCKED: %', COALESCE(NULLIF(v_block_reason, ''), 'Hesabınız askıya alınmıştır.');
+            RAISE EXCEPTION USING MESSAGE = 'ACCOUNT_BLOCKED: ' || COALESCE(NULLIF(v_block_reason, ''), 'Hesabınız askıya alınmıştır.');
         END IF;
 
         IF COALESCE(v_muted, false) AND (v_muted_until IS NULL OR v_muted_until > v_now) THEN
-            RAISE EXCEPTION 'MESSAGING_MUTED: %', COALESCE(NULLIF(v_mute_reason, ''), 'Mesajlaşma geçici olarak kısıtlandı.');
+            RAISE EXCEPTION USING MESSAGE = 'MESSAGING_MUTED: ' || COALESCE(NULLIF(v_mute_reason, ''), 'Mesajlaşma geçici olarak kısıtlandı.');
         END IF;
 
         SELECT firebase_uid, initiated_by, status
@@ -1746,6 +1746,15 @@ def export_sql(target_path: Path = SQL_EXPORT_PATH) -> Path:
     return target_path
 
 
+def _exec_raw_ddl(conn, stmt: str) -> None:
+    """Ham DDL cümlelerini DBAPI pyformat dönüşümü olmadan çalıştırır."""
+    cur = conn.connection.cursor()
+    try:
+        cur.execute(stmt)
+    finally:
+        cur.close()
+
+
 def run_migration() -> None:
     from sqlalchemy import text
     from core.database import engine
@@ -1753,7 +1762,7 @@ def run_migration() -> None:
     print("🔄 Kariyer Robotu SaaS v2.2 moderasyon, destek & mesaj kutusu migrasyonu başlatılıyor...")
     with engine.begin() as conn:
         for stmt in MIGRATION_STATEMENTS:
-            conn.exec_driver_sql(stmt)
+            _exec_raw_ddl(conn, stmt)
 
         conn.execute(text("NOTIFY pgrst, 'reload schema';"))
 

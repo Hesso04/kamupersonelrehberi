@@ -41,6 +41,40 @@ class TestSupabaseV22MigrationSecurity(unittest.TestCase):
             "PostgreSQL does not support ADD CONSTRAINT IF NOT EXISTS",
         )
 
+    def test_no_pyformat_percent_placeholders_and_raw_cursor_ddl(self) -> None:
+        for idx, stmt in enumerate(upgrade_career_saas_v2_2.MIGRATION_STATEMENTS):
+            self.assertNotIn(
+                "%",
+                stmt,
+                f"MIGRATION_STATEMENTS[{idx}] contains '%' which psycopg3 pyformat may rewrite to $1",
+            )
+        self.assertNotIn(
+            "%",
+            self.sql_text,
+            "SQL bundle contains '%' which psycopg3 pyformat may rewrite to $1",
+        )
+
+        calls = []
+        closed = {"count": 0}
+
+        class _FakeCursor:
+            def execute(self, *args, **kwargs):
+                calls.append((args, kwargs))
+
+            def close(self):
+                closed["count"] += 1
+
+        class _FakeDBAPIConn:
+            def cursor(self):
+                return _FakeCursor()
+
+        class _FakeConn:
+            connection = _FakeDBAPIConn()
+
+        upgrade_career_saas_v2_2._exec_raw_ddl(_FakeConn(), "SELECT 1;")
+        self.assertEqual(calls, [(("SELECT 1;",), {})])
+        self.assertEqual(closed["count"], 1)
+
     def test_rls_force_rls_and_revoke_all_on_new_tables(self) -> None:
         for tbl in (
             "public.member_support_threads",
