@@ -62,7 +62,7 @@
     }, extra || {});
   }
 
-  var RPC_TIMEOUT_MS = 8000;
+  var RPC_TIMEOUT_MS = 15000;
   var RECENT_LOGIN_MAX_AGE_MS = 5 * 60 * 1000;
 
   function isTokenExpiredError(status, msg) {
@@ -96,7 +96,7 @@
       r = await fetch(SUPA_URL + "/rest/v1/rpc/" + rpcName, fetchOpts);
     } catch (fetchErr) {
       if (fetchErr && fetchErr.name === "AbortError") {
-        var timeoutErr = new Error("Sunucu yanıt vermedi (8 saniye zaman aşımı). Lütfen tekrar deneyin.");
+        var timeoutErr = new Error("Sunucu yanıt vermedi (15 saniye zaman aşımı). Lütfen tekrar deneyin.");
         timeoutErr.code = "RPC_TIMEOUT";
         timeoutErr.status = 408;
         throw timeoutErr;
@@ -726,7 +726,7 @@
       err.code = "ADMIN_AUTH_REQUIRED";
       throw err;
     }
-    var idToken = await getIdToken(true, user);
+    var idToken = await getIdToken(false, user);
     return await callRpc(rpcName, Object.assign({
       p_id_token: idToken,
       p_admin_uid: user.uid
@@ -769,6 +769,8 @@
       "INVALID_BODY": "Mesaj metni 5 ile 2000 karakter arasında olmalıdır.",
       "SCHEMA_NOT_READY": "Mesaj kutusu altyapısı henüz güncelleniyor (v2.2 migrasyonu bekleniyor).",
       "AUTH_REQUIRED": "Bu işlem için üye girişi yapmanız gerekmektedir.",
+      "FORBIDDEN_ADMIN": "Bu hesap Patron yönetici listesinde yetkili değil. Lütfen yönetici Google hesabınızla bağlanın.",
+      "ADMIN_AUTH_REQUIRED": "Önce yetkili yönetici Google hesabınızla bağlanın.",
       "UNAUTHORIZED_TOKEN": "Oturum doğrulaması geçersiz veya süresi dolmuş. Lütfen yeniden giriş yapın.",
       "RPC_TIMEOUT": "Sunucu yanıt vermedi (zaman aşımı). Lütfen bağlantınızı kontrol edip tekrar deneyin."
     };

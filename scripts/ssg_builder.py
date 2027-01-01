@@ -505,7 +505,7 @@ def render_page_shell(
     }})();
   </script>
   {extra_script}
-  <script defer src="/assets/js/member_auth.js?v=1.2.0"></script>
+  <script defer src="/assets/js/member_auth.js?v=1.2.1"></script>
   <script defer src="/assets/js/notify_center.js?v=1.0.0"></script>
 </body>
 </html>

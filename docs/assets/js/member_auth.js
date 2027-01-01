@@ -17,7 +17,7 @@
   var FIREBASE_SCRIPTS = [
     "https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js",
     "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js",
-    "/assets/js/firebase_client.js?v=6.4.0"
+    "/assets/js/firebase_client.js?v=6.4.1"
   ];
 
   // Resmî ÖSYM sınav tarihleri (osym.gov.tr — Ön Lisans ve Ortaöğretim 2 yılda bir yalnızca çift yıllarda yapılır)
@@ -79,7 +79,9 @@
     inboxError: "",
     inboxSchemaMissing: false,
     accountTab: "profile",
-    activeThreadId: null
+    activeThreadId: null,
+    authResolved: false,
+    authReadyWaiters: []
   };
 
   /* ------------------------------------------------------------------
@@ -510,6 +512,45 @@
     return state.sdkPromise;
   }
 
+  function resolveAuthReadyWaiters(user) {
+    state.authResolved = true;
+    var waiters = state.authReadyWaiters || [];
+    state.authReadyWaiters = [];
+    for (var i = 0; i < waiters.length; i++) {
+      try { waiters[i](user || null); } catch (_) {}
+    }
+  }
+
+  async function waitForAuthReady(timeoutMs) {
+    var ms = Math.max(500, Number(timeoutMs) || 6000);
+    try {
+      await ensureFirebaseLoaded();
+    } catch (_) {
+      return state.user || null;
+    }
+    var current = state.user || (root.KPRFirebase && typeof root.KPRFirebase.getCurrentUser === "function" ? root.KPRFirebase.getCurrentUser() : null);
+    if (current) {
+      state.user = current;
+      return current;
+    }
+    if (state.authResolved) {
+      return null;
+    }
+    return await new Promise(function (resolve) {
+      var settled = false;
+      var finish = function (u) {
+        if (settled) return;
+        settled = true;
+        if (timerId !== null) clearTimeout(timerId);
+        var resolvedUser = u || state.user || (root.KPRFirebase && typeof root.KPRFirebase.getCurrentUser === "function" ? root.KPRFirebase.getCurrentUser() : null) || null;
+        if (resolvedUser && !state.user) state.user = resolvedUser;
+        resolve(resolvedUser);
+      };
+      var timerId = setTimeout(function () { finish(null); }, ms);
+      state.authReadyWaiters.push(finish);
+    });
+  }
+
   function bindAuthListenerOnce() {
     if (state.authBound || !root.KPRFirebase) return;
     state.authBound = true;
@@ -520,6 +561,7 @@
     }
     root.KPRFirebase.onAuthStateChanged(async function (user) {
       state.user = user || null;
+      resolveAuthReadyWaiters(user);
       if (!user) {
         state.memberRecord = null;
         state.unreadInboxCount = 0;
@@ -589,7 +631,20 @@
         } else if (state.activeModal === "auth") {
           closeModal();
         } else if (state.activeModal === "account") {
-          openAccountModal(state.accountTab || "profile");
+          if (state.accountTab === "profile") {
+            renderAccountModalView();
+          } else if (state.accountTab === "inbox") {
+            if (!state.inboxLoaded && !state.inboxLoading) {
+              fetchMemberInboxData(true);
+            }
+          } else if (state.accountTab === "support") {
+            var supSubjEl = document.getElementById("kpr-sup-subj");
+            var supBodyEl = document.getElementById("kpr-sup-body");
+            var hasDraft = Boolean((supSubjEl && supSubjEl.value.trim()) || (supBodyEl && supBodyEl.value.trim()));
+            if (state.inboxSchemaMissing || !hasDraft) {
+              renderAccountModalView();
+            }
+          }
         }
       } catch (e) {
         // Ağ hatasında kullanıcı oturumunu silme ve consent_gate açma
@@ -752,8 +807,14 @@
     if (!el) return;
     el.className = "kpr-auth-msg " + (type || "err");
     el.textContent = text || "";
-    if (!text) el.style.display = "none";
-    else el.style.display = "block";
+    if (!text) {
+      el.style.display = "none";
+    } else {
+      el.style.display = "block";
+      if ((type || "err") === "err") {
+        try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (_) {}
+      }
+    }
   }
 
   function legalCheckboxesHtml(prefix, includeOptionalRobot, includeOptionalMarketing) {
@@ -1608,17 +1669,25 @@
   }
 
   async function fetchMemberInboxData(forceRender) {
-    if (!state.user || !root.KPRFirebase || typeof root.KPRFirebase.listMemberInbox !== "function") {
-      try { await ensureFirebaseLoaded(); } catch (_) {}
-    }
-    if (!state.user || !root.KPRFirebase || typeof root.KPRFirebase.listMemberInbox !== "function") {
-      if (forceRender && state.activeModal === "account") openAccountModal(state.accountTab || "inbox");
-      return;
-    }
     state.inboxLoading = true;
     state.inboxError = "";
     if (forceRender && state.activeModal === "account" && state.accountTab === "inbox") {
       renderAccountModalView();
+    }
+    var u = await waitForAuthReady(6000);
+    if (u && !state.user) state.user = u;
+    if (!state.user || !root.KPRFirebase || typeof root.KPRFirebase.listMemberInbox !== "function") {
+      state.inboxLoading = false;
+      state.inboxLoaded = true;
+      state.inboxError = "Oturum doğrulanamadı veya süresi dolmuş. Lütfen tekrar giriş yapın.";
+      if (!state.user) {
+        saveAuthHint(null, null);
+        renderHeaderButton();
+      }
+      if (state.activeModal === "account") {
+        renderAccountModalView();
+      }
+      return;
     }
     try {
       var res = await root.KPRFirebase.listMemberInbox(state.user);
@@ -1720,7 +1789,10 @@
         '<div class="kpr-inbox-empty">' +
           '<strong>Mesaj kutusu altyapısı bakım/kurulum aşamasındadır.</strong>' +
           '<span>Yeni canlı destek ve yönetim bildirim servisi aktifleştirildiğinde tüm mesajlarınız burada görünecektir.</span>' +
-          '<a href="/iletisim/" class="kpr-btn-secondary kpr-btn-sm">İletişim Sayfası</a>' +
+          '<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">' +
+            '<button type="button" class="kpr-btn-primary kpr-btn-sm" id="kpr-inbox-retry">Yeniden Kontrol Et</button>' +
+            '<a href="/iletisim/" class="kpr-btn-secondary kpr-btn-sm">İletişim Sayfası</a>' +
+          '</div>' +
         '</div>'
       );
     }
@@ -1849,7 +1921,10 @@
         '<div class="kpr-inbox-empty">' +
           '<strong>Destek formu altyapısı güncelleniyor.</strong>' +
           '<span>Yeni mesaj sistemi aktifleştirilene kadar iletişim sayfamızdan bize ulaşabilirsiniz.</span>' +
-          '<a href="/iletisim/" class="kpr-btn-secondary kpr-btn-sm">İletişim Sayfası</a>' +
+          '<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">' +
+            '<button type="button" class="kpr-btn-primary kpr-btn-sm" id="kpr-inbox-retry">Yeniden Kontrol Et</button>' +
+            '<a href="/iletisim/" class="kpr-btn-secondary kpr-btn-sm">İletişim Sayfası</a>' +
+          '</div>' +
         '</div>'
       );
     }
@@ -2031,7 +2106,15 @@
         }
         var sendBtn = document.getElementById("kpr-reply-send");
         if (sendBtn) sendBtn.disabled = true;
+        setMsg("kpr-ac-msg", "", "info");
         try {
+          var replyUser = await waitForAuthReady(6000);
+          if (replyUser && !state.user) state.user = replyUser;
+          if (!state.user || !root.KPRFirebase) {
+            if (sendBtn) sendBtn.disabled = false;
+            setMsg("kpr-ac-msg", "Oturum doğrulanamadı. Lütfen çıkış yapıp tekrar giriş yapın.", "err");
+            return;
+          }
           await root.KPRFirebase.replySupportThread(state.activeThreadId, text, state.user);
           showToast("Yanıtınız yönetime iletildi ✓");
           await fetchMemberInboxData(false);
@@ -2075,7 +2158,15 @@
         }
         var btn = document.getElementById("kpr-sup-submit");
         if (btn) btn.disabled = true;
+        setMsg("kpr-ac-msg", "", "info");
         try {
+          var supUser = await waitForAuthReady(6000);
+          if (supUser && !state.user) state.user = supUser;
+          if (!state.user || !root.KPRFirebase) {
+            if (btn) btn.disabled = false;
+            setMsg("kpr-ac-msg", "Oturum doğrulanamadı. Lütfen çıkış yapıp tekrar giriş yapın.", "err");
+            return;
+          }
           var created = await root.KPRFirebase.createSupportThread({ category: cat, subject: subj, body: body }, state.user);
           state.accountTab = "inbox";
           state.activeThreadId = created && created.thread_id ? Number(created.thread_id) : null;

@@ -1,5 +1,5 @@
 // Kamu Personel Rehberi - Service Worker (Push & Cache API v6)
-const CACHE_NAME = 'kamu-rehber-v6';
+const CACHE_NAME = 'kamu-rehber-v7';
 
 const NETWORK_FIRST_PATHS = new Set([
   '/data/jobs.json',

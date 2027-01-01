@@ -16,7 +16,7 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
-  <script src="/assets/js/firebase_client.js?v=6.4.0"></script>
+  <script src="/assets/js/firebase_client.js?v=6.4.1"></script>
   <style>
     /* ========================================================================
        MONOKROM KURUMSAL YÖNETİCİ KONSOLU (Linear / Vercel / Stripe Estetiği)
@@ -1887,6 +1887,7 @@
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button class="btn-white btn-sm" id="patron-fb-connect-btn" onclick="patronConnectFirebaseAdmin()">Yönetici Google Hesabıyla Bağlan</button>
+          <button class="btn-white btn-sm" id="patron-fb-switch-btn" style="display:none;" onclick="patronReconnectFirebaseAdmin()">Yönetici Hesabını Değiştir</button>
           <button class="btn-outline btn-sm" id="patron-fb-disconnect-btn" style="display:none;" onclick="patronDisconnectFirebaseAdmin()">Bağlantıyı Kes</button>
         </div>
       </div>
@@ -3615,6 +3616,14 @@
           const sp = new URLSearchParams(window.location.search);
           if (sp.get('tab') === 'social' || sp.get('pick')) {
             setTimeout(() => switchTabById('tab-social'), 80);
+          } else if (sp.get('tab') === 'bio') {
+            setTimeout(() => switchTabById('tab-bio'), 80);
+          } else if (sp.get('tab') === 'robot') {
+            setTimeout(() => {
+              switchTabById('tab-robot');
+              const sub = sp.get('sub');
+              if (sub) setRobotSubTab(sub);
+            }, 80);
           }
         } catch (_) {}
       } else {
@@ -5012,6 +5021,10 @@
       activeThreadId: null,
       activeThreadDetail: null,
       auditLogs: [],
+      auditErr: '',
+      inboxErr: '',
+      inboxErrCode: '',
+      inboxErrRaw: '',
       v22SchemaMissing: false,
       subTab: 'members',
       broadcastSegment: 'active',
@@ -5020,7 +5033,9 @@
       osymData: null,
       healthErr: '',
       fbUser: null,
-      adminErr: ''
+      adminErr: '',
+      adminErrCode: '',
+      adminErrRaw: ''
     };
 
     let ROBOT_MOD_STATE = {
@@ -5163,17 +5178,29 @@
     function renderPatronFirebaseBar() {
       const st = document.getElementById('patron-fb-status');
       const conBtn = document.getElementById('patron-fb-connect-btn');
+      const swBtn = document.getElementById('patron-fb-switch-btn');
       const disBtn = document.getElementById('patron-fb-disconnect-btn');
       if (!st) return;
       if (ROBOT_ADMIN.fbUser) {
-        st.textContent = ROBOT_ADMIN.adminErr
-          ? `Bağlı (${ROBOT_ADMIN.fbUser.email}) — Yetki Hatası: ${ROBOT_ADMIN.adminErr}`
-          : `Yetkili Firebase Oturumu Aktif: ${ROBOT_ADMIN.fbUser.email} ✓`;
+        if (ROBOT_ADMIN.adminErr) {
+          st.style.color = 'var(--err)';
+          st.style.fontWeight = '600';
+          st.textContent = `Bağlı (${ROBOT_ADMIN.fbUser.email}) — Yetki/Bağlantı Hatası: ${ROBOT_ADMIN.adminErr}`;
+          if (swBtn) swBtn.style.display = 'inline-flex';
+        } else {
+          st.style.color = 'var(--ok)';
+          st.style.fontWeight = '500';
+          st.textContent = `Yetkili Firebase Oturumu Aktif: ${ROBOT_ADMIN.fbUser.email} ✓`;
+          if (swBtn) swBtn.style.display = 'none';
+        }
         if (conBtn) conBtn.style.display = 'none';
         if (disBtn) disBtn.style.display = 'inline-flex';
       } else {
+        st.style.color = '';
+        st.style.fontWeight = '';
         st.textContent = 'Üyeleri listelemek, destek mesajlarını yanıtlamak ve ayar değiştirmek için yetkili yönetici Google hesabınızı bağlayın.';
         if (conBtn) conBtn.style.display = 'inline-flex';
+        if (swBtn) swBtn.style.display = 'none';
         if (disBtn) disBtn.style.display = 'none';
       }
     }
@@ -5197,9 +5224,21 @@
       ROBOT_ADMIN.activeThreadId = null;
       ROBOT_ADMIN.activeThreadDetail = null;
       ROBOT_ADMIN.auditLogs = [];
+      ROBOT_ADMIN.auditErr = '';
+      ROBOT_ADMIN.inboxErr = '';
+      ROBOT_ADMIN.inboxErrCode = '';
+      ROBOT_ADMIN.inboxErrRaw = '';
+      ROBOT_ADMIN.adminErr = '';
+      ROBOT_ADMIN.adminErrCode = '';
+      ROBOT_ADMIN.adminErrRaw = '';
       ROBOT_ADMIN.v22SchemaMissing = false;
       renderPatronFirebaseBar();
       renderRobotAdminUI();
+    }
+
+    async function patronReconnectFirebaseAdmin() {
+      try { await window.KPRFirebase.signOut(); } catch (e) {}
+      await patronConnectFirebaseAdmin();
     }
 
     async function fetchRobotAdminData() {
@@ -5238,6 +5277,12 @@
         }
 
         ROBOT_ADMIN.adminErr = '';
+        ROBOT_ADMIN.adminErrCode = '';
+        ROBOT_ADMIN.adminErrRaw = '';
+        ROBOT_ADMIN.inboxErr = '';
+        ROBOT_ADMIN.inboxErrCode = '';
+        ROBOT_ADMIN.inboxErrRaw = '';
+        ROBOT_ADMIN.auditErr = '';
         ROBOT_ADMIN.v22SchemaMissing = false;
         if (window.KPRFirebase && window.KPRFirebase.getCurrentUser()) {
           ROBOT_ADMIN.fbUser = window.KPRFirebase.getCurrentUser();
@@ -5254,7 +5299,11 @@
           if (mRes.status === 'fulfilled') {
             ROBOT_ADMIN.members = Array.isArray(mRes.value) ? mRes.value : [];
           } else {
-            ROBOT_ADMIN.adminErr = (mRes.reason && mRes.reason.message) || 'Yetkisiz yönetici';
+            ROBOT_ADMIN.adminErrCode = (mRes.reason && mRes.reason.code) || '';
+            ROBOT_ADMIN.adminErrRaw = (mRes.reason && mRes.reason.message) || '';
+            ROBOT_ADMIN.adminErr = (window.KPRFirebase && window.KPRFirebase.translateFirebaseError)
+              ? window.KPRFirebase.translateFirebaseError(mRes.reason)
+              : (ROBOT_ADMIN.adminErrRaw || 'Yetkisiz yönetici');
             ROBOT_ADMIN.members = [];
           }
           if (fRes.status === 'fulfilled') {
@@ -5268,6 +5317,12 @@
           } else if (iRes.status === 'rejected') {
             if (iRes.reason && (iRes.reason.code === 'SCHEMA_NOT_READY' || iRes.reason.status === 404)) {
               ROBOT_ADMIN.v22SchemaMissing = true;
+            } else {
+              ROBOT_ADMIN.inboxErrCode = (iRes.reason && iRes.reason.code) || '';
+              ROBOT_ADMIN.inboxErrRaw = (iRes.reason && iRes.reason.message) || '';
+              ROBOT_ADMIN.inboxErr = (window.KPRFirebase && window.KPRFirebase.translateFirebaseError)
+                ? window.KPRFirebase.translateFirebaseError(iRes.reason)
+                : (ROBOT_ADMIN.inboxErrRaw || 'Gelen kutusu yüklenemedi.');
             }
             ROBOT_ADMIN.inboxThreads = [];
           }
@@ -5276,6 +5331,10 @@
           } else {
             if (lRes.reason && (lRes.reason.code === 'SCHEMA_NOT_READY' || lRes.reason.status === 404)) {
               ROBOT_ADMIN.v22SchemaMissing = true;
+            } else {
+              ROBOT_ADMIN.auditErr = (window.KPRFirebase && window.KPRFirebase.translateFirebaseError)
+                ? window.KPRFirebase.translateFirebaseError(lRes.reason)
+                : ((lRes.reason && lRes.reason.message) || 'Denetim kaydı yüklenemedi.');
             }
             ROBOT_ADMIN.auditLogs = [];
           }
@@ -5525,8 +5584,10 @@
       });
       const avgKpss = kpssVals.length ? (kpssVals.reduce((a, b) => a + b, 0) / kpssVals.length).toFixed(2) : '-';
 
-      document.getElementById('rb-kpi-total').textContent = members.length;
-      document.getElementById('rb-kpi-verified').textContent = `${verifiedCnt} doğrulandı • Son 7g: +${last7dCnt}`;
+      document.getElementById('rb-kpi-total').textContent = ROBOT_ADMIN.adminErr ? '!' : members.length;
+      document.getElementById('rb-kpi-verified').textContent = ROBOT_ADMIN.adminErr
+        ? 'Yetki/bağlantı hatası'
+        : `${verifiedCnt} doğrulandı • Son 7g: +${last7dCnt}`;
       document.getElementById('rb-kpi-avg-kpss').textContent = avgKpss;
       document.getElementById('rb-kpi-onboarded-sub').textContent = `${onboardedCnt} tamamlanmış profil`;
       document.getElementById('rb-kpi-paid').textContent = paidCnt;
@@ -5651,6 +5712,33 @@
       if (!tbody) return;
       if (!ROBOT_ADMIN.fbUser) {
         tbody.innerHTML = '<tr><td colspan="6" style="color:var(--text-3);">Üyeleri görüntülemek için yukarıdaki "Yönetici Google Hesabıyla Bağlan" butonuna tıklayın.</td></tr>';
+        return;
+      }
+      if (ROBOT_ADMIN.adminErr) {
+        const isForbidden = ROBOT_ADMIN.adminErrCode === 'FORBIDDEN_ADMIN' || /FORBIDDEN_ADMIN/i.test(ROBOT_ADMIN.adminErrRaw || ROBOT_ADMIN.adminErr);
+        const rawLine = ROBOT_ADMIN.adminErrRaw
+          ? `<div class="mono" style="font-size:10.5px;color:var(--text-3);">${esc(ROBOT_ADMIN.adminErrRaw)}</div>`
+          : '';
+        if (isForbidden) {
+          const curEmail = esc((ROBOT_ADMIN.fbUser && ROBOT_ADMIN.fbUser.email) || '');
+          tbody.innerHTML = `<tr><td colspan="6" style="color:var(--err);padding:16px;line-height:1.55;">
+            <div style="display:grid;gap:8px;">
+              <strong>Yönetici Yetkisi Doğrulanamadı</strong>
+              <div>Şu anda bağlı olan hesap (${curEmail || 'bilinmeyen hesap'}) Patron yönetici listesinde yetkili değil. Üyeleri yalnızca yetkili yöneticiler (<strong>omerbedirhano@gmail.com</strong>) görebilir; aynı tarayıcıda siteye bir test hesabıyla giriş yaptıysanız Firebase oturumu o hesaba geçmiş olabilir.</div>
+              ${rawLine}
+              <div><button type="button" class="btn-white btn-sm" onclick="patronReconnectFirebaseAdmin()">Yönetici Google Hesabıyla Yeniden Bağlan</button></div>
+            </div>
+          </td></tr>`;
+        } else {
+          tbody.innerHTML = `<tr><td colspan="6" style="color:var(--err);padding:16px;line-height:1.55;">
+            <div style="display:grid;gap:8px;">
+              <strong>Üye listesi yüklenemedi</strong>
+              <div>${esc(ROBOT_ADMIN.adminErr)}</div>
+              ${rawLine}
+              <div><button type="button" class="btn-outline btn-sm" onclick="fetchRobotAdminData()">Tekrar Dene</button></div>
+            </div>
+          </td></tr>`;
+        }
         return;
       }
       const q = (document.getElementById('rb-member-search')?.value || '').toLocaleLowerCase('tr-TR').trim();
@@ -6214,6 +6302,9 @@
       if (!window.KPRFirebase || !window.KPRFirebase.getCurrentUser()) return;
       const st = document.getElementById('rb-inbox-status-filter')?.value || 'all';
       const cat = document.getElementById('rb-inbox-cat-filter')?.value || 'all';
+      ROBOT_ADMIN.inboxErr = '';
+      ROBOT_ADMIN.inboxErrCode = '';
+      ROBOT_ADMIN.inboxErrRaw = '';
       try {
         const res = await window.KPRFirebase.patronCallRpc('rpc_patron_inbox_list', {
           p_status: st,
@@ -6245,6 +6336,13 @@
           ROBOT_ADMIN.v22SchemaMissing = true;
           const b = document.getElementById('rb-v22-schema-banner');
           if (b) b.classList.add('open');
+        } else {
+          ROBOT_ADMIN.inboxErrCode = (e && e.code) || '';
+          ROBOT_ADMIN.inboxErrRaw = (e && e.message) || '';
+          ROBOT_ADMIN.inboxErr = (window.KPRFirebase && window.KPRFirebase.translateFirebaseError)
+            ? window.KPRFirebase.translateFirebaseError(e)
+            : (ROBOT_ADMIN.inboxErrRaw || 'Gelen kutusu yüklenemedi.');
+          toast('Gelen kutusu hatası: ' + ROBOT_ADMIN.inboxErr);
         }
         renderPatronInboxList();
       }
@@ -6259,6 +6357,29 @@
       }
       if (ROBOT_ADMIN.v22SchemaMissing) {
         box.innerHTML = '<div style="color:#FACC15;font-size:12px;padding:16px;">Destek gelen kutusu için yukarıdaki v2.2 veritabanı migrasyonunu çalıştırın.</div>';
+        return;
+      }
+      if (ROBOT_ADMIN.inboxErr) {
+        const isForbidden = ROBOT_ADMIN.inboxErrCode === 'FORBIDDEN_ADMIN' || /FORBIDDEN_ADMIN/i.test(ROBOT_ADMIN.inboxErrRaw || ROBOT_ADMIN.inboxErr);
+        const rawLine = ROBOT_ADMIN.inboxErrRaw
+          ? `<div class="mono" style="font-size:10.5px;color:var(--text-3);">${esc(ROBOT_ADMIN.inboxErrRaw)}</div>`
+          : '';
+        if (isForbidden) {
+          const curEmail = esc((ROBOT_ADMIN.fbUser && ROBOT_ADMIN.fbUser.email) || '');
+          box.innerHTML = `<div style="color:var(--err);font-size:12px;padding:16px;line-height:1.55;display:grid;gap:8px;">
+            <strong>Yönetici Yetkisi Doğrulanamadı</strong>
+            <div>Şu anda bağlı olan hesap (${curEmail || 'bilinmeyen hesap'}) Patron yönetici listesinde yetkili değil. Aynı tarayıcıda bir test üye hesabıyla giriş yaptıysanız lütfen yönetici Google hesabınızla yeniden bağlanın.</div>
+            ${rawLine}
+            <div><button type="button" class="btn-white btn-sm" onclick="patronReconnectFirebaseAdmin()">Yönetici Google Hesabıyla Yeniden Bağlan</button></div>
+          </div>`;
+        } else {
+          box.innerHTML = `<div style="color:var(--err);font-size:12px;padding:16px;line-height:1.55;display:grid;gap:8px;">
+            <strong>Gelen kutusu yüklenemedi</strong>
+            <div>${esc(ROBOT_ADMIN.inboxErr)}</div>
+            ${rawLine}
+            <div><button type="button" class="btn-outline btn-sm" onclick="loadPatronInbox()">Tekrar Dene</button></div>
+          </div>`;
+        }
         return;
       }
       const q = (document.getElementById('rb-inbox-search')?.value || '').toLocaleLowerCase('tr-TR').trim();
@@ -6532,6 +6653,10 @@
       }
       if (ROBOT_ADMIN.v22SchemaMissing) {
         tbody.innerHTML = '<tr><td colspan="5" style="color:#FACC15;">Denetim kaydı tablosu için v2.2 migrasyonunu çalıştırın.</td></tr>';
+        return;
+      }
+      if (ROBOT_ADMIN.auditErr) {
+        tbody.innerHTML = `<tr><td colspan="5" style="color:var(--err);">Denetim kaydı yüklenemedi: ${esc(ROBOT_ADMIN.auditErr)}</td></tr>`;
         return;
       }
       const flt = document.getElementById('rb-audit-action-filter')?.value || 'all';

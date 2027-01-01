@@ -229,6 +229,32 @@ class TestWorkflowsAndFrontendParity(unittest.TestCase):
             proc = subprocess.run(["node", "--check"], input=code, text=True, capture_output=True)
             self.assertEqual(proc.returncode, 0, f"Patron inline script {idx} syntax error: {proc.stderr}")
 
+    def test_frontend_inbox_and_patron_resilience_guards(self) -> None:
+        fb_js = (ROOT_DIR / "website" / "assets" / "js" / "firebase_client.js").read_text(encoding="utf-8")
+        self.assertIn("var RPC_TIMEOUT_MS = 15000;", fb_js)
+        self.assertIn('"FORBIDDEN_ADMIN":', fb_js)
+        self.assertIn('"ADMIN_AUTH_REQUIRED":', fb_js)
+        patron_rpc_match = re.search(r"async function patronCallRpc\b.*?^  \}", fb_js, re.S | re.M)
+        self.assertIsNotNone(patron_rpc_match, "patronCallRpc function not found")
+        self.assertIn("getIdToken(false, user)", patron_rpc_match.group(0))
+        self.assertNotIn("getIdToken(true, user)", patron_rpc_match.group(0))
+
+        mem_js = (ROOT_DIR / "website" / "assets" / "js" / "member_auth.js").read_text(encoding="utf-8")
+        self.assertIn("async function waitForAuthReady(", mem_js)
+        self.assertIn("firebase_client.js?v=6.4.1", mem_js)
+        inbox_fn_match = re.search(r"async function fetchMemberInboxData\b.*?^  \}", mem_js, re.S | re.M)
+        self.assertIsNotNone(inbox_fn_match, "fetchMemberInboxData function not found")
+        self.assertNotIn("openAccountModal(", inbox_fn_match.group(0))
+        self.assertIn("waitForAuthReady(", inbox_fn_match.group(0))
+
+        patron_html = (ROOT_DIR / "website" / "patron" / "index.html").read_text(encoding="utf-8")
+        self.assertIn("firebase_client.js?v=6.4.1", patron_html)
+        self.assertIn("ROBOT_ADMIN.inboxErr", patron_html)
+        self.assertIn("ROBOT_ADMIN.auditErr", patron_html)
+        self.assertIn("ROBOT_ADMIN.adminErrRaw", patron_html)
+        self.assertIn("patron-fb-switch-btn", patron_html)
+        self.assertIn("patronReconnectFirebaseAdmin", patron_html)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
