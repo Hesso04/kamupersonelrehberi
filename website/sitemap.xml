@@ -445,6 +445,24 @@
     <priority>0.75</priority>
   </url>
   <url>
+    <loc>https://kamupersonelrehberiniz.me/haber/resmi-gazete-de-yayimlanan-tebligle-temerrut-faiz-orani-ve-asgari/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kamupersonelrehberiniz.me/haber/mudahaleli-olmayan-arastirmalarin-kurumsal-degerlendirme-etik-kurullari/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kamupersonelrehberiniz.me/haber/amasya-ipekkoy-toki-projesinde-yuzde-88-fiziki-gerceklesme/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://kamupersonelrehberiniz.me/haber/osym-2026-yilinda-14-milyon-adaya-sinav-hizmeti-verdi/</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
@@ -487,6 +505,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://kamupersonelrehberiniz.me/haber/otomotiv-urunleri-piyasa-gozetimi-yonetmeliginde-degisiklik-resmi/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://kamupersonelrehberiniz.me/haber/resmi-gazete-de-isyeri-acil-durum-yonetmeliginde-oed-ve-toplanma-yeri/</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
@@ -512,6 +536,12 @@
   </url>
   <url>
     <loc>https://kamupersonelrehberiniz.me/haber/halkbank-esnaf-kredilerinde-yeni-duzenleme-resmi-gazete-de-yayimlandi/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kamupersonelrehberiniz.me/haber/ziraat-katilim-bankasi-hazine-kar-payi-destekli-tarimsal-finansman/</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -655,36 +685,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://kamupersonelrehberiniz.me/haber/9-kurum-441-kadro-icin-personel-alim-ilani-acti/</loc>
-    <lastmod>2026-12-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://kamupersonelrehberiniz.me/haber/osym-kpss-2026-2-yerlestirme-sonuclarini-acikladi/</loc>
-    <lastmod>2026-12-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://kamupersonelrehberiniz.me/haber/sayistay-kasko-degerinin-yuzde-ikisini-asan-kiralamada-kamu-zararini/</loc>
-    <lastmod>2026-12-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://kamupersonelrehberiniz.me/haber/saglik-bakanligi-29-bin-sozlesmeli-personel-icin-tercih-kilavuzunu/</loc>
-    <lastmod>2026-12-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://kamupersonelrehberiniz.me/haber/osym-kpss-2026-3-tercih-robotu-yayinda-29-bin-kadro-tek-ekranda/</loc>
-    <lastmod>2026-12-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://kamupersonelrehberiniz.me/haberler/</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
@@ -793,12 +793,6 @@
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://kamupersonelrehberiniz.me/ilanlar/bursa/</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
     <loc>https://kamupersonelrehberiniz.me/ilanlar/gaziantep/</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
@@ -824,6 +818,12 @@
   </url>
   <url>
     <loc>https://kamupersonelrehberiniz.me/ilanlar/yozgat/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://kamupersonelrehberiniz.me/ilanlar/bursa/</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>

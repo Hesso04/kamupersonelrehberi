@@ -1,6 +1,6 @@
 {
-  "generated_at": "2027-01-01T15:07:02.346793+00:00",
-  "generated_at_tr": "01.01.2027 18:07 TSİ",
+  "generated_at": "2027-01-01T22:25:19.900710+00:00",
+  "generated_at_tr": "02.01.2027 01:25 TSİ",
   "schedule": "Günde 3 kez otomatik (09:17 / 14:17 / 19:17 TSİ — GitHub Actions)",
   "agents": [
     {
@@ -9,10 +9,10 @@
       "module": "ArticleFetcherAgent",
       "role": "Resmi kurumlardan tam metin çekimi ve mükerrer kayıt eleme",
       "status": "active",
-      "last_run": "2027-01-01T15:03:33.807884+00:00",
+      "last_run": "2027-01-01T22:20:36.140346+00:00",
       "metrics": {
-        "Taranan Ham Bülten": 136,
-        "Benzersiz Kaynak": 136,
+        "Taranan Ham Bülten": 139,
+        "Benzersiz Kaynak": 139,
         "Elenen Mükerrer": 0
       }
     },
@@ -23,10 +23,10 @@
       "role": "NVIDIA Nemotron-3-Ultra-550B ile özgün Türkçe haber üretimi",
       "status": "active",
       "model": "nvidia/nemotron-3-ultra-550b-a55b",
-      "last_run": "2027-01-01T15:06:23.435763+00:00",
+      "last_run": "2027-01-01T22:24:55.480024+00:00",
       "metrics": {
         "Üretilen Makale": 40,
-        "Ort. Kelime": 404,
+        "Ort. Kelime": 397,
         "Min / Max Kelime": "283 / 570"
       }
     },
@@ -36,11 +36,11 @@
       "module": "VisualCuratorAgent",
       "role": "Stok kütüphanesi + blur/karartma ile 1200x675 WebP dergi kapağı üretimi",
       "status": "active",
-      "last_run": "2027-01-01T15:06:23.435763+00:00",
+      "last_run": "2027-01-01T22:24:55.480024+00:00",
       "metrics": {
-        "WebP Kapak": 374,
+        "WebP Kapak": 382,
         "Stok Havuzu": 16,
-        "Ort. Boyut": "51.0 KB"
+        "Ort. Boyut": "51.1 KB"
       }
     },
     {
@@ -49,11 +49,11 @@
       "module": "QualityGateAgent",
       "role": "Kelime, kesik metin ([...]), encoding ve görsel yayın denetimi",
       "status": "active",
-      "last_run": "2027-01-01T15:06:23.435763+00:00",
+      "last_run": "2027-01-01T22:24:55.480024+00:00",
       "metrics": {
         "Onaylanan": 40,
-        "Reddedilen": 8,
-        "Onay Oranı": "%83.3"
+        "Reddedilen": 6,
+        "Onay Oranı": "%87.0"
       }
     },
     {
@@ -62,10 +62,10 @@
       "module": "SSGBuilder + PatronAIBriefing",
       "role": "Statik HTML derleme, temiz sitemap ve NVIDIA yönetici brifingi",
       "status": "active",
-      "last_run": "2027-01-01T15:06:41.940717+00:00",
+      "last_run": "2027-01-01T22:25:08.825655+00:00",
       "metrics": {
         "Statik Sayfa": 152,
-        "Aktif İlan": 265,
+        "Aktif İlan": 263,
         "Brifing": "Nemotron-550B"
       }
     },
@@ -75,16 +75,40 @@
       "module": "GrowthStrategistAgent",
       "role": "Canlı analitik + rakip analizi (memurlar.net, isinolsa) ile SEO, Discover ve ürün büyüme önerileri üretir",
       "status": "active",
-      "last_run": "2027-01-01T15:07:02.211415+00:00",
+      "last_run": "2027-01-01T22:25:19.783503+00:00",
       "metrics": {
         "Google Payı": "%19.3",
-        "Mobil Oranı": "%85.1",
+        "Mobil Oranı": "%85.2",
         "Öneri / Fırsat": 8,
         "Motor": "Nemotron-550B"
       }
     }
   ],
   "recent_outputs": [
+    {
+      "headline": "Resmi Gazete'de yayımlanan tebliğle temerrüt faiz oranı ve asgari giderim tutarı belirlendi",
+      "institution": "T.C. Resmî Gazete",
+      "slug": "resmi-gazete-de-yayimlanan-tebligle-temerrut-faiz-orani-ve-asgari",
+      "word_count": 440,
+      "generated_by": "nvidia_nemotron_550b_agent",
+      "publish_date": "02 Ocak 2027"
+    },
+    {
+      "headline": "Müdahaleli Olmayan Araştırmaların Kurumsal Değerlendirme Etik Kurulları Yönetmeliği Resmî Gazete'de",
+      "institution": "T.C. Resmî Gazete",
+      "slug": "mudahaleli-olmayan-arastirmalarin-kurumsal-degerlendirme-etik-kurullari",
+      "word_count": 446,
+      "generated_by": "structured_source_agent",
+      "publish_date": "02 Ocak 2027"
+    },
+    {
+      "headline": "Amasya İpekköy TOKİ projesinde yüzde 88 fiziki gerçekleşme",
+      "institution": "TOKİ",
+      "slug": "amasya-ipekkoy-toki-projesinde-yuzde-88-fiziki-gerceklesme",
+      "word_count": 411,
+      "generated_by": "nvidia_nemotron_550b_agent",
+      "publish_date": "01 Ocak 2027"
+    },
     {
       "headline": "ÖSYM 2026 yılında 14 milyon adaya sınav hizmeti verdi",
       "institution": "ÖSYM",
@@ -142,6 +166,14 @@
       "publish_date": "31 Aralık 2026"
     },
     {
+      "headline": "Otomotiv Ürünleri Piyasa Gözetimi Yönetmeliğinde Değişiklik Resmi Gazete'de Yayımlandı",
+      "institution": "T.C. Resmî Gazete",
+      "slug": "otomotiv-urunleri-piyasa-gozetimi-yonetmeliginde-degisiklik-resmi",
+      "word_count": 382,
+      "generated_by": "nvidia_nemotron_550b_agent",
+      "publish_date": "31 Aralık 2026"
+    },
+    {
       "headline": "Resmî Gazete'de İşyeri Acil Durum Yönetmeliğinde OED ve Toplanma Yeri Değişiklikleri Yayımlandı",
       "institution": "T.C. Resmî Gazete",
       "slug": "resmi-gazete-de-isyeri-acil-durum-yonetmeliginde-oed-ve-toplanma-yeri",
@@ -182,6 +214,14 @@
       "publish_date": "31 Aralık 2026"
     },
     {
+      "headline": "Ziraat Katılım Bankası Hazine Kâr Payı Destekli Tarımsal Finansman Kararı Resmi Gazete'de",
+      "institution": "T.C. Resmî Gazete",
+      "slug": "ziraat-katilim-bankasi-hazine-kar-payi-destekli-tarimsal-finansman",
+      "word_count": 455,
+      "generated_by": "nvidia_nemotron_550b_agent",
+      "publish_date": "31 Aralık 2026"
+    },
+    {
       "headline": "Tarım Kredilerinde Hazine Faiz Desteği Kararı Resmi Gazete'de Yayımlandı",
       "institution": "T.C. Resmî Gazete",
       "slug": "tarim-kredilerinde-hazine-faiz-destegi-karari-resmi-gazete-de-yayimlandi",
@@ -204,46 +244,6 @@
       "word_count": 384,
       "generated_by": "nvidia_nemotron_550b_agent",
       "publish_date": "31 Aralık 2026"
-    },
-    {
-      "headline": "Resmi Gazete'de ÖTV Maktu Vergilerde Geçici Uygulama Durdurma Kararı Yayımlandı",
-      "institution": "T.C. Resmî Gazete",
-      "slug": "resmi-gazete-de-otv-maktu-vergilerde-gecici-uygulama-durdurma-karari",
-      "word_count": 372,
-      "generated_by": "nvidia_nemotron_550b_agent",
-      "publish_date": "31 Aralık 2026"
-    },
-    {
-      "headline": "Resmi Gazete'de Özel Tüketim Vergisi Kararı Yayımlandı",
-      "institution": "T.C. Resmî Gazete",
-      "slug": "resmi-gazete-de-ozel-tuketim-vergisi-karari-yayimlandi",
-      "word_count": 302,
-      "generated_by": "nvidia_nemotron_550b_agent",
-      "publish_date": "31 Aralık 2026"
-    },
-    {
-      "headline": "IPA III Finansman Anlaşması Resmî Gazete'de Yayımlandı",
-      "institution": "T.C. Resmî Gazete",
-      "slug": "ipa-iii-finansman-anlasmasi-resmi-gazete-de-yayimlandi",
-      "word_count": 455,
-      "generated_by": "nvidia_nemotron_550b_agent",
-      "publish_date": "31 Aralık 2026"
-    },
-    {
-      "headline": "Türk Akademisi Münhal Kadro Duyurusu YÖK Tarafından Açıklandı",
-      "institution": "Yükseköğretim Kurulu (YÖK)",
-      "slug": "turk-akademisi-munhal-kadro-duyurusu-yok-tarafindan-aciklandi",
-      "word_count": 356,
-      "generated_by": "nvidia_nemotron_550b_agent",
-      "publish_date": "31 Aralık 2026"
-    },
-    {
-      "headline": "Adalet Bakanı Gürlek 1000 hakim ve savcı yardımcısı alımını açıkladı",
-      "institution": "TRT Haber",
-      "slug": "adalet-bakani-gurlek-1000-hakim-ve-savci-yardimcisi-alimini-acikladi",
-      "word_count": 364,
-      "generated_by": "nvidia_nemotron_550b_agent",
-      "publish_date": "30 Aralık 2026"
     }
   ]
 }

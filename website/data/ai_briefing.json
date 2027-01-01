@@ -1,193 +1,191 @@
 {
-  "generated_at": "2027-01-01T15:06:41.940717+00:00",
-  "generated_at_tr": "01.01.2027 18:06 TSİ",
+  "generated_at": "2027-01-01T22:25:08.825655+00:00",
+  "generated_at_tr": "02.01.2027 01:25 TSİ",
   "model": "nvidia/nemotron-3-ultra-550b-a55b",
   "briefing": {
-    "executive_summary": "Son 24 saatte 639 sayfa görüntülemesi ve 108 ilan detay görüntülemesi ile trafik yoğun, ancak 55 başvuru tıklaması (APPLY_CLICK) ile JOB_VIEW'den APPLY_CLICK'e dönüşüm oranı %50,9 seviyesindedir. Toplam 265 aktif ilanda 30.556 kontenjan ve 40 onaylı haber ile içerik envanteri güçlü. Bildirim izin oranı (2/32) çok düşük, yeniden hedefleme potansiyeli zayıf.",
-    "traffic_insight": "Trafiğin %59,6'sı Doğrudan ve Instagram Uygulama İçi (%11,3) kaynağından gelerek marka sadakati ve sosyal medya bağımlılığını gösteriyor; Google Arama payı %23 ile organik büyüme alanı geniş. Cihaz dağılımı Mobil %52,8 (Android+iOS+IG In-App), Masaüstü %34,7 olarak mobil öncelikli optimizasyonu zorunlu kılıyor.",
-    "content_insight": "En çok görüntülenen içerik '2026-2027 Memur Alımları' listesi (191) ve 'Maaş Hesaplama Robotu' (138) olarak araç odaklı sayfalar; kategori bazında Ana Sayfa ve Maaş Aracı öne çıkıyor. Arama sorguları 'Teüaş', 'Van', 'Mersin' gibi spesifik kurum/şehir odaklı ve hacim çok düşük (toplam 10 sorgu), arama fonksiyonu az kullanılıyor.",
+    "executive_summary": "Son 24 saatte 1.000 olay kaydedildi; sayfa görüntüleme (500) ve ilan detay görüntüleme (224) trafiğin büyük kısmını oluşturuyor. Dönüşüm oranları güçlü: her 100 sayfa görüntülemesinde 16 PDF indirme ve 16 başvuru tıklaması gerçekleşiyor. Toplam 263 aktif ilan ve 30.549 kontenjan envanteri, talep yoğunluğunu karşılayacak kapasitede.",
+    "traffic_insight": "Trafiğin %45'i Instagram (Uygulama İçi 477 + Referrer 453) kaynağından geliyor; mobil kullanım (Android 245 + iOS 158 + Uygulama İçi 477) toplamın %88'ini oluşturuyor. Google Arama sadece %19 payla (186), organik arama büyüme potansiyeli yüksek. Masaüstü trafiği düşük (%11), mobil-first deneyim kritik.",
+    "content_insight": "En popüler içerik '2026–2027 Memur Alımları' ana sayfası (293 görüntüleme) ve 'Çukurova Üniversitesi' akademik ilanı (267); Akademik Kadrolar kategorisi (282) Ana Sayfa (296) kadar ilgi çekiyor. Aramalarda 'Çukurova' ve varyasyonları (toplam 10) ile 'TEÜAŞ' (2) öne çıkıyor; bölgesel/kurumsal hedefleme net.",
     "action_items": [
-      "Maaş Hesaplama Robotu sayfasına 'Başvuru Yap' butonları ve ilgili ilanlara deep-link ekleyerek %50,9 dönüşümü %60+ hedefine taşı",
-      "Bildirim izin akışını yeniden tasarla (soft ask + value proposition) ve Telegram/Instagram kanallarından abone toplama kampanyası başlat",
-      "Arama kutusuna 'İl/Kurum/Ünvan' placeholder ve popüler öneriler (TCDD, GEKA, Üniversite) ekleyerek arama kullanımını artır"
+      "Instagram bio/link sayfasını (Bio Link Hub 44 görüntüleme) '2026-2027 Alımları' ve 'Çukurova Üniversitesi' CTA'larıyla optimize et; Story/Reels ile doğrudan ilan detayına trafik çek.",
+      "Mobil sayfa hızı ve PDF indirme akışını (84/24sa) test et; 'Başvur' butonunu (81/24sa) sticky yap ve form öncesi yükleme süresini <2 sn'ye indir.",
+      "Google Search Console'da 'Çukurova Üniversitesi', 'TEÜAŞ', '2027 maaş zam hesaplama' sorguları için sayfa başlıklarını/meta description'ları güncelle; şema.org JobPosting işaretlemesini doğrula."
     ],
     "model": "nvidia/nemotron-3-ultra-550b-a55b"
   },
   "snapshot": {
     "total_events_analyzed": 1000,
     "event_counts": {
-      "APPLY_CLICK": 59,
-      "JOB_VIEW": 128,
-      "PAGEVIEW": 738,
+      "PDF_DOWNLOAD": 84,
+      "APPLY_CLICK": 81,
+      "JOB_VIEW": 224,
+      "PAGEVIEW": 500,
+      "BIO_CLICK": 31,
       "NOTIFY_DISMISS": 39,
-      "BIO_CLICK": 11,
-      "SEARCH": 18,
-      "PDF_DOWNLOAD": 3,
-      "NOTIFY_ALLOW": 2,
-      "NOTIFY_OPEN": 2
+      "SEARCH": 40,
+      "NOTIFY_OPEN": 1
     },
     "last_24h_counts": {
-      "APPLY_CLICK": 55,
-      "JOB_VIEW": 108,
-      "PAGEVIEW": 639,
-      "NOTIFY_DISMISS": 30,
-      "BIO_CLICK": 11,
-      "SEARCH": 18,
-      "PDF_DOWNLOAD": 2,
-      "NOTIFY_ALLOW": 2,
-      "NOTIFY_OPEN": 2
+      "PDF_DOWNLOAD": 84,
+      "APPLY_CLICK": 81,
+      "JOB_VIEW": 224,
+      "PAGEVIEW": 500,
+      "BIO_CLICK": 31,
+      "NOTIFY_DISMISS": 39,
+      "SEARCH": 40,
+      "NOTIFY_OPEN": 1
     },
     "top_referrers": [
       [
+        "Instagram",
+        453
+      ],
+      [
         "Doğrudan (Direct)",
-        596
+        302
       ],
       [
         "Google Arama",
-        230
-      ],
-      [
-        "Instagram",
-        100
+        186
       ],
       [
         "Site İçi",
-        43
+        40
       ],
       [
         "Facebook",
-        12
+        9
       ],
       [
-        "Telegram Kanalı",
-        6
+        "l.threads.com",
+        4
       ]
     ],
     "device_breakdown": [
       [
-        "Mobil (Android)",
-        358
+        "Instagram Uygulama İçi",
+        477
       ],
       [
-        "Masaüstü",
-        347
+        "Mobil (Android)",
+        245
       ],
       [
         "Mobil (iOS)",
-        170
+        158
       ],
       [
-        "Instagram Uygulama İçi",
-        113
+        "Masaüstü",
+        112
       ],
       [
         "Diğer",
-        12
+        8
       ]
     ],
     "top_jobs": [
       [
         "2026–2027 Memur Alımları ve Kamu İlanları — Kamu Personel Rehberi",
-        191
+        293
       ],
       [
-        "2027 Memur Maaş ve Zam Hesaplama Robotu | Kamu Personel Rehberi",
-        138
+        "Çukurova Üniversitesi Rektörlüğünden",
+        267
+      ],
+      [
+        "Kamu Personel Rehberi — Bio Link Hub",
+        44
       ],
       [
         "Kompakt Bildirim Kapatıldı",
         39
       ],
       [
-        "TÜRKİYE CUMHURİYETİ DEVLET DEMİRYOLLARI TAŞIMACILIK ANONİM ŞİRKETİ GENEL MÜDÜRLÜĞÜ - 171 TREN MAKİNİST İŞÇİSİ ALIMI",
-        28
-      ],
-      [
-        "GÜNEY EGE KALKINMA AJANSI (GEKA) - GÜNEY EGE KALKINMA AJANSI (GEKA) - PERSONEL ALIM İLANI (3 UZMAN PERSONEL)",
-        24
-      ],
-      [
-        "MALATYA TURGUT ÖZAL ÜNİVERSİTESİ REKTÖRLÜĞÜ - 2026/2 Sözleşmeli Personel Alım İlanı",
+        "Web Sitemiz",
         23
       ],
       [
-        "Türk Patent ve Marka Kurumundan",
-        22
+        "2027 Memur Maaş ve Zam Hesaplama Robotu | Kamu Personel Rehberi",
+        23
       ],
       [
-        "Kamu Personel Rehberi — Bio Link Hub",
-        18
+        "İllere ve Kategorilere Göre Kamu İlanları — Kamu Personel Rehberi",
+        10
+      ],
+      [
+        "ELEKTRİK ÜRETİM ANONİM ŞİRKETİ GENEL MÜDÜRLÜĞÜ - ELEKTRİK ÜRETİM ANONİM ŞİRKETİ GENEL MÜDÜRLÜĞÜ - SÖZLEŞMELİ PERSONEL ALIMI",
+        10
       ]
     ],
     "top_categories": [
       [
         "Ana Sayfa",
-        192
+        296
       ],
       [
-        "Maaş Hesaplama Aracı",
-        138
+        "Akademik Kadrolar",
+        282
       ],
       [
         "İl & Kategori Dizini",
-        118
+        51
       ],
       [
         "Sözleşmeli Personel",
-        100
-      ],
-      [
-        "Kamu Haberleri",
-        99
+        50
       ],
       [
         "İlan Detay",
-        90
+        46
+      ],
+      [
+        "Bio Link Hub",
+        44
       ]
     ],
     "top_searches": [
       [
+        "Çukurova",
+        3
+      ],
+      [
+        "Çuku",
+        3
+      ],
+      [
+        "zabıt katibi klavye sınavı",
+        3
+      ],
+      [
+        "Çukur",
+        2
+      ],
+      [
+        "Çukurova Üniversitesi",
+        2
+      ],
+      [
+        "Çukurova üniversitesi",
+        2
+      ],
+      [
+        "Adana",
+        2
+      ],
+      [
         "Teüaş",
         2
-      ],
-      [
-        "Van",
-        2
-      ],
-      [
-        "Mersin",
-        1
-      ],
-      [
-        "Nec",
-        1
-      ],
-      [
-        "inşaat",
-        1
-      ],
-      [
-        "Diyarbakır",
-        1
-      ],
-      [
-        "Diyar",
-        1
-      ],
-      [
-        "Elektrik üretim",
-        1
       ]
     ],
     "jobs_meta": {
-      "total_jobs": 265,
+      "total_jobs": 263,
       "total_archive_jobs": 317,
-      "total_quota": 30556,
-      "generated_at": "2027-01-01T15:03:32.241203+00:00"
+      "total_quota": 30549,
+      "generated_at": "2027-01-01T22:20:34.772234+00:00"
     },
     "news_meta": {
       "total_approved_news": 40,
-      "generated_at": "2027-01-01T15:06:23.435763+00:00"
+      "generated_at": "2027-01-01T22:24:55.480024+00:00"
     }
   }
 }

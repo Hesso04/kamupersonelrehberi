@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T14:58:22.576911Z",
+  "generated_at": "2027-01-01T22:16:11.535634Z",
   "total_sources": 22,
   "sources": [
     {
@@ -46,9 +46,9 @@
     },
     {
       "source_name": "Resmî Gazete Fihrist",
-      "status": "empty",
-      "found": 0,
-      "saved": 0,
+      "status": "ok",
+      "found": 2,
+      "saved": 2,
       "error": ""
     },
     {
@@ -103,8 +103,8 @@
     {
       "source_name": "Anadolu Ajansı",
       "status": "ok",
-      "found": 145,
-      "saved": 0,
+      "found": 148,
+      "saved": 1,
       "error": ""
     },
     {

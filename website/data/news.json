@@ -1,9 +1,57 @@
 {
   "meta": {
-    "generated_at": "2027-01-01T15:03:33.807884+00:00",
-    "total_news": 136
+    "generated_at": "2027-01-01T22:20:36.140346+00:00",
+    "total_news": 139
   },
   "news": [
+    {
+      "id": 919,
+      "title": "Mal ve Hizmet Tedarikinde Geç Ödemelerde Uygulanacak Temerrüt Faiz Oranı ve Alacağın Tahsili Masrafları İçin Talep Edilebilecek Asgari Giderim Tutarı Hakkında Tebliğ Resmî Gazete'de yayımlandı",
+      "institution": "T.C. Resmî Gazete",
+      "category": "MEVZUAT",
+      "category_label": "📜 Mevzuat Değişikliği",
+      "summary": "T.C. Resmî Gazete 02.01.2027 tarihli sayısında yayımlanan mevzuat metni: Mal ve Hizmet Tedarikinde Geç Ödemelerde Uygulanacak Temerrüt Faiz Oranı ve Alacağın Tahsili Masrafları İçin Talep Edilebilecek Asgari Giderim Tutarı Hakkında Tebliğ.",
+      "content": "T.C. Resmî Gazete'nin 02.01.2027 tarihli sayısında yer alan Mal ve Hizmet Tedarikinde Geç Ödemelerde Uygulanacak Temerrüt Faiz Oranı ve Alacağın Tahsili Masrafları İçin Talep Edilebilecek Asgari Giderim Tutarı Hakkında Tebliğ başlıklı düzenleme resmigazete.gov.tr adresinde yayımlandı.",
+      "source_name": "T.C. Resmî Gazete",
+      "source_url": "https://www.resmigazete.gov.tr/eskiler/2027/01/20270102-2.pdf",
+      "source_hash": "5d932cef920365e5",
+      "publish_date": "2027-01-02T00:00:00",
+      "publish_date_formatted": "02 Ocak 2027",
+      "created_at": "2027-01-01T22:16:07.933562",
+      "is_verified": true
+    },
+    {
+      "id": 918,
+      "title": "Müdahaleli Olmayan Araştırmaların Kurumsal Değerlendirme Etik Kurulları Yönetmeliği Resmî Gazete'de yayımlandı",
+      "institution": "T.C. Resmî Gazete",
+      "category": "MEVZUAT",
+      "category_label": "📜 Mevzuat Değişikliği",
+      "summary": "T.C. Resmî Gazete 02.01.2027 tarihli sayısında yayımlanan mevzuat metni: Müdahaleli Olmayan Araştırmaların Kurumsal Değerlendirme Etik Kurulları Yönetmeliği.",
+      "content": "T.C. Resmî Gazete'nin 02.01.2027 tarihli sayısında yer alan Müdahaleli Olmayan Araştırmaların Kurumsal Değerlendirme Etik Kurulları Yönetmeliği başlıklı düzenleme resmigazete.gov.tr adresinde yayımlandı.",
+      "source_name": "T.C. Resmî Gazete",
+      "source_url": "https://www.resmigazete.gov.tr/eskiler/2027/01/20270102-1.htm",
+      "source_hash": "c3d476bae8c56a9d",
+      "publish_date": "2027-01-02T00:00:00",
+      "publish_date_formatted": "02 Ocak 2027",
+      "created_at": "2027-01-01T22:16:07.608656",
+      "is_verified": true
+    },
+    {
+      "id": 920,
+      "title": "Amasya'da 425 konutluk TOKİ projesinin yüzde 88'i tamamlandı",
+      "institution": "TOKİ",
+      "category": "SOSYAL_HAK_TOKI",
+      "category_label": "📢 Resmi Açıklama",
+      "summary": "Amasya'nın İpekköy Mahallesi'nde Toplu Konut İdaresi Başkanlığınca (TOKİ) yapımı sürdürülen 425 konutluk projede fiziki gerçekleşme oranı yüzde 88'e ulaştı.",
+      "content": "Amasya'nın İpekköy Mahallesi'nde Toplu Konut İdaresi Başkanlığınca (TOKİ) yapımı sürdürülen 425 konutluk projede fiziki gerçekleşme oranı yüzde 88'e ulaştı.",
+      "source_name": "Anadolu Ajansı — Güncel",
+      "source_url": "https://www.aa.com.tr/tr/gundem/amasyada-425-konutluk-toki-projesinin-yuzde-88i-tamamlandi/4178151",
+      "source_hash": "2dd995003a33eca0",
+      "publish_date": "2027-01-01T15:15:11",
+      "publish_date_formatted": "01 Ocak 2027",
+      "created_at": "2027-01-01T22:16:08.661489",
+      "is_verified": true
+    },
     {
       "id": 912,
       "title": "ÖSYM, bu yıl 13 milyondan fazla adaya sınav hizmeti verdi",
