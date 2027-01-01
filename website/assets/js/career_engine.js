@@ -268,18 +268,58 @@
         "Haftalık zamanlı denemelerle yanlış yapılan soru tiplerini (diyalog, anlam bütünlüğünü bozan cümle vb.) sıfırlayın."
       ],
       tip: "A düzeyi (90+) Dışişleri Bakanlığı, Mütercim-Tercümanlık ve üst düzey uluslararası kurum kadroları için altın standarttır."
+    },
+    "6557": {
+      weeks: 12,
+      cost_band: "12.000–18.000 TL (Eğitim + ÖSYM İSG Sınavı + Belge Harcı)",
+      authority: "ÇSGB (İSGGM) Yetkili Eğitim Kurumları & ÖSYM",
+      steps: [
+        "Mühendis, mimar, teknik öğretmen, fizik/kimya/biyoloji veya İSG önlisans/lisans mezuniyet şartınızı doğrulayın.",
+        "ÇSGB yetkili eğitim kurumundan 220 saatlik (uzaktan + örgün + 40 saat staj) C Sınıfı İSG eğitimini tamamlayın.",
+        "ÖSYM İSG sınavında en az 70 puan alıp İSG-KATİP sistemine sertifikanızı tescil ettirin."
+      ],
+      tip: "Belediye, hastane, üniversite ve KİT teknik kadrolarında İSG uzmanlık sertifikası yüksek ek ödeme ve düşük rekabet sağlar."
+    },
+    "6553": {
+      weeks: 3,
+      cost_band: "7.500–12.000 TL (Eğitim + Sınav + Kart)",
+      authority: "Ulaştırma ve Altyapı Bak. Yetkili SRC-5 Eğitim Merkezleri",
+      steps: [
+        "Ön koşul olarak geçerli SRC-3 veya SRC-4 belgesine sahip olmanız gerekir.",
+        "Yetkili eğitim merkezinde Temel ADR eğitimi (19 saat) ve gerekiyorsa Tanker uzmanlık modülünü tamamlayın.",
+        "Bakanlık sınavında başarılı olduktan sonra 5 yıl geçerli ADR/SRC-5 belgenizin e-Devlet'te göründüğünü kontrol edin."
+      ],
+      tip: "BOTAŞ, TPAO, Eti Maden ve belediye akaryakıt/atık taşıma araçlarında şoför alım taban puanını ciddi ölçüde düşürür."
+    },
+    "6567": {
+      weeks: 2,
+      cost_band: "Ücretsiz (Halk Eğitim e-Yaygın) / 1.000–2.000 TL",
+      authority: "MEB Halk Eğitim Merkezleri (e-Yaygın)",
+      steps: [
+        "e-Devlet > e-Yaygın portalından 'Doğalgaz Kalorifer Ateşçisi' veya 'Katı-Sıvı Yakıtlı Kalorifer Ateşçisi' kursuna başvurun.",
+        "Uygulamalı ve teorik eğitimi tamamlayıp barkodlu sertifikanızın e-Devlet'e işlendiğini doğrulayın."
+      ],
+      tip: "KYK yurtları, devlet hastaneleri, MEB okulları ve üniversitelerin 4/B ile İŞKUR işçi kadrolarında 2 haftada alınan yüksek getirili belgedir."
     }
   };
 
   var CERT_IMPLICATION_DAG = {
     "6218": ["6217"],
+    "6221": ["6225"],
+    "6511": ["6519"],
+    "6513": ["6519"],
+    "6515": ["6519"],
+    "6521": ["6551", "6552", "6519"],
     "6551": ["6519"],
     "6552": ["6519"]
   };
 
-  var CERT_6225_EXEMPT_DEPT_CODES = ["2005", "3249", "4502", "4529", "4531"];
+  var CERT_6225_EXEMPT_DEPT_CODES = [
+    "2005", "3171", "3243", "3245", "3247", "3249", "3263", "3265",
+    "4502", "4527", "4529", "4531", "4537", "4539", "4541"
+  ];
   var CERT_6225_EXEMPT_SET = new Set(CERT_6225_EXEMPT_DEPT_CODES);
-  var BILISIM_375_DEPT_CODES = ["4531", "4502", "4529", "4409", "4611", "4689"];
+  var BILISIM_375_DEPT_CODES = ["4531", "4527", "4537", "4539", "4541", "4502", "4529", "4409", "4611", "4689"];
   var KAYMAKAM_DEPT_CODES = ["4419", "4421", "4429", "4431", "4453", "4459", "4463"];
   var IDARI_YARGI_DEPT_CODES = ["4419", "4421", "4431", "4453", "4459", "4463"];
   var ADLI_YARGI_DEPT_CODES = ["4419"];

@@ -231,8 +231,9 @@ def render_page_shell(
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/portal.css?v=9.2.0">
-  <link rel="stylesheet" href="/assets/css/editorial.css?v=9.2.0">
+  <link rel="stylesheet" href="/assets/css/portal.css?v=9.3.0">
+  <link rel="stylesheet" href="/assets/css/editorial.css?v=9.3.0">
+  <link rel="stylesheet" href="/assets/css/member-auth.css?v=1.0.0">
   {ld_script}
   <script>
     (function(){{
@@ -245,13 +246,15 @@ def render_page_shell(
   </script>
 </head>
 <body>
-  <div class="top-ticker-bar">
-    <div class="portal-container top-ticker-inner">
-      <span class="ticker-badge"><span class="ticker-dot"></span> GÜNCEL MEMUR ALIMLARI</span>
-      <div class="ticker-viewport">
-        <span class="ticker-item ticker-static-item">T.C. Resmî Gazete, SBB Kamu İlan Portalı ve Kariyer Kapısı teyitli güncel alım duyuruları</span>
-      </div>
-      <span class="ticker-date">{datetime.now().strftime("%d.%m.%Y")}</span>
+  <div class="top-utility-bar">
+    <div class="portal-container top-utility-inner">
+      <span class="top-utility-date">{datetime.now().strftime("%d.%m.%Y")}</span>
+      <nav class="top-utility-links" aria-label="Kurumsal Bağlantılar">
+        <a href="/hakkimizda/">Hakkımızda</a>
+        <a href="/iletisim/">İletişim</a>
+        <a href="/gizlilik-politikasi/">Gizlilik &amp; KVKK</a>
+        <a href="/cerez-politikasi/">Çerez Politikası</a>
+      </nav>
     </div>
   </div>
 
@@ -274,10 +277,11 @@ def render_page_shell(
             </button>
             <span class="notify-dot-badge" id="kpr-notify-badge" hidden></span>
           </div>
-          <a href="https://t.me/kamupersonelrehberi" target="_blank" rel="noopener noreferrer" class="header-tg-btn" aria-label="Telegram İlan Kanalı" title="Telegram İlan Kanalı">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .37z"/></svg>
-            <span>Telegram</span>
-          </a>
+          <button type="button" class="header-auth-btn" id="kpr-auth-header-btn" aria-haspopup="dialog" aria-label="Üye Ol veya Giriş Yap" title="Ücretsiz Üye Ol / Giriş Yap">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span class="header-auth-lbl-full">Üye Ol / Giriş</span>
+            <span class="header-auth-lbl-short">Giriş</span>
+          </button>
           <button class="icon-tool-btn" id="theme-toggle-btn" aria-label="Temayı Değiştir" title="Açık / Koyu Tema">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
           </button>
@@ -302,6 +306,17 @@ def render_page_shell(
       </div>
     </nav>
   </header>
+
+  <div class="breaking-strip-wrap">
+    <div class="portal-container">
+      <div class="breaking-strip-box">
+        <span class="ticker-badge"><span class="ticker-dot"></span> SON DAKİKA</span>
+        <div class="ticker-viewport">
+          <span class="ticker-item ticker-static-item">T.C. Resmî Gazete, SBB Kamu İlan Portalı ve Kariyer Kapısı teyitli güncel alım duyuruları</span>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <main class="editorial-main">
     <div class="editorial-container">
@@ -351,12 +366,13 @@ def render_page_shell(
             <li><a href="/gizlilik-politikasi/">Gizlilik Politikası &amp; KVKK</a></li>
             <li><a href="/cerez-politikasi/">Çerez Politikası</a></li>
             <li><a href="/kullanim-kosullari/">Kullanım Koşulları</a></li>
+            <li><button type="button" class="footer-link-btn" data-open-cookie-prefs="1">Çerez Tercihleri</button></li>
             <li><a href="https://t.me/kamupersonelrehberi" target="_blank" rel="noopener noreferrer">Telegram Kanalımız</a></li>
           </ul>
         </div>
       </div>
       <div class="footer-bottom">
-        <div>© 2026 Kamu Personel Rehberi (kamupersonelrehberiniz.me) — Tüm Hakları Saklıdır.</div>
+        <div>© 2027 Kamu Personel Rehberi (kamupersonelrehberiniz.me) — Tüm Hakları Saklıdır.</div>
         <div>Resmî Gazete &amp; SBB Kamu İlan Portalı teyitli bağımsız bilgilendirme platformu.</div>
       </div>
     </div>
@@ -408,42 +424,54 @@ def render_page_shell(
           syncIcon();
         }});
       }}
-      // Hafif Canlı Analitik Takibi (Patron Paneli için Gerçek Sayfa İlgi Verisi)
+      // Hafif Canlı Analitik Takibi (Patron Paneli için Gerçek Sayfa İlgi Verisi — Çerez Onayına Saygılı)
       try {{
+        var kprAllowAnalytics = true;
+        try {{
+          var rawCk = localStorage.getItem('kpr_cookie_consent_v1');
+          if (rawCk) {{
+            var parsedCk = JSON.parse(rawCk);
+            if (parsedCk && parsedCk.decided && parsedCk.analytics === false) kprAllowAnalytics = false;
+          }}
+        }} catch(_ck){{}}
         var vid = null;
         try {{
-          vid = localStorage.getItem('kpr_vid');
-          if (!vid || !/^v_[a-f0-9]{{12,24}}$/i.test(vid)) {{
-            var rnd = new Uint8Array(8);
-            if (window.crypto && window.crypto.getRandomValues) window.crypto.getRandomValues(rnd);
-            else for (var ri = 0; ri < 8; ri++) rnd[ri] = Math.floor(Math.random() * 256);
-            vid = 'v_' + Array.prototype.map.call(rnd, function(b){{ return ('0' + b.toString(16)).slice(-2); }}).join('');
-            localStorage.setItem('kpr_vid', vid);
+          if (kprAllowAnalytics) {{
+            vid = localStorage.getItem('kpr_vid');
+            if (!vid || !/^v_[a-f0-9]{{12,24}}$/i.test(vid)) {{
+              var rnd = new Uint8Array(8);
+              if (window.crypto && window.crypto.getRandomValues) window.crypto.getRandomValues(rnd);
+              else for (var ri = 0; ri < 8; ri++) rnd[ri] = Math.floor(Math.random() * 256);
+              vid = 'v_' + Array.prototype.map.call(rnd, function(b){{ return ('0' + b.toString(16)).slice(-2); }}).join('');
+              localStorage.setItem('kpr_vid', vid);
+            }}
           }}
         }} catch(_e){{}}
         var p = location.pathname || '/';
         var cat = p.indexOf('/haber') === 0 ? 'Kamu Haberleri' : (p.indexOf('/rehber') === 0 ? 'İstihdam Rehberi' : ((p.indexOf('/ilanlar') === 0 || p.indexOf('/kategori') === 0 || p.indexOf('/mezuniyet') === 0) ? 'İl & Kategori Dizini' : (p.indexOf('/ilan') === 0 ? 'İlan Detay' : (p.indexOf('/araclar/memur-maas') === 0 ? 'Maaş Hesaplama Aracı' : (p.indexOf('/araclar/kpss') === 0 ? 'KPSS Aracı' : (p.indexOf('/araclar') === 0 ? 'Hesaplama Araçları' : 'Kurumsal'))))));
         var ref = (document.referrer || '').toLowerCase();
         var refLbl = ref.indexOf('t.me') !== -1 ? 'Telegram Kanalı' : (ref.indexOf('instagram') !== -1 ? 'Instagram' : (ref.indexOf('google.') !== -1 ? 'Google Arama' : (ref && ref.indexOf('kamupersonelrehberiniz.me') === -1 ? ref.replace(/^https?:\\/\\//,'').split('/')[0] : 'Doğrudan (Direct)')));
-        fetch('https://lxffirosgbrfptnbjvdg.supabase.co/rest/v1/site_analytics_events', {{
-          method: 'POST',
-          headers: {{
-            'apikey': 'sb_publishable_VHW7Sg89AM9NV6DqOHLTzQ_BMO4BBV9',
-            'Authorization': 'Bearer sb_publishable_VHW7Sg89AM9NV6DqOHLTzQ_BMO4BBV9',
-            'Content-Type': 'application/json',
-            'Prefer': 'return=minimal'
-          }},
-          body: JSON.stringify({{
-            event_type: 'PAGEVIEW',
-            job_id: null,
-            job_title: document.title.slice(0, 160),
-            category: cat,
-            referrer: refLbl,
-            ip_hash: vid,
-            user_agent: (navigator.userAgent || '').slice(0, 240)
-          }}),
-          keepalive: true
-        }}).catch(function(){{}});
+        if (kprAllowAnalytics) {{
+          fetch('https://lxffirosgbrfptnbjvdg.supabase.co/rest/v1/site_analytics_events', {{
+            method: 'POST',
+            headers: {{
+              'apikey': 'sb_publishable_VHW7Sg89AM9NV6DqOHLTzQ_BMO4BBV9',
+              'Authorization': 'Bearer sb_publishable_VHW7Sg89AM9NV6DqOHLTzQ_BMO4BBV9',
+              'Content-Type': 'application/json',
+              'Prefer': 'return=minimal'
+            }},
+            body: JSON.stringify({{
+              event_type: 'PAGEVIEW',
+              job_id: null,
+              job_title: document.title.slice(0, 160),
+              category: cat,
+              referrer: refLbl,
+              ip_hash: vid,
+              user_agent: (navigator.userAgent || '').slice(0, 240)
+            }}),
+            keepalive: true
+          }}).catch(function(){{}});
+        }}
         fetch('https://lxffirosgbrfptnbjvdg.supabase.co/rest/v1/rpc/rpc_public_get_career_robot_flag', {{
           method: 'POST',
           headers: {{
@@ -473,6 +501,7 @@ def render_page_shell(
     }})();
   </script>
   {extra_script}
+  <script defer src="/assets/js/member_auth.js?v=1.0.0"></script>
   <script defer src="/assets/js/notify_center.js?v=1.0.0"></script>
 </body>
 </html>
@@ -624,23 +653,37 @@ def build_static_core_pages(website_dir: Path) -> List[Tuple[str, str, str]]:
     privacy_body = """
     <nav class="breadcrumb-nav" aria-label="Konum"><a href="/">Ana Sayfa</a><span class="breadcrumb-sep">/</span><span>Gizlilik Politikası</span></nav>
     <section class="page-hero-card apple-glass">
-      <span class="page-kicker">KVKK &amp; GİZLİLİK POLİTİKASI</span>
+      <span class="page-kicker">6698 SAYILI KVKK &amp; GİZLİLİK POLİTİKASI</span>
       <h1 class="page-h1">Gizlilik Politikası ve Kişisel Verilerin Korunması</h1>
-      <p class="page-lead">Son Güncelleme: 15 Aralık 2026. Ziyaretçilerimizin gizliliğine saygı duyuyor, 6698 sayılı KVKK ve Google yayıncı politikalarına tam uyum sağlıyoruz.</p>
+      <p class="page-lead">Son Güncelleme: 1 Ocak 2027. Ziyaretçilerimizin ve kayıtlı üyelerimizin gizliliğine saygı duyuyor, 6698 sayılı KVKK, 6563 sayılı ETK ve Google yayıncı politikalarına tam uyum sağlıyoruz.</p>
     </section>
     <article class="article-body-card apple-glass prose">
-      <h2>1. Toplanan Veriler ve Kullanım Amacı</h2>
-      <p><strong>kamupersonelrehberiniz.me</strong> ana kamu ilan ve haber portalı herhangi bir zorunlu üyelik gerektirmez; ziyaretçilerinden T.C. kimlik numarası talep etmez. Standart gezinmede yalnızca hizmet kalitesini ve güvenliği sağlamak amacıyla anonim teknik veriler (tarayıcı türü, ekran boyutu, ziyaret edilen sayfa, tema tercihi) işlenebilir.</p>
-      <p>İsteğe bağlı olarak kullanabileceğiniz <strong>Kamu Atama ve Kariyer Rehber Robotu</strong> modülüne üye olmanız halinde; Firebase Authentication (Google ile Giriş veya E-posta/Şifre) aracılığıyla adınız, e-posta adresiniz ve sohbet akışında kendi açık rızanızla paylaştığınız öğrenim düzeyi, mezuniyet bölümü, KPSS/YDS puanı, sınav tarihi, sertifika kodları ve şehir tercihleri yalnızca size özel ÖSYM kadro eşleştirmesi ve atama stratejisi üretmek amacıyla güvenli bulut veritabanında saklanır. İleride ücretli abonelik sunulması durumunda kredi/banka kartı bilgileriniz sitemizde kesinlikle tutulmaz; tüm tahsilat işlemleri BDDK lisanslı ödeme kuruluşları (Shopier / PayTR vb.) üzerinden yürütülür ve yalnızca abonelik referans kimliği kaydedilir.</p>
-      <h2>2. Çerezler (Cookies) ve Yerel Depolama</h2>
-      <p>Sitemizde açık/koyu tema tercihinizi, çerez onay durumunuzu ve (misafir modunu seçtiyseniz) kariyer profil taslağınızı hatırlamak için tarayıcı yerel depolaması (localStorage) kullanılmaktadır. Çerez türleri ve tarayıcı ayarlarından yönetimi hakkında ayrıntılı bilgi için <a href="/cerez-politikasi/">Çerez Politikası</a> sayfamızı inceleyebilirsiniz.</p>
-      <h2>3. Üçüncü Taraf Reklamları ve Google AdSense</h2>
-      <p>Sitemizde reklam hizmetleri sunmak amacıyla <strong>Google AdSense</strong> kullanılabilir. Google dahil üçüncü taraf satıcılar, kullanıcının bu web sitesine veya diğer web sitelerine yaptığı önceki ziyaretlere dayalı olarak reklam yayınlamak için çerezler (DART çerezi dahil) kullanır.</p>
-      <p>Kullanıcılar, <a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer">Google Reklam Ayarları</a> sayfasını ziyaret ederek kişiselleştirilmiş reklamcılığı devre dışı bırakabilirler.</p>
-      <h2>4. Dış Bağlantılar</h2>
+      <h2>1. Veri Sorumlusu ve Genel İlkeler</h2>
+      <p><strong>Kamu Personel Rehberi (kamupersonelrehberiniz.me)</strong> olarak ziyaretçilerimizin T.C. kimlik numarası, diploma sureti veya hassas ödeme bilgilerini talep etmiyoruz. Portalımız üyeliksiz olarak da tamamen kullanılabilir; üyelik sistemi yalnızca kişiselleştirme ve yakında ücretsiz açılacak Atama Robotu ön hazırlığı için isteğe bağlı sunulmaktadır.</p>
+
+      <h2>2. İşlenen Kişisel Veriler, Amaçlar ve Hukuki Sebepler</h2>
+      <p>Kişisel verileriniz 6698 sayılı KVKK’nın 5. maddesinde öngörülen hukuki sebeplere dayanarak işlenir:</p>
+      <ul>
+        <li><strong>Üyelik ve Kimlik Doğrulama Verileri (md. 5/2-c Sözleşmenin İfası &amp; md. 5/2-f Meşru Menfaat):</strong> Sitemize ücretsiz üye olmanız halinde; <strong>Firebase Authentication</strong> (Google ile Giriş veya E-posta/Şifre) aracılığıyla ad-soyad, e-posta adresi, kimlik doğrulama sağlayıcı bilgisi, e-posta doğrulama durumu, sözleşme/KVKK onay sürümü ve onay zaman damgası güvenli <strong>Supabase</strong> bulut veritabanında saklanır.</li>
+        <li><strong>Atama Robotu Ön Profil &amp; Kariyer Verileri (md. 5/1 Açık Rıza):</strong> Kayıt sonrasında kendi isteğiniz ve açık rızanızla paylaştığınız öğrenim düzeyi, mezuniyet bölümü/ÖSYM nitelik kodları, KPSS/YDS puanları, sınav tarihi, doğum yılı, belgeler ve şehir tercihleri yalnızca size özel kamu kadro eşleştirmesi ve atama stratejisi üretmek amacıyla işlenir. Bu adımı dilediğiniz zaman atlayabilirsiniz.</li>
+        <li><strong>E-posta ve Bildirim İzinleri (6563 sayılı ETK):</strong> Ticari/bilgilendirici e-posta gönderimi yalnızca ayrıca verdiğiniz isteğe bağlı onay kapsamında gerçekleştirilir; onayı <em>Hesabım</em> menüsünden dilediğiniz an geri çekebilirsiniz.</li>
+        <li><strong>Teknik ve Anonim İstatistik Verileri:</strong> Hizmet güvenliği ve içerik kalitesini ölçmek amacıyla anonim ziyaretçi kimliği (<code>kpr_vid</code>), sayfa kategorisi, yönlendiren kaynak ve tema tercihi işlenebilir. Analitik çerezleri reddetmeniz halinde bu ölçüm devre dışı bırakılır.</li>
+      </ul>
+
+      <h2>3. Veri Aktarımı ve Güvenlik</h2>
+      <p>Üyelik kimlik doğrulama ve bulut depolama süreçlerinde <strong>Google Firebase Authentication</strong> ve <strong>Supabase</strong> altyapılarından yararlanılmaktadır; veriler şifreli iletişim (HTTPS/TLS) ve satır/kimlik doğrulamalı erişim politikalarıyla korunur. Kişisel verileriniz üçüncü şahıslara kesinlikle satılmaz veya izinsiz paylaşılmaz.</p>
+
+      <h2>4. Çerezler (Cookies) ve Yerel Depolama</h2>
+      <p>Sitemizde oturum sürekliliği, tema tercihi, çerez onay durumunuz ve kariyer profil taslağınız için çerezler ve tarayıcı yerel depolaması (<code>localStorage</code>) kullanılır. Detaylı kategori tablosu ve tercih yönetimi için <a href="/cerez-politikasi/">Çerez Politikası</a> sayfamızı ziyaret edebilirsiniz.</p>
+
+      <h2>5. Üçüncü Taraf Reklamları ve Google AdSense</h2>
+      <p>Ücretsiz kamu istihdam içeriklerinin sürdürülebilirliği amacıyla uygun sayfalarda <strong>Google AdSense</strong> reklamları gösterilebilir. Google dahil üçüncü taraf satıcılar reklam sunumu ve sıklık sınırlaması için çerezler kullanabilir. Reklam kişiselleştirme tercihlerinizi alt menüdeki <em>Çerez Tercihleri</em> düğmesinden veya <a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer">Google Reklam Ayarları</a> sayfasından yönetebilirsiniz.</p>
+
+      <h2>6. Dış Bağlantılar</h2>
       <p>İlan ve haber sayfalarımızda T.C. Resmî Gazete, Kariyer Kapısı, İŞKUR ve ilgili bakanlıkların resmi internet sitelerine yönlendiren dış bağlantılar yer almaktadır. Bu dış sitelerin gizlilik uygulamalarından ilgili kurumlar sorumludur.</p>
-      <h2>5. KVKK Kapsamındaki Haklarınız ve Verilerinizi Silme</h2>
-      <p>6698 sayılı Kişisel Verilerin Korunması Kanunu’nun 11. maddesi uyarınca verilerinize erişme, düzeltme ve kalıcı olarak silinmesini isteme hakkına sahipsiniz. Kayıtlı üyelerimiz <strong>Kariyer Robotu &rarr; Aday Profili &amp; Kariyer Dosyası</strong> sekmesindeki <em>&ldquo;Hesabımı ve Verilerimi Kalıcı Olarak Sil&rdquo;</em> butonuyla tüm bulut kayıtlarını anında silebilir veya diğer tüm talepleriniz için <a href="/iletisim/">İletişim</a> sayfamız üzerinden bize ulaşabilirsiniz.</p>
+
+      <h2>7. KVKK md. 11 Kapsamındaki Haklarınız ve Tek Tıkla Hesap Silme</h2>
+      <p>6698 sayılı Kanun’un 11. maddesi uyarınca verilerinize erişme, düzeltilmesini isteme, açık rızanızı geri alma ve verilerinizin kalıcı olarak silinmesini talep etme hakkına sahipsiniz. Kayıtlı üyelerimiz herhangi bir ekrandan sağ üstteki <strong>Hesabım &rarr; Hesabımı Kalıcı Sil (KVKK)</strong> düğmesine tıklayarak tüm bulut kayıtlarını anında silebilir; diğer tüm talepleriniz için <a href="/iletisim/">İletişim</a> sayfamızdan bize ulaşabilirsiniz.</p>
     </article>
     """
     write_html(
@@ -648,7 +691,7 @@ def build_static_core_pages(website_dir: Path) -> List[Tuple[str, str, str]]:
         "gizlilik-politikasi/index.html",
         render_page_shell(
             title="Gizlilik Politikası, Çerezler ve KVKK — Kamu Personel Rehberi",
-            description="Kamu Personel Rehberi gizlilik politikası, 6698 sayılı KVKK aydınlatma metni, çerez kullanımı ve Google AdSense reklam bilgilendirmesi.",
+            description="Kamu Personel Rehberi gizlilik politikası, üyelik aydınlatma metni, 6698 sayılı KVKK hakları, çerez kullanımı ve Google AdSense bilgilendirmesi.",
             canonical_path="/gizlilik-politikasi/",
             body_html=privacy_body,
             include_adsense=False,
@@ -662,52 +705,61 @@ def build_static_core_pages(website_dir: Path) -> List[Tuple[str, str, str]]:
     <section class="page-hero-card apple-glass">
       <span class="page-kicker">ÇEREZ &amp; YEREL DEPOLAMA AYDINLATMASI</span>
       <h1 class="page-h1">Çerez (Cookie) Politikası</h1>
-      <p class="page-lead">Son Güncelleme: 15 Aralık 2026. kamupersonelrehberiniz.me üzerinde kullanılan çerez türleri, reklam teknolojileri ve tarayıcı tercih yönetimi.</p>
+      <p class="page-lead">Son Güncelleme: 1 Ocak 2027. kamupersonelrehberiniz.me üzerinde kullanılan zorunlu, analitik ve reklam çerezleri ile tercih yönetim merkezi.</p>
     </section>
     <article class="article-body-card apple-glass prose">
       <h2>1. Çerez ve Yerel Depolama Nedir?</h2>
-      <p>Çerezler, ziyaret ettiğiniz internet siteleri tarafından tarayıcınız aracılığıyla cihazınıza kaydedilen küçük boyutlu metin dosyalarıdır. Benzer şekilde HTML5 yerel depolama (<code>localStorage</code>) teknolojisi, sayfa tercihlerinizin sonraki ziyaretlerde hatırlanmasını sağlar.</p>
+      <p>Çerezler, ziyaret ettiğiniz internet siteleri tarafından tarayıcınız aracılığıyla cihazınıza kaydedilen küçük metin dosyalarıdır. Benzer şekilde HTML5 yerel depolama (<code>localStorage</code> / <code>sessionStorage</code>) teknolojisi, tema, çerez onayı ve üyelik deneyiminizin kesintisiz çalışmasını sağlar.</p>
 
       <h2>2. Sitemizde Kullanılan Çerez ve Depolama Türleri</h2>
       <table>
         <thead>
           <tr>
             <th>Kategori</th>
-            <th>Amaç ve Örnekler</th>
+            <th>Anahtar / Amaç</th>
             <th>Saklama Süresi</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td><strong>Zorunlu ve İşlevsel Tercihler</strong></td>
-            <td>Açık/koyu tema seçimi (<code>kpr_theme</code>), servis çalışanı önbelleği ve kullanıcı arayüzü kararlılığı.</td>
-            <td>Tarayıcı önbelleği temizlenene kadar</td>
+            <td><strong>Zorunlu ve İşlevsel</strong></td>
+            <td>Tema tercihi (<code>kpr_theme</code>), çerez onay durumu (<code>kpr_cookie_consent_v1</code>), hızlı oturum göstergesi (<code>kpr_auth_hint_v1</code>) ve Google/Firebase oturum güvenliği.</td>
+            <td>Oturum veya temizlenene kadar</td>
+          </tr>
+          <tr>
+            <td><strong>Kariyer Ön Profil Taslağı</strong></td>
+            <td>Atama Robotu için cihazınızda tutulan geçici profil taslağı (<code>kpr_career_profile_v1</code>). Hesabınızdan çıkış yaptığınızda veya sildiğinizde temizlenebilir.</td>
+            <td>Kullanıcı temizleyene kadar</td>
           </tr>
           <tr>
             <td><strong>Performans ve Anonim Analitik</strong></td>
-            <td>Sayfa görüntülenmeleri ve popüler ilan kategorilerinin ölçülmesi (T.C. kimlik/ad gibi doğrudan kişisel veri içermez).</td>
+            <td>Popüler ilan ve rehberlerin ölçülmesi (<code>kpr_vid</code>). Kişisel kimlik veya iletişim bilgisi içermez; onay vermediğinizde devre dışı bırakılır.</td>
             <td>Oturum / Anonim kayıt</td>
           </tr>
           <tr>
             <td><strong>Google AdSense Reklam Çerezleri</strong></td>
-            <td>Google ve yetkili reklam ortaklarının içerikle uyumlu veya ilgi alanına dayalı reklam sunması, frekans sınırlandırması ve sahte tıklama önleme.</td>
+            <td>Google ve yetkili reklam ortaklarının içerikle uyumlu veya ilgi alanına dayalı reklam sunması, sıklık sınırı ve geçersiz tıklama önleme.</td>
             <td>Google politikalarına tabidir</td>
           </tr>
         </tbody>
       </table>
 
-      <h2>3. Google AdSense ve Üçüncü Taraf Reklam Çerezleri</h2>
-      <p>Sitemizin içerik üretimi ve sunucu/otomasyon giderlerinin karşılanması amacıyla zengin içerikli rehber, haber ve ilan sayfalarımızda <strong>Google AdSense</strong> reklam hizmeti kullanılmaktadır. Google’ın reklam çerezlerini nasıl kullandığı hakkında ayrıntılı bilgi almak için <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">Google Reklam Teknolojileri Politikası</a> sayfasını ziyaret edebilirsiniz. Kişiselleştirilmiş reklamları dilediğiniz zaman <a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer">Google Reklam Ayarları</a> üzerinden kapatabilirsiniz.</p>
+      <h2>3. Çerez Tercihlerinizi Anında Yönetin</h2>
+      <p>Zorunlu çerezler dışındaki tüm analitik ve reklam çerezi izinlerinizi dilediğiniz an aşağıdaki düğme ile veya her sayfanın alt bilgisindeki <em>Çerez Tercihleri</em> bağlantısından değiştirebilirsiniz:</p>
+      <p><button type="button" class="btn-cookie-inline" data-open-cookie-prefs="1">Çerez Tercihlerimi Yönet</button></p>
 
-      <h2>4. Çerezleri Nasıl Kontrol Edebilir veya Silebilirsiniz?</h2>
-      <p>Ziyaretçilerimiz kullandıkları tarayıcının ayarlar menüsünden çerezleri tamamen engelleyebilir, yalnızca üçüncü taraf çerezlerini reddedebilir veya kayıtlı tüm çerezleri silebilir:</p>
+      <h2>4. Google AdSense ve Üçüncü Taraf Reklam Çerezleri</h2>
+      <p>Google’ın reklam çerezlerini nasıl kullandığı hakkında ayrıntılı bilgi almak için <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">Google Reklam Teknolojileri Politikası</a> sayfasını ziyaret edebilirsiniz. Reklam çerezlerini kapattığınızda sitemiz Google Consent Mode v2 kapsamında kişiselleştirilmemiş reklam tercihini iletir. Kişiselleştirilmiş reklamları ayrıca <a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer">Google Reklam Ayarları</a> üzerinden de kapatabilirsiniz.</p>
+
+      <h2>5. Tarayıcı Üzerinden Çerez Kontrolü</h2>
+      <p>Tercih panelimize ek olarak tarayıcı ayarlarınızdan da çerezleri engelleyebilir veya silebilirsiniz:</p>
       <ul>
         <li><strong>Google Chrome:</strong> Ayarlar &gt; Gizlilik ve güvenlik &gt; Üçüncü taraf çerezleri / Site verileri.</li>
         <li><strong>Mozilla Firefox:</strong> Ayarlar &gt; Gizlilik ve Güvenlik &gt; Çerezler ve Site Verileri.</li>
         <li><strong>Apple Safari:</strong> Tercihler &gt; Gizlilik &gt; Web Sitesi Verilerini Yönet.</li>
         <li><strong>Microsoft Edge:</strong> Ayarlar &gt; Çerezler ve site izinleri.</li>
       </ul>
-      <p>Kişisel verilerinizin işlenmesine dair tüm haklarınız için <a href="/gizlilik-politikasi/">Gizlilik Politikası ve KVKK</a> sayfamızı inceleyebilir, sorularınız için <a href="/iletisim/">İletişim</a> kanallarımızdan bize ulaşabilirsiniz.</p>
+      <p>KVKK kapsamındaki tüm haklarınız için <a href="/gizlilik-politikasi/">Gizlilik Politikası ve KVKK</a> sayfamızı inceleyebilir, sorularınız için <a href="/iletisim/">İletişim</a> kanallarımızdan bize ulaşabilirsiniz.</p>
     </article>
     """
     write_html(
@@ -715,7 +767,7 @@ def build_static_core_pages(website_dir: Path) -> List[Tuple[str, str, str]]:
         "cerez-politikasi/index.html",
         render_page_shell(
             title="Çerez Politikası — Kamu Personel Rehberi",
-            description="Kamu Personel Rehberi çerez politikası, localStorage kullanımı, Google AdSense reklam çerezleri ve tarayıcı gizlilik ayarları.",
+            description="Kamu Personel Rehberi çerez politikası, localStorage kullanımı, çerez tercih yönetimi, Google AdSense reklam çerezleri ve tarayıcı ayarları.",
             canonical_path="/cerez-politikasi/",
             body_html=cookie_body,
             include_adsense=False,
@@ -727,36 +779,42 @@ def build_static_core_pages(website_dir: Path) -> List[Tuple[str, str, str]]:
     terms_body = """
     <nav class="breadcrumb-nav" aria-label="Konum"><a href="/">Ana Sayfa</a><span class="breadcrumb-sep">/</span><span>Kullanım Koşulları</span></nav>
     <section class="page-hero-card apple-glass">
-      <span class="page-kicker">YASAL UYARI &amp; SORUMLULUK REDDİ</span>
-      <h1 class="page-h1">Kullanım Koşulları ve Yasal Uyarı</h1>
-      <p class="page-lead">Kamu Personel Rehberi platformunun kullanım şartları, resmi kaynak teyit sorumluluğu, fikri mülkiyet hakları ve yasal bildirimleri.</p>
+      <span class="page-kicker">ÜYELİK SÖZLEŞMESİ &amp; YASAL UYARI</span>
+      <h1 class="page-h1">Kullanım Koşulları ve Üyelik Sözleşmesi</h1>
+      <p class="page-lead">Son Güncelleme: 1 Ocak 2027. Kamu Personel Rehberi platformunun kullanım şartları, üyelik koşulları, resmi kaynak teyit sorumluluğu ve Atama Robotu karar destek bilgilendirmesi.</p>
     </section>
     <article class="article-body-card apple-glass prose">
       <h2>1. Hizmet Kapsamı ve Bilgilendirme Niteliği</h2>
-      <p><strong>kamupersonelrehberiniz.me</strong> üzerinde yayımlanan tüm kamu alım ilanları, haber bültenleri, mevzuat rehberleri ve KPSS puan hesaplama araçları yalnızca genel bilgilendirme ve adaylara yol gösterme amacıyla hazırlanmıştır. Sitemiz herhangi bir devlet kurumunun resmi yayın organı değildir; platform üzerinden iş başvurusu, evrak kabulü veya yerleştirme işlemi yürütülmez.</p>
+      <p><strong>kamupersonelrehberiniz.me</strong> üzerinde yayımlanan tüm kamu alım ilanları, haber bültenleri, mevzuat rehberleri ve KPSS puan hesaplama araçları yalnızca genel bilgilendirme ve adaylara yol gösterme amacıyla hazırlanmıştır. Sitemiz herhangi bir devlet kurumunun resmi yayın organı değildir; platform üzerinden iş başvurusu, evrak kabulü veya resmi yerleştirme işlemi yürütülmez.</p>
 
-      <h2>2. Resmi Kaynak Önceliği ve Aday Teyit Sorumluluğu</h2>
-      <p>Sitemizdeki tüm özetler ve tablolar <strong>T.C. Resmî Gazete</strong>, SBB Kamu İlan Portalı, Kariyer Kapısı, ÖSYM ve İŞKUR resmi kaynaklarından derlenmektedir. Ancak ilgili kamu kurumları tarafından yapılabilecek ilan iptali, başvuru süresi uzatımı, ek kontenjan veya nitelik kodu değişikliklerinde her zaman ilgili kurumun resmi başvuru kılavuzu ve T.C. Resmî Gazete yayımı esastır. Adayların başvuru işlemini tamamlamadan önce ilanda yer alan resmi PDF kılavuzunu incelemesi kendi sorumluluğundadır.</p>
+      <h2>2. Üyelik Koşulları ve Hesap Güvenliği</h2>
+      <p>Sitemize isteğe bağlı olarak ücretsiz üye olan kullanıcılar, kayıt sırasında doğru ve güncel e-posta bilgisi sağlamayı, şifre güvenliğini korumayı ve hesabını üçüncü kişilerle paylaşmamayı kabul eder. Platform güvenliğini zedeleyen, otomatik tarama/istismar (scraping/spam) yapan veya kötüye kullanım tespit edilen hesaplar önceden bildirim yapılmaksızın askıya alınabilir veya sonlandırılabilir. Üyeler <em>Hesabım &rarr; Hesabımı Kalıcı Sil (KVKK)</em> seçeneğiyle üyeliklerini istedikleri an sonlandırabilir.</p>
 
-      <h2>3. Sorumluluk Sınırları</h2>
+      <h2>3. Atama Robotu ve Karar Destek Sorumluluk Reddi</h2>
+      <p>Yakında ücretsiz olarak kullanıma sunulacak <strong>Akıllı Kamu Atama Robotu</strong> ve ön profil eşleştirme sistemi; resmî ÖSYM nitelik kodları ve kamu alım kılavuzlarına dayalı bir <strong>karar destek aracıdır</strong>. Kurumların yayımladığı ek duyuru, iptal, özel şart veya kılavuz değişikliklerinde kesinlikle ilgili kurumun resmî PDF kılavuzu ve T.C. Resmî Gazete yayımı esas alınmalıdır. Sistem çıktıları resmî yerleştirme garantisi veya hukuki danışmanlık niteliği taşımaz.</p>
+
+      <h2>4. Resmi Kaynak Önceliği ve Aday Teyit Sorumluluğu</h2>
+      <p>Sitemizdeki tüm özetler ve tablolar <strong>T.C. Resmî Gazete</strong>, SBB Kamu İlan Portalı, Kariyer Kapısı, ÖSYM ve İŞKUR resmi kaynaklarından derlenmektedir. Adayların başvuru işlemini tamamlamadan önce ilanda yer alan resmi PDF kılavuzunu incelemesi kendi sorumluluğundadır.</p>
+
+      <h2>5. Sorumluluk Sınırları</h2>
       <p>Editoryal ekibimiz ve otomatik doğrulama sistemlerimiz verilerin güncelliği ve doğruluğu için azami özen göstermekle birlikte; internet altyapısından, kaynak kurum portallarındaki anlık kesintilerden veya kurum kaynaklı son dakika değişikliklerinden doğabilecek doğrudan ya da dolaylı hak kayıplarından Kamu Personel Rehberi sorumlu tutulamaz. KPSS puan hesaplama aracında üretilen skorlar son dönem ÖSYM standart sapma ortalamalarına dayalı tahmini değerlerdir; resmi sonuç yerine geçmez.</p>
 
-      <h2>4. Fikri Mülkiyet ve Telif Hakları</h2>
-      <p>Sitemizde yayımlanan özgün rehber makaleleri, editoryal analizler, özet tablolar, görsel tasarımlar, yazılım bileşenleri ve hesaplama araçları Kamu Personel Rehberi’ne aittir. Resmi mevzuat metinleri ve kamu duyuruları dışındaki özgün derleme, analiz ve rehber içeriklerin aktif kaynak bağlantısı verilmeden izinsiz kopyalanması veya otomatik araçlarla çoğaltılması yasaktır.</p>
+      <h2>6. Fikri Mülkiyet ve Telif Hakları</h2>
+      <p>Sitemizde yayımlanan özgün rehber makaleleri, editoryal analizler, özet tablolar, görsel tasarımlar, yazılım bileşenleri ve hesaplama araçları Kamu Personel Rehberi’ne aittir. Resmi mevzuat metinleri ve kamu duyuruları dışındaki özgün içeriklerin aktif kaynak bağlantısı verilmeden izinsiz kopyalanması veya otomatik araçlarla çoğaltılması yasaktır.</p>
 
-      <h2>5. Üçüncü Taraf Bağlantılar</h2>
+      <h2>7. Üçüncü Taraf Bağlantılar</h2>
       <p>Sayfalarımızda adayları doğrudan başvuru ekranlarına ulaştırmak amacıyla <code>.gov.tr</code>, <code>.bel.tr</code> ve <code>.edu.tr</code> uzantılı resmi kurum sitelerine dış bağlantılar verilmektedir. Bu sitelerin erişilebilirliği, içerik güvenliği ve gizlilik politikaları ilgili kurumların sorumluluğundadır.</p>
 
-      <h2>6. Koşullarda Değişiklik ve İletişim</h2>
-      <p>Kamu Personel Rehberi, işbu Kullanım Koşullarını mevzuat veya platform güncellemeleri doğrultusunda önceden bildirim yapmaksızın güncelleme hakkını saklı tutar. Telif, düzeltme ve kullanım koşullarına ilişkin tüm bildirimleriniz için <a href="/iletisim/">İletişim</a> sayfamızdan bize ulaşabilirsiniz.</p>
+      <h2>8. Koşullarda Değişiklik ve İletişim</h2>
+      <p>Kamu Personel Rehberi, işbu Kullanım Koşulları ve Üyelik Sözleşmesini mevzuat veya platform güncellemeleri doğrultusunda güncelleme hakkını saklı tutar. Önemli değişikliklerde üyelerden yeniden onay talep edilebilir. Tüm bildirimleriniz için <a href="/iletisim/">İletişim</a> sayfamızdan bize ulaşabilirsiniz.</p>
     </article>
     """
     write_html(
         website_dir,
         "kullanim-kosullari/index.html",
         render_page_shell(
-            title="Kullanım Koşulları ve Yasal Uyarı — Kamu Personel Rehberi",
-            description="Kamu Personel Rehberi kullanım şartları, resmi kaynak sorumluluk reddi, fikri mülkiyet ve telif hakları bilgilendirmesi.",
+            title="Kullanım Koşulları ve Üyelik Sözleşmesi — Kamu Personel Rehberi",
+            description="Kamu Personel Rehberi üyelik sözleşmesi, kullanım şartları, Atama Robotu karar destek uyarısı, resmi kaynak önceliği ve telif hakları.",
             canonical_path="/kullanim-kosullari/",
             body_html=terms_body,
             include_adsense=False,

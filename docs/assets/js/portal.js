@@ -22,6 +22,13 @@
 
   function trackEvent(eventType, jobId, jobTitle, category) {
     try {
+      try {
+        var rawCk = localStorage.getItem("kpr_cookie_consent_v1");
+        if (rawCk) {
+          var ck = JSON.parse(rawCk);
+          if (ck && ck.decided && ck.analytics === false) return;
+        }
+      } catch (_ck) {}
       fetch(SUPA_URL + "/rest/v1/site_analytics_events", {
         method: "POST",
         headers: {

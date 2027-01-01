@@ -338,6 +338,12 @@
       notif_expiry: true,
       notification_channels: getDefaultNotificationChannels(),
       last_seen_job_ids: [],
+      education_level_confirmed: false,
+      kpss_mode: "",
+      legal_consents: null,
+      robot_pre_profile_prompted: false,
+      robot_pre_profile_skipped: false,
+      robot_pre_profile_completed: false,
       onboarding_completed: false
     };
   }
@@ -833,6 +839,7 @@
         birth_year: p.birth_year || null,
         onboarding_completed: Boolean(p.onboarding_completed),
         consent_accepted: true,
+        consent_version: (p.legal_consents && p.legal_consents.version) || "2027-01-v2",
         referred_by: referredBy,
         telegram_chat_id: nc.telegram_chat_id || "",
         notification_channels: nc,
@@ -871,6 +878,15 @@
           }
           if (rec.telegram_chat_id && !STATE.profile.telegram_chat_id) {
             STATE.profile.telegram_chat_id = rec.telegram_chat_id;
+          }
+          ensureProfileNotificationChannels(STATE.profile, STATE.fbUser.email || "");
+          saveLocalProfile();
+        } else if (cloudProf && !STATE.profile.onboarding_completed) {
+          // Kısmi ön profil veya kayıt sonrası atlanmış üye kaydını koru
+          STATE.profile = Object.assign(createDefaultProfile(), STATE.profile, cloudProf);
+          if (rec.full_name && !STATE.profile.full_name) STATE.profile.full_name = rec.full_name;
+          if (rec.notification_channels && typeof rec.notification_channels === "object" && !cloudProf.notification_channels) {
+            STATE.profile.notification_channels = rec.notification_channels;
           }
           ensureProfileNotificationChannels(STATE.profile, STATE.fbUser.email || "");
           saveLocalProfile();
@@ -1003,20 +1019,47 @@
     el.textContent = text;
   }
 
-  function requireKvkkChecked() {
-    const chk = document.getElementById("kvkk-consent-chk");
-    if (chk && !chk.checked) {
-      setAuthMsg("Devam etmek için KVKK Aydınlatma Metni açık rıza kutucuğunu işaretleyin.");
-      chk.focus();
-      return false;
+  function collectRobotConsents() {
+    const termsChk = document.getElementById("terms-consent-chk");
+    const kvkkChk = document.getElementById("kvkk-consent-chk");
+    const termsWrap = document.getElementById("terms-consent-wrap");
+    const kvkkWrap = document.getElementById("kvkk-consent-wrap");
+    if (termsWrap) termsWrap.classList.remove("consent-error");
+    if (kvkkWrap) kvkkWrap.classList.remove("consent-error");
+    if (termsChk && !termsChk.checked) {
+      if (termsWrap) termsWrap.classList.add("consent-error");
+      setAuthMsg("Devam etmek için Üyelik Sözleşmesi ve Kullanım Koşulları onay kutusunu işaretleyin.");
+      termsChk.focus();
+      return null;
     }
-    return true;
+    if (kvkkChk && !kvkkChk.checked) {
+      if (kvkkWrap) kvkkWrap.classList.add("consent-error");
+      setAuthMsg("Devam etmek için KVKK Aydınlatma Metni ve Zorunlu Çerezler onay kutusunu işaretleyin.");
+      kvkkChk.focus();
+      return null;
+    }
+    return {
+      version: "2027-01-v2",
+      accepted_at: new Date().toISOString(),
+      terms_accepted: true,
+      kvkk_acknowledged: true,
+      mandatory_cookies_acknowledged: true,
+      robot_profile_explicit_consent: Boolean(document.getElementById("robot-explicit-consent-chk")?.checked),
+      marketing_email_consent: Boolean(document.getElementById("marketing-consent-chk")?.checked)
+    };
+  }
+
+  function requireKvkkChecked() {
+    return Boolean(collectRobotConsents());
   }
 
   async function robotGoogleSignIn() {
-    if (!requireKvkkChecked()) return;
+    const consents = collectRobotConsents();
+    if (!consents) return;
     if (!root.KPRFirebase) { setAuthMsg("Firebase bağlantısı hazır değil."); return; }
     try {
+      STATE.profile.legal_consents = consents;
+      STATE.pendingSignupNotifSync = true;
       await root.KPRFirebase.signInWithGoogle();
       closeModal("auth-modal");
       showToast("Google hesabınızla bağlandınız ✓");
@@ -1027,7 +1070,11 @@
 
   async function robotHandleAuthSubmit(ev) {
     ev.preventDefault();
-    if (STATE.authMode === "signup" && !requireKvkkChecked()) return;
+    let consents = null;
+    if (STATE.authMode === "signup") {
+      consents = collectRobotConsents();
+      if (!consents) return;
+    }
     if (!root.KPRFirebase) { setAuthMsg("Firebase bağlantısı hazır değil."); return; }
     const email = (document.getElementById("auth-email")?.value || "").trim();
     const pass = document.getElementById("auth-password")?.value || "";
@@ -1036,7 +1083,7 @@
     if (btn) btn.disabled = true;
     try {
       if (STATE.authMode === "signup") {
-        const emEn = Boolean(document.getElementById("auth-nc-email-en")?.checked);
+        const emEn = Boolean(document.getElementById("auth-nc-email-en")?.checked || (consents && consents.marketing_email_consent));
         const tgEn = Boolean(document.getElementById("auth-nc-tg-en")?.checked);
         const tgId = (document.getElementById("auth-nc-tg-id")?.value || "").trim();
         const pushEn = Boolean(document.getElementById("auth-nc-push-en")?.checked);
@@ -1047,6 +1094,7 @@
         if (tgId) nc.telegram_chat_id = tgId;
         nc.web_push_enabled = pushEn;
         ensureProfileNotificationChannels(STATE.profile, email);
+        if (consents) STATE.profile.legal_consents = consents;
         STATE.pendingSignupNotifSync = true;
         await root.KPRFirebase.signUpWithEmail(email, pass, fullName);
         if (fullName) STATE.profile.full_name = fullName;
@@ -1271,8 +1319,9 @@
       dom.res.innerHTML =
         `<span class="dept-resolved-hint">Listeden bölüm seçebilir veya genel ${escHtml(gen)} + metin eşleşmesiyle devam edebilirsiniz.</span>`;
     } else {
+      const codeCount = (STATE.osymCodes && STATE.osymCodes.length) ? STATE.osymCodes.length : 392;
       dom.res.innerHTML =
-        `<span class="dept-resolved-hint">213 ÖSYM bölüm kodunda arayabilirsiniz (örn. "uygulamalı ingilizce", "3163", "işletme").</span>`;
+        `<span class="dept-resolved-hint">${codeCount} ÖSYM bölüm kodunda arayabilirsiniz (örn. "uygulamalı ingilizce", "3163", "işletme").</span>`;
     }
   }
 
@@ -1675,7 +1724,7 @@
         (showPrior
           ? `<label class="checkbox-row" style="margin-bottom:12px;"><input type="checkbox" id="wiz-prior-onlisans" ${p.has_prior_onlisans ? "checked" : ""} onchange="wizSyncCurrentStepInputs()"><span>Daha önce bitirdiğim <strong>Ön Lisans (MYO)</strong> diplomam var (P93 ile başvurabilirim; işaretli değilse Lise P94 esas alınır).</span></label>`
           : "") +
-        `<div class="robot-field dept-ac-field"><label for="wiz-dept-inp">Mezun Olunan / Okunan Bölüm (213 ÖSYM Kodu)</label>` +
+        `<div class="robot-field dept-ac-field"><label for="wiz-dept-inp">Mezun Olunan / Okunan Bölüm (${(STATE.osymCodes && STATE.osymCodes.length) ? STATE.osymCodes.length : 392} ÖSYM Kodu)</label>` +
           `<div class="dept-ac-wrap">` +
             `<input type="text" id="wiz-dept-inp" class="robot-input" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="wiz-dept-ac" value="${escHtml(p.department_text)}" placeholder="Örn: Uygulamalı İngilizce, 3163, İşletme, Hemşirelik, Adalet..." oninput="onDeptAcInput('wiz')" onfocus="onDeptAcInput('wiz')" onkeydown="onDeptAcKeydown(event, 'wiz')" onblur="scheduleCloseDeptAc('wiz')">` +
             `<div class="dept-ac-list" id="wiz-dept-ac" role="listbox" aria-label="Bölüm ÖSYM Kodu Önerileri"></div>` +
@@ -2363,6 +2412,47 @@
     }
   }
 
+  function getMissingRobotProfileFields(profile) {
+    if (root.KPRMember && typeof root.KPRMember.getMissingRobotProfileFields === "function") {
+      return root.KPRMember.getMissingRobotProfileFields(profile);
+    }
+    const p = profile && typeof profile === "object" ? profile : {};
+    const missing = [];
+    const edu = String(p.education_level || "").trim();
+    const hasConfirmedEdu = Boolean(p.education_level_confirmed || p.robot_pre_profile_completed || p.onboarding_completed);
+    if (!edu || !hasConfirmedEdu) {
+      missing.push({ key: "education_level", label: "Öğrenim Düzeyi", fieldId: "prof-edu" });
+    }
+    const effectiveEdu = edu || "lisans";
+    const deptText = String(p.department_text || "").trim();
+    const genericSet = { "2001": 1, "3001": 1, "4001": 1 };
+    const hasSpecificDeptCode = Array.isArray(p.dept_osym_codes) && p.dept_osym_codes.some((c) => c && !genericSet[String(c)]);
+    if (effectiveEdu !== "ilkogretim" && !deptText && !hasSpecificDeptCode) {
+      missing.push({ key: "department_text", label: "Mezun Olunan Bölüm / ÖSYM Kodu", fieldId: "prof-dept" });
+    }
+    const kpssScores = p.kpss_scores && typeof p.kpss_scores === "object" ? p.kpss_scores : {};
+    const scoreKey = effectiveEdu === "lisans" ? "P3" : (effectiveEdu === "onlisans" ? "P93" : (effectiveEdu === "ortaogretim" ? "P94" : ""));
+    const rawScore = scoreKey ? kpssScores[scoreKey] : null;
+    const hasScore = rawScore !== null && rawScore !== undefined && rawScore !== "" && Number.isFinite(Number(rawScore));
+    if (effectiveEdu !== "ilkogretim" && !hasScore && p.kpss_mode !== "kpss_siz") {
+      missing.push({
+        key: "kpss_scores",
+        label: `KPSS ${scoreKey} Puanı (veya KPSS'siz Seçimi)`,
+        fieldId: scoreKey === "P3" ? "prof-kpss-p3" : (scoreKey === "P93" ? "prof-kpss-p93" : "prof-kpss-p94")
+      });
+    }
+    if (hasScore && !String(p.kpss_exam_date || "").trim()) {
+      missing.push({ key: "kpss_exam_date", label: "KPSS Sınav Tarihi (2 Yıl Geçerlilik)", fieldId: "prof-kpss-date" });
+    }
+    if (!p.birth_year || !Number.isFinite(Number(p.birth_year))) {
+      missing.push({ key: "birth_year", label: "Doğum Yılı (Yaş Şartı Kontrolü)", fieldId: "prof-birth" });
+    }
+    if (!Array.isArray(p.preferred_cities) || !p.preferred_cities.length) {
+      missing.push({ key: "preferred_cities", label: "Tercih Edilen Şehirler", fieldId: "prof-cities" });
+    }
+    return missing;
+  }
+
   function renderWorkspace() {
     hideAllViews();
     const cmdBar = document.getElementById("robot-command-bar");
@@ -2421,6 +2511,28 @@
     if (!STATE.profile.onboarding_completed) {
       const ov = document.getElementById("robot-onboarding-view");
       if (ov) ov.style.display = "block";
+      const omw = document.getElementById("onboard-missing-welcome");
+      if (omw) {
+        if (STATE.fbUser) {
+          const missingOnb = getMissingRobotProfileFields(STATE.profile);
+          const firstName = String(STATE.profile.full_name || STATE.fbUser.displayName || STATE.fbUser.email || "Üye").trim().split(/\s+/)[0].split("@")[0];
+          const omwTitle = document.getElementById("onboard-missing-title");
+          const omwDesc = document.getElementById("onboard-missing-desc");
+          const omwChips = document.getElementById("onboard-missing-chips");
+          if (omwTitle) omwTitle.textContent = `Hoş geldin ${firstName}! Atama Robotu İçin Eksik Bilgilerin Var`;
+          if (omwDesc) {
+            omwDesc.textContent = STATE.profile.robot_pre_profile_skipped
+              ? "Üyelik kaydında Atama Robotu bilgilerini atlamıştın. Eksik bilgilerini şimdi girerek sana özel PDF-doğrulanmış kadroları anında görebilirsin."
+              : "Hesabın hazır! Aşağıdaki eksik bilgilerini profilini düzenleyerek veya 4 adımlı sihirbazla tamamlayabilirsin.";
+          }
+          if (omwChips) {
+            omwChips.innerHTML = missingOnb.map((m) => `<span class="kpr-missing-chip">${escHtml(m.label)}</span>`).join("");
+          }
+          omw.style.display = "flex";
+        } else {
+          omw.style.display = "none";
+        }
+      }
       renderWizard();
       updateCommandBar();
       return;
@@ -2433,6 +2545,19 @@
     if (guestBanner) {
       // Komut çubuğunda zaten 'Yerel Mod' rozeti ve 'Buluta Kaydet' butonu olduğu için yedek şeridi gizli tutuyoruz
       guestBanner.style.display = "none";
+    }
+    const missBanner = document.getElementById("missing-profile-banner");
+    if (missBanner) {
+      const missingDash = STATE.fbUser ? getMissingRobotProfileFields(STATE.profile) : [];
+      if (missingDash.length > 0 && !STATE.dismissedBanners["missing-profile-banner"]) {
+        const mTitle = document.getElementById("missing-profile-title");
+        const mChips = document.getElementById("missing-profile-chips");
+        if (mTitle) mTitle.textContent = `Atama Robotu İçin ${missingDash.length} Eksik Bilginiz Var`;
+        if (mChips) mChips.innerHTML = missingDash.map((m) => `<span class="kpr-missing-chip">${escHtml(m.label)}</span>`).join("");
+        missBanner.style.display = "flex";
+      } else {
+        missBanner.style.display = "none";
+      }
     }
     renderDashboard();
     updateCommandBar();
@@ -5533,9 +5658,30 @@
     onProfileEduChange();
     renderProfileCertChipsOnly();
     renderDeptResolvedBadges("prof");
+    document.querySelectorAll("#profile-modal .field-missing-highlight").forEach((el) => {
+      el.classList.remove("field-missing-highlight");
+    });
     openModal("profile-modal");
 
-    if (opts && opts.focusSection === "notifications") {
+    if (opts && opts.highlightMissing) {
+      const missingFields = getMissingRobotProfileFields(STATE.profile);
+      let firstEl = null;
+      missingFields.forEach((m) => {
+        const fel = document.getElementById(m.fieldId);
+        if (fel) {
+          fel.classList.add("field-missing-highlight");
+          if (!firstEl) firstEl = fel;
+        }
+      });
+      if (firstEl) {
+        setTimeout(() => {
+          if (typeof firstEl.scrollIntoView === "function") {
+            firstEl.scrollIntoView({ behavior: "smooth", block: "center" });
+          }
+          if (typeof firstEl.focus === "function") firstEl.focus();
+        }, 90);
+      }
+    } else if (opts && opts.focusSection === "notifications") {
       setTimeout(() => {
         const sec = document.getElementById("profile-notif-section");
         if (sec && typeof sec.scrollIntoView === "function") {
@@ -5652,7 +5798,15 @@
     nc.alert_deadline_3d = Boolean(g("prof-nc-trig-3d")?.checked);
     nc.alert_applied_expiry = Boolean(g("prof-nc-trig-exp")?.checked);
     ensureProfileNotificationChannels(p, (STATE.fbUser && STATE.fbUser.email) || "");
+    const activeScKey = p.education_level === "lisans" ? "P3" : (p.education_level === "onlisans" ? "P93" : (p.education_level === "ortaogretim" ? "P94" : ""));
+    const hasActiveScore = activeScKey && p.kpss_scores && p.kpss_scores[activeScKey] !== null && p.kpss_scores[activeScKey] !== undefined && Number.isFinite(Number(p.kpss_scores[activeScKey]));
+    p.kpss_mode = hasActiveScore ? "scored" : "kpss_siz";
+    p.education_level_confirmed = true;
+    p.robot_pre_profile_prompted = true;
+    p.robot_pre_profile_skipped = false;
+    p.robot_pre_profile_completed = true;
     p.onboarding_completed = true;
+    STATE.dismissedBanners["missing-profile-banner"] = false;
 
     // Bölüm kodlarını yeni metinden tazele (kategori: "mezuniyet")
     if (root.KPRCareerEngine) {
@@ -5970,6 +6124,17 @@
         }
       });
     }
+
+    document.addEventListener("kpr:member-profile-updated", (ev) => {
+      const detail = ev && ev.detail ? ev.detail : {};
+      if (detail.memberRecord) STATE.memberRecord = detail.memberRecord;
+      if (detail.profile && typeof detail.profile === "object") {
+        STATE.profile = Object.assign(createDefaultProfile(), STATE.profile, detail.profile);
+        saveLocalProfile();
+        STATE.dismissedBanners["missing-profile-banner"] = false;
+        reEvaluateAndRender();
+      }
+    });
   }
 
   // Global HTML onclick bağlantıları (Tüm v3.0 modülleri dahil)

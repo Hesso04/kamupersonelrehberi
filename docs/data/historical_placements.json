@@ -1,8 +1,8 @@
 {
   "meta": {
     "version": "2.0",
-    "generated_at": "2026-12-31T22:00:46.323464+00:00",
-    "total": 92
+    "generated_at": "2027-01-01T03:10:16.403128+00:00",
+    "total": 132
   },
   "placements": [
     {
@@ -2452,6 +2452,1042 @@
       "min_yds_level": null,
       "max_age": null,
       "notes": "3173/3225 + 6225 Bilgisayar Sertifikası."
+    },
+    {
+      "id": "hp-093",
+      "period": "KPSS 2026/1",
+      "placement_type": "merkezi",
+      "institution": "T.C. Sağlık Bakanlığı (Merkezi)",
+      "title": "Veri Hazırlama ve Kontrol İşletmeni (VHKİ)",
+      "city": "Ankara",
+      "education_level": "lisans",
+      "education_levels": [
+        "lisans"
+      ],
+      "score_type": "P3",
+      "min_score": 85.4,
+      "max_score": 90.8,
+      "quota": 50,
+      "required_dept_codes": [
+        "4001"
+      ],
+      "required_cert_codes": [
+        "6225"
+      ],
+      "special_conditions": [],
+      "min_yds_level": null,
+      "max_age": null,
+      "notes": "KPSS 2026/1 merkezi VHKİ tabanı (6225 veya transkript muafiyeti)."
+    },
+    {
+      "id": "hp-094",
+      "period": "KPSS 2026/1",
+      "placement_type": "merkezi",
+      "institution": "T.C. Ticaret Bakanlığı",
+      "title": "Memur (Genel İdare Hizmetleri)",
+      "city": "İstanbul",
+      "education_level": "lisans",
+      "education_levels": [
+        "lisans"
+      ],
+      "score_type": "P3",
+      "min_score": 84.1,
+      "max_score": 89.2,
+      "quota": 40,
+      "required_dept_codes": [
+        "4421",
+        "4431",
+        "4453",
+        "4459",
+        "4463"
+      ],
+      "required_cert_codes": [],
+      "special_conditions": [],
+      "min_yds_level": null,
+      "max_age": null,
+      "notes": "İİBF/SBF lisans merkezi kadro."
+    },
+    {
+      "id": "hp-095",
+      "period": "KPSS 2026/1",
+      "placement_type": "merkezi",
+      "institution": "Devlet Hava Meydanları İşletmesi (DHMİ)",
+      "title": "Bilgisayar Mühendisi",
+      "city": "Ankara",
+      "education_level": "lisans",
+      "education_levels": [
+        "lisans"
+      ],
+      "score_type": "P3",
+      "min_score": 88.9,
+      "max_score": 94.6,
+      "quota": 10,
+      "required_dept_codes": [
+        "4531",
+        "4527"
+      ],
+      "required_cert_codes": [],
+      "special_conditions": [],
+      "min_yds_level": "C",
+      "max_age": null,
+      "notes": "399 KHK KİT mühendisi + YDS C (70+)."
+    },
+    {
+      "id": "hp-096",
+      "period": "KPSS 2026/1",
+      "placement_type": "merkezi",
+      "institution": "Devlet Hava Meydanları İşletmesi (DHMİ)",
+      "title": "Elektronik Mühendisi / ARFF",
+      "city": "Antalya",
+      "education_level": "lisans",
+      "education_levels": [
+        "lisans"
+      ],
+      "score_type": "P3",
+      "min_score": 87.2,
+      "max_score": 93.1,
+      "quota": 18,
+      "required_dept_codes": [
+        "4611",
+        "4609"
+      ],
+      "required_cert_codes": [
+        "6519"
+      ],
+      "special_conditions": [],
+      "min_yds_level": "D",
+      "max_age": null,
+      "notes": "KİT havacılık teknik kadro."
+    },
+    {
+      "id": "hp-097",
+      "period": "KPSS 2026/1",
+      "placement_type": "merkezi",
+      "institution": "TEİAŞ (399 KİT)",
+      "title": "Elektrik-Elektronik Mühendisi",
+      "city": "İzmir",
+      "education_level": "lisans",
+      "education_levels": [
+        "lisans"
+      ],
+      "score_type": "P3",
+      "min_score": 84.7,
+      "max_score": 90.4,
+      "quota": 32,
+      "required_dept_codes": [
+        "4611"
+      ],
+      "required_cert_codes": [],
+      "special_conditions": [],
+      "min_yds_level": null,
+      "max_age": null,
+      "notes": "Enerji iletim tesisleri bölge müdürlükleri."
+    },
+    {
+      "id": "hp-098",
+      "period": "KPSS 2026/1",
+      "placement_type": "merkezi",
+      "institution": "TCDD İşletmesi Genel Müdürlüğü",
+      "title": "İnşaat / Harita Mühendisi",
+      "city": "Sivas",
+      "education_level": "lisans",
+      "education_levels": [
+        "lisans"
+      ],
+      "score_type": "P3",
+      "min_score": 82.9,
+      "max_score": 88.3,
+      "quota": 20,
+      "required_dept_codes": [
+        "4661",
+        "4507"
+      ],
+      "required_cert_codes": [],
+      "special_conditions": [],
+      "min_yds_level": null,
+      "max_age": null,
+      "notes": "Demiryolu hat bakım bölge müdürlükleri."
+    },
+    {
+      "id": "hp-099",
+      "period": "KPSS 2026/1",
+      "placement_type": "merkezi",
+      "institution": "Devlet Su İşleri (DSİ)",
+      "title": "Makine / Jeoloji Mühendisi",
+      "city": "Diyarbakır",
+      "education_level": "lisans",
+      "education_levels": [
+        "lisans"
+      ],
+      "score_type": "P3",
+      "min_score": 82.3,
+      "max_score": 87.8,
+      "quota": 26,
+      "required_dept_codes": [
+        "4639",
+        "4587"
+      ],
+      "required_cert_codes": [
+        "6519"
+      ],
+      "special_conditions": [],
+      "min_yds_level": null,
+      "max_age": null,
+      "notes": "Saha mühendisliği + B ehliyet (6519)."
+    },
+    {
+      "id": "hp-100",
+      "period": "KPSS 2026/1",
+      "placement_type": "merkezi",
+      "institution": "Toprak Mahsulleri Ofisi (TMO)",
+      "title": "Gıda / Ziraat Mühendisi",
+      "city": "Konya",
+      "education_level": "lisans",
+      "education_levels": [
+        "lisans"
+      ],
+      "score_type": "P3",
+      "min_score": 81.4,
+      "max_score": 86.9,
+      "quota": 28,
+      "required_dept_codes": [
+        "4581",
+        "4677"
+      ],
+      "required_cert_codes": [],
+      "special_conditions": [],
+      "min_yds_level": null,
+      "max_age": null,
+      "notes": "399 KHK KİT mühendisi."
+    },
+    {
+      "id": "hp-101",
+      "period": "KPSS 2026/1",
+      "placement_type": "merkezi",
+      "institution": "Makine ve Kimya Endüstrisi (MKE)",
+      "title": "Endüstri / Metalurji Mühendisi",
+      "city": "Kırıkkale",
+      "education_level": "lisans",
+      "education_levels": [
+        "lisans"
+      ],
+      "score_type": "P3",
+      "min_score": 85.1,
+      "max_score": 90.2,
+      "quota": 14,
+      "required_dept_codes": [
+        "4689",
+        "4651"
+      ],
+      "required_cert_codes": [],
+      "special_conditions": [],
+      "min_yds_level": "D",
+      "max_age": null,
+      "notes": "Savunma sanayi KİT kadrosu."
+    },
+    {
+      "id": "hp-102",
+      "period": "KPSS 2026/1",
+      "placement_type": "merkezi",
+      "institution": "Meteoroloji Genel Müdürlüğü (MGM)",
+      "title": "Meteoroloji Mühendisi",
+      "city": "Ankara",
+      "education_level": "lisans",
+      "education_levels": [
+        "lisans"
+      ],
+      "score_type": "P3",
+      "min_score": 74.8,
+      "max_score": 83.2,
+      "quota": 35,
+      "required_dept_codes": [
+        "4577"
+      ],
+      "required_cert_codes": [],
+      "special_conditions": [],
+      "min_yds_level": null,
+      "max_age": null,
+      "notes": "4577 branş avantajıyla 74–76 bandında alım."
+    },
+    {
+      "id": "hp-103",
+      "period": "KPSS 2026/2",
+      "placement_type": "merkezi",
+      "institution": "Sosyal Güvenlik Kurumu (SGK)",
+      "title": "Sosyal Güvenlik / Memur (Lisans)",
+      "city": "Bursa",
+      "education_level": "lisans",
+      "education_levels": [
+        "lisans"
+      ],
+      "score_type": "P3",
+      "min_score": 83.1,
+      "max_score": 88.0,
+      "quota": 30,
+      "required_dept_codes": [
+        "4467",
+        "4421",
+        "4431",
+        "4453",
+        "4459"
+      ],
+      "required_cert_codes": [],
+      "special_conditions": [],
+      "min_yds_level": null,
+      "max_age": null,
+      "notes": "İİBF ve Sosyal Güvenlik lisans."
+    },
+    {
+      "id": "hp-104",
+      "period": "KPSS 2026/2",
+      "placement_type": "merkezi",
+      "institution": "T.C. Sağlık Bakanlığı",
+      "title": "Hemşire (Lisans — Doğu/Güneydoğu)",
+      "city": "Van",
+      "education_level": "lisans",
+      "education_levels": [
+        "lisans"
+      ],
+      "score_type": "P3",
+      "min_score": 66.8,
+      "max_score": 74.5,
+      "quota": 950,
+      "required_dept_codes": [
+        "4605"
+      ],
+      "required_cert_codes": [],
+      "special_conditions": [],
+      "min_yds_level": null,
+      "max_age": null,
+      "notes": "Yüksek kontenjanlı taşra sağlık alımı."
+    },
+    {
+      "id": "hp-105",
+      "period": "KPSS 2026/2",
+      "placement_type": "merkezi",
+      "institution": "T.C. Sağlık Bakanlığı",
+      "title": "Ebe (Lisans)",
+      "city": "Türkiye Geneli",
+      "education_level": "lisans",
+      "education_levels": [
+        "lisans"
+      ],
+      "score_type": "P3",
+      "min_score": 65.2,
+      "max_score": 75.4,
+      "quota": 820,
+      "required_dept_codes": [
+        "4607"
+      ],
+      "required_cert_codes": [],
+      "special_conditions": [],
+      "min_yds_level": null,
+      "max_age": null,
+      "notes": "4607 Ebelik lisansı; yüksek yerleşme oranı."
+    },
+    {
+      "id": "hp-106",
+      "period": "KPSS 2026/2",
+      "placement_type": "merkezi",
+      "institution": "T.C. Sağlık Bakanlığı",
+      "title": "Beslenme ve Diyetetik (Diyetisyen)",
+      "city": "Ankara",
+      "education_level": "lisans",
+      "education_levels": [
+        "lisans"
+      ],
+      "score_type": "P3",
+      "min_score": 85.4,
+      "max_score": 90.3,
+      "quota": 45,
+      "required_dept_codes": [
+        "4747"
+      ],
+      "required_cert_codes": [],
+      "special_conditions": [],
+      "min_yds_level": null,
+      "max_age": null,
+      "notes": "Sınırlı kontenjan nedeniyle 85+ bandında."
+    },
+    {
+      "id": "hp-107",
+      "period": "KPSS 2026/2",
+      "placement_type": "merkezi",
+      "institution": "T.C. Sağlık Bakanlığı",
+      "title": "Dil ve Konuşma Terapisti / Ergoterapist",
+      "city": "İstanbul",
+      "education_level": "lisans",
+      "education_levels": [
+        "lisans"
+      ],
+      "score_type": "P3",
+      "min_score": 71.9,
+      "max_score": 81.2,
+      "quota": 60,
+      "required_dept_codes": [
+        "4761",
+        "4763",
+        "4765"
+      ],
+      "required_cert_codes": [],
+      "special_conditions": [],
+      "min_yds_level": null,
+      "max_age": null,
+      "notes": "Yeni sağlık branşları, düşük rekabet avantajı."
+    },
+    {
+      "id": "hp-108",
+      "period": "KPSS 2026/2",
+      "placement_type": "merkezi",
+      "institution": "T.C. Çevre, Şehircilik ve İklim Değişikliği Bak.",
+      "title": "Mimar / Şehir Plancısı",
+      "city": "İzmir",
+      "education_level": "lisans",
+      "education_levels": [
+        "lisans"
+      ],
+      "score_type": "P3",
+      "min_score": 84.6,
+      "max_score": 90.1,
+      "quota": 18,
+      "required_dept_codes": [
+        "4503",
+        "4509"
+      ],
+      "required_cert_codes": [],
+      "special_conditions": [],
+      "min_yds_level": null,
+      "max_age": null,
+      "notes": "4503 Mimarlık ve 4509 Şehir ve Bölge Planlama."
+    },
+    {
+      "id": "hp-109",
+      "period": "KPSS 2026/2",
+      "placement_type": "merkezi",
+      "institution": "T.C. Kültür ve Turizm Bakanlığı",
+      "title": "Müze Araştırmacısı (Arkeoloji / Sanat Tarihi)",
+      "city": "Muğla",
+      "education_level": "lisans",
+      "education_levels": [
+        "lisans"
+      ],
+      "score_type": "P3",
+      "min_score": 79.2,
+      "max_score": 85.4,
+      "quota": 22,
+      "required_dept_codes": [
+        "4127",
+        "4141"
+      ],
+      "required_cert_codes": [],
+      "special_conditions": [],
+      "min_yds_level": null,
+      "max_age": null,
+      "notes": "Kültür varlıkları ve müze kadroları."
+    },
+    {
+      "id": "hp-110",
+      "period": "2026 Açıktan/4B",
+      "placement_type": "aciktan_4b",
+      "institution": "T.C. Gençlik ve Spor Bakanlığı (KYK)",
+      "title": "Yurt Yönetim Personeli (4/B)",
+      "city": "Ankara",
+      "education_level": "lisans",
+      "education_levels": [
+        "lisans"
+      ],
+      "score_type": "P3",
+      "min_score": 75.6,
+      "max_score": 84.1,
+      "quota": 500,
+      "required_dept_codes": [
+        "4001",
+        "4431",
+        "4459",
+        "4177",
+        "4133"
+      ],
+      "required_cert_codes": [],
+      "special_conditions": [],
+      "min_yds_level": null,
+      "max_age": null,
+      "notes": "Sözlü mülakat + KPSS P3; KYK yurtları."
+    },
+    {
+      "id": "hp-111",
+      "period": "2026 Açıktan/4B",
+      "placement_type": "aciktan_4b",
+      "institution": "T.C. Adalet Bakanlığı (CTE)",
+      "title": "İnfaz ve Koruma Memuru (İKM - Lisans)",
+      "city": "İstanbul",
+      "education_level": "lisans",
+      "education_levels": [
+        "lisans"
+      ],
+      "score_type": "P3",
+      "min_score": 71.2,
+      "max_score": 79.0,
+      "quota": 1650,
+      "required_dept_codes": [
+        "4001"
+      ],
+      "required_cert_codes": [],
+      "special_conditions": [],
+      "min_yds_level": null,
+      "max_age": 30,
+      "notes": "70 barajı + 30 yaş + boy/kilo şartı."
+    },
+    {
+      "id": "hp-112",
+      "period": "2026 Açıktan/4B",
+      "placement_type": "aciktan_4b",
+      "institution": "T.C. Adalet Bakanlığı",
+      "title": "Zabıt Katibi (4/B - Lisans)",
+      "city": "Ankara",
+      "education_level": "lisans",
+      "education_levels": [
+        "lisans"
+      ],
+      "score_type": "P3",
+      "min_score": 72.4,
+      "max_score": 81.2,
+      "quota": 900,
+      "required_dept_codes": [
+        "4001",
+        "4419"
+      ],
+      "required_cert_codes": [
+        "6506"
+      ],
+      "special_conditions": [],
+      "min_yds_level": null,
+      "max_age": null,
+      "notes": "3 dakikada 90 net kelime klavye sınavı."
+    },
+    {
+      "id": "hp-113",
+      "period": "2026 Açıktan/4B",
+      "placement_type": "aciktan_4b",
+      "institution": "İzmir / Kadıköy / Mersin Belediyeleri",
+      "title": "Zabıta Memuru (Lisans)",
+      "city": "İstanbul",
+      "education_level": "lisans",
+      "education_levels": [
+        "lisans"
+      ],
+      "score_type": "P3",
+      "min_score": 72.9,
+      "max_score": 81.4,
+      "quota": 110,
+      "required_dept_codes": [
+        "4001",
+        "4431",
+        "4459",
+        "4469"
+      ],
+      "required_cert_codes": [
+        "6519"
+      ],
+      "special_conditions": [],
+      "min_yds_level": null,
+      "max_age": 30,
+      "notes": "B sınıfı ehliyet (6519) + 30 yaş + boy şartı."
+    },
+    {
+      "id": "hp-114",
+      "period": "KPSS 2026/1",
+      "placement_type": "merkezi",
+      "institution": "T.C. Sağlık Bakanlığı",
+      "title": "Tıbbi Dokümantasyon ve Sekreter (Ön Lisans)",
+      "city": "İstanbul",
+      "education_level": "onlisans",
+      "education_levels": [
+        "onlisans"
+      ],
+      "score_type": "P93",
+      "min_score": 78.9,
+      "max_score": 84.8,
+      "quota": 1400,
+      "required_dept_codes": [
+        "3021"
+      ],
+      "required_cert_codes": [],
+      "special_conditions": [],
+      "min_yds_level": null,
+      "max_age": null,
+      "notes": "3021 TDS yüksek kontenjanlı merkezi atama."
+    },
+    {
+      "id": "hp-115",
+      "period": "KPSS 2026/1",
+      "placement_type": "merkezi",
+      "institution": "T.C. Sağlık Bakanlığı",
+      "title": "İlk ve Acil Yardım Teknikeri (Paramedik)",
+      "city": "Ankara",
+      "education_level": "onlisans",
+      "education_levels": [
+        "onlisans"
+      ],
+      "score_type": "P93",
+      "min_score": 79.2,
+      "max_score": 85.4,
+      "quota": 900,
+      "required_dept_codes": [
+        "3011"
+      ],
+      "required_cert_codes": [],
+      "special_conditions": [],
+      "min_yds_level": null,
+      "max_age": null,
+      "notes": "3011 Paramedik taşra/merkez 112 istasyonları."
+    },
+    {
+      "id": "hp-116",
+      "period": "KPSS 2026/1",
+      "placement_type": "merkezi",
+      "institution": "T.C. Sağlık Bakanlığı",
+      "title": "Ağız ve Diş Sağlığı / Eczane / Odyometri Teknikeri",
+      "city": "İzmir",
+      "education_level": "onlisans",
+      "education_levels": [
+        "onlisans"
+      ],
+      "score_type": "P93",
+      "min_score": 82.1,
+      "max_score": 87.3,
+      "quota": 340,
+      "required_dept_codes": [
+        "3007",
+        "3023",
+        "3037"
+      ],
+      "required_cert_codes": [],
+      "special_conditions": [],
+      "min_yds_level": null,
+      "max_age": null,
+      "notes": "Sağlık teknikeri kadroları."
+    },
+    {
+      "id": "hp-117",
+      "period": "KPSS 2026/1",
+      "placement_type": "merkezi",
+      "institution": "TEİAŞ (399 KİT)",
+      "title": "Tekniker (Elektrik / Enerji Dağıtım)",
+      "city": "Konya",
+      "education_level": "onlisans",
+      "education_levels": [
+        "onlisans"
+      ],
+      "score_type": "P93",
+      "min_score": 80.4,
+      "max_score": 86.2,
+      "quota": 48,
+      "required_dept_codes": [
+        "3293",
+        "3285"
+      ],
+      "required_cert_codes": [],
+      "special_conditions": [],
+      "min_yds_level": null,
+      "max_age": null,
+      "notes": "399 KHK yüksek maaşlı KİT tekniker kadrosu."
+    },
+    {
+      "id": "hp-118",
+      "period": "KPSS 2026/1",
+      "placement_type": "merkezi",
+      "institution": "TCDD Taşımacılık A.Ş.",
+      "title": "Raylı Sistemler Teknikeri / Makinist",
+      "city": "Eskişehir",
+      "education_level": "onlisans",
+      "education_levels": [
+        "onlisans"
+      ],
+      "score_type": "P93",
+      "min_score": 76.8,
+      "max_score": 83.5,
+      "quota": 60,
+      "required_dept_codes": [
+        "3373",
+        "3315",
+        "3317"
+      ],
+      "required_cert_codes": [],
+      "special_conditions": [],
+      "min_yds_level": null,
+      "max_age": null,
+      "notes": "Raylı sistemler önlisans branş avantajı."
+    },
+    {
+      "id": "hp-119",
+      "period": "KPSS 2026/1",
+      "placement_type": "merkezi",
+      "institution": "Devlet Su İşleri (DSİ)",
+      "title": "Tekniker (Sondaj / Harita / İnşaat)",
+      "city": "Kayseri",
+      "education_level": "onlisans",
+      "education_levels": [
+        "onlisans"
+      ],
+      "score_type": "P93",
+      "min_score": 78.2,
+      "max_score": 84.4,
+      "quota": 35,
+      "required_dept_codes": [
+        "3275",
+        "3327",
+        "3331"
+      ],
+      "required_cert_codes": [
+        "6519"
+      ],
+      "special_conditions": [],
+      "min_yds_level": null,
+      "max_age": null,
+      "notes": "Bölge müdürlükleri saha teknikeri."
+    },
+    {
+      "id": "hp-120",
+      "period": "KPSS 2026/1",
+      "placement_type": "merkezi",
+      "institution": "DHMİ (399 KİT)",
+      "title": "ARFF / Apron / İşletme Memuru (Ön Lisans)",
+      "city": "Antalya",
+      "education_level": "onlisans",
+      "education_levels": [
+        "onlisans"
+      ],
+      "score_type": "P93",
+      "min_score": 87.6,
+      "max_score": 93.4,
+      "quota": 22,
+      "required_dept_codes": [
+        "3001",
+        "3229",
+        "3365"
+      ],
+      "required_cert_codes": [
+        "6519"
+      ],
+      "special_conditions": [],
+      "min_yds_level": null,
+      "max_age": null,
+      "notes": "Sivil havacılık KİT kadroları."
+    },
+    {
+      "id": "hp-121",
+      "period": "KPSS 2026/2",
+      "placement_type": "merkezi",
+      "institution": "Nüfus ve Vatandaşlık İşleri",
+      "title": "VHKİ (Ön Lisans — Nüfus)",
+      "city": "Adana",
+      "education_level": "onlisans",
+      "education_levels": [
+        "onlisans"
+      ],
+      "score_type": "P93",
+      "min_score": 83.1,
+      "max_score": 87.9,
+      "quota": 45,
+      "required_dept_codes": [
+        "3001",
+        "3199",
+        "3179"
+      ],
+      "required_cert_codes": [
+        "6225"
+      ],
+      "special_conditions": [],
+      "min_yds_level": null,
+      "max_age": null,
+      "notes": "3199 Nüfus ve Vatandaşlık + 6225 sertifika."
+    },
+    {
+      "id": "hp-122",
+      "period": "KPSS 2026/2",
+      "placement_type": "merkezi",
+      "institution": "T.C. Adalet Bakanlığı",
+      "title": "Ceza İnfaz / Adalet Büro Memuru",
+      "city": "Bursa",
+      "education_level": "onlisans",
+      "education_levels": [
+        "onlisans"
+      ],
+      "score_type": "P93",
+      "min_score": 80.7,
+      "max_score": 86.1,
+      "quota": 30,
+      "required_dept_codes": [
+        "3003",
+        "3203"
+      ],
+      "required_cert_codes": [
+        "6225"
+      ],
+      "special_conditions": [],
+      "min_yds_level": null,
+      "max_age": null,
+      "notes": "Adalet ve Ceza İnfaz MYO mezunları."
+    },
+    {
+      "id": "hp-123",
+      "period": "2026 Açıktan/4B",
+      "placement_type": "aciktan_4b",
+      "institution": "T.C. Adalet Bakanlığı (CTE)",
+      "title": "İnfaz ve Koruma Memuru (İKM - Ön Lisans)",
+      "city": "Türkiye Geneli",
+      "education_level": "onlisans",
+      "education_levels": [
+        "onlisans"
+      ],
+      "score_type": "P93",
+      "min_score": 70.6,
+      "max_score": 78.0,
+      "quota": 1500,
+      "required_dept_codes": [
+        "3001",
+        "3003",
+        "3203"
+      ],
+      "required_cert_codes": [],
+      "special_conditions": [],
+      "min_yds_level": null,
+      "max_age": 30,
+      "notes": "KPSS P93 70+ ve 30 yaş şartı."
+    },
+    {
+      "id": "hp-124",
+      "period": "2026 Açıktan/4B",
+      "placement_type": "aciktan_4b",
+      "institution": "Büyükşehir Belediyeleri (Ortak)",
+      "title": "Zabıta Memuru (Ön Lisans)",
+      "city": "Mersin",
+      "education_level": "onlisans",
+      "education_levels": [
+        "onlisans"
+      ],
+      "score_type": "P93",
+      "min_score": 71.8,
+      "max_score": 79.8,
+      "quota": 90,
+      "required_dept_codes": [
+        "3001",
+        "3207",
+        "3225"
+      ],
+      "required_cert_codes": [
+        "6519"
+      ],
+      "special_conditions": [],
+      "min_yds_level": null,
+      "max_age": 30,
+      "notes": "3207 Mahalli İdareler avantajı + B ehliyet."
+    },
+    {
+      "id": "hp-125",
+      "period": "2026 Açıktan/4B",
+      "placement_type": "aciktan_4b",
+      "institution": "Büyükşehir Belediyeleri (Ortak)",
+      "title": "İtfaiye Eri (Ön Lisans)",
+      "city": "Ankara",
+      "education_level": "onlisans",
+      "education_levels": [
+        "onlisans"
+      ],
+      "score_type": "P93",
+      "min_score": 66.2,
+      "max_score": 75.8,
+      "quota": 120,
+      "required_dept_codes": [
+        "3005",
+        "3001"
+      ],
+      "required_cert_codes": [
+        "6551"
+      ],
+      "special_conditions": [],
+      "min_yds_level": null,
+      "max_age": 30,
+      "notes": "C sınıfı ehliyet (6551) + 30 yaş + parkur."
+    },
+    {
+      "id": "hp-126",
+      "period": "2026 Açıktan/4B",
+      "placement_type": "aciktan_4b",
+      "institution": "KYK / Devlet Üniversiteleri (4/B)",
+      "title": "Koruma ve Güvenlik Görevlisi (4/B - Ön Lisans)",
+      "city": "Türkiye Geneli",
+      "education_level": "onlisans",
+      "education_levels": [
+        "onlisans"
+      ],
+      "score_type": "P93",
+      "min_score": 67.4,
+      "max_score": 76.2,
+      "quota": 320,
+      "required_dept_codes": [
+        "3001",
+        "3389"
+      ],
+      "required_cert_codes": [
+        "6217"
+      ],
+      "special_conditions": [],
+      "min_yds_level": null,
+      "max_age": 35,
+      "notes": "6217 ÖGG kimlik kartıyla mülakatsız 4/B."
+    },
+    {
+      "id": "hp-127",
+      "period": "KPSS 2026/1",
+      "placement_type": "merkezi",
+      "institution": "T.C. Sağlık Bakanlığı",
+      "title": "Ortaöğretim Sağlık Teknisyeni (Hemşire/ATT)",
+      "city": "İstanbul",
+      "education_level": "ortaogretim",
+      "education_levels": [
+        "ortaogretim"
+      ],
+      "score_type": "P94",
+      "min_score": 80.5,
+      "max_score": 86.9,
+      "quota": 180,
+      "required_dept_codes": [
+        "2039",
+        "2085"
+      ],
+      "required_cert_codes": [],
+      "special_conditions": [],
+      "min_yds_level": null,
+      "max_age": null,
+      "notes": "Sağlık Meslek Lisesi merkezi kadro."
+    },
+    {
+      "id": "hp-128",
+      "period": "KPSS 2026/1",
+      "placement_type": "merkezi",
+      "institution": "Karayolları / DSİ",
+      "title": "Teknisyen (Elektrik / Makine / Raylı Sistem)",
+      "city": "Kayseri",
+      "education_level": "ortaogretim",
+      "education_levels": [
+        "ortaogretim"
+      ],
+      "score_type": "P94",
+      "min_score": 76.9,
+      "max_score": 83.2,
+      "quota": 60,
+      "required_dept_codes": [
+        "2023",
+        "2055",
+        "2081"
+      ],
+      "required_cert_codes": [],
+      "special_conditions": [],
+      "min_yds_level": null,
+      "max_age": null,
+      "notes": "Meslek lisesi alan kodu avantajı."
+    },
+    {
+      "id": "hp-129",
+      "period": "KPSS 2026/2",
+      "placement_type": "merkezi",
+      "institution": "Devlet Hastaneleri / MEB",
+      "title": "Kaloriferci / Teknisyen (Tesisat)",
+      "city": "Konya",
+      "education_level": "ortaogretim",
+      "education_levels": [
+        "ortaogretim"
+      ],
+      "score_type": "P94",
+      "min_score": 72.4,
+      "max_score": 79.6,
+      "quota": 45,
+      "required_dept_codes": [
+        "2001",
+        "2061"
+      ],
+      "required_cert_codes": [
+        "6567"
+      ],
+      "special_conditions": [],
+      "min_yds_level": null,
+      "max_age": null,
+      "notes": "6567 Doğalgaz/Kalorifer Ateşçisi belgesiyle düşük taban."
+    },
+    {
+      "id": "hp-130",
+      "period": "2026 Açıktan/4B",
+      "placement_type": "aciktan_4b",
+      "institution": "T.C. Adalet Bakanlığı (CTE)",
+      "title": "İnfaz ve Koruma Memuru (İKM - Lise)",
+      "city": "Türkiye Geneli",
+      "education_level": "ortaogretim",
+      "education_levels": [
+        "ortaogretim"
+      ],
+      "score_type": "P94",
+      "min_score": 71.1,
+      "max_score": 78.5,
+      "quota": 2100,
+      "required_dept_codes": [
+        "2001"
+      ],
+      "required_cert_codes": [],
+      "special_conditions": [],
+      "min_yds_level": null,
+      "max_age": 30,
+      "notes": "Lise P94 70+ en yüksek kontenjanlı 4/B/memur kapısı."
+    },
+    {
+      "id": "hp-131",
+      "period": "2026 Açıktan/4B",
+      "placement_type": "aciktan_4b",
+      "institution": "KYK / Üniversiteler (4/B)",
+      "title": "Destek Personeli — Temizlik / Bakım (Lise)",
+      "city": "Türkiye Geneli",
+      "education_level": "ortaogretim",
+      "education_levels": [
+        "ortaogretim"
+      ],
+      "score_type": "P94",
+      "min_score": 66.2,
+      "max_score": 74.1,
+      "quota": 800,
+      "required_dept_codes": [
+        "2001"
+      ],
+      "required_cert_codes": [],
+      "special_conditions": [],
+      "min_yds_level": null,
+      "max_age": 35,
+      "notes": "Sertifikasız mülakatsız 4/B destek."
+    },
+    {
+      "id": "hp-132",
+      "period": "2026 Açıktan/4B",
+      "placement_type": "aciktan_4b",
+      "institution": "KYK / Hastaneler (4/B)",
+      "title": "Koruma ve Güvenlik Görevlisi (4/B - Lise)",
+      "city": "Türkiye Geneli",
+      "education_level": "ortaogretim",
+      "education_levels": [
+        "ortaogretim"
+      ],
+      "score_type": "P94",
+      "min_score": 64.9,
+      "max_score": 73.8,
+      "quota": 1050,
+      "required_dept_codes": [
+        "2001"
+      ],
+      "required_cert_codes": [
+        "6217"
+      ],
+      "special_conditions": [],
+      "min_yds_level": null,
+      "max_age": 35,
+      "notes": "6217 ÖGG kimliğiyle lise 65+ P94 yerleşme fırsatı."
     }
   ]
 }

@@ -90,14 +90,19 @@ html[data-theme="dark"] {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 12px;
   flex-wrap: wrap;
-  padding: 10px 14px;
-  margin-bottom: 10px;
+  padding: 12px 16px;
+  margin-bottom: 12px;
   background: var(--bg-surface);
   border: 1px solid var(--border-color);
-  border-radius: var(--radius-lg);
+  border-left: 4px solid var(--brand-navy);
+  border-radius: var(--radius-md);
   box-shadow: var(--shadow-sm);
+}
+
+html.dark .robot-command-bar {
+  border-left-color: #E0A526;
 }
 
 .cmd-persona-sel {

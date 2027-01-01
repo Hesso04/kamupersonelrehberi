@@ -7,9 +7,9 @@
 
 :root {
   color-scheme: light;
-  --bg-page: #F4F6F8;
+  --bg-page: #F5F7FA;
   --bg-surface: #FFFFFF;
-  --bg-subtle: #EDF1F5;
+  --bg-subtle: #EDF2F7;
   --bg-hover: #F8FAFC;
 
   --text-primary: #0F172A;
@@ -21,6 +21,8 @@
   --brand-blue: #1D5B8C;
   --brand-blue-soft: #EBF3FA;
   --brand-link: #1D5B8C;
+  --brand-gold: #E0A526;
+  --brand-gold-soft: #FEF8E7;
 
   --accent-emerald: #0F766E;
   --accent-emerald-bg: #ECFDF5;
@@ -32,11 +34,11 @@
   --border-color: #E2E8F0;
   --border-strong: #CBD5E1;
 
-  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
-  --shadow-md: 0 6px 20px -4px rgba(15, 23, 42, 0.08);
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.03);
+  --shadow-md: 0 8px 24px -6px rgba(15, 23, 42, 0.08);
 
   --radius-sm: 6px;
-  --radius-md: 10px;
+  --radius-md: 12px;
   --radius-lg: 14px;
 
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -153,8 +155,86 @@ section[id],
 }
 
 /* ==========================================================================
-   1. ÜST SON DAKİKA KAYAN ŞERİT (BREAKING NEWS TICKER)
+   1. ÜST KURUMSAL ŞERİT (UTILITY BAR) & KUTU İÇİ SON DAKİKA ŞERİDİ
    ========================================================================== */
+.top-utility-bar {
+  background: var(--brand-navy-dark);
+  color: #CBD5E1;
+  font-size: 0.75rem;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.top-utility-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+}
+
+.top-utility-date {
+  font-weight: 600;
+  color: #E2E8F0;
+  white-space: nowrap;
+  font-size: 0.74rem;
+}
+
+.top-utility-links {
+  display: none;
+  align-items: center;
+  gap: 14px;
+  white-space: nowrap;
+}
+
+@media (min-width: 720px) {
+  .top-utility-links {
+    display: flex;
+  }
+}
+
+.top-utility-links a {
+  color: #CBD5E1;
+  font-weight: 500;
+  transition: color 140ms ease;
+  position: relative;
+}
+
+.top-utility-links a + a::before {
+  content: "";
+  position: absolute;
+  left: -8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1px;
+  height: 11px;
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.top-utility-links a:hover {
+  color: #FFFFFF;
+}
+
+/* Kutu içi Son Dakika şeridi (memurkpss ilhamlı, KPR lacivert rozetli) */
+.breaking-strip-wrap {
+  padding: 12px 0 2px 0;
+}
+
+.breaking-strip-box {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 12px 6px 6px;
+  min-height: 44px;
+  overflow: hidden;
+}
+
 .top-ticker-bar {
   background: var(--brand-navy);
   color: #FFFFFF;
@@ -177,14 +257,14 @@ section[id],
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: var(--brand-navy-dark);
-  color: #E2E8F0;
-  font-weight: 700;
-  font-size: 0.72rem;
-  letter-spacing: 0.04em;
+  background: var(--brand-navy);
+  color: #FFFFFF;
+  font-weight: 800;
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
-  padding: 4px 10px;
-  border-radius: 4px;
+  padding: 6px 12px;
+  border-radius: 7px;
   white-space: nowrap;
   flex-shrink: 0;
 }
@@ -193,12 +273,13 @@ section[id],
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #34D399;
+  background: #F5B82E;
   display: inline-block;
 }
 
 .ticker-viewport {
   flex: 1;
+  min-width: 0;
   overflow: hidden;
   white-space: nowrap;
   position: relative;
@@ -207,13 +288,13 @@ section[id],
 }
 
 .ticker-viewport:has(.ticker-track) {
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 2.5%, #000 97%, transparent 100%);
-  mask-image: linear-gradient(90deg, transparent 0%, #000 2.5%, #000 97%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 2%, #000 97%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 2%, #000 97%, transparent 100%);
 }
 
 .ticker-track {
   display: inline-flex;
-  gap: 32px;
+  gap: 30px;
   animation: tickerScroll 62s linear infinite;
   will-change: transform;
 }
@@ -223,13 +304,23 @@ section[id],
 }
 
 .ticker-item {
-  color: #E2E8F0;
+  color: var(--text-primary);
+  font-size: 0.82rem;
   font-weight: 500;
   transition: color 150ms;
 }
 
+.ticker-item strong {
+  color: var(--brand-navy);
+  font-weight: 700;
+}
+
+html.dark .ticker-item strong {
+  color: #7DD3FC;
+}
+
 .ticker-item:hover {
-  color: #FFFFFF;
+  color: var(--brand-blue);
   text-decoration: underline;
 }
 
@@ -382,36 +473,15 @@ section[id],
   background: var(--brand-blue-soft);
 }
 
-.header-tg-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: 38px;
-  padding: 0 13px;
-  border-radius: 8px;
-  background: var(--brand-navy);
-  color: #FFFFFF;
-  font-size: 0.82rem;
-  font-weight: 600;
-  transition: background-color 150ms ease;
-}
-
-.header-tg-btn:hover { background: var(--brand-blue); }
-
-@media (max-width: 640px) {
-  .header-tg-btn span { display: none; }
-  .header-tg-btn { padding: 0; width: 38px; min-width: 38px; justify-content: center; }
-}
-
 @media (max-width: 420px) {
   .portal-container { padding: 0 10px; }
-  .header-main-row { gap: 6px; padding: 9px 0; }
-  .brand-lockup { gap: 5px; }
+  .header-main-row { gap: 5px; padding: 9px 0; }
+  .brand-lockup { gap: 6px; }
   .brand-emblem { width: 28px; height: 28px; }
-  .brand-name { font-size: 0.84rem; letter-spacing: -0.025em; }
+  .brand-name { font-size: 0.8rem; letter-spacing: -0.03em; }
+  .brand-tagline { display: none; }
   .header-right-tools { gap: 4px; }
-  .icon-tool-btn,
-  .header-tg-btn { width: 32px; min-width: 32px; height: 32px; padding: 0; }
+  .icon-tool-btn { width: 32px; min-width: 32px; height: 32px; padding: 0; }
 }
 
 .ticker-static-item {
@@ -421,19 +491,27 @@ section[id],
   white-space: nowrap;
 }
 
-/* Yatay Kategori Menüsü */
+/* Koyu KPR Lacivert Tek Satır Ana Navigasyon Barı */
 .header-nav-bar {
-  border-top: 1px solid var(--border-color);
-  background: var(--bg-surface);
+  background: var(--brand-navy);
+  border-top: none;
+  border-bottom: 2px solid var(--brand-navy-dark);
+}
+
+html.dark .header-nav-bar {
+  background: #102C46;
+  border-bottom-color: #081826;
 }
 
 .header-nav-list {
   display: flex;
   align-items: center;
-  gap: 4px;
+  flex-wrap: nowrap;
+  gap: 2px;
   overflow-x: auto;
   scrollbar-width: none;
-  padding: 6px 0;
+  padding: 0;
+  min-height: 44px;
 }
 
 .header-nav-list::-webkit-scrollbar { display: none; }
@@ -442,29 +520,43 @@ section[id],
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  min-height: 36px;
-  padding: 6px 11px;
-  border-radius: 6px;
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--text-secondary);
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 0;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.9);
   white-space: nowrap;
-  transition: color 150ms ease, background-color 150ms ease;
+  flex-shrink: 0;
+  border-bottom: 3px solid transparent;
+  transition: color 140ms ease, background-color 140ms ease, border-color 140ms ease;
 }
 
-.header-nav-link:hover,
+.header-nav-link:hover {
+  color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.1);
+}
+
 .header-nav-link.active {
-  color: var(--brand-navy);
-  background: var(--brand-blue-soft);
+  color: #FFFFFF;
+  background: var(--brand-blue);
+  border-bottom-color: #F5B82E;
 }
 
 html.dark .header-nav-link:hover,
 html.dark .header-nav-link.active {
-  color: #93C5FD;
+  color: #FFFFFF;
 }
 
 .header-nav-link.urgent-link {
-  color: var(--accent-red);
+  color: #FDE68A;
+}
+
+.header-nav-link.urgent-link:hover,
+.header-nav-link.urgent-link.active {
+  color: #FFFFFF;
+  background: #991B1B;
+  border-bottom-color: #FDE68A;
 }
 
 /* Ana Sayfa Anlamsal H1 Şeridi */
@@ -681,34 +773,59 @@ html.dark .header-nav-link.active {
    ========================================================================== */
 .section-header-bar {
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
-  border-bottom: 2px solid var(--brand-navy);
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 10px;
   margin-bottom: 16px;
   gap: 12px;
 }
 
 .section-header-tab {
-  background: var(--brand-navy);
-  color: #FFFFFF;
-  font-size: 0.92rem;
-  font-weight: 700;
-  padding: 7px 16px;
-  border-radius: 6px 6px 0 0;
+  position: relative;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 1.02rem;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  padding: 2px 0 2px 12px;
+  border-radius: 0;
   display: inline-flex;
   align-items: center;
   gap: 8px;
 }
 
-.section-header-more {
-  font-size: 0.84rem;
-  font-weight: 600;
-  color: var(--brand-link);
-  padding-bottom: 6px;
-  white-space: nowrap;
+.section-header-tab::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 2px;
+  bottom: 2px;
+  width: 4px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, var(--brand-navy) 0%, #E0A526 100%);
 }
 
-.section-header-more:hover { text-decoration: underline; }
+html.dark .section-header-tab::before {
+  background: linear-gradient(180deg, #3882C4 0%, #F5B82E 100%);
+}
+
+.section-header-more {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--brand-link);
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: var(--brand-blue-soft);
+  white-space: nowrap;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.section-header-more:hover {
+  background: var(--brand-navy);
+  color: #FFFFFF;
+  text-decoration: none;
+}
 
 .edu-bar-section {
   padding: 20px 0 8px 0;
