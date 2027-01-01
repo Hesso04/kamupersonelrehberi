@@ -17,7 +17,7 @@
   var FIREBASE_SCRIPTS = [
     "https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js",
     "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js",
-    "/assets/js/firebase_client.js?v=6.3.0"
+    "/assets/js/firebase_client.js?v=6.4.0"
   ];
 
   // Resmî ÖSYM sınav tarihleri (osym.gov.tr — Ön Lisans ve Ortaöğretim 2 yılda bir yalnızca çift yıllarda yapılır)
@@ -70,7 +70,16 @@
     activeModal: null,
     toastTimer: null,
     pendingAction: null,
-    consentSaving: false
+    consentSaving: false,
+    unreadInboxCount: 0,
+    inboxThreads: [],
+    inboxMeta: null,
+    inboxLoaded: false,
+    inboxLoading: false,
+    inboxError: "",
+    inboxSchemaMissing: false,
+    accountTab: "profile",
+    activeThreadId: null
   };
 
   /* ------------------------------------------------------------------
@@ -137,12 +146,16 @@
     }
     var prof = (memberRec && memberRec.profile_json) || {};
     var fullName = String((memberRec && memberRec.full_name) || prof.full_name || user.displayName || "").trim();
+    var unreadVal = (memberRec && memberRec.unread_inbox_count !== undefined && memberRec.unread_inbox_count !== null)
+      ? Math.max(0, Number(memberRec.unread_inbox_count) || 0)
+      : Math.max(0, Number(state.unreadInboxCount) || 0);
     var hint = {
       uid: user.uid,
       email: user.email || "",
       name: fullName || (user.email ? user.email.split("@")[0] : "Üye"),
       pre_completed: Boolean(prof.robot_pre_profile_completed || (memberRec && memberRec.onboarding_completed)),
-      consent_ok: hasValidLegalConsent(memberRec)
+      consent_ok: hasValidLegalConsent(memberRec),
+      unread_count: unreadVal
     };
     try { localStorage.setItem(AUTH_HINT_LS_KEY, JSON.stringify(hint)); } catch (_) {}
   }
@@ -509,6 +522,13 @@
       state.user = user || null;
       if (!user) {
         state.memberRecord = null;
+        state.unreadInboxCount = 0;
+        state.inboxThreads = [];
+        state.inboxMeta = null;
+        state.inboxLoaded = false;
+        state.inboxError = "";
+        state.inboxSchemaMissing = false;
+        state.activeThreadId = null;
         saveAuthHint(null, null);
         renderHeaderButton();
         return;
@@ -519,6 +539,9 @@
         var rec = await root.KPRFirebase.fetchMemberRecord(user);
         if (state.consentSaving) return;
         state.memberRecord = rec;
+        if (rec && rec.unread_inbox_count !== undefined && rec.unread_inbox_count !== null) {
+          state.unreadInboxCount = Math.max(0, Number(rec.unread_inbox_count) || 0);
+        }
         saveAuthHint(user, rec);
         renderHeaderButton();
 
@@ -532,7 +555,13 @@
             await persistLegalConsentRecord(pendingConsent);
             setPendingConsentDraft(null);
             if (!isRobotPage) {
-              openPostSignupWelcomeModal();
+              if (state.pendingAction === "support" || state.pendingAction === "inbox") {
+                var actTab = state.pendingAction;
+                state.pendingAction = null;
+                openAccountModal(actTab);
+              } else {
+                openPostSignupWelcomeModal();
+              }
             }
           } else {
             openMandatoryConsentGateModal();
@@ -545,6 +574,14 @@
           closeModal();
         }
 
+        // Bekleyen destek / mesaj kutusu yönlendirmesi
+        if (state.pendingAction === "support" || state.pendingAction === "inbox") {
+          var nextTab = state.pendingAction;
+          state.pendingAction = null;
+          openAccountModal(nextTab);
+          return;
+        }
+
         // 2. Kayıt tamam ama Atama Robotu ön profili hiç sorulmamışsa (ve robot sayfasında değilsek)
         var prof = (rec && rec.profile_json) || {};
         if (!isRobotPage && state.activeModal === "auth" && !prof.robot_pre_profile_prompted && !prof.robot_pre_profile_completed && !rec.onboarding_completed) {
@@ -552,7 +589,7 @@
         } else if (state.activeModal === "auth") {
           closeModal();
         } else if (state.activeModal === "account") {
-          openAccountModal();
+          openAccountModal(state.accountTab || "profile");
         }
       } catch (e) {
         // Ağ hatasında kullanıcı oturumunu silme ve consent_gate açma
@@ -647,13 +684,20 @@
         : (hint.name || hint.email || "Üye");
       var initials = getInitials(labelName);
       var first = getFirstName(labelName);
+      var unread = state.user
+        ? Math.max(0, Number(state.unreadInboxCount) || 0)
+        : Math.max(0, Number(hint && hint.unread_count) || 0);
+      var badgeHtml = unread > 0
+        ? '<span class="header-auth-unread" aria-label="' + escHtml(String(unread)) + ' okunmamış mesaj">' + escHtml(unread > 9 ? "9+" : String(unread)) + '</span>'
+        : '';
       btn.classList.add("is-member");
-      btn.setAttribute("aria-label", "Hesabım (" + first + ")");
-      btn.title = "Hesabım & Atama Robotu Profilim";
+      btn.setAttribute("aria-label", unread > 0 ? ("Hesabım (" + first + ", " + unread + " okunmamış mesaj)") : ("Hesabım (" + first + ")"));
+      btn.title = unread > 0 ? ("Hesabım • " + unread + " okunmamış mesajınız var") : "Hesabım, Mesaj Kutusu & Destek";
       btn.innerHTML =
         '<span class="header-auth-avatar" aria-hidden="true">' + escHtml(initials) + '</span>' +
         '<span class="header-auth-lbl-full">' + escHtml(first) + '</span>' +
-        '<span class="header-auth-lbl-short">Hesap</span>';
+        '<span class="header-auth-lbl-short">Hesap</span>' +
+        badgeHtml;
     } else {
       btn.classList.remove("is-member");
       btn.setAttribute("aria-label", "Üye Ol veya Giriş Yap");
@@ -1469,9 +1513,141 @@
   }
 
   /* ------------------------------------------------------------------
-     5. HESABIM PANELİ (TÜM SAYFALARDAN ERİŞİLEBİLİR)
+     5. HESABIM PANELİ: PROFİL + MESAJ KUTUSU + DESTEK / BİLDİR
      ------------------------------------------------------------------ */
-  function openAccountModal() {
+  var INBOX_CATEGORY_META = {
+    destek: { label: "Canlı Destek", cls: "" },
+    istek: { label: "İstek / Öneri", cls: "" },
+    sikayet: { label: "Şikayet", cls: "cat-uyari" },
+    ilan_hatasi: { label: "İlan / PDF Hatası", cls: "" },
+    kvkk: { label: "KVKK / Hesap", cls: "cat-duyuru" },
+    patron_mesaj: { label: "Yönetim Mesajı", cls: "cat-mesaj" },
+    patron_duyuru: { label: "Yönetim Duyurusu", cls: "cat-duyuru" },
+    patron_uyari: { label: "Resmî Uyarı", cls: "cat-uyari" }
+  };
+
+  var INBOX_STATUS_META = {
+    open: { label: "Açık", cls: "st-open" },
+    in_progress: { label: "İnceleniyor", cls: "st-in_progress" },
+    answered: { label: "Yanıtlandı", cls: "st-answered" },
+    closed: { label: "Kapalı", cls: "st-closed" }
+  };
+
+  function getInboxCategoryMeta(cat) {
+    return INBOX_CATEGORY_META[cat] || { label: String(cat || "Mesaj"), cls: "" };
+  }
+
+  function getInboxStatusMeta(st) {
+    return INBOX_STATUS_META[st] || { label: String(st || "Açık"), cls: "st-open" };
+  }
+
+  function formatTrShortDate(iso) {
+    if (!iso) return "";
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return "";
+    try {
+      return d.toLocaleString("tr-TR", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
+    } catch (_) {
+      return d.toLocaleDateString("tr-TR");
+    }
+  }
+
+  function getMemberModerationState() {
+    var rec = state.memberRecord || {};
+    var meta = state.inboxMeta || {};
+    var isBlocked = Boolean(meta.is_blocked !== undefined ? meta.is_blocked : rec.is_blocked);
+    var blockReason = String(meta.block_reason || rec.block_reason || "").trim();
+    var mutedFlag = Boolean(meta.messaging_muted !== undefined ? meta.messaging_muted : rec.messaging_muted);
+    var mutedUntil = meta.muted_until !== undefined ? meta.muted_until : rec.muted_until;
+    var muteReason = String(meta.mute_reason || rec.mute_reason || "").trim();
+    var isMuted = false;
+    if (mutedFlag) {
+      if (!mutedUntil) {
+        isMuted = true;
+      } else {
+        var expMs = Date.parse(mutedUntil);
+        isMuted = isNaN(expMs) ? true : expMs > Date.now();
+      }
+    }
+    var warnCount = Number(meta.warning_count !== undefined ? meta.warning_count : (rec.warning_count || 0)) || 0;
+    return {
+      isBlocked: isBlocked,
+      blockReason: blockReason,
+      isMuted: isMuted,
+      mutedUntil: mutedUntil,
+      muteReason: muteReason,
+      warnCount: warnCount
+    };
+  }
+
+  function renderModerationBannersHtml() {
+    var mod = getMemberModerationState();
+    var parts = [];
+    var withPeriod = function (txt) {
+      var s = String(txt || "").trim();
+      if (!s) return "";
+      return /[.!?]$/.test(s) ? s + " " : s + ". ";
+    };
+    if (mod.isBlocked) {
+      parts.push(
+        '<div class="kpr-mod-banner err" role="alert">' +
+          '<strong>Hesabınız yönetici tarafından askıya alınmıştır</strong>' +
+          '<span>' + escHtml(withPeriod(mod.blockReason || "Kötüye kullanım veya kural ihlali nedeniyle hesabınızın yeni işlem ve destek gönderme yetkisi durduruldu.")) + 'Yönetim bildirimlerini okuyabilir ve KVKK kapsamında hesabınızı silebilirsiniz.</span>' +
+        '</div>'
+      );
+    } else if (mod.isMuted) {
+      var untilTxt = mod.mutedUntil ? formatTrShortDate(mod.mutedUntil) + " tarihine kadar" : "süresiz olarak";
+      parts.push(
+        '<div class="kpr-mod-banner warn" role="alert">' +
+          '<strong>Mesaj gönderme yetkiniz ' + escHtml(untilTxt) + ' kısıtlandı</strong>' +
+          '<span>' + escHtml(withPeriod(mod.muteReason || "Spam veya kötüye kullanım önlemi nedeniyle yeni talep/yanıt gönderemezsiniz.")) + 'Mevcut yönetim mesajlarını görüntülemeye devam edebilirsiniz.</span>' +
+        '</div>'
+      );
+    }
+    return parts.join("");
+  }
+
+  async function fetchMemberInboxData(forceRender) {
+    if (!state.user || !root.KPRFirebase || typeof root.KPRFirebase.listMemberInbox !== "function") {
+      try { await ensureFirebaseLoaded(); } catch (_) {}
+    }
+    if (!state.user || !root.KPRFirebase || typeof root.KPRFirebase.listMemberInbox !== "function") {
+      if (forceRender && state.activeModal === "account") openAccountModal(state.accountTab || "inbox");
+      return;
+    }
+    state.inboxLoading = true;
+    state.inboxError = "";
+    if (forceRender && state.activeModal === "account" && state.accountTab === "inbox") {
+      renderAccountModalView();
+    }
+    try {
+      var res = await root.KPRFirebase.listMemberInbox(state.user);
+      state.inboxLoading = false;
+      state.inboxLoaded = true;
+      state.inboxSchemaMissing = false;
+      state.inboxMeta = res || null;
+      state.inboxThreads = (res && Array.isArray(res.threads)) ? res.threads : [];
+      state.unreadInboxCount = Math.max(0, Number(res && res.unread_count) || 0);
+      saveAuthHint(state.user, Object.assign({}, state.memberRecord || {}, { unread_inbox_count: state.unreadInboxCount }));
+      renderHeaderButton();
+    } catch (e) {
+      state.inboxLoading = false;
+      state.inboxLoaded = true;
+      if (e && e.code === "SCHEMA_NOT_READY") {
+        state.inboxSchemaMissing = true;
+        state.inboxError = "";
+      } else {
+        state.inboxError = (root.KPRFirebase && root.KPRFirebase.translateFirebaseError)
+          ? root.KPRFirebase.translateFirebaseError(e)
+          : "Mesaj kutusu yüklenemedi.";
+      }
+    }
+    if (state.activeModal === "account") {
+      renderAccountModalView();
+    }
+  }
+
+  function buildProfileTabBodyHtml() {
     var user = state.user;
     var rec = state.memberRecord || {};
     var prof = Object.assign({}, getLocalRobotProfile(), rec.profile_json || {});
@@ -1482,6 +1658,7 @@
     var legal = prof.legal_consents || {};
     var acceptedIso = legal.accepted_at || rec.consent_accepted_at || "";
     var acceptedDate = acceptedIso ? new Date(acceptedIso).toLocaleDateString("tr-TR") : "Onaylı";
+    var unread = Math.max(0, Number(state.unreadInboxCount) || 0);
 
     var missingHtml = missing.length
       ? '<div class="kpr-status-pill warn">Atama Robotu İçin ' + missing.length + ' Eksik Bilgi</div>' +
@@ -1490,47 +1667,247 @@
       : '<div class="kpr-status-pill ok">✓ Atama Robotu Ön Profiliniz Hazır</div>' +
         '<div style="font-size:0.79rem;color:var(--text-secondary);">' + escHtml((prof.department_text || prof.education_level || "") + (prof.preferred_cities && prof.preferred_cities.length ? " • " + prof.preferred_cities.slice(0, 2).join(", ") : "")) + '</div>';
 
+    return (
+      '<div class="kpr-account-card">' +
+        '<div class="kpr-account-head">' +
+          '<div class="kpr-account-avatar-lg">' + escHtml(getInitials(fullName)) + '</div>' +
+          '<div style="min-width:0;">' +
+            '<div class="kpr-account-name">' + escHtml(fullName) + '</div>' +
+            '<div class="kpr-account-email">' + escHtml(email) + '</div>' +
+          '</div>' +
+        '</div>' +
+        (verified
+          ? '<span class="kpr-status-pill ok">✓ E-posta Doğrulandı</span>'
+          : '<div class="kpr-account-actions" style="align-items:center;"><span class="kpr-status-pill warn">E-posta Doğrulaması Bekliyor</span><button type="button" class="kpr-text-btn" id="kpr-ac-verify">Tekrar Gönder</button></div>') +
+      '</div>' +
+      '<div class="kpr-account-card">' +
+        '<div style="font-size:0.84rem;font-weight:800;color:var(--text-primary);">Ücretsiz Atama Robotu Ön Profili</div>' +
+        missingHtml +
+        '<div class="kpr-account-actions">' +
+          '<button type="button" class="kpr-btn-primary kpr-btn-sm" id="kpr-ac-edit-robot">' + (missing.length ? "Eksik Bilgileri Tamamla" : "Bilgilerimi Güncelle") + '</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="kpr-account-card">' +
+        '<div style="font-size:0.84rem;font-weight:800;color:var(--text-primary);">Canlı Destek, İstek &amp; Şikayet</div>' +
+        '<div style="font-size:0.78rem;color:var(--text-secondary);line-height:1.45;">' +
+          (unread > 0
+            ? 'Yönetimden <strong>' + escHtml(String(unread)) + ' okunmamış mesajınız</strong> bulunuyor.'
+            : 'İlan düzeltme, öneri, teknik destek veya KVKK taleplerinizi doğrudan yönetime iletebilirsiniz.') +
+        '</div>' +
+        '<div class="kpr-account-actions">' +
+          '<button type="button" class="kpr-btn-secondary kpr-btn-sm" data-ac-jump="inbox">Mesaj Kutusunu Aç' + (unread > 0 ? ' (' + escHtml(String(unread)) + ')' : '') + '</button>' +
+          '<button type="button" class="kpr-btn-primary kpr-btn-sm" data-ac-jump="support">Yeni Bildirim Gönder</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="kpr-account-card">' +
+        '<div style="font-size:0.84rem;font-weight:800;color:var(--text-primary);">Yasal Onaylar ve Gizlilik</div>' +
+        '<div style="font-size:0.78rem;color:var(--text-secondary);line-height:1.45;">' +
+          'Sözleşme &amp; KVKK Sürümü: <strong>' + escHtml(legal.version || rec.consent_version || LEGAL_CONSENT_VERSION) + '</strong> (' + escHtml(acceptedDate) + ')<br>' +
+          'Robot Açık Rızası: <strong>' + (legal.robot_profile_explicit_consent ? "Verildi" : "Henüz verilmedi") + '</strong> • ' +
+          'E-posta Duyuru İzni: <strong>' + (legal.marketing_email_consent ? "Açık" : "Kapalı") + '</strong>' +
+        '</div>' +
+        '<div class="kpr-account-actions">' +
+          '<button type="button" class="kpr-btn-secondary kpr-btn-sm" id="kpr-ac-cookies">Çerez Tercihlerim</button>' +
+          '<a href="/gizlilik-politikasi/" class="kpr-btn-secondary kpr-btn-sm" target="_blank" rel="noopener noreferrer">KVKK Metni</a>' +
+        '</div>' +
+      '</div>'
+    );
+  }
+
+  function buildInboxTabBodyHtml() {
+    if (state.inboxSchemaMissing) {
+      return (
+        '<div class="kpr-inbox-empty">' +
+          '<strong>Mesaj kutusu altyapısı bakım/kurulum aşamasındadır.</strong>' +
+          '<span>Yeni canlı destek ve yönetim bildirim servisi aktifleştirildiğinde tüm mesajlarınız burada görünecektir.</span>' +
+          '<a href="/iletisim/" class="kpr-btn-secondary kpr-btn-sm">İletişim Sayfası</a>' +
+        '</div>'
+      );
+    }
+    if (state.inboxLoading && !state.inboxLoaded) {
+      return '<div class="kpr-inbox-empty">Mesajlarınız yükleniyor...</div>';
+    }
+    if (state.inboxError) {
+      return (
+        '<div class="kpr-inbox-empty">' +
+          '<span>' + escHtml(state.inboxError) + '</span>' +
+          '<button type="button" class="kpr-btn-secondary kpr-btn-sm" id="kpr-inbox-retry">Tekrar Dene</button>' +
+        '</div>'
+      );
+    }
+
+    var threads = state.inboxThreads || [];
+    if (state.activeThreadId !== null) {
+      var active = null;
+      for (var i = 0; i < threads.length; i++) {
+        if (String(threads[i].id) === String(state.activeThreadId)) { active = threads[i]; break; }
+      }
+      if (active) {
+        var catM = getInboxCategoryMeta(active.category);
+        var stM = getInboxStatusMeta(active.status);
+        var mod = getMemberModerationState();
+        var msgs = Array.isArray(active.messages) ? active.messages : [];
+        var bubblesHtml = msgs.length
+          ? msgs.map(function (m) {
+              var isMem = m.sender_role === "member";
+              var who = isMem ? "Siz" : (m.sender_name || "Kamu Personel Rehberi Yönetimi");
+              return (
+                '<div class="kpr-chat-bubble ' + (isMem ? "member" : "patron") + '">' +
+                  '<div class="kpr-chat-meta"><span>' + escHtml(who) + '</span><span>' + escHtml(formatTrShortDate(m.created_at)) + '</span></div>' +
+                  '<div>' + escHtml(m.body || "") + '</div>' +
+                '</div>'
+              );
+            }).join("")
+          : '<div class="kpr-support-note">Bu konuşmada henüz mesaj görünmüyor.</div>';
+
+        var replyAreaHtml = "";
+        if (active.initiated_by === "broadcast") {
+          replyAreaHtml = '<div class="kpr-support-note">Bu bir toplu yönetim duyurusudur ve yalnızca okunabilir niteliktedir. Sorularınız için Destek / Bildir sekmesinden yeni talep oluşturabilirsiniz.</div>';
+        } else if (active.status === "closed") {
+          replyAreaHtml = '<div class="kpr-support-note">Bu destek talebi kapatılmıştır. Yeni bir konu için <button type="button" class="kpr-text-btn" data-ac-jump="support">Destek / Bildir</button> sekmesini kullanabilirsiniz.</div>';
+        } else if (mod.isBlocked || mod.isMuted) {
+          replyAreaHtml = '<div class="kpr-support-note">Hesabınız üzerindeki kısıtlama nedeniyle şu anda yanıt gönderemezsiniz.</div>';
+        } else {
+          replyAreaHtml = (
+            '<form id="kpr-reply-form" class="kpr-reply-box">' +
+              '<label for="kpr-reply-body" style="font-size:0.79rem;font-weight:700;">Yanıtınız</label>' +
+              '<textarea id="kpr-reply-body" class="kpr-textarea" maxlength="2000" minlength="2" placeholder="Mesajınızı buraya yazın..." required></textarea>' +
+              '<div class="kpr-char-row"><span>Yanıtınız doğrudan yönetime iletilir.</span><span id="kpr-reply-count">0 / 2000</span></div>' +
+              '<div class="kpr-account-actions" style="justify-content:flex-end;">' +
+                '<button type="submit" class="kpr-btn-primary kpr-btn-sm" id="kpr-reply-send">Yanıtı Gönder</button>' +
+              '</div>' +
+            '</form>'
+          );
+        }
+
+        return (
+          '<div class="kpr-thread-head">' +
+            '<div class="kpr-inbox-toolbar">' +
+              '<button type="button" class="kpr-btn-secondary kpr-btn-sm" id="kpr-thread-back">← Mesaj Kutusuna Dön</button>' +
+              '<div class="kpr-inbox-pills">' +
+                '<span class="kpr-cat-pill ' + escHtml(catM.cls) + '">' + escHtml(catM.label) + '</span>' +
+                '<span class="kpr-st-pill ' + escHtml(stM.cls) + '">' + escHtml(stM.label) + '</span>' +
+              '</div>' +
+            '</div>' +
+            '<div class="kpr-thread-title">' + escHtml(active.subject || "Konusuz") + '</div>' +
+          '</div>' +
+          '<div class="kpr-thread-chat" id="kpr-thread-chat">' + bubblesHtml + '</div>' +
+          replyAreaHtml
+        );
+      }
+      state.activeThreadId = null;
+    }
+
+    var toolbar = (
+      '<div class="kpr-inbox-toolbar">' +
+        '<div style="font-size:0.8rem;color:var(--text-secondary);">Toplam <strong>' + escHtml(String(threads.length)) + '</strong> kayıt</div>' +
+        '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
+          '<button type="button" class="kpr-btn-secondary kpr-btn-sm" id="kpr-inbox-refresh">Yenile</button>' +
+          '<button type="button" class="kpr-btn-primary kpr-btn-sm" data-ac-jump="support">+ Yeni Bildirim</button>' +
+        '</div>' +
+      '</div>'
+    );
+
+    if (!threads.length) {
+      return toolbar + (
+        '<div class="kpr-inbox-empty">' +
+          '<strong>Henüz mesajınız veya yönetim bildiriminiz yok.</strong>' +
+          '<span>Destek, istek, şikayet veya ilan/PDF düzeltme taleplerinizi doğrudan yönetime gönderebilirsiniz.</span>' +
+          '<button type="button" class="kpr-btn-primary kpr-btn-sm" data-ac-jump="support">Yönetime İlk Mesajını Gönder</button>' +
+        '</div>'
+      );
+    }
+
+    var listHtml = threads.map(function (t) {
+      var catM = getInboxCategoryMeta(t.category);
+      var stM = getInboxStatusMeta(t.status);
+      var isUnread = Number(t.unread_by_member || 0) > 0;
+      var cls = "kpr-inbox-item" + (isUnread ? " unread" : "") + (t.category === "patron_uyari" ? " is-warning" : "");
+      return (
+        '<button type="button" class="' + cls + '" data-open-thread="' + escHtml(String(t.id)) + '">' +
+          '<div class="kpr-inbox-item-top">' +
+            '<div class="kpr-inbox-pills">' +
+              '<span class="kpr-cat-pill ' + escHtml(catM.cls) + '">' + escHtml(catM.label) + '</span>' +
+              '<span class="kpr-st-pill ' + escHtml(stM.cls) + '">' + escHtml(stM.label) + '</span>' +
+            '</div>' +
+            '<span class="kpr-inbox-date">' + escHtml(formatTrShortDate(t.last_message_at || t.created_at)) + '</span>' +
+          '</div>' +
+          '<div class="kpr-inbox-subject">' + (isUnread ? '<span class="kpr-unread-dot" aria-label="Okunmamış"></span>' : '') + '<span>' + escHtml(t.subject || "Konusuz") + '</span></div>' +
+          '<div class="kpr-inbox-preview">' + escHtml(t.last_message_preview || "") + '</div>' +
+        '</button>'
+      );
+    }).join("");
+
+    return toolbar + '<div class="kpr-inbox-list">' + listHtml + '</div>';
+  }
+
+  function buildSupportTabBodyHtml() {
+    var mod = getMemberModerationState();
+    var locked = mod.isBlocked || mod.isMuted;
+    if (state.inboxSchemaMissing) {
+      return (
+        '<div class="kpr-inbox-empty">' +
+          '<strong>Destek formu altyapısı güncelleniyor.</strong>' +
+          '<span>Yeni mesaj sistemi aktifleştirilene kadar iletişim sayfamızdan bize ulaşabilirsiniz.</span>' +
+          '<a href="/iletisim/" class="kpr-btn-secondary kpr-btn-sm">İletişim Sayfası</a>' +
+        '</div>'
+      );
+    }
+    var disAttr = locked ? " disabled" : "";
+    return (
+      '<form id="kpr-support-form" class="kpr-form-grid">' +
+        '<div class="kpr-support-note">Aynı anda en fazla <strong>3 açık talep</strong> ve günde en fazla <strong>5 yeni bildirim</strong> oluşturulabilir. Yanıtlar profilinizin <strong>Mesaj Kutusu</strong> sekmesine düşer.</div>' +
+        '<div class="kpr-field">' +
+          '<label for="kpr-sup-cat">Bildirim Türü</label>' +
+          '<select id="kpr-sup-cat" class="kpr-select"' + disAttr + '>' +
+            '<option value="destek">Canlı Destek / Yardım</option>' +
+            '<option value="istek">İstek &amp; Öneri</option>' +
+            '<option value="sikayet">Şikayet / Kötüye Kullanım</option>' +
+            '<option value="ilan_hatasi">İlan / PDF Düzeltme Talebi</option>' +
+            '<option value="kvkk">KVKK / Hesap &amp; Gizlilik Talebi</option>' +
+          '</select>' +
+        '</div>' +
+        '<div class="kpr-field">' +
+          '<label for="kpr-sup-subj">Konu Başlığı</label>' +
+          '<input type="text" id="kpr-sup-subj" class="kpr-input" maxlength="140" minlength="3" placeholder="Örn: Başvuru tarihi düzeltme talebi" required' + disAttr + '>' +
+        '</div>' +
+        '<div class="kpr-field">' +
+          '<label for="kpr-sup-body">Mesajınız / Detay</label>' +
+          '<textarea id="kpr-sup-body" class="kpr-textarea" rows="5" maxlength="2000" minlength="5" placeholder="Lütfen konuyu açıkça yazın. İlan bildirimi yapıyorsanız kurum/ilan adını belirtin..." required' + disAttr + '></textarea>' +
+          '<div class="kpr-char-row"><span>Kişisel şifre veya T.C. kimlik numarası paylaşmayın.</span><span id="kpr-sup-count">0 / 2000</span></div>' +
+        '</div>' +
+        '<div class="kpr-account-actions" style="justify-content:flex-end;">' +
+          '<button type="submit" class="kpr-btn-primary" id="kpr-sup-submit"' + disAttr + '>Yönetime Gönder</button>' +
+        '</div>' +
+      '</form>'
+    );
+  }
+
+  function renderAccountModalView() {
+    var tab = state.accountTab || "profile";
+    var unread = Math.max(0, Number(state.unreadInboxCount) || 0);
+    var bodyHtml = "";
+    if (tab === "inbox") bodyHtml = buildInboxTabBodyHtml();
+    else if (tab === "support") bodyHtml = buildSupportTabBodyHtml();
+    else bodyHtml = buildProfileTabBodyHtml();
+
     var html =
       '<div class="kpr-modal-head">' +
         '<div>' +
-          '<div class="kpr-modal-kicker">ÜYE HESABIM</div>' +
-          '<h2 class="kpr-modal-title">Profil, Gizlilik ve Robot Hazırlığı</h2>' +
+          '<div class="kpr-modal-kicker">ÜYE HESABIM &amp; CANLI DESTEK</div>' +
+          '<h2 class="kpr-modal-title">Profil, Mesaj Kutusu ve Destek</h2>' +
         '</div>' +
         '<button type="button" class="kpr-modal-close" id="kpr-ac-close" aria-label="Kapat">&times;</button>' +
       '</div>' +
       '<div class="kpr-modal-body">' +
+        '<div class="kpr-account-tabs" role="tablist" aria-label="Hesap sekmeleri">' +
+          '<button type="button" class="kpr-account-tab ' + (tab === "profile" ? "active" : "") + '" data-ac-tab="profile" role="tab" aria-selected="' + (tab === "profile") + '">Profilim &amp; Robot</button>' +
+          '<button type="button" class="kpr-account-tab ' + (tab === "inbox" ? "active" : "") + '" data-ac-tab="inbox" role="tab" aria-selected="' + (tab === "inbox") + '">Mesaj Kutusu' + (unread > 0 ? ' <span class="kpr-tab-badge">' + escHtml(unread > 9 ? "9+" : String(unread)) + '</span>' : '') + '</button>' +
+          '<button type="button" class="kpr-account-tab ' + (tab === "support" ? "active" : "") + '" data-ac-tab="support" role="tab" aria-selected="' + (tab === "support") + '">Destek / Bildir</button>' +
+        '</div>' +
         '<div id="kpr-ac-msg" class="kpr-auth-msg" role="alert"></div>' +
-        '<div class="kpr-account-card">' +
-          '<div class="kpr-account-head">' +
-            '<div class="kpr-account-avatar-lg">' + escHtml(getInitials(fullName)) + '</div>' +
-            '<div style="min-width:0;">' +
-              '<div class="kpr-account-name">' + escHtml(fullName) + '</div>' +
-              '<div class="kpr-account-email">' + escHtml(email) + '</div>' +
-            '</div>' +
-          '</div>' +
-          (verified
-            ? '<span class="kpr-status-pill ok">✓ E-posta Doğrulandı</span>'
-            : '<div class="kpr-account-actions" style="align-items:center;"><span class="kpr-status-pill warn">E-posta Doğrulaması Bekliyor</span><button type="button" class="kpr-text-btn" id="kpr-ac-verify">Tekrar Gönder</button></div>') +
-        '</div>' +
-        '<div class="kpr-account-card">' +
-          '<div style="font-size:0.84rem;font-weight:800;color:var(--text-primary);">Ücretsiz Atama Robotu Ön Profili</div>' +
-          missingHtml +
-          '<div class="kpr-account-actions">' +
-            '<button type="button" class="kpr-btn-primary kpr-btn-sm" id="kpr-ac-edit-robot">' + (missing.length ? "Eksik Bilgileri Tamamla" : "Bilgilerimi Güncelle") + '</button>' +
-          '</div>' +
-        '</div>' +
-        '<div class="kpr-account-card">' +
-          '<div style="font-size:0.84rem;font-weight:800;color:var(--text-primary);">Yasal Onaylar ve Gizlilik</div>' +
-          '<div style="font-size:0.78rem;color:var(--text-secondary);line-height:1.45;">' +
-            'Sözleşme &amp; KVKK Sürümü: <strong>' + escHtml(legal.version || rec.consent_version || LEGAL_CONSENT_VERSION) + '</strong> (' + escHtml(acceptedDate) + ')<br>' +
-            'Robot Açık Rızası: <strong>' + (legal.robot_profile_explicit_consent ? "Verildi" : "Henüz verilmedi") + '</strong> • ' +
-            'E-posta Duyuru İzni: <strong>' + (legal.marketing_email_consent ? "Açık" : "Kapalı") + '</strong>' +
-          '</div>' +
-          '<div class="kpr-account-actions">' +
-            '<button type="button" class="kpr-btn-secondary kpr-btn-sm" id="kpr-ac-cookies">Çerez Tercihlerim</button>' +
-            '<a href="/gizlilik-politikasi/" class="kpr-btn-secondary kpr-btn-sm" target="_blank" rel="noopener noreferrer">KVKK Metni</a>' +
-          '</div>' +
-        '</div>' +
+        renderModerationBannersHtml() +
+        bodyHtml +
       '</div>' +
       '<div class="kpr-modal-foot">' +
         '<div class="kpr-account-footer-bar">' +
@@ -1539,11 +1916,43 @@
         '</div>' +
       '</div>';
 
-    openModal("account", html, false);
+    openModal("account", html, true);
+    bindAccountModalEvents();
+  }
 
-    document.getElementById("kpr-ac-close").addEventListener("click", closeModal);
-    document.getElementById("kpr-ac-edit-robot").addEventListener("click", function () { openQuickRobotProfileModal(); });
-    document.getElementById("kpr-ac-cookies").addEventListener("click", function () { openCookiePrefsModal(); });
+  function bindAccountModalEvents() {
+    var closeBtn = document.getElementById("kpr-ac-close");
+    if (closeBtn) closeBtn.addEventListener("click", closeModal);
+
+    document.querySelectorAll("[data-ac-tab]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var next = btn.getAttribute("data-ac-tab") || "profile";
+        state.accountTab = next;
+        if (next === "inbox") {
+          state.activeThreadId = null;
+          renderAccountModalView();
+          fetchMemberInboxData(true);
+        } else {
+          renderAccountModalView();
+        }
+      });
+    });
+
+    document.querySelectorAll("[data-ac-jump]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var next = btn.getAttribute("data-ac-jump") || "inbox";
+        state.accountTab = next;
+        state.activeThreadId = null;
+        renderAccountModalView();
+        if (next === "inbox") fetchMemberInboxData(true);
+      });
+    });
+
+    var editBtn = document.getElementById("kpr-ac-edit-robot");
+    if (editBtn) editBtn.addEventListener("click", function () { openQuickRobotProfileModal(); });
+
+    var ckBtn = document.getElementById("kpr-ac-cookies");
+    if (ckBtn) ckBtn.addEventListener("click", function () { openCookiePrefsModal(); });
 
     var vBtn = document.getElementById("kpr-ac-verify");
     if (vBtn) {
@@ -1557,42 +1966,200 @@
       });
     }
 
-    document.getElementById("kpr-ac-logout").addEventListener("click", async function () {
-      try {
-        var fb = await ensureFirebaseLoaded();
-        await fb.signOut();
-      } catch (_) {}
-      state.user = null;
-      state.memberRecord = null;
-      saveAuthHint(null, null);
-      closeModal();
-      renderHeaderButton();
-      showToast("Oturumunuz kapatıldı.");
+    var retryBtn = document.getElementById("kpr-inbox-retry");
+    if (retryBtn) retryBtn.addEventListener("click", function () { fetchMemberInboxData(true); });
+
+    var refBtn = document.getElementById("kpr-inbox-refresh");
+    if (refBtn) refBtn.addEventListener("click", function () { fetchMemberInboxData(true); });
+
+    var backBtn = document.getElementById("kpr-thread-back");
+    if (backBtn) {
+      backBtn.addEventListener("click", function () {
+        state.activeThreadId = null;
+        renderAccountModalView();
+      });
+    }
+
+    document.querySelectorAll("[data-open-thread]").forEach(function (item) {
+      item.addEventListener("click", async function () {
+        var tid = Number(item.getAttribute("data-open-thread"));
+        state.activeThreadId = tid;
+        var target = null;
+        for (var i = 0; i < (state.inboxThreads || []).length; i++) {
+          if (Number(state.inboxThreads[i].id) === tid) { target = state.inboxThreads[i]; break; }
+        }
+        var wasUnread = target && Number(target.unread_by_member || 0) > 0;
+        if (wasUnread) {
+          var prevUnread = Number(target.unread_by_member || 0);
+          target.unread_by_member = 0;
+          state.unreadInboxCount = Math.max(0, (Number(state.unreadInboxCount) || 0) - prevUnread);
+          saveAuthHint(state.user, Object.assign({}, state.memberRecord || {}, { unread_inbox_count: state.unreadInboxCount }));
+          renderHeaderButton();
+        }
+        renderAccountModalView();
+        var chatEl = document.getElementById("kpr-thread-chat");
+        if (chatEl) chatEl.scrollTop = chatEl.scrollHeight;
+        if (wasUnread && root.KPRFirebase && typeof root.KPRFirebase.markInboxThreadRead === "function") {
+          try {
+            var res = await root.KPRFirebase.markInboxThreadRead(tid, state.user);
+            if (res && res.unread_count !== undefined) {
+              state.unreadInboxCount = Math.max(0, Number(res.unread_count) || 0);
+              saveAuthHint(state.user, Object.assign({}, state.memberRecord || {}, { unread_inbox_count: state.unreadInboxCount }));
+              renderHeaderButton();
+            }
+          } catch (_) {}
+        }
+      });
     });
 
-    document.getElementById("kpr-ac-delete").addEventListener("click", async function () {
-      if (!state.user) {
-        setMsg("kpr-ac-msg", "Oturum doğrulanıyor, lütfen bir saniye bekleyip tekrar deneyin.", "info");
-        return;
-      }
-      if (!confirm("6698 sayılı KVKK kapsamında hesabınız, profil bilgileriniz ve tercih kayıtlarınız kalıcı olarak silinecek. Onaylıyor musunuz?")) return;
-      try {
-        var fb = await ensureFirebaseLoaded();
-        await fb.deleteMemberSelf(state.user);
+    var replyTa = document.getElementById("kpr-reply-body");
+    var replyCnt = document.getElementById("kpr-reply-count");
+    if (replyTa && replyCnt) {
+      replyTa.addEventListener("input", function () {
+        replyCnt.textContent = replyTa.value.length + " / 2000";
+      });
+    }
+
+    var replyForm = document.getElementById("kpr-reply-form");
+    if (replyForm) {
+      replyForm.addEventListener("submit", async function (ev) {
+        ev.preventDefault();
+        var text = (replyTa ? replyTa.value : "").trim();
+        if (text.length < 2) {
+          setMsg("kpr-ac-msg", "Lütfen en az 2 karakterlik bir yanıt yazın.", "err");
+          return;
+        }
+        var sendBtn = document.getElementById("kpr-reply-send");
+        if (sendBtn) sendBtn.disabled = true;
+        try {
+          await root.KPRFirebase.replySupportThread(state.activeThreadId, text, state.user);
+          showToast("Yanıtınız yönetime iletildi ✓");
+          await fetchMemberInboxData(false);
+          if (state.activeModal === "account") {
+            renderAccountModalView();
+            var chatEl2 = document.getElementById("kpr-thread-chat");
+            if (chatEl2) chatEl2.scrollTop = chatEl2.scrollHeight;
+          }
+        } catch (e) {
+          if (sendBtn) sendBtn.disabled = false;
+          var errTxt = (root.KPRFirebase && root.KPRFirebase.translateFirebaseError)
+            ? root.KPRFirebase.translateFirebaseError(e)
+            : "Yanıt gönderilemedi.";
+          setMsg("kpr-ac-msg", errTxt, "err");
+        }
+      });
+    }
+
+    var supTa = document.getElementById("kpr-sup-body");
+    var supCnt = document.getElementById("kpr-sup-count");
+    if (supTa && supCnt) {
+      supTa.addEventListener("input", function () {
+        supCnt.textContent = supTa.value.length + " / 2000";
+      });
+    }
+
+    var supForm = document.getElementById("kpr-support-form");
+    if (supForm) {
+      supForm.addEventListener("submit", async function (ev) {
+        ev.preventDefault();
+        var cat = (document.getElementById("kpr-sup-cat") || {}).value || "destek";
+        var subj = ((document.getElementById("kpr-sup-subj") || {}).value || "").trim();
+        var body = (supTa ? supTa.value : "").trim();
+        if (subj.length < 3 || subj.length > 140) {
+          setMsg("kpr-ac-msg", "Konu başlığı 3 ile 140 karakter arasında olmalıdır.", "err");
+          return;
+        }
+        if (body.length < 5 || body.length > 2000) {
+          setMsg("kpr-ac-msg", "Mesajınız 5 ile 2000 karakter arasında olmalıdır.", "err");
+          return;
+        }
+        var btn = document.getElementById("kpr-sup-submit");
+        if (btn) btn.disabled = true;
+        try {
+          var created = await root.KPRFirebase.createSupportThread({ category: cat, subject: subj, body: body }, state.user);
+          state.accountTab = "inbox";
+          state.activeThreadId = created && created.thread_id ? Number(created.thread_id) : null;
+          showToast("Bildiriminiz yönetime iletildi ✓");
+          await fetchMemberInboxData(true);
+        } catch (e) {
+          if (btn) btn.disabled = false;
+          var errTxt = (root.KPRFirebase && root.KPRFirebase.translateFirebaseError)
+            ? root.KPRFirebase.translateFirebaseError(e)
+            : "Bildirim gönderilemedi.";
+          setMsg("kpr-ac-msg", errTxt, "err");
+        }
+      });
+    }
+
+    var logoutBtn = document.getElementById("kpr-ac-logout");
+    if (logoutBtn) {
+      logoutBtn.addEventListener("click", async function () {
+        try {
+          var fb = await ensureFirebaseLoaded();
+          await fb.signOut();
+        } catch (_) {}
         state.user = null;
         state.memberRecord = null;
+        state.unreadInboxCount = 0;
+        state.inboxThreads = [];
+        state.inboxMeta = null;
+        state.inboxLoaded = false;
+        state.activeThreadId = null;
         saveAuthHint(null, null);
-        saveLocalRobotProfile({});
         closeModal();
         renderHeaderButton();
-        showToast("Hesabınız ve tüm kişisel verileriniz kalıcı olarak silindi ✓");
-      } catch (e) {
-        var txt = (root.KPRFirebase && root.KPRFirebase.translateFirebaseError)
-          ? root.KPRFirebase.translateFirebaseError(e)
-          : "Hesap silinemedi. Lütfen yeniden giriş yapıp deneyin.";
-        setMsg("kpr-ac-msg", txt, "err");
-      }
-    });
+        showToast("Oturumunuz kapatıldı.");
+      });
+    }
+
+    var delBtn = document.getElementById("kpr-ac-delete");
+    if (delBtn) {
+      delBtn.addEventListener("click", async function () {
+        if (!state.user) {
+          setMsg("kpr-ac-msg", "Oturum doğrulanıyor, lütfen bir saniye bekleyip tekrar deneyin.", "info");
+          return;
+        }
+        if (!confirm("6698 sayılı KVKK kapsamında hesabınız, profil bilgileriniz, mesaj kutunuz ve tercih kayıtlarınız kalıcı olarak silinecek. Onaylıyor musunuz?")) return;
+        try {
+          var fb = await ensureFirebaseLoaded();
+          await fb.deleteMemberSelf(state.user);
+          state.user = null;
+          state.memberRecord = null;
+          state.unreadInboxCount = 0;
+          state.inboxThreads = [];
+          state.inboxMeta = null;
+          state.inboxLoaded = false;
+          state.activeThreadId = null;
+          saveAuthHint(null, null);
+          saveLocalRobotProfile({});
+          closeModal();
+          renderHeaderButton();
+          showToast("Hesabınız ve tüm kişisel verileriniz kalıcı olarak silindi ✓");
+        } catch (e) {
+          var txt = (root.KPRFirebase && root.KPRFirebase.translateFirebaseError)
+            ? root.KPRFirebase.translateFirebaseError(e)
+            : "Hesap silinemedi. Lütfen yeniden giriş yapıp deneyin.";
+          setMsg("kpr-ac-msg", txt, "err");
+        }
+      });
+    }
+  }
+
+  function openAccountModal(initialTab) {
+    if (initialTab === "inbox" || initialTab === "support" || initialTab === "profile") {
+      state.accountTab = initialTab;
+    } else if (!state.accountTab) {
+      state.accountTab = "profile";
+    }
+    if (state.accountTab === "inbox") {
+      state.activeThreadId = null;
+    }
+    renderAccountModalView();
+    if (state.accountTab === "inbox") {
+      fetchMemberInboxData(true);
+    } else if (state.user && !state.inboxLoaded) {
+      fetchMemberInboxData(false);
+    }
   }
 
   /* ------------------------------------------------------------------
@@ -1665,6 +2232,20 @@
         }
         return;
       }
+      var supportBtn = ev.target.closest("[data-open-member-support]");
+      if (supportBtn) {
+        ev.preventDefault();
+        var targetTab = supportBtn.getAttribute("data-open-member-support") === "inbox" ? "inbox" : "support";
+        if (state.user || getAuthHint()) {
+          openAccountModal(targetTab);
+          ensureFirebaseLoaded().catch(function () {});
+        } else {
+          state.pendingAction = targetTab;
+          openAuthModal("login");
+          ensureFirebaseLoaded().catch(function () {});
+        }
+        return;
+      }
       var cookieBtn = ev.target.closest("[data-open-cookie-prefs]");
       if (cookieBtn) {
         ev.preventDefault();
@@ -1712,6 +2293,8 @@
     buildEkpssYearOptionsHtml: buildEkpssYearOptionsHtml,
     openAuthModal: openAuthModal,
     openAccountModal: openAccountModal,
+    openInboxModal: function () { openAccountModal("inbox"); },
+    openSupportModal: function () { openAccountModal("support"); },
     openQuickRobotProfileModal: openQuickRobotProfileModal,
     openCookiePrefsModal: openCookiePrefsModal,
     getCookieConsent: getCookieConsent,

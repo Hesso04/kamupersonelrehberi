@@ -127,9 +127,22 @@
       }
       var err = new Error(msg);
       err.status = r.status;
-      if (String(msg).indexOf("ACCOUNT_BLOCKED") !== -1) err.code = "ACCOUNT_BLOCKED";
-      else if (String(msg).indexOf("UNAUTHORIZED_TOKEN") !== -1 || /jwt\s*expired/i.test(String(msg))) err.code = "UNAUTHORIZED_TOKEN";
-      else if (String(msg).indexOf("FORBIDDEN_ADMIN") !== -1) err.code = "FORBIDDEN_ADMIN";
+      var msgStr = String(msg || "");
+      var pgCode = (data && data.code) ? String(data.code) : "";
+      if (r.status === 404 || pgCode === "PGRST202" || /could not find the function/i.test(msgStr)) err.code = "SCHEMA_NOT_READY";
+      else if (msgStr.indexOf("ACCOUNT_BLOCKED") !== -1) err.code = "ACCOUNT_BLOCKED";
+      else if (msgStr.indexOf("MESSAGING_MUTED") !== -1) err.code = "MESSAGING_MUTED";
+      else if (msgStr.indexOf("RATE_LIMIT_OPEN_THREADS") !== -1) err.code = "RATE_LIMIT_OPEN_THREADS";
+      else if (msgStr.indexOf("RATE_LIMIT_DAILY") !== -1) err.code = "RATE_LIMIT_DAILY";
+      else if (msgStr.indexOf("RATE_LIMIT_COOLDOWN") !== -1) err.code = "RATE_LIMIT_COOLDOWN";
+      else if (msgStr.indexOf("RATE_LIMIT_REPLY") !== -1) err.code = "RATE_LIMIT_REPLY";
+      else if (msgStr.indexOf("THREAD_CLOSED") !== -1) err.code = "THREAD_CLOSED";
+      else if (msgStr.indexOf("BROADCAST_READONLY") !== -1) err.code = "BROADCAST_READONLY";
+      else if (msgStr.indexOf("INVALID_CATEGORY") !== -1) err.code = "INVALID_CATEGORY";
+      else if (msgStr.indexOf("INVALID_SUBJECT") !== -1) err.code = "INVALID_SUBJECT";
+      else if (msgStr.indexOf("INVALID_BODY") !== -1) err.code = "INVALID_BODY";
+      else if (msgStr.indexOf("UNAUTHORIZED_TOKEN") !== -1 || /jwt\s*expired/i.test(msgStr)) err.code = "UNAUTHORIZED_TOKEN";
+      else if (msgStr.indexOf("FORBIDDEN_ADMIN") !== -1) err.code = "FORBIDDEN_ADMIN";
       throw err;
     }
     return data;
@@ -559,6 +572,65 @@
     });
   }
 
+  async function listMemberInbox(user) {
+    var targetUser = resolveUser(user);
+    if (!targetUser || !targetUser.uid) {
+      var err = new Error("Mesaj kutusunu görüntülemek için üye girişi gereklidir.");
+      err.code = "AUTH_REQUIRED";
+      throw err;
+    }
+    var token = await getIdToken(false, targetUser);
+    return await callRpc("rpc_member_inbox_list", {
+      p_firebase_uid: targetUser.uid,
+      p_id_token: token
+    });
+  }
+
+  async function createSupportThread(payload, user) {
+    var targetUser = isFirebaseUserObj(payload) ? payload : resolveUser(user);
+    var data = isFirebaseUserObj(payload) ? (user || {}) : (payload || {});
+    if (!targetUser || !targetUser.uid) {
+      var err = new Error("Destek talebi göndermek için üye girişi gereklidir.");
+      err.code = "AUTH_REQUIRED";
+      throw err;
+    }
+    var token = await getIdToken(false, targetUser);
+    return await callRpc("rpc_member_create_thread", {
+      p_firebase_uid: targetUser.uid,
+      p_id_token: token,
+      p_category: String(data.category || "destek"),
+      p_subject: String(data.subject || "").trim(),
+      p_body: String(data.body || "").trim()
+    });
+  }
+
+  async function replySupportThread(threadId, body, user) {
+    var targetUser = resolveUser(user);
+    if (!targetUser || !targetUser.uid) {
+      var err = new Error("Mesaj yanıtlamak için üye girişi gereklidir.");
+      err.code = "AUTH_REQUIRED";
+      throw err;
+    }
+    var token = await getIdToken(false, targetUser);
+    return await callRpc("rpc_member_reply_thread", {
+      p_firebase_uid: targetUser.uid,
+      p_id_token: token,
+      p_thread_id: Number(threadId),
+      p_body: String(body || "").trim()
+    });
+  }
+
+  async function markInboxThreadRead(threadId, user) {
+    var targetUser = resolveUser(user);
+    if (!targetUser || !targetUser.uid) return null;
+    var token = await getIdToken(false, targetUser);
+    return await callRpc("rpc_member_mark_thread_read", {
+      p_firebase_uid: targetUser.uid,
+      p_id_token: token,
+      p_thread_id: threadId !== null && threadId !== undefined ? Number(threadId) : null
+    });
+  }
+
   async function submitMatchFeedback(user, fb) {
     var targetUser = isFirebaseUserObj(user) ? user : resolveUser(null);
     var feedback = isFirebaseUserObj(user) ? (fb || {}) : (user || {});
@@ -685,6 +757,17 @@
       "auth/operation-not-allowed": "Bu giriş yöntemi henüz Firebase Console -> Authentication -> Sign-in method bölümünden etkinleştirilmemiş.",
       "auth/too-many-requests": "Çok fazla deneme yapıldı. Lütfen birkaç dakika sonra tekrar deneyin.",
       "ACCOUNT_BLOCKED": "Hesabınız askıya alınmıştır. Destek için iletişim sayfasından ulaşabilirsiniz.",
+      "MESSAGING_MUTED": "Mesaj gönderme yetkiniz geçici olarak kısıtlanmıştır. Mevcut yönetim bildirimlerini okuyabilirsiniz.",
+      "RATE_LIMIT_OPEN_THREADS": "Aynı anda en fazla 3 açık destek talebiniz olabilir. Lütfen mevcut talebinizden devam edin veya yanıt bekleyin.",
+      "RATE_LIMIT_DAILY": "24 saat içinde en fazla 5 yeni destek talebi oluşturabilirsiniz. Lütfen daha sonra tekrar deneyin.",
+      "RATE_LIMIT_COOLDOWN": "Lütfen yeni bir mesaj göndermeden önce birkaç saniye bekleyin.",
+      "RATE_LIMIT_REPLY": "Saatlik mesaj sınırına ulaştınız. Lütfen biraz sonra tekrar deneyin.",
+      "THREAD_CLOSED": "Bu talep kapatılmıştır. Yeni bir konu için Destek / Bildir sekmesini kullanabilirsiniz.",
+      "BROADCAST_READONLY": "Toplu yönetim duyuruları yalnızca okunabilir niteliktedir.",
+      "INVALID_CATEGORY": "Lütfen geçerli bir bildirim kategorisi seçin.",
+      "INVALID_SUBJECT": "Konu başlığı 3 ile 140 karakter arasında olmalıdır.",
+      "INVALID_BODY": "Mesaj metni 5 ile 2000 karakter arasında olmalıdır.",
+      "SCHEMA_NOT_READY": "Mesaj kutusu altyapısı henüz güncelleniyor (v2.2 migrasyonu bekleniyor).",
       "AUTH_REQUIRED": "Bu işlem için üye girişi yapmanız gerekmektedir.",
       "UNAUTHORIZED_TOKEN": "Oturum doğrulaması geçersiz veya süresi dolmuş. Lütfen yeniden giriş yapın.",
       "RPC_TIMEOUT": "Sunucu yanıt vermedi (zaman aşımı). Lütfen bağlantınızı kontrol edip tekrar deneyin."
@@ -708,6 +791,10 @@
     listShortlist: listShortlist,
     upsertShortlistItem: upsertShortlistItem,
     deleteShortlistItem: deleteShortlistItem,
+    listMemberInbox: listMemberInbox,
+    createSupportThread: createSupportThread,
+    replySupportThread: replySupportThread,
+    markInboxThreadRead: markInboxThreadRead,
     submitMatchFeedback: submitMatchFeedback,
     consumeRedirectResult: consumeRedirectResult,
     signInWithGoogle: signInWithGoogle,

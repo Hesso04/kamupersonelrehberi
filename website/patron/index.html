@@ -16,7 +16,7 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
-  <script src="/assets/js/firebase_client.js?v=4.0.0"></script>
+  <script src="/assets/js/firebase_client.js?v=6.4.0"></script>
   <style>
     /* ========================================================================
        MONOKROM KURUMSAL YÖNETİCİ KONSOLU (Linear / Vercel / Stripe Estetiği)
@@ -874,6 +874,269 @@
     .btn-danger:hover { opacity: 0.9; }
     .btn-danger:disabled { opacity: 0.5; cursor: not-allowed; }
 
+    /* Patron v2.2 Member, Moderation & Support Command Center */
+    .rb-nav-unread {
+      background: var(--err) !important;
+      color: #FAFAFA !important;
+      border-radius: 999px;
+      padding: 1px 6px;
+      font-size: 10.5px;
+      font-weight: 700;
+      margin-left: 4px;
+    }
+    .rb-kpi-5 {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 1180px) {
+      .rb-kpi-5 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 860px) {
+      .rb-kpi-5 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px !important; }
+    }
+    .rb-kpi-click { cursor: pointer; transition: border-color 140ms, background 140ms; }
+    .rb-kpi-click:hover { border-color: var(--border-strong); background: var(--surface-2); }
+    .rb-subpane { display: none; }
+    .rb-subpane.active { display: block; }
+    .rb-schema-banner {
+      display: none;
+      margin-bottom: 16px;
+      padding: 13px 15px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(234, 179, 8, 0.45);
+      background: rgba(234, 179, 8, 0.08);
+      font-size: 12.5px;
+      color: var(--text);
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .rb-schema-banner.open { display: flex; }
+    .rb-badge-err { background: rgba(239,68,68,0.14); color: #F87171; border: 1px solid rgba(239,68,68,0.35); }
+    .rb-badge-warn { background: rgba(234,179,8,0.14); color: #FACC15; border: 1px solid rgba(234,179,8,0.35); }
+    .rb-badge-ok { background: rgba(34,197,94,0.14); color: #4ADE80; border: 1px solid rgba(34,197,94,0.35); }
+    .rb-badge-info { background: rgba(56,189,248,0.14); color: #7DD3FC; border: 1px solid rgba(56,189,248,0.35); }
+    .rb-mini-badges { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 3px; }
+    .rb-inbox-layout {
+      display: grid;
+      grid-template-columns: minmax(290px, 350px) minmax(0, 1fr);
+      gap: 14px;
+      align-items: start;
+    }
+    @media (max-width: 980px) {
+      .rb-inbox-layout { grid-template-columns: 1fr; }
+    }
+    .rb-thread-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 620px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+    .rb-thread-card {
+      width: 100%;
+      text-align: left;
+      padding: 11px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      transition: border-color 120ms, background 120ms;
+    }
+    .rb-thread-card:hover { border-color: var(--border-strong); background: var(--surface-hover); }
+    .rb-thread-card.active { border-color: #FAFAFA; background: var(--surface-hover); }
+    .rb-thread-card.unread { border-left: 3px solid var(--err); }
+    .rb-thread-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .rb-thread-subj { font-size: 12.5px; font-weight: 600; color: var(--text); line-height: 1.3; }
+    .rb-thread-who { font-size: 11px; color: var(--text-3); word-break: break-all; }
+    .rb-thread-prev { font-size: 11.5px; color: var(--text-2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .rb-thread-panel {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface-2);
+      padding: 14px;
+      min-height: 420px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .rb-chat-stream {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      max-height: 360px;
+      overflow-y: auto;
+      padding: 6px 4px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: var(--bg);
+    }
+    .rb-msg-item {
+      max-width: 86%;
+      padding: 9px 12px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      line-height: 1.48;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .rb-msg-item.from-member {
+      align-self: flex-start;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .rb-msg-item.from-patron {
+      align-self: flex-end;
+      background: #1F2937;
+      border: 1px solid var(--border-strong);
+      color: #FAFAFA;
+    }
+    .rb-msg-item.is-internal {
+      align-self: stretch;
+      max-width: 100%;
+      background: rgba(234, 179, 8, 0.08);
+      border: 1px dashed rgba(234, 179, 8, 0.5);
+      color: var(--text);
+    }
+    .rb-msg-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 10.5px;
+      color: var(--text-3);
+      margin-bottom: 4px;
+    }
+    .rb-quick-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .rb-quick-chip {
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-2);
+      font-size: 11px;
+      transition: border-color 120ms, color 120ms;
+    }
+    .rb-quick-chip:hover { border-color: var(--border-strong); color: var(--text); }
+    .rb-modal-dialog.wide {
+      max-width: 720px;
+      max-height: min(92vh, 880px);
+      overflow-y: auto;
+    }
+    .rb-drawer-tabs {
+      display: flex;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+      overflow-x: auto;
+    }
+    .rb-drawer-tab {
+      flex: 1 0 auto;
+      padding: 7px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-2);
+      white-space: nowrap;
+    }
+    .rb-drawer-tab.active {
+      background: #FAFAFA;
+      color: #09090B;
+      font-weight: 600;
+    }
+    .rb-drawer-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (max-width: 600px) {
+      .rb-drawer-grid { grid-template-columns: 1fr; }
+    }
+    .rb-kv-box {
+      padding: 10px 12px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      line-height: 1.55;
+      color: var(--text-2);
+      word-break: break-word;
+    }
+    .rb-kv-box strong { color: var(--text); }
+    .rb-seg-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .rb-seg-card {
+      text-align: left;
+      padding: 11px 13px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      transition: border-color 120ms, background 120ms;
+    }
+    .rb-seg-card:hover { border-color: var(--border-strong); }
+    .rb-seg-card.active { border-color: #FAFAFA; background: var(--surface-hover); }
+    .rb-seg-cnt { font-family: var(--font-mono); font-size: 18px; font-weight: 600; color: var(--text); }
+    .rb-seg-lbl { font-size: 12px; font-weight: 600; color: var(--text); margin-top: 2px; }
+    .rb-seg-sub { font-size: 11px; color: var(--text-3); margin-top: 2px; }
+    .rb-act-row { display: inline-flex; flex-wrap: wrap; gap: 4px; justify-content: flex-end; }
+    #rb-member-sort { flex: 0 1 165px; min-width: 140px; width: auto; padding: 6px 10px; }
+    #rb-inbox-status-filter, #rb-inbox-cat-filter, #rb-audit-action-filter { flex: 0 0 auto; width: auto; padding: 6px 10px; min-width: 140px; }
+    #rb-sub-inbox .rb-members-toolbar,
+    #rb-sub-members .rb-members-toolbar,
+    #rb-sub-audit .rb-members-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      width: auto;
+    }
+    #rb-sub-inbox .rb-members-toolbar .input,
+    #rb-sub-members .rb-members-toolbar .input {
+      flex: 1 1 190px;
+      min-width: 160px;
+      width: auto;
+    }
+    #rb-sub-members .rb-members-toolbar .select {
+      flex: 0 0 auto;
+      width: auto;
+      min-width: 145px;
+    }
+    .rb-thread-meta-ctrl {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .rb-thread-meta-ctrl .select {
+      width: auto !important;
+      min-width: 108px;
+      flex: 0 0 auto;
+      padding: 4px 8px;
+      font-size: 12px;
+    }
+    @media (max-width: 860px) {
+      .rb-kpi-5 > .kpi:last-child { grid-column: span 2; }
+      #rb-sub-inbox .rb-members-toolbar,
+      #rb-sub-members .rb-members-toolbar,
+      #rb-sub-audit .rb-members-toolbar { width: 100%; }
+      #rb-inbox-status-filter, #rb-inbox-cat-filter, #rb-audit-action-filter,
+      #rb-sub-members .rb-members-toolbar .select { flex: 1 1 140px; }
+    }
+
     /* Toast */
     #toast {
       position: fixed; right: 20px; bottom: 20px; z-index: 9999;
@@ -1120,7 +1383,7 @@
       <button class="nav-item" onclick="switchTab('tab-agents', this)"><span>Ajan Takibi &amp; Komuta</span><span class="nav-count" id="sb-agent-cnt">6</span></button>
       <button class="nav-item" onclick="switchTab('tab-social', this)"><span>Sosyal Medya Stüdyosu</span><span class="nav-count" id="sb-social-badge">3 PİK</span></button>
       <button class="nav-item" onclick="switchTab('tab-bio', this)"><span>Bio Linklerim</span><span class="nav-count" id="sb-bio-cnt">-</span></button>
-      <button class="nav-item" onclick="switchTab('tab-robot', this)"><span>Atama Robotu &amp; Üyeler</span><span class="nav-count" id="sb-robot-badge">PASİF</span></button>
+      <button class="nav-item" onclick="switchTab('tab-robot', this)"><span>Atama Robotu &amp; Üyeler</span><span style="display:inline-flex;align-items:center;gap:4px;"><span class="nav-count rb-nav-unread" id="sb-inbox-badge" style="display:none;">0</span><span class="nav-count" id="sb-robot-badge">PASİF</span></span></button>
       <button class="nav-item" onclick="switchTab('tab-content', this)"><span>İçerik &amp; Stok Görsel</span><span class="nav-count" id="sb-stock-cnt">-</span></button>
       <button class="nav-item" onclick="switchTab('tab-system', this)"><span>Sistem &amp; Ayarlar</span></button>
     </nav>
@@ -1628,254 +1891,549 @@
         </div>
       </div>
 
-      <div class="kpi-grid">
-        <div class="kpi">
+      <!-- v2.2 Şema Kurulum / Güncelleme Uyarısı (yalnızca DB migrasyonu henüz uygulanmadıysa görünür) -->
+      <div id="rb-v22-schema-banner" class="rb-schema-banner" role="alert">
+        <div>
+          <strong>Mesaj Kutusu &amp; Moderasyon Altyapısı (v2.2) Henüz Kurulmadı</strong>
+          <div style="font-size:11.5px;color:var(--text-2);margin-top:2px;">Üye listeleme, plan ve engelleme çalışmaya devam eder. Canlı destek gelen kutusu, susturma, toplu duyuru ve denetim kaydı için v2.2 migrasyonunu bir kez çalıştırın (<span class="mono">scripts/sql/upgrade_career_saas_v2_2.sql</span>).</div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn-white btn-sm" id="rb-run-v22-btn" onclick="triggerDbMigrationV22()">GitHub Actions ile Kur</button>
+          <button type="button" class="btn-outline btn-sm" onclick="fetchRobotAdminData()">Yeniden Kontrol Et</button>
+        </div>
+      </div>
+
+      <!-- 5'li KPI Şeridi -->
+      <div class="rb-kpi-5">
+        <div class="kpi rb-kpi-click" onclick="setRobotSubTab('robot')">
           <span class="kpi-label">Yayın &amp; Paywall</span>
           <div class="kpi-val" id="rb-kpi-state">PASİF</div>
           <div class="kpi-foot" id="rb-kpi-state-sub">Ziyaretçilere kapalı</div>
         </div>
-        <div class="kpi">
+        <div class="kpi rb-kpi-click" onclick="setRobotSubTab('members')">
           <span class="kpi-label">Kayıtlı Firebase Üyesi</span>
           <div class="kpi-val" id="rb-kpi-total">0</div>
           <div class="kpi-foot" id="rb-kpi-verified">0 doğrulanmış • Son 7g: +0</div>
         </div>
-        <div class="kpi">
+        <div class="kpi rb-kpi-click" onclick="setRobotSubTab('members')">
           <span class="kpi-label">Ort. KPSS &amp; Profil</span>
           <div class="kpi-val" id="rb-kpi-avg-kpss">-</div>
           <div class="kpi-foot" id="rb-kpi-onboarded-sub">0 tamamlanmış profil</div>
         </div>
-        <div class="kpi">
+        <div class="kpi rb-kpi-click" onclick="setRobotSubTab('members')">
           <span class="kpi-label">Pro/VIP &amp; Moderasyon</span>
           <div class="kpi-val" id="rb-kpi-paid">0</div>
-          <div class="kpi-foot" id="rb-kpi-blocked-sub">0 engellenen hesap</div>
+          <div class="kpi-foot" id="rb-kpi-blocked-sub">0 engelli • 0 susturulan</div>
+        </div>
+        <div class="kpi rb-kpi-click" onclick="setRobotSubTab('inbox')">
+          <span class="kpi-label">Okunmamış Destek</span>
+          <div class="kpi-val" id="rb-kpi-inbox">0</div>
+          <div class="kpi-foot" id="rb-kpi-inbox-sub">0 açık talep</div>
         </div>
       </div>
 
-      <div class="grid-2-eq">
+      <!-- 5'li Alt Sekme Menüsü -->
+      <nav class="ss-subnav" aria-label="Atama Robotu ve Üye Yönetimi Alt Sekmeleri" style="margin-bottom:16px;">
+        <button type="button" class="ss-subtab-btn active" data-rb-sub="members" onclick="setRobotSubTab('members')">
+          Üyeler &amp; Moderasyon <span class="ss-subtab-badge" id="rb-sub-badge-members">0</span>
+        </button>
+        <button type="button" class="ss-subtab-btn" data-rb-sub="inbox" onclick="setRobotSubTab('inbox')">
+          Canlı Destek &amp; Mesajlar <span class="ss-subtab-badge" id="rb-sub-badge-inbox">0</span>
+        </button>
+        <button type="button" class="ss-subtab-btn" data-rb-sub="broadcast" onclick="setRobotSubTab('broadcast')">
+          Toplu Duyuru
+        </button>
+        <button type="button" class="ss-subtab-btn" data-rb-sub="robot" onclick="setRobotSubTab('robot')">
+          Robot &amp; Veri Sağlığı
+        </button>
+        <button type="button" class="ss-subtab-btn" data-rb-sub="audit" onclick="setRobotSubTab('audit')">
+          Hata &amp; Denetim Kaydı <span class="ss-subtab-badge" id="rb-sub-badge-audit">0</span>
+        </button>
+      </nav>
+
+      <!-- ALT SEKME 1: ÜYELER & MODERASYON -->
+      <div class="rb-subpane active" id="rb-sub-members">
+        <div class="card" style="margin-bottom:16px;">
+          <div class="card-head">
+            <div>
+              <div class="card-title">Kayıtlı Üyeler, Abonelik &amp; Kötüye Kullanım Moderasyonu</div>
+              <div class="card-sub">Üye filtreleme, profil &amp; KVKK kontrolü, doğrudan mesaj/uyarı, susturma, engelleme, plan/kota yönetimi ve CSV ihracı</div>
+            </div>
+            <div class="rb-members-toolbar">
+              <input type="search" id="rb-member-search" class="input" placeholder="Ad, e-posta, bölüm, UID ara..." oninput="renderRobotMembersTable()">
+              <select id="rb-member-filter" class="select" onchange="renderRobotMembersTable()">
+                <option value="all">Tüm Üyeler</option>
+                <option value="active">Aktif Üyeler</option>
+                <option value="robot_ready">Ön Profil Hazır</option>
+                <option value="profile_incomplete">Profili Eksik</option>
+                <option value="paid">Pro / VIP</option>
+                <option value="has_open_tickets">Açık Talebi Olan</option>
+                <option value="muted">Susturulanlar</option>
+                <option value="warned">Uyarısı Olanlar</option>
+                <option value="blocked">Engellenenler</option>
+              </select>
+              <select id="rb-member-sort" class="select" onchange="renderRobotMembersTable()">
+                <option value="last_login">Sırala: Son Giriş</option>
+                <option value="created">Sırala: Kayıt Tarihi</option>
+                <option value="kpss">Sırala: KPSS Puanı</option>
+                <option value="unread">Sırala: Okunmamış Talep</option>
+                <option value="risk">Sırala: Risk / Uyarı</option>
+              </select>
+              <button type="button" class="btn-outline btn-sm" onclick="setRobotSubTab('broadcast')">Toplu Duyuru</button>
+              <button type="button" class="btn-outline btn-sm" onclick="exportMembersCsv()">CSV İndir</button>
+              <button type="button" class="btn-outline btn-sm" onclick="fetchRobotAdminData()">Yenile</button>
+            </div>
+          </div>
+
+          <div style="overflow-x:auto;">
+            <table class="tbl">
+              <thead>
+                <tr>
+                  <th>Aday / E-posta</th>
+                  <th>Giriş, KVKK &amp; Profil</th>
+                  <th>Öğrenim &amp; KPSS</th>
+                  <th>Plan &amp; Kota</th>
+                  <th>Moderasyon / Destek</th>
+                  <th style="text-align:right;">İşlemler</th>
+                </tr>
+              </thead>
+              <tbody id="rb-members-tbody">
+                <tr><td colspan="6" style="color:var(--text-3);">Yükleniyor...</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div id="rb-member-detail" style="display:none;margin-top:16px;padding:14px;border:1px solid var(--border);border-radius:8px;background:var(--surface-2);font-size:12px;line-height:1.6;"></div>
+        </div>
+      </div>
+
+      <!-- ALT SEKME 2: CANLI DESTEK & MESAJLAR -->
+      <div class="rb-subpane" id="rb-sub-inbox">
         <div class="card">
           <div class="card-head">
             <div>
-              <div class="card-title">Aday Havuzu Analitiği (Canlı Üyeler)</div>
-              <div class="card-sub">En yoğun öğrenim/bölüm ve en sık eksik kalan sertifikalar</div>
+              <div class="card-title">Canlı Destek, İstek, Şikayet &amp; Yönetim Gelen Kutusu</div>
+              <div class="card-sub">Üyelerden gelen tüm bildirimler, iç notlar, anında yanıt ve tek tıkla kötüye kullanım moderasyonu</div>
+            </div>
+            <div class="rb-members-toolbar">
+              <input type="search" id="rb-inbox-search" class="input" placeholder="Konu, ad, e-posta ara..." oninput="renderPatronInboxList()" style="min-width:170px;">
+              <select id="rb-inbox-status-filter" class="select" onchange="loadPatronInbox()">
+                <option value="all">Durum: Tümü</option>
+                <option value="unread">Okunmamışlar</option>
+                <option value="open">Açık</option>
+                <option value="in_progress">İnceleniyor</option>
+                <option value="answered">Yanıtlandı</option>
+                <option value="closed">Kapalı</option>
+              </select>
+              <select id="rb-inbox-cat-filter" class="select" onchange="loadPatronInbox()">
+                <option value="all">Kategori: Tümü</option>
+                <option value="destek">Canlı Destek</option>
+                <option value="istek">İstek / Öneri</option>
+                <option value="sikayet">Şikayet</option>
+                <option value="ilan_hatasi">İlan / PDF Hatası</option>
+                <option value="kvkk">KVKK / Hesap</option>
+                <option value="patron_mesaj">Yönetim Mesajı</option>
+                <option value="patron_uyari">Resmî Uyarı</option>
+                <option value="patron_duyuru">Duyuru</option>
+              </select>
+              <button type="button" class="btn-outline btn-sm" onclick="loadPatronInbox()">Yenile</button>
             </div>
           </div>
-          <div id="rb-analytics-demographics" style="font-size:12px;color:var(--text-2);line-height:1.7;">Yönetici Firebase bağlantısı bekleniyor...</div>
+
+          <div class="rb-inbox-layout">
+            <div class="rb-thread-list" id="rb-inbox-list">
+              <div style="color:var(--text-3);font-size:12px;padding:16px;">Gelen kutusu yükleniyor...</div>
+            </div>
+            <div class="rb-thread-panel" id="rb-inbox-detail">
+              <div style="color:var(--text-3);font-size:12.5px;margin:auto;text-align:center;">İncelemek ve yanıtlamak için soldaki listeden bir destek/bildirim kaydı seçin.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ALT SEKME 3: TOPLU DUYURU -->
+      <div class="rb-subpane" id="rb-sub-broadcast">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">Üye Segmentine Toplu Duyuru &amp; Bildirim Gönder</div>
+              <div class="card-sub">Seçilen kitledeki tüm üyelerin profilindeki <strong>Mesaj Kutusu</strong> sekmesine ve header okunmamış rozetine düşer (Salt okunur duyuru).</div>
+            </div>
+            <span class="badge" id="rb-bc-est-badge">0 alıcı</span>
+          </div>
+
+          <div class="rb-seg-grid" id="rb-bc-segments">
+            <button type="button" class="rb-seg-card active" data-seg="active" onclick="selectBroadcastSegment('active')">
+              <div class="rb-seg-cnt" id="rb-seg-cnt-active">0</div>
+              <div class="rb-seg-lbl">Aktif Üyeler</div>
+              <div class="rb-seg-sub">Engellenmemiş tüm üyeler</div>
+            </button>
+            <button type="button" class="rb-seg-card" data-seg="profile_incomplete" onclick="selectBroadcastSegment('profile_incomplete')">
+              <div class="rb-seg-cnt" id="rb-seg-cnt-profile_incomplete">0</div>
+              <div class="rb-seg-lbl">Profili Eksik Üyeler</div>
+              <div class="rb-seg-sub">Robot ön profili tamamlanmamış</div>
+            </button>
+            <button type="button" class="rb-seg-card" data-seg="robot_ready" onclick="selectBroadcastSegment('robot_ready')">
+              <div class="rb-seg-cnt" id="rb-seg-cnt-robot_ready">0</div>
+              <div class="rb-seg-lbl">Robot Hazır Üyeler</div>
+              <div class="rb-seg-sub">Ön profili eksiksiz adaylar</div>
+            </button>
+            <button type="button" class="rb-seg-card" data-seg="paid" onclick="selectBroadcastSegment('paid')">
+              <div class="rb-seg-cnt" id="rb-seg-cnt-paid">0</div>
+              <div class="rb-seg-lbl">Pro / VIP Üyeler</div>
+              <div class="rb-seg-sub">Aktif ücretli aboneler</div>
+            </button>
+            <button type="button" class="rb-seg-card" data-seg="all" onclick="selectBroadcastSegment('all')">
+              <div class="rb-seg-cnt" id="rb-seg-cnt-all">0</div>
+              <div class="rb-seg-lbl">Tüm Kayıtlar</div>
+              <div class="rb-seg-sub">Engellenen hesaplar dahil</div>
+            </button>
+          </div>
+
+          <div class="grid-2-eq">
+            <div style="display:grid;gap:12px;">
+              <div class="field" style="margin-bottom:0;">
+                <label for="rb-bc-subject">Duyuru Başlığı</label>
+                <input type="text" id="rb-bc-subject" class="input" maxlength="140" placeholder="Örn: Atama Robotu Ön Profil Hatırlatması" oninput="updateBroadcastPreview()">
+              </div>
+              <div class="field" style="margin-bottom:0;">
+                <label for="rb-bc-body">Duyuru Metni</label>
+                <textarea id="rb-bc-body" class="textarea" maxlength="4000" style="min-height:130px;" placeholder="Üyelerin mesaj kutusunda görünecek duyuru içeriğini yazın..." oninput="updateBroadcastPreview()"></textarea>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                <button type="button" class="btn-white" id="rb-bc-send-btn" onclick="sendPatronBroadcast()">Toplu Duyuruyu Gönder</button>
+                <span id="rb-bc-status" style="font-size:12px;color:var(--text-3);"></span>
+              </div>
+            </div>
+            <div class="rb-kv-box">
+              <div style="font-size:11px;color:var(--text-3);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:8px;">Üye Mesaj Kutusu Önizlemesi</div>
+              <div style="padding:12px;border-radius:8px;border:1px solid var(--border);border-left:3px solid #E0A526;background:var(--bg);">
+                <div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:5px;">
+                  <span class="badge rb-badge-info">Yönetim Duyurusu</span>
+                  <span style="font-size:10.5px;color:var(--text-3);">Şimdi</span>
+                </div>
+                <div id="rb-bc-prev-subj" style="font-weight:600;color:var(--text);margin-bottom:4px;">Duyuru başlığı burada görünecek</div>
+                <div id="rb-bc-prev-body" style="color:var(--text-2);white-space:pre-wrap;">Duyuru metni önizlemesi...</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ALT SEKME 4: ROBOT & VERİ SAĞLIĞI (MEVCUT TÜM KARTLAR KORUNUR) -->
+      <div class="rb-subpane" id="rb-sub-robot">
+        <div class="grid-2-eq">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <div class="card-title">Aday Havuzu Analitiği (Canlı Üyeler)</div>
+                <div class="card-sub">En yoğun öğrenim/bölüm ve en sık eksik kalan sertifikalar</div>
+              </div>
+            </div>
+            <div id="rb-analytics-demographics" style="font-size:12px;color:var(--text-2);line-height:1.7;">Yönetici Firebase bağlantısı bekleniyor...</div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <div class="card-title">Günlük Fırsat Radarı Özeti</div>
+                <div class="card-sub">Otomatik senkronize daily_radar_stats.json agregat verisi</div>
+              </div>
+            </div>
+            <div id="rb-daily-radar-box" style="font-size:12px;color:var(--text-2);line-height:1.7;">Yükleniyor...</div>
+          </div>
+        </div>
+
+        <div class="card" id="rb-health-card" style="margin-bottom:16px;">
+          <div class="card-head">
+            <div>
+              <div class="card-title">Veri Kalitesi &amp; Eşleşme Kapsamı</div>
+              <div class="card-sub">Canlı <span class="mono">/data/jobs.json</span> <span class="mono">req_v2</span> ayrıştırma kalitesi, kulvar dağılımı ve ÖSYM nitelik kodu kütüphanesi</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <span class="badge" id="rb-health-osym-badge">ÖSYM: -</span>
+              <button type="button" class="btn-outline btn-sm" onclick="fetchRobotAdminData()">Yenile</button>
+            </div>
+          </div>
+          <div id="rb-health-box" style="font-size:12px;color:var(--text-2);">Veri kalitesi metrikleri yükleniyor...</div>
+        </div>
+
+        <div class="card" id="rb-manual-sync-card" style="margin-bottom:16px;">
+          <div class="card-head">
+            <div>
+              <div class="card-title">Atama Robotu Manuel PDF &amp; Kadro Taraması</div>
+              <div class="card-sub">Normal site taramaları hızlı (~5 dk) çalışması için ayrıştırıldı. Atama Robotu’nun derin PDF/AI kadro satırı ve nitelik kodu taramasını buradan dilediğiniz zaman manuel başlatabilirsiniz.</div>
+            </div>
+            <span class="badge">Bulut Ajanı</span>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+            <button type="button" class="btn-white" id="rb-sync-btn" onclick="triggerRobotSync('robot_sync')">🤖 Atama Robotu PDF &amp; Kadro Taraması Başlat</button>
+            <button type="button" class="btn-outline" onclick="triggerRobotSync('jobs_only')">⚡ Hızlı İlan Taraması (8 Kaynak)</button>
+            <button type="button" class="btn-outline" onclick="switchTabById('tab-agents'); fetchGitHubRuns();">📊 İşlem Geçmişini Gör</button>
+          </div>
+          <div id="rb-sync-status" style="margin-top:10px;font-size:12px;color:var(--text-3);"></div>
+        </div>
+
+        <div class="card" style="margin-bottom:16px;">
+          <div class="card-head">
+            <div>
+              <div class="card-title">Atama Robotu Yayın, Misafir &amp; Paywall Kontrolü</div>
+              <div class="card-sub">Buradan yaptığınız değişiklikler canlı sitede anında geçerli olur (GitHub deploy beklemez).</div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <a href="/kariyer-robotu/?preview=patron" target="_blank" rel="noopener noreferrer" onclick="try{localStorage.setItem('kpr_patron_preview_exp',String(Date.now()+12*3600*1000));}catch(e){}" class="btn-outline btn-sm">Yönetici Önizlemesi ↗</a>
+              <a href="/kariyer-robotu/?preview=patron&preview_paywall=1" target="_blank" rel="noopener noreferrer" onclick="try{localStorage.setItem('kpr_patron_preview_exp',String(Date.now()+12*3600*1000));}catch(e){}" class="btn-outline btn-sm">👁️ Pro Blur Önizle ↗</a>
+              <a href="https://console.firebase.google.com/project/kamurehberiniz/authentication/providers" target="_blank" rel="noopener noreferrer" class="btn-outline btn-sm">Firebase Auth ↗</a>
+            </div>
+          </div>
+
+          <div class="grid-2-eq" style="margin-bottom:12px;">
+            <div>
+              <div class="switch-row">
+                <label for="robot-flag-enabled" style="cursor:pointer;">
+                  <div class="switch-lbl">Atama Robotunu Ziyaretçilere Aktif Et</div>
+                  <div class="switch-desc">Kapalıyken menülerden gizlenir, yalnızca önizleme bağlantısıyla açılır</div>
+                </label>
+                <input type="checkbox" class="toggle" id="robot-flag-enabled">
+              </div>
+              <div class="switch-row">
+                <label for="robot-flag-guest" style="cursor:pointer;">
+                  <div class="switch-lbl">Üyeliksiz Misafir Deneme Modu</div>
+                  <div class="switch-desc">Kayıt olmadan hızlı KPSS eşleşme deneyimine izin verir</div>
+                </label>
+                <input type="checkbox" class="toggle" id="robot-flag-guest" checked>
+              </div>
+              <div class="switch-row">
+                <label for="robot-flag-verify" style="cursor:pointer;">
+                  <div class="switch-lbl">E-posta Doğrulamasını Zorunlu Tut</div>
+                  <div class="switch-desc">E-posta ile kayıt olan adaylardan doğrulama onayı ister</div>
+                </label>
+                <input type="checkbox" class="toggle" id="robot-flag-verify">
+              </div>
+              <div class="switch-row">
+                <label for="robot-flag-paywall" style="cursor:pointer;">
+                  <div class="switch-lbl">Pro/VIP Paywall Kısıtlarını Aktifleştir</div>
+                  <div class="switch-desc">Kapalıyken tüm adaylara ücretsiz (Free) olarak açık kalır</div>
+                </label>
+                <input type="checkbox" class="toggle" id="robot-flag-paywall">
+              </div>
+            </div>
+            <div style="display:grid;gap:10px;align-content:start;">
+              <div class="field" style="margin-bottom:0;">
+                <label for="robot-flag-checkout">Ödeme / Checkout Sayfası URL (Shopier / PayTR)</label>
+                <input type="url" id="robot-flag-checkout" class="input" placeholder="https://www.shopier.com/... veya /odeme" oninput="clearRobotCheckoutErr()">
+                <div id="robot-flag-checkout-err" class="rb-inline-err" style="display:none;"></div>
+              </div>
+              <div class="field" style="margin-bottom:0;">
+                <label for="robot-flag-msg">Pasif / Bakım Ekranı Mesajı</label>
+                <textarea id="robot-flag-msg" class="textarea" style="min-height:66px;"></textarea>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+            <button class="btn-white" id="robot-flag-save-btn" onclick="saveRobotFeatureFlags()">Yayın &amp; Paywall Ayarlarını Kaydet</button>
+            <span id="robot-flag-status" style="font-size:12px;color:var(--text-3);"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ALT SEKME 5: EŞLEŞME HATA BİLDİRİMLERİ & DENETİM KAYDI -->
+      <div class="rb-subpane" id="rb-sub-audit">
+        <div class="card" style="margin-bottom:16px;">
+          <div class="card-head">
+            <div>
+              <div class="card-title">Kullanıcı Eşleşme Hata Bildirimleri (match_feedback)</div>
+              <div class="card-sub">Adayların bildirdiği ÖSYM nitelik kodu / KPSS eşleşme hataları</div>
+            </div>
+            <span class="badge" id="rb-feedback-count">0 açık</span>
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="tbl">
+              <thead>
+                <tr>
+                  <th>Tarih</th>
+                  <th>İlan</th>
+                  <th>Sebep &amp; Not</th>
+                  <th>Durum</th>
+                  <th style="text-align:right;">Karar</th>
+                </tr>
+              </thead>
+              <tbody id="rb-feedback-tbody">
+                <tr><td colspan="5" style="color:var(--text-3);">Yükleniyor...</td></tr>
+              </tbody>
+            </table>
+          </div>
         </div>
 
         <div class="card">
           <div class="card-head">
             <div>
-              <div class="card-title">Günlük Fırsat Radarı Özeti</div>
-              <div class="card-sub">Otomatik senkronize daily_radar_stats.json agregat verisi</div>
+              <div class="card-title">Moderasyon &amp; Denetim Kaydı (patron_moderation_logs)</div>
+              <div class="card-sub">Engelleme, susturma, uyarı, plan/kota düzenleme, yanıt ve toplu duyuru işlemlerinin kronolojik kaydı</div>
+            </div>
+            <div class="rb-members-toolbar">
+              <select id="rb-audit-action-filter" class="select" onchange="renderModerationAuditTable()">
+                <option value="all">Tüm İşlemler</option>
+                <option value="block">Engelleme</option>
+                <option value="unblock">Engel Kaldırma</option>
+                <option value="mute">Susturma</option>
+                <option value="unmute">Susturma Kaldırma</option>
+                <option value="warn">Resmî Uyarı</option>
+                <option value="direct_message">Doğrudan Mesaj</option>
+                <option value="thread_reply">Destek Yanıtı</option>
+                <option value="thread_internal_note">Gizli İç Not</option>
+                <option value="broadcast">Toplu Duyuru</option>
+                <option value="plan_update">Plan Değişikliği</option>
+                <option value="quota_reset">Kota Sıfırlama</option>
+                <option value="delete_member">KVKK Üye Silme</option>
+              </select>
+              <button type="button" class="btn-outline btn-sm" onclick="fetchRobotAdminData()">Yenile</button>
             </div>
           </div>
-          <div id="rb-daily-radar-box" style="font-size:12px;color:var(--text-2);line-height:1.7;">Yükleniyor...</div>
+          <div style="overflow-x:auto;">
+            <table class="tbl">
+              <thead>
+                <tr>
+                  <th>Tarih</th>
+                  <th>İşlem</th>
+                  <th>Hedef Üye / Segment</th>
+                  <th>Yönetici</th>
+                  <th>Detay</th>
+                </tr>
+              </thead>
+              <tbody id="rb-audit-tbody">
+                <tr><td colspan="5" style="color:var(--text-3);">Denetim kaydı yükleniyor...</td></tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
 
-      <div class="card" id="rb-health-card" style="margin-bottom:16px;">
-        <div class="card-head">
-          <div>
-            <div class="card-title">Veri Kalitesi &amp; Eşleşme Kapsamı</div>
-            <div class="card-sub">Canlı <span class="mono">/data/jobs.json</span> <span class="mono">req_v2</span> ayrıştırma kalitesi, kulvar dağılımı ve ÖSYM nitelik kodu kütüphanesi</div>
-          </div>
-          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-            <span class="badge" id="rb-health-osym-badge">ÖSYM: -</span>
-            <button type="button" class="btn-outline btn-sm" onclick="fetchRobotAdminData()">Yenile</button>
-          </div>
-        </div>
-        <div id="rb-health-box" style="font-size:12px;color:var(--text-2);">Veri kalitesi metrikleri yükleniyor...</div>
-      </div>
-
-      <div class="card" id="rb-manual-sync-card" style="margin-bottom:16px;">
-        <div class="card-head">
-          <div>
-            <div class="card-title">Atama Robotu Manuel PDF &amp; Kadro Taraması</div>
-            <div class="card-sub">Normal site taramaları hızlı (~5 dk) çalışması için ayrıştırıldı. Atama Robotu’nun derin PDF/AI kadro satırı ve nitelik kodu taramasını buradan dilediğiniz zaman manuel başlatabilirsiniz.</div>
-          </div>
-          <span class="badge">Bulut Ajanı</span>
-        </div>
-        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
-          <button type="button" class="btn-white" id="rb-sync-btn" onclick="triggerRobotSync('robot_sync')">🤖 Atama Robotu PDF &amp; Kadro Taraması Başlat</button>
-          <button type="button" class="btn-outline" onclick="triggerRobotSync('jobs_only')">⚡ Hızlı İlan Taraması (8 Kaynak)</button>
-          <button type="button" class="btn-outline" onclick="switchTabById('tab-agents'); fetchGitHubRuns();">📊 İşlem Geçmişini Gör</button>
-        </div>
-        <div id="rb-sync-status" style="margin-top:10px;font-size:12px;color:var(--text-3);"></div>
-      </div>
-
-      <div class="card" style="margin-bottom:16px;">
-        <div class="card-head">
-          <div>
-            <div class="card-title">Atama Robotu Yayın, Misafir &amp; Paywall Kontrolü</div>
-            <div class="card-sub">Buradan yaptığınız değişiklikler canlı sitede anında geçerli olur (GitHub deploy beklemez).</div>
-          </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <a href="/kariyer-robotu/?preview=patron" target="_blank" rel="noopener noreferrer" onclick="try{localStorage.setItem('kpr_patron_preview_exp',String(Date.now()+12*3600*1000));}catch(e){}" class="btn-outline btn-sm">Yönetici Önizlemesi ↗</a>
-            <a href="/kariyer-robotu/?preview=patron&preview_paywall=1" target="_blank" rel="noopener noreferrer" onclick="try{localStorage.setItem('kpr_patron_preview_exp',String(Date.now()+12*3600*1000));}catch(e){}" class="btn-outline btn-sm">👁️ Pro Blur Önizle ↗</a>
-            <a href="https://console.firebase.google.com/project/kamurehberiniz/authentication/providers" target="_blank" rel="noopener noreferrer" class="btn-outline btn-sm">Firebase Auth ↗</a>
-          </div>
-        </div>
-
-        <div class="grid-2-eq" style="margin-bottom:12px;">
-          <div>
-            <div class="switch-row">
-              <label for="robot-flag-enabled" style="cursor:pointer;">
-                <div class="switch-lbl">Atama Robotunu Ziyaretçilere Aktif Et</div>
-                <div class="switch-desc">Kapalıyken menülerden gizlenir, yalnızca önizleme bağlantısıyla açılır</div>
-              </label>
-              <input type="checkbox" class="toggle" id="robot-flag-enabled">
-            </div>
-            <div class="switch-row">
-              <label for="robot-flag-guest" style="cursor:pointer;">
-                <div class="switch-lbl">Üyeliksiz Misafir Deneme Modu</div>
-                <div class="switch-desc">Kayıt olmadan hızlı KPSS eşleşme deneyimine izin verir</div>
-              </label>
-              <input type="checkbox" class="toggle" id="robot-flag-guest" checked>
-            </div>
-            <div class="switch-row">
-              <label for="robot-flag-verify" style="cursor:pointer;">
-                <div class="switch-lbl">E-posta Doğrulamasını Zorunlu Tut</div>
-                <div class="switch-desc">E-posta ile kayıt olan adaylardan doğrulama onayı ister</div>
-              </label>
-              <input type="checkbox" class="toggle" id="robot-flag-verify">
-            </div>
-            <div class="switch-row">
-              <label for="robot-flag-paywall" style="cursor:pointer;">
-                <div class="switch-lbl">Pro/VIP Paywall Kısıtlarını Aktifleştir</div>
-                <div class="switch-desc">Kapalıyken tüm adaylara ücretsiz (Free) olarak açık kalır</div>
-              </label>
-              <input type="checkbox" class="toggle" id="robot-flag-paywall">
-            </div>
-          </div>
-          <div style="display:grid;gap:10px;align-content:start;">
-            <div class="field" style="margin-bottom:0;">
-              <label for="robot-flag-checkout">Ödeme / Checkout Sayfası URL (Shopier / PayTR)</label>
-              <input type="url" id="robot-flag-checkout" class="input" placeholder="https://www.shopier.com/... veya /odeme" oninput="clearRobotCheckoutErr()">
-              <div id="robot-flag-checkout-err" class="rb-inline-err" style="display:none;"></div>
-            </div>
-            <div class="field" style="margin-bottom:0;">
-              <label for="robot-flag-msg">Pasif / Bakım Ekranı Mesajı</label>
-              <textarea id="robot-flag-msg" class="textarea" style="min-height:66px;"></textarea>
-            </div>
-          </div>
-        </div>
-        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
-          <button class="btn-white" id="robot-flag-save-btn" onclick="saveRobotFeatureFlags()">Yayın &amp; Paywall Ayarlarını Kaydet</button>
-          <span id="robot-flag-status" style="font-size:12px;color:var(--text-3);"></span>
-        </div>
-      </div>
-
-      <div class="card" style="margin-bottom:16px;">
-        <div class="card-head">
-          <div>
-            <div class="card-title">Kayıtlı Üyeler, Abonelik &amp; Moderasyon (Firebase)</div>
-            <div class="card-sub">Üye listesi, plan yükseltme/süre tanımlama ve tek tıkla engelleme kontrolü</div>
-          </div>
-          <div class="rb-members-toolbar">
-            <input type="search" id="rb-member-search" class="input" placeholder="Ad, e-posta, bölüm ara..." oninput="renderRobotMembersTable()">
-            <select id="rb-member-filter" class="select" onchange="renderRobotMembersTable()">
-              <option value="all">Tüm Üyeler</option>
-              <option value="active">Aktif Üyeler</option>
-              <option value="paid">Pro / VIP</option>
-              <option value="blocked">Engellenenler</option>
-            </select>
-            <button class="btn-outline btn-sm" onclick="exportMembersCsv()">CSV İndir</button>
-            <button class="btn-outline btn-sm" onclick="fetchRobotAdminData()">Yenile</button>
-          </div>
-        </div>
-
-        <div style="overflow-x:auto;">
-          <table class="tbl">
-            <thead>
-              <tr>
-                <th>Aday / E-posta</th>
-                <th>Giriş &amp; KVKK</th>
-                <th>Öğrenim &amp; KPSS</th>
-                <th>Plan &amp; Süre</th>
-                <th>Durum</th>
-                <th style="text-align:right;">İşlemler</th>
-              </tr>
-            </thead>
-            <tbody id="rb-members-tbody">
-              <tr><td colspan="6" style="color:var(--text-3);">Yükleniyor...</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div id="rb-member-detail" style="display:none;margin-top:16px;padding:14px;border:1px solid var(--border);border-radius:8px;background:var(--surface-2);font-size:12px;line-height:1.6;"></div>
-      </div>
-
-      <div class="card">
-        <div class="card-head">
-          <div>
-            <div class="card-title">Kullanıcı Eşleşme Hata Bildirimleri (match_feedback)</div>
-            <div class="card-sub">Adayların bildirdiği ÖSYM nitelik kodu / KPSS eşleşme hataları</div>
-          </div>
-          <span class="badge" id="rb-feedback-count">0 açık</span>
-        </div>
-        <div style="overflow-x:auto;">
-          <table class="tbl">
-            <thead>
-              <tr>
-                <th>Tarih</th>
-                <th>İlan</th>
-                <th>Sebep &amp; Not</th>
-                <th>Durum</th>
-                <th style="text-align:right;">Karar</th>
-              </tr>
-            </thead>
-            <tbody id="rb-feedback-tbody">
-              <tr><td colspan="5" style="color:var(--text-3);">Yükleniyor...</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <!-- Inline Üye Plan & Moderasyon Modalı (#rb-mod-modal) -->
+      <!-- KAPSAMLI ÜYE YÖNETİM, MODERASYON & MESAJLAŞMA MODALI (#rb-mod-modal) -->
       <div id="rb-mod-modal" class="rb-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="rb-mod-title" onclick="if(event.target===this)closeRobotModModal()">
-        <div class="rb-modal-dialog" onclick="event.stopPropagation()">
+        <div class="rb-modal-dialog wide" onclick="event.stopPropagation()">
           <div class="rb-modal-head">
             <div>
-              <div class="rb-modal-title" id="rb-mod-title">Üye İşlemi</div>
+              <div class="rb-modal-title" id="rb-mod-title">Üye Yönetim Merkezi</div>
               <div class="rb-modal-sub" id="rb-mod-sub">-</div>
             </div>
             <button type="button" class="btn-outline btn-sm" onclick="closeRobotModModal()" aria-label="Kapat">✕</button>
           </div>
 
-          <!-- Plan Değiştirme Alanı -->
-          <div id="rb-mod-plan-section" style="display:none;">
+          <div class="rb-drawer-tabs" id="rb-mod-tabs">
+            <button type="button" class="rb-drawer-tab active" data-mod-tab="overview" onclick="switchModDrawerTab('overview')">Genel &amp; Profil</button>
+            <button type="button" class="rb-drawer-tab" data-mod-tab="control" onclick="switchModDrawerTab('control')">Plan, Kota &amp; Moderasyon</button>
+            <button type="button" class="rb-drawer-tab" data-mod-tab="message" onclick="switchModDrawerTab('message')">Mesaj / Uyarı Gönder</button>
+          </div>
+
+          <!-- Sekme 1: Genel & Profil -->
+          <div id="rb-mod-pane-overview"></div>
+
+          <!-- Sekme 2: Plan, Kota, Susturma, Engelleme, İç Not -->
+          <div id="rb-mod-pane-control" style="display:none;">
+            <div class="rb-drawer-grid" style="margin-bottom:12px;">
+              <div class="rb-kv-box">
+                <div class="field" style="margin-bottom:10px;">
+                  <label>Abonelik Planı</label>
+                  <div class="rb-pill-group" id="rb-mod-tier-pills">
+                    <button type="button" class="rb-pill-btn" data-tier="free" onclick="selectModPlanTier('free')">Free</button>
+                    <button type="button" class="rb-pill-btn" data-tier="pro" onclick="selectModPlanTier('pro')">Pro</button>
+                    <button type="button" class="rb-pill-btn" data-tier="vip" onclick="selectModPlanTier('vip')">VIP</button>
+                  </div>
+                </div>
+                <div class="field" id="rb-mod-duration-wrap" style="margin-bottom:10px;">
+                  <label>Geçerlilik Süresi</label>
+                  <div class="rb-pill-group" id="rb-mod-days-pills">
+                    <button type="button" class="rb-pill-btn" data-days="30" onclick="selectModPlanDays(30)">30G</button>
+                    <button type="button" class="rb-pill-btn" data-days="90" onclick="selectModPlanDays(90)">90G</button>
+                    <button type="button" class="rb-pill-btn" data-days="365" onclick="selectModPlanDays(365)">365G</button>
+                    <button type="button" class="rb-pill-btn" data-days="0" onclick="selectModPlanDays(0)">Süresiz</button>
+                  </div>
+                </div>
+                <div class="field" style="margin-bottom:8px;">
+                  <label for="rb-mod-quota-input">Özel AI Sohbet Kotası</label>
+                  <input type="number" min="0" max="99999" id="rb-mod-quota-input" class="input" oninput="updateModPlanUI()">
+                </div>
+                <label style="display:flex;align-items:center;gap:7px;font-size:12px;color:var(--text-2);cursor:pointer;">
+                  <input type="checkbox" id="rb-mod-reset-ai">
+                  <span>Mevcut AI kullanım sayacını sıfırla</span>
+                </label>
+                <div id="rb-mod-plan-summary" style="font-size:11.5px;color:var(--text-2);margin-top:8px;"></div>
+              </div>
+
+              <div class="rb-kv-box" style="display:grid;gap:10px;align-content:start;">
+                <div class="switch-row" style="padding:0 0 8px 0;border-bottom:1px solid var(--border);">
+                  <label for="rb-mod-mute-chk" style="cursor:pointer;">
+                    <div class="switch-lbl">Mesajlaşmayı Sustur (Mute)</div>
+                    <div class="switch-desc">Destek talebi ve yanıt gönderimini kapatır</div>
+                  </label>
+                  <input type="checkbox" class="toggle" id="rb-mod-mute-chk">
+                </div>
+                <div class="field" style="margin-bottom:0;">
+                  <label for="rb-mod-mute-dur">Susturma Süresi</label>
+                  <select id="rb-mod-mute-dur" class="select">
+                    <option value="24h">24 Saat</option>
+                    <option value="7d">7 Gün</option>
+                    <option value="30d">30 Gün</option>
+                    <option value="forever">Süresiz</option>
+                  </select>
+                </div>
+                <div class="field" style="margin-bottom:0;">
+                  <label for="rb-mod-mute-reason">Susturma Nedeni</label>
+                  <input type="text" id="rb-mod-mute-reason" class="input" placeholder="Spam / gereksiz talep / kural ihlali">
+                </div>
+
+                <div class="switch-row" style="padding:8px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+                  <label for="rb-mod-block-chk" style="cursor:pointer;">
+                    <div class="switch-lbl" style="color:var(--err);">Hesabı Engelle (Block)</div>
+                    <div class="switch-desc">Robot, kota ve destek yazma erişimini keser</div>
+                  </label>
+                  <input type="checkbox" class="toggle" id="rb-mod-block-chk">
+                </div>
+                <div class="field" style="margin-bottom:0;">
+                  <label for="rb-mod-block-reason">Engelleme Nedeni</label>
+                  <input type="text" id="rb-mod-block-reason" class="input" placeholder="Kötüye kullanım / kural ihlali">
+                </div>
+              </div>
+            </div>
+
+            <div class="field" style="margin-bottom:0;">
+              <label for="rb-mod-admin-notes">Yönetici Özel Notu (Üye göremez)</label>
+              <textarea id="rb-mod-admin-notes" class="textarea" style="min-height:70px;" maxlength="2000" placeholder="Bu üye hakkında dahili inceleme veya kötüye kullanım notları..."></textarea>
+            </div>
+
+            <div class="rb-modal-foot" style="justify-content:space-between;">
+              <button type="button" class="btn-danger" id="rb-mod-delete-btn" onclick="deleteMemberFromModal()">KVKK Kalıcı Sil</button>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="btn-outline" onclick="closeRobotModModal()">İptal</button>
+                <button type="button" class="btn-white" id="rb-mod-confirm-btn" onclick="saveMemberCommandModal()">Değişiklikleri Kaydet</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sekme 3: Doğrudan Mesaj / Resmi Uyarı -->
+          <div id="rb-mod-pane-message" style="display:none;">
             <div class="field">
-              <label>Plan Seviyesi</label>
-              <div class="rb-pill-group" id="rb-mod-tier-pills">
-                <button type="button" class="rb-pill-btn" data-tier="free" onclick="selectModPlanTier('free')">Free</button>
-                <button type="button" class="rb-pill-btn" data-tier="pro" onclick="selectModPlanTier('pro')">Pro</button>
-                <button type="button" class="rb-pill-btn" data-tier="vip" onclick="selectModPlanTier('vip')">VIP</button>
+              <label>Mesaj Türü</label>
+              <div class="rb-pill-group" id="rb-mod-msgcat-pills">
+                <button type="button" class="rb-pill-btn active" data-mcat="patron_mesaj" onclick="selectModMsgCategory('patron_mesaj')">Yönetim Mesajı</button>
+                <button type="button" class="rb-pill-btn" data-mcat="patron_duyuru" onclick="selectModMsgCategory('patron_duyuru')">Özel Duyuru</button>
+                <button type="button" class="rb-pill-btn" data-mcat="patron_uyari" onclick="selectModMsgCategory('patron_uyari')">Resmî Uyarı (+1)</button>
               </div>
             </div>
-            <div class="field" id="rb-mod-duration-wrap">
-              <label>Geçerlilik Süresi</label>
-              <div class="rb-pill-group" id="rb-mod-days-pills">
-                <button type="button" class="rb-pill-btn" data-days="30" onclick="selectModPlanDays(30)">30 Gün</button>
-                <button type="button" class="rb-pill-btn" data-days="90" onclick="selectModPlanDays(90)">90 Gün</button>
-                <button type="button" class="rb-pill-btn" data-days="365" onclick="selectModPlanDays(365)">365 Gün</button>
-                <button type="button" class="rb-pill-btn" data-days="0" onclick="selectModPlanDays(0)">Süresiz</button>
-              </div>
+            <div class="field">
+              <label for="rb-mod-msg-subject">Konu</label>
+              <input type="text" id="rb-mod-msg-subject" class="input" maxlength="140" placeholder="Örn: Hesabınız hakkında bilgilendirme">
             </div>
-            <div id="rb-mod-plan-summary" style="font-size:12px;color:var(--text-2);background:var(--surface-2);border:1px solid var(--border);border-radius:6px;padding:10px 12px;"></div>
-          </div>
-
-          <!-- Engelle / Engeli Kaldır Alanı -->
-          <div id="rb-mod-block-section" style="display:none;">
-            <div id="rb-mod-block-info" style="font-size:12px;color:var(--text-2);background:var(--surface-2);border:1px solid var(--border);border-radius:6px;padding:10px 12px;margin-bottom:12px;"></div>
-            <div class="field" id="rb-mod-reason-wrap" style="margin-bottom:0;">
-              <label for="rb-mod-reason-input" id="rb-mod-reason-label">Engelleme Nedeni</label>
-              <input type="text" id="rb-mod-reason-input" class="input" placeholder="Kötüye kullanım / kural ihlali">
+            <div class="field" style="margin-bottom:0;">
+              <label for="rb-mod-msg-body">Mesaj İçeriği</label>
+              <textarea id="rb-mod-msg-body" class="textarea" style="min-height:115px;" maxlength="4000" placeholder="Üyenin profilindeki Mesaj Kutusu sekmesine doğrudan düşecek mesajı yazın..."></textarea>
             </div>
-          </div>
-
-          <div class="rb-modal-foot">
-            <button type="button" class="btn-outline" onclick="closeRobotModModal()">İptal</button>
-            <button type="button" class="btn-white" id="rb-mod-confirm-btn" onclick="confirmRobotModModal()">Onayla</button>
+            <div id="rb-mod-msg-warn-note" style="display:none;margin-top:8px;font-size:11.5px;color:#FACC15;">Bu mesaj gönderildiğinde üyenin uyarı sayacı (+1) otomatik artırılır ve denetim kaydına işlenir.</div>
+            <div class="rb-modal-foot">
+              <button type="button" class="btn-outline" onclick="closeRobotModModal()">Kapat</button>
+              <button type="button" class="btn-white" id="rb-mod-send-msg-btn" onclick="sendMemberDirectMessage()">Üyeye Gönder</button>
+            </div>
           </div>
         </div>
       </div>
@@ -3031,7 +3589,7 @@
     let trendChart = null, periodCompareChart = null, refChart = null, hourlyChart = null;
     let ghPollTimer = null;
 
-    const esc = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    const esc = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
 
     function toast(msg) {
       const t = document.getElementById('toast');
@@ -3102,7 +3660,7 @@
     function exportMembersCsv() {
       const members = ROBOT_ADMIN.members || [];
       if (!members.length) { toast('Dışa aktarılacak üye kaydı bulunamadı.'); return; }
-      const headers = ['UID', 'Ad Soyad', 'E-posta', 'Plan', 'Öğrenim', 'Bölüm', 'KPSS P3', 'Engelli', 'KVKK Onay', 'Kayıt Tarihi'];
+      const headers = ['UID', 'Ad Soyad', 'E-posta', 'Plan', 'Öğrenim', 'Bölüm', 'KPSS', 'Profil Durumu', 'Engelli', 'Susturuldu', 'Uyarı Sayısı', 'Açık Destek', 'KVKK Onay', 'Kayıt Tarihi'];
       const safeCsvCell = (val) => {
         let s = (val === null || val === undefined) ? '' : String(val);
         if (/^[=+\-@\t\r]/.test(s) || /^\s+[=+\-@]/.test(s)) {
@@ -3113,6 +3671,7 @@
       const csvRows = [headers.map(safeCsvCell).join(';')];
       members.forEach(m => {
         const sc = m.kpss_scores || {};
+        const isMuted = typeof isMemberMutedActive === 'function' ? isMemberMutedActive(m) : Boolean(m.messaging_muted);
         const row = [
           m.firebase_uid || '',
           m.full_name || m.display_name || '',
@@ -3121,7 +3680,11 @@
           m.education_level || '',
           m.department_text || '',
           sc.P3 || sc.P93 || sc.P94 || '',
+          m.onboarding_completed ? 'HAZIR' : 'EKSIK',
           m.is_blocked ? 'ENGEL' : 'AKTIF',
+          isMuted ? 'EVET' : 'HAYIR',
+          m.warning_count || 0,
+          m.open_thread_count || 0,
           m.consent_accepted_at || '',
           m.created_at || ''
         ].map(safeCsvCell);
@@ -4444,6 +5007,14 @@
       flagErr: '',
       members: [],
       feedbacks: [],
+      inboxSummary: { total: 0, open: 0, in_progress: 0, answered: 0, closed: 0, broadcasts: 0, unread_threads: 0, unread_messages: 0 },
+      inboxThreads: [],
+      activeThreadId: null,
+      activeThreadDetail: null,
+      auditLogs: [],
+      v22SchemaMissing: false,
+      subTab: 'members',
+      broadcastSegment: 'active',
       radar: null,
       jobsData: null,
       osymData: null,
@@ -4453,12 +5024,92 @@
     };
 
     let ROBOT_MOD_STATE = {
-      mode: null,
       uid: '',
-      blockNow: true,
+      drawerTab: 'overview',
       tier: 'pro',
-      days: 30
+      days: 30,
+      msgCategory: 'patron_mesaj'
     };
+
+    const PATRON_CAT_LABELS = {
+      destek: 'Canlı Destek',
+      istek: 'İstek / Öneri',
+      sikayet: 'Şikayet',
+      ilan_hatasi: 'İlan / PDF Hatası',
+      kvkk: 'KVKK / Hesap',
+      patron_mesaj: 'Yönetim Mesajı',
+      patron_duyuru: 'Duyuru',
+      patron_uyari: 'Resmî Uyarı'
+    };
+
+    const PATRON_STATUS_LABELS = {
+      open: 'Açık',
+      in_progress: 'İnceleniyor',
+      answered: 'Yanıtlandı',
+      closed: 'Kapalı'
+    };
+
+    const PATRON_ACTION_LABELS = {
+      block: 'Engelleme',
+      unblock: 'Engel Kaldırma',
+      mute: 'Susturma',
+      unmute: 'Susturma Kaldırma',
+      warn: 'Resmî Uyarı',
+      direct_message: 'Doğrudan Mesaj',
+      thread_reply: 'Destek Yanıtı',
+      thread_internal_note: 'Gizli İç Not',
+      thread_status: 'Durum Güncelleme',
+      broadcast: 'Toplu Duyuru',
+      plan_update: 'Plan Değişikliği',
+      quota_reset: 'Kota Sıfırlama',
+      admin_note: 'İç Not Güncelleme',
+      delete_member: 'KVKK Üye Silme',
+      member_update: 'Üye Güncelleme'
+    };
+
+    function isMemberMutedActive(m) {
+      if (!m || !m.messaging_muted) return false;
+      if (!m.muted_until) return true;
+      const ms = Date.parse(m.muted_until);
+      return isNaN(ms) ? true : ms > Date.now();
+    }
+
+    function getMemberDisplayName(m) {
+      return (m && (m.full_name || m.display_name)) || (m && m.email ? m.email.split('@')[0] : 'İsimsiz Aday');
+    }
+
+    function getCategoryLabel(c) { return PATRON_CAT_LABELS[c] || String(c || 'Mesaj'); }
+    function getStatusLabel(s) { return PATRON_STATUS_LABELS[s] || String(s || 'Açık'); }
+    function formatPatronShortDate(iso) {
+      if (!iso) return '-';
+      const d = new Date(iso);
+      if (isNaN(d.getTime())) return '-';
+      try { return d.toLocaleString('tr-TR', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }); }
+      catch (_) { return d.toLocaleDateString('tr-TR'); }
+    }
+
+    function setRobotSubTab(sub) {
+      const allowed = ['members', 'inbox', 'broadcast', 'robot', 'audit'];
+      const next = allowed.includes(sub) ? sub : 'members';
+      ROBOT_ADMIN.subTab = next;
+      document.querySelectorAll('[data-rb-sub]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.rbSub === next);
+      });
+      allowed.forEach(k => {
+        const pane = document.getElementById('rb-sub-' + k);
+        if (pane) pane.classList.toggle('active', k === next);
+      });
+      if (next === 'inbox' && ROBOT_ADMIN.fbUser && !ROBOT_ADMIN.v22SchemaMissing) {
+        loadPatronInbox();
+      }
+      if (next === 'broadcast') {
+        renderBroadcastSegmentStats();
+      }
+      if (next === 'audit') {
+        renderFeedbackTable();
+        renderModerationAuditTable();
+      }
+    }
 
     async function loadRobotFeatureFlagSafe() {
       const hdr = {
@@ -4521,7 +5172,7 @@
         if (conBtn) conBtn.style.display = 'none';
         if (disBtn) disBtn.style.display = 'inline-flex';
       } else {
-        st.textContent = 'Üyeleri listelemek ve ayar değiştirmek için yetkili yönetici Google hesabınızı bağlayın.';
+        st.textContent = 'Üyeleri listelemek, destek mesajlarını yanıtlamak ve ayar değiştirmek için yetkili yönetici Google hesabınızı bağlayın.';
         if (conBtn) conBtn.style.display = 'inline-flex';
         if (disBtn) disBtn.style.display = 'none';
       }
@@ -4541,6 +5192,12 @@
       ROBOT_ADMIN.fbUser = null;
       ROBOT_ADMIN.members = [];
       ROBOT_ADMIN.feedbacks = [];
+      ROBOT_ADMIN.inboxThreads = [];
+      ROBOT_ADMIN.inboxSummary = { total: 0, open: 0, in_progress: 0, answered: 0, closed: 0, broadcasts: 0, unread_threads: 0, unread_messages: 0 };
+      ROBOT_ADMIN.activeThreadId = null;
+      ROBOT_ADMIN.activeThreadDetail = null;
+      ROBOT_ADMIN.auditLogs = [];
+      ROBOT_ADMIN.v22SchemaMissing = false;
       renderPatronFirebaseBar();
       renderRobotAdminUI();
     }
@@ -4581,19 +5238,46 @@
         }
 
         ROBOT_ADMIN.adminErr = '';
+        ROBOT_ADMIN.v22SchemaMissing = false;
         if (window.KPRFirebase && window.KPRFirebase.getCurrentUser()) {
           ROBOT_ADMIN.fbUser = window.KPRFirebase.getCurrentUser();
-          try {
-            const [mRows, fRows] = await Promise.all([
-              window.KPRFirebase.patronCallRpc('rpc_patron_list_members'),
-              window.KPRFirebase.patronCallRpc('rpc_patron_list_feedback')
-            ]);
-            ROBOT_ADMIN.members = Array.isArray(mRows) ? mRows : [];
-            ROBOT_ADMIN.feedbacks = Array.isArray(fRows) ? fRows : [];
-          } catch (rpcErr) {
-            ROBOT_ADMIN.adminErr = rpcErr.message || 'Yetkisiz yönetici';
+          const stFlt = document.getElementById('rb-inbox-status-filter')?.value || 'all';
+          const catFlt = document.getElementById('rb-inbox-cat-filter')?.value || 'all';
+          const results = await Promise.allSettled([
+            window.KPRFirebase.patronCallRpc('rpc_patron_list_members'),
+            window.KPRFirebase.patronCallRpc('rpc_patron_list_feedback'),
+            window.KPRFirebase.patronCallRpc('rpc_patron_inbox_list', { p_status: stFlt, p_category: catFlt, p_limit: 200 }),
+            window.KPRFirebase.patronCallRpc('rpc_patron_list_moderation_logs', { p_limit: 120 })
+          ]);
+          const [mRes, fRes, iRes, lRes] = results;
+
+          if (mRes.status === 'fulfilled') {
+            ROBOT_ADMIN.members = Array.isArray(mRes.value) ? mRes.value : [];
+          } else {
+            ROBOT_ADMIN.adminErr = (mRes.reason && mRes.reason.message) || 'Yetkisiz yönetici';
             ROBOT_ADMIN.members = [];
+          }
+          if (fRes.status === 'fulfilled') {
+            ROBOT_ADMIN.feedbacks = Array.isArray(fRes.value) ? fRes.value : [];
+          } else {
             ROBOT_ADMIN.feedbacks = [];
+          }
+          if (iRes.status === 'fulfilled' && iRes.value && typeof iRes.value === 'object') {
+            ROBOT_ADMIN.inboxSummary = iRes.value.summary || ROBOT_ADMIN.inboxSummary;
+            ROBOT_ADMIN.inboxThreads = Array.isArray(iRes.value.threads) ? iRes.value.threads : [];
+          } else if (iRes.status === 'rejected') {
+            if (iRes.reason && (iRes.reason.code === 'SCHEMA_NOT_READY' || iRes.reason.status === 404)) {
+              ROBOT_ADMIN.v22SchemaMissing = true;
+            }
+            ROBOT_ADMIN.inboxThreads = [];
+          }
+          if (lRes.status === 'fulfilled') {
+            ROBOT_ADMIN.auditLogs = Array.isArray(lRes.value) ? lRes.value : [];
+          } else {
+            if (lRes.reason && (lRes.reason.code === 'SCHEMA_NOT_READY' || lRes.reason.status === 404)) {
+              ROBOT_ADMIN.v22SchemaMissing = true;
+            }
+            ROBOT_ADMIN.auditLogs = [];
           }
         }
         renderPatronFirebaseBar();
@@ -4790,7 +5474,41 @@
       const last7dCnt = members.filter(m => m.created_at && (nowMs - new Date(m.created_at).getTime()) <= 7 * 86400000).length;
       const onboardedCnt = members.filter(m => m.onboarding_completed).length;
       const blockedCnt = members.filter(m => m.is_blocked).length;
+      const mutedCnt = members.filter(m => isMemberMutedActive(m)).length;
       const paidCnt = members.filter(m => isActivePaidMember(m, nowMs)).length;
+      const sumObj = ROBOT_ADMIN.inboxSummary || {};
+      const unreadMsgs = Number(sumObj.unread_messages || 0);
+      const openTickets = Number(sumObj.open || 0) + Number(sumObj.in_progress || 0);
+      const openFbCnt = (ROBOT_ADMIN.feedbacks || []).filter(x => x.status === 'open').length;
+
+      const schemaBanner = document.getElementById('rb-v22-schema-banner');
+      if (schemaBanner) schemaBanner.classList.toggle('open', Boolean(ROBOT_ADMIN.fbUser && ROBOT_ADMIN.v22SchemaMissing));
+
+      const sbInbox = document.getElementById('sb-inbox-badge');
+      if (sbInbox) {
+        if (unreadMsgs > 0) {
+          sbInbox.textContent = unreadMsgs > 99 ? '99+' : String(unreadMsgs);
+          sbInbox.style.display = 'inline-flex';
+        } else {
+          sbInbox.style.display = 'none';
+        }
+      }
+
+      const subMembers = document.getElementById('rb-sub-badge-members');
+      if (subMembers) subMembers.textContent = String(members.length);
+      const subInbox = document.getElementById('rb-sub-badge-inbox');
+      if (subInbox) subInbox.textContent = unreadMsgs > 0 ? `${unreadMsgs} yeni` : String(openTickets);
+      const subAudit = document.getElementById('rb-sub-badge-audit');
+      if (subAudit) subAudit.textContent = String(openFbCnt);
+
+      const kpiInbox = document.getElementById('rb-kpi-inbox');
+      if (kpiInbox) kpiInbox.textContent = ROBOT_ADMIN.v22SchemaMissing ? '—' : String(unreadMsgs);
+      const kpiInboxSub = document.getElementById('rb-kpi-inbox-sub');
+      if (kpiInboxSub) {
+        kpiInboxSub.textContent = ROBOT_ADMIN.v22SchemaMissing
+          ? 'v2.2 migrasyonu bekleniyor'
+          : `${openTickets} açık • ${Number(sumObj.total || 0)} toplam talep`;
+      }
 
       const kpssVals = [];
       const eduMap = {}, deptMap = {}, missingCertMap = {};
@@ -4812,7 +5530,7 @@
       document.getElementById('rb-kpi-avg-kpss').textContent = avgKpss;
       document.getElementById('rb-kpi-onboarded-sub').textContent = `${onboardedCnt} tamamlanmış profil`;
       document.getElementById('rb-kpi-paid').textContent = paidCnt;
-      document.getElementById('rb-kpi-blocked-sub').textContent = `${blockedCnt} engellenen hesap`;
+      document.getElementById('rb-kpi-blocked-sub').textContent = `${blockedCnt} engelli • ${mutedCnt} susturulan`;
 
       // Aday Havuzu Analitiği
       const demoBox = document.getElementById('rb-analytics-demographics');
@@ -4862,7 +5580,10 @@
       }
 
       renderRobotMembersTable();
+      renderPatronInboxList();
+      renderBroadcastSegmentStats();
       renderFeedbackTable();
+      renderModerationAuditTable();
     }
 
     async function saveRobotFeatureFlags() {
@@ -4934,17 +5655,37 @@
       }
       const q = (document.getElementById('rb-member-search')?.value || '').toLocaleLowerCase('tr-TR').trim();
       const flt = document.getElementById('rb-member-filter')?.value || 'all';
+      const srt = document.getElementById('rb-member-sort')?.value || 'last_login';
 
       const nowMs = Date.now();
       const list = (ROBOT_ADMIN.members || []).filter(m => {
+        const isMuted = isMemberMutedActive(m);
         if (flt === 'active' && m.is_blocked) return false;
         if (flt === 'blocked' && !m.is_blocked) return false;
+        if (flt === 'muted' && !isMuted) return false;
+        if (flt === 'warned' && !(Number(m.warning_count || 0) > 0)) return false;
+        if (flt === 'has_open_tickets' && !(Number(m.open_thread_count || 0) > 0 || Number(m.unread_from_member || 0) > 0)) return false;
+        if (flt === 'robot_ready' && !m.onboarding_completed) return false;
+        if (flt === 'profile_incomplete' && m.onboarding_completed) return false;
         if (flt === 'paid' && !isActivePaidMember(m, nowMs)) return false;
         if (q) {
-          const hay = `${m.full_name || ''} ${m.email || ''} ${m.department_text || ''}`.toLocaleLowerCase('tr-TR');
+          const hay = `${m.full_name || ''} ${m.email || ''} ${m.department_text || ''} ${m.firebase_uid || ''}`.toLocaleLowerCase('tr-TR');
           if (!hay.includes(q)) return false;
         }
         return true;
+      }).slice();
+
+      const scoreOf = (m) => {
+        const sc = m.kpss_scores || {};
+        return parseFloat(sc.P3 || sc.P93 || sc.P94 || 0) || 0;
+      };
+      const riskOf = (m) => (m.is_blocked ? 100 : 0) + (isMemberMutedActive(m) ? 30 : 0) + Number(m.warning_count || 0) * 10 + Number(m.unread_from_member || 0) * 2;
+      list.sort((a, b) => {
+        if (srt === 'created') return new Date(b.created_at || 0).getTime() - new Date(a.created_at || 0).getTime();
+        if (srt === 'kpss') return scoreOf(b) - scoreOf(a);
+        if (srt === 'unread') return (Number(b.unread_from_member || 0) - Number(a.unread_from_member || 0)) || (Number(b.open_thread_count || 0) - Number(a.open_thread_count || 0));
+        if (srt === 'risk') return riskOf(b) - riskOf(a);
+        return new Date(b.last_login_at || b.created_at || 0).getTime() - new Date(a.last_login_at || a.created_at || 0).getTime();
       });
 
       if (!list.length) {
@@ -4953,57 +5694,84 @@
       }
 
       tbody.innerHTML = list.map(m => {
+        const uidEsc = esc(m.firebase_uid);
         const prov = (m.auth_provider || '').includes('google') ? 'Google' : 'E-posta';
-        const kvkkBadge = m.consent_accepted_at ? '<span class="badge badge-ok">KVKK ✓</span>' : '<span class="badge">Onaysız</span>';
-        const stBadge = m.is_blocked ? '<span class="badge badge-err">Engelli</span>' : '<span class="badge badge-ok">Aktif</span>';
+        const kvkkBadge = m.consent_accepted_at ? '<span class="badge rb-badge-ok">KVKK ✓</span>' : '<span class="badge rb-badge-warn">Onaysız</span>';
+        const profBadge = m.onboarding_completed ? '<span class="badge rb-badge-info">Robot Hazır</span>' : '<span class="badge">Eksik Profil</span>';
         const tier = (m.plan_tier || 'free').toUpperCase();
         const expTxt = m.plan_expires_at ? new Date(m.plan_expires_at).toLocaleDateString('tr-TR') : 'Süresiz';
         const scObj = m.kpss_scores || {};
         const scTxt = scObj.P3 || scObj.P93 || scObj.P94 || '-';
+        const isMuted = isMemberMutedActive(m);
+        const warnCnt = Number(m.warning_count || 0);
+        const unreadCnt = Number(m.unread_from_member || 0);
+        const openCnt = Number(m.open_thread_count || 0);
+
+        const modBadges = [];
+        if (m.is_blocked) modBadges.push('<span class="badge rb-badge-err">Engelli</span>');
+        else modBadges.push('<span class="badge rb-badge-ok">Aktif</span>');
+        if (isMuted) modBadges.push('<span class="badge rb-badge-warn">Susturuldu</span>');
+        if (warnCnt > 0) modBadges.push(`<span class="badge rb-badge-warn">${warnCnt} Uyarı</span>`);
+        if (unreadCnt > 0) modBadges.push(`<span class="badge rb-badge-err">${unreadCnt} Yeni Mesaj</span>`);
+        else if (openCnt > 0) modBadges.push(`<span class="badge rb-badge-info">${openCnt} Açık Talep</span>`);
+
+        const muteBtn = !ROBOT_ADMIN.v22SchemaMissing
+          ? (isMuted
+              ? `<button type="button" class="btn-outline btn-sm" onclick="quickToggleMuteMember('${uidEsc}', false)">Susturmayı Aç</button>`
+              : `<button type="button" class="btn-outline btn-sm" onclick="quickToggleMuteMember('${uidEsc}', true)">Sustur</button>`)
+          : '';
         const blkBtn = m.is_blocked
-          ? `<button class="btn-outline btn-sm" onclick="toggleBlockMember('${esc(m.firebase_uid)}', false)">Aç</button>`
-          : `<button class="btn-outline btn-sm" style="color:var(--err);border-color:rgba(239,68,68,0.4);" onclick="toggleBlockMember('${esc(m.firebase_uid)}', true)">Engelle</button>`;
+          ? `<button type="button" class="btn-outline btn-sm" onclick="quickToggleBlockMember('${uidEsc}', false)">Engeli Aç</button>`
+          : `<button type="button" class="btn-outline btn-sm" style="color:var(--err);border-color:rgba(239,68,68,0.4);" onclick="quickToggleBlockMember('${uidEsc}', true)">Engelle</button>`;
+        const msgBtn = !ROBOT_ADMIN.v22SchemaMissing
+          ? `<button type="button" class="btn-outline btn-sm" onclick="openMemberCommandModal('${uidEsc}', 'message')">Mesaj</button>`
+          : '';
+
         return `<tr>
-          <td><div style="font-weight:600;color:var(--text);">${esc(m.full_name || 'İsimsiz Aday')}</div><div class="mono" style="font-size:11px;color:var(--text-3);">${esc(m.email || m.firebase_uid)}</div></td>
-          <td><span class="badge">${prov}</span> ${kvkkBadge}</td>
-          <td><div>${esc((m.education_level || '-').toUpperCase())} • <span class="mono">${esc(scTxt)}</span></div><div style="font-size:11px;color:var(--text-3);">${esc(m.department_text || '-')}</div></td>
-          <td><span class="badge">${tier}</span><div style="font-size:11px;color:var(--text-3);">${expTxt}</div></td>
-          <td>${stBadge}</td>
+          <td>
+            <div style="font-weight:600;color:var(--text);">${esc(getMemberDisplayName(m))}</div>
+            <div class="mono" style="font-size:11px;color:var(--text-3);">${esc(m.email || m.firebase_uid)}</div>
+          </td>
+          <td>
+            <div class="rb-mini-badges"><span class="badge">${prov}</span>${kvkkBadge}${profBadge}</div>
+            <div style="font-size:10.5px;color:var(--text-3);margin-top:3px;">Son: ${esc(formatPatronShortDate(m.last_seen_at || m.last_login_at))}</div>
+          </td>
+          <td>
+            <div>${esc((m.education_level || '-').toUpperCase())} • <span class="mono">${esc(scTxt)}</span></div>
+            <div style="font-size:11px;color:var(--text-3);">${esc(m.department_text || '-')}</div>
+          </td>
+          <td>
+            <div style="display:flex;align-items:center;gap:5px;white-space:nowrap;"><span class="badge">${tier}</span><span class="mono" style="font-size:10.5px;color:var(--text-3);">AI ${m.ai_chat_used || 0}/${m.ai_chat_quota || 15}</span></div>
+            <div style="font-size:11px;color:var(--text-3);">${esc(expTxt)}</div>
+          </td>
+          <td><div class="rb-mini-badges">${modBadges.join('')}</div></td>
           <td style="text-align:right;white-space:nowrap;">
-            <button class="btn-outline btn-sm" onclick="showMemberDetail('${esc(m.firebase_uid)}')">Detay</button>
-            <button class="btn-outline btn-sm" onclick="changeMemberPlan('${esc(m.firebase_uid)}')">Plan</button>
-            ${blkBtn}
-            <button class="btn-outline btn-sm" onclick="deleteMemberRecord('${esc(m.firebase_uid)}')">Sil</button>
+            <div class="rb-act-row">
+              <button type="button" class="btn-white btn-sm" onclick="openMemberCommandModal('${uidEsc}', 'overview')">Yönet</button>
+              ${msgBtn}
+              ${muteBtn}
+              ${blkBtn}
+            </div>
           </td>
         </tr>`;
       }).join('');
     }
 
     function showMemberDetail(uid) {
-      const m = (ROBOT_ADMIN.members || []).find(x => x.firebase_uid === uid);
-      const box = document.getElementById('rb-member-detail');
-      if (!m || !box) return;
-      box.style.display = 'block';
-      const pj = (m.profile_json && typeof m.profile_json === 'object') ? m.profile_json : {};
-      const nc = (pj.notification_channels && typeof pj.notification_channels === 'object') ? pj.notification_channels : {};
-      const chBadges = [
-        `Telegram: ${nc.telegram_enabled ? ('Açık (' + esc(nc.telegram_chat_id || m.telegram_chat_id || '-') + ')') : 'Kapalı'}`,
-        `E-posta: ${nc.email_enabled ? ('Açık (' + esc(nc.email_address || m.email || '-') + ')') : 'Kapalı'}`,
-        `Tarayıcı: ${nc.web_push_enabled ? 'Açık' : 'Kapalı'}`
-      ].join(' • ');
-      box.innerHTML = `
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-          <strong style="color:var(--text);font-size:13px;">Üye Detayı: ${esc(m.full_name || m.email)}</strong>
-          <button class="btn-outline btn-sm" onclick="document.getElementById('rb-member-detail').style.display='none'">Kapat</button>
-        </div>
-        <div><strong>Firebase UID:</strong> <span class="mono">${esc(m.firebase_uid)}</span></div>
-        <div><strong>E-posta / KVKK:</strong> ${esc(m.email)} • ${m.consent_accepted_at ? ('KVKK Onay: ' + new Date(m.consent_accepted_at).toLocaleString('tr-TR')) : 'KVKK Onay Yok'}</div>
-        <div><strong>Abonelik / Kota:</strong> <span class="mono">${esc((m.plan_tier || 'free').toUpperCase())}</span> • AI Kullanım: ${m.ai_chat_used || 0}/${m.ai_chat_quota || 15} • Ref: <span class="mono">${esc(m.referral_code || '-')}</span></div>
-        <div><strong>Bildirim Kanalları:</strong> ${chBadges}</div>
-        <div><strong>ÖSYM Bölüm / Sertifika:</strong> <span class="mono">${esc((m.dept_osym_codes || []).join(', ') || '-')}</span> | <span class="mono">${esc((m.cert_osym_codes || []).join(', ') || '-')}</span></div>
-        <div><strong>KPSS / Tarih:</strong> <span class="mono">${esc(JSON.stringify(m.kpss_scores || {}))}</span> • ${esc(m.kpss_exam_date || '-')}</div>
-        ${m.is_blocked ? `<div style="color:var(--err);margin-top:4px;"><strong>Engel Nedeni:</strong> ${esc(m.block_reason || 'Belirtilmedi')}</div>` : ''}
-      `;
+      openMemberCommandModal(uid, 'overview');
+    }
+
+    function switchModDrawerTab(tab) {
+      const allowed = ['overview', 'control', 'message'];
+      const next = allowed.includes(tab) ? tab : 'overview';
+      ROBOT_MOD_STATE.drawerTab = next;
+      document.querySelectorAll('#rb-mod-tabs .rb-drawer-tab').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.modTab === next);
+      });
+      allowed.forEach(k => {
+        const el = document.getElementById('rb-mod-pane-' + k);
+        if (el) el.style.display = k === next ? 'block' : 'none';
+      });
     }
 
     function updateModPlanUI() {
@@ -5019,16 +5787,18 @@
       const days = Number(ROBOT_MOD_STATE.days);
       if (durWrap) durWrap.style.display = tier === 'free' ? 'none' : 'block';
       if (sumEl) {
-        const quota = tier === 'vip' ? 9999 : (tier === 'pro' ? 500 : 15);
+        const quota = Number(document.getElementById('rb-mod-quota-input')?.value || (tier === 'vip' ? 9999 : (tier === 'pro' ? 500 : 15)));
         const durTxt = tier === 'free'
           ? 'Süresiz (Standart Ücretsiz)'
-          : (days > 0 ? `${days} gün (${new Date(Date.now() + days * 86400000).toLocaleDateString('tr-TR')} tarihine kadar)` : 'Süresiz');
-        sumEl.innerHTML = `<strong>Özet:</strong> Plan <span class="mono">${tier.toUpperCase()}</span> • AI Kota: <span class="mono">${quota}</span> • Süre: ${esc(durTxt)}`;
+          : (days > 0 ? `${days} gün (${new Date(Date.now() + days * 86400000).toLocaleDateString('tr-TR')})` : 'Süresiz');
+        sumEl.innerHTML = `Plan: <span class="mono">${tier.toUpperCase()}</span> • Kota: <span class="mono">${quota}</span> • ${esc(durTxt)}`;
       }
     }
 
     function selectModPlanTier(tier) {
       ROBOT_MOD_STATE.tier = ['free', 'pro', 'vip'].includes(tier) ? tier : 'pro';
+      const qInp = document.getElementById('rb-mod-quota-input');
+      if (qInp) qInp.value = ROBOT_MOD_STATE.tier === 'vip' ? 9999 : (ROBOT_MOD_STATE.tier === 'pro' ? 500 : 15);
       updateModPlanUI();
     }
 
@@ -5037,122 +5807,275 @@
       updateModPlanUI();
     }
 
+    function selectModMsgCategory(cat) {
+      ROBOT_MOD_STATE.msgCategory = ['patron_mesaj', 'patron_duyuru', 'patron_uyari'].includes(cat) ? cat : 'patron_mesaj';
+      document.querySelectorAll('#rb-mod-msgcat-pills .rb-pill-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.mcat === ROBOT_MOD_STATE.msgCategory);
+      });
+      const warnNote = document.getElementById('rb-mod-msg-warn-note');
+      if (warnNote) warnNote.style.display = ROBOT_MOD_STATE.msgCategory === 'patron_uyari' ? 'block' : 'none';
+    }
+
     function closeRobotModModal() {
       const modal = document.getElementById('rb-mod-modal');
       if (modal) modal.classList.remove('open');
-      ROBOT_MOD_STATE.mode = null;
+      ROBOT_MOD_STATE.uid = '';
       const btn = document.getElementById('rb-mod-confirm-btn');
       if (btn) btn.disabled = false;
+      const sbtn = document.getElementById('rb-mod-send-msg-btn');
+      if (sbtn) sbtn.disabled = false;
     }
 
-    function openRobotModModal(opts) {
-      const m = (ROBOT_ADMIN.members || []).find(x => x.firebase_uid === opts.uid);
+    function openMemberCommandModal(uid, initialTab) {
+      const m = (ROBOT_ADMIN.members || []).find(x => x.firebase_uid === uid);
       const modal = document.getElementById('rb-mod-modal');
       if (!m || !modal) return;
 
-      ROBOT_MOD_STATE.mode = opts.mode;
-      ROBOT_MOD_STATE.uid = opts.uid;
+      ROBOT_MOD_STATE.uid = uid;
+      document.getElementById('rb-mod-title').textContent = getMemberDisplayName(m);
+      document.getElementById('rb-mod-sub').textContent = `${m.email || '-'} • UID: ${m.firebase_uid}`;
 
-      const titleEl = document.getElementById('rb-mod-title');
-      const subEl = document.getElementById('rb-mod-sub');
-      const planSec = document.getElementById('rb-mod-plan-section');
-      const blockSec = document.getElementById('rb-mod-block-section');
-      const confirmBtn = document.getElementById('rb-mod-confirm-btn');
-
-      subEl.textContent = `${m.full_name || m.display_name || 'İsimsiz Aday'} • ${m.email || m.firebase_uid}`;
-
-      if (opts.mode === 'plan') {
-        titleEl.textContent = 'Üye Abonelik Planını Düzenle';
-        planSec.style.display = 'block';
-        blockSec.style.display = 'none';
-        const curTier = (m.plan_tier || 'free').toLowerCase();
-        ROBOT_MOD_STATE.tier = ['free', 'pro', 'vip'].includes(curTier) ? curTier : 'pro';
-        ROBOT_MOD_STATE.days = 30;
-        confirmBtn.className = 'btn-white';
-        confirmBtn.textContent = 'Planı Kaydet';
-        updateModPlanUI();
-      } else {
-        ROBOT_MOD_STATE.blockNow = Boolean(opts.blockNow);
-        planSec.style.display = 'none';
-        blockSec.style.display = 'block';
-        const infoEl = document.getElementById('rb-mod-block-info');
-        const reasonLbl = document.getElementById('rb-mod-reason-label');
-        const reasonInp = document.getElementById('rb-mod-reason-input');
-        if (ROBOT_MOD_STATE.blockNow) {
-          titleEl.textContent = 'Üye Erişimini Engelle';
-          infoEl.innerHTML = 'Engellenen hesap Atama Robotu oturumuna ve AI kotasına erişemez. İstediğiniz zaman engeli kaldırabilirsiniz.';
-          reasonLbl.textContent = 'Engelleme Nedeni';
-          reasonInp.value = m.block_reason || 'Kötüye kullanım / kural ihlali';
-          reasonInp.placeholder = 'Kötüye kullanım / kural ihlali';
-          confirmBtn.className = 'btn-danger';
-          confirmBtn.textContent = 'Hesabı Engelle';
-        } else {
-          titleEl.textContent = 'Üye Engelini Kaldır';
-          infoEl.innerHTML = m.block_reason
-            ? `Mevcut engel nedeni: <strong>${esc(m.block_reason)}</strong>. Engeli kaldırdığınızda üye erişimi tekrar açılacaktır.`
-            : 'Bu üyenin erişim engelini kaldırmak üzeresiniz.';
-          reasonLbl.textContent = 'Engel Kaldırma Notu (İsteğe Bağlı)';
-          reasonInp.value = '';
-          reasonInp.placeholder = 'İsteğe bağlı iç not...';
-          confirmBtn.className = 'btn-white';
-          confirmBtn.textContent = 'Engeli Kaldır';
-        }
-        setTimeout(() => { try { reasonInp.focus(); } catch (_) {} }, 30);
+      const pj = (m.profile_json && typeof m.profile_json === 'object') ? m.profile_json : {};
+      const lc = (pj.legal_consents && typeof pj.legal_consents === 'object') ? pj.legal_consents : {};
+      const nc = (pj.notification_channels && typeof pj.notification_channels === 'object') ? pj.notification_channels : {};
+      const isMuted = isMemberMutedActive(m);
+      const ov = document.getElementById('rb-mod-pane-overview');
+      if (ov) {
+        ov.innerHTML = `
+          <div class="rb-drawer-grid" style="margin-bottom:12px;">
+            <div class="rb-kv-box">
+              <div><strong>Durum:</strong> ${m.is_blocked ? '<span class="badge rb-badge-err">Engelli</span>' : '<span class="badge rb-badge-ok">Aktif</span>'} ${isMuted ? '<span class="badge rb-badge-warn">Susturuldu</span>' : ''}</div>
+              <div><strong>Uyarı Sayısı:</strong> <span class="mono">${Number(m.warning_count || 0)}</span></div>
+              <div><strong>Açık Destek / Okunmamış:</strong> <span class="mono">${Number(m.open_thread_count || 0)}</span> / <span class="mono">${Number(m.unread_from_member || 0)}</span></div>
+              <div><strong>Favori / Takip İlan:</strong> <span class="mono">${Number(m.shortlist_count || 0)}</span></div>
+              <div><strong>Kayıt:</strong> ${esc(formatPatronShortDate(m.created_at))}</div>
+              <div><strong>Son Görülme:</strong> ${esc(formatPatronShortDate(m.last_seen_at || m.last_login_at))}</div>
+              <div><strong>Ref Kodu:</strong> <span class="mono">${esc(m.referral_code || '-')}</span></div>
+            </div>
+            <div class="rb-kv-box">
+              <div><strong>Öğrenim &amp; Durum:</strong> ${esc((m.education_level || '-').toUpperCase())} / ${esc(m.graduation_status || '-')}</div>
+              <div><strong>Bölüm:</strong> ${esc(m.department_text || '-')}</div>
+              <div><strong>ÖSYM Kodları:</strong> <span class="mono">${esc((m.dept_osym_codes || []).join(', ') || '-')}</span></div>
+              <div><strong>Sertifikalar:</strong> <span class="mono">${esc((m.cert_osym_codes || []).join(', ') || '-')}</span></div>
+              <div><strong>KPSS Puanları:</strong> <span class="mono">${esc(JSON.stringify(m.kpss_scores || {}))}</span></div>
+              <div><strong>KPSS Tarihi:</strong> <span class="mono">${esc(m.kpss_exam_date || '-')}</span></div>
+              <div><strong>Şehirler:</strong> ${esc((pj.preferred_cities || []).join(', ') || '-')}</div>
+            </div>
+          </div>
+          <div class="rb-drawer-grid" style="margin-bottom:12px;">
+            <div class="rb-kv-box">
+              <div><strong>KVKK Onayı:</strong> ${m.consent_accepted_at ? esc(new Date(m.consent_accepted_at).toLocaleString('tr-TR')) : 'Onaysız'} (${esc(m.consent_version || '-')})</div>
+              <div><strong>Robot Açık Rıza:</strong> ${lc.robot_profile_explicit_consent ? 'Evet' : 'Hayır'}</div>
+              <div><strong>ETK E-posta İzni:</strong> ${lc.marketing_email_consent ? 'Evet' : 'Hayır'}</div>
+              <div><strong>Doğrulama:</strong> ${m.email_verified ? 'Doğrulanmış ✓' : 'Bekliyor'}</div>
+            </div>
+            <div class="rb-kv-box">
+              <div><strong>Telegram:</strong> ${nc.telegram_enabled ? ('Açık (' + esc(nc.telegram_chat_id || m.telegram_chat_id || '-') + ')') : 'Kapalı'}</div>
+              <div><strong>E-posta:</strong> ${nc.email_enabled ? ('Açık (' + esc(nc.email_address || m.email || '-') + ')') : 'Kapalı'}</div>
+              <div><strong>Web Push:</strong> ${nc.web_push_enabled ? 'Açık' : 'Kapalı'}</div>
+              <div><strong>AI Kota Kullanımı:</strong> <span class="mono">${m.ai_chat_used || 0} / ${m.ai_chat_quota || 15}</span></div>
+            </div>
+          </div>
+          ${m.is_blocked ? `<div class="rb-kv-box" style="border-color:rgba(239,68,68,0.45);color:#F87171;margin-bottom:10px;"><strong>Engel Nedeni:</strong> ${esc(m.block_reason || 'Belirtilmedi')}</div>` : ''}
+          ${isMuted ? `<div class="rb-kv-box" style="border-color:rgba(234,179,8,0.45);color:#FACC15;margin-bottom:10px;"><strong>Susturma Nedeni:</strong> ${esc(m.mute_reason || 'Belirtilmedi')} • Bitiş: ${m.muted_until ? esc(formatPatronShortDate(m.muted_until)) : 'Süresiz'}</div>` : ''}
+          ${m.admin_notes ? `<div class="rb-kv-box" style="border-style:dashed;"><strong>Yönetici Notu:</strong> ${esc(m.admin_notes)}</div>` : ''}
+          <div class="rb-modal-foot">
+            <button type="button" class="btn-outline" onclick="closeRobotModModal()">Kapat</button>
+            ${!ROBOT_ADMIN.v22SchemaMissing ? `<button type="button" class="btn-outline" onclick="switchModDrawerTab('message')">Mesaj / Uyarı Gönder</button>` : ''}
+            <button type="button" class="btn-white" onclick="switchModDrawerTab('control')">Plan &amp; Moderasyon Düzenle</button>
+          </div>
+        `;
       }
 
-      confirmBtn.disabled = false;
+      const curTier = String(m.plan_tier || 'free').toLowerCase();
+      ROBOT_MOD_STATE.tier = ['free', 'pro', 'vip'].includes(curTier) ? curTier : 'free';
+      ROBOT_MOD_STATE.days = 30;
+      const qInp = document.getElementById('rb-mod-quota-input');
+      if (qInp) qInp.value = m.ai_chat_quota !== undefined && m.ai_chat_quota !== null ? m.ai_chat_quota : 15;
+      const rstAi = document.getElementById('rb-mod-reset-ai');
+      if (rstAi) rstAi.checked = false;
+      updateModPlanUI();
+
+      document.getElementById('rb-mod-mute-chk').checked = isMuted;
+      document.getElementById('rb-mod-mute-reason').value = m.mute_reason || '';
+      document.getElementById('rb-mod-block-chk').checked = Boolean(m.is_blocked);
+      document.getElementById('rb-mod-block-reason').value = m.block_reason || '';
+      document.getElementById('rb-mod-admin-notes').value = m.admin_notes || '';
+
+      document.getElementById('rb-mod-msg-subject').value = '';
+      document.getElementById('rb-mod-msg-body').value = '';
+      selectModMsgCategory('patron_mesaj');
+
+      switchModDrawerTab(initialTab || 'overview');
+      document.getElementById('rb-mod-confirm-btn').disabled = false;
+      document.getElementById('rb-mod-send-msg-btn').disabled = false;
       modal.classList.add('open');
     }
 
-    async function confirmRobotModModal() {
-      const btn = document.getElementById('rb-mod-confirm-btn');
-      const mode = ROBOT_MOD_STATE.mode;
-      const uid = ROBOT_MOD_STATE.uid;
-      if (!mode || !uid) return;
+    function computeMutedUntilIso(durKey) {
+      const now = Date.now();
+      if (durKey === '24h') return new Date(now + 24 * 3600000).toISOString();
+      if (durKey === '7d') return new Date(now + 7 * 86400000).toISOString();
+      if (durKey === '30d') return new Date(now + 30 * 86400000).toISOString();
+      return null;
+    }
 
+    async function saveMemberCommandModal() {
+      const uid = ROBOT_MOD_STATE.uid;
+      if (!uid) return;
+      const m = (ROBOT_ADMIN.members || []).find(x => x.firebase_uid === uid);
+      if (!m) return;
+
+      const cleanTier = ROBOT_MOD_STATE.tier;
+      const prevTier = String(m.plan_tier || 'free').toLowerCase();
+      const quotaVal = Math.max(0, parseInt(document.getElementById('rb-mod-quota-input')?.value || '15', 10) || 0);
+      const prevQuota = m.ai_chat_quota !== undefined && m.ai_chat_quota !== null ? Number(m.ai_chat_quota) : 15;
+      const resetAi = Boolean(document.getElementById('rb-mod-reset-ai').checked);
+      const muteOn = Boolean(document.getElementById('rb-mod-mute-chk').checked);
+      const prevMuted = isMemberMutedActive(m);
+      const muteDur = document.getElementById('rb-mod-mute-dur').value;
+      const muteReason = muteOn ? (document.getElementById('rb-mod-mute-reason').value.trim() || 'Spam / kötüye kullanım önlemi') : '';
+      const prevMuteReason = String(m.mute_reason || '').trim();
+      const blockOn = Boolean(document.getElementById('rb-mod-block-chk').checked);
+      const prevBlocked = Boolean(m.is_blocked);
+      const blockReason = blockOn ? (document.getElementById('rb-mod-block-reason').value.trim() || 'Kötüye kullanım / kural ihlali') : '';
+      const prevBlockReason = String(m.block_reason || '').trim();
+      const adminNotes = document.getElementById('rb-mod-admin-notes').value.trim();
+      const prevNotes = String(m.admin_notes || '').trim();
+
+      const updates = {};
+      if (cleanTier !== prevTier) {
+        updates.plan_tier = cleanTier;
+        updates.plan_expires_at = (cleanTier !== 'free' && Number(ROBOT_MOD_STATE.days) > 0)
+          ? new Date(Date.now() + Number(ROBOT_MOD_STATE.days) * 86400000).toISOString()
+          : null;
+      }
+      if (quotaVal !== prevQuota) updates.ai_chat_quota = quotaVal;
+      if (resetAi) updates.reset_ai_used = true;
+      if (blockOn !== prevBlocked || blockReason !== prevBlockReason) {
+        updates.is_blocked = blockOn;
+        updates.block_reason = blockReason;
+      }
+      if (!ROBOT_ADMIN.v22SchemaMissing) {
+        if (muteOn !== prevMuted || muteReason !== prevMuteReason) {
+          updates.messaging_muted = muteOn;
+          updates.mute_reason = muteReason;
+          updates.muted_until = muteOn ? computeMutedUntilIso(muteDur) : null;
+        }
+        if (adminNotes !== prevNotes) {
+          updates.admin_notes = adminNotes;
+        }
+      }
+
+      if (Object.keys(updates).length === 0) {
+        toast('Değişiklik yapılmadı.');
+        return;
+      }
+
+      const btn = document.getElementById('rb-mod-confirm-btn');
       if (btn) btn.disabled = true;
       try {
-        if (mode === 'plan') {
-          const cleanTier = ROBOT_MOD_STATE.tier;
-          let expiresIso = null;
-          let quota = 15;
-          if (cleanTier !== 'free') {
-            const days = Number(ROBOT_MOD_STATE.days) || 0;
-            if (days > 0) {
-              expiresIso = new Date(Date.now() + days * 86400000).toISOString();
-            }
-            quota = cleanTier === 'vip' ? 9999 : 500;
-          }
-          await window.KPRFirebase.patronCallRpc('rpc_patron_update_member', {
-            p_target_uid: uid,
-            p_updates: { plan_tier: cleanTier, plan_expires_at: expiresIso, ai_chat_quota: quota }
-          });
-          closeRobotModModal();
-          toast(`Üye planı ${cleanTier.toUpperCase()} olarak güncellendi!`);
-          await fetchRobotAdminData();
-        } else if (mode === 'block') {
-          const blockNow = Boolean(ROBOT_MOD_STATE.blockNow);
-          const reason = (document.getElementById('rb-mod-reason-input')?.value || '').trim();
-          await window.KPRFirebase.patronCallRpc('rpc_patron_update_member', {
-            p_target_uid: uid,
-            p_updates: { is_blocked: blockNow, block_reason: blockNow ? (reason || 'Kötüye kullanım / kural ihlali') : '' }
-          });
-          closeRobotModModal();
-          toast(blockNow ? 'Üye erişimi engellendi.' : 'Üye engeli kaldırıldı.');
-          await fetchRobotAdminData();
-        }
+        await window.KPRFirebase.patronCallRpc('rpc_patron_update_member', {
+          p_target_uid: uid,
+          p_updates: updates
+        });
+        closeRobotModModal();
+        toast('Üye planı ve moderasyon ayarları kaydedildi ✓');
+        await fetchRobotAdminData();
       } catch (e) {
         if (btn) btn.disabled = false;
-        toast((mode === 'plan' ? 'Plan güncellenemedi: ' : 'İşlem başarısız: ') + e.message);
+        toast('Güncelleme hatası: ' + e.message);
+      }
+    }
+
+    async function sendMemberDirectMessage() {
+      const uid = ROBOT_MOD_STATE.uid;
+      if (!uid) return;
+      const cat = ROBOT_MOD_STATE.msgCategory || 'patron_mesaj';
+      const subj = (document.getElementById('rb-mod-msg-subject')?.value || '').trim();
+      const body = (document.getElementById('rb-mod-msg-body')?.value || '').trim();
+      if (subj.length < 2 || body.length < 2) {
+        toast('Lütfen konu ve mesaj içeriğini girin.');
+        return;
+      }
+      const btn = document.getElementById('rb-mod-send-msg-btn');
+      if (btn) btn.disabled = true;
+      try {
+        await window.KPRFirebase.patronCallRpc('rpc_patron_send_member_message', {
+          p_target_uid: uid,
+          p_category: cat,
+          p_subject: subj,
+          p_body: body,
+          p_is_warning: cat === 'patron_uyari'
+        });
+        toast(cat === 'patron_uyari' ? 'Resmî uyarı (+1) üye mesaj kutusuna gönderildi ✓' : 'Mesaj üye gelen kutusuna iletildi ✓');
+        closeRobotModModal();
+        await fetchRobotAdminData();
+      } catch (e) {
+        if (btn) btn.disabled = false;
+        toast('Mesaj gönderilemedi: ' + e.message);
+      }
+    }
+
+    async function quickToggleMuteMember(uid, muteNow) {
+      const m = (ROBOT_ADMIN.members || []).find(x => x.firebase_uid === uid);
+      if (!m) return;
+      let reason = '';
+      let mutedUntil = null;
+      if (muteNow) {
+        reason = prompt(`${getMemberDisplayName(m)} için susturma nedeni (7 gün uygulanacak):`, m.mute_reason || 'Spam / gereksiz destek bildirimi');
+        if (reason === null) return;
+        mutedUntil = computeMutedUntilIso('7d');
+      }
+      try {
+        await window.KPRFirebase.patronCallRpc('rpc_patron_update_member', {
+          p_target_uid: uid,
+          p_updates: {
+            messaging_muted: Boolean(muteNow),
+            mute_reason: muteNow ? (reason.trim() || 'Spam / kötüye kullanım önlemi') : '',
+            muted_until: muteNow ? mutedUntil : null
+          }
+        });
+        toast(muteNow ? 'Üye 7 gün boyunca susturuldu ✓' : 'Üyenin susturması kaldırıldı ✓');
+        await fetchRobotAdminData();
+        if (ROBOT_ADMIN.activeThreadId) await openPatronThread(ROBOT_ADMIN.activeThreadId);
+      } catch (e) {
+        toast('Susturma işlemi başarısız: ' + e.message);
+      }
+    }
+
+    async function quickToggleBlockMember(uid, blockNow) {
+      const m = (ROBOT_ADMIN.members || []).find(x => x.firebase_uid === uid);
+      if (!m) return;
+      let reason = '';
+      if (blockNow) {
+        reason = prompt(`${getMemberDisplayName(m)} hesabını engelleme nedeni:`, m.block_reason || 'Kötüye kullanım / kural ihlali');
+        if (reason === null) return;
+      } else {
+        if (!confirm(`${getMemberDisplayName(m)} hesabının engelini kaldırmak istediğinize emin misiniz?`)) return;
+      }
+      try {
+        await window.KPRFirebase.patronCallRpc('rpc_patron_update_member', {
+          p_target_uid: uid,
+          p_updates: {
+            is_blocked: Boolean(blockNow),
+            block_reason: blockNow ? (reason.trim() || 'Kötüye kullanım / kural ihlali') : ''
+          }
+        });
+        toast(blockNow ? 'Üye erişimi engellendi.' : 'Üye engeli kaldırıldı.');
+        await fetchRobotAdminData();
+        if (ROBOT_ADMIN.activeThreadId) await openPatronThread(ROBOT_ADMIN.activeThreadId);
+      } catch (e) {
+        toast('Engelleme işlemi başarısız: ' + e.message);
       }
     }
 
     function changeMemberPlan(uid) {
-      openRobotModModal({ mode: 'plan', uid });
+      openMemberCommandModal(uid, 'control');
     }
 
     function toggleBlockMember(uid, blockNow) {
-      openRobotModModal({ mode: 'block', uid, blockNow });
+      quickToggleBlockMember(uid, blockNow);
     }
 
     document.addEventListener('keydown', (e) => {
@@ -5164,12 +6087,20 @@
       }
     });
 
+    async function deleteMemberFromModal() {
+      const uid = ROBOT_MOD_STATE.uid;
+      if (!uid) return;
+      await deleteMemberRecord(uid);
+      closeRobotModModal();
+    }
+
     async function deleteMemberRecord(uid) {
-      if (!confirm('Bu üyenin profil kaydını kalıcı olarak silmek istediğinize emin misiniz?')) return;
+      if (!confirm('6698 sayılı KVKK kapsamında bu üyenin profil kaydı, favori ilanları ve destek mesajları kalıcı olarak silinecek. Emin misiniz?')) return;
       try {
         await window.KPRFirebase.patronCallRpc('rpc_patron_delete_member', { p_target_uid: uid });
-        toast('Üye kaydı silindi.');
-        document.getElementById('rb-member-detail').style.display = 'none';
+        toast('Üye kaydı ve ilişkili veriler kalıcı olarak silindi.');
+        const det = document.getElementById('rb-member-detail');
+        if (det) det.style.display = 'none';
         await fetchRobotAdminData();
       } catch (e) {
         toast('Silme hatası: ' + e.message);
@@ -5236,18 +6167,23 @@
         return;
       }
       const jobMap = getRobotJobsLookup();
+      const memberSet = new Set((ROBOT_ADMIN.members || []).map(m => m.firebase_uid));
       tbody.innerHTML = list.map((fb, idx) => {
         const dt = fb.created_at ? new Date(fb.created_at).toLocaleDateString('tr-TR') : '-';
-        const cls = fb.status === 'open' ? 'badge-warn' : (fb.status === 'resolved' ? 'badge-ok' : '');
+        const cls = fb.status === 'open' ? 'rb-badge-warn' : (fb.status === 'resolved' ? 'rb-badge-ok' : '');
         const matchedJob = jobMap.get(String(fb.job_id || '')) || null;
         const rv = matchedJob && matchedJob.req_v2 ? matchedJob.req_v2 : null;
         const reqPill = rv
-          ? `<span class="badge ${rv.confidence === 'high' ? 'badge-ok' : (rv.confidence === 'low' ? 'badge-warn' : '')}" style="margin-top:4px;font-size:10.5px;">${esc(rv.track || 'UNKNOWN')} • ${esc(rv.confidence || 'low')}</span>`
+          ? `<span class="badge ${rv.confidence === 'high' ? 'rb-badge-ok' : (rv.confidence === 'low' ? 'rb-badge-warn' : '')}" style="margin-top:4px;font-size:10.5px;">${esc(rv.track || 'UNKNOWN')} • ${esc(rv.confidence || 'low')}</span>`
           : `<span class="badge" style="margin-top:4px;font-size:10.5px;opacity:0.7;">req_v2 yok / arşiv</span>`;
+        const canMsg = !ROBOT_ADMIN.v22SchemaMissing && fb.reporter_uid && memberSet.has(fb.reporter_uid);
+        const msgBtn = canMsg
+          ? `<button type="button" class="btn-outline btn-sm" onclick="openMemberCommandModal('${esc(fb.reporter_uid)}', 'message')">Üyeye Mesaj</button>`
+          : '';
         const copyBtn = `<button type="button" class="btn-outline btn-sm" onclick="copyFeedbackRegressionJson(${idx})">Regresyon JSON Kopyala</button>`;
         const act = fb.status === 'open'
-          ? `${copyBtn} <button class="btn-outline btn-sm" onclick="resolveFeedback(${Number(fb.id)}, 'resolved')">Çözüldü</button> <button class="btn-outline btn-sm" onclick="resolveFeedback(${Number(fb.id)}, 'dismissed')">Reddet</button>`
-          : `${copyBtn} <span style="color:var(--text-3);font-size:11px;margin-left:6px;">${esc(fb.status)}</span>`;
+          ? `${msgBtn} ${copyBtn} <button type="button" class="btn-outline btn-sm" onclick="resolveFeedback(${Number(fb.id)}, 'resolved')">Çözüldü</button> <button type="button" class="btn-outline btn-sm" onclick="resolveFeedback(${Number(fb.id)}, 'dismissed')">Reddet</button>`
+          : `${msgBtn} ${copyBtn} <span style="color:var(--text-3);font-size:11px;margin-left:6px;">${esc(fb.status)}</span>`;
         return `<tr>
           <td class="mono">${dt}</td>
           <td><div style="font-weight:600;">${esc(fb.job_title || '-')}</div><div class="mono" style="font-size:11px;color:var(--text-3);">ID: ${esc(fb.job_id)}</div><div>${reqPill}</div></td>
@@ -5268,6 +6204,381 @@
         await fetchRobotAdminData();
       } catch (e) {
         toast('Hata: ' + e.message);
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // PATRON CANLI DESTEK GELEN KUTUSU, TOPLU DUYURU, DENETİM KAYDI & MİGRASYON
+    // -------------------------------------------------------------------------
+    async function loadPatronInbox() {
+      if (!window.KPRFirebase || !window.KPRFirebase.getCurrentUser()) return;
+      const st = document.getElementById('rb-inbox-status-filter')?.value || 'all';
+      const cat = document.getElementById('rb-inbox-cat-filter')?.value || 'all';
+      try {
+        const res = await window.KPRFirebase.patronCallRpc('rpc_patron_inbox_list', {
+          p_status: st,
+          p_category: cat,
+          p_limit: 200
+        });
+        ROBOT_ADMIN.v22SchemaMissing = false;
+        if (res && typeof res === 'object') {
+          ROBOT_ADMIN.inboxSummary = res.summary || ROBOT_ADMIN.inboxSummary;
+          ROBOT_ADMIN.inboxThreads = Array.isArray(res.threads) ? res.threads : [];
+        }
+        renderPatronInboxList();
+        const sumObj = ROBOT_ADMIN.inboxSummary || {};
+        const unreadMsgs = Number(sumObj.unread_messages || 0);
+        const openTickets = Number(sumObj.open || 0) + Number(sumObj.in_progress || 0);
+        const sbInbox = document.getElementById('sb-inbox-badge');
+        if (sbInbox) {
+          if (unreadMsgs > 0) { sbInbox.textContent = unreadMsgs > 99 ? '99+' : String(unreadMsgs); sbInbox.style.display = 'inline-flex'; }
+          else { sbInbox.style.display = 'none'; }
+        }
+        const subInbox = document.getElementById('rb-sub-badge-inbox');
+        if (subInbox) subInbox.textContent = unreadMsgs > 0 ? `${unreadMsgs} yeni` : String(openTickets);
+        const kpiInbox = document.getElementById('rb-kpi-inbox');
+        if (kpiInbox) kpiInbox.textContent = String(unreadMsgs);
+        const kpiInboxSub = document.getElementById('rb-kpi-inbox-sub');
+        if (kpiInboxSub) kpiInboxSub.textContent = `${openTickets} açık • ${Number(sumObj.total || 0)} toplam talep`;
+      } catch (e) {
+        if (e && (e.code === 'SCHEMA_NOT_READY' || e.status === 404)) {
+          ROBOT_ADMIN.v22SchemaMissing = true;
+          const b = document.getElementById('rb-v22-schema-banner');
+          if (b) b.classList.add('open');
+        }
+        renderPatronInboxList();
+      }
+    }
+
+    function renderPatronInboxList() {
+      const box = document.getElementById('rb-inbox-list');
+      if (!box) return;
+      if (!ROBOT_ADMIN.fbUser) {
+        box.innerHTML = '<div style="color:var(--text-3);font-size:12px;padding:16px;">Gelen kutusunu görmek için yetkili Google hesabınızla bağlanın.</div>';
+        return;
+      }
+      if (ROBOT_ADMIN.v22SchemaMissing) {
+        box.innerHTML = '<div style="color:#FACC15;font-size:12px;padding:16px;">Destek gelen kutusu için yukarıdaki v2.2 veritabanı migrasyonunu çalıştırın.</div>';
+        return;
+      }
+      const q = (document.getElementById('rb-inbox-search')?.value || '').toLocaleLowerCase('tr-TR').trim();
+      const threads = (ROBOT_ADMIN.inboxThreads || []).filter(t => {
+        if (!q) return true;
+        const hay = `${t.subject || ''} ${t.member_name || ''} ${t.member_email || ''} ${t.last_message_preview || ''}`.toLocaleLowerCase('tr-TR');
+        return hay.includes(q);
+      });
+      if (!threads.length) {
+        box.innerHTML = '<div style="color:var(--text-3);font-size:12px;padding:16px;">Bu filtreye uyan destek veya mesaj kaydı yok.</div>';
+        return;
+      }
+      box.innerHTML = threads.map(t => {
+        const unread = Number(t.unread_by_patron || 0) > 0;
+        const isActive = String(t.id) === String(ROBOT_ADMIN.activeThreadId);
+        const catCls = t.category === 'patron_uyari' || t.category === 'sikayet' ? 'rb-badge-err' : (t.category === 'kvkk' ? 'rb-badge-info' : '');
+        const stCls = t.status === 'answered' ? 'rb-badge-ok' : (t.status === 'closed' ? '' : 'rb-badge-warn');
+        const prioBadge = t.priority === 'urgent' ? '<span class="badge rb-badge-err">ACİL</span>' : (t.priority === 'high' ? '<span class="badge rb-badge-warn">YÜKSEK</span>' : '');
+        return `<button type="button" class="rb-thread-card${unread ? ' unread' : ''}${isActive ? ' active' : ''}" onclick="openPatronThread(${Number(t.id)})">
+          <div class="rb-thread-top">
+            <div style="display:flex;gap:4px;flex-wrap:wrap;">
+              <span class="badge ${catCls}">${esc(getCategoryLabel(t.category))}</span>
+              <span class="badge ${stCls}">${esc(getStatusLabel(t.status))}</span>
+              ${prioBadge}
+            </div>
+            <span style="font-size:10.5px;color:var(--text-3);">${esc(formatPatronShortDate(t.last_message_at || t.created_at))}</span>
+          </div>
+          <div class="rb-thread-subj">${unread ? '<span style="color:var(--err);margin-right:4px;">●</span>' : ''}${esc(t.subject || 'Konusuz')}</div>
+          <div class="rb-thread-who">${esc(t.member_name || 'Üye')} • ${esc(t.member_email || t.firebase_uid)}</div>
+          <div class="rb-thread-prev">${esc(t.last_message_preview || '')}</div>
+        </button>`;
+      }).join('');
+    }
+
+    async function openPatronThread(threadId) {
+      const panel = document.getElementById('rb-inbox-detail');
+      if (!panel) return;
+      ROBOT_ADMIN.activeThreadId = Number(threadId);
+      renderPatronInboxList();
+      panel.innerHTML = '<div style="color:var(--text-3);font-size:12px;margin:auto;">Konuşma yükleniyor...</div>';
+      try {
+        const res = await window.KPRFirebase.patronCallRpc('rpc_patron_thread_messages', {
+          p_thread_id: Number(threadId)
+        });
+        ROBOT_ADMIN.activeThreadDetail = res;
+        const found = (ROBOT_ADMIN.inboxThreads || []).find(x => Number(x.id) === Number(threadId));
+        if (found) found.unread_by_patron = 0;
+        renderPatronThreadDetail(res);
+        await loadPatronInbox();
+      } catch (e) {
+        panel.innerHTML = `<div style="color:var(--err);font-size:12.5px;">Konuşma yüklenemedi: ${esc(e.message)}</div>`;
+      }
+    }
+
+    function renderPatronThreadDetail(res) {
+      const panel = document.getElementById('rb-inbox-detail');
+      if (!panel || !res || !res.thread) return;
+      const t = res.thread;
+      const mem = res.member || {};
+      const msgs = Array.isArray(res.messages) ? res.messages : [];
+      const uidEsc = esc(t.firebase_uid);
+      const isMuted = isMemberMutedActive(mem);
+      const isBlocked = Boolean(mem.is_blocked);
+
+      const streamHtml = msgs.length
+        ? msgs.map(msg => {
+            const cls = msg.is_internal_note ? 'is-internal' : (msg.sender_role === 'patron' ? 'from-patron' : 'from-member');
+            const who = msg.is_internal_note
+              ? '🔒 Gizli Yönetici İç Notu (Üye Göremez)'
+              : (msg.sender_role === 'patron' ? 'Kamu Personel Rehberi Yönetimi' : (msg.sender_name || t.member_name || 'Üye'));
+            return `<div class="rb-msg-item ${cls}">
+              <div class="rb-msg-meta"><strong>${esc(who)}</strong><span>${esc(formatPatronShortDate(msg.created_at))}</span></div>
+              <div>${esc(msg.body || '')}</div>
+            </div>`;
+          }).join('')
+        : '<div style="color:var(--text-3);font-size:12px;padding:12px;">Mesaj bulunmuyor.</div>';
+
+      const isBroadcast = t.initiated_by === 'broadcast';
+      panel.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;padding-bottom:10px;border-bottom:1px solid var(--border);">
+          <div>
+            <div style="font-size:14.5px;font-weight:600;color:var(--text);">${esc(t.subject || 'Konusuz')}</div>
+            <div style="font-size:11.5px;color:var(--text-3);margin-top:2px;">
+              ${esc(mem.full_name || t.member_name || 'Üye')} • <span class="mono">${esc(mem.email || t.member_email || t.firebase_uid)}</span>
+              ${isBlocked ? ' <span class="badge rb-badge-err">Engelli</span>' : ''}
+              ${isMuted ? ' <span class="badge rb-badge-warn">Susturuldu</span>' : ''}
+              ${Number(mem.warning_count || 0) > 0 ? ` <span class="badge rb-badge-warn">${Number(mem.warning_count)} Uyarı</span>` : ''}
+            </div>
+          </div>
+          <div class="rb-thread-meta-ctrl">
+            <select class="select" onchange="updatePatronThreadMeta(${Number(t.id)}, this.value, null)">
+              <option value="open"${t.status === 'open' ? ' selected' : ''}>Açık</option>
+              <option value="in_progress"${t.status === 'in_progress' ? ' selected' : ''}>İnceleniyor</option>
+              <option value="answered"${t.status === 'answered' ? ' selected' : ''}>Yanıtlandı</option>
+              <option value="closed"${t.status === 'closed' ? ' selected' : ''}>Kapalı</option>
+            </select>
+            <select class="select" onchange="updatePatronThreadMeta(${Number(t.id)}, null, this.value)">
+              <option value="normal"${t.priority === 'normal' ? ' selected' : ''}>Normal</option>
+              <option value="high"${t.priority === 'high' ? ' selected' : ''}>Yüksek</option>
+              <option value="urgent"${t.priority === 'urgent' ? ' selected' : ''}>Acil</option>
+            </select>
+            ${mem.firebase_uid ? `<button type="button" class="btn-outline btn-sm" onclick="openMemberCommandModal('${uidEsc}', 'overview')">Üyeyi Yönet</button>` : ''}
+            ${mem.firebase_uid ? `<button type="button" class="btn-outline btn-sm" onclick="quickToggleMuteMember('${uidEsc}', ${!isMuted})">${isMuted ? 'Susturmayı Aç' : 'Sustur'}</button>` : ''}
+            ${mem.firebase_uid ? `<button type="button" class="btn-outline btn-sm" style="color:var(--err);border-color:rgba(239,68,68,0.4);" onclick="quickToggleBlockMember('${uidEsc}', ${!isBlocked})">${isBlocked ? 'Engeli Aç' : 'Engelle'}</button>` : ''}
+          </div>
+        </div>
+        <div class="rb-chat-stream" id="rb-patron-chat-stream">${streamHtml}</div>
+        ${isBroadcast
+          ? '<div style="font-size:12px;color:var(--text-3);">Toplu yönetim duyuruları salt okunur olarak üyelere ulaştırılmıştır.</div>'
+          : `<div style="display:grid;gap:8px;">
+              <div class="rb-quick-chips">
+                <button type="button" class="rb-quick-chip" onclick="applyQuickReplyTemplate('received')">Talebiniz alındı</button>
+                <button type="button" class="rb-quick-chip" onclick="applyQuickReplyTemplate('fixed')">İlan/PDF düzeltildi</button>
+                <button type="button" class="rb-quick-chip" onclick="applyQuickReplyTemplate('kvkk')">KVKK bilgisi</button>
+                <button type="button" class="rb-quick-chip" onclick="applyQuickReplyTemplate('spam')">Kötüye kullanım uyarısı</button>
+              </div>
+              <textarea id="rb-reply-input" class="textarea" style="min-height:90px;" maxlength="4000" placeholder="Üyeye yanıtınızı veya gizli yönetici iç notunu yazın..."></textarea>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+                <label style="display:flex;align-items:center;gap:7px;font-size:12px;color:var(--text-2);cursor:pointer;">
+                  <input type="checkbox" id="rb-reply-internal">
+                  <span>Gizli iç not olarak kaydet (üye göremez)</span>
+                </label>
+                <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                  <select id="rb-reply-next-status" class="select" style="padding:5px 9px;font-size:12px;">
+                    <option value="answered" selected>Sonra: Yanıtlandı</option>
+                    <option value="in_progress">Sonra: İnceleniyor</option>
+                    <option value="closed">Sonra: Kapat</option>
+                  </select>
+                  <button type="button" class="btn-white btn-sm" id="rb-reply-send-btn" onclick="sendPatronThreadReply(${Number(t.id)})">Yanıtı Gönder</button>
+                </div>
+              </div>
+            </div>`
+        }
+      `;
+      const stream = document.getElementById('rb-patron-chat-stream');
+      if (stream) stream.scrollTop = stream.scrollHeight;
+    }
+
+    function applyQuickReplyTemplate(key) {
+      const ta = document.getElementById('rb-reply-input');
+      if (!ta) return;
+      const map = {
+        received: 'Merhaba, bildiriminiz tarafımıza ulaştı. İlgili kontrolü başlatıp en kısa sürede buradan dönüş yapacağız.',
+        fixed: 'Merhaba, bildiriminiz üzerine resmî ilan/PDF kaydı yeniden incelenmiş ve gerekli güncelleme yapılmıştır. Teşekkür ederiz.',
+        kvkk: 'Merhaba, 6698 sayılı KVKK kapsamındaki talebiniz alınmıştır. Dilerseniz profilinizin altındaki "Hesabımı Kalıcı Sil (KVKK)" butonuyla tüm verilerinizi anında silebilirsiniz.',
+        spam: 'Merhaba, destek kanalının gereksiz veya tekrarlı kullanımı platform kurallarına aykırıdır. Lütfen yalnızca geçerli destek/hata talepleri için kullanınız; aksi hâlde mesajlaşma yetkiniz geçici olarak kısıtlanabilir.'
+      };
+      ta.value = map[key] || '';
+      ta.focus();
+    }
+
+    async function sendPatronThreadReply(threadId) {
+      const ta = document.getElementById('rb-reply-input');
+      const body = (ta?.value || '').trim();
+      if (!body) { toast('Lütfen bir yanıt metni girin.'); return; }
+      const isInternal = Boolean(document.getElementById('rb-reply-internal')?.checked);
+      const nextStatus = document.getElementById('rb-reply-next-status')?.value || 'answered';
+      const btn = document.getElementById('rb-reply-send-btn');
+      if (btn) btn.disabled = true;
+      try {
+        await window.KPRFirebase.patronCallRpc('rpc_patron_reply_thread', {
+          p_thread_id: Number(threadId),
+          p_body: body,
+          p_new_status: nextStatus,
+          p_is_internal_note: isInternal
+        });
+        toast(isInternal ? 'Gizli iç not kaydedildi ✓' : 'Yanıt üyenin mesaj kutusuna gönderildi ✓');
+        await openPatronThread(threadId);
+        await fetchRobotAdminData();
+      } catch (e) {
+        if (btn) btn.disabled = false;
+        toast('Gönderim hatası: ' + e.message);
+      }
+    }
+
+    async function updatePatronThreadMeta(threadId, status, priority) {
+      try {
+        await window.KPRFirebase.patronCallRpc('rpc_patron_update_thread', {
+          p_thread_id: Number(threadId),
+          p_status: status || null,
+          p_priority: priority || null
+        });
+        toast('Talep durumu güncellendi ✓');
+        await openPatronThread(threadId);
+        await fetchRobotAdminData();
+      } catch (e) {
+        toast('Güncelleme hatası: ' + e.message);
+      }
+    }
+
+    function getBroadcastSegmentCount(seg) {
+      const members = ROBOT_ADMIN.members || [];
+      const nowMs = Date.now();
+      if (seg === 'all') return members.length;
+      if (seg === 'active') return members.filter(m => !m.is_blocked).length;
+      if (seg === 'robot_ready') return members.filter(m => !m.is_blocked && m.onboarding_completed).length;
+      if (seg === 'profile_incomplete') return members.filter(m => !m.is_blocked && !m.onboarding_completed).length;
+      if (seg === 'paid') return members.filter(m => !m.is_blocked && isActivePaidMember(m, nowMs)).length;
+      return 0;
+    }
+
+    function renderBroadcastSegmentStats() {
+      const segs = ['active', 'profile_incomplete', 'robot_ready', 'paid', 'all'];
+      segs.forEach(s => {
+        const el = document.getElementById('rb-seg-cnt-' + s);
+        if (el) el.textContent = String(getBroadcastSegmentCount(s));
+      });
+      document.querySelectorAll('#rb-bc-segments .rb-seg-card').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.seg === ROBOT_ADMIN.broadcastSegment);
+      });
+      const est = document.getElementById('rb-bc-est-badge');
+      if (est) est.textContent = `${getBroadcastSegmentCount(ROBOT_ADMIN.broadcastSegment)} alıcı`;
+      updateBroadcastPreview();
+    }
+
+    function selectBroadcastSegment(seg) {
+      ROBOT_ADMIN.broadcastSegment = seg;
+      renderBroadcastSegmentStats();
+    }
+
+    function updateBroadcastPreview() {
+      const subj = (document.getElementById('rb-bc-subject')?.value || '').trim();
+      const body = (document.getElementById('rb-bc-body')?.value || '').trim();
+      const ps = document.getElementById('rb-bc-prev-subj');
+      const pb = document.getElementById('rb-bc-prev-body');
+      if (ps) ps.textContent = subj || 'Duyuru başlığı burada görünecek';
+      if (pb) pb.textContent = body || 'Duyuru metni önizlemesi...';
+    }
+
+    async function sendPatronBroadcast() {
+      const seg = ROBOT_ADMIN.broadcastSegment || 'active';
+      const est = getBroadcastSegmentCount(seg);
+      const subj = (document.getElementById('rb-bc-subject')?.value || '').trim();
+      const body = (document.getElementById('rb-bc-body')?.value || '').trim();
+      const stEl = document.getElementById('rb-bc-status');
+      if (subj.length < 3 || body.length < 5) {
+        toast('Lütfen geçerli bir duyuru başlığı ve metni girin.');
+        return;
+      }
+      if (!confirm(`"${subj}" başlıklı duyuru seçilen segmentteki yaklaşık ${est} üyenin mesaj kutusuna gönderilecek. Onaylıyor musunuz?`)) return;
+      const btn = document.getElementById('rb-bc-send-btn');
+      if (btn) btn.disabled = true;
+      if (stEl) stEl.textContent = 'Gönderiliyor...';
+      try {
+        const res = await window.KPRFirebase.patronCallRpc('rpc_patron_broadcast_message', {
+          p_segment: seg,
+          p_subject: subj,
+          p_body: body
+        });
+        const cnt = res && res.sent_count !== undefined ? res.sent_count : est;
+        if (stEl) stEl.textContent = `Başarıyla gönderildi (${cnt} üye) ✓`;
+        document.getElementById('rb-bc-subject').value = '';
+        document.getElementById('rb-bc-body').value = '';
+        updateBroadcastPreview();
+        toast(`Toplu duyuru ${cnt} üyenin mesaj kutusuna ulaştı ✓`);
+        await fetchRobotAdminData();
+      } catch (e) {
+        if (stEl) stEl.textContent = 'Hata: ' + e.message;
+        toast('Toplu duyuru gönderilemedi: ' + e.message);
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    }
+
+    function renderModerationAuditTable() {
+      const tbody = document.getElementById('rb-audit-tbody');
+      if (!tbody) return;
+      if (!ROBOT_ADMIN.fbUser) {
+        tbody.innerHTML = '<tr><td colspan="5" style="color:var(--text-3);">Denetim kaydını görmek için yönetici Google hesabınızla bağlanın.</td></tr>';
+        return;
+      }
+      if (ROBOT_ADMIN.v22SchemaMissing) {
+        tbody.innerHTML = '<tr><td colspan="5" style="color:#FACC15;">Denetim kaydı tablosu için v2.2 migrasyonunu çalıştırın.</td></tr>';
+        return;
+      }
+      const flt = document.getElementById('rb-audit-action-filter')?.value || 'all';
+      const rows = (ROBOT_ADMIN.auditLogs || []).filter(r => flt === 'all' || r.action === flt);
+      if (!rows.length) {
+        tbody.innerHTML = '<tr><td colspan="5" style="color:var(--text-3);">Kayıt bulunamadı.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = rows.map(r => {
+        const cls = ['block', 'warn', 'delete_member'].includes(r.action)
+          ? 'rb-badge-err'
+          : (['mute', 'thread_internal_note'].includes(r.action) ? 'rb-badge-warn' : 'rb-badge-info');
+        const detStr = r.details ? JSON.stringify(r.details).slice(0, 140) : '-';
+        return `<tr>
+          <td class="mono" style="white-space:nowrap;">${esc(formatPatronShortDate(r.created_at))}</td>
+          <td><span class="badge ${cls}">${esc(PATRON_ACTION_LABELS[r.action] || r.action)}</span></td>
+          <td><div style="font-size:11.5px;">${esc(r.target_email || r.target_uid || '-')}</div></td>
+          <td style="font-size:11.5px;color:var(--text-3);">${esc(r.admin_email || r.admin_uid || '-')}</td>
+          <td class="mono" style="font-size:11px;color:var(--text-2);max-width:280px;word-break:break-all;">${esc(detStr)}</td>
+        </tr>`;
+      }).join('');
+    }
+
+    async function triggerDbMigrationV22() {
+      const tok = localStorage.getItem('kpr_gh_token');
+      if (!tok) {
+        toast('Önce Sistem & Ayarlar sekmesinden GitHub Token bağlayın.');
+        switchTabById('tab-system');
+        return;
+      }
+      const btn = document.getElementById('rb-run-v22-btn');
+      if (btn) { btn.disabled = true; btn.textContent = 'Başlatılıyor...'; }
+      try {
+        const r = await fetch(`https://api.github.com/repos/${GH_REPO}/actions/workflows/apply_db_migration.yml/dispatches`, {
+          method: 'POST',
+          headers: { Authorization: `Bearer ${tok}`, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ref: 'main', inputs: { migration: 'upgrade_career_saas_v2_2' } })
+        });
+        if (r.status === 204 || r.ok) {
+          toast('v2.2 veritabanı migrasyonu GitHub Actions üzerinde başlatıldı (~45 sn) ✓');
+        } else {
+          throw new Error(`HTTP ${r.status}`);
+        }
+      } catch (e) {
+        toast('Migrasyon tetiklenemedi: ' + e.message);
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = 'GitHub Actions ile Kur'; }
       }
     }
 
@@ -5677,6 +6988,12 @@
           setTimeout(() => switchTabById('tab-social'), 120);
         } else if (sp.get('tab') === 'bio') {
           setTimeout(() => switchTabById('tab-bio'), 120);
+        } else if (sp.get('tab') === 'robot') {
+          setTimeout(() => {
+            switchTabById('tab-robot');
+            const sub = sp.get('sub');
+            if (sub) setRobotSubTab(sub);
+          }, 120);
         }
       } catch (_) {}
     }

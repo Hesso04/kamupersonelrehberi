@@ -47,6 +47,7 @@ jobs:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
           CAREER_TELEGRAM_BOT_TOKEN: ${{ secrets.CAREER_TELEGRAM_BOT_TOKEN }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_ADMIN_CHAT_ID: ${{ secrets.TELEGRAM_ADMIN_CHAT_ID }}
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
           EMAIL_FROM: ${{ secrets.EMAIL_FROM }}
           SMTP_HOST: ${{ secrets.SMTP_HOST }}
@@ -73,6 +74,13 @@ jobs:
 
           echo ">>> Çalıştırılıyor: python scripts/notify_career_matches.py $ARGS"
           python scripts/notify_career_matches.py $ARGS
+
+          SUP_ARGS=""
+          if [ "$DRY_RUN_INPUT" = "true" ]; then
+            SUP_ARGS="--dry-run"
+          fi
+          echo ">>> Çalıştırılıyor: python scripts/notify_patron_support.py $SUP_ARGS"
+          python scripts/notify_patron_support.py $SUP_ARGS || echo "⚠️ Destek bildirimi atlandı"
 
       - name: Bildirim Tekilleştirme Durumunu Kaydet
         if: ${{ inputs.dry_run != true }}

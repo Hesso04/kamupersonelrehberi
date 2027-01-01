@@ -220,15 +220,4 @@
       <news:title>Adalet Bakanı Gürlek 1000 hakim ve savcı yardımcısı alımını açıkladı</news:title>
     </news:news>
   </url>
-  <url>
-    <loc>https://kamupersonelrehberiniz.me/haber/turk-patent-kurumu-18-uzman-yardimcisi-alacak/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Kamu Personel Rehberi</news:name>
-        <news:language>tr</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-30T07:06:00+03:00</news:publication_date>
-      <news:title>Türk Patent Kurumu 18 Uzman Yardımcısı Alacak</news:title>
-    </news:news>
-  </url>
 </urlset>

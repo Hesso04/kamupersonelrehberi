@@ -1,0 +1,54 @@
+name: Kamu Personel Rehberi - Veritabanı Migrasyonu (Manuel)
+
+on:
+  workflow_dispatch:
+    inputs:
+      migration:
+        description: 'Çalıştırılacak idempotent Supabase migrasyonu'
+        required: true
+        default: 'upgrade_career_saas_v2_2'
+        type: choice
+        options:
+          - upgrade_career_saas_v2_2
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kpr-db-migration
+  cancel-in-progress: false
+
+jobs:
+  apply-migration:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Kodu Çek
+        uses: actions/checkout@v6
+
+      - name: Python Kurulumu
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Bağımlılıkları Yükle
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Migrasyonu Uygula (${{ github.event.inputs.migration || 'upgrade_career_saas_v2_2' }})
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          MIGRATION_INPUT: ${{ github.event.inputs.migration || 'upgrade_career_saas_v2_2' }}
+        run: |
+          if [ -z "$DATABASE_URL" ]; then
+            echo "❌ DATABASE_URL GitHub Secret tanımlı değil!"
+            exit 1
+          fi
+          python scripts/check_db_connection.py
+          if [ "$MIGRATION_INPUT" = "upgrade_career_saas_v2_2" ]; then
+            python scripts/upgrade_career_saas_v2_2.py
+          else
+            echo "❌ Bilinmeyen migrasyon seçimi: $MIGRATION_INPUT"
+            exit 1
+          fi
