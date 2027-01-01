@@ -285,11 +285,15 @@
     if (innerProfile) {
       Object.keys(p).forEach(function (k) {
         if (k !== "profile_json" && p[k] !== undefined) {
+          if (k === "legal_consents" && p[k] === null) return;
           profileJsonOut[k] = p[k];
         }
       });
     }
     delete profileJsonOut.profile_json;
+    if (profileJsonOut.legal_consents === null || profileJsonOut.legal_consents === undefined) {
+      delete profileJsonOut.legal_consents;
+    }
 
     var rawNotifChannels = isPlainObject(p.notification_channels)
       ? p.notification_channels
@@ -313,6 +317,13 @@
       profileJsonOut.notification_channels = cleanNotifChannels;
     }
 
+    var hasLegalAccepted = Boolean(
+      p.consent_accepted ||
+      p.consent_accepted_at ||
+      (profileJsonOut.legal_consents && profileJsonOut.legal_consents.terms_accepted)
+    );
+    var resolvedConsentAt = p.consent_accepted_at || (hasLegalAccepted ? new Date().toISOString() : null);
+
     var payload = {
       email: targetUser.email || "",
       full_name: p.full_name || targetUser.displayName || "",
@@ -329,7 +340,8 @@
       cert_osym_codes: p.cert_osym_codes || [],
       onboarding_completed: Boolean(p.onboarding_completed),
       profile_json: profileJsonOut,
-      consent_accepted: Boolean(p.consent_accepted || p.consent_accepted_at),
+      consent_accepted: hasLegalAccepted,
+      consent_accepted_at: resolvedConsentAt,
       consent_version: p.consent_version || "v1.0",
       referred_by: p.referred_by || "",
       exam_profiles: p.exam_profiles || {}

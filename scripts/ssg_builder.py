@@ -224,16 +224,19 @@ def render_page_shell(
   <meta name="twitter:description" content="{esc(description)}">
   <meta name="twitter:image" content="{esc(full_og_image)}">
 
-  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
-  <link rel="icon" type="image/x-icon" href="/favicon.ico">
-  <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg?v=2027">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32x32.png?v=2027">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/img/favicon-192x192.png?v=2027">
+  <link rel="shortcut icon" href="/favicon.ico?v=2027">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png?v=2027">
+  <link rel="manifest" href="/site.webmanifest">
   <link rel="alternate" type="application/rss+xml" title="Kamu Personel Rehberi — Güncel Kamu İlanları ve Haberler" href="{BASE_URL}/rss.xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/portal.css?v=9.3.0">
+  <link rel="stylesheet" href="/assets/css/portal.css?v=9.4.0">
   <link rel="stylesheet" href="/assets/css/editorial.css?v=9.3.0">
-  <link rel="stylesheet" href="/assets/css/member-auth.css?v=1.0.0">
+  <link rel="stylesheet" href="/assets/css/member-auth.css?v=1.1.0">
   {ld_script}
   <script>
     (function(){{
@@ -501,7 +504,7 @@ def render_page_shell(
     }})();
   </script>
   {extra_script}
-  <script defer src="/assets/js/member_auth.js?v=1.0.0"></script>
+  <script defer src="/assets/js/member_auth.js?v=1.1.0"></script>
   <script defer src="/assets/js/notify_center.js?v=1.0.0"></script>
 </body>
 </html>
@@ -3197,7 +3200,7 @@ def sync_website_to_docs(website_dir: Path, docs_dir: Path) -> None:
                 target.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(item, target)
 
-    for fname in ["sitemap.xml", "news-sitemap.xml", "rss.xml", "llms.txt", "index.html", "robots.txt", "ads.txt", "sw.js", "site.webmanifest"]:
+    for fname in ["sitemap.xml", "news-sitemap.xml", "rss.xml", "llms.txt", "index.html", "robots.txt", "ads.txt", "sw.js", "site.webmanifest", "favicon.ico"]:
         src_f = website_dir / fname
         if src_f.exists():
             shutil.copy2(src_f, docs_dir / fname)

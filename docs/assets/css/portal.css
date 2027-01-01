@@ -233,6 +233,16 @@ section[id],
   padding: 6px 12px 6px 6px;
   min-height: 44px;
   overflow: hidden;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.breaking-strip-box:hover {
+  border-color: var(--brand-blue);
+}
+
+html.dark .breaking-strip-box {
+  border-color: var(--border-strong);
+  background: #14202E;
 }
 
 .top-ticker-bar {
@@ -516,6 +526,14 @@ html.dark .header-nav-bar {
 
 .header-nav-list::-webkit-scrollbar { display: none; }
 
+@media (max-width: 900px) {
+  .header-nav-list {
+    -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 90%, transparent 100%);
+    mask-image: linear-gradient(90deg, #000 0%, #000 90%, transparent 100%);
+    padding-right: 18px;
+  }
+}
+
 .header-nav-link {
   display: inline-flex;
   align-items: center;
@@ -621,10 +639,26 @@ html.dark .header-nav-link.active {
   background: var(--brand-navy);
   border: 1px solid var(--border-color);
   cursor: pointer;
+  transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+}
+
+.bento-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px -8px rgba(12, 40, 64, 0.28);
+  border-color: rgba(29, 91, 140, 0.45);
 }
 
 .bento-card.bento-tall {
   min-height: 240px;
+}
+
+@media (max-width: 640px) {
+  .bento-card {
+    min-height: 172px;
+  }
+  .bento-card.bento-tall {
+    min-height: 205px;
+  }
 }
 
 @media (min-width: 820px) {

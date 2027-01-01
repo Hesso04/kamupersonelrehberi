@@ -297,9 +297,11 @@ def build_bio_hub_page(
   <meta name="twitter:title" content="{_esc(name)}">
   <meta name="twitter:description" content="{_esc(bio_text or 'Güncel kamu ilanları ve duyuru kanallarımız.')}">
   <meta name="twitter:image" content="{BASE_URL}/assets/img/og-banner.png">
-  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
-  <link rel="icon" type="image/x-icon" href="/favicon.ico">
-  <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg?v=2027">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32x32.png?v=2027">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/img/favicon-192x192.png?v=2027">
+  <link rel="shortcut icon" href="/favicon.ico?v=2027">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png?v=2027">
   <link rel="preload" as="image" href="{_esc(avatar_url)}" fetchpriority="high">
   <style>{inline_css}</style>
 </head>

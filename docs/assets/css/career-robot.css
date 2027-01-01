@@ -4591,3 +4591,37 @@ html[data-theme="dark"] .pricing-card.featured {
     padding-top: 6pt;
   }
 }
+
+/* KPSS Yıl Seçici Açıklama & Mobil Komut Çubuğu İyileştirmesi */
+.robot-field .kpr-kpss-year-hint {
+  margin-top: 5px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--text-muted);
+}
+
+.robot-field .kpr-kpss-year-hint.hint-valid {
+  color: var(--ms-pass-fg);
+}
+
+.robot-field .kpr-kpss-year-hint.hint-warn {
+  color: var(--ms-warn-fg);
+}
+
+.robot-field .kpr-kpss-year-hint.hint-expired {
+  color: var(--ms-fail-fg);
+}
+
+@media (max-width: 640px) {
+  .robot-command-bar .cmd-actions {
+    width: 100%;
+    gap: 6px;
+  }
+  .robot-command-bar .cmd-actions .btn-cmd {
+    min-height: 36px;
+    padding: 6px 11px;
+    font-size: 12.5px;
+  }
+}
+

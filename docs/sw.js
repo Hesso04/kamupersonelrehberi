@@ -1,5 +1,5 @@
-// Kamu Personel Rehberi - Service Worker (Push & Cache API v4)
-const CACHE_NAME = 'kamu-rehber-v4';
+// Kamu Personel Rehberi - Service Worker (Push & Cache API v5)
+const CACHE_NAME = 'kamu-rehber-v5';
 
 const NETWORK_FIRST_PATHS = new Set([
   '/data/jobs.json',
@@ -126,7 +126,7 @@ self.addEventListener('push', (event) => {
     title: 'Kamu Personel Rehberi',
     body: 'Yeni bir kamu alım ilanı yayımlandı!',
     url: '/',
-    icon: '/favicon.ico'
+    icon: '/assets/img/favicon-192x192.png?v=2027'
   };
 
   if (event.data) {
@@ -139,8 +139,8 @@ self.addEventListener('push', (event) => {
 
   const options = {
     body: data.body,
-    icon: data.icon || '/favicon.ico',
-    badge: '/favicon.ico',
+    icon: data.icon || '/assets/img/favicon-192x192.png?v=2027',
+    badge: '/favicon.ico?v=2027',
     vibrate: [100, 50, 100],
     data: {
       url: data.url || '/'

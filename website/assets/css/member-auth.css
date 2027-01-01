@@ -1073,3 +1073,68 @@ html.dark .field-missing-highlight {
   color: var(--text-secondary);
   line-height: 1.45;
 }
+
+/* KPSS Sınav Yılı Durum Bilgilendirme Şeridi */
+.kpr-kpss-year-hint {
+  margin-top: 4px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--text-muted);
+}
+
+.kpr-kpss-year-hint.hint-valid {
+  color: var(--accent-emerald);
+}
+
+.kpr-kpss-year-hint.hint-warn {
+  color: var(--accent-amber);
+}
+
+.kpr-kpss-year-hint.hint-expired {
+  color: var(--accent-red);
+}
+
+/* Mobil Modal & Yasal Onay Ekranı İyileştirmeleri (390px Sıfır Sıkışma) */
+@media (max-width: 540px) {
+  .kpr-modal-backdrop {
+    padding: 10px;
+  }
+  .kpr-modal-dialog {
+    max-height: min(92dvh, 840px);
+    border-radius: 13px;
+  }
+  .kpr-modal-head {
+    padding: 14px 16px 12px;
+  }
+  .kpr-modal-title {
+    font-size: 1.04rem;
+  }
+  .kpr-modal-body {
+    padding: 14px 16px;
+    gap: 11px;
+  }
+  .kpr-consent-item {
+    padding: 9px 11px;
+    gap: 9px;
+    font-size: 0.77rem;
+    line-height: 1.44;
+  }
+  .kpr-modal-foot {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    padding: 12px 16px 14px;
+    gap: 8px;
+  }
+  .kpr-modal-foot .kpr-btn-primary,
+  .kpr-modal-foot .kpr-btn-secondary,
+  .kpr-modal-foot .kpr-btn-danger {
+    width: 100%;
+    justify-content: center;
+  }
+  .kpr-account-footer-bar {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+}
+

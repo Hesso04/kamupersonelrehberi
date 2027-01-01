@@ -20,13 +20,13 @@
   const BROWSER_NOTIF_SESSION_KEY = "kpr_browser_notif_fired_v1";
 
   const FALLBACK_OSYM_EVENT = {
-    id: "kpss-2026-2",
-    title: "KPSS-2026/2 Merkezi Atama Tercihleri",
+    id: "kpss-2027-1",
+    title: "KPSS-2027/1 Merkezi Atama Tercihleri",
     category: "merkezi_atama",
-    start_date: "2026-12-17",
-    end_date: "2026-12-24",
+    start_date: "2027-07-08",
+    end_date: "2027-07-15",
     official_url: "https://ais.osym.gov.tr/",
-    notes: "2026-KPSS (P3/P93/P94) puanlarıyla yapılacak ilk büyük mülakatsız ÖSYM merkezi yerleştirme dönemi."
+    notes: "2026-KPSS (P3/P93/P94) puanlarıyla yapılacak ikinci büyük mülakatsız ÖSYM merkezi yerleştirme dönemi."
   };
 
   const CHANNEL_META = {
@@ -306,6 +306,7 @@
       dept_osym_codes: ["4001"],
       kpss_scores: { P3: null, P93: null, P94: null },
       kpss_exam_date: "",
+      kpss_exam_year: null,
       kpss_a_score: null,
       ekpss_score: null,
       ekpss_exam_date: "",
@@ -314,7 +315,7 @@
       certificates_text: "",
       cert_osym_codes: [],
       has_6225_transcript_exemption: false,
-      birth_year: 1998,
+      birth_year: null,
       birth_date: "",
       height_cm: null,
       weight_kg: null,
@@ -737,6 +738,110 @@
     }[edu] || "Lisans";
   }
 
+  const FALLBACK_KPSS_CYCLES = {
+    lisans: [
+      { year: "2026", date: "2026-09-06", label: "2026 KPSS Lisans (6 Eylül 2026 — Geçerli)", status: "valid", note: "Resmî tarih: 06.09.2026 • B Grubu (P3) ve A Grubu için 2028'e kadar geçerli." },
+      { year: "2025", date: "2025-09-07", label: "2025 KPSS Lisans — Yalnızca A Grubu (7 Eylül 2025)", status: "a_only", note: "Dikkat: 2025 tek yıl KPSS yalnızca A Grubu içindir; B Grubu (P3) merkezi/4-B alımlarda 2026 (çift yıl) puanı geçerlidir." },
+      { year: "2024", date: "2024-07-14", label: "2024 KPSS Lisans (14 Temmuz 2024 — Süresi Doldu)", status: "expired", note: "2024 KPSS Lisans puanının 2 yıllık geçerlilik süresi dolmuştur." }
+    ],
+    onlisans: [
+      { year: "2026", date: "2026-10-04", label: "2026 KPSS Ön Lisans (4 Ekim 2026 — Geçerli)", status: "valid", note: "Resmî tarih: 04.10.2026 • Ön Lisans KPSS 2 yılda bir (çift yıllarda) yapılır; 2028'e kadar geçerli." },
+      { year: "2024", date: "2024-09-01", label: "2024 KPSS Ön Lisans (1 Eylül 2024 — Süresi Doldu)", status: "expired", note: "2024 KPSS Ön Lisans puanının 2 yıllık geçerlilik süresi dolmuştur." }
+    ],
+    ortaogretim: [
+      { year: "2026", date: "2026-10-25", label: "2026 KPSS Ortaöğretim (25 Ekim 2026 — Geçerli)", status: "valid", note: "Resmî tarih: 25.10.2026 • Ortaöğretim (Lise) KPSS 2 yılda bir (çift yıllarda) yapılır; 2028'e kadar geçerli." },
+      { year: "2024", date: "2024-09-15", label: "2024 KPSS Ortaöğretim (15 Eylül 2024 — Süresi Doldu)", status: "expired", note: "2024 KPSS Ortaöğretim puanının 2 yıllık geçerlilik süresi dolmuştur." }
+    ]
+  };
+  const FALLBACK_EKPSS_CYCLES = [
+    { year: "2026", date: "2026-04-19", label: "2026 EKPSS (19 Nisan 2026 — 2030'a Kadar Geçerli)", status: "valid" },
+    { year: "2024", date: "2024-04-28", label: "2024 EKPSS (28 Nisan 2024 — 2028'e Kadar Geçerli)", status: "valid" },
+    { year: "2022", date: "2022-04-24", label: "2022 EKPSS (24 Nisan 2022 — Süresi Doldu)", status: "expired" }
+  ];
+
+  function resolveEffectiveEduForKpss(edu, grad, hasPriorOnlisans) {
+    if (root.KPRMember && typeof root.KPRMember.resolveEffectiveEduForKpss === "function") {
+      return root.KPRMember.resolveEffectiveEduForKpss(edu, grad, hasPriorOnlisans);
+    }
+    const e = String(edu || "lisans").trim();
+    if (e === "ilkogretim") return "ilkogretim";
+    if (e === "lisans" && grad === "ogrenci") return hasPriorOnlisans ? "onlisans" : "ortaogretim";
+    if (e === "onlisans" && grad === "ogrenci") return "ortaogretim";
+    return (e === "onlisans" || e === "ortaogretim") ? e : "lisans";
+  }
+
+  function extractYearFromIso(val) {
+    if (root.KPRMember && typeof root.KPRMember.extractYearFromIso === "function") {
+      return root.KPRMember.extractYearFromIso(val);
+    }
+    const m = /^(20\d{2})/.exec(String(val || "").trim());
+    return m ? m[1] : "";
+  }
+
+  function getKpssCycles(effEdu) {
+    if (root.KPRMember && root.KPRMember.OFFICIAL_KPSS_CYCLES) {
+      return root.KPRMember.OFFICIAL_KPSS_CYCLES[effEdu] || (effEdu === "ilkogretim" ? [] : root.KPRMember.OFFICIAL_KPSS_CYCLES.lisans);
+    }
+    return FALLBACK_KPSS_CYCLES[effEdu] || (effEdu === "ilkogretim" ? [] : FALLBACK_KPSS_CYCLES.lisans);
+  }
+
+  function resolveKpssDateForEduYear(effEdu, yearOrIso) {
+    if (root.KPRMember && typeof root.KPRMember.resolveKpssDateForEduYear === "function") {
+      return root.KPRMember.resolveKpssDateForEduYear(effEdu, yearOrIso);
+    }
+    const yr = extractYearFromIso(yearOrIso);
+    if (!yr) return "";
+    const hit = getKpssCycles(effEdu).find((x) => x.year === yr);
+    return hit ? hit.date : "";
+  }
+
+  function getKpssCycleMeta(effEdu, dateOrYear) {
+    if (root.KPRMember && typeof root.KPRMember.getKpssCycleMeta === "function") {
+      return root.KPRMember.getKpssCycleMeta(effEdu, dateOrYear);
+    }
+    const yr = extractYearFromIso(dateOrYear);
+    if (!yr) return null;
+    return getKpssCycles(effEdu).find((x) => x.year === yr || x.date === dateOrYear) || null;
+  }
+
+  function buildKpssYearOptionsHtml(effEdu, currentDateOrYear) {
+    if (root.KPRMember && typeof root.KPRMember.buildKpssYearOptionsHtml === "function") {
+      return root.KPRMember.buildKpssYearOptionsHtml(effEdu, currentDateOrYear);
+    }
+    const resolved = resolveKpssDateForEduYear(effEdu, currentDateOrYear);
+    const list = getKpssCycles(effEdu);
+    return ['<option value="">Yıl Seçiniz</option>'].concat(
+      list.map((item) => `<option value="${escHtml(item.date)}"${resolved === item.date ? " selected" : ""}>${escHtml(item.label)}</option>`)
+    ).join("");
+  }
+
+  function buildEkpssYearOptionsHtml(currentDateOrYear) {
+    if (root.KPRMember && typeof root.KPRMember.buildEkpssYearOptionsHtml === "function") {
+      return root.KPRMember.buildEkpssYearOptionsHtml(currentDateOrYear);
+    }
+    const yr = extractYearFromIso(currentDateOrYear);
+    const list = FALLBACK_EKPSS_CYCLES;
+    const hit = list.find((x) => x.year === yr);
+    const resolved = hit ? hit.date : "";
+    return ['<option value="">Yıl Seçiniz</option>'].concat(
+      list.map((item) => `<option value="${escHtml(item.date)}"${resolved === item.date ? " selected" : ""}>${escHtml(item.label)}</option>`)
+    ).join("");
+  }
+
+  function formatKpssYearHint(effEdu, dateOrYear) {
+    const meta = getKpssCycleMeta(effEdu, dateOrYear);
+    if (!meta) {
+      return {
+        cls: "kpr-kpss-year-hint",
+        text: (effEdu === "onlisans" || effEdu === "ortaogretim")
+          ? "Bu düzeyde KPSS 2 yılda bir (yalnızca çift yıllarda) yapılır."
+          : "Sınav yılı seçtiğinizde resmî ÖSYM tarihi otomatik tanımlanır."
+      };
+    }
+    const cls = meta.status === "valid" ? "hint-valid" : (meta.status === "a_only" ? "hint-warn" : "hint-expired");
+    return { cls: "kpr-kpss-year-hint " + cls, text: meta.note };
+  }
+
   function activeScoreKeyForEdu(edu) {
     if (edu === "lisans") return "P3";
     if (edu === "onlisans") return "P93";
@@ -824,6 +929,15 @@
       const nc = ensureProfileNotificationChannels(p, STATE.fbUser.email || "");
       let referredBy = "";
       try { referredBy = sessionStorage.getItem("kpr_referred_by") || ""; } catch (_) {}
+      const preservedLegal = p.legal_consents
+        || (STATE.memberRecord && STATE.memberRecord.profile_json && STATE.memberRecord.profile_json.legal_consents)
+        || null;
+      const profileJsonPayload = Object.assign({}, p);
+      if (preservedLegal) profileJsonPayload.legal_consents = preservedLegal;
+      else delete profileJsonPayload.legal_consents;
+      const resolvedConsentAt = (preservedLegal && preservedLegal.accepted_at)
+        || (STATE.memberRecord && STATE.memberRecord.consent_accepted_at)
+        || new Date().toISOString();
       const payload = {
         email: STATE.fbUser.email || "",
         full_name: p.full_name || STATE.fbUser.displayName || "",
@@ -839,11 +953,12 @@
         birth_year: p.birth_year || null,
         onboarding_completed: Boolean(p.onboarding_completed),
         consent_accepted: true,
-        consent_version: (p.legal_consents && p.legal_consents.version) || "2027-01-v2",
+        consent_accepted_at: resolvedConsentAt,
+        consent_version: (preservedLegal && preservedLegal.version) || (STATE.memberRecord && STATE.memberRecord.consent_version) || "2027-01-v2",
         referred_by: referredBy,
         telegram_chat_id: nc.telegram_chat_id || "",
         notification_channels: nc,
-        profile_json: p
+        profile_json: profileJsonPayload
       };
       const res = await root.KPRFirebase.upsertMemberRecord(STATE.fbUser, payload);
       if (res) STATE.memberRecord = res;
@@ -989,11 +1104,13 @@
     const lBtn = document.getElementById("auth-tab-login");
     const sBtn = document.getElementById("auth-tab-signup");
     const nameWrap = document.getElementById("auth-name-wrap");
+    const consentGroup = document.getElementById("auth-consent-group");
     const notifOptin = document.getElementById("auth-notif-optin");
     const subBtn = document.getElementById("auth-submit-btn");
     if (lBtn) lBtn.classList.toggle("active", STATE.authMode === "login");
     if (sBtn) sBtn.classList.toggle("active", STATE.authMode === "signup");
     if (nameWrap) nameWrap.style.display = STATE.authMode === "signup" ? "block" : "none";
+    if (consentGroup) consentGroup.style.display = STATE.authMode === "signup" ? "flex" : "none";
     if (notifOptin) {
       notifOptin.style.display = STATE.authMode === "signup" ? "block" : "none";
       if (STATE.authMode === "signup") {
@@ -1054,12 +1171,17 @@
   }
 
   async function robotGoogleSignIn() {
-    const consents = collectRobotConsents();
-    if (!consents) return;
+    let consents = null;
+    if (STATE.authMode === "signup") {
+      consents = collectRobotConsents();
+      if (!consents) return;
+    }
     if (!root.KPRFirebase) { setAuthMsg("Firebase bağlantısı hazır değil."); return; }
     try {
-      STATE.profile.legal_consents = consents;
-      STATE.pendingSignupNotifSync = true;
+      if (consents) {
+        STATE.profile.legal_consents = consents;
+        STATE.pendingSignupNotifSync = true;
+      }
       await root.KPRFirebase.signInWithGoogle();
       closeModal("auth-modal");
       showToast("Google hesabınızla bağlandınız ✓");
@@ -1561,7 +1683,27 @@
       if (g("wiz-kpss-p3")) p.kpss_scores.P3 = parseScore("wiz-kpss-p3");
       if (g("wiz-kpss-p93")) p.kpss_scores.P93 = parseScore("wiz-kpss-p93");
       if (g("wiz-kpss-p94")) p.kpss_scores.P94 = parseScore("wiz-kpss-p94");
-      if (g("wiz-kpss-date")) p.kpss_exam_date = g("wiz-kpss-date").value || "";
+      const effEduW = resolveEffectiveEduForKpss(p.education_level, p.graduation_status, p.has_prior_onlisans);
+      const actKeyW = activeScoreKeyForEdu(effEduW);
+      if (g("wiz-kpss-date")) {
+        let kdVal = g("wiz-kpss-date").value || "";
+        if (!kdVal && p.kpss_scores[actKeyW] !== null && p.kpss_scores[actKeyW] >= 40) {
+          const defD = resolveKpssDateForEduYear(effEduW, "2026");
+          if (defD) {
+            kdVal = defD;
+            g("wiz-kpss-date").value = defD;
+          }
+        }
+        p.kpss_exam_date = resolveKpssDateForEduYear(effEduW, kdVal);
+        const kYr = extractYearFromIso(p.kpss_exam_date);
+        p.kpss_exam_year = kYr ? parseInt(kYr, 10) : null;
+        const hEl = g("wiz-kpss-date-hint");
+        if (hEl) {
+          const hintObj = formatKpssYearHint(effEduW, p.kpss_exam_date);
+          hEl.className = hintObj.cls;
+          hEl.textContent = hintObj.text;
+        }
+      }
       if (g("wiz-yds-inp")) p.yds_score = parseScore("wiz-yds-inp");
       if (g("wiz-kpss-a-inp")) p.kpss_a_score = parseScore("wiz-kpss-a-inp");
       if (g("wiz-ales-inp")) p.ales_score = parseScore("wiz-ales-inp");
@@ -1604,6 +1746,10 @@
   function wizSelectEdu(edu) {
     wizSyncCurrentStepInputs();
     STATE.profile.education_level = edu;
+    const effEdu = resolveEffectiveEduForKpss(edu, STATE.profile.graduation_status, STATE.profile.has_prior_onlisans);
+    STATE.profile.kpss_exam_date = resolveKpssDateForEduYear(effEdu, STATE.profile.kpss_exam_date || STATE.profile.kpss_exam_year || "");
+    const ky = extractYearFromIso(STATE.profile.kpss_exam_date);
+    STATE.profile.kpss_exam_year = ky ? parseInt(ky, 10) : null;
     const gen = edu === "lisans" ? "4001" : (edu === "onlisans" ? "3001" : (edu === "ortaogretim" ? "2001" : null));
     const mapped = root.KPRCareerEngine
       ? root.KPRCareerEngine.mapTextToOsymCodes(STATE.profile.department_text, edu, "mezuniyet", STATE.osymCodes)
@@ -1616,6 +1762,10 @@
   function wizSelectGrad(grad) {
     wizSyncCurrentStepInputs();
     STATE.profile.graduation_status = grad;
+    const effEdu = resolveEffectiveEduForKpss(STATE.profile.education_level, grad, STATE.profile.has_prior_onlisans);
+    STATE.profile.kpss_exam_date = resolveKpssDateForEduYear(effEdu, STATE.profile.kpss_exam_date || STATE.profile.kpss_exam_year || "");
+    const ky = extractYearFromIso(STATE.profile.kpss_exam_date);
+    STATE.profile.kpss_exam_year = ky ? parseInt(ky, 10) : null;
     saveLocalProfile();
     renderWizard();
   }
@@ -1744,7 +1894,9 @@
           `</select></div>` +
         `</div>`;
     } else if (STATE.wizStep === 1) {
-      const recKey = activeScoreKeyForEdu(p.education_level);
+      const effEduW = resolveEffectiveEduForKpss(p.education_level, p.graduation_status, p.has_prior_onlisans);
+      const recKey = activeScoreKeyForEdu(effEduW);
+      const wHint = formatKpssYearHint(effEduW, p.kpss_exam_date || p.kpss_exam_year || "");
       body.innerHTML =
         `<h2 class="wiz-step-title">2. KPSS Puanların ve YDS</h2>` +
         `<p class="wiz-step-desc">KPSS puanın yoksa boş bırakabilirsin — sistem seni otomatik olarak <strong>KPSS'siz / İŞKUR Kura</strong> ilanlarına ve hazırlık yol haritasına yönlendirir.</p>` +
@@ -1754,7 +1906,7 @@
           `<div class="robot-field"><label for="wiz-kpss-p94">KPSS P94 (Lise) ${recKey === "P94" ? "★" : ""}</label><input type="number" step="0.01" min="40" max="100" id="wiz-kpss-p94" class="robot-input" value="${p.kpss_scores.P94 ?? ""}" placeholder="Örn: 75.00" oninput="wizSyncCurrentStepInputs()"></div>` +
         `</div>` +
         `<div class="profile-edit-grid">` +
-          `<div class="robot-field"><label for="wiz-kpss-date">KPSS Sınav Tarihi (2 Yıllık Geçerlilik İçin)</label><input type="date" id="wiz-kpss-date" class="robot-input" value="${escHtml(p.kpss_exam_date)}" oninput="wizSyncCurrentStepInputs()"></div>` +
+          `<div class="robot-field"><label for="wiz-kpss-date">KPSS Sınav Yılı (2 Yıllık Geçerlilik İçin)</label><select id="wiz-kpss-date" class="robot-select" onchange="wizSyncCurrentStepInputs()">${buildKpssYearOptionsHtml(effEduW, p.kpss_exam_date || p.kpss_exam_year || "")}</select><div class="${wHint.cls}" id="wiz-kpss-date-hint">${escHtml(wHint.text)}</div></div>` +
           `<div class="robot-field"><label for="wiz-yds-inp">YDS / YÖKDİL Puanı (0–100, Opsiyonel)</label><input type="number" step="0.5" min="0" max="100" id="wiz-yds-inp" class="robot-input" value="${p.yds_score ?? ""}" placeholder="Örn: 70" oninput="wizSyncCurrentStepInputs()"></div>` +
         `</div>` +
         `<div class="profile-edit-grid-3" style="margin-top:8px;">` +
@@ -1763,7 +1915,7 @@
           `<div class="robot-field"><label for="wiz-ekpss-inp">EKPSS Puanı (4 Yıl Geçerli)</label><input type="number" step="0.01" min="40" max="100" id="wiz-ekpss-inp" class="robot-input" value="${p.ekpss_score ?? ""}" placeholder="Örn: 78.00" oninput="wizSyncCurrentStepInputs()"></div>` +
         `</div>` +
         (p.disability_status === "var"
-          ? `<div class="robot-field" style="margin-top:8px;"><label for="wiz-ekpss-date">EKPSS Sınav Tarihi (4 Yıllık Geçerlilik İçin)</label><input type="date" id="wiz-ekpss-date" class="robot-input" value="${escHtml(p.ekpss_exam_date)}" oninput="wizSyncCurrentStepInputs()"></div>`
+          ? `<div class="robot-field" style="margin-top:8px;"><label for="wiz-ekpss-date">EKPSS Sınav Yılı (4 Yıllık Geçerlilik İçin)</label><select id="wiz-ekpss-date" class="robot-select" onchange="wizSyncCurrentStepInputs()">${buildEkpssYearOptionsHtml(p.ekpss_exam_date)}</select></div>`
           : "");
     } else if (STATE.wizStep === 2) {
       const certSet = new Set(p.cert_osym_codes || []);
@@ -1778,7 +1930,7 @@
         `<label class="checkbox-row" style="margin-bottom:12px;"><input type="checkbox" id="wiz-6225-transcript" ${p.has_6225_transcript_exemption ? "checked" : ""} onchange="wizSyncCurrentStepInputs()"><span><strong>Üniversite transkriptimde bilgisayar dersi var</strong> (MEB 6225 Bilgisayar Sertifikasından resmi muafiyet sağlar)</span></label>` +
         `<div class="robot-field"><label for="wiz-cert-text">Diğer Sertifikalar (Opsiyonel)</label><input type="text" id="wiz-cert-text" class="robot-input" value="${escHtml(p.certificates_text)}" placeholder="Örn: D sınıfı ehliyet, zabıt katipliği klavye, ilkyardım..." oninput="wizSyncCurrentStepInputs()"></div>` +
         `<div class="profile-edit-grid-3">` +
-          `<div class="robot-field"><label for="wiz-birth-inp">Doğum Yılı</label><input type="number" min="1965" max="2010" id="wiz-birth-inp" class="robot-input" value="${p.birth_year ?? ""}" oninput="wizSyncCurrentStepInputs()"></div>` +
+          `<div class="robot-field"><label for="wiz-birth-inp">Doğum Yılı</label><input type="number" min="1960" max="2009" id="wiz-birth-inp" class="robot-input" value="${p.birth_year ?? ""}" placeholder="Örn: 1998" oninput="wizSyncCurrentStepInputs()"></div>` +
           `<div class="robot-field"><label for="wiz-gender-sel">Cinsiyet (Özel şartlı ilanlar için)</label><select id="wiz-gender-sel" class="robot-select" onchange="wizSyncCurrentStepInputs()">` +
             `<option value="belirtilmedi" ${p.gender === "belirtilmedi" ? "selected" : ""}>Belirtmek İstemiyorum</option>` +
             `<option value="erkek" ${p.gender === "erkek" ? "selected" : ""}>Erkek</option>` +
@@ -2423,7 +2575,7 @@
     if (!edu || !hasConfirmedEdu) {
       missing.push({ key: "education_level", label: "Öğrenim Düzeyi", fieldId: "prof-edu" });
     }
-    const effectiveEdu = edu || "lisans";
+    const effectiveEdu = resolveEffectiveEduForKpss(edu || "lisans", p.graduation_status, p.has_prior_onlisans);
     const deptText = String(p.department_text || "").trim();
     const genericSet = { "2001": 1, "3001": 1, "4001": 1 };
     const hasSpecificDeptCode = Array.isArray(p.dept_osym_codes) && p.dept_osym_codes.some((c) => c && !genericSet[String(c)]);
@@ -2442,7 +2594,7 @@
       });
     }
     if (hasScore && !String(p.kpss_exam_date || "").trim()) {
-      missing.push({ key: "kpss_exam_date", label: "KPSS Sınav Tarihi (2 Yıl Geçerlilik)", fieldId: "prof-kpss-date" });
+      missing.push({ key: "kpss_exam_date", label: "KPSS Sınav Yılı (2 Yıl Geçerlilik)", fieldId: "prof-kpss-date" });
     }
     if (!p.birth_year || !Number.isFinite(Number(p.birth_year))) {
       missing.push({ key: "birth_year", label: "Doğum Yılı (Yaş Şartı Kontrolü)", fieldId: "prof-birth" });
@@ -5595,12 +5747,15 @@
     setV("prof-kpss-p3", p.kpss_scores?.P3 ?? "");
     setV("prof-kpss-p93", p.kpss_scores?.P93 ?? "");
     setV("prof-kpss-p94", p.kpss_scores?.P94 ?? "");
-    setV("prof-kpss-date", p.kpss_exam_date || "");
+    const initEffEdu = resolveEffectiveEduForKpss(p.education_level || "lisans", p.graduation_status || "mezun", Boolean(p.has_prior_onlisans));
+    const kpSel = document.getElementById("prof-kpss-date");
+    if (kpSel) kpSel.innerHTML = buildKpssYearOptionsHtml(initEffEdu, p.kpss_exam_date || p.kpss_exam_year || "");
     setV("prof-kpss-a", p.kpss_a_score ?? "");
     setV("prof-yds", p.yds_score ?? "");
     setV("prof-ales", p.ales_score ?? "");
     setV("prof-ekpss-score", p.ekpss_score ?? "");
-    setV("prof-ekpss-date", p.ekpss_exam_date || "");
+    const ekSel = document.getElementById("prof-ekpss-date");
+    if (ekSel) ekSel.innerHTML = buildEkpssYearOptionsHtml(p.ekpss_exam_date || "");
     setC("prof-6225-transcript", p.has_6225_transcript_exemption);
     setV("prof-certs-text", p.certificates_text || "");
     setV("prof-birth", p.birth_year ?? "");
@@ -5611,6 +5766,7 @@
     setV("prof-residence-city", p.residence_city || "");
     setV("prof-gender", p.gender || "belirtilmedi");
     setV("prof-military", p.military_status || "muaf");
+    onProfileGenderChange();
     setV("prof-4b-status", p.employment_4b_status || "");
     setV("prof-cities", (p.preferred_cities || ["Türkiye Geneli"]).join(", "));
     setC("prof-strict-city", Boolean(p.strict_city_only));
@@ -5691,11 +5847,56 @@
     }
   }
 
+  function onProfileKpssYearChange() {
+    const edu = document.getElementById("prof-edu")?.value || "lisans";
+    const grad = document.getElementById("prof-grad")?.value || "mezun";
+    const hasPrior = Boolean(document.getElementById("prof-prior-onlisans")?.checked);
+    const effEdu = resolveEffectiveEduForKpss(edu, grad, hasPrior);
+    const sel = document.getElementById("prof-kpss-date");
+    const hintEl = document.getElementById("prof-kpss-date-hint");
+    if (hintEl) {
+      const h = formatKpssYearHint(effEdu, sel ? sel.value : "");
+      hintEl.className = h.cls;
+      hintEl.textContent = h.text;
+    }
+  }
+
+  function onProfileGenderChange() {
+    const gSel = document.getElementById("prof-gender");
+    const mSel = document.getElementById("prof-military");
+    if (!gSel || !mSel) return;
+    if (gSel.value === "kadin") {
+      mSel.value = "muaf";
+      mSel.disabled = true;
+    } else {
+      mSel.disabled = false;
+    }
+  }
+
+  function onProfileBirthDateChange() {
+    const bdEl = document.getElementById("prof-birth-date");
+    const byEl = document.getElementById("prof-birth");
+    if (!bdEl || !byEl) return;
+    const raw = String(bdEl.value || "").trim();
+    if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) {
+      const y = raw.slice(0, 4);
+      if (!byEl.value || byEl.value !== y) byEl.value = y;
+    }
+  }
+
   function onProfileEduChange() {
     const edu = document.getElementById("prof-edu")?.value || "lisans";
     const grad = document.getElementById("prof-grad")?.value || "mezun";
+    const hasPrior = Boolean(document.getElementById("prof-prior-onlisans")?.checked);
     const wrap = document.getElementById("prof-prior-onlisans-wrap");
     if (wrap) wrap.style.display = (edu === "lisans" && grad === "ogrenci") ? "flex" : "none";
+    const effEdu = resolveEffectiveEduForKpss(edu, grad, hasPrior);
+    const kpSel = document.getElementById("prof-kpss-date");
+    if (kpSel) {
+      const prev = kpSel.value || STATE.profile.kpss_exam_date || STATE.profile.kpss_exam_year || "";
+      kpSel.innerHTML = buildKpssYearOptionsHtml(effEdu, prev);
+      onProfileKpssYearChange();
+    }
     renderDeptResolvedBadges("prof");
   }
 
@@ -5758,7 +5959,10 @@
       P93: parseOptNum("prof-kpss-p93"),
       P94: parseOptNum("prof-kpss-p94")
     };
-    p.kpss_exam_date = g("prof-kpss-date")?.value || "";
+    const effEduSave = resolveEffectiveEduForKpss(p.education_level, p.graduation_status, p.has_prior_onlisans);
+    p.kpss_exam_date = resolveKpssDateForEduYear(effEduSave, g("prof-kpss-date")?.value || "");
+    const kYrSave = extractYearFromIso(p.kpss_exam_date);
+    p.kpss_exam_year = kYrSave ? parseInt(kYrSave, 10) : null;
     p.kpss_a_score = parseOptNum("prof-kpss-a");
     p.yds_score = parseOptNum("prof-yds");
     p.ales_score = parseOptNum("prof-ales");
@@ -5770,6 +5974,9 @@
     p.birth_date = /^\d{4}-\d{2}-\d{2}$/.test(rawBirthDate) ? rawBirthDate : "";
     const by = parseInt(g("prof-birth")?.value || "", 10);
     p.birth_year = Number.isFinite(by) ? by : (p.birth_date ? parseInt(p.birth_date.slice(0, 4), 10) : null);
+    if (p.birth_date && p.birth_year && parseInt(p.birth_date.slice(0, 4), 10) !== p.birth_year) {
+      p.birth_year = parseInt(p.birth_date.slice(0, 4), 10);
+    }
     const hCm = parseOptNonNegNum("prof-height");
     p.height_cm = (hCm !== null && hCm >= 130 && hCm <= 230) ? Math.round(hCm) : null;
     const wKg = parseOptNonNegNum("prof-weight");
@@ -5778,7 +5985,7 @@
     p.experience_years = (expY !== null && expY <= 45) ? expY : null;
     p.residence_city = String(g("prof-residence-city")?.value || "").trim();
     p.gender = g("prof-gender")?.value || "belirtilmedi";
-    p.military_status = g("prof-military")?.value || "muaf";
+    p.military_status = p.gender === "kadin" ? "muaf" : (g("prof-military")?.value || "muaf");
     p.employment_4b_status = g("prof-4b-status")?.value || "";
     const cities = (g("prof-cities")?.value || "").split(",").map((s) => s.trim()).filter(Boolean);
     p.preferred_cities = cities.length ? cities : ["Türkiye Geneli"];
@@ -6225,6 +6432,9 @@
     wbToggleStrictCity,
     wbToggleChannel,
     onProfileEduChange,
+    onProfileKpssYearChange,
+    onProfileGenderChange,
+    onProfileBirthDateChange,
     profToggleCert,
     saveProfileFromForm,
     copyReferralLink,
