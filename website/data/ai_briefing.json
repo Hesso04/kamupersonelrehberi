@@ -1,193 +1,193 @@
 {
-  "generated_at": "2026-12-31T22:03:36.620281+00:00",
-  "generated_at_tr": "01.01.2027 01:03 TSİ",
+  "generated_at": "2027-01-01T15:06:41.940717+00:00",
+  "generated_at_tr": "01.01.2027 18:06 TSİ",
   "model": "nvidia/nemotron-3-ultra-550b-a55b",
   "briefing": {
-    "executive_summary": "Son 24 saatte 648 sayfa görüntülemesi ve 172 ilan detay görüntülemesi ile trafik sağlıklı seyrediyor. 73 başvuru tıklaması (APPLY_CLICK) ve 22 BIO tıklaması, JOB_VIEW'den APPLY_CLICK'e %42.4 oranında güçlü bir dönüşüm olduğunu gösteriyor. Toplam 267 aktif ilan ve 30.600 kontenjan havuzu, sitenin güncel ve zengin içeriğe sahip olduğunu kanıtlıyor.",
-    "traffic_insight": "Trafiğin %62'si (406 Doğrudan + 10 Instagram Bio) marka sadakati ve Instagram kanallarından geliyor; Google Arama (%261) organik görünürlüğün ikinci büyük kaynağı. Ziyaretçilerin %75'i (332 Android + 268 Instagram Uygulama İçi + 150 iOS) mobil kaynaklı geliyor; masaüstü payı sadece %24 (240).",
-    "content_insight": "En popüler içerikler '2026-2027 Memur Alımları' ana sayfası (204 görüntüleme) ve '2027 Maaş Hesaplama Robotu' (182 görüntüleme); kullanıcı niyeti net olarak 'ilan listesi' ve 'maaş hesaplama' odaklı. Aramalarda 'Çocuk gelişimi/çocuk' varyasyonları (toplam 8 arama) ve 'Turgut Özal Üniversitesi' (1) öne çıkıyor; yazım hataları (gelilimi, geliş) içeren sorgular arama motoru optimizasyonu gerektiriyor.",
+    "executive_summary": "Son 24 saatte 639 sayfa görüntülemesi ve 108 ilan detay görüntülemesi ile trafik yoğun, ancak 55 başvuru tıklaması (APPLY_CLICK) ile JOB_VIEW'den APPLY_CLICK'e dönüşüm oranı %50,9 seviyesindedir. Toplam 265 aktif ilanda 30.556 kontenjan ve 40 onaylı haber ile içerik envanteri güçlü. Bildirim izin oranı (2/32) çok düşük, yeniden hedefleme potansiyeli zayıf.",
+    "traffic_insight": "Trafiğin %59,6'sı Doğrudan ve Instagram Uygulama İçi (%11,3) kaynağından gelerek marka sadakati ve sosyal medya bağımlılığını gösteriyor; Google Arama payı %23 ile organik büyüme alanı geniş. Cihaz dağılımı Mobil %52,8 (Android+iOS+IG In-App), Masaüstü %34,7 olarak mobil öncelikli optimizasyonu zorunlu kılıyor.",
+    "content_insight": "En çok görüntülenen içerik '2026-2027 Memur Alımları' listesi (191) ve 'Maaş Hesaplama Robotu' (138) olarak araç odaklı sayfalar; kategori bazında Ana Sayfa ve Maaş Aracı öne çıkıyor. Arama sorguları 'Teüaş', 'Van', 'Mersin' gibi spesifik kurum/şehir odaklı ve hacim çok düşük (toplam 10 sorgu), arama fonksiyonu az kullanılıyor.",
     "action_items": [
-      "Maaş Hesaplama Robotu sayfasına 'Başvuru Yap' ve 'İlgili İlanlar' CTA butonları ekleyerek %42'lik dönüşümü artırın.",
-      "Arama motoruna 'çocuk gelişimi', 'çocuk gelişimci' ve yaygın yazım hataları (gelilimi, gelişi) için sinonim/otomatik düzeltme ekleyin; 'Çocuk Gelişimi Uzmanı' kategori/etiket sayfası oluşturun.",
-      "İçerik takvimesine '2027 Yılına Yönelik Memur Alım Takvimi' ve 'Üniversite Sözleşmeli Kadroları' özel sayfalarını ekleyin; Instagram Story'lerde 'Swipe Up' linkleriyle bu sayfalara trafik yönlendirin."
+      "Maaş Hesaplama Robotu sayfasına 'Başvuru Yap' butonları ve ilgili ilanlara deep-link ekleyerek %50,9 dönüşümü %60+ hedefine taşı",
+      "Bildirim izin akışını yeniden tasarla (soft ask + value proposition) ve Telegram/Instagram kanallarından abone toplama kampanyası başlat",
+      "Arama kutusuna 'İl/Kurum/Ünvan' placeholder ve popüler öneriler (TCDD, GEKA, Üniversite) ekleyerek arama kullanımını artır"
     ],
     "model": "nvidia/nemotron-3-ultra-550b-a55b"
   },
   "snapshot": {
     "total_events_analyzed": 1000,
     "event_counts": {
-      "PAGEVIEW": 648,
-      "NOTIFY_DISMISS": 57,
-      "JOB_VIEW": 172,
-      "APPLY_CLICK": 73,
-      "BIO_CLICK": 22,
-      "SEARCH": 23,
-      "NOTIFY_OPEN": 1,
-      "NOTIFY_ALLOW": 1,
-      "PDF_DOWNLOAD": 3
+      "APPLY_CLICK": 59,
+      "JOB_VIEW": 128,
+      "PAGEVIEW": 738,
+      "NOTIFY_DISMISS": 39,
+      "BIO_CLICK": 11,
+      "SEARCH": 18,
+      "PDF_DOWNLOAD": 3,
+      "NOTIFY_ALLOW": 2,
+      "NOTIFY_OPEN": 2
     },
     "last_24h_counts": {
-      "PAGEVIEW": 648,
-      "NOTIFY_DISMISS": 57,
-      "JOB_VIEW": 172,
-      "APPLY_CLICK": 73,
-      "BIO_CLICK": 22,
-      "SEARCH": 23,
-      "NOTIFY_OPEN": 1,
-      "NOTIFY_ALLOW": 1,
-      "PDF_DOWNLOAD": 3
+      "APPLY_CLICK": 55,
+      "JOB_VIEW": 108,
+      "PAGEVIEW": 639,
+      "NOTIFY_DISMISS": 30,
+      "BIO_CLICK": 11,
+      "SEARCH": 18,
+      "PDF_DOWNLOAD": 2,
+      "NOTIFY_ALLOW": 2,
+      "NOTIFY_OPEN": 2
     },
     "top_referrers": [
       [
         "Doğrudan (Direct)",
-        406
+        596
       ],
       [
         "Google Arama",
-        261
+        230
       ],
       [
         "Instagram",
-        242
+        100
       ],
       [
         "Site İçi",
-        59
+        43
       ],
       [
         "Facebook",
         12
       ],
       [
-        "Instagram Bio / Doğrudan",
-        10
+        "Telegram Kanalı",
+        6
       ]
     ],
     "device_breakdown": [
       [
         "Mobil (Android)",
-        332
-      ],
-      [
-        "Instagram Uygulama İçi",
-        268
+        358
       ],
       [
         "Masaüstü",
-        240
+        347
       ],
       [
         "Mobil (iOS)",
-        150
+        170
+      ],
+      [
+        "Instagram Uygulama İçi",
+        113
       ],
       [
         "Diğer",
-        10
+        12
       ]
     ],
     "top_jobs": [
       [
         "2026–2027 Memur Alımları ve Kamu İlanları — Kamu Personel Rehberi",
-        204
+        191
       ],
       [
         "2027 Memur Maaş ve Zam Hesaplama Robotu | Kamu Personel Rehberi",
-        182
-      ],
-      [
-        "MALATYA TURGUT ÖZAL ÜNİVERSİTESİ REKTÖRLÜĞÜ - 2026/2 Sözleşmeli Personel Alım İlanı",
-        67
+        138
       ],
       [
         "Kompakt Bildirim Kapatıldı",
-        57
-      ],
-      [
-        "Türk Patent ve Marka Kurumundan",
-        26
-      ],
-      [
-        "Kamu Personel Rehberi — Bio Link Hub",
-        26
-      ],
-      [
-        "GÜNEY EGE KALKINMA AJANSI (GEKA) - GÜNEY EGE KALKINMA AJANSI (GEKA) - PERSONEL ALIM İLANI (3 UZMAN PERSONEL)",
-        19
+        39
       ],
       [
         "TÜRKİYE CUMHURİYETİ DEVLET DEMİRYOLLARI TAŞIMACILIK ANONİM ŞİRKETİ GENEL MÜDÜRLÜĞÜ - 171 TREN MAKİNİST İŞÇİSİ ALIMI",
+        28
+      ],
+      [
+        "GÜNEY EGE KALKINMA AJANSI (GEKA) - GÜNEY EGE KALKINMA AJANSI (GEKA) - PERSONEL ALIM İLANI (3 UZMAN PERSONEL)",
+        24
+      ],
+      [
+        "MALATYA TURGUT ÖZAL ÜNİVERSİTESİ REKTÖRLÜĞÜ - 2026/2 Sözleşmeli Personel Alım İlanı",
+        23
+      ],
+      [
+        "Türk Patent ve Marka Kurumundan",
+        22
+      ],
+      [
+        "Kamu Personel Rehberi — Bio Link Hub",
         18
       ]
     ],
     "top_categories": [
       [
         "Ana Sayfa",
-        205
+        192
       ],
       [
         "Maaş Hesaplama Aracı",
-        182
-      ],
-      [
-        "Sözleşmeli Personel",
-        152
+        138
       ],
       [
         "İl & Kategori Dizini",
-        75
+        118
       ],
       [
-        "Bildirim Merkezi",
-        59
+        "Sözleşmeli Personel",
+        100
       ],
       [
         "Kamu Haberleri",
-        57
+        99
+      ],
+      [
+        "İlan Detay",
+        90
       ]
     ],
     "top_searches": [
       [
-        "Çocuk gelişimi",
+        "Teüaş",
         2
       ],
       [
-        "Çocuk",
+        "Van",
         2
       ],
       [
-        "balıkesir",
+        "Mersin",
         1
       ],
       [
-        "Çocuk gelişimci",
+        "Nec",
         1
       ],
       [
-        "Çocuk gelişi",
+        "inşaat",
         1
       ],
       [
-        "Çocuk gelilimi",
+        "Diyarbakır",
         1
       ],
       [
-        "Çocuk geliş",
+        "Diyar",
         1
       ],
       [
-        "Turgut Özal Üniversitesi",
+        "Elektrik üretim",
         1
       ]
     ],
     "jobs_meta": {
-      "total_jobs": 267,
-      "total_archive_jobs": 327,
-      "total_quota": 30600,
-      "generated_at": "2026-12-31T22:00:44.228133+00:00"
+      "total_jobs": 265,
+      "total_archive_jobs": 317,
+      "total_quota": 30556,
+      "generated_at": "2027-01-01T15:03:32.241203+00:00"
     },
     "news_meta": {
       "total_approved_news": 40,
-      "generated_at": "2026-12-31T22:03:22.006260+00:00"
+      "generated_at": "2027-01-01T15:06:23.435763+00:00"
     }
   }
 }

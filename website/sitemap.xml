@@ -403,12 +403,6 @@
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://kamupersonelrehberiniz.me/ilan/munzur-universitesi-rektorlugu-4-b-sozlesmeli-personel-alim-ilani-1929/</loc>
-    <lastmod>2026-12-09</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
     <loc>https://kamupersonelrehberiniz.me/ilan/bursa-teknik-universitesi-rektorlugu-2-sozlesmeli-destek-personeli-alimi-1930/</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>daily</changefreq>
@@ -441,6 +435,12 @@
   <url>
     <loc>https://kamupersonelrehberiniz.me/ilan/izmir-demokrasi-universitesi-rektorlugu-izmir-demokrasi-universitesi/</loc>
     <lastmod>2026-12-21</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://kamupersonelrehberiniz.me/ilan/gebze-teknik-universitesi-rektorlugu-gebze-teknik-universitesi-rektorlugu/</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.75</priority>
   </url>
@@ -787,12 +787,6 @@
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://kamupersonelrehberiniz.me/ilanlar/kocaeli/</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
     <loc>https://kamupersonelrehberiniz.me/ilanlar/konya/</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
@@ -812,6 +806,12 @@
   </url>
   <url>
     <loc>https://kamupersonelrehberiniz.me/ilanlar/kirsehir/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://kamupersonelrehberiniz.me/ilanlar/kocaeli/</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
@@ -878,12 +878,6 @@
   </url>
   <url>
     <loc>https://kamupersonelrehberiniz.me/ilanlar/kutahya/</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://kamupersonelrehberiniz.me/ilanlar/malatya/</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>

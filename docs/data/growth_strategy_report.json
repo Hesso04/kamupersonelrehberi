@@ -1,69 +1,69 @@
 {
-  "generated_at": "2026-12-31T22:04:08.930112+00:00",
-  "generated_at_tr": "01.01.2027 01:04 TSİ",
+  "generated_at": "2027-01-01T15:07:02.211415+00:00",
+  "generated_at_tr": "01.01.2027 18:07 TSİ",
   "agent_id": "growth_strategist",
   "agent_name": "Büyüme & Rekabet Stratejisti",
   "engine": "nvidia/nemotron-3-ultra-550b-a55b",
-  "executive_summary": "**Yönetici Özeti: Kamu Personel Rehberi – Büyüme Teşhisi (Son 30 Gün)**\n\n**Genel Tablo:** 32K olay/63K toplam ile trafik sağlıklı; ama **%46.6 \"Doğrudan\" + %30.6 \"Instagram\" = %77.2 bağımlılık** riskli. Google organik (%19.2) ve Arama içi kullanım (%2.5) **kritik derecede düşük**. Mobil %85.6, UX'in mobil-first olmasını zorunlu kılıyor. İlan→Başvuru dönüşümü %49.3 ile **seviye üstü**, toplama motoru olarak işlev görüyoruz.\n\n---\n\n**1. Rakipler (memurlar.net, isinolsa) Neden Önde?**\n*   **SEO Derinliği:** Binlerce statik sayfa (kanun, maaş hesaplayıcı, puan hesaplayıcı, sınav takvimi) ile \"bilgi niyeti\" trafiğini kapıyorlar; biz sadece \"ilan niyeti\" yakalıyoruz.\n*   **Marka Güveni & Alışkanlık:** 15+ yıllık alan otoritesi (DA/DR) ve \"ilk bakılacak yer\" refleksi.\n*   **Ekosistem:** Forum, mobil uygulama, push bildirimi, e-posta listesi ile **retention (tutundurma)** döngüsü kurmuşlar; biz \"gel-al-git\" modelindeyiz.\n\n**2. En Acil 3 Büyüme Hamlesi**\n1.  **Programatik SEO Fabrika:** 153 statik sayfayı 1.000+'e çıkarın. Her kurum/il/pozisyon için \"",
+  "executive_summary": "**Yönetici Özeti: Kamu Personel Rehberi – Büyüme ve Rekabet Analizi**\n\n**Genel Tablo:** Güçlü marka sadakati (%46.7 Doğrudan) ve yüksek mobil kullanım (%85.1) varken, **arama organik trafiği kritik derecede düşük (%19.3 → %2.6 etkileşim)**. Rakiplerin (memurlar.net, isinolsa) önde olduğu tek alan budur: **SEO ölçeklenebilirliği ve \"niş niyet\" sayfa derinliği.** Siz \"haber/ilan özeti\"sunuyorsunuz; onlar \"başvuru rehberi, puan hesaplayıcı, kadro takibi\" araçları sunuyor.\n\n**1. Rakipler Nasıl Öne Geçiyor?**\n*   **Programatik SEO:** Binlerce \"Kadro/İlan Detay\" sayfası otomatik üreterek long-tail trafiği sömürüyor.\n*   **Araç Tabanlı Tutundurma:** Maaş/zemin hesaplayıcı, sınav takvimi, puan simülasyonu ile kullanıcıyı siteye kilitliyor (AdSense RPM artırıyor).\n*   **Topluluk/Forum Gücü:** Kullanıcı üretmiş içerik (UGC) ile sürekli taze, güvenilir içerik akışı sağlıyor.\n\n**2. En Acil 3 Büyüme Hamlesi:**\n1.  **Programatik \"İlan Detay Sayfaları\" (PDP) Çıkışı:** CI'daki 2 engelli kaynağı (SBB, YY/ÇSB) manuel/Scraper ile entegre edin. Her ilan için **Şablon:",
   "signals": {
     "data_source": "postgres",
-    "collected_at": "2026-12-31T22:03:41.582489+00:00",
-    "total_events_all_time": 63446,
-    "events_30d_total": 32651,
+    "collected_at": "2027-01-01T15:06:46.876822+00:00",
+    "total_events_all_time": 63983,
+    "events_30d_total": 32563,
     "events_30d": {
-      "PAGEVIEW": 17631,
-      "JOB_VIEW": 8817,
-      "APPLY_CLICK": 4349,
-      "PDF_DOWNLOAD": 1040,
-      "SEARCH": 446,
-      "NOTIFY_DISMISS": 232,
-      "BIO_CLICK": 123,
-      "NOTIFY_OPEN": 11,
-      "NOTIFY_ALLOW": 2
+      "PAGEVIEW": 17670,
+      "JOB_VIEW": 8720,
+      "APPLY_CLICK": 4290,
+      "PDF_DOWNLOAD": 1027,
+      "SEARCH": 463,
+      "NOTIFY_DISMISS": 249,
+      "BIO_CLICK": 129,
+      "NOTIFY_OPEN": 12,
+      "NOTIFY_ALLOW": 3
     },
     "events_7d": {
-      "PAGEVIEW": 6306,
-      "JOB_VIEW": 2141,
-      "APPLY_CLICK": 856,
-      "SEARCH": 429,
-      "NOTIFY_DISMISS": 232,
-      "PDF_DOWNLOAD": 160,
-      "BIO_CLICK": 123,
-      "NOTIFY_OPEN": 11,
-      "NOTIFY_ALLOW": 2
+      "PAGEVIEW": 6348,
+      "JOB_VIEW": 1899,
+      "APPLY_CLICK": 754,
+      "SEARCH": 416,
+      "NOTIFY_DISMISS": 249,
+      "PDF_DOWNLOAD": 158,
+      "BIO_CLICK": 129,
+      "NOTIFY_OPEN": 12,
+      "NOTIFY_ALLOW": 3
     },
     "kpis": {
-      "pageviews_30d": 17631,
-      "job_views_30d": 8817,
-      "apply_clicks_30d": 4349,
-      "pdf_downloads_30d": 1040,
-      "searches_30d": 446,
-      "apply_conversion_pct": 49.3,
-      "search_usage_pct": 2.5,
-      "google_share_pct": 19.2,
-      "instagram_share_pct": 30.6,
-      "direct_share_pct": 46.6,
+      "pageviews_30d": 17670,
+      "job_views_30d": 8720,
+      "apply_clicks_30d": 4290,
+      "pdf_downloads_30d": 1027,
+      "searches_30d": 463,
+      "apply_conversion_pct": 49.2,
+      "search_usage_pct": 2.6,
+      "google_share_pct": 19.3,
+      "instagram_share_pct": 30.4,
+      "direct_share_pct": 46.7,
       "threads_share_pct": 1.6,
       "facebook_share_pct": 1.2,
       "telegram_share_pct": 0.0,
-      "mobile_share_pct": 85.6
+      "mobile_share_pct": 85.1
     },
     "referrers_30d": [
       {
         "source": "Doğrudan (Direct)",
-        "count": 15176
+        "count": 15151
       },
       {
         "source": "Instagram",
-        "count": 9955
+        "count": 9854
       },
       {
         "source": "Google Arama",
-        "count": 6277
+        "count": 6291
       },
       {
         "source": "l.threads.com",
-        "count": 517
+        "count": 519
       },
       {
         "source": "Facebook",
@@ -71,15 +71,15 @@
       },
       {
         "source": "Site İçi",
-        "count": 245
+        "count": 264
       },
       {
         "source": "Instagram Bio / Doğrudan",
-        "count": 34
+        "count": 36
       },
       {
         "source": "linktr.ee",
-        "count": 15
+        "count": 16
       },
       {
         "source": "Telegram Kanalı",
@@ -101,71 +101,71 @@
     "devices_30d": [
       {
         "device": "Instagram In-App",
-        "count": 10670
+        "count": 10580
       },
       {
         "device": "Mobil (Android)",
-        "count": 10415
+        "count": 10314
       },
       {
         "device": "Mobil (iOS)",
-        "count": 6867
+        "count": 6827
       },
       {
         "device": "Masaüstü",
-        "count": 4151
+        "count": 4292
       },
       {
         "device": "Diğer",
-        "count": 548
+        "count": 550
       }
     ],
     "top_categories_30d": [
       {
         "category": "Ana Sayfa",
-        "count": 10684
+        "count": 10591
       },
       {
         "category": "Sözleşmeli Personel",
-        "count": 4667
+        "count": 4714
       },
       {
         "category": "Akademik Kadrolar",
-        "count": 2883
+        "count": 2842
       },
       {
         "category": "Belediye Başkanlıkları",
-        "count": 2628
+        "count": 2612
       },
       {
         "category": "İlan Detay",
-        "count": 2316
+        "count": 2283
       },
       {
         "category": "İstihdam Rehberi",
-        "count": 1658
+        "count": 1628
       },
       {
         "category": "Kamu Personeli / Diğer",
-        "count": 1606
+        "count": 1533
       },
       {
         "category": "Kamu Haberleri",
-        "count": 978
+        "count": 1012
       }
     ],
     "top_jobs_30d": [
       {
         "title": "ELEKTRİK ÜRETİM ANONİM ŞİRKETİ GENEL MÜDÜRLÜĞÜ - ELEKTRİK ÜRETİM ANONİM ",
-        "count": 731
+        "count": 744
       },
       {
         "title": "BALIKESİR ÜNİVERSİTESİ REKTÖRLÜĞÜ - SÖZLEŞMELİ PERSONEL ALIM İLANI",
-        "count": 609
+        "count": 611
       },
       {
         "title": "Konya Büyükşehir Belediye Başkanlığından",
-        "count": 440
+        "count": 443
       },
       {
         "title": "Kırklareli Üniversitesi Rektörlüğü Öğretim Üyesi Alım İlanı",
@@ -173,11 +173,7 @@
       },
       {
         "title": "SAMSUN ÜNİVERSİTESİ REKTÖRLÜĞÜ - SÖZLEŞMELİ PERSONEL ALIM İLANI (2026-2)",
-        "count": 364
-      },
-      {
-        "title": "Bursa Büyükşehir Belediyesi Zabıta Memuru Alım İlanı 08.01.2027",
-        "count": 292
+        "count": 370
       },
       {
         "title": "Balıkesir Üniversitesi Rektörlüğünden Öğretim Üyesi Alım İlanı",
@@ -186,11 +182,15 @@
       {
         "title": "Antalya Belek Üniversitesi Rektörlüğü Öğretim Üyesi Alım İlanı",
         "count": 258
+      },
+      {
+        "title": "Mersin Büyükşehir Belediye Başkanlığından",
+        "count": 253
       }
     ],
     "content": {
-      "open_jobs": 267,
-      "total_jobs_json": 327,
+      "open_jobs": 265,
+      "total_jobs_json": 317,
       "editorial_news_count": 40,
       "editorial_avg_words": 404,
       "editorial_min_words": 283,
@@ -206,7 +206,7 @@
         "SAĞLIK & KAMU": 3,
         "ULAŞTIRMA & ALTYAPI": 1
       },
-      "sitemap_pages": 153,
+      "sitemap_pages": 152,
       "career_robot_enabled": false
     },
     "operations": {
@@ -227,15 +227,15 @@
         "last_published_at": "2026-12-31 16:17:42"
       },
       "members_stats": {
-        "total": 3,
-        "telegram_linked": 2
+        "total": 7,
+        "telegram_linked": 6
       }
     }
   },
   "competitor_matrix": [
     {
       "pillar": "Organik Google Arama & Programmatik SEO",
-      "our_status": "Google payı %19.2 | 153 statik sayfa | İl/kurum/kadro hub sayfaları eksik",
+      "our_status": "Google payı %19.3 | 152 statik sayfa | İl/kurum/kadro hub sayfaları eksik",
       "competitor_benchmark": "memurlar.net & isinolsa.com trafiğinin ~%65–75'ini Google'dan alır (binlerce il, kurum, unvan ve KPSS puanı hub sayfası).",
       "gap_level": "Kritik",
       "priority_move": "81 il, en çok aranan 30 kurum ve unvan bazlı statik SSG hub sayfaları (/ilanlar/ankara/, /kurum/saglik-bakanligi/ vb.) üret."
@@ -256,7 +256,7 @@
     },
     {
       "pillar": "Mobil UX & Arama / Dönüşüm Hunisi",
-      "our_status": "Mobil/In-App oranı %85.6 | Başvuru dönüşümü %49.3 | Arama kullanımı yalnızca 446 olay (%2.5)",
+      "our_status": "Mobil/In-App oranı %85.1 | Başvuru dönüşümü %49.2 | Arama kullanımı yalnızca 463 olay (%2.6)",
       "competitor_benchmark": "Rakiplerde ilk ekranda hızlı il/KPSS/mezuniyet filtreleri, sabit mobil alt menü ve anında arama önerileri yer alır.",
       "gap_level": "Yüksek",
       "priority_move": "Mobilde üstten görünür hızlı arama + 'Lise/Ön Lisans/Lisans' tek tık çipleri ve yapışkan Telegram CTA çubuğu ekle."
@@ -270,7 +270,7 @@
     },
     {
       "pillar": "AdSense Onayı, E-E-A-T & Operasyon Sürekliliği",
-      "our_status": "153 temiz sayfa | 6/8 ilan kaynağı CI'da OK | 2 TG bağlı üye",
+      "our_status": "152 temiz sayfa | 6/8 ilan kaynağı CI'da OK | 6 TG bağlı üye",
       "competitor_benchmark": "Kurumsal yayın kurulu/editör biyografileri, yazar sayfaları ve yüksek RPM araç sayfalarıyla güçlü E-E-A-T ve yüksek gelir elde ederler.",
       "gap_level": "Orta",
       "priority_move": "Editör/Yayın Kurulu kutusu + yazar şeması ekle, Supabase Edge Functions webhook'unu 7/24 buluta taşı."
@@ -282,7 +282,7 @@
       "priority": "P0 — Bu Hafta",
       "category": "SEO & Discover",
       "title": "Google Discover için `max-image-preview:large` + Haber Hızı",
-      "problem_evidence": "Son 30 günde Google Arama payı yalnızca %19.2 (Instagram %30.6).",
+      "problem_evidence": "Son 30 günde Google Arama payı yalnızca %19.3 (Instagram %30.4).",
       "competitor_benchmark": "memurlar.net ve isinolsa.com yüksek hacmini Google Discover + News üzerinden toplar.",
       "action_steps": [
         "ssg_builder.py şablonuna `<meta name=\"robots\" content=\"index, follow, max-image-preview:large\">` ekle.",
@@ -297,7 +297,7 @@
       "priority": "P0 — Bu Hafta",
       "category": "Mobil UX & Dönüşüm",
       "title": "Arama Çubuğu & Mobil Tek-Tık Filtre Çiplerini Öne Çıkar",
-      "problem_evidence": "Ziyaretçilerin %85.6'i mobilden geliyor; 17,631 sayfa görüntülemeye karşı sadece 446 arama yapılmış.",
+      "problem_evidence": "Ziyaretçilerin %85.1'i mobilden geliyor; 17,670 sayfa görüntülemeye karşı sadece 463 arama yapılmış.",
       "competitor_benchmark": "Rakipler ilk ekranda 'KPSS Şartsız', 'Lise', 'Belediye', 'Sağlık' hızlı filtreleriyle hemen etkileşim alır.",
       "action_steps": [
         "Ana sayfada fold üstüne (ekranın ilk 500px'ine) belirgin arama + mezuniyet/KPSS çipleri yerleştir.",
@@ -326,7 +326,7 @@
       "priority": "P1 — 15-30 Gün",
       "category": "Programmatik SEO",
       "title": "İl, Kurum ve Kadro Bazlı Statik SSG Hub Sayfaları",
-      "problem_evidence": "Mevcut sitemap 153 sayfa ile sınırlı; 'Ankara memur alımı', 'zabıta alımı' gibi yüksek hacimli aramalar için özel iniş sayfası yok.",
+      "problem_evidence": "Mevcut sitemap 152 sayfa ile sınırlı; 'Ankara memur alımı', 'zabıta alımı' gibi yüksek hacimli aramalar için özel iniş sayfası yok.",
       "competitor_benchmark": "isinolsa.com ve kamupersoneli.net her il/kurum/kadro için indekslenebilir SEO sayfası barındırır.",
       "action_steps": [
         "SSG build sırasında en az 3 aktif ilanı olan iller için `/ilanlar/<sehir>/` sayfaları üret (thin content önleme kuralı).",
@@ -356,7 +356,7 @@
       "priority": "P1 — 15-30 Gün",
       "category": "Büyüme & Retention",
       "title": "WhatsApp Kanalı + Ücretsiz Web Push Bildirimleri",
-      "problem_evidence": "Instagram'dan 30.6% trafik akıyor ama Telegram/direct dışı kalıcı bildirim kanalı zayıf (Telegram payı %0.0).",
+      "problem_evidence": "Instagram'dan 30.4% trafik akıyor ama Telegram/direct dışı kalıcı bildirim kanalı zayıf (Telegram payı %0.0).",
       "competitor_benchmark": "Rakipler WhatsApp Kanalı ve anlık tarayıcı push bildirimleriyle her kritik ilanda 10 binlerce kişiye saniyede ulaşır.",
       "action_steps": [
         "Resmi WhatsApp Kanalı oluştur, site header'ına ve Telegram/IG biyografisine ekle.",
@@ -371,7 +371,7 @@
       "priority": "P2 — 30-90 Gün",
       "category": "Ürün & Gelir (SaaS)",
       "title": "Kişisel Atama Robotunu Kademeli Beta Olarak Aç + E-Posta/TG Alarmı",
-      "problem_evidence": "Atama Robotu altyapısı ve testleri hazır ancak `career_robot.enabled = false` (3 test üyesi).",
+      "problem_evidence": "Atama Robotu altyapısı ve testleri hazır ancak `career_robot.enabled = false` (7 test üyesi).",
       "competitor_benchmark": "Rakiplerin çoğunda kişiselleştirilmiş KPSS/mezuniyet eşleştirme ve otomatik 'Sana Özel İlan' alarmı ücretsiz değil veya hiç yok.",
       "action_steps": [
         "Önce ücretsiz beta olarak mezuniyet + KPSS + il seçimiyle 'Sana Uygun İlanları Gör' modülünü aç.",
@@ -386,7 +386,7 @@
       "priority": "P2 — 30-90 Gün",
       "category": "AdSense & E-E-A-T",
       "title": "Yayın Kurulu Biyografileri, Kurumsal Güven & Reklam Yerleşim Testi",
-      "problem_evidence": "AdSense teknik kapıları %100 geçildi (153 sayfa, ort. 404 kelime haber); onay sonrası RPM artışı için kullanıcı güven sinyali kritik.",
+      "problem_evidence": "AdSense teknik kapıları %100 geçildi (152 sayfa, ort. 404 kelime haber); onay sonrası RPM artışı için kullanıcı güven sinyali kritik.",
       "competitor_benchmark": "Oturmuş haber portalları yazar künyesi, editoryal politika, düzeltme kaydı ve mobil-dostu reklam yerleşimi kullanır.",
       "action_steps": [
         "Hakkımızda ve haber altlarına şeffaf Editoryal İlkeler + Kaynak Doğrulama Süreci kutusu ve yazar şeması ekle.",
@@ -403,7 +403,7 @@
     },
     {
       "question": "Bizim en büyük büyüme fırsatımız şu an nerede? (Canlı Veri)",
-      "answer": "Canlı verilerde Instagram %30.6 ile harika çalışıyor ancak Google Arama payımız %19.2 seviyesinde ve %85.6 mobil trafiğe rağmen son 30 günde yalnızca 446 site içi arama yapılmış. Google Discover optimizasyonu, şehir/kurum hub sayfaları ve 2027 Memur Maaş Hesaplama aracı ile trafiği 2–4x büyütmek en hızlı yoldur."
+      "answer": "Canlı verilerde Instagram %30.4 ile harika çalışıyor ancak Google Arama payımız %19.3 seviyesinde ve %85.1 mobil trafiğe rağmen son 30 günde yalnızca 463 site içi arama yapılmış. Google Discover optimizasyonu, şehir/kurum hub sayfaları ve 2027 Memur Maaş Hesaplama aracı ile trafiği 2–4x büyütmek en hızlı yoldur."
     },
     {
       "question": "Adaylara rakiplerden daha iyi nasıl hizmet verebiliriz?",
@@ -411,7 +411,7 @@
     },
     {
       "question": "AdSense onayı ve reklam geliri için mevcut durumumuz yeterli mi?",
-      "answer": "Teknik altyapı ve içerik hijyeni hazır: 153 temiz statik sayfa, 40 özgün haber (ort. 404 ham kelime, HTML'de 550+ kelime) ve sıfır kırık link var. Onaydan sonra en yüksek reklam geliri getirecek sayfalar KPSS/Maaş/İkramiye araç sayfaları ve rehber içerikler olacaktır."
+      "answer": "Teknik altyapı ve içerik hijyeni hazır: 152 temiz statik sayfa, 40 özgün haber (ort. 404 ham kelime, HTML'de 550+ kelime) ve sıfır kırık link var. Onaydan sonra en yüksek reklam geliri getirecek sayfalar KPSS/Maaş/İkramiye araç sayfaları ve rehber içerikler olacaktır."
     }
   ]
 }

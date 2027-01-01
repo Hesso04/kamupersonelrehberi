@@ -1,7 +1,7 @@
 {
   "meta": {
-    "generated_at": "2026-12-31T22:00:45.888554+00:00",
-    "total_news": 137
+    "generated_at": "2027-01-01T15:03:33.807884+00:00",
+    "total_news": 136
   },
   "news": [
     {
@@ -2178,22 +2178,6 @@
       "publish_date": "2026-12-13T00:00:00",
       "publish_date_formatted": "13 Aralık 2026",
       "created_at": "2026-12-29T22:14:14.528063",
-      "is_verified": true
-    },
-    {
-      "id": 858,
-      "title": "2027 Yılı Yarıyıl Tatili Öğretmenlerin Mazerete Bağlı Yer Değiştirme Duyuruları",
-      "institution": "T.C. Millî Eğitim Bakanlığı — Personel Genel Müdürlüğü",
-      "category": "ATAMA_KADRO",
-      "category_label": "📢 Resmi Açıklama",
-      "summary": "MEB Personel Genel Müdürlüğü duyurusu: 2027 Yılı Yarıyıl Tatili Öğretmenlerin Mazerete Bağlı Yer Değiştirme Duyuruları. Başvuru takvimi ve kılavuz bilgileri yayımlandı.",
-      "content": "T.C. Millî Eğitim Bakanlığı Personel Genel Müdürlüğü tarafından 11.12.2026 tarihinde yayımlanan resmi duyuru: 2027 Yılı Yarıyıl Tatili Öğretmenlerin Mazerete Bağlı Yer Değiştirme Duyuruları.",
-      "source_name": "MEB Personel Genel Müdürlüğü",
-      "source_url": "https://personel.meb.gov.tr/www/2027-yili-yariyil-tatili-ogretmenlerin-mazerete-bagli-yer-degistirme-duyurulari/icerik/1794",
-      "source_hash": "acfd104cd284eb87",
-      "publish_date": "2026-12-11T12:20:57",
-      "publish_date_formatted": "11 Aralık 2026",
-      "created_at": "2026-12-29T22:14:11.973570",
       "is_verified": true
     }
   ]
